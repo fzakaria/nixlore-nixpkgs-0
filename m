@@ -1,15 +1,35 @@
-From: "hamishmack" <hamishmack@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into patch-5
-Date: Sat, 13 Jul 2019 02:29:01 +0000
-Message-ID: <64691.patch.4b42e003e2c5@nixpkgs.nixlore.dev>
-In-Reply-To: <64691@nixpkgs.nixlore.dev>
-References: <64691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liv.trivial.version: don't make it available as lib.version
+Date: Sat, 13 Jul 2019 07:40:45 +0000
+Message-ID: <64693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64691/commits/4b42e003e2c5b98d168c07d59774ab7cd7f3812b
-X-GitHub-Login: hamishmack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64693
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4b42e003e2c5b98d168c07d59774ab7cd7f3812b is a merge and has no patch of its own.]
+because it's not uncommon that it gets accidentally used.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/64693
+base-commit: dc121c754e84d32bcb941b48b7635e192bc62857
