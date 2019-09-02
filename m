@@ -1,15 +1,16 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liv.trivial.version: don't make it available as lib.version
-Date: Fri, 19 Jul 2019 16:25:56 +0000
-Message-ID: <64693.c513291817@nixpkgs.nixlore.dev>
-In-Reply-To: <64693@nixpkgs.nixlore.dev>
-References: <64693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] types: Fix path.check for cleanSourceWith output
+Date: Mon, 02 Sep 2019 12:51:29 +0000
+Message-ID: <64691.c527137051@nixpkgs.nixlore.dev>
+In-Reply-To: <64691@nixpkgs.nixlore.dev>
+References: <64691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64693#issuecomment-513291817
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64691#issuecomment-527137051
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another argument for removing `lib.version` (and `lib.nixpkgsVersion`) is that eventually we may want to move the library into its own repository (i.e. as a separate flake) so it can be used outside of Nixpkgs/NixOS.
+Alternatively one may call `toString x` or check `x.outPath`.
+Multiple definitions are possible. Seems like we need to survey its usage in Nixpkgs before we can decide what's best.
