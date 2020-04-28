@@ -1,36 +1,33 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/znc: add maintainers, password tip
-Date: Tue, 28 Apr 2020 16:37:56 +0000
-Message-ID: <86226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/znc: set meta.maintainers
+Date: Tue, 28 Apr 2020 16:37:57 +0000
+Message-ID: <86226.patch.3da32eab47c5@nixpkgs.nixlore.dev>
+In-Reply-To: <86226@nixpkgs.nixlore.dev>
+References: <86226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86226/commits/3da32eab47c5936fea400ff5fba5beb371b6b04c
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Documentation
-
-###### Things done
-
-- Added meta.maintainers
-- note about generating new password
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86226
-base-commit: 25ee4a4ee14aed491656d4e12d841d7263eb2bb6
+ nixos/modules/services/networking/znc/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/networking/znc/default.nix b/nixos/modules/services/networking/znc/default.nix
+index fa937051d43e..327b5ac298a8 100644
+--- a/nixos/modules/services/networking/znc/default.nix
++++ b/nixos/modules/services/networking/znc/default.nix
+@@ -108,6 +108,10 @@ let
+ in
+ 
+ {
++  meta.maintainers = with maintainers; [
++    infinisil
++    sorki
++  ];
+ 
+   imports = [ ./options.nix ];
+ 
