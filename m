@@ -1,47 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hhc: 0.5.0 -> 0.6.0
-Date: Thu, 10 Dec 2026 13:49:41 +0000
-Message-ID: <600355.patch.9bf6a845077f@nixpkgs.nixlore.dev>
-In-Reply-To: <600355@nixpkgs.nixlore.dev>
-References: <600355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/znc: add maintainers, password tip
+Date: Tue, 28 Apr 2020 16:37:56 +0000
+Message-ID: <86226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600355/commits/9bf6a845077f75365d19b39811f2dd9fb18de552
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86226
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/inradii/hhc/compare/0.5.0...0.6.0
+###### Motivation for this change
 
-Changelog: https://github.com/inradii/hhc/releases/tag/0.6.0
+Documentation
+
+###### Things done
+
+- Added meta.maintainers
+- note about generating new password
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/hh/hhc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/hh/hhc/package.nix b/pkgs/by-name/hh/hhc/package.nix
-index 091ab37d9b79..23ccd35f3b1b 100644
---- a/pkgs/by-name/hh/hhc/package.nix
-+++ b/pkgs/by-name/hh/hhc/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hhc";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "inradii";
-     repo = "hhc";
-     tag = finalAttrs.version;
--    hash = "sha256-ted56hXBCB8H5Plp3yr1/k/PnPYdv7lwor5M+QcTnpo=";
-+    hash = "sha256-EbH4rW87KYPi20dr5vnwlUl0WNBF3qGs77eTpyhxhhg=";
-   };
- 
--  cargoHash = "sha256-aOk0n2VqiQObF7VOgBhA56lXpIa/tUaHWTYmXXO4xto=";
-+  cargoHash = "sha256-/4DQeVUaXw15kSmgCgF2aej8z1pz60ruMHuE/efcEtg=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/86226
+base-commit: 25ee4a4ee14aed491656d4e12d841d7263eb2bb6
