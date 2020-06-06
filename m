@@ -1,81 +1,55 @@
-From: "phucisstupid" <125681538+phucisstupid@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mise: 2026.11.6 -> 2026.12.6
-Date: Wed, 09 Dec 2026 09:24:35 +0000
-Message-ID: <599762.patch.aefdc9d0f872@nixpkgs.nixlore.dev>
-In-Reply-To: <599762@nixpkgs.nixlore.dev>
-References: <599762@nixpkgs.nixlore.dev>
+Subject: Google Chrome complains that its SUID sandbox isn't configured correctly
+Date: Sat, 06 Jun 2020 05:15:30 +0000
+Message-ID: <89599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599762/commits/aefdc9d0f872a85bfdaf45dcb44edd6d3e0a3102
-X-GitHub-Login: phucisstupid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89599
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jdx/mise/blob/v2026.12.6/CHANGELOG.md
-Assisted-by: Antigravity (Gemini 4 Hydrogen)
----
- pkgs/by-name/mi/mise/package.nix | 22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+**Describe the bug**
+I installed Google Chrome from nixpkgs, but, when I tried to run it, it exits with the following messages:
+```
+[31563:31563:0606/041236.148772:FATAL:setuid_sandbox_host.cc(158)] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. You need to make sure that /nix/store/pd6zf53b5150pk2qlvf15a7ddwxv2mgy-google-chrome-83.0.4103.61/share/google/chrome/chrome-sandbox is owned by root and has mode 4755.
+[1]    31563 trace trap (core dumped)  .nix-profile/bin/google-chrome-stable
+[0606/041236.670612:ERROR:nacl_helper_linux.cc(308)] NaCl helper process running without a sandbox!                                                                                                                 
+Most likely you need to configure your SUID sandbox correctly
+```
+The above is the entirety of its output (other than the core-dump).  For the file `/nix/store/pd6zf53b5150pk2qlvf15a7ddwxv2mgy-google-chrome-83.0.4103.61/share/google/chrome/chrome-sandbox` about which it complains, `ls -l` gives the following output:
+```
+-r-xr-xr-x 2 root root 258856 Jan  1  1970 /nix/store/pd6zf53b5150pk2qlvf15a7ddwxv2mgy-google-chrome-83.0.4103.61/share/google/chrome/chrome-sandbox
+```
+I normally use Chromium, but I was trying Google Chrome per <https://github.com/NixOS/nixpkgs/issues/89512#issuecomment-639475840>.
 
-diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
-index 22e62f822a80..1fb221c25589 100644
---- a/pkgs/by-name/mi/mise/package.nix
-+++ b/pkgs/by-name/mi/mise/package.nix
-@@ -27,16 +27,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mise";
--  version = "2026.11.6";
-+  version = "2026.12.6";
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "mise";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3F3KGCq2HeNRJVGPG9juojmhrPObZM6l0r6lIa54hXg=";
-+    hash = "sha256-pNRzCKQ2bY4ljzJu6IunfXt1G6s7JKQVljOJh5nqH48=";
-   };
- 
--  cargoHash = "sha256-nN/TdmKrNtQIyVhRzKlYPBEh8yGB1+CZli2fjlO/OTo=";
-+  cargoHash = "sha256-G3mzWcUTevz0fgkYBnFP1Ne/thOS/5RKUTL2pWTD1lY=";
- 
-   nativeBuildInputs = [
-     cmake
-@@ -165,6 +165,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # runs the completer with PATH=/usr/bin:/bin, which needs awk
-     "--skip"
-     "cli::completion::shell_name_tests::a_run_completer_does_not_evaluate_the_words_it_is_given"
-+    # cargoSetupHook writes .cargo/config.toml in an ancestor of tempdir
-+    "--skip"
-+    "backend::cargo::native_binstall::tests::cargo_registry_config_sends_the_install_to_cargo"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # shell out to macOS system binaries that the darwin sandbox refuses to exec
-@@ -204,6 +207,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # chmods setuid, which the sandbox refuses
-     "--skip"
-     "system_install::tests::archive_boundary"
-+    # ownership checks want every path component up to / owned by root or the
-+    # build user, which the Linux sandbox user namespace does not provide
-+    "--skip"
-+    "plugins::system_plugins::tests::"
-+    "--skip"
-+    "config::config_file::typed_consent::tests::ownership_checks_each_link_on_the_way"
-+    "--skip"
-+    "config::config_file::typed_consent::tests::ownership_checks_the_directories_a_link_leads_through"
-+    # fails under nested sandboxing in Linux build sandboxes
-+    "--skip"
-+    "sandbox::landlock::tests::test_network_only_sandbox_keeps_reparenting_an_outer_sandbox_allows"
-   ];
- 
-   # every test process resets the same fixed $HOME/cwd
-@@ -258,7 +272,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-             for shl in bash fish zsh; do
-               echo "testing $shl"
--              usage complete-word --shell $shl --file <(mise usage)
-+              usage complete-word --shell $shl --file <(mise usage) -- mise ""
-             done
- 
-             touch $out
+For Chromium, I have a NixOS option `security.chromiumSuidSandbox.enable = true`.  Does Chrome need some equivalent of this?
+
+**To Reproduce**
+```sh
+$ nix-env -iA nixos.google-chrome
+$ ~/.nix-profile/bin/google-chrome-stable
+```
+**Notify maintainers**
+@msteen
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.43-hardened, NixOS, 20.09pre228204.467ce5a9f45 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.5`
+ - channels(root): `"nixos-20.09pre228204.467ce5a9f45"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: [google-chrome]
+# a list of nixos modules affected by the problem
+module: []
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/89599
