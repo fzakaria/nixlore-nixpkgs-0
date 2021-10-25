@@ -1,22 +1,19 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: rename fetchzip -> fetchArchive
-Date: Mon, 25 Oct 2021 09:06:28 +0000
-Message-ID: <142204.c950695876@nixpkgs.nixlore.dev>
+Date: Mon, 25 Oct 2021 09:10:29 +0000
+Message-ID: <142204.c950700375@nixpkgs.nixlore.dev>
 In-Reply-To: <142204@nixpkgs.nixlore.dev>
 References: <142204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142204#issuecomment-950695876
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142204#issuecomment-950700375
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also neither the commit message nor the PR title matches CONTRIBUTING.md
+Commit message lacks motivation.
 
-I'm sorry for that & fixed
+> there actually is a nixpkgs alternative for builtins.fetchTarball
 
-Things done:
-  - As most attributes in nixpkgs are camel cased, I now changed `fetcharchive` to `fetchArchive`
-  - Renamed all occurrences of `fetchzip` to `fetchArchive`
-  - add an alias in `aliases.nix` for `fetchzip`
+They are quite different. `fetchTarball` does not result in a fixed-output derivation, just a store path, and runs at evaluation time.
