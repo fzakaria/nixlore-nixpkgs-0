@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos: rebuild less derivations on nixpkgs/config hash changes.
-Date: Mon, 19 Jun 2023 19:22:19 +0000
-Message-ID: <238557.rc1234390870@nixpkgs.nixlore.dev>
-In-Reply-To: <238557.patch.930af89577aa@nixpkgs.nixlore.dev>
-References: <238557@nixpkgs.nixlore.dev> <238557.patch.930af89577aa@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jun 2023 23:33:50 +0000
+Message-ID: <238557.rc1234554111@nixpkgs.nixlore.dev>
+In-Reply-To: <238557.rc1234390870@nixpkgs.nixlore.dev>
+References: <238557@nixpkgs.nixlore.dev> <238557.rc1234390870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238557#discussion_r1234390870
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238557#discussion_r1234554111
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 >      isExecutable = true;
 >    });
 
-Could you please split the refactoring into a separate commit? It is currently difficult to review the diff.
+@jtojnar done. I'm afraid the diff of the second commit is still quite large though, since things moved around quite a bit.
