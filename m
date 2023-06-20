@@ -1,30 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos: rebuild less derivations on nixpkgs/config hash changes.
-Date: Tue, 20 Jun 2023 13:21:05 +0000
-Message-ID: <238557.rc1235259464@nixpkgs.nixlore.dev>
-In-Reply-To: <238557.patch.930af89577aa@nixpkgs.nixlore.dev>
-References: <238557@nixpkgs.nixlore.dev> <238557.patch.930af89577aa@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jun 2023 13:26:46 +0000
+Message-ID: <238557.r1488153404@nixpkgs.nixlore.dev>
+In-Reply-To: <238557@nixpkgs.nixlore.dev>
+References: <238557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238557#discussion_r1235259464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238557#pullrequestreview-1488153404
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-> @@ -228,19 +272,12 @@ in
-> [...]
-> -      ] ++ lib.optional (nixos-option != null) nixos-option;
-> -
-> -    documentation.man.man-db.skipPackages = [ nixos-version ];
-> -
-> -    system.build = {
-> -      inherit nixos-install nixos-generate-config nixos-option nixos-rebuild nixos-enter;
-> -    };
-> +      lib.attrValues (lib.mapAttrs (_: tool: tool.package) installerTools);
+Approved.
 
-```suggestion
-    environment.systemPackages = lib.attrValues (lib.mapAttrs (_: tool: tool.package) installerTools);
-```
-nit
+works 🎉 
+
+![image](https://github.com/NixOS/nixpkgs/assets/7258858/fcf1cc22-f62a-4c16-a5b6-46278de20cba)
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
