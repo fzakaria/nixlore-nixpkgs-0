@@ -1,23 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos: rebuild less derivations on nixpkgs/config hash changes.
-Date: Fri, 30 Jun 2023 14:25:56 +0000
-Message-ID: <238557.rc1247930600@nixpkgs.nixlore.dev>
-In-Reply-To: <238557.rc1235608559@nixpkgs.nixlore.dev>
-References: <238557@nixpkgs.nixlore.dev> <238557.rc1235608559@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2023 16:10:07 +0000
+Message-ID: <238557.r1507494247@nixpkgs.nixlore.dev>
+In-Reply-To: <238557@nixpkgs.nixlore.dev>
+References: <238557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238557#discussion_r1247930600
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238557#pullrequestreview-1507494247
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-version.sh b/nixos/modules/installer/tools/nixos-version.sh
-> @@ -7,25 +7,25 @@ case "$1" in
->      exit 1
->      ;;
->    --hash|--revision)
-> -    if ! [[ @revision@ =~ ^[0-9a-f]+$ ]]; then
-> +    revision="$(jq --raw-output '.nixpkgsRevision // "null"' < /run/current-system/nixos-version.json)"
+Approved.
 
-@ajs124 @xaverdh @emilazy do you think we can move forward after the changes I made to incorporate your feedback?
+Reviewed-by: xaverdh <xaverdh@users.noreply.github.com>
