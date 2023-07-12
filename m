@@ -1,13 +1,13 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos: rebuild less derivations on nixpkgs/config hash changes.
-Date: Wed, 12 Jul 2023 09:34:04 +0000
-Message-ID: <238557.rc1260898621@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2023 10:36:38 +0000
+Message-ID: <238557.rc1260975672@nixpkgs.nixlore.dev>
 In-Reply-To: <238557.rc1260724246@nixpkgs.nixlore.dev>
 References: <238557@nixpkgs.nixlore.dev> <238557.rc1260724246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238557#discussion_r1260898621
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238557#discussion_r1260975672
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        nixos-option = {
 > +          enable = lib.versionOlder (lib.getVersion config.nix.package) "2.4pre";
 
-Yep, I rebased the PR!
+might be github, but to me it still looks like the old code before #237442 (which switched this to always on).
