@@ -1,22 +1,28 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos: rebuild less derivations on nixpkgs/config hash changes.
-Date: Sun, 23 Jul 2023 22:28:15 +0000
-Message-ID: <238557.r1542404857@nixpkgs.nixlore.dev>
-In-Reply-To: <238557@nixpkgs.nixlore.dev>
-References: <238557@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 22:30:43 +0000
+Message-ID: <238557.rc1271569116@nixpkgs.nixlore.dev>
+In-Reply-To: <238557.patch.930af89577aa@nixpkgs.nixlore.dev>
+References: <238557@nixpkgs.nixlore.dev> <238557.patch.930af89577aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238557#pullrequestreview-1542404857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238557#discussion_r1271569116
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the extra untested code path is a problem. I'd prefer to switch everyone to the more efficient way.
+> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+> @@ -10,236 +10,292 @@ let
+> [...]
+> +    let
+> +      installerTools = lib.filterAttrs (_: tool: tool.enable) config.system.installerTools.tools;
+> +    in
+> +    lib.mkIf (config.nix.enable && !config.system.disableInstallerTools) {
+> +
+> +      system.installerTools.tools = {
+> +        nixos-build-vms = {
+> +          enable = true;
 
-I suppose one way that might break is if someone relies on `"$(/nix/var/nix/profiles/system-$n-link/sw/bin/nixos-version)"`.
-
-Could we detect such an invocation and make it fail?
-Otherwise it would give the wrong result.
-
-Alternatively, you might be able to find the correct version based on `$0`.
+Why not `programs.nixos-build-vms`?
+These are perfectly normal "user" commands that you might as well get from `nix shell` are whatever; no need to treat categorize them differently.
