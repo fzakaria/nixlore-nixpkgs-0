@@ -1,23 +1,23 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: rebuild less derivations on nixpkgs/config hash changes.
-Date: Mon, 24 Jul 2023 16:04:03 +0000
-Message-ID: <238557.c1648197624@nixpkgs.nixlore.dev>
-In-Reply-To: <238557@nixpkgs.nixlore.dev>
-References: <238557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh: avoid IFD when using programs.ssh.knownHostsFiles
+Date: Tue, 25 Jul 2023 09:17:54 +0000
+Message-ID: <245045.rc1273247875@nixpkgs.nixlore.dev>
+In-Reply-To: <245045.rc1271573238@nixpkgs.nixlore.dev>
+References: <245045@nixpkgs.nixlore.dev> <245045.rc1271573238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238557#issuecomment-1648197624
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245045#discussion_r1273247875
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> why not just canonicalize the path with `realpath` before taking the directory? Then it shouldn't matter if we go through an additional indirection. I guess one can still come up with obscure cases where things break (eg. ppl messing with `$0` or copying `nixos-version` around without the profile), but that could be acceptable breakage in my opinion
+> diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
+> @@ -27,7 +27,7 @@ let
+>      )) + "\n";
+>  
+>    knownHostsFiles = [ "/etc/ssh/ssh_known_hosts" ]
+> -    ++ map pkgs.copyPathToStore cfg.knownHostsFiles;
+> +    ++ map (f: "${f}") cfg.knownHostsFiles;
 
-You mean that we include the JSON file in the output of the nixos-version derivation but not have it be part of the system path?
-
-Like have `/nix/store/xxxxxxx-nixos-version/share/nixos-version.json`, something like that.
-
-In that case we could do something like `$(dirname $(dirname $(realpath $0)))/share/nixos-version.json` to get to the JSON file.
-
-I would still like to have the JSON file in the top-level system closure though, and not depend on the `nixos-version` script necessarily. But I don't think we can reliably find this top-level dir from the `nixos-version` script, unless we assume that we're called from some link that allows us to `dirname` up to the profile dir.
+Adding an option and deprecating the old one is foolproof, and doesn't need a release note, which cuts down on the time people should have to spend on their upgrade.
