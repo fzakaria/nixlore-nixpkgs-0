@@ -1,42 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spork: init at 1.3.0
-Date: Thu, 10 Dec 2026 18:16:05 +0000
-Message-ID: <600433.c7595906724@nixpkgs.nixlore.dev>
-In-Reply-To: <600433@nixpkgs.nixlore.dev>
-References: <600433@nixpkgs.nixlore.dev>
+Subject: ppsspp-sdl-wayland: doesn't find vulkan libraries
+Date: Tue, 25 Jul 2023 02:44:48 +0000
+Message-ID: <245288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600433#issuecomment-7595906724
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245288
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+### Describe the bug
+ppsspp-sdl-wayland doesn't find the necessary library (libvulkan.so.1) to start with vulkan support. the ppsspp derivation/package DOES find it at 
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+`openat(AT_FDCWD, "/nix/store/2mn3wqiv52ymnb4v0ranlllfzdgacxgp-vulkan-loader-1.3.254/lib/libvulkan.so", O_RDONLY|O_CLOEXEC) = 3
+`
 
-Command: `nixpkgs-review pr 600433`
-Commit: [`920bbad68b207bd99acd62bf96a56734576de76c`](https://github.com/NixOS/nixpkgs/commit/920bbad68b207bd99acd62bf96a56734576de76c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/920bbad68b207bd99acd62bf96a56734576de76c..pull/600433/head))
-Merge: [`a35e2276fc4b5f9c22761dea0cb17a6f2acd1248`](https://github.com/NixOS/nixpkgs/commit/a35e2276fc4b5f9c22761dea0cb17a6f2acd1248)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install ppsspp-sdl-wayland
+2. open it (while having a gpu that supports wayland)
+3. see in logs and in the settings that vulkan support isn't there
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/48611979943/attempts/1
+### Expected behavior
+vulkan + wayland works
+
+
+### Additional context
+attaching the logs i made
+[ppsspp-vulkan-x11.txt](https://github.com/NixOS/nixpkgs/files/12156619/ppsspp-vulkan-x11.txt)
+[ppsspp-vulkan-wayland.txt](https://github.com/NixOS/nixpkgs/files/12156620/ppsspp-vulkan-wayland.txt)
+
+
+### Notify maintainers
+@AndersonTorres 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.3.13, NixOS, 23.11 (Tapir), 23.11.20230722.12303c6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
 ---
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- spork
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- spork
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- spork
+GitHub: https://github.com/NixOS/nixpkgs/issues/245288
