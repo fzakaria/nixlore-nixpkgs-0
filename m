@@ -1,23 +1,19 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: avoid IFD when using programs.ssh.knownHostsFiles
-Date: Tue, 25 Jul 2023 14:18:38 +0000
-Message-ID: <245045.rc1273621980@nixpkgs.nixlore.dev>
-In-Reply-To: <245045.rc1271573238@nixpkgs.nixlore.dev>
-References: <245045@nixpkgs.nixlore.dev> <245045.rc1271573238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: rebuild less derivations on nixpkgs/config hash changes.
+Date: Wed, 26 Jul 2023 11:15:39 +0000
+Message-ID: <238557.c1651577865@nixpkgs.nixlore.dev>
+In-Reply-To: <238557@nixpkgs.nixlore.dev>
+References: <238557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245045#discussion_r1273621980
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238557#issuecomment-1651577865
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-> @@ -27,7 +27,7 @@ let
->      )) + "\n";
->  
->    knownHostsFiles = [ "/etc/ssh/ssh_known_hosts" ]
-> -    ++ map pkgs.copyPathToStore cfg.knownHostsFiles;
-> +    ++ map (f: "${f}") cfg.knownHostsFiles;
+> * Calling `/run/current-system/sw/bin/nixos-version`
+> * Calling `/nix/var/nix/profiles/system-$n-link/sw/bin/nixos-version`
+> * Calling `/nix/store/xxxxx-nixos-version/bin/nixos-version`
 
-Alright, @roberth, I introduced the new option as proposed and added a deprecation warning for the old one so that we can hopefully remove it at some point.
+I see test cases :star_struck:
