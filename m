@@ -1,40 +1,35 @@
-From: "dminuoso" <dminuoso@users.noreply.github.com>
+From: "antifuchs" <antifuchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dockerTools: authentication and private repositories
-Date: Wed, 31 Aug 2022 10:41:01 +0000
-Message-ID: <30723.c1232770743@nixpkgs.nixlore.dev>
+Date: Fri, 25 Aug 2023 02:20:56 +0000
+Message-ID: <30723.c1692662760@nixpkgs.nixlore.dev>
 In-Reply-To: <30723@nixpkgs.nixlore.dev>
 References: <30723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30723#issuecomment-1232770743
-X-GitHub-Login: dminuoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30723#issuecomment-1692662760
+X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our workaround is using pkgs.requireFile:
+Thanks for the inspiration re. `nix2container`, @nlewo! I have used this solution and adapted it to the nixpkgs standard library, for use in my flake-based system configuration. As the source you linked notes, it requires:
 
-```nix
-  pkgs.requireFile {
-        name = "netbox-${cfg.netbox.tag}.tar";
-        sha256 = cfg.netbox.hash;
-        message = let
-            base = "...";
-            url = "...";
-            file = "...";
-          in ''
-          Unfortunately we cannot download ${file} automatically.
+1. an authentication file, which has to get passed into the build sandbox. This means every nix closure you build can access all the docker images behind the credentials you set here; this is fine in my use case, but might not be in yours. As I use agenix, this is how I set that up: 
+   ```nix
+    age.secrets.ghcr-auth-json = {
+      file = ./ghcr-auth-json.age;
+      mode = "0440";
+      group = "nixbld";
+    };
+    nix.settings.extra-sandbox-paths = [config.age.ghcr-auth-json.path];
+   ```
+2. A strategically-placed override that will make all calls to `skopeo` pass the authentication file in. Here's how I did that:
+   ```nix
+    (pkgs.dockerTools.override
+      {
+        skopeo = pkgs.writeScriptBin "skopeo" ''exec ${pkgs.skopeo}/bin/skopeo "$@" --authfile=${config.age.ghcr-auth-json.path}'';
+      })
+    .pullImage { inherit name tag; ... }
+   ```
 
-          Please execute the following commands to download it yourself and add it to the Nix store manually:
-
-            docker login ${base} &&\\
-            docker pull ${url} &&\\
-            docker save ${url} -o ${file} &&\\
-            nix-prefetch-url --type sha256 "file://\$PWD/${file}" &&\\
-            docker image rm ${url} &&\\
-            rm ${file}
-        '';
-      }
-```
-
-Only big downside is that `docker save` is not stable across platforms (Darwin users will produce different binary output for mysterious reasons, in a situation where you have some Linux and some Darwin users this will cause quite a bit of friction).
+Overall, I think this should remain working for as long as nixpkgs uses skopeo for its docker tools image-pulling function. Hope it helps somebody else.
