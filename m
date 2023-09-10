@@ -1,22 +1,27 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obj2voxel: init at 1.3.4
-Date: Sun, 10 Sep 2023 12:11:02 +0000
-Message-ID: <254299.rc1320758269@nixpkgs.nixlore.dev>
-In-Reply-To: <254299.rc1320729949@nixpkgs.nixlore.dev>
-References: <254299@nixpkgs.nixlore.dev> <254299.rc1320729949@nixpkgs.nixlore.dev>
+Date: Sun, 10 Sep 2023 12:29:02 +0000
+Message-ID: <254299.rc1320761254@nixpkgs.nixlore.dev>
+In-Reply-To: <254299.rc1320729447@nixpkgs.nixlore.dev>
+References: <254299@nixpkgs.nixlore.dev> <254299.rc1320729447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254299#discussion_r1320758269
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254299#discussion_r1320761254
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19882,6 +19882,8 @@ with pkgs;
->  
->    obelisk = callPackage ../development/tools/ocaml/obelisk { menhir = ocamlPackages.menhir; };
->  
-> +  obj2voxel = callPackage ../tools/graphics/obj2voxel { };
+> diff --git a/pkgs/tools/graphics/obj2voxel/default.nix b/pkgs/tools/graphics/obj2voxel/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +      GIT_CONFIG_KEY_0 = "url.https://github.com/.insteadOf";
+> +      GIT_CONFIG_VALUE_0 = "git@github.com:";
+> +    }
+> +  );
+> +
+> +  patches = [
+> +    # pull missing definitions (https://github.com/Eisenwave/voxel-io/pull/3)
+> +    ./stdlib-defs.patch
 
-Done, seems to work.
+`fetchpatch` can add a prefix
