@@ -1,20 +1,25 @@
 From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Deprecate boot.cleanTmpDir?
-Date: Fri, 22 Sep 2023 19:58:00 +0000
-Message-ID: <96753.c1731969076@nixpkgs.nixlore.dev>
+Date: Sun, 24 Sep 2023 11:04:28 +0000
+Message-ID: <96753.c1732545890@nixpkgs.nixlore.dev>
 In-Reply-To: <96753@nixpkgs.nixlore.dev>
 References: <96753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96753#issuecomment-1731969076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96753#issuecomment-1732545890
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @primeos this file exists in nixos os by default in /etc/tmpfiles.d/tmp.conf, even if config.boot.cleanTmpDir is set. it must be tested if this actually applies by creating random file and looking into it after 10 days.
-> 
-> if the file is gone, then "config.boot.cleanTmpDir" is indeed irrelevant.
+I did a preliminary test of this by setting the following in my configuration:
+```
+  environment.etc."tmpfiles.d/tmp.conf".text = ''
+  q /tmp 1777 root root 0d
+  q /var/tmp 1777 root root 0d
+  '';
+```
 
-@cx405 
-Any news on whether tests showed that the setting is irrelevant?
+I confirmed that it changed the .conf file, rebooted the system, and then checked if it had cleaned the tmp dir. Not only that, but I also tried setting the first parameter to q. In both cases it didn't look like the .conf file was respected.
+
+Then, when I enabled `boot.tmp.cleanOnBoot = true;` again, it cleaned the tmp dir on boot as expected. (Note that I'm running 23.05)
