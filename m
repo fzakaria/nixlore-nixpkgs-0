@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] swhkd: add package and module
-Date: Tue, 23 Apr 2024 09:22:47 +0000
-Message-ID: <306159.rc1575937224@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2024 09:23:23 +0000
+Message-ID: <306159.rc1575938030@nixpkgs.nixlore.dev>
 In-Reply-To: <306159.patch.de952769e4e0@nixpkgs.nixlore.dev>
 References: <306159@nixpkgs.nixlore.dev> <306159.patch.de952769e4e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306159#discussion_r1575937224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306159#discussion_r1575938030
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,68 @@
 > [...]
 > +
-> +    src = fetchFromGitHub {
-> +        owner = "waycrate";
-> +        repo = "swhkd";
-> +        # build from master, since the 1.2.1 makefile is unsutible for packaging
-> +        rev = "f8519a54900d72492a6c036b32e472c108d44dbf";
-> +        hash = "sha256-zyGyZOG8gAtsRkzSRH1M777fPv1wudbVsBrSTJ5CBnY=";
+> +    meta = with lib; {
+> +        description = "A drop-in replacement for sxhkd that works with wayland";
+> +        homepage = "https://github.com/waycrate/swhkd";
+> +        changelog = "https://github.com/waycrate/swhkd/blob/${src.rev}/CHANGELOG.md";
+> +        license = licenses.bsd2;
+> +        maintainers = with maintainers; [ binarycat ];
 > +      };
 
 ```suggestion
-      owner = "waycrate";
-      repo = "swhkd";
-      # build from master, since the 1.2.1 makefile is unsutible for packaging
-      rev = "f8519a54900d72492a6c036b32e472c108d44dbf";
-      hash = "sha256-zyGyZOG8gAtsRkzSRH1M777fPv1wudbVsBrSTJ5CBnY=";
+      description = "A drop-in replacement for sxhkd that works with wayland";
+      homepage = "https://github.com/waycrate/swhkd";
+      changelog = "https://github.com/waycrate/swhkd/blob/${src.rev}/CHANGELOG.md";
+      license = licenses.bsd2;
+      maintainers = with maintainers; [ binarycat ];
     };
 ```
