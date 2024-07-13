@@ -1,15 +1,21 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: The `hardeningDisable` environment variable does nothing
-Date: Mon, 18 Apr 2022 18:17:04 +0000
-Message-ID: <101979.c1101625586@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2024 09:15:34 +0000
+Message-ID: <101979.c2226833287@nixpkgs.nixlore.dev>
 In-Reply-To: <101979@nixpkgs.nixlore.dev>
 References: <101979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101979#issuecomment-1101625586
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101979#issuecomment-2226833287
+X-GitHub-Login: ThibaultLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> The fact that hardening cannot be disabled via a plain environment variable also hit me just now
+
+Note that it **technically can** with `NIX_CFLAGS_COMPILE="-U_FORTIFY_SOURCE"`:
+
+```sh
+nix-shell --pure -p stdenv.cc --run 'NIX_CFLAGS_COMPILE="-U_FORTIFY_SOURCE" cc -Wall -Werror -g -O0 ./test.c'
+```
