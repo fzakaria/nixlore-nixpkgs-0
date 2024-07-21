@@ -1,102 +1,84 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.geoarrow-rust-core: init at 0.2.0
-Date: Sun, 21 Jul 2024 04:47:05 +0000
-Message-ID: <328819.patch.f9115baca8d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.pyarrow-ops: init at 0.0.8
+Date: Sun, 21 Jul 2024 04:47:06 +0000
+Message-ID: <328819.patch.c3e35e538908@nixpkgs.nixlore.dev>
 In-Reply-To: <328819@nixpkgs.nixlore.dev>
 References: <328819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328819/commits/f9115baca8d2f1e5a40e280946c599089110c33a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328819/commits/c3e35e5389080ece3a9bfd99428fdc95a8790db4
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-style fix
+fix style
 ---
- .../geoarrow-rust-core/default.nix            | 62 +++++++++++++++++++
+ .../python-modules/pyarrow-ops/default.nix    | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/geoarrow-rust-core/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyarrow-ops/default.nix
 
-diff --git a/pkgs/development/python-modules/geoarrow-rust-core/default.nix b/pkgs/development/python-modules/geoarrow-rust-core/default.nix
+diff --git a/pkgs/development/python-modules/pyarrow-ops/default.nix b/pkgs/development/python-modules/pyarrow-ops/default.nix
 new file mode 100644
-index 000000000000..92aee1b20469
+index 000000000000..8ed2c6b79f4e
 --- /dev/null
-+++ b/pkgs/development/python-modules/geoarrow-rust-core/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/pyarrow-ops/default.nix
+@@ -0,0 +1,44 @@
 +{
-+  stdenv,
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  pytestCheckHook,
-+  rustPlatform,
-+  pkg-config,
-+  openssl,
-+  darwin,
-+  geodatasets,
-+  geopandas,
++  setuptools,
++  numpy,
++  cython,
++  pyarrow,
++  geoarrow-pandas,
++  geoarrow-pyarrow,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "geoarrow-rust-core";
-+  version = "0.2.0";
++buildPythonPackage {
++  pname = "pyarrow-ops";
++  version = "0.0.8";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "geoarrow";
-+    repo = "geoarrow-rs";
-+    rev = "refs/tags/rust-v${version}";
-+    hash = "sha256-trOVsQKFz0/YyggpUJ63YADAOu/77eFcVtv0w2A88H8=";
++    owner = "TomScheffers";
++    repo = "pyarrow_ops";
++    rev = "d8ee38e47ed064a5e8179d53086ac5ed67c44e6a";
++    hash = "sha256-g3dFAviGSafK2mLWgF4zhXHW8ffBnoQheeC+whAOLRY=";
 +  };
 +
-+  sourceRoot = "${src.name}/python/core";
-+
-+  cargoDeps = rustPlatform.importCargoLock { lockFile = "${src}/python/core/Cargo.lock"; };
-+
-+  build-system = [ rustPlatform.maturinBuildHook ];
-+
-+  buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    pkg-config
-+  ];
-+
-+  # Needed to get openssl-sys to use pkgconfig.
-+  OPENSSL_NO_VENDOR = 1;
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    geodatasets
-+    geopandas
++    numpy
++    cython
++    pyarrow
++    geoarrow-pandas
++    geoarrow-pyarrow
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+  doCheck = false; # almost all tests rely on network to download data
-+
-+  pythonImportsCheck = [ "geoarrow.rust.core" ];
++  doCheck = false; # no tests
++  pythonImportsCheck = [ "pyarrow_ops" ];
 +
 +  meta = {
-+    description = "Metapackage for geoarrow.rust namespace";
-+    homepage = "https://github.com/hukkin/mdformat-gfm";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
++    description = "Convenient pyarrow operations following the Pandas API";
++    homepage = "https://github.com/TomScheffers/pyarrow_ops";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 208db01f62b0..66485136dbee 100644
+index 66485136dbee..cb8c66cd1a8e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5273,6 +5273,8 @@ self: super: with self; {
+@@ -11685,6 +11685,8 @@ self: super: with self; {
  
-   geocachingapi = callPackage ../development/python-modules/geocachingapi { };
+   pyarrow-hotfix = callPackage ../development/python-modules/pyarrow-hotfix { };
  
-+  geoarrow-rust-core = callPackage ../development/python-modules/geoarrow-rust-core { };
++  pyarrow-ops = callPackage ../development/python-modules/pyarrow-ops { };
 +
-   geocoder = callPackage ../development/python-modules/geocoder { };
+   pyasn = callPackage ../development/python-modules/pyasn { };
  
-   geodatasets = callPackage ../development/python-modules/geodatasets { };
+   pyasn1 = callPackage ../development/python-modules/pyasn1 { };
