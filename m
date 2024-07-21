@@ -1,75 +1,76 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.parametrization: init at 2021.4.1
-Date: Sun, 21 Jul 2024 04:47:08 +0000
-Message-ID: <328819.patch.a76393531658@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python312Packages.geohash: init at 1.0
+Date: Sun, 21 Jul 2024 04:47:09 +0000
+Message-ID: <328819.patch.fa1d071fac8c@nixpkgs.nixlore.dev>
 In-Reply-To: <328819@nixpkgs.nixlore.dev>
 References: <328819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328819/commits/a763935316588451519630d202bb19e57abdbfc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328819/commits/fa1d071fac8c42592723c293d90d330da0cc424d
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-style fix
+top level geohash
 ---
- .../pytest-parametrization/default.nix        | 35 +++++++++++++++++++
+ .../python-modules/geohash/default.nix        | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-parametrization/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/geohash/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-parametrization/default.nix b/pkgs/development/python-modules/pytest-parametrization/default.nix
+diff --git a/pkgs/development/python-modules/geohash/default.nix b/pkgs/development/python-modules/geohash/default.nix
 new file mode 100644
-index 000000000000..ce9e0f5ad13c
+index 000000000000..904d483df054
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-parametrization/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/geohash/default.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  six,
-+  pytestCheckHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pytest-parametrization";
-+  version = "2021.4.1";
++buildPythonPackage {
++  pname = "geohash";
++  version = "1.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "singular-labs";
-+    repo = "parametrization";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-+8iwGiZBwKshvOklbdv5hOqw474bwZ7L0n6BDOxjJjk=";
++    owner = "vinsci";
++    repo = "geohash";
++    rev = "f31e613e1d2cf97c5e99e78dc2a88383c919b2f0";
++    hash = "sha256-xFzFze/NwhLtfTJ1bIjRzNM3mbgTQ/a0suiqTymlKsE=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ six ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "'docutils>=0.3'" "" # fake dep (testing)
++  '';
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "parametrization" ];
++  doCheck = false; # test is written in python2
++  pythonImportCheck = [ "geohash" ];
 +
 +  meta = {
-+    description = "Simpler PyTest Parametrization Resources";
-+    homepage = "https://github.com/singular-labs/parametrization";
++    description = "Python module to decode/encode Geohashes to/from latitude and longitude";
++    homepage = "https://github.com/darcy-r/geoparquet-python";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb8c66cd1a8e..8920d4bdcdf2 100644
+index 8920d4bdcdf2..37bd56acb803 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13321,6 +13321,8 @@ self: super: with self; {
+@@ -5281,6 +5281,8 @@ self: super: with self; {
  
-   pytest-param-files = callPackage ../development/python-modules/pytest-param-files { };
+   geographiclib = callPackage ../development/python-modules/geographiclib { };
  
-+  pytest-parametrization = callPackage ../development/python-modules/pytest-parametrization { };
++  geohash = callPackage ../development/python-modules/geohash { };
 +
-   pytest-parallel = callPackage ../development/python-modules/pytest-parallel { };
+   geoip2 = callPackage ../development/python-modules/geoip2 { };
  
-   pytest-playwright = callPackage ../development/python-modules/pytest-playwright {};
+   geoip = callPackage ../development/python-modules/geoip {
