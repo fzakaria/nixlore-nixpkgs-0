@@ -1,76 +1,154 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python312Packages.geohash: init at 1.0
-Date: Sun, 21 Jul 2024 04:47:09 +0000
-Message-ID: <328819.patch.fa1d071fac8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python312Packages.quackosm: init at 0.8.2
+Date: Sun, 21 Jul 2024 04:47:10 +0000
+Message-ID: <328819.patch.5a48041b0b41@nixpkgs.nixlore.dev>
 In-Reply-To: <328819@nixpkgs.nixlore.dev>
 References: <328819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328819/commits/fa1d071fac8c42592723c293d90d330da0cc424d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328819/commits/5a48041b0b4136eed76e241bb8502779e2bf1a3a
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-top level geohash
----
- .../python-modules/geohash/default.nix        | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/geohash/default.nix
+remove srai
 
-diff --git a/pkgs/development/python-modules/geohash/default.nix b/pkgs/development/python-modules/geohash/default.nix
+quackosm
+---
+ .../python-modules/quackosm/default.nix       | 112 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 114 insertions(+)
+ create mode 100644 pkgs/development/python-modules/quackosm/default.nix
+
+diff --git a/pkgs/development/python-modules/quackosm/default.nix b/pkgs/development/python-modules/quackosm/default.nix
 new file mode 100644
-index 000000000000..904d483df054
+index 000000000000..af9b23d17f8a
 --- /dev/null
-+++ b/pkgs/development/python-modules/geohash/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/quackosm/default.nix
+@@ -0,0 +1,112 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
++  pytestCheckHook,
++  pdm-backend,
++  poetry-core,
++
++  beautifulsoup4,
++  duckdb,
++  geoarrow-pandas,
++  geoarrow-pyarrow,
++  geoarrow-rust-core,
++  geopandas,
++  h3,
++  osmnx,
++  polars,
++  pooch,
++  psutil,
++  pyarrow-ops,
++  pyarrow,
++  geohash,
++  requests,
++  rich,
++  shapely,
++  tqdm,
++  typeguard,
++
++  pytest-parametrization,
++  pytest-mock,
 +}:
 +
-+buildPythonPackage {
-+  pname = "geohash";
-+  version = "1.0";
++buildPythonPackage rec {
++  pname = "quackosm";
++  version = "0.13.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "vinsci";
-+    repo = "geohash";
-+    rev = "f31e613e1d2cf97c5e99e78dc2a88383c919b2f0";
-+    hash = "sha256-xFzFze/NwhLtfTJ1bIjRzNM3mbgTQ/a0suiqTymlKsE=";
++    owner = "kraina-ai";
++    repo = "quackosm";
++    tag = version;
++    hash = "sha256-Xm3VHK4dJQLTWmSadz/XnFHngLRJhANzYNPjs/pidZI=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    poetry-core
++    pdm-backend
++  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "'docutils>=0.3'" "" # fake dep (testing)
-+  '';
++  dependencies = [
++    beautifulsoup4
++    duckdb
++    geoarrow-pandas
++    geoarrow-pyarrow
++    geoarrow-rust-core
++    geopandas
++    h3
++    osmnx
++    polars
++    pooch
++    psutil
++    pyarrow-ops
++    pyarrow
++    geohash
++    requests
++    rich
++    shapely
++    tqdm
++    typeguard
++  ];
 +
-+  doCheck = false; # test is written in python2
-+  pythonImportCheck = [ "geohash" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-parametrization
++    pytest-mock
++  ];
++
++  disabledTests = [
++    # test requires internet
++    "test_parquet_exception_wrapping"
++    "test_uncovered_geometry_extract"
++  ];
++
++  preCheck =
++    let
++      disabled-test-paths = [
++        # tests requires srai
++        "tests/base/test_cli.py"
++        "tests/base/test_intersection.py"
++        "tests/base/test_osm_tags_filtering.py"
++        "tests/base/test_pbf_file_reader.py"
++        "tests/benchmark/test_big_file.py"
++
++        # requires internet
++        "tests/base/test_osm_extracts.py"
++      ];
++    in
++    ''
++      rm ${lib.concatStringsSep " " disabled-test-paths}
++
++      export HOME=$(mktemp -d)
++    '';
++
++  pythonImportsCheck = [ "quackosm" ];
 +
 +  meta = {
-+    description = "Python module to decode/encode Geohashes to/from latitude and longitude";
-+    homepage = "https://github.com/darcy-r/geoparquet-python";
++    description = "CLI tool for reading OpenStreetMap PBF files using DuckDB";
++    homepage = "https://github.com/kraina-ai/quackosm";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8920d4bdcdf2..37bd56acb803 100644
+index 37bd56acb803..653230f90e8a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5281,6 +5281,8 @@ self: super: with self; {
+@@ -14117,6 +14117,8 @@ self: super: with self; {
  
-   geographiclib = callPackage ../development/python-modules/geographiclib { };
+   qtpy = callPackage ../development/python-modules/qtpy { };
  
-+  geohash = callPackage ../development/python-modules/geohash { };
++  quackosm = callPackage ../development/python-modules/quackosm { };
 +
-   geoip2 = callPackage ../development/python-modules/geoip2 { };
+   quadprog = callPackage ../development/python-modules/quadprog { };
  
-   geoip = callPackage ../development/python-modules/geoip {
+   qualysclient = callPackage ../development/python-modules/qualysclient { };
