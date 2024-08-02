@@ -1,81 +1,76 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python313Packages.jetpytools: init at 1.4.0
-Date: Fri, 02 Aug 2024 19:11:40 +0000
-Message-ID: <331833.patch.3a47cdbd0f3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] vapoursynth-akarin: init at 0.95
+Date: Fri, 02 Aug 2024 19:11:41 +0000
+Message-ID: <331833.patch.771833315302@nixpkgs.nixlore.dev>
 In-Reply-To: <331833@nixpkgs.nixlore.dev>
 References: <331833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331833/commits/3a47cdbd0f3da7db1bdbfffb51efdcf2325c0a48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331833/commits/771833315302b82d15e63eaf1c47407c723e125e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jetpytools/default.nix     | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/jetpytools/default.nix
+ .../by-name/va/vapoursynth-akarin/package.nix | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/va/vapoursynth-akarin/package.nix
 
-diff --git a/pkgs/development/python-modules/jetpytools/default.nix b/pkgs/development/python-modules/jetpytools/default.nix
+diff --git a/pkgs/by-name/va/vapoursynth-akarin/package.nix b/pkgs/by-name/va/vapoursynth-akarin/package.nix
 new file mode 100644
-index 000000000000..6130e1cfdc0b
+index 000000000000..0c542b52a18a
 --- /dev/null
-+++ b/pkgs/development/python-modules/jetpytools/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/va/vapoursynth-akarin/package.nix
+@@ -0,0 +1,51 @@
 +{
-+  lib,
-+  buildPythonPackage,
++  stdenv,
 +  fetchFromGitHub,
-+  setuptools,
-+
-+  pytestCheckHook,
-+  typing-extensions,
++  meson,
++  cmake,
++  ninja,
++  llvmPackages_12,
++  pkg-config,
++  vapoursynth,
++  libxml2,
++  lib,
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "jetpytools";
-+  version = "1.4.0";
-+  pyproject = true;
++stdenv.mkDerivation (finalAttrs: {
++  pname = "vapoursynth-akarin";
++  version = "0.95";
 +
 +  src = fetchFromGitHub {
-+    owner = "Jaded-Encoding-Thaumaturgy";
-+    repo = "jetpytools";
-+    tag = "v${version}";
-+    hash = "sha256-U/MtqQRFPYJPUr+f6VKlvjulSsiY2gHBuMg3IcbbEQE=";
++    owner = "AkarinVS";
++    repo = "vapoursynth-plugin";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-kHB6xra5RLLI4Rm822WvL8LLqTOqtGSnWzIMeJXam2s=";
 +  };
 +
-+  build-system = [ setuptools ];
++  # The meson build is configured to install the library aside vapoursynth
++  preConfigure = ''
++    substituteInPlace meson.build \
++      --replace-fail "vapoursynth_dep.get_pkgconfig_variable('libdir')" "get_option('libdir')"
++  '';
 +
-+  dependencies = [
-+    typing-extensions
++  nativeBuildInputs = [
++    meson
++    cmake
++    pkg-config
++    ninja
 +  ];
 +
-+  pythonImportsCheck = [ "jetpytools" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  buildInputs = [
++    llvmPackages_12.libllvm
++    vapoursynth
++    libxml2
 +  ];
 +
 +  meta = {
-+    description = "RgTools and related functions";
-+    homepage = "https://github.com/Jaded-Encoding-Thaumaturgy/vs-pyplugin";
-+    changelog = "https://github.com/Jaded-Encoding-Thaumaturgy/vs-pyplugin/releases";
-+    license = lib.licenses.mit;
++    description = "Enhanced LLVM-based std.Expr plugin for vapoursynth";
++    homepage = "https://github.com/AkarinVS/vapoursynth-plugin";
++    changelog = "https://github.com/AkarinVS/vapoursynth-plugin/releases";
++    platforms = lib.platforms.all;
++    license = lib.licenses.lgpl3;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index db966ff2b84e..dbf174272337 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7167,6 +7167,8 @@ self: super: with self; {
- 
-   jenkinsapi = callPackage ../development/python-modules/jenkinsapi { };
- 
-+  jetpytools = callPackage ../development/python-modules/jetpytools { };
-+
-   jfx-bridge = callPackage ../development/python-modules/jfx-bridge { };
- 
-   jh2 = callPackage ../development/python-modules/jh2 { };
++})
