@@ -1,27 +1,27 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] Qubes packages (Its alive!)
-Date: Wed, 11 Sep 2024 17:04:27 +0000
-Message-ID: <341215.rc1755181774@nixpkgs.nixlore.dev>
-In-Reply-To: <341215.patch.e77552104d57@nixpkgs.nixlore.dev>
-References: <341215@nixpkgs.nixlore.dev> <341215.patch.e77552104d57@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2024 17:05:37 +0000
+Message-ID: <341215.rc1755183159@nixpkgs.nixlore.dev>
+In-Reply-To: <341215.patch.e980e181b166@nixpkgs.nixlore.dev>
+References: <341215@nixpkgs.nixlore.dev> <341215.patch.e980e181b166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215#discussion_r1755181774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215#discussion_r1755183159
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qubes-core-qrexec/default.nix b/pkgs/development/python-modules/qubes-core-qrexec/default.nix
-> @@ -0,0 +1,140 @@
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -13199,6 +13199,17 @@ self: super: with self; {
 > [...]
-> +    gtk3
-> +  ];
 > +
-> +  # Should also be packaged as vm-only?
-> +  installTargets = [ "install-base" "install-dom0" "install-vm" ];
+> +  qubes-core-admin-client = callPackage ../development/python-modules/qubes-core-admin-client { };
 > +
-> +  postFixup = ''
-> +    mv $out/${python.sitePackages}/usr/bin $out/bin
+> +  qubes-core-qrexec = callPackage ../development/python-modules/qubes-core-qrexec { };
+> +
+> +  qubes-core-qubesdb = toPythonModule (pkgs.qubes-core-qubesdb.override {
+> +    inherit python;
+> +    withPython = true;
 
-This should be before `fixupPhase`.
+Might be better to make the main derivation have `withPython ? true,` and drop the override.
