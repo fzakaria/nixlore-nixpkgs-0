@@ -1,134 +1,127 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/33] python3Packages.xen: init
-Date: Wed, 11 Sep 2024 15:55:35 +0000
-Message-ID: <341215.patch.d72a9b787c42@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/33] qubes-linux-utils: init at 4.3.4
+Date: Wed, 11 Sep 2024 15:55:36 +0000
+Message-ID: <341215.patch.29c55629900b@nixpkgs.nixlore.dev>
 In-Reply-To: <341215@nixpkgs.nixlore.dev>
 References: <341215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215/commits/d72a9b787c425e0612475c8999e516888fcc21d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215/commits/29c55629900b91bb58b8c6092524b0ac34e9aba8
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/xen/generic/default.nix             | 10 ++++++----
- pkgs/applications/virtualization/xen/packages.nix      | 10 ++++++----
- pkgs/top-level/python-packages.nix                     |  9 +++++++++
- 3 files changed, 21 insertions(+), 8 deletions(-)
+ pkgs/by-name/qu/qubes-linux-utils/package.nix | 102 ++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/qu/qubes-linux-utils/package.nix
 
-diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
-index 250e5a41bfc1..5b19f13ec479 100644
---- a/pkgs/applications/virtualization/xen/generic/default.nix
-+++ b/pkgs/applications/virtualization/xen/generic/default.nix
-@@ -25,7 +25,7 @@ versionDefinition:
-   ncurses,
-   ocamlPackages,
-   perl,
--  python311Packages,
-+  python3,
-   systemdMinimal,
-   xz,
-   yajl,
-@@ -323,6 +323,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "doc" # The full Xen documentation in HTML format.
-     "dev" # Development headers.
-     "boot" # xen.gz kernel, policy file if Flask is enabled, xen.efi if EFI is enabled.
-+    # TODO: Python package to be in separate output/package.
-   ];
- 
-   # Main Xen source.
-@@ -345,10 +346,11 @@ stdenv.mkDerivation (finalAttrs: {
-       flex
-       pandoc
-       pkg-config
-+      python3.pkgs.setuptools
-     ]
-     ++ lib.lists.optionals withInternalQEMU [
-       ninja
--      python311Packages.sphinx
-+      python3.pkgs.sphinx
-     ];
-   buildInputs =
-     [
-@@ -362,7 +364,7 @@ stdenv.mkDerivation (finalAttrs: {
-       lzo
-       ncurses
-       perl
--      python311Packages.python
-+      python3
-       xz
-       yajl
-       zlib
-@@ -373,7 +375,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ocamlPackages.ocaml
- 
-       # Python Fixes
--      python311Packages.wrapPython
-+      python3.pkgs.wrapPython
-     ]
-     ++ lib.lists.optionals withInternalQEMU [
-       glib
-diff --git a/pkgs/applications/virtualization/xen/packages.nix b/pkgs/applications/virtualization/xen/packages.nix
-index 7402edc8bc70..a3e4447c8a86 100644
---- a/pkgs/applications/virtualization/xen/packages.nix
-+++ b/pkgs/applications/virtualization/xen/packages.nix
-@@ -1,4 +1,4 @@
--{ callPackage }:
-+{ python311, callPackage }:
- let
-   standard = {
-     meta = {
-@@ -24,10 +24,12 @@ let
-       '';
-     };
-   };
-+  # FIXME: Broken with python 3.12+ due to https://github.com/NixOS/nixpkgs/issues/253751
-+  python = python311;
- in
- # TODO: generalise this to automatically generate both Xen variants for each ./<version>/default.nix.
- rec {
--  xen_4_19 = callPackage ./4.19/default.nix { inherit (standard) meta; };
-+  xen_4_19 = callPackage ./4.19/default.nix { inherit (standard) meta; inherit python; };
-   xen_4_19-slim = xen_4_19.override {
-     withInternalQEMU = false;
-     withInternalSeaBIOS = false;
-@@ -36,7 +38,7 @@ rec {
-     inherit (slim) meta;
-   };
- 
--  xen_4_18 = callPackage ./4.18/default.nix { inherit (standard) meta; };
-+  xen_4_18 = callPackage ./4.18/default.nix { inherit (standard) meta; inherit python; };
-   xen_4_18-slim = xen_4_18.override {
-     withInternalQEMU = false;
-     withInternalSeaBIOS = false;
-@@ -45,7 +47,7 @@ rec {
-     inherit (slim) meta;
-   };
- 
--  xen_4_17 = callPackage ./4.17/default.nix { inherit (standard) meta; };
-+  xen_4_17 = callPackage ./4.17/default.nix { inherit (standard) meta; inherit python; };
-   xen_4_17-slim = xen_4_17.override {
-     withInternalQEMU = false;
-     withInternalSeaBIOS = false;
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 24c7a21956a2..2621d3bb1e7b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17543,6 +17543,15 @@ self: super: with self; {
- 
-   xattr = callPackage ../development/python-modules/xattr { };
- 
-+  # I don't think it is worth to have different versions of this library,
-+  # xen api promises to be good enough to believe that newer library will
-+  # work with older xen for some time.
-+  # It should at least be a separate output for python.
-+  # FIXME: Broken with python 3.12+ due to https://github.com/NixOS/nixpkgs/issues/253751
-+  xen = toPythonModule (pkgs.xen.override {
-+    python3 = python;
-+  });
+diff --git a/pkgs/by-name/qu/qubes-linux-utils/package.nix b/pkgs/by-name/qu/qubes-linux-utils/package.nix
+new file mode 100644
+index 000000000000..ab6fdd15a563
+--- /dev/null
++++ b/pkgs/by-name/qu/qubes-linux-utils/package.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  icu,
++  pkg-config,
++  qubes-vmm-xen,
++  patsh,
++  qubes-core-qubesdb,
++  kmod,
++  graphicsmagick,
 +
-   xbox-webapi = callPackage ../development/python-modules/xbox-webapi { };
- 
-   xboxapi = callPackage ../development/python-modules/xboxapi { };
++  withPython ? false,
++  python ? null,
++}:
++let
++  inherit (lib) optionalAttrs;
++
++  version = "4.3.4";
++  src = fetchFromGitHub {
++    owner = "QubesOS";
++    repo = "qubes-linux-utils";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-h1e+M7h3GUkQQKJWYAkhJ/kLPNc+LUIEp8THItmyers=";
++  };
++
++  imgconverter = python.pkgs.buildPythonPackage {
++    inherit src version;
++    pname = "qubes-linux-utils-imgconverter";
++
++    sourceRoot = "${src.name}/imgconverter";
++
++    nativeBuildInputs = [
++      pkg-config
++    ];
++
++    build-system = [
++      python.pkgs.setuptools
++    ];
++
++    propagatedBuildInputs = [
++      python.pkgs.pilkit
++      python.pkgs.numpy
++      python.pkgs.pycairo
++      graphicsmagick
++    ];
++
++    makeFlags = [ "DESTDIR=$(out)" "LIBDIR=/lib" "PYTHON_PREFIX_ARG=--prefix=." ];
++
++    pythonImportsCheck = ["qubesimgconverter"];
++  };
++in
++stdenv.mkDerivation {
++  inherit version src;
++  pname = "qubes-linux-utils";
++
++  # imgconverter is built in separate derivation
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail "\$(MAKE) -C imgconverter all" "" \
++      --replace-fail "\$(MAKE) -C imgconverter install" ""
++    substituteInPlace qmemman/*.service \
++      --replace-fail "ExecStart=/usr/sbin/meminfo-writer" "ExecStart=$out/bin/meminfo-writer"
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++    patsh
++  ];
++
++  buildInputs = [
++    icu.dev
++    qubes-vmm-xen.dev
++
++    qubes-core-qubesdb
++    kmod
++  ];
++
++  postInstall = ''
++    mv $out/usr/lib/systemd $out/lib/
++    rm -d $out/usr/{lib,}
++
++    substituteInPlace $out/lib/udev/rules.d/99-qubes-{usb,block}.rules \
++      --replace-fail '/usr/lib/qubes/' "$out/libexec/qubes/"
++
++    for hook in block-add-change block-remove usb-add-change usb-remove; do
++      substituteInPlace $out/libexec/qubes/udev-$hook \
++        --replace-quiet "/sbin/modprobe" "/bin/modprobe"
++      patsh -f $out/libexec/qubes/udev-$hook -s ${builtins.storeDir}
++    done
++  '';
++
++  makeFlags = [
++    "DESTDIR=$(out)" "LIBDIR=/lib" "SCRIPTSDIR=/libexec/qubes"
++    "SYSLIBDIR=/lib" "INCLUDEDIR=/include" "SBINDIR=/bin"
++    "CFLAGS=-DUSE_XENSTORE_H"
++  ];
++
++  passthru = optionalAttrs withPython {
++    inherit imgconverter;
++  };
++}
