@@ -1,93 +1,67 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/33] qubes-seabios: init at 4.2.0
-Date: Wed, 11 Sep 2024 15:55:42 +0000
-Message-ID: <341215.patch.8499a247169a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/33] qubes-vmm-linux-stubdom: init at 4.3.0-1
+Date: Wed, 11 Sep 2024 15:55:43 +0000
+Message-ID: <341215.patch.46f8f679f083@nixpkgs.nixlore.dev>
 In-Reply-To: <341215@nixpkgs.nixlore.dev>
 References: <341215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215/commits/8499a247169a696389b85a0a3ff8944bb9f2e45e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215/commits/46f8f679f08375b0d10ea4a43db2801a3ebb352f
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qu/qubes-seabios/package.nix | 68 +++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/qu/qubes-seabios/package.nix
+ .../qu/qubes-vmm-stubdom-linux/package.nix    | 29 +++++++++++++++++++
+ pkgs/by-name/qu/qubes-vmm-xen/package.nix     |  1 +
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/qu/qubes-vmm-stubdom-linux/package.nix
 
-diff --git a/pkgs/by-name/qu/qubes-seabios/package.nix b/pkgs/by-name/qu/qubes-seabios/package.nix
+diff --git a/pkgs/by-name/qu/qubes-vmm-stubdom-linux/package.nix b/pkgs/by-name/qu/qubes-vmm-stubdom-linux/package.nix
 new file mode 100644
-index 000000000000..56ee2c823285
+index 000000000000..889faab52a7b
 --- /dev/null
-+++ b/pkgs/by-name/qu/qubes-seabios/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  stdenv,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  python3,
-+  seabios,
-+}:
++++ b/pkgs/by-name/qu/qubes-vmm-stubdom-linux/package.nix
+@@ -0,0 +1,29 @@
++# Qubes standard stubdom is too hard to build using nix infrastructure.
++# In the future, it will be better to replace it with NixOS based stubdom, or maybe based on dockerTools build system?
++{fetchurl, stdenv, rpmextract}:
 +let
-+  inherit (lib) concatStringsSep map;
-+
-+  version = "4.2.0";
-+  src = fetchFromGitHub {
-+    owner = "QubesOS";
-+    repo = "qubes-seabios";
-+    rev = "refs/tags/R${version}";
-+    hash = "sha256-KEvdQ0VLJSnLRNuzMBWY0LFp9CN1EKq3K2v8Ud/vojc=";
++  version = "4.3.0-1";
++  stubdom = fetchurl {
++    url = "https://ftp.qubes-os.org/repo/yum/r4.3/current-testing/dom0/fc41/rpm/xen-hvm-stubdom-linux-${version}.fc41.x86_64.rpm";
++    hash = "sha256-iVMOuZmqgXIrlKFL+ftoBA3qntKjwB3dmz5KEfra26E=";
 +  };
-+  mkBios = {
-+    config,
-+    target ? "",
-+    outBin,
-+    name,
-+  }: stdenv.mkDerivation {
-+    inherit version;
-+    src = seabios.src;
-+    pname = "qubes-seabios-${name}";
-+
-+    nativeBuildInputs = [
-+      python3
-+    ];
-+    buildPhase = ''
-+      mkdir binaries
-+
-+      cp ${src}/${config} .config
-+      make oldnoconfig
-+      make V=1 ${target}
-+    '';
-+    installPhase = ''
-+      mkdir $out
-+      ls out
-+      cp out/${outBin} $out/${name}
-+    '';
++  stubdom-full = fetchurl {
++    url = "https://ftp.qubes-os.org/repo/yum/r4.3/current-testing/dom0/fc41/rpm/xen-hvm-stubdom-linux-full-${version}.fc41.x86_64.rpm";
++    hash = "sha256-wRHnc9dM5NEIHsiSEjQ1aasD73xdpKEq1IFbfjpn7ag=";
 +  };
-+  mkVgaBios = name: mkBios {config="config.vga-${name}"; outBin = "vgabios.bin"; name = "vgabios-${name}.bin"; target = "out/vgabios.bin";};
-+  # For me the build is breaking if trying to build all packages in the same derivation,
-+  # they are conflicting somehow. Building everything by itself, and then combining into a single dir.
-+  seabioses = concatStringsSep "," [
-+    (mkBios {config = "config.seabios-128k"; outBin = "bios.bin"; name = "bios.bin";})
-+    (mkBios {config = "config.seabios-256k"; outBin = "bios.bin"; name = "bios-256k.bin";})
-+    (mkBios {config = "config.csm"; outBin = "Csm16.bin"; name = "bios-csm.bin";})
-+    (mkBios {config = "config.coreboot"; outBin = "bios.bin.elf"; name = "bios-coreboot.bin";})
-+    (mkBios {config = "config.seabios-microvm"; outBin = "bios.bin"; name = "bios-microvm.bin";})
-+  ];
-+  # Probably we don't need all of those... Building for completeness.
-+  seavgabioses = concatStringsSep "," (map mkVgaBios ["bochs-display" "cirrus" "isavga" "qxl" "stdvga" "ramfb" "vmware" "virtio" "ati"]);
-+
 +in
-+stdenvNoCC.mkDerivation {
-+  name = "qubes-seabios";
-+  inherit version;
++stdenv.mkDerivation {
++  name = "qubes-vmm-stubdom-linux";
++  src = null;
 +  unpackPhase = "true";
++  buildPhase = "true";
++
++  nativeBuildInputs = [rpmextract];
++
 +  installPhase = ''
-+    mkdir -p $out/share/{seabios,seavgabios}
-+    cp {${seabioses}}/*.bin $out/share/seabios
-+    cp {${seavgabioses}}/*.bin $out/share/seavgabios
++    mkdir $out
++    rpmextract ${stubdom}
++    rpmextract ${stubdom-full}
++    mv usr/libexec $out/
 +  '';
 +}
+diff --git a/pkgs/by-name/qu/qubes-vmm-xen/package.nix b/pkgs/by-name/qu/qubes-vmm-xen/package.nix
+index b47d46a963b5..6f9d922444a7 100644
+--- a/pkgs/by-name/qu/qubes-vmm-xen/package.nix
++++ b/pkgs/by-name/qu/qubes-vmm-xen/package.nix
+@@ -6,6 +6,7 @@
+   xen,
+   python3,
+   qubes-seabios,
++  qubes-vmm-stubdom-linux,
+   ...
+ }@genericDefinition:
+ 
