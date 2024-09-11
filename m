@@ -1,59 +1,81 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/33] Qubes packages (Its alive!)
-Date: Wed, 11 Sep 2024 15:55:27 +0000
-Message-ID: <341215@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/33] qubes-core-vchan-xen: 4.1.4 -> 4.2.4
+Date: Wed, 11 Sep 2024 15:55:28 +0000
+Message-ID: <341215.patch.c781c8eeaab5@nixpkgs.nixlore.dev>
+In-Reply-To: <341215@nixpkgs.nixlore.dev>
+References: <341215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215/commits/c781c8eeaab54e50c2c58a76d5de6cc4255f7248
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-You can initialize qubes database files using `qubes-create` from `qubes-core-admin`, and then you need to install some virtual machines - this can be done by running qvm-backup on QubesOS system, and qvm-backup-restore in NixOS.
-
-After that, basic functionality will work.
-
-Be careful with netvms, as dom0 updates will not work with them. Some loosening up of qubes security needs to be implemented, at least having "qvm-dom0-network-via-netvm" script (Which was present in QubesOS before, and now needs to be written from scratch?) would be a good start.
-
-At this point, you're welcome for testing, but be aware that it is not finished yet.
-
-![image](https://github.com/user-attachments/assets/2e008447-36cb-447d-9f5c-8fa007195a47)
-
-Cc: @SigmaSquadron
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../qubes/qubes-core-vchan-xen/default.nix    | 41 ++++++++++---------
+ 1 file changed, 22 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341215
-base-commit: bac166f62ebd7f85de2369e2eba73d04cb978ecc
+diff --git a/pkgs/applications/qubes/qubes-core-vchan-xen/default.nix b/pkgs/applications/qubes/qubes-core-vchan-xen/default.nix
+index 7def14890300..54a6001c64ef 100644
+--- a/pkgs/applications/qubes/qubes-core-vchan-xen/default.nix
++++ b/pkgs/applications/qubes/qubes-core-vchan-xen/default.nix
+@@ -1,36 +1,39 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, xen
++, qubes-vmm-xen
+ }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "qubes-core-vchan-xen";
+-  version = "4.1.4";
+-
++let
++  version = "4.2.4";
+   src = fetchFromGitHub {
+     owner = "QubesOS";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256:02l1vs5c2jfw22gxvl2fb66m0d99n8ya1i7rphsb5cxsljvxary0";
++    repo = "qubes-core-vchan-xen";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-O7i5zK7S+d/O8oPMvm6szNR1Xq6qSBNE2+uFI/1mDEg=";
+   };
++in
++stdenv.mkDerivation {
++  inherit version src;
++  pname = "qubes-core-vchan-xen";
++
++  buildInputs = [ qubes-vmm-xen.dev ];
+ 
+-  buildInputs = [ xen ];
++  buildFlags = [ "all" ];
+ 
+-  buildPhase = ''
+-    make all PREFIX=/ LIBDIR="$out/lib" INCLUDEDIR="$out/include"
+-  '';
++  makeFlags = [
++    "DESTDIR=/"
++    "PREFIX=/"
++    "LIBDIR=$(out)/lib"
++    "INCLUDEDIR=$(out)/include"
++  ];
+ 
+-  installPhase = ''
+-    make install DESTDIR=$out PREFIX=/
+-  '';
++  # This flag needs to be enabled for Xen > 1.18.
++  env.CFLAGS = "-DHAVE_XC_DOMAIN_GETINFO_SINGLE";
+ 
+   meta = with lib; {
+     description = "Libraries required for the higher-level Qubes daemons and tools";
+     homepage = "https://qubes-os.org";
+     license = licenses.gpl2Plus;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ lach sigmasquadron ];
+     platforms = platforms.linux;
+-    broken = true;
+   };
+-
+ }
