@@ -1,140 +1,144 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/33] qubes-core-admin-linux: init at 4.3.2
-Date: Wed, 11 Sep 2024 15:55:48 +0000
-Message-ID: <341215.patch.8b53192d795e@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/33] qubes-core-agent-linux: init at 4.2.37
+Date: Wed, 11 Sep 2024 15:55:49 +0000
+Message-ID: <341215.patch.7062fb897047@nixpkgs.nixlore.dev>
 In-Reply-To: <341215@nixpkgs.nixlore.dev>
 References: <341215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215/commits/8b53192d795e8c899a3f234f270df2b29ec04d3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215/commits/7062fb89704720590f4465ca78002dd195572950
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../qu/qubes-core-admin-linux/package.nix     | 115 ++++++++++++++++++
- 1 file changed, 115 insertions(+)
- create mode 100644 pkgs/by-name/qu/qubes-core-admin-linux/package.nix
+ .../qu/qubes-core-agent-linux/package.nix     | 119 ++++++++++++++++++
+ 1 file changed, 119 insertions(+)
+ create mode 100644 pkgs/by-name/qu/qubes-core-agent-linux/package.nix
 
-diff --git a/pkgs/by-name/qu/qubes-core-admin-linux/package.nix b/pkgs/by-name/qu/qubes-core-admin-linux/package.nix
+diff --git a/pkgs/by-name/qu/qubes-core-agent-linux/package.nix b/pkgs/by-name/qu/qubes-core-agent-linux/package.nix
 new file mode 100644
-index 000000000000..42b1be0223bd
+index 000000000000..52c4acfb9dd0
 --- /dev/null
-+++ b/pkgs/by-name/qu/qubes-core-admin-linux/package.nix
-@@ -0,0 +1,115 @@
++++ b/pkgs/by-name/qu/qubes-core-agent-linux/package.nix
+@@ -0,0 +1,119 @@
 +{
 +  python3,
 +  fetchFromGitHub,
++  desktop-file-utils,
++  shared-mime-info,
 +  qubes-linux-utils,
 +  pandoc,
 +  bash,
 +  patsh,
-+}: let
-+  inherit
-+    (python3.pkgs)
-+    buildPythonApplication
-+    setuptools
-+    distutils
-+    wrapPython
-+    qubes-core-admin-client
-+    ;
-+
-+  version = "4.3.2";
++}:
++let
++  inherit (python3.pkgs) buildPythonApplication setuptools distutils qubes-core-qubesdb;
++  version = "4.2.37";
 +  src = fetchFromGitHub {
 +    owner = "QubesOS";
-+    repo = "qubes-core-admin-linux";
++    repo = "qubes-core-agent-linux";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-duaH+T8ZbP/c0r2YABF3Pv9DnxI3n9sTO6Py2obeETQ=";
++    hash = "sha256-BPIlym08pOer6IzdsJj2p5AChTSRsoIvjuMTaJSdvMs=";
 +  };
 +in
-+  # FIXME: qfile-dom0-agent tries to call kdialog by absolute path
-+  buildPythonApplication {
-+    inherit version src;
-+    pname = "qubes-core-admin-linux";
-+    format = "custom";
++buildPythonApplication {
++  inherit version src;
++  pname = "qubes-core-agent-linux";
++  format = "custom";
 +
-+    postPatch = ''
-+      substituteInPlace Makefile \
-+        --replace-fail "setup.py install" "setup.py install --prefix=."
-+    '';
++  nativeBuildInputs = [
++    desktop-file-utils
++    shared-mime-info
++    pandoc
++    setuptools
++    distutils
++    patsh
++  ];
 +
-+    nativeBuildInputs = [
-+      setuptools
-+      distutils
-+      wrapPython
-+      pandoc
-+      patsh
-+    ];
++  propagatedBuildInputs = [
++    qubes-linux-utils
++    qubes-core-qubesdb
++    bash
++  ];
 +
-+    buildInputs = [
-+      qubes-linux-utils
-+      bash
-+    ];
++  buildFlags = ["all"];
 +
-+    propagatedBuildInputs = [
-+      qubes-core-admin-client
-+    ];
++  dontUsePypaInstall = true;
++  # TODO: netvm wants everything, but most of those things need to be removed for NixOS.
++  # It might make sense to drop default Makefile and copy everything we need only.
++  installTargets = [
++    "install-systemd-dropins"
++    "install-systemd-networking-dropins"
++    "install-init"
++    "install-systemd"
++    "install-common"
++    "install-networking"
++    "install-netvm"
++  ];
 +
-+    buildPhase = ''
-+      make -C dom0-updates $makeFlags
-+      make -C file-copy-vm $makeFlags
-+      make -C doc manpages $makeFlags
-+      make all $makeFlags
-+    '';
++  outputs = ["out" "man"];
 +
-+    dontUsePypaInstall = true;
-+    installPhase = ''
-+      runHook preInstall
++  # Many things needs to be dropped from package, because they are heavily dependent on QubesOS infra.
++  postInstall = ''
++    mv $out/usr/bin $out/
++    mkdir -p $man
++    mv $out/usr/share $man/
 +
-+      make install $makeFlags
++    # NetworkManager doesn't accept such dropins on NixOS, they are rewritten
++    # in qubes-dom0 module instead. As for non-nixos nix users... Its complicated, TODO.
++    rm $out/usr/lib/NetworkManager/conf.d/{30-qubes.conf,31-randomize-mac.conf}
++    mv $out/usr/lib/tmpfiles.d $out/lib/
++    rm -d $out/usr/lib/{NetworkManager/{conf.d,},}
 +
-+      ### pm-utils
-+      mkdir -p $out/lib/pm-utils/sleep.d
-+      cp pm-utils/52qubes-pause-vms $out/lib/pm-utils/sleep.d/
-+      mkdir -p $out/lib/systemd/system
-+      cp pm-utils/qubes-suspend.service $out/lib/systemd/system/
++    rm -d $out/usr/
 +
-+      udevrulesdir=$out/etc/udev/rules.d
-+      install -d $udevrulesdir
-+      install -m 644 system-config/00-qubes-ignore-devices.rules $udevrulesdir
-+      install -m 644 system-config/12-qubes-ignore-lvm-devices.rules $udevrulesdir
-+      install -m 644 system-config/11-qubes-ignore-zvol-devices.rules $udevrulesdir
-+      install -m 644 system-config/99z-qubes-mark-ready.rules $udevrulesdir
-+      install -m 755 -D system-config/zvol_is_qubes_volume $out/lib/udev/zvol_is_qubes_volume
-+      # USBguard and PCIe device handling
-+      install -m 0755 -d -- "$out/etc/usbguard" "$out/etc/usbguard/rules.d"
-+      install -m 0644 -- system-config/qubes-usb-rules.conf "$out/etc/usbguard/rules.d/02-qubes.conf"
++    # Symlink to /lib/qubes/qubes-setup-dnat-to-ns, needs to be either recreated (because it is broken),
++    # or completely ignored (as it is now), as NixOS doesn't use dhclient, something else might call this hook.
++    # qubes-dnat-to-ns hook setups dns dnat in sys-net.
++    rm -rf $out/etc/dhclient.d
 +
-+      # file copy to VM
-+      mkdir -p $out/lib/qubes/
-+      install -m 755 file-copy-vm/qfile-dom0-agent $out/lib/qubes/
-+      install -m 755 file-copy-vm/qvm-copy-to-vm $out/bin/
-+      install -m 755 file-copy-vm/qvm-copy $out/bin/
-+      ln -s qvm-copy-to-vm $out/bin/qvm-move-to-vm
-+      ln -s qvm-copy $out/bin/qvm-move
++    # part of xen-domU setup
++    rm $out/etc/systemd/system/xendriverdomain.service
++    rm -d $out/etc/systemd/{system,}
 +
-+      runHook postInstall
-+    '';
-+    postInstall = ''
-+      wrapPythonProgramsIn $out/bin
++    rm $out/lib/modules-load.d/qubes-core.conf
++    rm -d $out/lib/modules-load.d
 +
-+      for i in $out/bin/{qvm-copy,qvm-copy-to-vm}; do
-+        substituteInPlace $i \
-+          --replace-fail "#!/bin/bash" "#!/usr/bin/env bash"
-+        patsh -f $i -s ${builtins.storeDir}
-+      done
-+      substituteInPlace $out/bin/qvm-copy-to-vm \
-+        --replace-fail "/usr/lib/qubes/" "$out/lib/qubes/"
++    patsh -f $out/etc/xen/scripts/vif-route-qubes -s ${builtins.storeDir}
++    patsh -f $out/etc/xen/scripts/vif-qubes-nat.sh -s ${builtins.storeDir}
 +
-+      substituteInPlace $out/etc/udev/rules.d/11-qubes-ignore-zvol-devices.rules \
-+        --replace-fail "/usr/lib/udev/" "$out/lib/udev/"
-+    '';
++    # Many of those needs to be remade for NixOS, I doubt they work, but it is not required for dom0
++    for name in bind-dirs.sh control-printer-icon.sh functions misc-post.sh misc-post-stop.sh mount-dirs.sh \
++      network-proxy-setup.sh network-proxy-stop.sh network-uplink-wait.sh qubes-early-vm-config.sh \
++      qubes-iptables qubes-random-seed.sh qubes-sysinit.sh resize-rootfs-if-needed.sh setup-rwdev.sh setup-rw.sh; do
++      patsh -f $out/lib/qubes/init/$name -s ${builtins.storeDir}
++      substituteInPlace $out/lib/qubes/init/$name \
++        --replace-quiet "/usr/lib/qubes" "$out/lib/qubes"
++    done
++    for name in network-manager-prepare-conf-dir qubes-fix-nm-conf.sh qubes-setup-dnat-to-ns show-hide-nm-applet.sh; do
++      patsh -f $out/lib/qubes/$name -s ${builtins.storeDir}
++      substituteInPlace $out/lib/qubes/$name \
++        --replace-quiet "/usr/lib/qubes" "$out/lib/qubes"
++    done
 +
-+    env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-result";
++    rm $out/lib/systemd/system-preset/75-qubes-vm.preset
++    rm -d $out/lib/systemd/system-preset
++    rm $out/lib/systemd/resolved.conf.d/30_resolved-no-mdns-or-llmnr.conf
++    rm -d $out/lib/systemd/resolved.conf.d
 +
-+    makeFlags = [
-+      "DESTDIR=$(out)"
-+      "BACKEND_VMM=xen"
-+    ];
-+  }
++    # Too many dropins which I don't use and have no ide how to make them work.
++    rm -rf $out/lib/systemd/user/{evolution-*,tracker-*}
++    rm -d $out/lib/systemd/user
++
++  '';
++
++  makeFlags = [
++    "DESTDIR=$(out)"
++    "LIBDIR=/lib"
++    "USER_DROPIN_DIR=/lib/systemd/user"
++    "PYTHON=${python3}/bin/python"
++    "PYTHON_PREFIX_ARG=--prefix=."
++  ];
++}
