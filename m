@@ -1,27 +1,28 @@
 From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] Qubes packages (Its alive!)
-Date: Sun, 15 Sep 2024 16:27:48 +0000
-Message-ID: <341215.rc1760118808@nixpkgs.nixlore.dev>
-In-Reply-To: <341215.rc1757237007@nixpkgs.nixlore.dev>
-References: <341215@nixpkgs.nixlore.dev> <341215.rc1757237007@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 16:28:54 +0000
+Message-ID: <341215.rc1760119344@nixpkgs.nixlore.dev>
+In-Reply-To: <341215.rc1755183581@nixpkgs.nixlore.dev>
+References: <341215@nixpkgs.nixlore.dev> <341215.rc1755183581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215#discussion_r1760118808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215#discussion_r1760119344
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qubes.nix b/nixos/modules/virtualisation/qubes.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/development/python-modules/qubes-core-qrexec/default.nix b/pkgs/development/python-modules/qubes-core-qrexec/default.nix
+> @@ -0,0 +1,140 @@
 > [...]
-> +    # Relevant for domU, dom0 uses qubes-db-dom0
-> +    systemd.services.qubes-db.enable = false;
 > +
-> +    environment.systemPackages = [
-> +      # FIXME: qrexec-policy-exec system path is hardcoded in qubes-core-qrexec.util
-> +      pythonPackages.qubes-core-qrexec
-> +      # FIXME: qubes-core-admin-client system path is hardcoded in qubes-core-admin
-> +      pythonPackages.qubes-core-admin-client
+> +  propagatedBuildInputs = [
+> +    pyinotify
+> +    pygobject3
+> +    gtk3
+> +  ];
+> +
+> +  # Should also be packaged as vm-only?
 
-Cycles are resolved
+I think current approach with passthru is okayish, as those packages are tightly bound.
+Proper splitting will require a qubes package set, which I want to avoid.
