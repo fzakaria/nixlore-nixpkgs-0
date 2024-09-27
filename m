@@ -1,13 +1,13 @@
-From: "marmarek" <marmarek@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] Qubes packages (Its alive!)
-Date: Fri, 27 Sep 2024 01:27:07 +0000
-Message-ID: <341215.rc1777902746@nixpkgs.nixlore.dev>
+Date: Fri, 27 Sep 2024 02:22:56 +0000
+Message-ID: <341215.rc1777931553@nixpkgs.nixlore.dev>
 In-Reply-To: <341215.rc1777858220@nixpkgs.nixlore.dev>
 References: <341215@nixpkgs.nixlore.dev> <341215.rc1777858220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215#discussion_r1777902746
-X-GitHub-Login: marmarek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215#discussion_r1777931553
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  #   uses /vm/uuid/memory field instead.
 > +  # FIXME: Permanent solution needed.
 
-> qubes expects adminvm to have name == dom0 with no ability to change it
-
-Right... I know it's stupid, but unfortunately it's hardcoded in too many places right now...
+qubesdb /name workaround works well for everything
