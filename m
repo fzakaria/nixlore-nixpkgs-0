@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] Qubes packages (Its alive!)
-Date: Fri, 27 Sep 2024 00:02:28 +0000
-Message-ID: <341215.rc1777861987@nixpkgs.nixlore.dev>
+Date: Fri, 27 Sep 2024 00:40:39 +0000
+Message-ID: <341215.rc1777881531@nixpkgs.nixlore.dev>
 In-Reply-To: <341215.rc1777858220@nixpkgs.nixlore.dev>
 References: <341215@nixpkgs.nixlore.dev> <341215.rc1777858220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215#discussion_r1777861987
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215#discussion_r1777881531
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  #   uses /vm/uuid/memory field instead.
 > +  # FIXME: Permanent solution needed.
 
-The Xen module is enabled [here](https://github.com/NixOS/nixpkgs/pull/341215/files#diff-9abfaa3b06166d20084f02a1d2bda37f9e492a2c7b017b72a37d017c0141171cR298), and that in turn enables the `xen-init-dom0` systemd service [here](https://github.com/NixOS/nixpkgs/blob/c6b2d0f9ade2f273e31b72c2acfef1cc1db752b6/nixos/modules/virtualisation/xen-dom0.nix#L832-L835).
+First problem is fixed even without domid key.
+I believe it was caused by hostname being not dom0, thus causing qubes-core-admin-client to misbehave, because it can't find domain according to hostname (qubes expects adminvm to have name == dom0 with no ability to change it, and if dom0 hostname is not dom0 - then it can't detect that current domain is dom0)
 
-Well, that's what should happen. In theory. It works with vanilla Xen.
+This was fixed by changing default dom0 hostname to dom0, and by setting qubesdb /name key to dom0 (Which is used as an alternative method of hostname detection) for the cases where you can't use dom0 as hostname.
