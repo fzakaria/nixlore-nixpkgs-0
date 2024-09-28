@@ -1,17 +1,17 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] Qubes packages (Its alive!)
-Date: Fri, 27 Sep 2024 02:23:46 +0000
-Message-ID: <341215.c2378280692@nixpkgs.nixlore.dev>
+Date: Sat, 28 Sep 2024 14:19:57 +0000
+Message-ID: <341215.c2380655886@nixpkgs.nixlore.dev>
 In-Reply-To: <341215@nixpkgs.nixlore.dev>
 References: <341215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215#issuecomment-2378280692
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215#issuecomment-2380655886
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This branch is a little bit outdated, I'm debugging issues occured after nixos rebase.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-For some reason, installation of StandaloneVM stopped working, qemu window appears, but it is always empty.
+https://discourse.nixos.org/t/nixos-xen-project-reviving-the-xen-project-hypervisor-on-nixpkgs/52768/7
