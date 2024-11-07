@@ -1,15 +1,22 @@
 From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] Qubes packages (Its alive!)
-Date: Thu, 07 Nov 2024 22:12:13 +0000
-Message-ID: <341215.c2463333523@nixpkgs.nixlore.dev>
-In-Reply-To: <341215@nixpkgs.nixlore.dev>
-References: <341215@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 22:12:34 +0000
+Message-ID: <341215.rc1833438761@nixpkgs.nixlore.dev>
+In-Reply-To: <341215.rc1779737975@nixpkgs.nixlore.dev>
+References: <341215@nixpkgs.nixlore.dev> <341215.rc1779737975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215#issuecomment-2463333523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341215#discussion_r1833438761
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-StandaloneVM seems to be fixed again, but I would expect that it might break again due to unknown reasons, I believe this might be fixed after unification of package versions between dom0 and stubdom, which will only happen in the future, as building our own stubdom is too complicated for now.
+> diff --git a/pkgs/development/python-modules/qubes-core-admin-client/0003-fix-do-not-crash-on-pool-with-no-volumes.patch b/pkgs/development/python-modules/qubes-core-admin-client/0003-fix-do-not-crash-on-pool-with-no-volumes.patch
+> @@ -0,0 +1,25 @@
+> +From 2448b386505af8540f21b0f81275f45776070f8c Mon Sep 17 00:00:00 2001
+> +From: Yaroslav Bolyukin <iam@lach.pw>
+> +Date: Sat, 14 Sep 2024 00:09:19 +0200
+> +Subject: [PATCH 3/3] fix: do not crash on pool with no volumes
+
+Merged upstream
