@@ -1,30 +1,47 @@
-From: "VincentRavera" <VincentRavera@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 26.11 Upgrade destroyed my system (GRUB error: symbol grub_memcpy not found)
-Date: Fri, 11 Dec 2026 08:02:05 +0000
-Message-ID: <597629.c7614054149@nixpkgs.nixlore.dev>
-In-Reply-To: <597629@nixpkgs.nixlore.dev>
-References: <597629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] netboxPlugins.netbox-kea: init at 2.0.0
+Date: Sat, 15 Mar 2025 14:28:39 +0000
+Message-ID: <390144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597629#issuecomment-7614054149
-X-GitHub-Login: VincentRavera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390144
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211080205.L5vqWTZjJmojjHG7Zo19LkP6N0fJpLKr3GuVX1Cbxv8@z>
 
-#
+https://github.com/devon-mar/netbox-kea
 
-> > Wonder what can cause this, and why it not a issue every body has.
-> 
-> Since [#507588](https://github.com/NixOS/nixpkgs/pull/507588) all user services with changed configuration get restarted including the desktop session. This is a fatal flaw. I don't understand why no one catched it in unstable or beta. They might just be used to having an unstable system. It needs to be fixed per desktor or window manager and we have like 40 and there is no coordinated effort to bring them to the same quality standard, so most don't work well. I have tested many desktops and created issues and some issues i created in 2017 are still open, ever security related ones.
-> 
-> [@VincentRavera](https://github.com/VincentRavera) which desktop do you use?
+## Things done
 
-I was using GNOME.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-(still I don't get how `restarting a systemd service (desktop)` and `/boot beeing borked so much that grub cannot launch` are linked but if we are the only 2 souls to have the issue i can live with that)
+---
 
-In my case I did not have any services failed during upgrade, just a borked /boot.
-Maybe we had 2 different issues with same consequence/fix ?
-(and i forgot to backup the failed boot for comparison, darn)
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390144
+base-commit: d010928ab02ae9123365071097e4b8f6e9d529b1
