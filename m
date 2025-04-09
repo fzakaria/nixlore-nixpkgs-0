@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] icinga2: cmake -DICINGA2_UNITY_BUILD=OFF
-Date: Fri, 04 Apr 2025 21:29:36 +0000
-Message-ID: <395772.c2779762494@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 08:08:07 +0000
+Message-ID: <395772.c2788721433@nixpkgs.nixlore.dev>
 In-Reply-To: <395772@nixpkgs.nixlore.dev>
 References: <395772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395772#issuecomment-2779762494
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395772#issuecomment-2788721433
+X-GitHub-Login: Al2Klimov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At what cost?
+It builds longer, that's all.
+
+Shouldn't be a (big) deal if you use the cache, nor if you build everything anyway.
