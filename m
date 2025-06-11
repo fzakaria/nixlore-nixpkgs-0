@@ -1,38 +1,43 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "BlueDrink9" <BlueDrink9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_ocis_5.0.9_=E2=86=92_7.0.1?=
-Date: Sat, 22 Feb 2025 19:51:08 +0000
-Message-ID: <384319@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_envision_2.0.1_=E2=86=92_3.1.1?=
+Date: Wed, 11 Jun 2025 00:07:52 +0000
+Message-ID: <415720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384319
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415720
+X-GitHub-Login: BlueDrink9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (25.05)
+- Unstable (25.11)
 
 ### Package name
 
-ocis
+envision
 
 ### Upstream version
 
-7.0.1
+3.1.1
 
 ### Nixpkgs version
 
-5.0.9
+2.0.1
 
 ### Changelog
 
-https://github.com/owncloud/ocis/releases/tag/v7.0.1
+https://gitlab.com/gabmus/envision/-/compare/2.0.1...3.1.1?from_project_id=46446166
+
+### Additional context
+
+_No response_
 
 ### Notify maintainers
 
-@xinyangli
+@Pandapip1 @Scrumplex @txkyel 
+
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
@@ -52,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/384319
+GitHub: https://github.com/NixOS/nixpkgs/issues/415720
