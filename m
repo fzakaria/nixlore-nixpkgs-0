@@ -1,45 +1,64 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flake-checker: 0.2.15 -> 0.2.16
-Date: Thu, 10 Dec 2026 22:27:03 +0000
-Message-ID: <600530.patch.6337d703cf5c@nixpkgs.nixlore.dev>
-In-Reply-To: <600530@nixpkgs.nixlore.dev>
-References: <600530@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_ledger-live-desktop_2.111.0_=E2=86=92_2.115.1_(?= =?utf-8?q?macOS_arm_and_amd)?=
+Date: Sat, 14 Jun 2025 18:48:30 +0000
+Message-ID: <416761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600530/commits/6337d703cf5cfbe227b6a16ac647d4334f86612c
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416761
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DeterminateSystems/flake-checker/compare/v0.2.15...v0.2.16
+### Nixpkgs version
 
-Changelog: https://github.com/DeterminateSystems/flake-checker/releases/tag/v0.2.16
+- Stable (25.05)
+
+### Package name
+
+ledger-live-desktop
+
+### Upstream version
+
+2.115.1
+
+### Nixpkgs version
+
+2.115.1
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+The current package is outdated, and only supports linux x86_64-linux, it would be nice to have it also with **macOS support for arm64** and maybe x86_64.
+
+### Notify maintainers
+
+@andresilva
+@thedavidmeister
+@nyanloutre
+@RaghavSood
+@th0rgal
+
 ---
- pkgs/by-name/fl/flake-checker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fl/flake-checker/package.nix b/pkgs/by-name/fl/flake-checker/package.nix
-index d4eb3195f39b..76bdc833ef76 100644
---- a/pkgs/by-name/fl/flake-checker/package.nix
-+++ b/pkgs/by-name/fl/flake-checker/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "flake-checker";
--  version = "0.2.15";
-+  version = "0.2.16";
- 
-   src = fetchFromGitHub {
-     owner = "DeterminateSystems";
-     repo = "flake-checker";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-J0RAJJdpKYgMeV8+aojCRKVkXWa4PzdaAJHLjZInB4E=";
-+    hash = "sha256-+yW/01TJnzyhj4YPtbvQ4Fz6cB7OFb32MzTA/CstuGM=";
-   };
- 
--  cargoHash = "sha256-8iHYK8Pf1P4TlfCkFVMeco/sldzAU40jLfod1qcucPg=";
-+  cargoHash = "sha256-gkRxnsgH7JHrPHcN++WmmEOdcqB/NyjUv5ZyBkAk+ZU=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/416761
