@@ -1,17 +1,16 @@
-From: "acuteaura" <acuteaura@users.noreply.github.com>
+From: "ppenguin" <ppenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: emulationstation-de
-Date: Sun, 22 Jun 2025 06:07:00 +0000
-Message-ID: <418681.c2993961618@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 10:39:23 +0000
+Message-ID: <418681.c3004295937@nixpkgs.nixlore.dev>
 In-Reply-To: <418681@nixpkgs.nixlore.dev>
 References: <418681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418681#issuecomment-2993961618
-X-GitHub-Login: acuteaura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418681#issuecomment-3004295937
+X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the response I got:
-
-> Replacing the FreeImage library is a massive undertaking and won't happen anytime soon. So unless they'll restore the dependency in NixOS it's probably best to just remove the ES-DE package.
+I'm also affected with a 3rd party binary that I use in an FHS env. This is probably going to affect many more (unstable) users in the next few days, who may be using any kind of binarily distributed apps with `steamrun` or custom (FHS) envs.
+Should we try to "fix" `freeimage` or move to `distrobox` for such cases?
