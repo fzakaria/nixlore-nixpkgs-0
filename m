@@ -1,15 +1,85 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "AlecMMiller" <AlecMMiller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Max-42 to maintainers-list and vscode
-Date: Wed, 02 Dec 2026 04:52:56 +0000
-Message-ID: <589559.merged.1796187176@nixpkgs.nixlore.dev>
-In-Reply-To: <589559@nixpkgs.nixlore.dev>
-References: <589559@nixpkgs.nixlore.dev>
+Subject: blender: executable pointed to by bpy.app.binary_path cannot access numpy/requests/etc
+Date: Sun, 29 Jun 2025 18:19:37 +0000
+Message-ID: <421080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589559
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421080
+X-GitHub-Login: AlecMMiller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62ca4bd0893d8c24990b9a651c548cf895bbb534.
+### Nixpkgs version
+
+- Unstable (25.11)
+
+### Describe the bug
+
+Blender exposes a variable in Python called bpy.app.binary_path which points to the path of the executable. Certain extensions use this to spawn new instances of Blender
+
+In NixOS, this gives a value of e.g. `/nix/store/kqjahdd60p3l8cg90b636dy0bgwpqcvw-blender-4.4.3/bin/.blender-wrapped`
+
+If you launch this executable, it uses a version of Blender/Python that does not have the various pythonPackages that are installed accessible  (e.g. requests/numpy/etc) meaning extensions that depend on them do not work in the spawned window
+
+### Steps to reproduce
+
+Launch Blender
+Go to the scripting window
+`print(bpy.app.binary_path)`
+Run the executable at the path given to launch a new Blender instance
+Go to the scripting window in the new Blender instance
+`import numpy`
+
+### Expected behaviour
+
+numpy should be successfully imported
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.34, NixOS, 25.11 (Xantusia), 25.11.20250621.4206c4c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"home-manager, nixos, nixpkgs"`
+ - nixpkgs: `/nix/store/si3k775n94ax09w3cjgc5hr2vjs84v7m-source`
+
+### Notify maintainers
+
+@amarshall  @veprbl
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/421080
