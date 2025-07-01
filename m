@@ -1,193 +1,84 @@
-From: "archer-65" <mario.liguori.056@gmail.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongoc_2: init at 2.6.0
-Date: Mon, 26 May 2025 19:46:13 +0000
-Message-ID: <411219.patch.b68154dfecec@nixpkgs.nixlore.dev>
-In-Reply-To: <411219@nixpkgs.nixlore.dev>
-References: <411219@nixpkgs.nixlore.dev>
+Subject: Build failure: libtensorflow
+Date: Tue, 01 Jul 2025 21:26:51 +0000
+Message-ID: <421617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219/commits/b68154dfececb2f4c2fa87d47340be547873b4e3
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421617
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongoc/2.nix       |  6 +++
- pkgs/by-name/mo/mongoc/generic.nix | 70 ++++++++++++++++++++++++++++++
- pkgs/by-name/mo/mongoc/package.nix | 62 ++------------------------
- pkgs/top-level/all-packages.nix    |  2 +
- 4 files changed, 82 insertions(+), 58 deletions(-)
- create mode 100644 pkgs/by-name/mo/mongoc/2.nix
- create mode 100644 pkgs/by-name/mo/mongoc/generic.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/mo/mongoc/2.nix b/pkgs/by-name/mo/mongoc/2.nix
-new file mode 100644
-index 000000000000..46a7d5cae6e5
---- /dev/null
-+++ b/pkgs/by-name/mo/mongoc/2.nix
-@@ -0,0 +1,6 @@
-+{ callPackage }:
-+
-+callPackage ./generic.nix {
-+  version = "2.6.0";
-+  hash = "sha256-FMDD4G+BJTI8Dt6WW48vMfsqgrlHg6+33HbXZur2Yr0=";
-+}
-diff --git a/pkgs/by-name/mo/mongoc/generic.nix b/pkgs/by-name/mo/mongoc/generic.nix
-new file mode 100644
-index 000000000000..f35e5e314d67
---- /dev/null
-+++ b/pkgs/by-name/mo/mongoc/generic.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  openssl,
-+  zlib,
-+  zstd,
-+  icu,
-+  cyrus_sasl,
-+  snappy,
-+  nix-update-script,
-+  version,
-+  hash,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "mongoc";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "mongodb";
-+    repo = "mongo-c-driver";
-+    tag = finalAttrs.version;
-+    inherit hash;
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+    zlib
-+    zstd
-+    icu
-+    cyrus_sasl
-+    snappy
-+  ];
-+
-+  cmakeFlags = [
-+    "-DBUILD_VERSION=${finalAttrs.version}"
-+    "-DENABLE_UNINSTALL=OFF"
-+    "-DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+  ];
-+
-+  # remove forbidden reference to $TMPDIR
-+  preFixup = ''
-+    rm -r src/{libmongoc,libbson}
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Official C client library for MongoDB";
-+    homepage = "http://mongoc.org";
-+    license = lib.licenses.asl20;
-+    mainProgram = "mongoc-stat";
-+    maintainers = with lib.maintainers; [ archer-65 ];
-+    platforms = lib.platforms.all;
-+  };
-+})
-diff --git a/pkgs/by-name/mo/mongoc/package.nix b/pkgs/by-name/mo/mongoc/package.nix
-index b5f1754a4a29..3113ec787565 100644
---- a/pkgs/by-name/mo/mongoc/package.nix
-+++ b/pkgs/by-name/mo/mongoc/package.nix
-@@ -1,60 +1,6 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  pkg-config,
--  openssl,
--  zlib,
--  zstd,
--  icu,
--  cyrus_sasl,
--  snappy,
--}:
-+{ callPackage }:
- 
--stdenv.mkDerivation (finalAttrs: {
--  pname = "mongoc";
-+callPackage ./generic.nix {
-   version = "1.30.9";
--
--  src = fetchFromGitHub {
--    owner = "mongodb";
--    repo = "mongo-c-driver";
--    tag = finalAttrs.version;
--    hash = "sha256-5msXPEt4a/Q/LDSowf2Eu2HD7ktrTrB9Adi/PtPIs5o=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--  ];
--
--  buildInputs = [
--    openssl
--    zlib
--    zstd
--    icu
--    cyrus_sasl
--    snappy
--  ];
--
--  cmakeFlags = [
--    "-DBUILD_VERSION=${finalAttrs.version}"
--    "-DENABLE_UNINSTALL=OFF"
--    "-DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF"
--    "-DCMAKE_INSTALL_LIBDIR=lib"
--  ];
--
--  # remove forbidden reference to $TMPDIR
--  preFixup = ''
--    rm -rf src/{libmongoc,libbson}
--  '';
--
--  meta = {
--    description = "Official C client library for MongoDB";
--    homepage = "http://mongoc.org";
--    license = lib.licenses.asl20;
--    mainProgram = "mongoc-stat";
--    maintainers = with lib.maintainers; [ archer-65 ];
--    platforms = lib.platforms.all;
--  };
--})
-+  hash = "sha256-5msXPEt4a/Q/LDSowf2Eu2HD7ktrTrB9Adi/PtPIs5o=";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed611ebcb855..f46a9723605e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6830,6 +6830,8 @@ with pkgs;
-   mariadb = mariadb_114;
-   mariadb-embedded = mariadb.override { withEmbedded = true; };
- 
-+  mongoc_2 = callPackage ../by-name/mo/mongoc/2.nix { };
-+
-   mongodb = hiPrio mongodb-7_0;
- 
-   mongodb-7_0 = callPackage ../servers/nosql/mongodb/7.0.nix {
+- Stable (25.05)
+
+### Steps to reproduce
+
+1. Build `libtensorflow` on `x86_64-linux`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/298612172
+
+### Relevant log output
+
+```console
+ERROR: /build/source/tensorflow/python/lib/core/BUILD:272:11: Compiling tensorflow/python/lib/core/ndarray_tensor.cc failed: (Exit 1): gcc failed: error executing command /nix/store/d0gyvazpdi34ylzh0v8qnbpbrhki8jgx-gcc-wrapper-12>
+tensorflow/python/lib/core/ndarray_tensor.cc: In function 'const char* tensorflow::{anonymous}::numpy_type_name(int)':
+tensorflow/python/lib/core/ndarray_tensor.cc:70:15: error: 'NPY_NTYPES' was not declared in this scope; did you mean 'NPY_TYPES'?
+   70 |     TYPE_CASE(NPY_NTYPES);
+      |               ^~~~~~~~~~
+tensorflow/python/lib/core/ndarray_tensor.cc:43:8: note: in definition of macro 'TYPE_CASE'
+   43 |   case s:            \
+      |        ^
+tensorflow/python/lib/core/ndarray_tensor.cc: In function 'tsl::Status tensorflow::{anonymous}::PyArrayDescr_to_TF_DataType(PyArray_Descr*, TF_DataType*)':
+tensorflow/python/lib/core/ndarray_tensor.cc:87:14: error: 'PyArray_Descr' has no member named 'fields'
+   87 |   if (descr->fields == nullptr) {
+      |              ^~~~~~
+tensorflow/python/lib/core/ndarray_tensor.cc:91:26: error: 'PyArray_Descr' has no member named 'fields'
+   91 |   if (PyDict_Next(descr->fields, &pos, &key, &value)) {
+      |                          ^~~~~~
+INFO: Elapsed time: 2240.881s, Critical Path: 298.51s
+INFO: 9417 processes: 1032 internal, 8385 local.
+FAILED: Build did NOT complete successfully
+FAILED: Build did NOT complete successfully
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+Nixpkgs 7284e2decc982b81a296ab35aa46e804baaa1cfe
+
+### Notify maintainers
+
+@abbradar as maintainer, @NixOS/cuda-maintainers as General CUDA Touchers as maintainer seems to be inactive
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/421617
