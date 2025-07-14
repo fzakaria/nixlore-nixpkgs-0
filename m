@@ -1,50 +1,62 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-rapidjson: 1.20 -> 1.21
-Date: Mon, 14 Jul 2025 18:42:16 +0000
-Message-ID: <425179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rapidjson: unstable-2024-04-09 -> 1.1.0-unstable-2025-02-05
+Date: Mon, 14 Jul 2025 18:42:17 +0000
+Message-ID: <425179.patch.c5e9cbbc8efc@nixpkgs.nixlore.dev>
+In-Reply-To: <425179@nixpkgs.nixlore.dev>
+References: <425179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425179/commits/c5e9cbbc8efcfb27ab494f9e8178b292c0f201ff
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-rapidjson/python-rapidjson/compare/refs/tags/v1.20...refs/tags/v1.21
-
-Changelog: https://github.com/python-rapidjson/python-rapidjson/blob/refs/tags/v1.21/CHANGES.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Diff: https://github.com/Tencent/rapidjson/compare/ab1842a2dae061284c0a62dca1cc6d5e7e37e346..24b5e7a8b27f42fa16b96fc70aade9106cf7102f
 ---
+ pkgs/by-name/ra/rapidjson/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425179
-base-commit: 967da9f51fad2b2952ca411c0c76659bf5432969
+diff --git a/pkgs/by-name/ra/rapidjson/package.nix b/pkgs/by-name/ra/rapidjson/package.nix
+index 887beaa63051..b2cea36a49f1 100644
+--- a/pkgs/by-name/ra/rapidjson/package.nix
++++ b/pkgs/by-name/ra/rapidjson/package.nix
+@@ -6,12 +6,13 @@
+   doxygen,
+   graphviz,
+   gtest,
++  unstableGitUpdater,
+   valgrind,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rapidjson";
+-  version = "unstable-2024-04-09";
++  version = "1.1.0-unstable-2025-02-05";
+ 
+   outputs = [
+     "out"
+@@ -21,8 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "Tencent";
+     repo = "rapidjson";
+-    rev = "ab1842a2dae061284c0a62dca1cc6d5e7e37e346";
+-    hash = "sha256-kAGVJfDHEUV2qNR1LpnWq3XKBJy4hD3Swh6LX5shJpM=";
++    rev = "24b5e7a8b27f42fa16b96fc70aade9106cf7102f";
++    hash = "sha256-oHHLYRDMb7Y/k0CwsdsxPC5lglr2IChQi0AiOMiFn78=";
+   };
+ 
+   patches = [
+@@ -74,6 +75,12 @@ stdenv.mkDerivation (finalAttrs: {
+     valgrind
+   ];
+ 
++  passthru = {
++    updateScript = unstableGitUpdater {
++      tagPrefix = "v";
++    };
++  };
++
+   meta = {
+     description = "Fast JSON parser/generator for C++ with both SAX/DOM style API";
+     homepage = "http://rapidjson.org/";
