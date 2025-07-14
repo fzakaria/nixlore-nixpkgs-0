@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprpanel: 0-unstable-2025-07-03 -> 0-unstable-2025-07-12
-Date: Mon, 14 Jul 2025 17:14:58 +0000
-Message-ID: <425146.patch.73569c877199@nixpkgs.nixlore.dev>
-In-Reply-To: <425146@nixpkgs.nixlore.dev>
-References: <425146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Kernel updates for 2025-07-14
+Date: Mon, 14 Jul 2025 17:18:55 +0000
+Message-ID: <425140.merged.1752513535@nixpkgs.nixlore.dev>
+In-Reply-To: <425140@nixpkgs.nixlore.dev>
+References: <425140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425146/commits/73569c877199370db27670474f75d7666b767f69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425140
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprpanel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/hy/hyprpanel/package.nix b/pkgs/by-name/hy/hyprpanel/package.nix
-index bc6ef56220e1..f6953012d783 100644
---- a/pkgs/by-name/hy/hyprpanel/package.nix
-+++ b/pkgs/by-name/hy/hyprpanel/package.nix
-@@ -37,7 +37,7 @@
- }:
- ags.bundle {
-   pname = "hyprpanel";
--  version = "0-unstable-2025-07-03";
-+  version = "0-unstable-2025-07-12";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -45,8 +45,8 @@ ags.bundle {
-   src = fetchFromGitHub {
-     owner = "Jas-SinghFSU";
-     repo = "HyprPanel";
--    rev = "343c9857bd7f1d302d591e8d5f3f9952dc84775b";
--    hash = "sha256-MGJmxnjlERXJLDywrSHYSgpt7fhh3/HOHQboRrxDW64=";
-+    rev = "59b57fca0634c98f23227ea948f87df7814e72f6";
-+    hash = "sha256-cl1NEWTUsNxBmLjyvz+GDP4Hy7riaOszSGpfplHA7Y4=";
-   };
- 
-   # keep in sync with https://github.com/Jas-SinghFSU/HyprPanel/blob/master/flake.nix#L42
+Merged into master as d054496656771c1cb552ae0ea12233412bd6b6c2.
