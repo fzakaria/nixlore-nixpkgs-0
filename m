@@ -1,27 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xf86videoxgi: remove
-Date: Mon, 14 Jul 2025 12:32:49 +0000
-Message-ID: <425082.c3069320256@nixpkgs.nixlore.dev>
-In-Reply-To: <425082@nixpkgs.nixlore.dev>
-References: <425082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] perlPackages.FileShareDir: Fix cross-compilation
+Date: Mon, 14 Jul 2025 12:35:59 +0000
+Message-ID: <425083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425082#issuecomment-3069320256
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425083
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-25.05`, triggered by a label in #424097.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 425082`
-Commit: `1300fe4d2a460bd01eb8019ba49515bf23903309`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
+GitHub: https://github.com/NixOS/nixpkgs/pull/425083
+base-commit: 8fa542639907baafc043aced3d29fe7ed2908713
