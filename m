@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] synapse-admin-etkecc: 0.11.1-etke44 -> 0.11.1-etke45
-Date: Mon, 14 Jul 2025 18:55:54 +0000
-Message-ID: <425173.merged.1752519354@nixpkgs.nixlore.dev>
-In-Reply-To: <425173@nixpkgs.nixlore.dev>
-References: <425173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homepage-dashboard: fix enableLocalIcons = true build
+Date: Mon, 14 Jul 2025 19:01:12 +0000
+Message-ID: <425070.c3070644866@nixpkgs.nixlore.dev>
+In-Reply-To: <425070@nixpkgs.nixlore.dev>
+References: <425070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425173
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425070#issuecomment-3070644866
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 374a4b777a05070416db0e6af344976f521062f4.
+> I noticed that my PR changed the directory structure of the icons (now getting a "png" or "svg" subdirectory that wasn't there before), so mark as draft for now.
+
+Fixed now, sorry for the noise.
