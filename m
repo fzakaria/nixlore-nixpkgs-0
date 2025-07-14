@@ -1,20 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] synapse-admin-etkecc: 0.11.1-etke44 -> 0.11.1-etke45
-Date: Mon, 14 Jul 2025 18:28:18 +0000
-Message-ID: <425173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] synapse-admin-etkecc: 0.11.1-etke44 -> 0.11.1-etke45
+Date: Mon, 14 Jul 2025 18:28:19 +0000
+Message-ID: <425173.patch.70091390e6a5@nixpkgs.nixlore.dev>
+In-Reply-To: <425173@nixpkgs.nixlore.dev>
+References: <425173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425173/commits/70091390e6a59138b928b8589e2c68eb770a16da
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #424947.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/etkecc/synapse-admin/releases/tag/v0.11.1-etke45
+Diff: https://github.com/etkecc/synapse-admin/compare/v0.11.1-etke44...v0.11.1-etke45
+(cherry picked from commit a26a3a4dad9a64d38302faf5a735b79eab0daac1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/425173
-base-commit: 3be6439b7ab43f222471f738ae798b2eedcc8d0c
+ pkgs/by-name/sy/synapse-admin-etkecc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
+index f9b32eb054cb..4bb6743d2470 100644
+--- a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
++++ b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
+@@ -17,18 +17,18 @@ assert lib.asserts.assertMsg (
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "synapse-admin-etkecc";
+-  version = "0.11.1-etke44";
++  version = "0.11.1-etke45";
+ 
+   src = fetchFromGitHub {
+     owner = "etkecc";
+     repo = "synapse-admin";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8IL81rMohPNss0ZTKgyxvx4FNcgFtDoJGZ6uyM/nJgg=";
++    hash = "sha256-LlwNVlgZl5O9paEGem68FbzAPOfXlLTxZ865vR7qPR8=";
+   };
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = finalAttrs.src + "/yarn.lock";
+-    hash = "sha256-6TVVYitLtpNjyMOUXaMYlhOskSZCb/eWW91S69RTeFo=";
++    hash = "sha256-7eSQQdcJkBIbG/0cj0uh02Day+4ph6LMQGIaMPqjpdk=";
+   };
+ 
+   nativeBuildInputs = [
