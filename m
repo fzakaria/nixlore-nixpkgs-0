@@ -1,112 +1,97 @@
-From: "Yethal" <26117918+Yethal@users.noreply.github.com>
+From: "Fjorge0" <Fjorge0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtualisation/oci-containers: fix podman systemd service name
-Date: Mon, 14 Jul 2025 18:22:24 +0000
-Message-ID: <425170.patch.68710f4064b6@nixpkgs.nixlore.dev>
-In-Reply-To: <425170@nixpkgs.nixlore.dev>
-References: <425170@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild-ng: rebuild fails when flake modules include path from local non-flake input
+Date: Mon, 14 Jul 2025 18:22:28 +0000
+Message-ID: <425171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425170/commits/68710f4064b6437e25121538cea6c7f221536d25
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425171
+X-GitHub-Login: Fjorge0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/oci-containers.nix | 14 +++++++-------
- nixos/tests/oci-containers.nix                  | 12 +++++++++---
- 2 files changed, 16 insertions(+), 10 deletions(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-index 09c5a382c7d2..be1ab80b7390 100644
---- a/nixos/modules/virtualisation/oci-containers.nix
-+++ b/nixos/modules/virtualisation/oci-containers.nix
-@@ -185,11 +185,9 @@ let
-             Refer to the
-             [Docker engine documentation](https://docs.docker.com/engine/network/#published-ports) for full details.
-           '';
--          example = literalExpression ''
--            [
--              "127.0.0.1:8080:9000"
--            ]
--          '';
-+          example = [
-+            "127.0.0.1:8080:9000"
-+          ];
-         };
- 
-         user = mkOption {
-@@ -387,7 +385,9 @@ let
-   mkService =
-     name: container:
-     let
--      dependsOn = map (x: "${cfg.backend}-${x}.service") container.dependsOn;
-+      dependsOn = lib.attrsets.mapAttrsToList (k: v: "${v.serviceName}.service") (
-+        lib.attrsets.getAttrs container.dependsOn cfg.containers
-+      );
-       escapedName = escapeShellArg name;
-       preStartScript = pkgs.writeShellApplication {
-         name = "pre-start";
-@@ -539,7 +539,7 @@ let
-         Restart = "always";
-       }
-       // optionalAttrs (cfg.backend == "podman") {
--        Environment = "PODMAN_SYSTEMD_UNIT=podman-${name}.service";
-+        Environment = "PODMAN_SYSTEMD_UNIT=%n";
-         Type = "notify";
-         NotifyAccess = "all";
-         Delegate = mkIf (container.podman.sdnotify == "healthy") true;
-diff --git a/nixos/tests/oci-containers.nix b/nixos/tests/oci-containers.nix
-index a22bd9c6b431..d50a8c44aaa4 100644
---- a/nixos/tests/oci-containers.nix
-+++ b/nixos/tests/oci-containers.nix
-@@ -9,6 +9,8 @@ let
- 
-   inherit (import ../lib/testing-python.nix { inherit system pkgs; }) makeTest;
- 
-+  serviceName = "nginxtest"; # different on purpose to verify proper systemd unit generation
-+
-   mkOCITest =
-     backend:
-     makeTest {
-@@ -23,6 +25,7 @@ let
-             virtualisation.oci-containers = {
-               inherit backend;
-               containers.nginx = {
-+                inherit serviceName;
-                 image = "nginx-container";
-                 imageStream = pkgs.dockerTools.examples.nginxStream;
-                 ports = [ "8181:80" ];
-@@ -39,7 +42,7 @@ let
- 
-             # Stop systemd from killing remaining processes if ExecStop script
-             # doesn't work, so that proper stopping can be tested.
--            systemd.services."${backend}-nginx".serviceConfig.KillSignal = "SIGCONT";
-+            systemd.services.${serviceName}.serviceConfig.KillSignal = "SIGCONT";
-           };
-       };
- 
-@@ -47,11 +50,11 @@ let
-         import json
- 
-         start_all()
--        ${backend}.wait_for_unit("${backend}-nginx.service")
-+        ${backend}.wait_for_unit("${serviceName}.service")
-         ${backend}.wait_for_open_port(8181)
-         ${backend}.wait_until_succeeds("curl -f http://localhost:8181 | grep Hello")
-         output = json.loads(${backend}.succeed("${backend} inspect nginx --format json").strip())[0]
--        ${backend}.succeed("systemctl stop ${backend}-nginx.service", timeout=10)
-+        ${backend}.succeed("systemctl stop ${serviceName}.service", timeout=10)
-         assert output['HostConfig']['CapAdd'] == ["CAP_AUDIT_READ"]
-         assert output['HostConfig']['CapDrop'] == ${
-           if backend == "docker" then "[\"CAP_AUDIT_WRITE\"]" else "[]"
-@@ -60,6 +63,9 @@ let
-         assert output['HostConfig']['Devices'] == [{'PathOnHost': '/dev/random', 'PathInContainer': '/dev/random', 'CgroupPermissions': '${
-           if backend == "docker" then "rwm" else ""
-         }'}]
-+      ''
-+      + lib.strings.optionalString (backend == "podman") ''
-+        assert output['Config']['Labels']['PODMAN_SYSTEMD_UNIT'] == '${serviceName}.service'
-       '';
-     };
- 
+- Stable (25.05)
+
+### Describe the bug
+
+I have a directory inside `/etc/nixos` with additional `.nix` configuration files which I include as an input to `flake.nix`:
+```nix
+inputs = {
+  configs = {
+    url = "path:config";
+    flake = false;
+  };
+  ...
+};
+```
+In my outputs, I put some of those files in my `modules` array:
+```nix
+outputs = { self, ... } @ inputs: let inherit (self) outputs; in {
+  nixosConfigurations.<hostname> = nixpkgs.lib.nixosSystem {
+    ...
+    modules = [
+      ...
+      # power management
+      "${inputs.configs}/nix/power.nix"
+    ];
+  };
+};
+```
+When building with the rewrite, I get the error
+```
+error: path '/nix/store/liyan1l68ikxbjb1xfxdq8hllf2zhsd0-source/nix/power.nix' does not exist
+```
+and inspecting the store path, it's my `/etc/nixos` instead of `/etc/nixos/config`.
+If I edit the path in the `modules` array to `${inputs.configs}/config/nix/power.nix`, I get a similar error
+```
+error: path '/nix/store/2ngfpqbdcj4drr776ia3m1wyr2p8x305-source/config/nix/power.nix' does not exist
+```
+except inspecting this path, it's the expected `/etc/nixos/config`.
+
+### Steps to reproduce
+
+1. Make a NixOS configuration with `flake.nix`
+2. Create `configs/nix/` in the root of the NixOS configuration
+3. Add some `.nix` configuration file to the `configs/nix/`
+4. Replicate the config snippets in the description section
+5. Enable rebuild-ng with `system.rebuild.enableNg = true;`
+6. Run `nixos-rebuild switch --upgrade`
+
+### Expected behaviour
+
+The build completes successfully using the original `nixos-rebuild`. I expect the rewrite to work the same, and I haven't been able to find anything saying otherwise for this issue.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.2-zen1, NixOS, 25.05 (Warbler), 25.05.20250713.650e572`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/zxsyclzkhw7csmjb59h245nvmlp7gk1k-source`
+
+### Notify maintainers
+@thiagokokada
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/425171
