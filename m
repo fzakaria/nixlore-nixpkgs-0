@@ -1,70 +1,26 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_redka:_0.5.3_=E2=86=92_0.6.0?=
-Date: Mon, 14 Jul 2025 17:59:57 +0000
-Message-ID: <425162.patch.69cc24741fdb@nixpkgs.nixlore.dev>
-In-Reply-To: <425162@nixpkgs.nixlore.dev>
-References: <425162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.rocks-dev-nvim: skip tests for lua>=5.2
+Date: Mon, 14 Jul 2025 17:59:58 +0000
+Message-ID: <425126.rc2205504756@nixpkgs.nixlore.dev>
+In-Reply-To: <425126.rc2205406231@nixpkgs.nixlore.dev>
+References: <425126@nixpkgs.nixlore.dev> <425126.rc2205406231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425162/commits/69cc24741fdb731d2e400f70caef18e25d401335
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425126#discussion_r2205504756
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/redka/package.nix | 25 ++++++++++++-------------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -966,7 +966,8 @@ in
+>  
+>    rocks-dev-nvim = prev.rocks-dev-nvim.overrideAttrs (oa: {
+>  
+> -    doCheck = true;
+> +    # E5113: Error while calling lua chunk [...] pl.path requires LuaFileSystem
+> +    doCheck = luaOlder "5.2";
 
-diff --git a/pkgs/by-name/re/redka/package.nix b/pkgs/by-name/re/redka/package.nix
-index 339353d9470f..6aab01702841 100644
---- a/pkgs/by-name/re/redka/package.nix
-+++ b/pkgs/by-name/re/redka/package.nix
-@@ -4,35 +4,34 @@
-   fetchFromGitHub,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "redka";
--  version = "0.5.3";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "nalgeon";
-     repo = "redka";
--    rev = "v${version}";
--    hash = "sha256-CCTPhcarLFs2wyhu7OqifunVSil2QU61JViY3uTjVg8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8p1riY5tCLhNWbXGmMEolqVVyjeKmc0WSaTI7lLZhJk=";
-   };
- 
--  vendorHash = "sha256-aX0X6TWVEouo884LunCt+UzLyvDHgmvuxdV0wh0r7Ro=";
-+  vendorHash = "sha256-vtCUDRBVbG7xocE7yUDktUSzEEc5af75R7rmcabu/sQ=";
- 
-   subPackages = [
-     "cmd/redka"
--    "cmd/cli"
-   ];
- 
--  ldflags = [ "-X main.version=v${version}" ];
--
--  postInstall = ''
--    mv $out/bin/{cli,redka-cli}
--  '';
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=v${finalAttrs.version}"
-+  ];
- 
-   meta = {
-     description = "Redis re-implemented with SQLite";
-     homepage = "https://github.com/nalgeon/redka";
--    changelog = "https://github.com/nalgeon/redka/releases/tag/${src.rev}";
-+    changelog = "https://github.com/nalgeon/redka/releases/tag/${finalAttrs.src.tag}";
-     maintainers = with lib.maintainers; [ sikmir ];
-     license = lib.licenses.bsd3;
-   };
--}
-+})
+This explains the issue: https://github.com/nvim-neorocks/lux/issues/715#issuecomment-2895873648
+
+TL;DR: it's because the tests use Neovim as the Lua interpreter and busted tries to `require` a Lua module written in C that was compiled against an incompatible Lua version.
