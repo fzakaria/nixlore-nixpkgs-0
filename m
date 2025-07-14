@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.urwid-satext: init at 0.8.0-unstable-2023-04-08
-Date: Mon, 14 Jul 2025 22:38:06 +0000
-Message-ID: <425175.merged.1752532686@nixpkgs.nixlore.dev>
-In-Reply-To: <425175@nixpkgs.nixlore.dev>
-References: <425175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] protonplus: 0.4.30 -> 0.4.32
+Date: Mon, 14 Jul 2025 22:38:49 +0000
+Message-ID: <425226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425175
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425226
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 610989d3899984926369b07429dec285f8b02b32.
+Bot-based backport to `release-25.05`, triggered by a label in #413784.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425226
+base-commit: 829f16a220eb74dac41a9adebc33a74170601839
