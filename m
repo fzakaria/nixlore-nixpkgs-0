@@ -1,43 +1,27 @@
-From: "PandapipBot" <PandapipBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-mail: 0.12.4 -> 0.12.5
-Date: Mon, 14 Jul 2025 14:16:42 +0000
-Message-ID: <425110.patch.6f2255ec3de7@nixpkgs.nixlore.dev>
-In-Reply-To: <425110@nixpkgs.nixlore.dev>
-References: <425110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.docutils: Fix upstream URL (repo.or.cz -> sourceforge)
+Date: Mon, 14 Jul 2025 14:21:20 +0000
+Message-ID: <425098.rc2205072186@nixpkgs.nixlore.dev>
+In-Reply-To: <425098.patch.ddc45de27bf5@nixpkgs.nixlore.dev>
+References: <425098@nixpkgs.nixlore.dev> <425098.patch.ddc45de27bf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425110/commits/6f2255ec3de7558576b3d1655d7f60a718fcf543
-X-GitHub-Login: PandapipBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425098#discussion_r2205072186
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart-mail/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
+> @@ -17,12 +17,9 @@ let
+> [...]
+>  
+> -    disabled = pythonOlder "3.7";
+> -
+> -    src = fetchFromRepoOrCz {
+> -      repo = "docutils";
+> -      rev = "docutils-${version}";
+> -      hash = "sha256-Q+9yW+BYUEvPYV504368JsAoKKoaTZTeKh4tVeiNv5Y=";
+> +    src = fetchurl {
 
-diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-index 472a7824561a..260c45a71bfc 100644
---- a/pkgs/by-name/st/stalwart-mail/package.nix
-+++ b/pkgs/by-name/st/stalwart-mail/package.nix
-@@ -20,17 +20,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stalwart-mail" + (lib.optionalString stalwartEnterprise "-enterprise");
--  version = "0.12.4";
-+  version = "0.12.5";
- 
-   src = fetchFromGitHub {
-     owner = "stalwartlabs";
-     repo = "stalwart";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MUbWGBbb8+b5cp+M5w27A/cHHkMcoEtkN13++FyBvbM=";
-+    hash = "sha256-+CdV9gRWx732cMZS+hrPMbBb4IDx6K6HjXP3lxj4N3E=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-G1c7hh0nScc4Cx7A1UUXv6slA6pP0fC6h00zR71BJIo=";
-+  cargoHash = "sha256-62aPJdqiw7+9ilmULCPuGtfzembxKYwuZyGrgQX3xCE=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Is this in conformance with the Note above?
