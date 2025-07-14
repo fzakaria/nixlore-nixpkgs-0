@@ -1,87 +1,50 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] inspircd: 4.7.0 -> 4.8.0
-Date: Mon, 14 Jul 2025 13:27:46 +0000
-Message-ID: <425097.patch.f4fed4535cc0@nixpkgs.nixlore.dev>
-In-Reply-To: <425097@nixpkgs.nixlore.dev>
-References: <425097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.docutils: Fix upstream URL (repo.or.cz -> sourceforge)
+Date: Mon, 14 Jul 2025 13:33:28 +0000
+Message-ID: <425098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425097/commits/f4fed4535cc0785c7428a6d93cfe73b9a4fbecaf
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425098
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.inspircd.org/4/change-log/#inspircd-480
+Commits:
+- `python3Packages.docutils`: Fix upstream URL (repo.or.cz -> sourceforge)
+- `python3Packages.docutils`: Various minor updates/modernization
 
-- The build system now allows using the system provided versions of
-  utf8cpp and http-parser which is great for us.
+## Things done
 
-- Pass --disable-ownership which means we will no longer have to know
-  the user to which will run inspircd at build time (we didn't know that
-  before, so we had to pass --uid 0 and --gid 0 (which always exist),
-  but having .service files which hardcode User=root isn't great even
-  though the user could configure inspircd to use setuid(2)).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/by-name/in/inspircd/package.nix | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/in/inspircd/package.nix b/pkgs/by-name/in/inspircd/package.nix
-index add41960449f..38c995ee32a4 100644
---- a/pkgs/by-name/in/inspircd/package.nix
-+++ b/pkgs/by-name/in/inspircd/package.nix
-@@ -70,6 +70,8 @@ in
-   nixosTests,
-   perl,
-   pkg-config,
-+  http-parser,
-+  utf8cpp,
-   libargon2,
-   openldap,
-   libpq,
-@@ -148,13 +150,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "inspircd";
--  version = "4.7.0";
-+  version = "4.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "inspircd";
-     repo = "inspircd";
-     rev = "v${version}";
--    sha256 = "sha256-/LiniV5moKGX7K6Hfzq1mxEBZ+sqnScQxT0AApiBPaA=";
-+    sha256 = "sha256-fMfsNbkp9M8KiuhwOEFmPjowZ4JLP4IpX6LRO9aLHzY=";
-   };
- 
-   outputs = [
-@@ -172,7 +174,18 @@ stdenv.mkDerivation rec {
-   ++ lib.optionals (lib.elem "pgsql" extraModules) [
-     libpq.pg_config
-   ];
--  buildInputs = extraInputs;
-+
-+  # Disable use of the vendored versions of these libraries
-+  env = {
-+    SYSTEM_HTTP_PARSER = "1";
-+    SYSTEM_UTFCPP = "1";
-+  };
-+
-+  buildInputs = [
-+    http-parser
-+    utf8cpp
-+  ]
-+  ++ extraInputs;
- 
-   configurePhase = ''
-     runHook preConfigure
-@@ -189,8 +202,7 @@ stdenv.mkDerivation rec {
-     ./configure \
-       --disable-auto-extras \
-       --distribution-label nixpkgs${version} \
--      --uid 0 \
--      --gid 0 \
-+      --disable-ownership \
-       --binary-dir  ${placeholder "bin"}/bin \
-       --config-dir  /etc/inspircd \
-       --data-dir    ${placeholder "lib"}/lib/inspircd \
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425098
+base-commit: 1cc7fb8f579819f710504a8f5f6d1732f68d8409
