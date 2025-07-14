@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AdrienLemaire" <AdrienLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kew: 3.3.3 -> 3.4.0
-Date: Mon, 14 Jul 2025 14:26:59 +0000
-Message-ID: <425113.patch.7711b3132961@nixpkgs.nixlore.dev>
-In-Reply-To: <425113@nixpkgs.nixlore.dev>
-References: <425113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] n8n: 1.100.1 -> 1.103.0
+Date: Mon, 14 Jul 2025 14:27:24 +0000
+Message-ID: <425104.c3069820022@nixpkgs.nixlore.dev>
+In-Reply-To: <425104@nixpkgs.nixlore.dev>
+References: <425104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425113/commits/7711b3132961cdc312852bc583f34df5768e9e42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425104#issuecomment-3069820022
+X-GitHub-Login: AdrienLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/kew/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ke/kew/package.nix b/pkgs/by-name/ke/kew/package.nix
-index 1e6cf769bbb3..3e31325173aa 100644
---- a/pkgs/by-name/ke/kew/package.nix
-+++ b/pkgs/by-name/ke/kew/package.nix
-@@ -33,13 +33,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kew";
--  version = "3.3.3";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "ravachol";
-     repo = "kew";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1PUvUFlRhGrZLjLwQrNb0kE695m5poSqrAIOBAnm3xk=";
-+    hash = "sha256-dKjAv93NgP0iB5VMWWisvISXQOmx3lyUXG2zKCz2+Bc=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425104`
+Commit: `f7b761d56e3a7140fb80044d6bb3a3f811f80938`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- n8n
