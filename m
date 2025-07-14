@@ -1,48 +1,212 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcompris: migrate to by-name
-Date: Mon, 14 Jul 2025 14:59:32 +0000
-Message-ID: <425121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcompris: migrate to by-name
+Date: Mon, 14 Jul 2025 14:59:33 +0000
+Message-ID: <425121.patch.de8cd44bbd53@nixpkgs.nixlore.dev>
+In-Reply-To: <425121@nixpkgs.nixlore.dev>
+References: <425121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425121/commits/de8cd44bbd5357c811b2950048e1d8e6fdd6f25e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate gcompris to by-name
+gcompris: add with kdePackages
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+gcompris: treefmt
 ---
+ pkgs/by-name/gc/gcompris/package.nix | 77 +++++++++++++++++++++++++
+ pkgs/games/gcompris/default.nix      | 85 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 -
+ 3 files changed, 77 insertions(+), 87 deletions(-)
+ create mode 100644 pkgs/by-name/gc/gcompris/package.nix
+ delete mode 100644 pkgs/games/gcompris/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425121
-base-commit: 846f56556a27523a0c6476b2a2d875a66c714c26
+diff --git a/pkgs/by-name/gc/gcompris/package.nix b/pkgs/by-name/gc/gcompris/package.nix
+new file mode 100644
+index 000000000000..df8f4c6e90f1
+--- /dev/null
++++ b/pkgs/by-name/gc/gcompris/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  cmake,
++  fetchurl,
++  gettext,
++  gst_all_1,
++  ninja,
++  kdePackages,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gcompris";
++  version = "25.1.1";
++
++  src = fetchurl {
++    url = "mirror://kde/stable/gcompris/qt/src/gcompris-qt-${finalAttrs.version}.tar.xz";
++    hash = "sha256-Y23pFov1/WKPrwYYRfGI8sOF0tp/ksSwRJE5zmxtoSo=";
++  };
++
++  # fix concatenation of absolute paths like
++  # /nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.1.1/bin/..//nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.1.1/share/gcompris-qt/rcc/core.rcc
++  postPatch = ''
++    substituteInPlace src/core/config.h.in  --replace-fail \
++      "../@_data_dest_dir@" "../share/gcompris-qt"
++  '';
++
++  cmakeFlags = [
++    (lib.cmakeFeature "QML_BOX2D_LIBRARY" "${kdePackages.qmlbox2d}/${kdePackages.qtbase.qtQmlPrefix}/Box2D.2.1")
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    kdePackages.extra-cmake-modules
++    gettext
++    ninja
++    kdePackages.qttools
++    kdePackages.wrapQtAppsHook
++  ];
++
++  buildInputs =
++    with kdePackages;
++    [
++      qmlbox2d
++      qtbase
++      qtcharts
++      qtdeclarative
++      qtimageformats
++      qtmultimedia
++      qtsensors
++    ]
++    ++ (with gst_all_1; [
++      gstreamer
++      gst-plugins-base
++      gst-plugins-good
++      gst-plugins-bad
++    ]);
++
++  postInstall = ''
++    install -Dm444 ../org.kde.gcompris.appdata.xml -t $out/share/metainfo
++
++    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
++  '';
++
++  # we need a graphical environment for the tests
++  doCheck = false;
++
++  meta = {
++    description = "High quality educational software suite, including a large number of activities for children aged 2 to 10";
++    homepage = "https://gcompris.net/";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "gcompris-qt";
++    maintainers = with lib.maintainers; [ guibou ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
+deleted file mode 100644
+index 2e51314004cd..000000000000
+--- a/pkgs/games/gcompris/default.nix
++++ /dev/null
+@@ -1,85 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  cmake,
+-  fetchurl,
+-  gettext,
+-  gst_all_1,
+-  ninja,
+-  wrapQtAppsHook,
+-  qmlbox2d,
+-  qtbase,
+-  qtcharts,
+-  qtdeclarative,
+-  qtimageformats,
+-  qtmultimedia,
+-  qtsensors,
+-  qttools,
+-  extra-cmake-modules,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "gcompris";
+-  version = "25.1.1";
+-
+-  src = fetchurl {
+-    url = "mirror://kde/stable/gcompris/qt/src/gcompris-qt-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Y23pFov1/WKPrwYYRfGI8sOF0tp/ksSwRJE5zmxtoSo=";
+-  };
+-
+-  # fix concatenation of absolute paths like
+-  # /nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.1.1/bin/..//nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.1.1/share/gcompris-qt/rcc/core.rcc
+-  postPatch = ''
+-    substituteInPlace src/core/config.h.in  --replace-fail \
+-      "../@_data_dest_dir@" "../share/gcompris-qt"
+-  '';
+-
+-  cmakeFlags = [
+-    (lib.cmakeFeature "QML_BOX2D_LIBRARY" "${qmlbox2d}/${qtbase.qtQmlPrefix}/Box2D.2.1")
+-    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    extra-cmake-modules
+-    gettext
+-    ninja
+-    qttools
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs =
+-    [
+-      qmlbox2d
+-      qtbase
+-      qtcharts
+-      qtdeclarative
+-      qtimageformats
+-      qtmultimedia
+-      qtsensors
+-    ]
+-    ++ (with gst_all_1; [
+-      gstreamer
+-      gst-plugins-base
+-      gst-plugins-good
+-      gst-plugins-bad
+-    ]);
+-
+-  postInstall = ''
+-    install -Dm444 ../org.kde.gcompris.appdata.xml -t $out/share/metainfo
+-
+-    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
+-  '';
+-
+-  # we need a graphical environment for the tests
+-  doCheck = false;
+-
+-  meta = {
+-    description = "High quality educational software suite, including a large number of activities for children aged 2 to 10";
+-    homepage = "https://gcompris.net/";
+-    license = lib.licenses.gpl3Plus;
+-    mainProgram = "gcompris-qt";
+-    maintainers = with lib.maintainers; [ guibou ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d9af12de2a7..7ea1ad059879 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14785,8 +14785,6 @@ with pkgs;
+ 
+   garden-of-coloured-lights = callPackage ../games/garden-of-coloured-lights { allegro = allegro4; };
+ 
+-  gcompris = kdePackages.callPackage ../games/gcompris { };
+-
+   gl-gsync-demo = callPackage ../games/gl-gsync-demo {
+     libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;
+   };
