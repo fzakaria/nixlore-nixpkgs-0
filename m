@@ -1,47 +1,76 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.osmpythontools:_0.3.5_=E2=86=92_0.3?= =?utf-8?q?.6?=
-Date: Mon, 14 Jul 2025 18:40:39 +0000
-Message-ID: <425178@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.osmpythontools:_0.3.5_=E2=86=92_0.3?= =?utf-8?q?.6?=
+Date: Mon, 14 Jul 2025 18:40:40 +0000
+Message-ID: <425178.patch.8275cd4b98f9@nixpkgs.nixlore.dev>
+In-Reply-To: <425178@nixpkgs.nixlore.dev>
+References: <425178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425178/commits/8275cd4b98f9230b25761ec15558cd7cda846e1d
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mocnik-science/osm-python-tools/blob/v0.3.6/version-history.md#version-v036
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/osmpythontools/default.nix | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425178
-base-commit: d999287f22622ec06d1bc8cf7c350385827f6e8d
+diff --git a/pkgs/development/python-modules/osmpythontools/default.nix b/pkgs/development/python-modules/osmpythontools/default.nix
+index 8f8e21974597..cdf2598369e9 100644
+--- a/pkgs/development/python-modules/osmpythontools/default.nix
++++ b/pkgs/development/python-modules/osmpythontools/default.nix
+@@ -8,23 +8,26 @@
+   matplotlib,
+   numpy,
+   pandas,
++  setuptools,
+   ujson,
+   xarray,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "osmpythontools";
+-  version = "0.3.5";
+-  format = "setuptools";
++  version = "0.3.6";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mocnik-science";
+     repo = "osm-python-tools";
+-    rev = "v${version}";
+-    hash = "sha256-lTDA1Rad9aYI/ymU/0xzdJHmebUGcpVJ0GW7D0Ujdko=";
++    tag = "v${version}";
++    hash = "sha256-ajZJSuMbku08vHvn4fqsLqCS/E2XR3uVqiH7R1GHH5o=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     beautifulsoup4
+     geojson
+     lxml
+@@ -47,7 +50,7 @@ buildPythonPackage rec {
+     "OSMPythonTools.overpass"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Library to access OpenStreetMap-related services";
+     longDescription = ''
+       The python package OSMPythonTools provides easy access to
+@@ -55,9 +58,9 @@ buildPythonPackage rec {
+       Nominatim, and the OpenStreetMap editing API.
+     '';
+     homepage = "https://github.com/mocnik-science/osm-python-tools";
+-    license = licenses.gpl3Only;
++    license = lib.licenses.gpl3Only;
+     changelog = "https://raw.githubusercontent.com/mocnik-science/osm-python-tools/v${version}/version-history.md";
+-    maintainers = with maintainers; [ das-g ];
+-    teams = [ teams.geospatial ];
++    maintainers = with lib.maintainers; [ das-g ];
++    teams = [ lib.teams.geospatial ];
+   };
+ }
