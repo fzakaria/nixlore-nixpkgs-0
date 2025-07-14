@@ -1,50 +1,70 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xwin: init at 0.6.6
-Date: Mon, 14 Jul 2025 21:02:04 +0000
-Message-ID: <425205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xwin: init at 0.6.6
+Date: Mon, 14 Jul 2025 21:02:05 +0000
+Message-ID: <425205.patch.0fedde966c92@nixpkgs.nixlore.dev>
+In-Reply-To: <425205@nixpkgs.nixlore.dev>
+References: <425205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425205/commits/0fedde966c921527cea476c36962d6dab8847908
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add xwin package
-
-This package is for fetching MSVC SDK files. It is similar to cargo-xwin, except it just fetches the files. This is flexible as it allows for one to cross-compile using [Clang as well](https://github.com/RossSmyth/nur/blob/main/clang-cl/default.nix).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/xw/xwin/package.nix | 45 ++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/xw/xwin/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425205
-base-commit: 70a3b2b965f9e9ba91140d27a9da210e0f64c73e
+diff --git a/pkgs/by-name/xw/xwin/package.nix b/pkgs/by-name/xw/xwin/package.nix
+new file mode 100644
+index 000000000000..f7d206647c0d
+--- /dev/null
++++ b/pkgs/by-name/xw/xwin/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  versionCheckHook,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "xwin";
++  version = "0.6.6";
++
++  src = fetchFromGitHub {
++    owner = "Jake-Shadle";
++    repo = "xwin";
++    tag = finalAttrs.version;
++    hash = "sha256-bow/TJ6aIXoNZDqCTlQYAMxEUiolby1axsKiLMk/jiA=";
++  };
++
++  cargoHash = "sha256-S/3EjlG0Dr/KKAYSFaX/aFh/CIc19Bv+rKYzKPWC+MI=";
++
++  doCheck = true;
++  # Requires network access
++  checkFlags = [
++    "--skip verify_compiles"
++    "--skip verify_deterministic"
++  ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram = placeholder "out" + "/bin/xwin";
++
++  meta = {
++    description = "Utility for downloading the Microsoft CRT & Windows SDK libraries";
++    homepage = "https://github.com/Jake-Shadle/xwin";
++    changelog = "https://github.com/Jake-Shadle/xwin/releases/tag/" + finalAttrs.version;
++    mainProgram = "xwin";
++    license = [
++      lib.licenses.mit
++      lib.licenses.asl20
++    ];
++    maintainers = with lib.maintainers; [ RossSmyth ];
++    platforms = with lib.platforms; linux ++ darwin ++ windows;
++  };
++})
