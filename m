@@ -1,32 +1,19 @@
-From: "sanana" <umutinanerdogan@pm.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] limine-install: fix profile enumeration
-Date: Mon, 14 Jul 2025 17:54:40 +0000
-Message-ID: <425159.patch.7ac7f2660cf2@nixpkgs.nixlore.dev>
-In-Reply-To: <425159@nixpkgs.nixlore.dev>
-References: <425159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tree-sitter-markdown: 0.3.2 -> 0.5.0
+Date: Mon, 14 Jul 2025 17:55:19 +0000
+Message-ID: <425137.c3070458208@nixpkgs.nixlore.dev>
+In-Reply-To: <425137@nixpkgs.nixlore.dev>
+References: <425137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425159/commits/7ac7f2660cf20d3ca03d1a4db8473f630f54d263
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425137#issuecomment-3070458208
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #425158.
----
- nixos/modules/system/boot/loader/limine/limine-install.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> `gnome.updateScript` has `freeze = true` to disable auto updates, is there something similar for python packages?
+> 
+> Also I think we should draft the PR instead of closing it, otherwise r-ryantm will open a new one (or at least that's how it worked a few months ago)
 
-diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
-index 1992be83d73a..746cb693409c 100644
---- a/nixos/modules/system/boot/loader/limine/limine-install.py
-+++ b/nixos/modules/system/boot/loader/limine/limine-install.py
-@@ -274,7 +274,7 @@ def install_bootloader() -> None:
-     profiles = [('system', get_gens())]
- 
-     for profile in get_profiles():
--        profiles += (profile, get_gens(profile))
-+        profiles += [(profile, get_gens(profile))]
- 
-     timeout = config('timeout')
-     editor_enabled = 'yes' if config('enableEditor') else 'no'
+Yes, feel free to try that!
