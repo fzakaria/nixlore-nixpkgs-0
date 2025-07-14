@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copilot-language-server: 1.339.0 -> 1.346.0
-Date: Mon, 14 Jul 2025 10:51:40 +0000
-Message-ID: <425057.patch.6bed326dc42e@nixpkgs.nixlore.dev>
-In-Reply-To: <425057@nixpkgs.nixlore.dev>
-References: <425057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.monad-bayes: disable tests on not x86_64-linux
+Date: Mon, 14 Jul 2025 11:06:39 +0000
+Message-ID: <425056.c3069022173@nixpkgs.nixlore.dev>
+In-Reply-To: <425056@nixpkgs.nixlore.dev>
+References: <425056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425057/commits/6bed326dc42e16be1ef32520b12637bf96cba125
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425056#issuecomment-3069022173
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copilot-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> if the x86_64-darwin machines in your CI are native or emulated via Rosetta?
 
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index 38ad7eba62a1..1dc1b07115a1 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -45,11 +45,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "copilot-language-server";
--  version = "1.339.0";
-+  version = "1.346.0";
- 
-   src = fetchzip {
-     url = "https://github.com/github/copilot-language-server-release/releases/download/${finalAttrs.version}/copilot-language-server-native-${finalAttrs.version}.zip";
--    hash = "sha256-UgBe78MZla2FLfP10VfM4meMaiZWAyj2PUBiZ7M+OXU=";
-+    hash = "sha256-61vWcQ6WGXS6vgXLYzSuJ7Ckx9m3ij9hu2JoYHVMRMY=";
-     stripRoot = false;
-   };
- 
+It seems like they use `macos-latest` runners from GitHub:
+
+https://github.com/tweag/monad-bayes/blob/d11c7b557fbf7824c92bb34e21d81faa4d2aae30/.github/workflows/nix.yml#L30-L31
+
+[`macos-14` (which is the same as latest) is aarch64, and the previous macos-13 and before were x86_64](https://github.com/actions/runner-images?tab=readme-ov-file#available-images). So I'd assume this to be emulated via rosetta.
