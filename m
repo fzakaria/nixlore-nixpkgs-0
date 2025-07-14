@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libstaden-read: 1.15.0 -> 1-15-1
-Date: Mon, 14 Jul 2025 19:47:15 +0000
-Message-ID: <425193.patch.ed4163c491ab@nixpkgs.nixlore.dev>
-In-Reply-To: <425193@nixpkgs.nixlore.dev>
-References: <425193@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: rebuild fails when flake modules include path from local non-flake input
+Date: Mon, 14 Jul 2025 19:47:27 +0000
+Message-ID: <425171.c3070761059@nixpkgs.nixlore.dev>
+In-Reply-To: <425171@nixpkgs.nixlore.dev>
+References: <425171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425193/commits/ed4163c491ab45db16d92965f0e24602480d0f2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425171#issuecomment-3070761059
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libstaden-read/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Sorry I don't know the exact commit, but it should be the latest for 25.05. I have
+> 
+> ```
+> nixpkgs.url = "https://channels.nixos.org/nixos-25.05/nixexprs.tar.xz";
+> ```
+> 
+> in my inputs.
 
-diff --git a/pkgs/by-name/li/libstaden-read/package.nix b/pkgs/by-name/li/libstaden-read/package.nix
-index 877c5042ff84..bf431ad89e0b 100644
---- a/pkgs/by-name/li/libstaden-read/package.nix
-+++ b/pkgs/by-name/li/libstaden-read/package.nix
-@@ -11,14 +11,14 @@
- stdenv.mkDerivation (finalAttrs: {
-   # Same name as the Debian library
-   pname = "libstaden-read";
--  version = "1.15.0";
-+  version = "1-15-1";
- 
-   src = fetchFromGitHub {
-     owner = "jkbonfield";
-     repo = "io_lib";
-     rev = "io_lib-" + builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-2Dlx+MXmqar81/Xmf0oE+6lWX461EDYijiZsZf/VD28=";
-+    hash = "sha256-X96gFrefH2NAp4+fvVLXHP9FbF04gQOWLm/tAFJPgR8=";
-   };
- 
-   patches = [
+Please check/post your `flake.lock`. You will see the commit there.
+
+Better yet, please post a minimal reproduction example. I tried to reproduce this but couldn't.
