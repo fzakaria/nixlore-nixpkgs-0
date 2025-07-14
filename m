@@ -1,58 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.tensordict: 0.9.0 -> 0.9.1
-Date: Mon, 14 Jul 2025 13:06:39 +0000
-Message-ID: <425091.patch.26f0921b4319@nixpkgs.nixlore.dev>
-In-Reply-To: <425091@nixpkgs.nixlore.dev>
-References: <425091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim[-unwrapped]: 0.11.2 -> 0.11.3
+Date: Mon, 14 Jul 2025 13:09:10 +0000
+Message-ID: <425092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425091/commits/26f0921b431908fd6894d90fabda1655627f8f72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425092
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/tensordict/compare/refs/tags/v0.9.0...refs/tags/v0.9.1
 
-Changelog: https://github.com/pytorch/tensordict/releases/tag/v0.9.1
+## Things done
+
+Diff: https://github.com/neovim/neovim/compare/refs/tags/v0.11.2...refs/tags/v0.11.3
+Changelog: https://github.com/neovim/neovim/releases/tag/v0.11.3
+
+cc @khaneliman @mrcjkb @PerchunPak
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/development/python-modules/tensordict/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
-index 59395912ba36..66cc02861228 100644
---- a/pkgs/development/python-modules/tensordict/default.nix
-+++ b/pkgs/development/python-modules/tensordict/default.nix
-@@ -19,6 +19,7 @@
-   numpy,
-   orjson,
-   packaging,
-+  pyvers,
-   torch,
- 
-   # tests
-@@ -28,14 +29,14 @@
- 
- buildPythonPackage rec {
-   pname = "tensordict";
--  version = "0.9.0";
-+  version = "0.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = "tensordict";
-     tag = "v${version}";
--    hash = "sha256-actBFzWb2JBPsLhRZiD6zRpk7eyX2OHUPMU9JpJ90Wc=";
-+    hash = "sha256-OdS9dw/BtSLZuY857O2njlFOMQj5IJ6v9c2aRP+H1Hc=";
-   };
- 
-   build-system = [
-@@ -56,6 +57,7 @@ buildPythonPackage rec {
-     numpy
-     orjson
-     packaging
-+    pyvers
-     torch
-   ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425092
+base-commit: 7111859f483088201d45c0036b5b2598dfc7d5d3
