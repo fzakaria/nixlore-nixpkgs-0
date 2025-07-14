@@ -1,38 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python3Packages.jupyter-collaboration-ui: 2.1.0 -> 2.1.1
-Date: Mon, 14 Jul 2025 17:34:46 +0000
-Message-ID: <425152.patch.c1a3db177a7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python313Packages.aiogithubapi: refactor
+Date: Mon, 14 Jul 2025 17:34:47 +0000
+Message-ID: <425152.patch.63d4351af12f@nixpkgs.nixlore.dev>
 In-Reply-To: <425152@nixpkgs.nixlore.dev>
 References: <425152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425152/commits/c1a3db177a7b77415f1d12112b696a25b4d62f1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425152/commits/63d4351af12f3f3c9d110a2439cd2d3b04bbe28f
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyter-collaboration-ui/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aiogithubapi/default.nix            | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix b/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-index 3c6fbc334736..c374dbe3c9c1 100644
---- a/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-+++ b/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/aiogithubapi/default.nix b/pkgs/development/python-modules/aiogithubapi/default.nix
+index 414f6b1ba250..1dbdff0f8c95 100644
+--- a/pkgs/development/python-modules/aiogithubapi/default.nix
++++ b/pkgs/development/python-modules/aiogithubapi/default.nix
+@@ -11,6 +11,7 @@
+   pytestCheckHook,
+   pythonOlder,
+   sigstore,
++  writableTmpDirAsHomeHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "jupyter-collaboration-ui";
--  version = "2.1.0";
-+  version = "2.1.1";
+@@ -18,7 +19,7 @@ buildPythonPackage rec {
+   version = "25.5.0";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "jupyter_collaboration_ui";
-     inherit version;
--    hash = "sha256-EaoXDM1kcpzXyRFEtP9NLo2QAn1U44FXAX61NemdfMk=";
-+    hash = "sha256-eqPssYhFQMOi3MdPwCoGrYIMK8BN6HafQG2Gq6Ftn60=";
-   };
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
  
+   src = fetchFromGitHub {
+     owner = "ludeeus";
+@@ -29,8 +30,6 @@ buildPythonPackage rec {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  pythonRelaxDeps = [ "async-timeout" ];
+-
    postPatch = ''
+     # Upstream is releasing with the help of a CI to PyPI, GitHub releases
+     # are not in their focus
+@@ -38,6 +37,8 @@ buildPythonPackage rec {
+       --replace-fail 'version = "0"' 'version = "${version}"'
+   '';
+ 
++  pythonRelaxDeps = [ "async-timeout" ];
++
+   build-system = [ poetry-core ];
+ 
+   dependencies = [
+@@ -53,13 +54,12 @@ buildPythonPackage rec {
+     aresponses
+     pytest-asyncio
+     pytestCheckHook
++    writableTmpDirAsHomeHook
+   ];
+ 
+   pytestFlags = [ "--asyncio-mode=auto" ];
+ 
+   preCheck = ''
+-    export HOME=$(mktemp -d)
+-
+     # Need sigstore is an optional dependencies and need <2
+     rm -rf tests/test_helper.py
+   '';
