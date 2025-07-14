@@ -1,50 +1,76 @@
-From: "jherland" <jherland@users.noreply.github.com>
+From: "Johan Herland" <johan@herland.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.docutils: Fix upstream URL (repo.or.cz -> sourceforge)
-Date: Mon, 14 Jul 2025 13:33:28 +0000
-Message-ID: <425098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.docutils: Fix upstream URL (repo.or.cz -> sourceforge)
+Date: Mon, 14 Jul 2025 13:33:29 +0000
+Message-ID: <425098.patch.de056b7fccc0@nixpkgs.nixlore.dev>
+In-Reply-To: <425098@nixpkgs.nixlore.dev>
+References: <425098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425098/commits/de056b7fccc0d207fb628feefb2f23c585aae849
 X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commits:
-- `python3Packages.docutils`: Fix upstream URL (repo.or.cz -> sourceforge)
-- `python3Packages.docutils`: Various minor updates/modernization
+I am seeing frequent HTTP 503 Service Unavailable responses from
+repo.or.cz, and I'm looking for an alternative upstream.
 
-## Things done
+The project's ultimate upstream appears to be SourceForge: the project
+homepage is hosted by SourceForge and the README references SourceForge
+as the ultimate source of releases.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+https://docutils.sourceforge.io/docs/dev/repository.html mentions the
+Git mirror at repo.or.cz, but this appears to be more of a (read-only?)
+convenience for project developers that prefer Git. There is also this
+footnote:
 
+  There are also 3rd-party mirrors and forks at GitHub, some of them
+  orphaned. At the time of this writing (2021-11-03),
+  https://github.com/live-clones/docutils/tree/master/docutils provides
+  an hourly updated clone.
+
+but this clone does not contain release tags.
+
+Due to how this project is organized and the connectivity problems to
+repo.or.cz, I suspect that the releases hosted on SourceForge are a
+better upstream for nixpkgs, than to download corresponding releases
+from the Git mirror at repo.or.cz.
 ---
+ pkgs/development/python-modules/docutils/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425098
-base-commit: 1cc7fb8f579819f710504a8f5f6d1732f68d8409
+diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
+index 2789c78eca25..3c33405c38b2 100644
+--- a/pkgs/development/python-modules/docutils/default.nix
++++ b/pkgs/development/python-modules/docutils/default.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  fetchFromRepoOrCz,
++  fetchurl,
+   buildPythonPackage,
+   flit-core,
+   pillow,
+@@ -19,10 +19,9 @@ let
+ 
+     disabled = pythonOlder "3.7";
+ 
+-    src = fetchFromRepoOrCz {
+-      repo = "docutils";
+-      rev = "docutils-${version}";
+-      hash = "sha256-Q+9yW+BYUEvPYV504368JsAoKKoaTZTeKh4tVeiNv5Y=";
++    src = fetchurl {
++      url = "mirror://sourceforge/docutils/docutils-${version}.tar.gz";
++      hash = "sha256-OmsYcy7fGC2qPNEndbuzOM9WkUaPke7rEJ3v9uv6mG8=";
+     };
+ 
+     build-system = [ flit-core ];
+@@ -53,7 +52,7 @@ let
+         psfl
+         gpl3Plus
+       ];
+-      maintainers = with maintainers; [ ];
++      maintainers = with maintainers; [ jherland ];
+     };
+   };
+ in
