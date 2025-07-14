@@ -1,17 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Fjorge0" <Fjorge0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.netbox-bgp: 0.15.0 -> 0.16.0
-Date: Mon, 14 Jul 2025 20:46:34 +0000
-Message-ID: <425168.c3070930112@nixpkgs.nixlore.dev>
-In-Reply-To: <425168@nixpkgs.nixlore.dev>
-References: <425168@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: rebuild fails when flake modules include path from local non-flake input
+Date: Mon, 14 Jul 2025 20:48:13 +0000
+Message-ID: <425171.c3070935112@nixpkgs.nixlore.dev>
+In-Reply-To: <425171@nixpkgs.nixlore.dev>
+References: <425171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425168#issuecomment-3070930112
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425171#issuecomment-3070935112
+X-GitHub-Login: Fjorge0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Supports NetBox 4.3.x
-
-should work, can't test right now
+I did and my `flake.lock` says it's 650e572363c091045cdbc5b36b0f4c1f614d3058. The issue still occurs.
