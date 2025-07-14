@@ -1,17 +1,17 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] limine: 9.3.4 -> 9.4.0
-Date: Mon, 14 Jul 2025 17:43:16 +0000
-Message-ID: <425155.r3017229409@nixpkgs.nixlore.dev>
-In-Reply-To: <425155@nixpkgs.nixlore.dev>
-References: <425155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: 6.1.6.7 -> 6.1.7.8
+Date: Mon, 14 Jul 2025 17:46:24 +0000
+Message-ID: <425133.r3017238861@nixpkgs.nixlore.dev>
+In-Reply-To: <425133@nixpkgs.nixlore.dev>
+References: <425133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425155#pullrequestreview-3017229409
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425133#pullrequestreview-3017238861
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: lzcunt <lzcunt@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
