@@ -1,34 +1,34 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pnpm.fetchDeps: add fetcherVersion to passthru
-Date: Mon, 14 Jul 2025 17:24:47 +0000
-Message-ID: <425149.patch.bc888e4649f1@nixpkgs.nixlore.dev>
-In-Reply-To: <425149@nixpkgs.nixlore.dev>
-References: <425149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: 1.5.7 -> 1.5.8
+Date: Mon, 14 Jul 2025 17:30:05 +0000
+Message-ID: <425067.c3070385237@nixpkgs.nixlore.dev>
+In-Reply-To: <425067@nixpkgs.nixlore.dev>
+References: <425067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425149/commits/bc888e4649f14390428fc448cc71631af600c72a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425067#issuecomment-3070385237
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This way we should be able to write tooling to automatically upgrade
-this version in the future.
+## `nixpkgs-review` result
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425067`
+Commit: `fd27151c1e098faa7838bd569f6e5b5681b11ccf`
+
 ---
- pkgs/development/tools/pnpm/fetch-deps/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
-index 164feec97923..399683e25850 100644
---- a/pkgs/development/tools/pnpm/fetch-deps/default.nix
-+++ b/pkgs/development/tools/pnpm/fetch-deps/default.nix
-@@ -139,6 +139,7 @@ in
-           '';
- 
-           passthru = {
-+            inherit fetcherVersion;
-             serve = callPackage ./serve.nix {
-               pnpm = args.pnpm or pnpm';
-               pnpmDeps = finalAttrs.finalPackage;
+  :white_check_mark: 1 package built:
+
+- vesktop
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- vesktop
