@@ -1,50 +1,68 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dupeguru: fix build
-Date: Mon, 14 Jul 2025 20:29:12 +0000
-Message-ID: <425200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dupeguru: fix build
+Date: Mon, 14 Jul 2025 20:29:13 +0000
+Message-ID: <425200.patch.3102d43169c7@nixpkgs.nixlore.dev>
+In-Reply-To: <425200@nixpkgs.nixlore.dev>
+References: <425200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425200/commits/3102d43169c73beb2c787cdd6912c896b7be9d9d
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #424849
-
-The project doesn't seem maintained anymore and seems too complex for me to write a pyproject.toml file, so I have created a quick patch that replaces `setuptools.sandbox` with a simple `subprocess.run`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/misc/dupeguru/default.nix   |  4 +++
+ .../dupeguru/remove-setuptools-sandbox.patch  | 27 +++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/misc/dupeguru/remove-setuptools-sandbox.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425200
-base-commit: 2304158323c48b0a4147420d7254cc8c08713e24
+diff --git a/pkgs/applications/misc/dupeguru/default.nix b/pkgs/applications/misc/dupeguru/default.nix
+index bab21335b1e8..88a7f94b6b9c 100644
+--- a/pkgs/applications/misc/dupeguru/default.nix
++++ b/pkgs/applications/misc/dupeguru/default.nix
+@@ -20,6 +20,10 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-/jkZiCapmCLMp7WfgUmpsR8aNCfb3gBELlMYaC4e7zI=";
+   };
+ 
++  patches = [
++    ./remove-setuptools-sandbox.patch
++  ];
++
+   nativeBuildInputs = [
+     gettext
+     python3Packages.pyqt5
+diff --git a/pkgs/applications/misc/dupeguru/remove-setuptools-sandbox.patch b/pkgs/applications/misc/dupeguru/remove-setuptools-sandbox.patch
+new file mode 100644
+index 000000000000..983ea4dd7efc
+--- /dev/null
++++ b/pkgs/applications/misc/dupeguru/remove-setuptools-sandbox.patch
+@@ -0,0 +1,27 @@
++diff --git a/build.py b/build.py
++index 06905a11..56d54a17 100644
++--- a/build.py
+++++ b/build.py
++@@ -10,7 +10,7 @@ from optparse import OptionParser
++ import shutil
++ from multiprocessing import Pool
++ 
++-from setuptools import sandbox
+++import subprocess
++ from hscommon import sphinxgen
++ from hscommon.build import (
++     add_to_pythonpath,
++@@ -118,7 +118,12 @@ def build_normpo():
++ def build_pe_modules():
++     print("Building PE Modules")
++     # Leverage setup.py to build modules
++-    sandbox.run_setup("setup.py", ["build_ext", "--inplace"])
+++    result = subprocess.run(
+++        [sys.executable, "setup.py", "build_ext", "--inplace"],
+++        check=True,
+++    )
+++    if result.returncode != 0:
+++        sys.exit("Error building PE modules. Please check the output above.")
++ 
++ 
++ def build_normal():
