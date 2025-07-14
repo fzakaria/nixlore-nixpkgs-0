@@ -1,49 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.puremagic: 1.28 -> 1.30
-Date: Mon, 14 Jul 2025 14:48:04 +0000
-Message-ID: <425118.patch.90c6c4624114@nixpkgs.nixlore.dev>
-In-Reply-To: <425118@nixpkgs.nixlore.dev>
-References: <425118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonplus: 0.5.8 -> 0.5.9
+Date: Mon, 14 Jul 2025 14:48:39 +0000
+Message-ID: <425112.r3016675099@nixpkgs.nixlore.dev>
+In-Reply-To: <425112@nixpkgs.nixlore.dev>
+References: <425112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425118/commits/90c6c4624114a4653590daf9b1bab925f3382413
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425112#pullrequestreview-3016675099
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/puremagic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/puremagic/default.nix b/pkgs/development/python-modules/puremagic/default.nix
-index accf500a91fa..51cdabd8e0d6 100644
---- a/pkgs/development/python-modules/puremagic/default.nix
-+++ b/pkgs/development/python-modules/puremagic/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "puremagic";
--  version = "1.28";
-+  version = "1.30";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "cdgriffith";
-     repo = "puremagic";
-     tag = version;
--    hash = "sha256-a7jRQUSbH3E6eJiXNKr4ikdSXRZ6+/csl/EMiKXMzmk=";
-+    hash = "sha256-k2xrcML8XxI9cMTQTv0pDLkOrmEr5mbDnVsyWuD1rEc=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Implementation of magic file detection";
-     homepage = "https://github.com/cdgriffith/puremagic";
--    changelog = "https://github.com/cdgriffith/puremagic/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/cdgriffith/puremagic/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ globin ];
-   };
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425112`
+Commit: `0ac4a7d07e1f5d19631beecae598032bae472104`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protonplus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protonplus
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
