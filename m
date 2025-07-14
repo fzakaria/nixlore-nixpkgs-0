@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensordict: 0.9.0 -> 0.9.1
-Date: Mon, 14 Jul 2025 20:18:45 +0000
-Message-ID: <425091.r3017657872@nixpkgs.nixlore.dev>
-In-Reply-To: <425091@nixpkgs.nixlore.dev>
-References: <425091@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: rebuild fails when flake modules include path from local non-flake input
+Date: Mon, 14 Jul 2025 20:21:34 +0000
+Message-ID: <425171.c3070865724@nixpkgs.nixlore.dev>
+In-Reply-To: <425171@nixpkgs.nixlore.dev>
+References: <425171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425091#pullrequestreview-3017657872
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425171#issuecomment-3070865724
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please check/post your `flake.lock`. You will see the commit there.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Better yet, change `nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";` and try again. If you can still reproduce the issue post the commit, otherwise I can't help you.
