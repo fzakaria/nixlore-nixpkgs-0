@@ -1,21 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.osmpythontools:_0.3.5_=E2=86=92?= =?utf-8?q?_0.3.6?=
-Date: Mon, 14 Jul 2025 22:39:30 +0000
-Message-ID: <425178.r3018004272@nixpkgs.nixlore.dev>
-In-Reply-To: <425178@nixpkgs.nixlore.dev>
-References: <425178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensordict: 0.9.0 -> 0.9.1
+Date: Mon, 14 Jul 2025 22:39:49 +0000
+Message-ID: <425091.merged.1752532789@nixpkgs.nixlore.dev>
+In-Reply-To: <425091@nixpkgs.nixlore.dev>
+References: <425091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425178#pullrequestreview-3018004272
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425091
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM :+1:
-
-:shipit: Ship it!
-
-Reviewed-by: das-g <das-g@users.noreply.github.com>
+Merged into master as c1f35c2733791b97ab7cac12f69f22aace05a50d.
