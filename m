@@ -1,48 +1,97 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencloud{,.web,.idp-web}: 3.0.0 -> 3.1.0
-Date: Mon, 14 Jul 2025 15:51:13 +0000
-Message-ID: <425131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencloud{,.web,.idp-web}: 3.0.0 -> 3.1.0
+Date: Mon, 14 Jul 2025 15:51:14 +0000
+Message-ID: <425131.patch.74a71434372d@nixpkgs.nixlore.dev>
+In-Reply-To: <425131@nixpkgs.nixlore.dev>
+References: <425131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425131/commits/74a71434372d3b6272339c0d912e54f78dc0fc8c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/opencloud-eu/opencloud/releases/tag/v3.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/op/opencloud/idp-web.nix | 2 +-
+ pkgs/by-name/op/opencloud/package.nix | 8 ++++----
+ pkgs/by-name/op/opencloud/web.nix     | 6 +++---
+ 3 files changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425131
-base-commit: 846f56556a27523a0c6476b2a2d875a66c714c26
+diff --git a/pkgs/by-name/op/opencloud/idp-web.nix b/pkgs/by-name/op/opencloud/idp-web.nix
+index fa1c4dfeb595..0671d2dddee0 100644
+--- a/pkgs/by-name/op/opencloud/idp-web.nix
++++ b/pkgs/by-name/op/opencloud/idp-web.nix
+@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   pnpmDeps = pnpm_10.fetchDeps {
+     inherit (finalAttrs) pname version src;
+     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pnpmRoot}";
+-    hash = "sha256-yseRO1tClLTRpQj5BzMscElUlgLEzj1u8ndT1+di2+Y=";
++    hash = "sha256-NW7HK2B9h5JprK3JcIGi/OHcyoa5VTs/P0s3BZr+4FU=";
+     fetcherVersion = 1;
+   };
+ 
+diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
+index fba36cf7d518..943bc71569ce 100644
+--- a/pkgs/by-name/op/opencloud/package.nix
++++ b/pkgs/by-name/op/opencloud/package.nix
+@@ -6,7 +6,7 @@
+   ncurses,
+   gettext,
+   pigeon,
+-  go-mockery_2,
++  go-mockery,
+   protoc-go-inject-tag,
+   libxcrypt,
+   vips,
+@@ -28,13 +28,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "opencloud";
+-  version = "3.0.0";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "opencloud-eu";
+     repo = "opencloud";
+     tag = "v${version}";
+-    hash = "sha256-hWd/x+HRuU39j4F2bC0RbhFJEyjlKIknAYGArcdGEoM=";
++    hash = "sha256-QHx97pEsAIj0F46vAPv/fuSc0sfUP7BYfMVCE1mE3co=";
+   };
+ 
+   postPatch = ''
+@@ -76,7 +76,7 @@ buildGoModule rec {
+     ncurses
+     gettext
+     pigeon
+-    go-mockery_2
++    go-mockery
+     protoc-go-inject-tag
+     pkg-config
+   ];
+diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
+index 38b796df4115..296fd81f55fb 100644
+--- a/pkgs/by-name/op/opencloud/web.nix
++++ b/pkgs/by-name/op/opencloud/web.nix
+@@ -9,18 +9,18 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencloud-web";
+-  version = "3.0.0";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "opencloud-eu";
+     repo = "web";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1LcOvpVVhBkY2ek67ME2rHqdYo5Ud2oWQC6rjxQX3Ng=";
++    hash = "sha256-nFiYnZ+um1J0pf0Dr0P1ZBeTeZnxOQc0ILEyhFF2kQw=";
+   };
+ 
+   pnpmDeps = pnpm_10.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-7wwviWveMf+xnYmO05MI3XuPVZ/pcSqQi4sGjrEdjGc=";
++    hash = "sha256-vxZxwbJByTk45GDD2FNphMMdeLlF8uxyrlc9x42crNA=";
+     fetcherVersion = 1;
+   };
+ 
