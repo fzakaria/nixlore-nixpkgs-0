@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: 0.12.4 -> 0.12.5
-Date: Mon, 14 Jul 2025 14:29:46 +0000
-Message-ID: <425110.closed.1752503386@nixpkgs.nixlore.dev>
-In-Reply-To: <425110@nixpkgs.nixlore.dev>
-References: <425110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonplus: 0.5.8 -> 0.5.9
+Date: Mon, 14 Jul 2025 14:36:16 +0000
+Message-ID: <425112.c3069849094@nixpkgs.nixlore.dev>
+In-Reply-To: <425112@nixpkgs.nixlore.dev>
+References: <425112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425110
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425112#issuecomment-3069849094
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Also fixed `meta.mainProgram` as the binary name changed in #419362
+
+Thanks. I wonder whether a passthru version test would have caught that - does that use `meta.mainProgram` by default?
