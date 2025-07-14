@@ -1,46 +1,70 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "Ali Caglayan" <alizter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] magic-trace: 1.2.3 -> 1.2.4
-Date: Mon, 14 Jul 2025 13:45:09 +0000
-Message-ID: <425102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] magic-trace: 1.2.3 -> 1.2.4
+Date: Mon, 14 Jul 2025 13:45:10 +0000
+Message-ID: <425102.patch.957fc360b99b@nixpkgs.nixlore.dev>
+In-Reply-To: <425102@nixpkgs.nixlore.dev>
+References: <425102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425102/commits/957fc360b99b554f9f380e79b107ba83b9ff016b
 X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Ali Caglayan <alizter@gmail.com>
 ---
+ pkgs/development/ocaml-modules/magic-trace/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425102
-base-commit: 2f8fd401b92d308dc037eb24b4221bcf43f63be3
+diff --git a/pkgs/development/ocaml-modules/magic-trace/default.nix b/pkgs/development/ocaml-modules/magic-trace/default.nix
+index 1cca903398f6..8bf19a921081 100644
+--- a/pkgs/development/ocaml-modules/magic-trace/default.nix
++++ b/pkgs/development/ocaml-modules/magic-trace/default.nix
+@@ -5,6 +5,7 @@
+   ocaml-crunch,
+   angstrom,
+   async,
++  camlzip,
+   cohttp,
+   cohttp_static_handler ? null,
+   core,
+@@ -14,11 +15,12 @@
+   ppx_jane,
+   re,
+   shell ? null,
++  zstandard ? null,
+ }:
+ 
+ buildDunePackage rec {
+   pname = "magic-trace";
+-  version = "1.2.3";
++  version = "1.2.4";
+ 
+   minimalOCamlVersion = "4.12";
+ 
+@@ -26,7 +28,7 @@ buildDunePackage rec {
+     owner = "janestreet";
+     repo = "magic-trace";
+     rev = "v${version}";
+-    hash = "sha256-cAoaAXZOeWNQh6emm17a9oCis8s4jJxPQMI/NfiUa7g=";
++    hash = "sha256-LkhnlOd5rI8cbOYbVqrkRJ2qTcRn3Zzl6GjQEdjBjVA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,6 +37,7 @@ buildDunePackage rec {
+   buildInputs = [
+     angstrom
+     async
++    camlzip
+     cohttp
+     cohttp_static_handler
+     core
+@@ -44,6 +47,7 @@ buildDunePackage rec {
+     ppx_jane
+     re
+     shell
++    zstandard
+   ];
+ 
+   meta = with lib; {
