@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ppsspp: 1.19.2 -> 1.19.3
-Date: Mon, 14 Jul 2025 13:23:11 +0000
-Message-ID: <425094.patch.34b813a4c603@nixpkgs.nixlore.dev>
-In-Reply-To: <425094@nixpkgs.nixlore.dev>
-References: <425094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.monad-bayes: disable tests on not x86_64-linux
+Date: Mon, 14 Jul 2025 13:23:28 +0000
+Message-ID: <425056.c3069606928@nixpkgs.nixlore.dev>
+In-Reply-To: <425056@nixpkgs.nixlore.dev>
+References: <425056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425094/commits/34b813a4c603f931253e95987b4898f238231962
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425056#issuecomment-3069606928
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pp/ppsspp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This looks absolutely reasonable.
 
-diff --git a/pkgs/by-name/pp/ppsspp/package.nix b/pkgs/by-name/pp/ppsspp/package.nix
-index 05b466d824de..193071f18f3b 100644
---- a/pkgs/by-name/pp/ppsspp/package.nix
-+++ b/pkgs/by-name/pp/ppsspp/package.nix
-@@ -40,14 +40,14 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString enableQt "-qt"
-     + lib.optionalString (!enableQt) "-sdl"
-     + lib.optionalString forceWayland "-wayland";
--  version = "1.19.2";
-+  version = "1.19.3";
- 
-   src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = "ppsspp";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-HwZHV5x60V/H4wx5wgC6VAZY7zHjMt0ZVRDWAnXDvj4=";
-+    hash = "sha256-71oIjUXYGFNyhcXQP65Bd2gYF6golrPR4USwS7bTxFQ=";
-   };
- 
-   patches = lib.optionals useSystemFfmpeg [
+> do you know if the x86_64-darwin machines in your CI are native or emulated via Rosetta?
+
+I don't know, but already because I don't know what's meant by "your CI". I guess you mean the CI in the github repo tweag/monad-bayes, but I'm not a Tweag employee or affiliate (anymore) and can't configure the github repo. From the .github folder I'm guessing that it's the standard free github runners, whatever that means in this case.
