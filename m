@@ -1,20 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ming-Chuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] krita: 5.2.9 -> 5.2.10
-Date: Mon, 14 Jul 2025 13:37:31 +0000
-Message-ID: <425099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krita: 5.2.9 -> 5.2.10
+Date: Mon, 14 Jul 2025 13:37:32 +0000
+Message-ID: <425099.patch.7305d3e84404@nixpkgs.nixlore.dev>
+In-Reply-To: <425099@nixpkgs.nixlore.dev>
+References: <425099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425099/commits/7305d3e84404dbbe13b36f01f9944d06b146f702
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #423985.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8094ca3dde7e436094d06e6fd5f6775beb5b82ad)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/425099
-base-commit: 862006049aaad17783fd628d0944ec9f49f3ce6b
+ pkgs/applications/graphics/krita/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+index beb7a046b7bd..acb72088f0da 100644
+--- a/pkgs/applications/graphics/krita/default.nix
++++ b/pkgs/applications/graphics/krita/default.nix
+@@ -1,7 +1,7 @@
+ { callPackage, ... }:
+ 
+ callPackage ./generic.nix {
+-  version = "5.2.9";
++  version = "5.2.10";
+   kde-channel = "stable";
+-  hash = "sha256-CMmvVW3r8mkxvWUGeS45G0t6MzSlog9RazJJBDNKy6Y=";
++  hash = "sha256-pJrJcrO7lkU0h3XPFpOADL9zXINcqfn1Thep4fMHctU=";
+ }
