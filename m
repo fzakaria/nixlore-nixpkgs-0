@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xattr: 1.1.4 -> 1.2.0
-Date: Mon, 14 Jul 2025 20:44:51 +0000
-Message-ID: <425201.patch.0bb91f1bb19c@nixpkgs.nixlore.dev>
-In-Reply-To: <425201@nixpkgs.nixlore.dev>
-References: <425201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-bgp: 0.15.0 -> 0.16.0
+Date: Mon, 14 Jul 2025 20:46:34 +0000
+Message-ID: <425168.c3070930112@nixpkgs.nixlore.dev>
+In-Reply-To: <425168@nixpkgs.nixlore.dev>
+References: <425168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425201/commits/0bb91f1bb19c3d4f62f57afc17312567d80b402f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425168#issuecomment-3070930112
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xattr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Supports NetBox 4.3.x
 
-diff --git a/pkgs/development/python-modules/xattr/default.nix b/pkgs/development/python-modules/xattr/default.nix
-index dfbaf61a1e74..f90a8afbf64c 100644
---- a/pkgs/development/python-modules/xattr/default.nix
-+++ b/pkgs/development/python-modules/xattr/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "xattr";
--  version = "1.1.4";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-t7AuyyJw2lt+feruqPi1KMFzaEAcK51fY+kfVFtF03I=";
-+    hash = "sha256-pkyOIe/xvhQ6zPgP07j94+KKR4w32imHQq9kesPl4Kc=";
-   };
- 
-   nativeBuildInputs = [
+should work, can't test right now
