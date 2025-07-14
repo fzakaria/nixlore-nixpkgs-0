@@ -1,48 +1,54 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freetds: make build compatible with gettext 0.25
-Date: Mon, 14 Jul 2025 17:07:32 +0000
-Message-ID: <425144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetds: make build compatible with gettext 0.25
+Date: Mon, 14 Jul 2025 17:07:33 +0000
+Message-ID: <425144.patch.a6886c7a6b22@nixpkgs.nixlore.dev>
+In-Reply-To: <425144@nixpkgs.nixlore.dev>
+References: <425144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425144/commits/a6886c7a6b2276bc4edb9c542cca2c74e030a8c3
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes the `freetds` build succeed (and compatible with gettext 0.25)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/fr/freetds/gettext-0.25.patch | 13 +++++++++++++
+ pkgs/by-name/fr/freetds/package.nix        |  4 ++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/by-name/fr/freetds/gettext-0.25.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425144
-base-commit: 32c2021dd30d9e95e381b25e2cce4ed1a8b3bb8e
+diff --git a/pkgs/by-name/fr/freetds/gettext-0.25.patch b/pkgs/by-name/fr/freetds/gettext-0.25.patch
+new file mode 100644
+index 000000000000..d584ad9aefb6
+--- /dev/null
++++ b/pkgs/by-name/fr/freetds/gettext-0.25.patch
+@@ -0,0 +1,13 @@
++diff --git i/configure.ac w/configure.ac
++index bb07bba1..c4e15d53 100644
++--- i/configure.ac
+++++ w/configure.ac
++@@ -20,6 +20,8 @@ AM_INIT_AUTOMAKE([dist-bzip2 parallel-tests subdir-objects foreign])
++ m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES(yes)])
++ AC_CONFIG_HEADERS(include/config.h)
++ AC_CONFIG_MACRO_DIR([m4])
+++AM_GNU_GETTEXT_VERSION([0.25])
+++AM_GNU_GETTEXT([external])
++ 
++ dnl configuration directory will be /usr/local/etc
++ AC_PREFIX_DEFAULT(/usr/local)
+diff --git a/pkgs/by-name/fr/freetds/package.nix b/pkgs/by-name/fr/freetds/package.nix
+index 5c0e0e7d11fe..9a01adc25221 100644
+--- a/pkgs/by-name/fr/freetds/package.nix
++++ b/pkgs/by-name/fr/freetds/package.nix
+@@ -22,6 +22,10 @@ stdenv.mkDerivation rec {
+     hash = "sha256-XLZsRqYKg7iihV5GYUi2+ieWLH/R3LP25dCrF+xf9t0=";
+   };
+ 
++  patches = [
++    ./gettext-0.25.patch
++  ];
++
+   buildInputs = [
+     openssl
+   ] ++ lib.optional odbcSupport unixODBC;
