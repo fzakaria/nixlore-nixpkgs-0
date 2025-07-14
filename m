@@ -1,359 +1,334 @@
 From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixfmt[-rfc-style]: unstable -> 1.0.0
-Date: Mon, 14 Jul 2025 11:41:44 +0000
-Message-ID: <425068.patch.b3bc1e31d0fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] treewide: nixfmt-rfc-style -> nixfmt
+Date: Mon, 14 Jul 2025 11:41:45 +0000
+Message-ID: <425068.patch.d1a4769b38ba@nixpkgs.nixlore.dev>
 In-Reply-To: <425068@nixpkgs.nixlore.dev>
 References: <425068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425068/commits/b3bc1e31d0fc920cc11a79ed4f4bd202961addfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425068/commits/d1a4769b38bad1538d8b7aab3d337809f5bb5bd3
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also:
-- Updates the update script to use stable versions going forward
-- Make pkgs.nixfmt the -rfc-style version and remove the warning
-- Create a (delayed) warning for the -rfc-style version to encourage
-  switching to pkgs.nixfmt in a couple releases
-- Add a release note for the above
+Except:
+- Instances in documentation, because people in older versions
+  can't switch to nixfmt yet due to it having pointed to nixfmt-classic
+  before
+- In code that runs based on a CI Nixpkgs version, which is also a bit
+  older still
+- In update script shebangs, because many of them don't pin Nixpkgs, and run
+  with whatever is in NIX_PATH (and it's not easy to fix this, see
+  https://github.com/NixOS/nixpkgs/issues/425551)
 ---
- doc/release-notes/rl-2511.section.md          |  1 +
- pkgs/by-name/ni/nixfmt-rfc-style/date.txt     |  1 -
- .../ni/nixfmt-rfc-style/generated-package.nix | 61 -------------------
- pkgs/by-name/ni/nixfmt-rfc-style/package.nix  | 36 -----------
- pkgs/by-name/ni/nixfmt-rfc-style/update.sh    | 33 ----------
- pkgs/by-name/ni/nixfmt/generated-package.nix  | 61 +++++++++++++++++++
- pkgs/by-name/ni/nixfmt/package.nix            | 28 +++++++++
- pkgs/by-name/ni/nixfmt/update.sh              | 27 ++++++++
- pkgs/top-level/aliases.nix                    |  8 ++-
- 9 files changed, 124 insertions(+), 132 deletions(-)
- delete mode 100644 pkgs/by-name/ni/nixfmt-rfc-style/date.txt
- delete mode 100644 pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
- delete mode 100644 pkgs/by-name/ni/nixfmt-rfc-style/package.nix
- delete mode 100755 pkgs/by-name/ni/nixfmt-rfc-style/update.sh
- create mode 100644 pkgs/by-name/ni/nixfmt/generated-package.nix
- create mode 100644 pkgs/by-name/ni/nixfmt/package.nix
- create mode 100755 pkgs/by-name/ni/nixfmt/update.sh
+ ci/default.nix                                                | 2 +-
+ maintainers/scripts/auto-rebase/test/default.nix              | 4 ++--
+ pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix  | 2 +-
+ pkgs/build-support/dotnet/add-nuget-deps/default.nix          | 4 ++--
+ pkgs/build-support/vm/default.nix                             | 2 +-
+ pkgs/by-name/el/elm-land/package.nix                          | 4 ++--
+ pkgs/by-name/li/livekit-libwebrtc/gclient2nix.nix             | 4 ++--
+ pkgs/by-name/ni/nil/package.nix                               | 4 ++--
+ pkgs/by-name/ni/nixfmt-tree/package.nix                       | 4 ++--
+ pkgs/by-name/tr/treefmt/tests.nix                             | 4 ++--
+ .../ruby-modules/bundler-update-script/default.nix            | 4 ++--
+ pkgs/development/tools/build-managers/rebar3/default.nix      | 4 ++--
+ pkgs/servers/mobilizon/default.nix                            | 4 ++--
+ pkgs/tools/typesetting/tex/texlive/default.nix                | 4 ++--
+ pkgs/top-level/release-haskell.nix                            | 2 +-
+ 15 files changed, 26 insertions(+), 26 deletions(-)
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 1f28d5222632..cff56cf7cc7d 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -8,6 +8,7 @@
-   this release sets the default march level to `la64v1.0`, covering the desktop and server processors of 3X5000
-   and newer series. However, embedded chips without LSX (Loongson SIMD eXtension), such as 2K0300 SoC, are not
-   supported. `pkgsCross.loongarch64-linux-embedded` can be used to build software and systems for these platforms.
-+- The official Nix formatter `nixfmt` is now stable and available as `pkgs.nixfmt`, deprecating the temporary `pkgs.nixfmt-rfc-style` attribute. The classic `nixfmt` will stay available for some more time as `pkgs.nixfmt-classic`.
+diff --git a/ci/default.nix b/ci/default.nix
+index 42eeadc67def..68fce29901a0 100644
+--- a/ci/default.nix
++++ b/ci/default.nix
+@@ -49,7 +49,7 @@ let
  
- ## Backward Incompatibilities {#sec-nixpkgs-release-25.11-incompatibilities}
+         programs.keep-sorted.enable = true;
  
-diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/date.txt b/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
-deleted file mode 100644
-index 24a34eca600b..000000000000
---- a/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
-+++ /dev/null
-@@ -1 +0,0 @@
--2025-04-04
-diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix b/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
-deleted file mode 100644
-index 1da633e8999d..000000000000
---- a/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
-+++ /dev/null
-@@ -1,61 +0,0 @@
--# This file has been autogenerate with cabal2nix.
--# Update via ./update.sh
--{
--  mkDerivation,
--  base,
--  bytestring,
--  cmdargs,
--  directory,
--  fetchzip,
--  file-embed,
--  filepath,
--  lib,
--  megaparsec,
--  mtl,
--  parser-combinators,
--  pretty-simple,
--  process,
--  safe-exceptions,
--  scientific,
--  text,
--  transformers,
--  unix,
--}:
--mkDerivation {
--  pname = "nixfmt";
--  version = "0.6.0";
--  src = fetchzip {
--    url = "https://github.com/nixos/nixfmt/archive/65af4b69133d19f534d97746c97c2d5b464f43b4.tar.gz";
--    sha256 = "0l0w3janvss1n1j7qkcml97zndm2jm2gbrzzs9d8l0ixnrw0cd5r";
--  };
--  isLibrary = true;
--  isExecutable = true;
--  libraryHaskellDepends = [
--    base
--    megaparsec
--    mtl
--    parser-combinators
--    pretty-simple
--    scientific
--    text
--    transformers
--  ];
--  executableHaskellDepends = [
--    base
--    bytestring
--    cmdargs
--    directory
--    file-embed
--    filepath
--    process
--    safe-exceptions
--    text
--    transformers
--    unix
--  ];
--  jailbreak = true;
--  homepage = "https://github.com/NixOS/nixfmt";
--  description = "Official formatter for Nix code";
--  license = lib.licenses.mpl20;
--  mainProgram = "nixfmt";
--}
-diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/package.nix b/pkgs/by-name/ni/nixfmt-rfc-style/package.nix
-deleted file mode 100644
-index 90e659765b68..000000000000
---- a/pkgs/by-name/ni/nixfmt-rfc-style/package.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--  haskell,
--  haskellPackages,
--  lib,
--  runCommand,
+-        # This uses nixfmt-rfc-style underneath,
++        # This uses nixfmt underneath,
+         # the default formatter for Nix code.
+         # See https://github.com/NixOS/nixfmt
+         programs.nixfmt.enable = true;
+diff --git a/maintainers/scripts/auto-rebase/test/default.nix b/maintainers/scripts/auto-rebase/test/default.nix
+index fd6ce30d24ac..d57a3dabde60 100644
+--- a/maintainers/scripts/auto-rebase/test/default.nix
++++ b/maintainers/scripts/auto-rebase/test/default.nix
+@@ -9,7 +9,7 @@ let
+     stdenvNoCC
+     gitMinimal
+     treefmt
+-    nixfmt-rfc-style
++    nixfmt
+     ;
+ in
+ 
+@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation {
+   nativeBuildInputs = [
+     gitMinimal
+     treefmt
+-    nixfmt-rfc-style
++    nixfmt
+   ];
+   patchPhase = ''
+     patchShebangs .
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix b/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
+index 3838271d4924..bf685185c764 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
+@@ -13,7 +13,7 @@ pkgs.mkShell {
+ 
+   packages = [
+     pkgs.bash
+-    pkgs.nixfmt-rfc-style
++    pkgs.nixfmt
+   ];
+ 
+   EMACS2NIX = src;
+diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+index 7ddd7a556d40..29359fc01a87 100644
+--- a/pkgs/build-support/dotnet/add-nuget-deps/default.nix
++++ b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+@@ -5,7 +5,7 @@
+   lib,
+   replaceVarsWith,
+   nuget-to-nix,
 -  nixfmt-rfc-style,
--}:
--let
--  inherit (haskell.lib.compose) overrideCabal justStaticExecutables;
--
--  overrides = rec {
--    version = "unstable-${lib.fileContents ./date.txt}";
--
--    passthru.updateScript = ./update.sh;
--
--    teams = [ lib.teams.formatter ];
--
--    preBuild = ''
--      echo -n 'nixpkgs-${version}' > .version
--    '';
--
--    # These tests can be run with the following command.
--    #
--    # $ nix-build -A nixfmt-rfc-style.tests
--    passthru.tests =
--      runCommand "nixfmt-rfc-style-tests" { nativeBuildInputs = [ nixfmt-rfc-style ]; }
--        ''
--          nixfmt --version > $out
--        '';
--  };
--  raw-pkg = haskellPackages.callPackage ./generated-package.nix { };
--in
--lib.pipe raw-pkg [
--  (overrideCabal overrides)
--  justStaticExecutables
--]
-diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/update.sh b/pkgs/by-name/ni/nixfmt-rfc-style/update.sh
-deleted file mode 100755
-index 9213c7396452..000000000000
---- a/pkgs/by-name/ni/nixfmt-rfc-style/update.sh
-+++ /dev/null
-@@ -1,33 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -i bash -p cabal2nix curl jq
--#
--# This script will update the nixfmt-rfc-style derivation to the latest version using
--# cabal2nix.
--
--set -eo pipefail
--
--# This is the directory of this update.sh script.
--script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
--
--derivation_file="${script_dir}/generated-package.nix"
--date_file="${script_dir}/date.txt"
--
--# This is the latest version of nixfmt-rfc-style branch on GitHub.
--new_version=$(curl --silent https://api.github.com/repos/nixos/nixfmt/git/refs/heads/master | jq '.object.sha' --raw-output)
--new_date=$(curl --silent https://api.github.com/repos/nixos/nixfmt/git/commits/"$new_version" | jq '.committer.date' --raw-output)
--
--echo "Updating nixfmt-rfc-style to version $new_date."
--echo "Running cabal2nix and outputting to ${derivation_file}..."
--
--cat > "$derivation_file" << EOF
--# This file has been autogenerate with cabal2nix.
--# Update via ./update.sh
--EOF
--
--cabal2nix --jailbreak \
--  "https://github.com/nixos/nixfmt/archive/${new_version}.tar.gz" \
--  >> "$derivation_file"
--
--date --date="$new_date" -I > "$date_file"
--
--echo "Finished."
-diff --git a/pkgs/by-name/ni/nixfmt/generated-package.nix b/pkgs/by-name/ni/nixfmt/generated-package.nix
-new file mode 100644
-index 000000000000..03e7998038e4
---- /dev/null
-+++ b/pkgs/by-name/ni/nixfmt/generated-package.nix
-@@ -0,0 +1,61 @@
-+# This file has been autogenerate with cabal2nix.
-+# Update via ./update.sh
-+{
-+  mkDerivation,
-+  base,
-+  bytestring,
-+  cmdargs,
-+  directory,
-+  fetchzip,
-+  file-embed,
-+  filepath,
-+  lib,
-+  megaparsec,
-+  mtl,
-+  parser-combinators,
-+  pretty-simple,
-+  process,
-+  safe-exceptions,
-+  scientific,
-+  text,
-+  transformers,
-+  unix,
-+}:
-+mkDerivation {
-+  pname = "nixfmt";
-+  version = "1.0.0";
-+  src = fetchzip {
-+    url = "https://github.com/nixos/nixfmt/archive/v1.0.0.tar.gz";
-+    sha256 = "0iy2p893b2b5y4mvhy0d62675a7nd8fc6jm9mr32v9h2baj9ii3p";
-+  };
-+  isLibrary = true;
-+  isExecutable = true;
-+  libraryHaskellDepends = [
-+    base
-+    megaparsec
-+    mtl
-+    parser-combinators
-+    pretty-simple
-+    scientific
-+    text
-+    transformers
-+  ];
-+  executableHaskellDepends = [
-+    base
-+    bytestring
-+    cmdargs
-+    directory
-+    file-embed
-+    filepath
-+    process
-+    safe-exceptions
-+    text
-+    transformers
-+    unix
-+  ];
-+  jailbreak = true;
-+  homepage = "https://github.com/NixOS/nixfmt";
-+  description = "Official formatter for Nix code";
-+  license = lib.licenses.mpl20;
-+  mainProgram = "nixfmt";
-+}
-diff --git a/pkgs/by-name/ni/nixfmt/package.nix b/pkgs/by-name/ni/nixfmt/package.nix
-new file mode 100644
-index 000000000000..93a198f73f2a
---- /dev/null
-+++ b/pkgs/by-name/ni/nixfmt/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  haskell,
-+  haskellPackages,
-+  lib,
-+  runCommand,
 +  nixfmt,
-+}:
-+let
-+  inherit (haskell.lib.compose) overrideCabal justStaticExecutables;
-+
-+  overrides = {
-+    passthru.updateScript = ./update.sh;
-+
-+    teams = [ lib.teams.formatter ];
-+
-+    # These tests can be run with the following command.
-+    #
-+    # $ nix-build -A nixfmt.tests
-+    passthru.tests = runCommand "nixfmt-tests" { nativeBuildInputs = [ nixfmt ]; } ''
-+      nixfmt --version > $out
-+    '';
-+  };
-+  raw-pkg = haskellPackages.callPackage ./generated-package.nix { };
-+in
-+lib.pipe raw-pkg [
-+  (overrideCabal overrides)
-+  justStaticExecutables
-+]
-diff --git a/pkgs/by-name/ni/nixfmt/update.sh b/pkgs/by-name/ni/nixfmt/update.sh
-new file mode 100755
-index 000000000000..3a44a0c6279a
---- /dev/null
-+++ b/pkgs/by-name/ni/nixfmt/update.sh
-@@ -0,0 +1,27 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p cabal2nix curl jq
-+#
-+# This script will update the nixfmt derivation to the latest version using
-+# cabal2nix.
-+
-+set -eo pipefail
-+
-+# This is the directory of this update.sh script.
-+script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
-+derivation_file="${script_dir}/generated-package.nix"
-+
-+release_tag=$(curl --silent https://api.github.com/repos/NixOS/nixfmt/releases/latest | jq '.tag_name' --raw-output)
-+
-+echo "Updating nixfmt to version $release_tag."
-+echo "Running cabal2nix and outputting to ${derivation_file}..."
-+
-+cat > "$derivation_file" << EOF
-+# This file has been autogenerate with cabal2nix.
-+# Update via ./update.sh
-+EOF
-+
-+cabal2nix --jailbreak \
-+  "https://github.com/nixos/nixfmt/archive/${release_tag}.tar.gz" \
-+  >> "$derivation_file"
-+
-+echo "Finished."
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 9789bd3c3de6..d2cbe7fd7b27 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1412,7 +1412,13 @@ mapAliases {
-   nixStable = nixVersions.stable; # Added 2022-01-24
-   nixUnstable = throw "nixUnstable has been removed. For bleeding edge (Nix master, roughly weekly updated) use nixVersions.git, otherwise use nixVersions.latest."; # Converted to throw 2024-04-22
-   nix_2_3 = nixVersions.nix_2_3;
--  nixfmt = lib.warnOnInstantiate "nixfmt was renamed to nixfmt-classic. The nixfmt attribute may be used for the new RFC 166-style formatter in the future, which is currently available as nixfmt-rfc-style" nixfmt-classic; # Added 2024-03-31
-+  nixfmt-rfc-style =
-+    if lib.oldestSupportedReleaseIsAtLeast 2511 then
-+      lib.warnOnInstantiate
-+        "nixfmt-rfc-style is now the same as pkgs.nixfmt which should be used instead."
-+        nixfmt # Added 2025-07-14
-+    else
-+      nixfmt;
+   nuget-to-json,
+   cacert,
+   fetchNupkg,
+@@ -90,7 +90,7 @@ attrs
+             replacements = {
+               binPath = lib.makeBinPath [
+                 nuget-to-nix
+-                nixfmt-rfc-style
++                nixfmt
+                 nuget-to-json
+               ];
+             };
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index 73db05beaa39..ec9782e04b51 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -909,7 +909,7 @@ rec {
+         nativeBuildInputs = [
+           buildPackages.perl
+           buildPackages.dpkg
+-          buildPackages.nixfmt-rfc-style
++          buildPackages.nixfmt
+         ];
+       }
+       ''
+diff --git a/pkgs/by-name/el/elm-land/package.nix b/pkgs/by-name/el/elm-land/package.nix
+index 92c09252b378..07b4c59f6a9b 100644
+--- a/pkgs/by-name/el/elm-land/package.nix
++++ b/pkgs/by-name/el/elm-land/package.nix
+@@ -7,7 +7,7 @@
+   writeShellScript,
+   nix-update,
+   elm2nix,
+-  nixfmt-rfc-style,
++  nixfmt,
+ }:
  
-   # When the nixops_unstable alias is removed, nixops_unstable_minimal can be renamed to nixops_unstable.
+ buildNpmPackage rec {
+@@ -53,7 +53,7 @@ buildNpmPackage rec {
+     cp "$(nix-build -A "$UPDATE_NIX_ATTR_PATH".src)/projects/cli/src/codegen/elm.json" elm.json
+     trap 'rm -rf elm.json registry.dat &> /dev/null' EXIT
+     ${lib.getExe elm2nix} convert > pkgs/by-name/el/elm-land/elm-srcs.nix
+-    ${lib.getExe nixfmt-rfc-style} pkgs/by-name/el/elm-land/elm-srcs.nix
++    ${lib.getExe nixfmt} pkgs/by-name/el/elm-land/elm-srcs.nix
+     ${lib.getExe elm2nix} snapshot
+     cp registry.dat pkgs/by-name/el/elm-land/registry.dat
+   '';
+diff --git a/pkgs/by-name/li/livekit-libwebrtc/gclient2nix.nix b/pkgs/by-name/li/livekit-libwebrtc/gclient2nix.nix
+index 0b81afcdbd28..fe2fb3cfebc5 100644
+--- a/pkgs/by-name/li/livekit-libwebrtc/gclient2nix.nix
++++ b/pkgs/by-name/li/livekit-libwebrtc/gclient2nix.nix
+@@ -8,7 +8,7 @@
+   nix-prefetch-git,
+   nix,
+   coreutils,
+-  nixfmt-rfc-style,
++  nixfmt,
+   makeWrapper,
+ }:
+ # Based on https://github.com/milahu/gclient2nix
+@@ -19,7 +19,7 @@ let
+     nix-prefetch-git
+     nix
+     coreutils
+-    nixfmt-rfc-style
++    nixfmt
+   ];
+ in
+ buildPythonPackage {
+diff --git a/pkgs/by-name/ni/nil/package.nix b/pkgs/by-name/ni/nil/package.nix
+index 23b85a6dd50e..4a534b06b729 100644
+--- a/pkgs/by-name/ni/nil/package.nix
++++ b/pkgs/by-name/ni/nil/package.nix
+@@ -3,7 +3,7 @@
+   rustPlatform,
+   fetchFromGitHub,
+   nix,
+-  nixfmt-rfc-style,
++  nixfmt,
+   nix-update-script,
+ }:
  
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   env = {
+     CFG_RELEASE = version;
+-    CFG_DEFAULT_FORMATTER = lib.getExe nixfmt-rfc-style;
++    CFG_DEFAULT_FORMATTER = lib.getExe nixfmt;
+   };
+ 
+   # might be related to https://github.com/NixOS/nix/issues/5884
+diff --git a/pkgs/by-name/ni/nixfmt-tree/package.nix b/pkgs/by-name/ni/nixfmt-tree/package.nix
+index a36a449b3449..d66d23ef3d2e 100644
+--- a/pkgs/by-name/ni/nixfmt-tree/package.nix
++++ b/pkgs/by-name/ni/nixfmt-tree/package.nix
+@@ -2,14 +2,14 @@
+   lib,
+   runCommand,
+   treefmt,
+-  nixfmt-rfc-style,
++  nixfmt,
+   nixfmt-tree,
+   git,
+   writableTmpDirAsHomeHook,
+ 
+   settings ? { },
+   runtimeInputs ? [ ],
+-  nixfmtPackage ? nixfmt-rfc-style,
++  nixfmtPackage ? nixfmt,
+ 
+   # NOTE: `runtimePackages` is deprecated. Use `nixfmtPackage` and/or `runtimeInputs`.
+   runtimePackages ? [ nixfmtPackage ],
+diff --git a/pkgs/by-name/tr/treefmt/tests.nix b/pkgs/by-name/tr/treefmt/tests.nix
+index 763bb14e5656..fd84f398012b 100644
+--- a/pkgs/by-name/tr/treefmt/tests.nix
++++ b/pkgs/by-name/tr/treefmt/tests.nix
+@@ -3,7 +3,7 @@
+   runCommand,
+   testers,
+   treefmt,
+-  nixfmt-rfc-style,
++  nixfmt,
+ }:
+ let
+   inherit (treefmt) buildConfig withConfig;
+@@ -29,7 +29,7 @@ let
+ 
+   nixfmtExamplePackage = withConfig {
+     settings = nixfmtExampleConfig;
+-    runtimeInputs = [ nixfmt-rfc-style ];
++    runtimeInputs = [ nixfmt ];
+   };
+ in
+ {
+diff --git a/pkgs/development/ruby-modules/bundler-update-script/default.nix b/pkgs/development/ruby-modules/bundler-update-script/default.nix
+index 2135e42a2279..e248851bf7d8 100644
+--- a/pkgs/development/ruby-modules/bundler-update-script/default.nix
++++ b/pkgs/development/ruby-modules/bundler-update-script/default.nix
+@@ -7,7 +7,7 @@
+   coreutils,
+   git,
+   nix,
+-  nixfmt-rfc-style,
++  nixfmt,
+ }:
+ 
+ attrPath:
+@@ -22,7 +22,7 @@ let
+         coreutils
+         git
+         nix
+-        nixfmt-rfc-style
++        nixfmt
+       ]
+     }
+     set -o errexit
+diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
+index e40040332bd1..db9a1b5986e7 100644
+--- a/pkgs/development/tools/build-managers/rebar3/default.nix
++++ b/pkgs/development/tools/build-managers/rebar3/default.nix
+@@ -12,7 +12,7 @@
+   git,
+   gnused,
+   nix,
+-  nixfmt-rfc-style,
++  nixfmt,
+   rebar3-nix,
+ }:
+ 
+@@ -95,7 +95,7 @@ let
+           git
+           gnused
+           nix
+-          nixfmt-rfc-style
++          nixfmt
+           (rebar3WithPlugins { globalPlugins = [ rebar3-nix ]; })
+         ]
+       }
+diff --git a/pkgs/servers/mobilizon/default.nix b/pkgs/servers/mobilizon/default.nix
+index 61dd5c7f8dfa..c62fe672acfc 100644
+--- a/pkgs/servers/mobilizon/default.nix
++++ b/pkgs/servers/mobilizon/default.nix
+@@ -8,7 +8,7 @@
+   git,
+   cmake,
+   nixosTests,
+-  nixfmt-rfc-style,
++  nixfmt,
+   mobilizon-frontend,
+   ...
+ }:
+@@ -145,7 +145,7 @@ mixRelease rec {
+       set -eou pipefail
+ 
+       ${lib.getExe mix2nix} '${src}/mix.lock' > pkgs/servers/mobilizon/mix.nix
+-      ${lib.getExe nixfmt-rfc-style} pkgs/servers/mobilizon/mix.nix
++      ${lib.getExe nixfmt} pkgs/servers/mobilizon/mix.nix
+     '';
+     elixirPackage = beamPackages.elixir;
+   };
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index b836687b7d9c..36435d58ff42 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -43,7 +43,7 @@
+   makeFontsConf,
+   useFixedHashes ? true,
+   recurseIntoAttrs,
+-  nixfmt-rfc-style,
++  nixfmt,
+ }:
+ let
+   stdenv = gcc12Stdenv;
+@@ -151,7 +151,7 @@ let
+         tl2nix = ./tl2nix.sed;
+       }
+       ''
+-        xzcat "$tlpdbxz" | sed -rn -f "$tl2nix" | uniq | ${lib.getExe nixfmt-rfc-style} > "$out"
++        xzcat "$tlpdbxz" | sed -rn -f "$tl2nix" | uniq | ${lib.getExe nixfmt} > "$out"
+       '';
+ 
+   # map: name -> fixed-output hash
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 9350d267e323..124e77761ad8 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -346,7 +346,7 @@ let
+         nix-script
+         nix-tree
+         nixfmt-classic
+-        nixfmt-rfc-style
++        nixfmt
+         nota
+         nvfetcher
+         oama
