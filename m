@@ -1,19 +1,39 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sdl2-compat: pkg-config failures when including core and extra libraries
+Subject: [PATCH 1/1] terraform-providers.datadog: 3.66.0 -> 3.67.0
 Date: Mon, 14 Jul 2025 22:01:00 +0000
-Message-ID: <425109.c3071166719@nixpkgs.nixlore.dev>
-In-Reply-To: <425109@nixpkgs.nixlore.dev>
-References: <425109@nixpkgs.nixlore.dev>
+Message-ID: <425218.patch.e74c2dd01028@nixpkgs.nixlore.dev>
+In-Reply-To: <425218@nixpkgs.nixlore.dev>
+References: <425218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425109#issuecomment-3071166719
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425218/commits/e74c2dd01028ca87eea332c350ad355ce279a3f6
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why does it break though? I would think you should be able to statically compile if only for personal use?
+---
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-When you link statically, the `Requires.private` field of `.pc` files kicks in since now you need to link dependencies which are normally linked to the shared library to your own executable (e.g., for `SDL2_image` that would be `libtiff-4 libwebpdemux libwebp`). However, these dependencies are not visible in your dev shell, only inside the derivation of the library so when `pkg-config` is trying to produce flags for compiler it cannot find the `.pc` files of these dependencies thus reporting error.
-
-You could work around that by manually listing these private dependencies (and their private dependencies, and theirs, and so on) inside your dev shell but that is a brittle solution and may stop working in the future.
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index b5b4b9e5b15f..acdb5606a42b 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -326,13 +326,13 @@
+     "vendorHash": "sha256-ZCMSmOCPEMxCSpl3DjIUGPj1W/KNJgyjtHpmQ19JquA="
+   },
+   "datadog": {
+-    "hash": "sha256-FYgjffK21Z/a7wpke5/Um0f8NiDfs7Xf4l7/f3i41+g=",
++    "hash": "sha256-u+iiWStjO2OFMkQp8Skynb4seTK61ETSKrEP+6o16LA=",
+     "homepage": "https://registry.terraform.io/providers/DataDog/datadog",
+     "owner": "DataDog",
+     "repo": "terraform-provider-datadog",
+-    "rev": "v3.66.0",
++    "rev": "v3.67.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-9YkSNGNcdMBLJZSlMTGoDrLZFTeGSTfhX1H8ub77Ebk="
++    "vendorHash": "sha256-fLdJxYuN4p0ZwXUXcN6BtATcwVg9asgdjHg9nOPcxK4="
+   },
+   "deno": {
+     "hash": "sha256-7IvJrhXMeAmf8e21QBdYNSJyVMEzLpat4Tm4zHWglW8=",
