@@ -1,48 +1,142 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] instaloader: migrate to by-name
-Date: Mon, 14 Jul 2025 15:37:16 +0000
-Message-ID: <425127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] instaloader: migrate to by-name
+Date: Mon, 14 Jul 2025 15:37:17 +0000
+Message-ID: <425127.patch.31c1369438d1@nixpkgs.nixlore.dev>
+In-Reply-To: <425127@nixpkgs.nixlore.dev>
+References: <425127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425127/commits/31c1369438d1b8ca8d3aff30b8f9694ca6a45328
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate instaloader to by-name
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 
-## Things done
+Apply suggestion from @Aleksanaa
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 
+Update pkgs/by-name/in/instaloader/package.nix
+
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
+
+Update pkgs/by-name/in/instaloader/package.nix
+
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
+
+instaloader: format with treefmt
 ---
+ pkgs/by-name/in/instaloader/package.nix | 37 +++++++++++++++++++++
+ pkgs/tools/misc/instaloader/default.nix | 43 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 37 insertions(+), 45 deletions(-)
+ create mode 100644 pkgs/by-name/in/instaloader/package.nix
+ delete mode 100644 pkgs/tools/misc/instaloader/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425127
-base-commit: c93d5c01290d61b43e218a5d043abf62799953f8
+diff --git a/pkgs/by-name/in/instaloader/package.nix b/pkgs/by-name/in/instaloader/package.nix
+new file mode 100644
+index 000000000000..60d9ec1ed193
+--- /dev/null
++++ b/pkgs/by-name/in/instaloader/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "instaloader";
++  version = "4.14.2";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "instaloader";
++    repo = "instaloader";
++    tag = "v${version}";
++    hash = "sha256-q5/lZ+BHnrod0vG/ZJw/5iJRKKaP3Gbns5yaZH0P2rE=";
++  };
++
++  build-system = [
++    python3Packages.setuptools
++  ];
++
++  dependencies = [
++    python3Packages.requests
++    python3Packages.sphinx
++  ];
++
++  pythonImportsCheck = [ "instaloader" ];
++
++  meta = {
++    homepage = "https://instaloader.github.io/";
++    description = "Download pictures (or videos) along with their captions and other metadata from Instagram";
++    maintainers = with lib.maintainers; [ creator54 ];
++    license = lib.licenses.mit;
++    mainProgram = "instaloader";
++  };
++}
+diff --git a/pkgs/tools/misc/instaloader/default.nix b/pkgs/tools/misc/instaloader/default.nix
+deleted file mode 100644
+index bad52de30dd2..000000000000
+--- a/pkgs/tools/misc/instaloader/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  pythonOlder,
+-  fetchFromGitHub,
+-  setuptools,
+-  sphinx,
+-  requests,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "instaloader";
+-  version = "4.14.2";
+-  format = "pyproject";
+-
+-  disabled = pythonOlder "3.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "instaloader";
+-    repo = "instaloader";
+-    tag = "v${version}";
+-    sha256 = "sha256-q5/lZ+BHnrod0vG/ZJw/5iJRKKaP3Gbns5yaZH0P2rE=";
+-  };
+-
+-  nativeBuildInputs = [
+-    setuptools
+-  ];
+-
+-  propagatedBuildInputs = [
+-    requests
+-    sphinx
+-  ];
+-
+-  pythonImportsCheck = [ "instaloader" ];
+-
+-  meta = with lib; {
+-    homepage = "https://instaloader.github.io/";
+-    description = "Download pictures (or videos) along with their captions and other metadata from Instagram";
+-    maintainers = with maintainers; [ creator54 ];
+-    license = licenses.mit;
+-    mainProgram = "instaloader";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 785dbf474368..af6e7a822fca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14776,8 +14776,6 @@ with pkgs;
+ 
+   ibmcloud-cli = callPackage ../tools/admin/ibmcloud-cli { stdenv = stdenvNoCC; };
+ 
+-  instaloader = python3Packages.callPackage ../tools/misc/instaloader { };
+-
+   iortcw = callPackage ../games/iortcw { };
+   # used as base package for iortcw forks
+   iortcw_sp = callPackage ../games/iortcw/sp.nix { };
