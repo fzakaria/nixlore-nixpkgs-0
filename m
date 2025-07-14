@@ -1,50 +1,48 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.monad-bayes: disable tests on not x86_64-linux
-Date: Mon, 14 Jul 2025 10:48:45 +0000
-Message-ID: <425056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.monad-bayes: disable tests on not x86_64-linux
+Date: Mon, 14 Jul 2025 10:48:46 +0000
+Message-ID: <425056.patch.5b9376194fb7@nixpkgs.nixlore.dev>
+In-Reply-To: <425056@nixpkgs.nixlore.dev>
+References: <425056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425056/commits/5b9376194fb7c45977e5896768a40baf89cf57c0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test suite checks floating point numbers against expected results which can easily fail due to precision issues. We should only attempt to run the test suite on platforms upstream also checks.
+The test suite checks floating point numbers against expected results
+which can easily fail due to precision issues. We should only attempt to
+run the test suite on platforms upstream also checks.
 
-On Hydra, the test suite also fails on x86_64-darwin which I'm putting down to the underlying machines actually being aarch64-darwin host. I may be wrong on that, though. @turion do you know if the x86_64-darwin machines in your CI are native or emulated via Rosetta?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+On Hydra, the test suite also fails on x86_64-darwin which I'm putting
+down to the underlying machines actually being aarch64-darwin host. I
+may be wrong on that, though.
 ---
+ .../haskell-modules/configuration-common.nix         | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425056
-base-commit: 7111859f483088201d45c0036b5b2598dfc7d5d3
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 1f2bb0174a32..9cf00c318a16 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -3214,6 +3214,18 @@ with haskellLib;
+   brillo-juicy = warnAfterVersion "0.2.4" (doJailbreak super.brillo-juicy);
+   brillo = warnAfterVersion "1.13.3" (doJailbreak super.brillo);
+ 
++  # Floating point precision issues. Test suite is only checked on x86_64.
++  # https://github.com/tweag/monad-bayes/issues/368
++  monad-bayes = dontCheckIf (
++    let
++      inherit (pkgs.stdenv) hostPlatform;
++    in
++    !hostPlatform.isx86_64
++    # Presumably because we emulate x86_64-darwin via Rosetta, x86_64-darwin
++    # also fails on Hydra
++    || hostPlatform.isDarwin
++  ) super.monad-bayes;
++
+   # 2025-04-13: jailbreak to allow th-abstraction >= 0.7
+   crucible = warnAfterVersion "0.7.2" (
+     doJailbreak (
