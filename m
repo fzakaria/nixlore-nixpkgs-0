@@ -1,334 +1,243 @@
 From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] treewide: nixfmt-rfc-style -> nixfmt
-Date: Mon, 14 Jul 2025 11:41:45 +0000
-Message-ID: <425068.patch.d1a4769b38ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] treewide: Remove nixfmt-rfc-style from update script shebangs
+Date: Mon, 14 Jul 2025 11:41:46 +0000
+Message-ID: <425068.patch.b68cc636d3d1@nixpkgs.nixlore.dev>
 In-Reply-To: <425068@nixpkgs.nixlore.dev>
 References: <425068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425068/commits/d1a4769b38bad1538d8b7aab3d337809f5bb5bd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425068/commits/b68cc636d3d150925699486e3122a1d8da4e4984
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Except:
-- Instances in documentation, because people in older versions
-  can't switch to nixfmt yet due to it having pointed to nixfmt-classic
-  before
-- In code that runs based on a CI Nixpkgs version, which is also a bit
-  older still
-- In update script shebangs, because many of them don't pin Nixpkgs, and run
-  with whatever is in NIX_PATH (and it's not easy to fix this, see
-  https://github.com/NixOS/nixpkgs/issues/425551)
----
- ci/default.nix                                                | 2 +-
- maintainers/scripts/auto-rebase/test/default.nix              | 4 ++--
- pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix  | 2 +-
- pkgs/build-support/dotnet/add-nuget-deps/default.nix          | 4 ++--
- pkgs/build-support/vm/default.nix                             | 2 +-
- pkgs/by-name/el/elm-land/package.nix                          | 4 ++--
- pkgs/by-name/li/livekit-libwebrtc/gclient2nix.nix             | 4 ++--
- pkgs/by-name/ni/nil/package.nix                               | 4 ++--
- pkgs/by-name/ni/nixfmt-tree/package.nix                       | 4 ++--
- pkgs/by-name/tr/treefmt/tests.nix                             | 4 ++--
- .../ruby-modules/bundler-update-script/default.nix            | 4 ++--
- pkgs/development/tools/build-managers/rebar3/default.nix      | 4 ++--
- pkgs/servers/mobilizon/default.nix                            | 4 ++--
- pkgs/tools/typesetting/tex/texlive/default.nix                | 4 ++--
- pkgs/top-level/release-haskell.nix                            | 2 +-
- 15 files changed, 26 insertions(+), 26 deletions(-)
+Based on the Nixpkgs used and the version of nixfmt-rfc-style in that
+version, it's likely that not the correct version is used.
 
-diff --git a/ci/default.nix b/ci/default.nix
-index 42eeadc67def..68fce29901a0 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -49,7 +49,7 @@ let
+Update scripts should instead run within a Nixpkgs development shell
+(`nix-shell`/`nix develop`/`direnv`), where the correct version of
+`nixfmt` (although `treefmt` should be preferred) is always available.
+---
+ maintainers/scripts/haskell/regenerate-hackage-packages.sh | 2 +-
+ maintainers/scripts/haskell/update-cabal2nix-unstable.sh   | 2 +-
+ pkgs/by-name/br/bruijn/update.sh                           | 2 +-
+ pkgs/by-name/cr/creek/update.sh                            | 2 +-
+ pkgs/by-name/dp/dprint/plugins/update-plugins.py           | 2 +-
+ pkgs/by-name/ej/ejabberd/update.sh                         | 2 +-
+ pkgs/by-name/fl/flow-control/update.sh                     | 2 +-
+ pkgs/by-name/gr/gren/update.sh                             | 2 +-
+ pkgs/by-name/ms/msgraph-cli/update.sh                      | 2 +-
+ pkgs/by-name/mu/music-assistant/update-providers.py        | 2 +-
+ pkgs/by-name/oa/oama/update.sh                             | 2 +-
+ pkgs/by-name/ri/river-bedload/update-build-zig-zon.sh      | 2 +-
+ pkgs/by-name/ri/river/update.sh                            | 2 +-
+ pkgs/by-name/wa/waylock/update.sh                          | 2 +-
+ pkgs/development/beam-modules/elvis-erlang/default.nix     | 2 +-
+ pkgs/development/beam-modules/erlang-ls/default.nix        | 2 +-
+ pkgs/development/compilers/dotnet/update.sh                | 2 +-
+ pkgs/servers/home-assistant/update-component-packages.py   | 2 +-
+ 18 files changed, 18 insertions(+), 18 deletions(-)
+
+diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+index 3b7c0a8297e1..58bb433f010e 100755
+--- a/maintainers/scripts/haskell/regenerate-hackage-packages.sh
++++ b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env nix-shell
+-#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git nixfmt-rfc-style -I nixpkgs=.
++#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git -I nixpkgs=.
  
-         programs.keep-sorted.enable = true;
+ set -euo pipefail
  
--        # This uses nixfmt-rfc-style underneath,
-+        # This uses nixfmt underneath,
-         # the default formatter for Nix code.
-         # See https://github.com/NixOS/nixfmt
-         programs.nixfmt.enable = true;
-diff --git a/maintainers/scripts/auto-rebase/test/default.nix b/maintainers/scripts/auto-rebase/test/default.nix
-index fd6ce30d24ac..d57a3dabde60 100644
---- a/maintainers/scripts/auto-rebase/test/default.nix
-+++ b/maintainers/scripts/auto-rebase/test/default.nix
-@@ -9,7 +9,7 @@ let
-     stdenvNoCC
-     gitMinimal
-     treefmt
--    nixfmt-rfc-style
-+    nixfmt
-     ;
- in
+diff --git a/maintainers/scripts/haskell/update-cabal2nix-unstable.sh b/maintainers/scripts/haskell/update-cabal2nix-unstable.sh
+index 21c3686ad296..866e7d2a6639 100755
+--- a/maintainers/scripts/haskell/update-cabal2nix-unstable.sh
++++ b/maintainers/scripts/haskell/update-cabal2nix-unstable.sh
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env nix-shell
+-#! nix-shell -i bash -p coreutils curl jq gnused haskellPackages.cabal2nix-unstable nixfmt-rfc-style -I nixpkgs=.
++#! nix-shell -i bash -p coreutils curl jq gnused haskellPackages.cabal2nix-unstable -I nixpkgs=.
  
-@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation {
-   nativeBuildInputs = [
-     gitMinimal
-     treefmt
--    nixfmt-rfc-style
-+    nixfmt
-   ];
-   patchPhase = ''
-     patchShebangs .
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix b/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
-index 3838271d4924..bf685185c764 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
-@@ -13,7 +13,7 @@ pkgs.mkShell {
+ # Updates cabal2nix-unstable to the latest master of the nixos/cabal2nix repository.
+ # See regenerate-hackage-packages.sh for details on the purpose of this script.
+diff --git a/pkgs/by-name/br/bruijn/update.sh b/pkgs/by-name/br/bruijn/update.sh
+index 40454a4d226c..837a3a680170 100755
+--- a/pkgs/by-name/br/bruijn/update.sh
++++ b/pkgs/by-name/br/bruijn/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p coreutils cabal2nix curl jq nixfmt-rfc-style
++#!nix-shell -i bash -p coreutils cabal2nix curl jq
  
-   packages = [
-     pkgs.bash
--    pkgs.nixfmt-rfc-style
-+    pkgs.nixfmt
-   ];
+ set -euo pipefail
  
-   EMACS2NIX = src;
-diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-index 7ddd7a556d40..29359fc01a87 100644
---- a/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-+++ b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-@@ -5,7 +5,7 @@
-   lib,
-   replaceVarsWith,
-   nuget-to-nix,
--  nixfmt-rfc-style,
-+  nixfmt,
-   nuget-to-json,
-   cacert,
-   fetchNupkg,
-@@ -90,7 +90,7 @@ attrs
-             replacements = {
-               binPath = lib.makeBinPath [
-                 nuget-to-nix
--                nixfmt-rfc-style
-+                nixfmt
-                 nuget-to-json
-               ];
-             };
-diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 73db05beaa39..ec9782e04b51 100644
---- a/pkgs/build-support/vm/default.nix
-+++ b/pkgs/build-support/vm/default.nix
-@@ -909,7 +909,7 @@ rec {
-         nativeBuildInputs = [
-           buildPackages.perl
-           buildPackages.dpkg
--          buildPackages.nixfmt-rfc-style
-+          buildPackages.nixfmt
-         ];
-       }
-       ''
-diff --git a/pkgs/by-name/el/elm-land/package.nix b/pkgs/by-name/el/elm-land/package.nix
-index 92c09252b378..07b4c59f6a9b 100644
---- a/pkgs/by-name/el/elm-land/package.nix
-+++ b/pkgs/by-name/el/elm-land/package.nix
-@@ -7,7 +7,7 @@
-   writeShellScript,
-   nix-update,
-   elm2nix,
--  nixfmt-rfc-style,
-+  nixfmt,
- }:
+diff --git a/pkgs/by-name/cr/creek/update.sh b/pkgs/by-name/cr/creek/update.sh
+index a346ab54c950..566de58e738f 100755
+--- a/pkgs/by-name/cr/creek/update.sh
++++ b/pkgs/by-name/cr/creek/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p bash common-updater-scripts gnused nixfmt-rfc-style
++#!nix-shell -i bash -p bash common-updater-scripts gnused
  
- buildNpmPackage rec {
-@@ -53,7 +53,7 @@ buildNpmPackage rec {
-     cp "$(nix-build -A "$UPDATE_NIX_ATTR_PATH".src)/projects/cli/src/codegen/elm.json" elm.json
-     trap 'rm -rf elm.json registry.dat &> /dev/null' EXIT
-     ${lib.getExe elm2nix} convert > pkgs/by-name/el/elm-land/elm-srcs.nix
--    ${lib.getExe nixfmt-rfc-style} pkgs/by-name/el/elm-land/elm-srcs.nix
-+    ${lib.getExe nixfmt} pkgs/by-name/el/elm-land/elm-srcs.nix
-     ${lib.getExe elm2nix} snapshot
-     cp registry.dat pkgs/by-name/el/elm-land/registry.dat
-   '';
-diff --git a/pkgs/by-name/li/livekit-libwebrtc/gclient2nix.nix b/pkgs/by-name/li/livekit-libwebrtc/gclient2nix.nix
-index 0b81afcdbd28..fe2fb3cfebc5 100644
---- a/pkgs/by-name/li/livekit-libwebrtc/gclient2nix.nix
-+++ b/pkgs/by-name/li/livekit-libwebrtc/gclient2nix.nix
-@@ -8,7 +8,7 @@
-   nix-prefetch-git,
-   nix,
-   coreutils,
--  nixfmt-rfc-style,
-+  nixfmt,
-   makeWrapper,
- }:
- # Based on https://github.com/milahu/gclient2nix
-@@ -19,7 +19,7 @@ let
-     nix-prefetch-git
-     nix
-     coreutils
--    nixfmt-rfc-style
-+    nixfmt
-   ];
- in
- buildPythonPackage {
-diff --git a/pkgs/by-name/ni/nil/package.nix b/pkgs/by-name/ni/nil/package.nix
-index 23b85a6dd50e..4a534b06b729 100644
---- a/pkgs/by-name/ni/nil/package.nix
-+++ b/pkgs/by-name/ni/nil/package.nix
-@@ -3,7 +3,7 @@
-   rustPlatform,
-   fetchFromGitHub,
-   nix,
--  nixfmt-rfc-style,
-+  nixfmt,
-   nix-update-script,
- }:
+ latest_tag=$(list-git-tags --url=https://github.com/nmeum/creek | sed 's/^v//' | tail -n 1)
  
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/by-name/dp/dprint/plugins/update-plugins.py b/pkgs/by-name/dp/dprint/plugins/update-plugins.py
+index f065d673152b..54eab2a67355 100755
+--- a/pkgs/by-name/dp/dprint/plugins/update-plugins.py
++++ b/pkgs/by-name/dp/dprint/plugins/update-plugins.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i python -p nix nixfmt-rfc-style 'python3.withPackages (pp: [ pp.requests ])'
++#!nix-shell -i python -p nix 'python3.withPackages (pp: [ pp.requests ])'
  
-   env = {
-     CFG_RELEASE = version;
--    CFG_DEFAULT_FORMATTER = lib.getExe nixfmt-rfc-style;
-+    CFG_DEFAULT_FORMATTER = lib.getExe nixfmt;
-   };
+ import json
+ import os
+diff --git a/pkgs/by-name/ej/ejabberd/update.sh b/pkgs/by-name/ej/ejabberd/update.sh
+index af29359a58b3..0db339651212 100755
+--- a/pkgs/by-name/ej/ejabberd/update.sh
++++ b/pkgs/by-name/ej/ejabberd/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts "rebar3WithPlugins {globalPlugins = [beamPackages.rebar3-nix];}" erlang autoconf automake nixfmt-rfc-style
++#!nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts "rebar3WithPlugins {globalPlugins = [beamPackages.rebar3-nix];}" erlang autoconf automake
+ #shellcheck shell=bash
  
-   # might be related to https://github.com/NixOS/nix/issues/5884
-diff --git a/pkgs/by-name/ni/nixfmt-tree/package.nix b/pkgs/by-name/ni/nixfmt-tree/package.nix
-index a36a449b3449..d66d23ef3d2e 100644
---- a/pkgs/by-name/ni/nixfmt-tree/package.nix
-+++ b/pkgs/by-name/ni/nixfmt-tree/package.nix
-@@ -2,14 +2,14 @@
-   lib,
-   runCommand,
-   treefmt,
--  nixfmt-rfc-style,
-+  nixfmt,
-   nixfmt-tree,
-   git,
-   writableTmpDirAsHomeHook,
+ set -eu -o pipefail
+diff --git a/pkgs/by-name/fl/flow-control/update.sh b/pkgs/by-name/fl/flow-control/update.sh
+index c48ce524f3ce..4016cee25a7d 100755
+--- a/pkgs/by-name/fl/flow-control/update.sh
++++ b/pkgs/by-name/fl/flow-control/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p bash common-updater-scripts gnused nixfmt-rfc-style
++#!nix-shell -i bash -p bash common-updater-scripts gnused
  
-   settings ? { },
-   runtimeInputs ? [ ],
--  nixfmtPackage ? nixfmt-rfc-style,
-+  nixfmtPackage ? nixfmt,
+ latest_tag=$(list-git-tags --url=https://github.com/neurocyte/flow | sed 's/^v//' | tail -n 1)
  
-   # NOTE: `runtimePackages` is deprecated. Use `nixfmtPackage` and/or `runtimeInputs`.
-   runtimePackages ? [ nixfmtPackage ],
-diff --git a/pkgs/by-name/tr/treefmt/tests.nix b/pkgs/by-name/tr/treefmt/tests.nix
-index 763bb14e5656..fd84f398012b 100644
---- a/pkgs/by-name/tr/treefmt/tests.nix
-+++ b/pkgs/by-name/tr/treefmt/tests.nix
-@@ -3,7 +3,7 @@
-   runCommand,
-   testers,
-   treefmt,
--  nixfmt-rfc-style,
-+  nixfmt,
- }:
- let
-   inherit (treefmt) buildConfig withConfig;
-@@ -29,7 +29,7 @@ let
+diff --git a/pkgs/by-name/gr/gren/update.sh b/pkgs/by-name/gr/gren/update.sh
+index 1b697ecb88dd..96133b395b25 100755
+--- a/pkgs/by-name/gr/gren/update.sh
++++ b/pkgs/by-name/gr/gren/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p cabal2nix curl jq nixfmt-rfc-style
++#!nix-shell -i bash -p cabal2nix curl jq
  
-   nixfmtExamplePackage = withConfig {
-     settings = nixfmtExampleConfig;
--    runtimeInputs = [ nixfmt-rfc-style ];
-+    runtimeInputs = [ nixfmt ];
-   };
- in
- {
-diff --git a/pkgs/development/ruby-modules/bundler-update-script/default.nix b/pkgs/development/ruby-modules/bundler-update-script/default.nix
-index 2135e42a2279..e248851bf7d8 100644
---- a/pkgs/development/ruby-modules/bundler-update-script/default.nix
-+++ b/pkgs/development/ruby-modules/bundler-update-script/default.nix
-@@ -7,7 +7,7 @@
-   coreutils,
-   git,
-   nix,
--  nixfmt-rfc-style,
-+  nixfmt,
- }:
+ set -euo pipefail
  
- attrPath:
-@@ -22,7 +22,7 @@ let
-         coreutils
-         git
-         nix
--        nixfmt-rfc-style
-+        nixfmt
-       ]
-     }
-     set -o errexit
-diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
-index e40040332bd1..db9a1b5986e7 100644
---- a/pkgs/development/tools/build-managers/rebar3/default.nix
-+++ b/pkgs/development/tools/build-managers/rebar3/default.nix
-@@ -12,7 +12,7 @@
-   git,
-   gnused,
-   nix,
--  nixfmt-rfc-style,
-+  nixfmt,
-   rebar3-nix,
- }:
+diff --git a/pkgs/by-name/ms/msgraph-cli/update.sh b/pkgs/by-name/ms/msgraph-cli/update.sh
+index d1bc45f25dac..66ed99778a18 100755
+--- a/pkgs/by-name/ms/msgraph-cli/update.sh
++++ b/pkgs/by-name/ms/msgraph-cli/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl gnused nixfmt-rfc-style common-updater-scripts
++#!nix-shell -i bash -p curl gnused common-updater-scripts
+ set -eEuo pipefail
+ [ -z "${DEBUG:-}" ] || set -x
+ cd "${BASH_SOURCE[0]%/*}"
+diff --git a/pkgs/by-name/mu/music-assistant/update-providers.py b/pkgs/by-name/mu/music-assistant/update-providers.py
+index 1bbb14572e2a..393dbca9500a 100755
+--- a/pkgs/by-name/mu/music-assistant/update-providers.py
++++ b/pkgs/by-name/mu/music-assistant/update-providers.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -I nixpkgs=./. -i python3 -p "music-assistant.python.withPackages (ps: music-assistant.dependencies ++ (with ps; [ jinja2 packaging ]))" -p pyright ruff isort nixfmt-rfc-style
++#!nix-shell -I nixpkgs=./. -i python3 -p "music-assistant.python.withPackages (ps: music-assistant.dependencies ++ (with ps; [ jinja2 packaging ]))" -p pyright ruff isort
+ import asyncio
+ import json
+ import os.path
+diff --git a/pkgs/by-name/oa/oama/update.sh b/pkgs/by-name/oa/oama/update.sh
+index 45af4b99fe59..6d4f581b99ee 100755
+--- a/pkgs/by-name/oa/oama/update.sh
++++ b/pkgs/by-name/oa/oama/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p haskell.packages.ghc910.cabal2nix nix-prefetch-git curl jq nixfmt-rfc-style
++#!nix-shell -i bash -p haskell.packages.ghc910.cabal2nix nix-prefetch-git curl jq
  
-@@ -95,7 +95,7 @@ let
-           git
-           gnused
-           nix
--          nixfmt-rfc-style
-+          nixfmt
-           (rebar3WithPlugins { globalPlugins = [ rebar3-nix ]; })
-         ]
-       }
-diff --git a/pkgs/servers/mobilizon/default.nix b/pkgs/servers/mobilizon/default.nix
-index 61dd5c7f8dfa..c62fe672acfc 100644
---- a/pkgs/servers/mobilizon/default.nix
-+++ b/pkgs/servers/mobilizon/default.nix
-@@ -8,7 +8,7 @@
-   git,
-   cmake,
-   nixosTests,
--  nixfmt-rfc-style,
-+  nixfmt,
-   mobilizon-frontend,
-   ...
- }:
-@@ -145,7 +145,7 @@ mixRelease rec {
-       set -eou pipefail
+ set -euo pipefail
  
-       ${lib.getExe mix2nix} '${src}/mix.lock' > pkgs/servers/mobilizon/mix.nix
--      ${lib.getExe nixfmt-rfc-style} pkgs/servers/mobilizon/mix.nix
-+      ${lib.getExe nixfmt} pkgs/servers/mobilizon/mix.nix
-     '';
-     elixirPackage = beamPackages.elixir;
-   };
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index b836687b7d9c..36435d58ff42 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -43,7 +43,7 @@
-   makeFontsConf,
-   useFixedHashes ? true,
-   recurseIntoAttrs,
--  nixfmt-rfc-style,
-+  nixfmt,
- }:
- let
-   stdenv = gcc12Stdenv;
-@@ -151,7 +151,7 @@ let
-         tl2nix = ./tl2nix.sed;
-       }
-       ''
--        xzcat "$tlpdbxz" | sed -rn -f "$tl2nix" | uniq | ${lib.getExe nixfmt-rfc-style} > "$out"
-+        xzcat "$tlpdbxz" | sed -rn -f "$tl2nix" | uniq | ${lib.getExe nixfmt} > "$out"
-       '';
+diff --git a/pkgs/by-name/ri/river-bedload/update-build-zig-zon.sh b/pkgs/by-name/ri/river-bedload/update-build-zig-zon.sh
+index ed3e7f9fe855..f28f3ada43bb 100755
+--- a/pkgs/by-name/ri/river-bedload/update-build-zig-zon.sh
++++ b/pkgs/by-name/ri/river-bedload/update-build-zig-zon.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p bash jq nixfmt-rfc-style zon2nix
++#!nix-shell -i bash -p bash jq zon2nix
  
-   # map: name -> fixed-output hash
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 9350d267e323..124e77761ad8 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -346,7 +346,7 @@ let
-         nix-script
-         nix-tree
-         nixfmt-classic
--        nixfmt-rfc-style
-+        nixfmt
-         nota
-         nvfetcher
-         oama
+ commit=$(nix-instantiate --eval -A river-bedload.src.rev | jq --raw-output)
+ 
+diff --git a/pkgs/by-name/ri/river/update.sh b/pkgs/by-name/ri/river/update.sh
+index 41bbe048223c..7d7875e5c8c6 100755
+--- a/pkgs/by-name/ri/river/update.sh
++++ b/pkgs/by-name/ri/river/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p bash common-updater-scripts gnused nixfmt-rfc-style zon2nix
++#!nix-shell -i bash -p bash common-updater-scripts gnused zon2nix
+ 
+ latest_tag=$(list-git-tags --url=https://codeberg.org/river/river | sed 's/^v//' | sort --version-sort | tail --lines=1)
+ 
+diff --git a/pkgs/by-name/wa/waylock/update.sh b/pkgs/by-name/wa/waylock/update.sh
+index 5caa604fce9f..8ee3e33ad250 100755
+--- a/pkgs/by-name/wa/waylock/update.sh
++++ b/pkgs/by-name/wa/waylock/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p bash common-updater-scripts gnused nixfmt-rfc-style zon2nix
++#!nix-shell -i bash -p bash common-updater-scripts gnused zon2nix
+ 
+ latest_tag=$(list-git-tags --url=https://codeberg.org/ifreund/waylock | sed 's/^v//' | tail -n 1)
+ 
+diff --git a/pkgs/development/beam-modules/elvis-erlang/default.nix b/pkgs/development/beam-modules/elvis-erlang/default.nix
+index 9599f9f335a3..114df9b06b50 100644
+--- a/pkgs/development/beam-modules/elvis-erlang/default.nix
++++ b/pkgs/development/beam-modules/elvis-erlang/default.nix
+@@ -29,7 +29,7 @@ rebar3Relx rec {
+ 
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+-    #!nix-shell -i bash -p bash common-updater-scripts git nix-prefetch-git gnutar gzip "rebar3WithPlugins {globalPlugins = [beamPackages.rebar3-nix];}" nixfmt-rfc-style
++    #!nix-shell -i bash -p bash common-updater-scripts git nix-prefetch-git gnutar gzip "rebar3WithPlugins {globalPlugins = [beamPackages.rebar3-nix];}"
+ 
+     set -euo pipefail
+ 
+diff --git a/pkgs/development/beam-modules/erlang-ls/default.nix b/pkgs/development/beam-modules/erlang-ls/default.nix
+index 548cb2ee4d06..8372aaccbafb 100644
+--- a/pkgs/development/beam-modules/erlang-ls/default.nix
++++ b/pkgs/development/beam-modules/erlang-ls/default.nix
+@@ -74,7 +74,7 @@ rebar3Relx {
+ 
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+-    #! nix-shell -i bash -p common-updater-scripts coreutils git gnused gnutar gzip nixfmt-rfc-style "rebar3WithPlugins { globalPlugins = [ beamPackages.rebar3-nix ]; }"
++    #! nix-shell -i bash -p common-updater-scripts coreutils git gnused gnutar gzip "rebar3WithPlugins { globalPlugins = [ beamPackages.rebar3-nix ]; }"
+ 
+     set -ox errexit
+     latest=$(list-git-tags | sed -n '/[\d\.]\+/p' | sort -V | tail -1)
+diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
+index 2e4b41244d70..8dd35a3bc0bb 100755
+--- a/pkgs/development/compilers/dotnet/update.sh
++++ b/pkgs/development/compilers/dotnet/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -I nixpkgs=./. -i bash -p curl jq nix gnused nixfmt-rfc-style
++#!nix-shell -I nixpkgs=./. -i bash -p curl jq nix gnused
+ # shellcheck shell=bash
+ 
+ set -Eeuo pipefail
+diff --git a/pkgs/servers/home-assistant/update-component-packages.py b/pkgs/servers/home-assistant/update-component-packages.py
+index a6433c9b96b4..c7ff548bd427 100755
+--- a/pkgs/servers/home-assistant/update-component-packages.py
++++ b/pkgs/servers/home-assistant/update-component-packages.py
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env nix-shell
+-#! nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ packaging rich ])" -p pyright ruff isort nixfmt-rfc-style
++#! nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ packaging rich ])" -p pyright ruff isort
+ #
+ # This script downloads Home Assistant's source tarball.
+ # Inside the homeassistant/components directory, each integration has an associated manifest.json,
