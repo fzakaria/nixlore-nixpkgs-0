@@ -1,48 +1,81 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.05] libxml2: add patch for 5 CVEs
-Date: Mon, 14 Jul 2025 23:35:44 +0000
-Message-ID: <425246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libxml2: add patch for CVE-2025-6021
+Date: Mon, 14 Jul 2025 23:35:45 +0000
+Message-ID: <425246.patch.4294643b75fc@nixpkgs.nixlore.dev>
+In-Reply-To: <425246@nixpkgs.nixlore.dev>
+References: <425246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425246/commits/4294643b75fcddcf31727f1b69ac8364bd47fad5
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of the CVE patches from https://github.com/NixOS/nixpkgs/pull/421740
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+(cherry picked from commit 348be18ac4b40caa531048d977df7d54b4ea9d14)
 ---
+ .../libraries/libxml2/CVE-2025-6021.patch     | 40 +++++++++++++++++++
+ .../development/libraries/libxml2/default.nix |  3 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/libraries/libxml2/CVE-2025-6021.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425246
-base-commit: ae4a28b602978da98b2f692ecc01216d98894eb4
+diff --git a/pkgs/development/libraries/libxml2/CVE-2025-6021.patch b/pkgs/development/libraries/libxml2/CVE-2025-6021.patch
+new file mode 100644
+index 000000000000..d13d80fb7522
+--- /dev/null
++++ b/pkgs/development/libraries/libxml2/CVE-2025-6021.patch
+@@ -0,0 +1,40 @@
++diff --git a/tree.c b/tree.c
++index f097cf87..4d966ec9 100644
++--- a/tree.c
+++++ b/tree.c
++@@ -47,6 +47,10 @@
++ #include "private/error.h"
++ #include "private/tree.h"
++
+++#ifndef SIZE_MAX
+++  #define SIZE_MAX ((size_t) -1)
+++#endif
+++
++ int __xmlRegisterCallbacks = 0;
++
++ /************************************************************************
++@@ -167,10 +168,10 @@ xmlGetParameterEntityFromDtd(const xmlDtd *dtd, const xmlChar *name) {
++ xmlChar *
++ xmlBuildQName(const xmlChar *ncname, const xmlChar *prefix,
++ 	      xmlChar *memory, int len) {
++-    int lenn, lenp;
+++    size_t lenn, lenp;
++     xmlChar *ret;
++
++-    if (ncname == NULL) return(NULL);
+++    if ((ncname == NULL) || (len < 0)) return(NULL);
++     if (prefix == NULL) return((xmlChar *) ncname);
++
++ #ifdef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
++@@ -181,8 +182,10 @@ xmlBuildQName(const xmlChar *ncname, const xmlChar *prefix,
++
++     lenn = strlen((char *) ncname);
++     lenp = strlen((char *) prefix);
+++    if (lenn >= SIZE_MAX - lenp - 1)
+++        return(NULL);
++
++-    if ((memory == NULL) || (len < lenn + lenp + 2)) {
+++    if ((memory == NULL) || ((size_t) len < lenn + lenp + 2)) {
++ 	ret = (xmlChar *) xmlMallocAtomic(lenn + lenp + 2);
++ 	if (ret == NULL)
++ 	    return(NULL);
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 9c93590323c7..b10a500ba45c 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -58,6 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
+     # See also https://gitlab.gnome.org/GNOME/libxml2/-/issues/906
+     # Source: https://github.com/chromium/chromium/blob/4fb4ae8ce3daa399c3d8ca67f2dfb9deffcc7007/third_party/libxml/chromium/xml-attr-extra.patch
+     ./xml-attr-extra.patch
++    # same as upstream patch but fixed conflict and added required import:
++    # https://gitlab.gnome.org/GNOME/libxml2/-/commit/acbbeef9f5dcdcc901c5f3fa14d583ef8cfd22f0.diff
++    ./CVE-2025-6021.patch
+   ];
+ 
+   strictDeps = true;
