@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [Backport release-25.05] libxml2: add patch for 5 CVEs
-Date: Mon, 14 Jul 2025 23:36:28 +0000
-Message-ID: <425246.closed.1752536188@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 23:36:29 +0000
+Message-ID: <425246.reopened.1752536189@nixpkgs.nixlore.dev>
 In-Reply-To: <425246@nixpkgs.nixlore.dev>
 References: <425246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
