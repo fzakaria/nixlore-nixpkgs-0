@@ -1,37 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nodriver: 0.46.1 -> 0.47.0
-Date: Mon, 14 Jul 2025 14:43:45 +0000
-Message-ID: <425117.patch.67992e37d94d@nixpkgs.nixlore.dev>
-In-Reply-To: <425117@nixpkgs.nixlore.dev>
-References: <425117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonplus: 0.5.8 -> 0.5.9
+Date: Mon, 14 Jul 2025 14:45:26 +0000
+Message-ID: <425112.c3069879451@nixpkgs.nixlore.dev>
+In-Reply-To: <425112@nixpkgs.nixlore.dev>
+References: <425112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425117/commits/67992e37d94dffe07877f765b97b363ab953ddad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425112#issuecomment-3069879451
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nodriver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Tested. This would work in principle:
+> 
+> ```
+>     tests.version = testers.testVersion {
+>       package = finalAttrs.finalPackage;
+>     };
+> ```
+> 
+> But:
+> 
+> ```
+> protonplus --version returned a non-zero exit code.
+> Unknown option --version
+> ```
+> 
+> meh...
 
-diff --git a/pkgs/development/python-modules/nodriver/default.nix b/pkgs/development/python-modules/nodriver/default.nix
-index 704437918246..2a408c9a2572 100644
---- a/pkgs/development/python-modules/nodriver/default.nix
-+++ b/pkgs/development/python-modules/nodriver/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "nodriver";
--  version = "0.46.1";
-+  version = "0.47.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zFyeSwMJJLoIrE+CJ79kJrFF4qQOWun/AFO64Je8440=";
-+    hash = "sha256-X8MRgqTbcl6lb8BCJpopoT5Vorr4Pf3XMKqFHdUmlgg=";
-   };
- 
-   disabled = pythonOlder "3.9";
+I don't have any Vala experience unfortunately, otherwise I'd be happy to open an upstream PR for a version parameter.
