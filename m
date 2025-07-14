@@ -1,15 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 1.4.1 -> 1.5.0
-Date: Mon, 14 Jul 2025 16:17:12 +0000
-Message-ID: <425129.merged.1752509832@nixpkgs.nixlore.dev>
-In-Reply-To: <425129@nixpkgs.nixlore.dev>
-References: <425129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.rocks-dev-nvim: skip tests for lua>=5.2
+Date: Mon, 14 Jul 2025 16:17:27 +0000
+Message-ID: <425126.r3016960609@nixpkgs.nixlore.dev>
+In-Reply-To: <425126@nixpkgs.nixlore.dev>
+References: <425126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425129
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425126#pullrequestreview-3016960609
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c07a65e7d4259d45737861534b4309e4c0bf8fea.
+Approved.
+
+I guess the title needs to be updated?
+
+LGTM. I'll push a release with a rockspec that only supports Lua 5.1 (for the whole rocks.nvim suite of plugins).
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
