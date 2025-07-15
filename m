@@ -1,27 +1,49 @@
-From: "Australopio" <Australopio@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't reuse Nixos Installation USB, nixos is permanently stored in my USB
-Date: Tue, 15 Jul 2025 02:45:50 +0000
-Message-ID: <425231.c3071709339@nixpkgs.nixlore.dev>
-In-Reply-To: <425231@nixpkgs.nixlore.dev>
-References: <425231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tg-timer: init at 0.7.0
+Date: Tue, 15 Jul 2025 02:46:53 +0000
+Message-ID: <425278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425231#issuecomment-3071709339
-X-GitHub-Login: Australopio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425278
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm. Could you list an exact `dd` command you're trying to run, as well as `lsblk`? I feel like you might accidentally override a partition instead of the entire disk
+## Things done
 
-sudo dd if=/dev/zero of=/dev/sdb bs=4M status=progress conv=fsync
+* Added Python package libtfr
+* Added package tg-timer
 
-sudo dd if=/home/thllg/Downloads/slax-64bit-debian-12.2.0.iso of=/dev/sdb bs=4M status=progress conv=fsync
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-lsblk:
-sdc      8:32   1  28,8G  0 disk 
-└─sdc1   8:33   1  28,8G  0 part 
-sr0     11:0    1  1024M  0 rom  
-Now it's sdc...
+---
 
-I'm just a beginner, but I always use this, I just google them and no problems so far.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425278
+base-commit: 5d331854fe7e46843902d5f668a6ec655383f015
