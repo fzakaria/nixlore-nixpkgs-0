@@ -1,49 +1,39 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] voicevox-engine: 0.24.0 -> 0.24.1
-Date: Tue, 15 Jul 2025 02:06:32 +0000
-Message-ID: <425261.patch.4ca37189435c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] voicevox: 0.24.1 -> 0.24.2
+Date: Tue, 15 Jul 2025 02:06:33 +0000
+Message-ID: <425261.patch.4d68b3386b56@nixpkgs.nixlore.dev>
 In-Reply-To: <425261@nixpkgs.nixlore.dev>
 References: <425261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425261/commits/4ca37189435cde68b32cb8071123c3d0113f47d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425261/commits/4d68b3386b56f881dda82d86871422352c991f18
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c0c00881bd8287cb7356045e3484b50685d51957)
+(cherry picked from commit 081f667906573b91e7d3c5b4cdeaacf5035f6eeb)
 ---
- pkgs/by-name/vo/voicevox-engine/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/vo/voicevox/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vo/voicevox-engine/package.nix b/pkgs/by-name/vo/voicevox-engine/package.nix
-index 0ca639093865..b999573501de 100644
---- a/pkgs/by-name/vo/voicevox-engine/package.nix
-+++ b/pkgs/by-name/vo/voicevox-engine/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "voicevox-engine";
--  version = "0.24.0";
-+  version = "0.24.1";
-   pyproject = true;
+diff --git a/pkgs/by-name/vo/voicevox/package.nix b/pkgs/by-name/vo/voicevox/package.nix
+index d2ca2cda3f53..ecbb2abd7703 100644
+--- a/pkgs/by-name/vo/voicevox/package.nix
++++ b/pkgs/by-name/vo/voicevox/package.nix
+@@ -23,13 +23,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "voicevox";
+-  version = "0.24.1";
++  version = "0.24.2";
  
    src = fetchFromGitHub {
      owner = "VOICEVOX";
-     repo = "voicevox_engine";
-     tag = version;
--    hash = "sha256-LFbKnNv+NNfA6dvgVGr8fGr+3o5/sAyZ8XFZan2EJUY=";
-+    hash = "sha256-WoHTv4VjLFJPIi47WETMQM8JmgBctAWlue8yKmi1+6A=";
+     repo = "voicevox";
+     tag = finalAttrs.version;
+-    hash = "sha256-2MXJOLt14zpoahYjd3l3q5UxT2yK/g/jksHO4Q7W6HA=";
++    hash = "sha256-ploFrzxIseyUD7LINnFmshrg3QJV8KUkdbvDoJ/VkRk=";
    };
  
    patches = [
-@@ -99,7 +99,7 @@ python3Packages.buildPythonApplication rec {
-       owner = "VOICEVOX";
-       repo = "voicevox_resource";
-       tag = version;
--      hash = "sha256-/L7gqskzg7NFBO6Jg2MEMYuQeZK58hTWrRypTE42nGg=";
-+      hash = "sha256-4D9b5MjJQq+oCqSv8t7CILgFcotbNBH3m2F/up12pPE=";
-     };
- 
-     pyopenjtalk = python3Packages.callPackage ./pyopenjtalk.nix { };
