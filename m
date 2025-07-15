@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openasar: 0-unstable-2025-01-20 -> 0-unstable-2025-07-14
-Date: Tue, 15 Jul 2025 07:10:08 +0000
-Message-ID: <425309.patch.492046d268c2@nixpkgs.nixlore.dev>
-In-Reply-To: <425309@nixpkgs.nixlore.dev>
-References: <425309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] linuxPackages.broadcom_sta: add fixes, patches for kernel 6.15, and security notices
+Date: Tue, 15 Jul 2025 07:10:11 +0000
+Message-ID: <425249.merged.1752563411@nixpkgs.nixlore.dev>
+In-Reply-To: <425249@nixpkgs.nixlore.dev>
+References: <425249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425309/commits/492046d268c2245e689bdc034f2228ab42c1c515
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425249
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openasar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/op/openasar/package.nix b/pkgs/by-name/op/openasar/package.nix
-index d37f6feb246a..d17c378fabb2 100644
---- a/pkgs/by-name/op/openasar/package.nix
-+++ b/pkgs/by-name/op/openasar/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openasar";
--  version = "0-unstable-2025-01-20";
-+  version = "0-unstable-2025-07-14";
- 
-   src = fetchFromGitHub {
-     owner = "GooseMod";
-     repo = "OpenAsar";
--    rev = "e88eebf440866a06f3eca3b4fe2a8cc07818ee61";
--    hash = "sha256-SejlIm9AIK09grP8j5h0O8DxIv85zGssr170xskGx2I=";
-+    rev = "e6991e30910b4019bff1ad6e1934534ad546831e";
-+    hash = "sha256-COz3X2sYSYnd436pOjiHgpYxQbn6hRCo8AefPzv5hTs=";
-   };
- 
-   postPatch = ''
+Merged into release-25.05 as bbb9770a558cd16e14c6daa9b616d3a945da1f94.
