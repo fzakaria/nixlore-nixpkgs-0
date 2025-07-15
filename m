@@ -1,17 +1,17 @@
-From: "threadexio" <threadexio@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] fabric-servers: init at 1.14-1.21.7
-Date: Tue, 15 Jul 2025 07:44:59 +0000
-Message-ID: <425221.rc2206696832@nixpkgs.nixlore.dev>
-In-Reply-To: <425221.rc2206495283@nixpkgs.nixlore.dev>
-References: <425221@nixpkgs.nixlore.dev> <425221.rc2206495283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: 3.2.16 -> 3.2.18
+Date: Tue, 15 Jul 2025 07:45:17 +0000
+Message-ID: <425315.c3072473669@nixpkgs.nixlore.dev>
+In-Reply-To: <425315@nixpkgs.nixlore.dev>
+References: <425315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425221#discussion_r2206696832
-X-GitHub-Login: threadexio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425315#issuecomment-3072473669
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/fabric-servers/default.nix b/pkgs/games/fabric-servers/default.nix
+> Fixed a crash on older Proton runtimes
 
-Forgot to do that, thanks for the catch! Commit https://github.com/NixOS/nixpkgs/pull/425221/commits/25b17352b83de14fd66dcb7a36b79d3b8234ac46 should fix that.
+we received a couple complaints about some steam games crashing and complaining about sdl things, this *might* have something to do with that. But i never managed to reproduce that issue soo.....
