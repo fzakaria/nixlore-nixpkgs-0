@@ -1,42 +1,90 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] paperless-ngx: Pin django-allauth version
-Date: Tue, 15 Jul 2025 08:20:02 +0000
-Message-ID: <425325.patch.dcc647d18125@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python3Packages.fido2_2: init at 2.0.0
+Date: Tue, 15 Jul 2025 08:20:03 +0000
+Message-ID: <425325.patch.4b5ac3c305d6@nixpkgs.nixlore.dev>
 In-Reply-To: <425325@nixpkgs.nixlore.dev>
 References: <425325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425325/commits/dcc647d18125390076f7ac612f2813fdcc04b22a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425325/commits/4b5ac3c305d698201fc9aff21caa0f725caeca30
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 30b46a50bc1bbb66984cbb4961a6ddcb1c1026a0)
+(cherry picked from commit 99d4350e1241334d64ece49da7bd9a48cbf6d9dc)
 ---
- pkgs/by-name/pa/paperless-ngx/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/fido2/2.nix | 50 +++++++++++++++++++++
+ pkgs/top-level/python-packages.nix          |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fido2/2.nix
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 41445394d5b8..7d3935fa04e6 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -169,7 +169,17 @@ python.pkgs.buildPythonApplication rec {
-       concurrent-log-handler
-       dateparser
-       django_5
--      django-allauth
-+      # django-allauth version 65.9.X not yet supported
-+      # See https://github.com/paperless-ngx/paperless-ngx/issues/10336
-+      (django-allauth.overrideAttrs (
-+        new: prev: rec {
-+          version = "65.7.0";
-+          src = prev.src.override {
-+            tag = version;
-+            hash = "sha256-1HmEJ5E4Vp/CoyzUegqQXpzKUuz3dLx2EEv7dk8fq8w=";
-+          };
-+        }
-+      ))
-       django-auditlog
-       django-celery-results
-       django-compression-middleware
+diff --git a/pkgs/development/python-modules/fido2/2.nix b/pkgs/development/python-modules/fido2/2.nix
+new file mode 100644
+index 000000000000..a9f8a826e43e
+--- /dev/null
++++ b/pkgs/development/python-modules/fido2/2.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  cryptography,
++  fetchPypi,
++  poetry-core,
++  pyscard,
++  pythonOlder,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "fido2";
++  version = "2.0.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-MGHNBec7Og72r8O4A9V8gmqi1qlzLRar1ydzYfWOeWQ=";
++  };
++
++  build-system = [ poetry-core ];
++
++  pythonRelaxDeps = [ "cryptography" ];
++
++  dependencies = [ cryptography ];
++
++  optional-dependencies = {
++    pcsc = [ pyscard ];
++  };
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  unittestFlagsArray = [ "-v" ];
++
++  # Disable tests which require physical device
++  pytestFlagsArray = [ "--no-device" ];
++
++  pythonImportsCheck = [ "fido2" ];
++
++  meta = {
++    description = "Provides library functionality for FIDO 2.0, including communication with a device over USB";
++    homepage = "https://github.com/Yubico/python-fido2";
++    changelog = "https://github.com/Yubico/python-fido2/releases/tag/${version}";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ prusnak ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eba1b8c1843d..b7baa5a0713c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4913,6 +4913,8 @@ self: super: with self; {
+ 
+   fido2 = callPackage ../development/python-modules/fido2 { };
+ 
++  fido2_2 = callPackage ../development/python-modules/fido2/2.nix { };
++
+   fields = callPackage ../development/python-modules/fields { };
+ 
+   file-read-backwards = callPackage ../development/python-modules/file-read-backwards { };
