@@ -1,46 +1,74 @@
-From: "vaisriv" <vaisriv@users.noreply.github.com>
+From: "vai" <vai.sriv@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mac-mpd-control: init at 1.1.0
-Date: Tue, 15 Jul 2025 01:07:22 +0000
-Message-ID: <425258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mac-mpd-control: init at 1.1.0
+Date: Tue, 15 Jul 2025 01:07:23 +0000
+Message-ID: <425258.patch.74512a166b1a@nixpkgs.nixlore.dev>
+In-Reply-To: <425258@nixpkgs.nixlore.dev>
+References: <425258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425258/commits/74512a166b1a5eb3cb79eefd29a44c842e838491
 X-GitHub-Login: vaisriv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ma/mac-mpd-control/package.nix | 49 +++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mac-mpd-control/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425258
-base-commit: a5f200c8df45055b0c205876dc1a907f9bbd05a3
+diff --git a/pkgs/by-name/ma/mac-mpd-control/package.nix b/pkgs/by-name/ma/mac-mpd-control/package.nix
+new file mode 100644
+index 000000000000..833f53d7cbc8
+--- /dev/null
++++ b/pkgs/by-name/ma/mac-mpd-control/package.nix
+@@ -0,0 +1,49 @@
++{
++  # lib & utils
++  lib,
++  fetchFromGitHub,
++  cmake,
++  stdenv,
++  nix-update-script
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mac-mpd-control";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "stengland";
++    repo = "mac-mpd-control";
++    # pinned rev for now, as tagged major version is very old
++    # tag = "v${version}";
++    rev = "4cf9f462d6a7800ff38aa79ee57e7c4011030667";
++    hash = "sha256-HMk3hU3eKhaWCDHJRJGNRR+YMhSwfTxNDy97Wk8fcF4=";
++  };
++
++  buildInputs = [ cmake ];
++
++  # buildPhase = ''
++  #   make all
++  # '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp bin/mpdcontrold $out/bin/mpdcontrold
++
++    mkdir -p $out/LaunchAgents
++    cp skel/at.fox21.mpdcontrold.plist $out/LaunchAgents/at.fox21.mpdcontrold.plist
++    substituteInPlace $out/LaunchAgents/at.fox21.mpdcontrold.plist \
++      --replace "/var/empty/local/bin/" "$out/bin/"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    platforms = [ "aarch64-darwin" "x86_64-darwin" ];
++    changelog = "https://github.com/theOehrly/timple/releases/tag/v${version}";
++    description = "Extended functionality for plotting timedelta-like values with Matplotlib";
++    homepage = "https://github.com/theOehrly/timple";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ vaisriv or "vai" ];
++  };
++}
