@@ -1,63 +1,26 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/a2boot: init
-Date: Tue, 15 Jul 2025 21:18:17 +0000
-Message-ID: <425576.patch.1ae83239bd98@nixpkgs.nixlore.dev>
-In-Reply-To: <425576@nixpkgs.nixlore.dev>
-References: <425576@nixpkgs.nixlore.dev>
+Subject: utils.escapeSystemdExecArgs escapes systemd magic placeholders
+Date: Tue, 15 Jul 2025 21:19:54 +0000
+Message-ID: <425577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425576/commits/1ae83239bd9894ead51039e213c729b3621f99c7
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425577
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/network-filesystems/a2boot.nix   | 38 +++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 nixos/modules/services/network-filesystems/a2boot.nix
+In https://github.com/NixOS/nixpkgs/pull/424934 we tried to use `utils.escapeSystemdExecArgs` to escape systemd.exec calls of the systemd service to make sure arbitrary passed arguments get passed correctly.
 
-diff --git a/nixos/modules/services/network-filesystems/a2boot.nix b/nixos/modules/services/network-filesystems/a2boot.nix
-new file mode 100644
-index 000000000000..7c2670700f89
---- /dev/null
-+++ b/nixos/modules/services/network-filesystems/a2boot.nix
-@@ -0,0 +1,38 @@
-+{
-+  config,
-+  pkgs,
-+  lib,
-+  ...
-+}:
-+let
-+  cfg = config.services.a2boot;
-+in
-+{
-+  options.services.a2boot = {
-+    enable = lib.mkEnableOption "the a2boot daemon";
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.netatalk.partOf = [ "a2boot.service" ];
-+    systemd.services.a2boot = {
-+      description = "a2boot daemon";
-+      unitConfig.Documentation = "man:a2boot(8)";
-+      after = [
-+        "network.target"
-+        "netatalk.service"
-+      ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      path = [ pkgs.netatalk ];
-+
-+      serviceConfig = {
-+        Type = "forking";
-+        DynamicUser = true;
-+        RuntimeDirectory = "a2boot";
-+        ExecStart = "${pkgs.netatalk}/bin/a2boot";
-+        Restart = "always";
-+      };
-+    };
-+  };
-+  meta.maintainers = with lib.maintainers; [ matthewcroughan ];
-+}
+The module implementation does pass some already well formed arguments that include magic systemd placeholders like in [here](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html#Specifiers).
+
+When checking the implementation of `utils.escapeSystemdExecArgs` i am not really sure if the behavior observed is intended. See https://github.com/NixOS/nixpkgs/blob/c523da2ac5901323fd7b7f9950816b67309894ac/nixos/lib/utils.nix#L142 for ref.
+
+When passing some argument like `"-remoteWrite.tmpDataPath=%C/vlagent/remote_write_tmp"` it gets escaped to `"-remoteWrite.tmpDataPath=%%C/vlagent/remote_write_tmp"` which breaks the logic of systemd resulting in a non functional fs path.
+
+For the PR i now trying to use `utils.escapeSystemdExecArgs`  to just escape the arguments that can be passed arbitrary, tho i have the feeling that the implementation of  `utils.escapeSystemdExecArgs`  is a bit off, resulting me in creating the issue.
+
+So is it intended that in such scenarios the maintainers just escape the arguments manually that do not include any placeholders?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/425577
