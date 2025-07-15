@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.edk2-pytool-library: 0.23.4 -> 0.23.6
-Date: Tue, 15 Jul 2025 22:17:34 +0000
-Message-ID: <425598.patch.364d351e2667@nixpkgs.nixlore.dev>
-In-Reply-To: <425598@nixpkgs.nixlore.dev>
-References: <425598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plwm: init at 0.5
+Date: Tue, 15 Jul 2025 22:20:14 +0000
+Message-ID: <425585.rc2208821297@nixpkgs.nixlore.dev>
+In-Reply-To: <425585.patch.33b4f6098aec@nixpkgs.nixlore.dev>
+References: <425585@nixpkgs.nixlore.dev> <425585.patch.33b4f6098aec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425598/commits/364d351e266764902980e4a533986b692aceab14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425585#discussion_r2208821297
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/edk2-pytool-library/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pl/plwm/package.nix b/pkgs/by-name/pl/plwm/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  meta = with lib; {
+> +    homepage = "https://github.com/Seeker04/plwm/";
+> +    description = "An X11 window manager written in Prolog";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ timow ];
+> +    inherit (libX11.meta) platforms;
+> +    mainProgram = "plwm";
+> +  };
 
-diff --git a/pkgs/development/python-modules/edk2-pytool-library/default.nix b/pkgs/development/python-modules/edk2-pytool-library/default.nix
-index de76fbc3825a..820008e94ea7 100644
---- a/pkgs/development/python-modules/edk2-pytool-library/default.nix
-+++ b/pkgs/development/python-modules/edk2-pytool-library/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "edk2-pytool-library";
--  version = "0.23.4";
-+  version = "0.23.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "tianocore";
-     repo = "edk2-pytool-library";
-     tag = "v${version}";
--    hash = "sha256-7wjNOwrTXhieUI7Etn6AdiNedoPKSIADtC7dc4Bdlxc=";
-+    hash = "sha256-62uWRr1n3C51OeHeCKKJrB1KLcjRGnwBCgpC0RPWum8=";
-   };
- 
-   build-system = [
+Drop the `with lib` on top, use lib.maintainers and lib.licenses instead
