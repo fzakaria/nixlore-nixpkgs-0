@@ -1,51 +1,48 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushellPlugins.units: 0.1.6 -> 0.1.7, unbreak
-Date: Tue, 15 Jul 2025 21:02:51 +0000
-Message-ID: <425571.patch.733cce605c8e@nixpkgs.nixlore.dev>
-In-Reply-To: <425571@nixpkgs.nixlore.dev>
-References: <425571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aaaaxy: 1.6.252 -> 1.6.257
+Date: Tue, 15 Jul 2025 21:07:36 +0000
+Message-ID: <425572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425571/commits/733cce605c8e3adff1714c48ec625d3ad7027769
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425572
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/plugins/units.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+https://github.com/divVerent/aaaaxy/releases/tag/v1.6.257
 
-diff --git a/pkgs/shells/nushell/plugins/units.nix b/pkgs/shells/nushell/plugins/units.nix
-index f968cf359d61..542c26f223fd 100644
---- a/pkgs/shells/nushell/plugins/units.nix
-+++ b/pkgs/shells/nushell/plugins/units.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nu_plugin_units";
--  version = "0.1.6";
-+  version = "0.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "JosephTLyons";
-     repo = "nu_plugin_units";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1KyuUaWN+OiGpo8Ohc/8B+nisdb8uT+T3qBu+JbaVYo=";
-+    hash = "sha256-4donh0UlBbaEwgDxUECKTPWGLuAc9KUmrRty2Ob7ZMA=";
-   };
- 
--  cargoHash = "sha256-LYVwFM8znN96LwOwRnauehrucSqHnKNPoMzl2HRczww=";
-+  cargoHash = "sha256-MjalDrjJTAHay9zcPhA8br2tOkkIzE4etL+yF5MKetY=";
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
- 
-@@ -30,8 +30,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/JosephTLyons/nu_plugin_units";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ mgttlinger ];
--    # "Plugin `units` is compiled for nushell version 0.104.0, which is not
--    # compatible with version 0.105.1"
--    broken = true;
-   };
- })
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425572
+base-commit: ad98c3d8bc4fc16165cbcd15b42affd8a2660971
