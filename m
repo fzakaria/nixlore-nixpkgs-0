@@ -1,90 +1,15 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python3Packages.fido2_2: init at 2.0.0
-Date: Tue, 15 Jul 2025 08:20:03 +0000
-Message-ID: <425325.patch.4b5ac3c305d6@nixpkgs.nixlore.dev>
-In-Reply-To: <425325@nixpkgs.nixlore.dev>
-References: <425325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] limine: 9.3.4 -> 9.4.0
+Date: Tue, 15 Jul 2025 08:20:04 +0000
+Message-ID: <425155.merged.1752567604@nixpkgs.nixlore.dev>
+In-Reply-To: <425155@nixpkgs.nixlore.dev>
+References: <425155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425325/commits/4b5ac3c305d698201fc9aff21caa0f725caeca30
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425155
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 99d4350e1241334d64ece49da7bd9a48cbf6d9dc)
----
- pkgs/development/python-modules/fido2/2.nix | 50 +++++++++++++++++++++
- pkgs/top-level/python-packages.nix          |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/fido2/2.nix
-
-diff --git a/pkgs/development/python-modules/fido2/2.nix b/pkgs/development/python-modules/fido2/2.nix
-new file mode 100644
-index 000000000000..a9f8a826e43e
---- /dev/null
-+++ b/pkgs/development/python-modules/fido2/2.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  cryptography,
-+  fetchPypi,
-+  poetry-core,
-+  pyscard,
-+  pythonOlder,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "fido2";
-+  version = "2.0.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-MGHNBec7Og72r8O4A9V8gmqi1qlzLRar1ydzYfWOeWQ=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  pythonRelaxDeps = [ "cryptography" ];
-+
-+  dependencies = [ cryptography ];
-+
-+  optional-dependencies = {
-+    pcsc = [ pyscard ];
-+  };
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  unittestFlagsArray = [ "-v" ];
-+
-+  # Disable tests which require physical device
-+  pytestFlagsArray = [ "--no-device" ];
-+
-+  pythonImportsCheck = [ "fido2" ];
-+
-+  meta = {
-+    description = "Provides library functionality for FIDO 2.0, including communication with a device over USB";
-+    homepage = "https://github.com/Yubico/python-fido2";
-+    changelog = "https://github.com/Yubico/python-fido2/releases/tag/${version}";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ prusnak ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eba1b8c1843d..b7baa5a0713c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4913,6 +4913,8 @@ self: super: with self; {
- 
-   fido2 = callPackage ../development/python-modules/fido2 { };
- 
-+  fido2_2 = callPackage ../development/python-modules/fido2/2.nix { };
-+
-   fields = callPackage ../development/python-modules/fields { };
- 
-   file-read-backwards = callPackage ../development/python-modules/file-read-backwards { };
+Merged into release-25.05 as faa58b0701ca35b1e3508109a5c77eb6037262b8.
