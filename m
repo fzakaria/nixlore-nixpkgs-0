@@ -1,70 +1,90 @@
-From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
+From: "galenhuntington" <galenhuntington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lasuite-meet: fix preStart script for backend
-Date: Tue, 15 Jul 2025 20:06:48 +0000
-Message-ID: <425556.patch.31dcccb07464@nixpkgs.nixlore.dev>
-In-Reply-To: <425556@nixpkgs.nixlore.dev>
-References: <425556@nixpkgs.nixlore.dev>
+Subject: Build failure: mldonkey
+Date: Tue, 15 Jul 2025 20:09:30 +0000
+Message-ID: <425557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425556/commits/31dcccb074647ddb7a681ea41cfdac2a430d6faf
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425557
+X-GitHub-Login: galenhuntington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use Systemd bind mount instead of symlinking the static directory
-- Perfom migrations after generating secret key
+### Nixpkgs version
 
-Thanks @networkException and @Ma27
+- Unstable (25.11)
+
+### Steps to reproduce
+
+Try to build `mldonkey`.
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/302424468/nixlog/1
+
+### Relevant log output
+
+```console
+Running phase: unpackPhase
+unpacking source archive /nix/store/5asn0an5gr95p8sjli9d2dvz3g79rf82-source
+source root is source
+Running phase: patchPhase
+Running phase: autoreconfPhase
+autoreconf: export WARNINGS=
+autoreconf: warning: autoconf input should be named 'configure.ac', not 'configure.in'
+autoreconf: Entering directory '.'
+autoreconf: configure.in: not using Gettext
+autoreconf: running: aclocal --force 
+aclocal: warning: autoconf input should be named 'configure.ac', not 'configure.in'
+configure.in:921: warning: macro 'AM_ICONV' not found in library
+autoreconf: configure.in: tracing
+autoreconf: configure.in: not using Libtool
+autoreconf: configure.in: not using Intltool
+autoreconf: configure.in: not using Gtkdoc
+autoreconf: running: /nix/store/0qmqybsb86p5g6vqxj992grj9hyh72wa-autoconf-2.72/bin/autoconf --force
+configure.in:10: warning: The macro 'AC_CONFIG_HEADER' is obsolete.
+configure.in:10: You should run autoupdate.
+./lib/autoconf/status.m4:719: AC_CONFIG_HEADER is expanded from...
+configure.in:10: the top level
+configure.in:921: error: possibly undefined macro: AM_ICONV
+      If this token and others are legitimate, please use m4_pattern_allow.
+      See the Autoconf documentation.
+autoreconf: error: /nix/store/0qmqybsb86p5g6vqxj992grj9hyh72wa-autoconf-2.72/bin/autoconf failed with exit status: 1
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+Fails on Hydra.
+
+### Notify maintainers
+
+@LeSuisse @wegank
+
 ---
- nixos/modules/services/web-apps/lasuite-meet.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/lasuite-meet.nix b/nixos/modules/services/web-apps/lasuite-meet.nix
-index 8dc060c39d8b..bd937f22f9b4 100644
---- a/nixos/modules/services/web-apps/lasuite-meet.nix
-+++ b/nixos/modules/services/web-apps/lasuite-meet.nix
-@@ -230,7 +230,7 @@ in
-             type = types.str;
-             default = if cfg.enableNginx then "localhost,127.0.0.1,${cfg.domain}" else "";
-             defaultText = lib.literalExpression ''
--              if cfg.enableNginx then "localhost,127.0.0.1,$${cfg.domain}" else ""
-+              if cfg.enableNginx then "localhost,127.0.0.1,''${cfg.domain}" else ""
-             '';
-             description = "Comma-separated list of hosts that are able to connect to the server";
-           };
-@@ -327,16 +327,10 @@ in
-       wantedBy = [ "multi-user.target" ];
- 
-       preStart = ''
--        ln -sfT ${cfg.backendPackage}/share/static /var/lib/lasuite-meet/static
--
-         if [ ! -f .version ]; then
-           touch .version
-         fi
- 
--        if [ "${cfg.backendPackage.version}" != "$(cat .version)" ]; then
--          ${getExe cfg.backendPackage} migrate
--          echo -n "${cfg.backendPackage.version}" > .version
--        fi
-         ${optionalString (cfg.secretKeyPath == null) ''
-           if [[ ! -f /var/lib/lasuite-meet/django_secret_key ]]; then
-             (
-@@ -345,11 +339,17 @@ in
-             )
-           fi
-         ''}
-+        if [ "${cfg.backendPackage.version}" != "$(cat .version)" ]; then
-+          ${getExe cfg.backendPackage} migrate
-+          echo -n "${cfg.backendPackage.version}" > .version
-+        fi
-       '';
- 
-       environment = pythonEnvironment;
- 
-       serviceConfig = {
-+        BindReadOnlyPaths = "${cfg.backendPackage}/share/static:/var/lib/lasuite-meet/static";
-+
-         ExecStart = utils.escapeSystemdExecArgs (
-           [
-             (lib.getExe' cfg.backendPackage "gunicorn")
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/425557
