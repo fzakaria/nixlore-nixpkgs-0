@@ -1,20 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mldonkey
-Date: Tue, 15 Jul 2025 22:31:04 +0000
-Message-ID: <425557.c3075946520@nixpkgs.nixlore.dev>
-In-Reply-To: <425557@nixpkgs.nixlore.dev>
-References: <425557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dix: 1.1.0 -> 1.2.1
+Date: Tue, 15 Jul 2025 22:32:06 +0000
+Message-ID: <425597.r3022533168@nixpkgs.nixlore.dev>
+In-Reply-To: <425597@nixpkgs.nixlore.dev>
+References: <425597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425557#issuecomment-3075946520
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425597#pullrequestreview-3022533168
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-likely related:
+Approved.
 
-* https://github.com/NixOS/nixpkgs/issues/425275
-* https://github.com/NixOS/nixpkgs/issues/425364
-* https://github.com/NixOS/nixpkgs/issues/425405
-* https://github.com/NixOS/nixpkgs/issues/425557 (this issue)
+lgtm
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
