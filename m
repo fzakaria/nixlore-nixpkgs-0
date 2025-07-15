@@ -1,51 +1,48 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.colcon: fixed spellchecking test
-Date: Tue, 15 Jul 2025 21:52:36 +0000
-Message-ID: <425587.patch.b23150849557@nixpkgs.nixlore.dev>
-In-Reply-To: <425587@nixpkgs.nixlore.dev>
-References: <425587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] galculator: fix build with gettext 0.25
+Date: Tue, 15 Jul 2025 21:53:14 +0000
+Message-ID: <425588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425587/commits/b23150849557b034c7f1e5ed15ed1ad9617f3efe
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425588
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/colcon/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Closes #425525.
 
-diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
-index 1c6c0cc37be0..8c53dc78bfed 100644
---- a/pkgs/development/python-modules/colcon/default.nix
-+++ b/pkgs/development/python-modules/colcon/default.nix
-@@ -15,7 +15,10 @@
-   pytest-cov-stub,
-   pytest-repeat,
-   pytest-rerunfailures,
-+  scspell,
-+  writableTmpDirAsHomeHook,
- }:
-+
- buildPythonPackage rec {
-   pname = "colcon-core";
-   version = "0.19.0";
-@@ -43,12 +46,15 @@ buildPythonPackage rec {
-     pytest-cov-stub
-     pytest-repeat
-     pytest-rerunfailures
-+    scspell
-+    writableTmpDirAsHomeHook
-   ];
- 
-   disabledTestPaths = [
--    # Skip the linter and spell check tests that require additional dependencies
-+    # Skip the linter tests that require additional dependencies
-     "test/test_flake8.py"
--    "test/test_spell_check.py"
-+    # Skip failing Python build tests
-+    "test/test_build_python.py"
-   ];
- 
-   pythonImportsCheck = [ "colcon_core" ];
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425588
+base-commit: 1470e97ebe259f1e20f939146bbc3584cfe84505
