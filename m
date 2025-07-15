@@ -1,38 +1,30 @@
-From: "Moraxyc" <i@qaq.li>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valkey: 8.0.3 -> 8.0.4
-Date: Tue, 15 Jul 2025 09:58:23 +0000
-Message-ID: <425373.patch.9a5af43011e2@nixpkgs.nixlore.dev>
-In-Reply-To: <425373@nixpkgs.nixlore.dev>
-References: <425373@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jdk8
+Date: Tue, 15 Jul 2025 10:01:32 +0000
+Message-ID: <425323.c3072986841@nixpkgs.nixlore.dev>
+In-Reply-To: <425323@nixpkgs.nixlore.dev>
+References: <425323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425373/commits/9a5af43011e27ab33b8984ed5ef07b0957082dc0
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425323#issuecomment-3072986841
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/valkey/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index ad0e9d7756fb..b4256ce3fedb 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -24,13 +24,13 @@
+For anyone trying to disentangle this issue, I looked at recent changes and reverting https://github.com/NixOS/nixpkgs/commit/4f3fd5b70e2fb50670f11e1da9d6310dcaf3f667 appears to fix the issue:
+```patch
+diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
+index a6913dc9bdc8..73e2ba9dfcdf 100644
+--- a/pkgs/development/compilers/openjdk/generic.nix
++++ b/pkgs/development/compilers/openjdk/generic.nix
+@@ -427,8 +427,6 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valkey";
--  version = "8.0.3";
-+  version = "8.0.4";
+   buildFlags = if atLeast17 then [ "images" ] else [ "all" ];
  
-   src = fetchFromGitHub {
-     owner = "valkey-io";
-     repo = "valkey";
-     rev = finalAttrs.version;
--    hash = "sha256-IzerctJUc478dJu2AH20s/A3psiAZWDjQG3USQWqpos=";
-+    hash = "sha256-oNAxRogG+FTkB6A5SEMUUXMnCcgMue602nQ+TQkjvmk=";
-   };
+-  separateDebugInfo = true;
+-  __structuredAttrs = true;
  
-   patches = [
+   # -j flag is explicitly rejected by the build system:
+   #     Error: 'make -jN' is not supported, use 'make JOBS=N'
+```
