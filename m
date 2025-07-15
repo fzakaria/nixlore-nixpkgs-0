@@ -1,106 +1,20 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.manifold3d: use src from manifold
-Date: Tue, 15 Jul 2025 21:58:34 +0000
-Message-ID: <425590.patch.acd5e460a55e@nixpkgs.nixlore.dev>
-In-Reply-To: <425590@nixpkgs.nixlore.dev>
-References: <425590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] rxvt-unicode: cherry-pick upstream bug fix affecting tmux
+Date: Tue, 15 Jul 2025 22:01:39 +0000
+Message-ID: <425591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425590/commits/acd5e460a55e4227f981bff774db704dd1729786
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425591
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/manifold/package.nix          | 15 ++++++++++----
- .../python-modules/manifold3d/default.nix     | 20 ++++++++-----------
- 2 files changed, 19 insertions(+), 16 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #425291.
 
-diff --git a/pkgs/by-name/ma/manifold/package.nix b/pkgs/by-name/ma/manifold/package.nix
-index e78e86fd42ed..55e596fee69c 100644
---- a/pkgs/by-name/ma/manifold/package.nix
-+++ b/pkgs/by-name/ma/manifold/package.nix
-@@ -7,6 +7,7 @@
-   gtest,
-   glm,
-   tbb_2021,
-+  python3Packages,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -43,6 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     tbb = tbb_2021;
-+    tests = {
-+      python = python3Packages.manifold3d;
-+    };
-   };
- 
-   meta = {
-@@ -50,10 +54,13 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/elalish/manifold";
-     changelog = "https://github.com/elalish/manifold/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [
--      hzeller
--      pca006132
--    ];
-+    maintainers =
-+      with lib.maintainers;
-+      [
-+        hzeller
-+        pca006132
-+      ]
-+      ++ python3Packages.manifold3d.meta.maintainers;
-     platforms = lib.platforms.unix;
-   };
- })
-diff --git a/pkgs/development/python-modules/manifold3d/default.nix b/pkgs/development/python-modules/manifold3d/default.nix
-index 967048702974..e4f95df9e637 100644
---- a/pkgs/development/python-modules/manifold3d/default.nix
-+++ b/pkgs/development/python-modules/manifold3d/default.nix
-@@ -4,6 +4,7 @@
-   python,
-   fetchFromGitHub,
-   scikit-build-core,
-+  manifold,
-   cmake,
-   ninja,
-   nanobind,
-@@ -17,16 +18,9 @@
- 
- buildPythonPackage rec {
-   pname = "manifold3d";
--  version = "3.2.0";
-+  inherit (manifold) version src;
-   pyproject = true;
- 
--  src = fetchFromGitHub {
--    owner = "elalish";
--    repo = "manifold";
--    tag = "v${version}";
--    hash = "sha256-tcEjgOU90tYnlZDedHJvnqWFDDtXGx64G80wnWz4lBI=";
--  };
--
-   dontUseCmakeConfigure = true;
- 
-   build-system = [
-@@ -60,10 +54,12 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    description = "Geometry library for topological robustness";
--    homepage = "https://github.com/elalish/manifold";
--    changelog = "https://github.com/elalish/manifold/releases/tag/${src.tag}";
--    license = lib.licenses.asl20;
-+    inherit (manifold.meta)
-+      homepage
-+      changelog
-+      description
-+      license
-+      ;
-     maintainers = with lib.maintainers; [
-       pbsds
-       pca006132
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425591
+base-commit: d51520422e44b98723d9629da3c1658bbb7b6c52
