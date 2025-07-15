@@ -1,50 +1,20 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] catppuccinifier-cli: use finalAttrs pattern
-Date: Tue, 15 Jul 2025 21:38:33 +0000
-Message-ID: <425582.patch.c9e816fb3e60@nixpkgs.nixlore.dev>
-In-Reply-To: <425582@nixpkgs.nixlore.dev>
-References: <425582@nixpkgs.nixlore.dev>
+Subject: doc: update references to `nixfmt-rfc-style` to simply `nixfmt`
+Date: Tue, 15 Jul 2025 21:39:49 +0000
+Message-ID: <425583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425582/commits/c9e816fb3e603841cb0154abee3020c52d5f37f2
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425583
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/catppuccinifier-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+As per https://github.com/NixOS/nixpkgs/pull/425068#discussion_r2205327324, now that the RFC-style nixfmt is stable we need to update references to `nixfmt-rfc-style` in public documentation to instead refer to `nixfmt`.
 
-diff --git a/pkgs/by-name/ca/catppuccinifier-cli/package.nix b/pkgs/by-name/ca/catppuccinifier-cli/package.nix
-index 17fab7f3c0a2..fd88679c353e 100644
---- a/pkgs/by-name/ca/catppuccinifier-cli/package.nix
-+++ b/pkgs/by-name/ca/catppuccinifier-cli/package.nix
-@@ -4,18 +4,18 @@
-   fetchFromGitHub,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "catppuccinifier-cli";
-   version = "9.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "lighttigerXIV";
-     repo = "catppuccinifier";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-YlHb8gueKyXB2JJeRJmo8oFLOeYcmthup4n4BkEHNTA=";
-   };
- 
--  sourceRoot = "${src.name}/src/catppuccinifier-cli";
-+  sourceRoot = "${finalAttrs.src.name}/src/catppuccinifier-cli";
- 
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-mIzRK4rqD8ON8LqkG3QhOseZLM5+Rr1Rhj1uuu+KRMI=";
-@@ -31,4 +31,4 @@ rustPlatform.buildRustPackage rec {
-     ];
-     platforms = with lib.platforms; linux ++ windows;
-   };
--}
-+})
+This should be done once users are unlikely to have a nixpkgs revision where `pkgs.nixfmt` still points to `pkgs.nixfmt-classic`. For reference, the `pkgs.nixfmt-rfc-style` alias will begin warning about its deprecation once 25.11 is marked as the "oldest supported version", i.e. after 26.05's release and 25.05 being marked "unmaintained".
+
+Personally, I'd propose the docs be updated _before_ the warning comes into force; e.g. some time late into the 25.11 cycle or during the 26.05 cycle.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/425583
