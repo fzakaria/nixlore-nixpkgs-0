@@ -1,43 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.gios: 6.0.0 -> 6.1.1
-Date: Tue, 15 Jul 2025 02:18:55 +0000
-Message-ID: <425268.patch.0e210f2705a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3Packages.hass-nabucasa: 0.105.0 -> 0.106.0
+Date: Tue, 15 Jul 2025 02:18:56 +0000
+Message-ID: <425268.patch.16da17e9fe58@nixpkgs.nixlore.dev>
 In-Reply-To: <425268@nixpkgs.nixlore.dev>
 References: <425268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425268/commits/0e210f2705a1ed149ea3ce8de6145f0a6e3b6ff6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425268/commits/16da17e9fe5840ee771510844bb663dcb9dab2a6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bieniu/gios/releases/tag/6.1.1
+https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.106.0
 ---
- pkgs/development/python-modules/gios/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/hass-nabucasa/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gios/default.nix b/pkgs/development/python-modules/gios/default.nix
-index 9272dcd18b06..53e507ebfdb1 100644
---- a/pkgs/development/python-modules/gios/default.nix
-+++ b/pkgs/development/python-modules/gios/default.nix
-@@ -15,16 +15,16 @@
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 6566a428fc37..e34744bbe859 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -23,7 +23,7 @@
  
  buildPythonPackage rec {
-   pname = "gios";
--  version = "6.0.0";
-+  version = "6.1.1";
+   pname = "hass-nabucasa";
+-  version = "0.105.0";
++  version = "0.106.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.11";
-+  disabled = pythonOlder "3.12";
- 
-   src = fetchFromGitHub {
-     owner = "bieniu";
-     repo = "gios";
+   disabled = pythonOlder "3.13";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     owner = "nabucasa";
+     repo = "hass-nabucasa";
      tag = version;
--    hash = "sha256-SCVyEHxTV+6+3mLh8HEutRXHV2Xt0JzOrNnIKtIcFXw=";
-+    hash = "sha256-BjyeWg75JQd+VAIQmtFIwEdByMPdGG+nIOgKCavjF0c=";
+-    hash = "sha256-KH6wUh5BRsYox0BPo7BNCS+8KaRtpoWvaQHbcuN89hE=";
++    hash = "sha256-GrdtZGAaDZWVsKatiWxp9uSNSLjnzM0Cw+26IHm1KN0=";
    };
  
    build-system = [ setuptools ];
+@@ -63,6 +63,11 @@ buildPythonPackage rec {
+     xmltodict
+   ];
+ 
++  disabledTests = [
++    # mock time 10800s (3h) vs 43200s (12h)
++    "test_subscription_reconnection_handler_renews_and_starts"
++  ];
++
+   pythonImportsCheck = [ "hass_nabucasa" ];
+ 
+   meta = with lib; {
