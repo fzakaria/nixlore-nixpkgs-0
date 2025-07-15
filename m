@@ -1,39 +1,96 @@
 From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] ibusMinimal: fix cross compilation
-Date: Tue, 15 Jul 2025 02:10:53 +0000
-Message-ID: <425265.patch.b3211df74c71@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] sdl3: fix cross compilation
+Date: Tue, 15 Jul 2025 02:10:54 +0000
+Message-ID: <425265.patch.02b38e1ecf74@nixpkgs.nixlore.dev>
 In-Reply-To: <425265@nixpkgs.nixlore.dev>
 References: <425265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425265/commits/b3211df74c7172e35ac0cd888884c90f79364240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425265/commits/02b38e1ecf7453379101ccc79710acfa467850db
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e3f4f3452b406c616c442bccb3a7aeea3ffd28ce)
+(cherry picked from commit 3a21e9629f4cb3af8bdbef76f999387f2441c464)
 ---
- pkgs/tools/inputmethods/ibus/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/sd/sdl3/package.nix | 29 ++++++++++++-----------------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
-index 961031fd7380..52fdeb534c30 100644
---- a/pkgs/tools/inputmethods/ibus/default.nix
-+++ b/pkgs/tools/inputmethods/ibus/default.nix
-@@ -182,6 +182,7 @@ stdenv.mkDerivation (finalAttrs: {
-       isocodes
-       json-glib
-       libX11
-+      vala # for share/vala/Makefile.vapigen (PKG_CONFIG_VAPIGEN_VAPIGEN)
-     ]
-     ++ lib.optionals (!libOnly) [
-       gtk3
-@@ -189,7 +190,6 @@ stdenv.mkDerivation (finalAttrs: {
-       gdk-pixbuf
-       libdbusmenu-gtk3
-       libnotify
--      vala # for share/vala/Makefile.vapigen (PKG_CONFIG_VAPIGEN_VAPIGEN)
-     ]
-     ++ lib.optionals withWayland [
-       libxkbcommon
+diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+index 236e0c69af41..a1dc97d94c68 100644
+--- a/pkgs/by-name/sd/sdl3/package.nix
++++ b/pkgs/by-name/sd/sdl3/package.nix
+@@ -50,7 +50,6 @@
+     config.pulseaudio or stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+   libudevSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+   sndioSupport ? false,
+-  testSupport ? true,
+   traySupport ? true,
+   waylandSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+   x11Support ? !stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.isWindows,
+@@ -65,15 +64,12 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl3";
+   version = "3.2.16";
+ 
+-  outputs =
+-    [
+-      "lib"
+-      "dev"
+-      "out"
+-    ]
+-    ++ lib.optionals testSupport [
+-      "installedTests"
+-    ];
++  outputs = [
++    "lib"
++    "dev"
++    "out"
++    "installedTests"
++  ];
+ 
+   src = fetchFromGitHub {
+     owner = "libsdl-org";
+@@ -85,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch =
+     # Tests timeout on Darwin
+     # `testtray` loads assets from a relative path, which we are patching to be absolute
+-    lib.optionalString testSupport ''
++    lib.optionalString (finalAttrs.finalPackage.doCheck) ''
+       substituteInPlace test/CMakeLists.txt \
+         --replace-fail 'set(noninteractive_timeout 10)' 'set(noninteractive_timeout 30)'
+ 
+@@ -175,17 +171,17 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "SDL_PIPEWIRE" pipewireSupport)
+     (lib.cmakeBool "SDL_PULSEAUDIO" pulseaudioSupport)
+     (lib.cmakeBool "SDL_SNDIO" sndioSupport)
+-    (lib.cmakeBool "SDL_TEST_LIBRARY" testSupport)
++    (lib.cmakeBool "SDL_TEST_LIBRARY" true)
+     (lib.cmakeBool "SDL_TRAY_DUMMY" (!traySupport))
+     (lib.cmakeBool "SDL_WAYLAND" waylandSupport)
+     (lib.cmakeBool "SDL_WAYLAND_LIBDECOR" libdecorSupport)
+     (lib.cmakeBool "SDL_X11" x11Support)
+ 
+-    (lib.cmakeBool "SDL_TESTS" finalAttrs.finalPackage.doCheck)
+-    (lib.cmakeBool "SDL_INSTALL_TESTS" testSupport)
++    (lib.cmakeBool "SDL_TESTS" true)
++    (lib.cmakeBool "SDL_INSTALL_TESTS" true)
+   ];
+ 
+-  doCheck = testSupport && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  doCheck = true;
+ 
+   # See comment below. We actually *do* need these RPATH entries
+   dontPatchELF = true;
+@@ -198,10 +194,9 @@ stdenv.mkDerivation (finalAttrs: {
+     ) "-rpath ${lib.makeLibraryPath (finalAttrs.dlopenBuildInputs)}";
+   };
+ 
+-  postInstall = lib.optionalString testSupport ''
++  postInstall = ''
+     moveToOutput "share/installed-tests" "$installedTests"
+     moveToOutput "libexec/installed-tests" "$installedTests"
+-    install -Dm 444 -t $installedTests/share/assets test/*.bmp
+   '';
+ 
+   passthru = {
