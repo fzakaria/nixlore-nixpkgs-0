@@ -1,43 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clisp: fix broken symlinks
-Date: Tue, 15 Jul 2025 06:03:42 +0000
-Message-ID: <425299.patch.1f267934d9bf@nixpkgs.nixlore.dev>
-In-Reply-To: <425299@nixpkgs.nixlore.dev>
-References: <425299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: 1.5.7 -> 1.5.8
+Date: Tue, 15 Jul 2025 06:05:05 +0000
+Message-ID: <425067.merged.1752559505@nixpkgs.nixlore.dev>
+In-Reply-To: <425067@nixpkgs.nixlore.dev>
+References: <425067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425299/commits/1f267934d9bf65e274a3d5ed0390f0a4bf845a3c
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425067
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clisp/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/interpreters/clisp/default.nix b/pkgs/development/interpreters/clisp/default.nix
-index e32bbbdf24d2..601aa9db8868 100644
---- a/pkgs/development/interpreters/clisp/default.nix
-+++ b/pkgs/development/interpreters/clisp/default.nix
-@@ -130,10 +130,16 @@ stdenv.mkDerivation {
- 
-   doCheck = true;
- 
--  postInstall = lib.optionalString (withModules != [ ]) (
--    ''bash ./clisp-link add "$out"/lib/clisp*/base "$(dirname "$out"/lib/clisp*/base)"/full''
--    + lib.concatMapStrings (x: " " + x) withModules
--  );
-+  postInstall = lib.optionalString (withModules != [ ]) ''
-+    bash ./clisp-link add "$out"/lib/clisp*/base "$(dirname "$out"/lib/clisp*/base)"/full \
-+      ${lib.concatMapStrings (x: " " + x) withModules}
-+
-+    find "$out"/lib/clisp*/full -type l -name "*.o" | while read -r symlink; do
-+      if [[ "$(readlink "$symlink")" =~ (.*\/builddir\/)(.*) ]]; then
-+        ln -sf "../''${BASH_REMATCH[2]}" "$symlink"
-+      fi
-+    done
-+  '';
- 
-   env.NIX_CFLAGS_COMPILE = "-O0 -falign-functions=${
-     if stdenv.hostPlatform.is64bit then "8" else "4"
+Merged into master as cb8ff21c23d115e9d8f41a3622d2ee97f8712cb9.
