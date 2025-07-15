@@ -1,91 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pydantic-extra-types: 2.10.2-> 2.10.5
-Date: Tue, 15 Jul 2025 03:03:26 +0000
-Message-ID: <425280.patch.3f15dc2704c4@nixpkgs.nixlore.dev>
-In-Reply-To: <425280@nixpkgs.nixlore.dev>
-References: <425280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gfortran15: pull from GCC NG
+Date: Tue, 15 Jul 2025 03:06:02 +0000
+Message-ID: <425281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425280/commits/3f15dc2704c4b847c7a1d4649f29b2f118ffa493
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425281
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic-extra-types/releases/tag/v2.10.3
-https://github.com/pydantic/pydantic-extra-types/releases/tag/v2.10.4
-https://github.com/pydantic/pydantic-extra-types/releases/tag/v2.10.5
----
- .../pydantic-extra-types/default.nix          | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/pydantic-extra-types/default.nix b/pkgs/development/python-modules/pydantic-extra-types/default.nix
-index 106faf061f62..7ca5fb4a06aa 100644
---- a/pkgs/development/python-modules/pydantic-extra-types/default.nix
-+++ b/pkgs/development/python-modules/pydantic-extra-types/default.nix
-@@ -5,10 +5,12 @@
-   fetchFromGitHub,
-   hatchling,
-   pydantic,
-+  typing-extensions,
-   semver,
-   pendulum,
-   phonenumbers,
-   pycountry,
-+  pymongo,
-   python-ulid,
-   pytz,
-   pytestCheckHook,
-@@ -16,21 +18,21 @@
- 
- buildPythonPackage rec {
-   pname = "pydantic-extra-types";
--  version = "2.10.2";
-+  version = "2.10.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "pydantic-extra-types";
-     tag = "v${version}";
--    hash = "sha256-hjwComN2CQWPnF7frWobxbzN9/ZhHGVSsRHnmAkL6wk=";
-+    hash = "sha256-05yGIAgN/sW+Nj7F720ZAHeMz/AyvwHMfzp4OdLREe4=";
-   };
- 
-   build-system = [ hatchling ];
- 
-   dependencies = [
-     pydantic
--    semver
-+    typing-extensions
-   ];
- 
-   optional-dependencies = {
-@@ -38,20 +40,22 @@ buildPythonPackage rec {
-       pendulum
-       phonenumbers
-       pycountry
-+      pymongo
-       python-ulid
-       pytz
-+      semver
-     ];
-+    phonenumbers = [ phonenumbers ];
-+    pycountry = [ pycountry ];
-+    semver = [ semver ];
-+    python_ulid = [ python-ulid ];
-+    pendulum = [ pendulum ];
-   };
- 
-   pythonImportsCheck = [ "pydantic_extra_types" ];
- 
-   nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.all;
- 
--  disabledTests = [
--    # outdated jsonschema fixture
--    "test_json_schema"
--  ];
--
-   # PermissionError accessing '/etc/localtime'
-   disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [ "tests/test_pendulum_dt.py" ];
- 
+Test GCC NG within nixpkgs by switching `gfortran15` to use GCC NG's gfortran.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425281
+base-commit: 333b3146c051738886ef665ff669ac9a0212663e
