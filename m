@@ -1,27 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 64tass: init at 1.60.3243
-Date: Tue, 15 Jul 2025 06:30:36 +0000
-Message-ID: <425210.rc2206523981@nixpkgs.nixlore.dev>
-In-Reply-To: <425210.patch.2e5f32fc6326@nixpkgs.nixlore.dev>
-References: <425210@nixpkgs.nixlore.dev> <425210.patch.2e5f32fc6326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] komikku: 1.80.0 -> 1.81.0
+Date: Tue, 15 Jul 2025 06:32:43 +0000
+Message-ID: <425237.r3018874313@nixpkgs.nixlore.dev>
+In-Reply-To: <425237@nixpkgs.nixlore.dev>
+References: <425237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425210#discussion_r2206523981
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425237#pullrequestreview-3018874313
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/64/64tass/package.nix b/pkgs/by-name/64/64tass/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  };
-> +
-> +  installFlags = [ "prefix=$(out)" ];
-> +
-> +  meta = {
-> +    homepage = "https://tass64.sourceforge.net/";
-> +    description = "multi pass optimizing macro assembler for the 65xx series of processors";
-> +    license = lib.licenses.gpl2;
+Approved.
 
-`licenses.gpl#` are deprecated, choose between `gpl#Only` or `gpl#Plus` (the `-or-later` one)
+Tested on x86_64-linux
+
+Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>
