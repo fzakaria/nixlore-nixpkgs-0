@@ -1,17 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't reuse Nixos Installation USB, nixos is permanently stored in my USB
-Date: Tue, 15 Jul 2025 00:39:16 +0000
-Message-ID: <425231.c3071523006@nixpkgs.nixlore.dev>
-In-Reply-To: <425231@nixpkgs.nixlore.dev>
-References: <425231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] easyeffects: 7.2.3 -> 7.2.4
+Date: Tue, 15 Jul 2025 00:39:55 +0000
+Message-ID: <425253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425231#issuecomment-3071523006
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425253
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How exactly are you flashing the USB? 
+Bot-based backport to `release-25.05`, triggered by a label in #425124.
 
-(both for NixOS and for the next system)
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425253
+base-commit: c665e4d918eda5d78a175ed8d300809c44932160
