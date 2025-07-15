@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiosignal: 1.3.2 -> 1.4.0; python3Packages.aiohttp: 3.12.13 -> 3.12.14
-Date: Tue, 15 Jul 2025 04:38:50 +0000
-Message-ID: <425282.merged.1752554330@nixpkgs.nixlore.dev>
-In-Reply-To: <425282@nixpkgs.nixlore.dev>
-References: <425282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.7.20 -> 0.7.21
+Date: Tue, 15 Jul 2025 04:40:26 +0000
+Message-ID: <425207.r3018602660@nixpkgs.nixlore.dev>
+In-Reply-To: <425207@nixpkgs.nixlore.dev>
+References: <425207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425282
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425207#pullrequestreview-3018602660
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0ac69ba20e4c2b531ca7bd2be82afbba53f38a0f.
+Approved.
+
+Tested `uv init` on x86_64-linux.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
