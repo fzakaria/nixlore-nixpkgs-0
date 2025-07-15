@@ -1,46 +1,70 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.class=5Fgroup=5Fvdf:_0.0.4_=E2=86=92_?= =?utf-8?q?0.0.5?=
-Date: Tue, 15 Jul 2025 04:53:48 +0000
-Message-ID: <425293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.stdlib-random: init at 1.2.0
+Date: Tue, 15 Jul 2025 04:53:49 +0000
+Message-ID: <425293.patch.aaeb5ccfe143@nixpkgs.nixlore.dev>
+In-Reply-To: <425293@nixpkgs.nixlore.dev>
+References: <425293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425293/commits/aaeb5ccfe143cd60ba60c0d519cc9bbfbccd09d2
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../ocaml-modules/stdlib-random/default.nix   | 31 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/stdlib-random/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425293
-base-commit: b476baeab6766430b43fe006d7370d4b3ddc5a87
+diff --git a/pkgs/development/ocaml-modules/stdlib-random/default.nix b/pkgs/development/ocaml-modules/stdlib-random/default.nix
+new file mode 100644
+index 000000000000..7532a979a516
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/stdlib-random/default.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildDunePackage,
++  fetchFromGitHub,
++  cppo,
++  version ? "1.2.0",
++}:
++
++buildDunePackage {
++  pname = "stdlib-random";
++  inherit version;
++
++  minimalOCamlVersion = "4.08";
++
++  src = fetchFromGitHub {
++    owner = "ocaml";
++    repo = "stdlib-random";
++    tag = version;
++    hash = "sha256-rtdPQ/zXdywjhjLi60nMe1rks2yLP2TH4xUg5z/Bpjk=";
++  };
++
++  nativeBuildInputs = [ cppo ];
++
++  meta = {
++    license = lib.licenses.lgpl21Only;
++    description = "Compatibility library for Random number generation";
++    homepage = "https://github.com/ocaml/stdlib-random";
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 6a323c16944d..bfa2a0e9a16f 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1935,6 +1935,8 @@ let
+ 
+         stdint = callPackage ../development/ocaml-modules/stdint { };
+ 
++        stdlib-random = callPackage ../development/ocaml-modules/stdlib-random { };
++
+         stdlib-shims = callPackage ../development/ocaml-modules/stdlib-shims { };
+ 
+         stdune = callPackage ../development/ocaml-modules/stdune { };
