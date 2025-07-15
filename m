@@ -1,19 +1,20 @@
-From: "Australopio" <Australopio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't reuse Nixos Installation USB, nixos is permanently stored in my USB
-Date: Tue, 15 Jul 2025 01:58:14 +0000
-Message-ID: <425231.c3071642244@nixpkgs.nixlore.dev>
-In-Reply-To: <425231@nixpkgs.nixlore.dev>
-References: <425231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] voicevox: 0.24.1 -> 0.24.2; voicevox-engine: 0.24.0 -> 0.24.1; voicevox-core: 0.15.8 -> 0.15.9
+Date: Tue, 15 Jul 2025 02:06:30 +0000
+Message-ID: <425261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425231#issuecomment-3071642244
-X-GitHub-Login: Australopio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425261
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > How exactly are you flashing the USB?
-> 
-> (both for NixOS and for the next system)
+Bot-based backport to `release-25.05`, triggered by a label in #423965.
 
-With dd, I always use it, there are few options and dd seems the most reliable.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425261
+base-commit: c665e4d918eda5d78a175ed8d300809c44932160
