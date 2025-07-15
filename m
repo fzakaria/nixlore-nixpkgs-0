@@ -1,12 +1,12 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] fabric-servers: init at 1.14-1.21.7
-Date: Tue, 15 Jul 2025 06:18:33 +0000
-Message-ID: <425221.rc2206498783@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jul 2025 06:19:46 +0000
+Message-ID: <425221.rc2206501022@nixpkgs.nixlore.dev>
 In-Reply-To: <425221@nixpkgs.nixlore.dev>
 References: <425221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425221#discussion_r2206498783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425221#discussion_r2206501022
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,63 @@
 > [...]
 > +
-> +  jre,
-> +  udev,
+> +    inherit (final) url hash;
+> +  };
 > +
-> +  version,
-> +  url,
-> +  hash,
-> +  ...
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  dontUnpack = true;
+> +  dontBuild = true;
 
-```suggestion
-
-```
+Does the source contain a Makefile? If not, `buildPhase` will not error and just exit quietly, and this line is gonna be useless
