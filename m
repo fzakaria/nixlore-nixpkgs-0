@@ -1,44 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flutter_rust_bridge_codegen: 2.11.0 -> 2.11.1
-Date: Tue, 15 Jul 2025 08:40:56 +0000
-Message-ID: <425334.patch.b03642cd4ec3@nixpkgs.nixlore.dev>
-In-Reply-To: <425334@nixpkgs.nixlore.dev>
-References: <425334@nixpkgs.nixlore.dev>
+Subject: Build failure: oterm (collateral damage of `textual` being now marked as broken)
+Date: Tue, 15 Jul 2025 08:41:01 +0000
+Message-ID: <425335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425334/commits/b03642cd4ec38016d54ef6ba1980e64a35901ea9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425335
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix b/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix
-index b734f677aa80..5106012acd4d 100644
---- a/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix
-+++ b/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix
-@@ -7,18 +7,18 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "flutter_rust_bridge_codegen";
--  version = "2.11.0";
-+  version = "2.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "fzyzcjy";
-     repo = "flutter_rust_bridge";
-     rev = "v${version}";
--    hash = "sha256-vtdIbrVm9r8PiTYvhz4Ikj4e22jxqgEraH+YHlRS4O4=";
-+    hash = "sha256-Us+LwT6tjBcTl2xclVsiLauSlIO8w+PiokpiDB+h1fI=";
-     fetchSubmodules = true;
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-TwnibHjMDZ3aj1EDNHd/AO7nNtSnY335P3vU4iyp4SY=";
-+  cargoHash = "sha256-pxEwcLiRB95UBfXb+JgS8duEXiZUApH/C8Exus5TkfU=";
-   cargoBuildFlags = "--package flutter_rust_bridge_codegen";
-   cargoTestFlags = "--package flutter_rust_bridge_codegen";
- 
+- Unstable (25.11)
+
+### Steps to reproduce
+
+`nix build .#oterm` on latest master branch
+
+
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+error: Package ‘python3.13-textual-4.0.0’ in /nix/store/60hz8x0ghanysvds2d0vyjcjdd6cvvck-source/pkgs/development/python-modules/textual/default.nix:93 is marked as broken, refusing to evaluate.
+
+```
+
+### Additional context
+
+
+I tried removing `textual` from the oterm package, just to check if it's still needed, and it is required.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.4, NixOS, 25.11 (Xantusia), 25.11.20250708.9807714`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/i5zbq5by44gz4w1v0kwdcv2d8vacqhd1-source`
+
+### Notify maintainers
+
+Informing @dtomvan  as author of the `broken package` flag in `textual` and @GaetanLepage + @gepbird as latest commiters
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/425335
