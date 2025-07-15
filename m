@@ -1,87 +1,74 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop amorsillo
-Date: Tue, 15 Jul 2025 09:42:29 +0000
-Message-ID: <425368.patch.aee9f9371906@nixpkgs.nixlore.dev>
-In-Reply-To: <425368@nixpkgs.nixlore.dev>
-References: <425368@nixpkgs.nixlore.dev>
+Subject: Build failure: routersploit
+Date: Tue, 15 Jul 2025 09:42:34 +0000
+Message-ID: <425369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425368/commits/aee9f9371906809d97f653faedaaba3a7b52bb38
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425369
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since August 2024.
----
- maintainers/maintainer-list.nix       | 6 ------
- pkgs/by-name/ev/evemu/package.nix     | 1 -
- pkgs/by-name/ke/keepass/package.nix   | 1 -
- pkgs/by-name/li/libevdev/package.nix  | 1 -
- pkgs/by-name/sp/spideroak/package.nix | 1 -
- 5 files changed, 10 deletions(-)
+### Nixpkgs version
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 005baf03646b..eb8aeb31f1eb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1445,12 +1445,6 @@
-     githubId = 5149377;
-     name = "Amine Chikhaoui";
-   };
--  amorsillo = {
--    email = "andrew.morsillo@gmail.com";
--    github = "evelant";
--    githubId = 858965;
--    name = "Andrew Morsillo";
--  };
-   amozeo = {
-     email = "wroclaw223@outlook.com";
-     github = "amozeo";
-diff --git a/pkgs/by-name/ev/evemu/package.nix b/pkgs/by-name/ev/evemu/package.nix
-index 1676e1225a47..81340b377ec4 100644
---- a/pkgs/by-name/ev/evemu/package.nix
-+++ b/pkgs/by-name/ev/evemu/package.nix
-@@ -40,7 +40,6 @@ stdenv.mkDerivation rec {
-       lgpl3Only
-       gpl3Only
-     ];
--    maintainers = [ maintainers.amorsillo ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/by-name/ke/keepass/package.nix b/pkgs/by-name/ke/keepass/package.nix
-index 9c326f991c96..b14c42fe032a 100644
---- a/pkgs/by-name/ke/keepass/package.nix
-+++ b/pkgs/by-name/ke/keepass/package.nix
-@@ -165,7 +165,6 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "GUI password manager with strong cryptography";
-     homepage = "http://www.keepass.info/";
-     maintainers = with lib.maintainers; [
--      amorsillo
-       obadz
-     ];
-     platforms = with lib.platforms; all;
-diff --git a/pkgs/by-name/li/libevdev/package.nix b/pkgs/by-name/li/libevdev/package.nix
-index dab1e65b1508..64deb28f988d 100644
---- a/pkgs/by-name/li/libevdev/package.nix
-+++ b/pkgs/by-name/li/libevdev/package.nix
-@@ -25,6 +25,5 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.freedesktop.org/software/libevdev/doc/latest/index.html";
-     license = licenses.mit;
-     platforms = platforms.linux;
--    maintainers = [ maintainers.amorsillo ];
-   };
- }
-diff --git a/pkgs/by-name/sp/spideroak/package.nix b/pkgs/by-name/sp/spideroak/package.nix
-index e89cfeffe789..38fd69606ebc 100644
---- a/pkgs/by-name/sp/spideroak/package.nix
-+++ b/pkgs/by-name/sp/spideroak/package.nix
-@@ -78,7 +78,6 @@ stdenv.mkDerivation {
-     description = "Secure online backup and sychronization";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ amorsillo ];
-     platforms = lib.platforms.linux;
-     mainProgram = "spideroak";
-   };
+- Unstable (25.11)
+
+### Steps to reproduce
+
+```
+nix-shell -p routersploit
+```
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+error: future-1.0.0 not supported for interpreter python3.13
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.37, NixOS, 25.11 (Xantusia), 25.11pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos, nixpkgs"`
+ - nixpkgs: `/nix/store/m305283ray2vnd2n01q228lb718kykh2-nixos/nixos`
+
+### Notify maintainers
+
+
+@fabaff 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/425369
