@@ -1,52 +1,43 @@
 From: "Thibaut Smith" <thibaut.smith@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] matrix-authentication-service: 0.17.1 -> 0.19.0
-Date: Tue, 15 Jul 2025 21:21:41 +0000
-Message-ID: <425579.patch.f9c0a57c748e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] matrix-authentication-service: add version check hook
+Date: Tue, 15 Jul 2025 21:21:42 +0000
+Message-ID: <425579.patch.57e67726df9b@nixpkgs.nixlore.dev>
 In-Reply-To: <425579@nixpkgs.nixlore.dev>
 References: <425579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425579/commits/f9c0a57c748e188c0c3f6d757a5544d2a3e97a20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425579/commits/57e67726df9b45f943054595bfac63ee3612f37f
 X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/matrix-authentication-service/releases/tag/v0.18.0
-https://github.com/element-hq/matrix-authentication-service/releases/tag/v0.19.0
-Diff: https://github.com/element-hq/matrix-authentication-service/compare/v0.17.1...v0.19.0
 ---
- pkgs/by-name/ma/matrix-authentication-service/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ma/matrix-authentication-service/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-index 58a84b77acfb..eb2f6904a3c0 100644
+index eb2f6904a3c0..b2c82cbf283c 100644
 --- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
 +++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-@@ -16,22 +16,22 @@
+@@ -12,6 +12,8 @@
+   stdenv,
+   open-policy-agent,
+   cctools,
++  nix-update-script,
++  versionCheckHook,
+ }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-authentication-service";
--  version = "0.17.1";
-+  version = "0.19.0";
+@@ -83,6 +85,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     cp -r translations   "$out/share/$pname/translations"
+   '';
  
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "matrix-authentication-service";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iBDvvKy5alaieIm+Jv9WnqHVGjItDSvJAk+ClTRj3v0=";
-+    hash = "sha256-JimVGDHL4pwN0ALdZVJjkzgdOMTlXo4okiH8b7aALJg=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-rHlzLawpCD9onhca9NzgUXmA2vDmW48cQrV05qs+tn8=";
-+  cargoHash = "sha256-5Db3veAs2Zk1EzCp0M8krkUEtfiuJwbAUpUODquYXlA=";
- 
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     src = "${finalAttrs.src}/${finalAttrs.npmRoot}";
--    hash = "sha256-0rJAU4PZAshTu6KD4EzIltUT8PO4dnWCY5oM3kyxBBk=";
-+    hash = "sha256-m0W9S/NcbwVMsqSBh5GIHawQR1kRsEEQCnHGbSGNq74=";
-   };
- 
-   npmRoot = "frontend";
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "OAuth2.0 + OpenID Provider for Matrix Homeservers";
+     homepage = "https://github.com/element-hq/matrix-authentication-service";
