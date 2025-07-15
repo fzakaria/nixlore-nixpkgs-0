@@ -1,40 +1,72 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "June Stepp" <git@junestepp.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/peertube: only include whisper when transcription is enabled
-Date: Tue, 15 Jul 2025 22:32:48 +0000
-Message-ID: <425604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/peertube: only include whisper when transcription is enabled
+Date: Tue, 15 Jul 2025 22:32:49 +0000
+Message-ID: <425604.patch.d9b0f4a6e901@nixpkgs.nixlore.dev>
+In-Reply-To: <425604@nixpkgs.nixlore.dev>
+References: <425604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425604/commits/d9b0f4a6e901c996a8c6d48552a7eb1495428a79
 X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 `whisper-ctranslate2` has a large closure size with unique dependencies.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/modules/services/web-apps/peertube.nix | 35 ++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425604
-base-commit: aa1c5760da76b4211ff16ede2b6d4d62efa8f69d
+diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+index b2ae9d3374e1..d6074d1c6146 100644
+--- a/nixos/modules/services/web-apps/peertube.nix
++++ b/nixos/modules/services/web-apps/peertube.nix
+@@ -164,7 +164,39 @@ in
+     };
+ 
+     settings = lib.mkOption {
+-      type = settingsFormat.type;
++      type = lib.types.submodule (
++        { config, ... }:
++        {
++          freeformType = settingsFormat.type;
++          options = {
++            video_transcription = {
++              enabled = lib.mkOption {
++                type = lib.types.bool;
++                default = false;
++                description = "Enable automatic transcription of videos.";
++              };
++              engine_path = lib.mkOption {
++                type = with lib.types; either path str;
++                default =
++                  if config.video_transcription.enabled then
++                    lib.getExe pkgs.whisper-ctranslate2
++                  else
++                    # This will be in the error message when someone enables
++                    # transcription manually in the web UI and tries to run a
++                    # transcription job.
++                    "Set `services.peertube.settings.video_transcription.enabled = true`.";
++                defaultText = lib.literalExpression ''
++                  if config.services.peertube.settings.video_transcription.enabled then
++                    lib.getExe pkgs.whisper-ctranslate2
++                  else
++                    "Set `services.peertube.settings.video_transcription.enabled = true`."
++                '';
++                description = "Custom engine path for local transcription.";
++              };
++            };
++          };
++        }
++      );
+       example = lib.literalExpression ''
+         {
+           listen = {
+@@ -423,7 +455,6 @@ in
+         };
+         video_transcription = {
+           engine = lib.mkDefault "whisper-ctranslate2";
+-          engine_path = lib.mkDefault (lib.getExe pkgs.whisper-ctranslate2);
+         };
+       }
+       (lib.mkIf cfg.redis.enableUnixSocket {
