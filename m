@@ -1,51 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddccontrol-db: fix build
-Date: Tue, 15 Jul 2025 22:49:39 +0000
-Message-ID: <425611.patch.ce07d52ff09b@nixpkgs.nixlore.dev>
-In-Reply-To: <425611@nixpkgs.nixlore.dev>
-References: <425611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/peertube: only include whisper when transcription is enabled
+Date: Tue, 15 Jul 2025 22:56:16 +0000
+Message-ID: <425604.rc2208860007@nixpkgs.nixlore.dev>
+In-Reply-To: <425604.patch.d9b0f4a6e901@nixpkgs.nixlore.dev>
+References: <425604@nixpkgs.nixlore.dev> <425604.patch.d9b0f4a6e901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425611/commits/ce07d52ff09b96b1837d09e6ad3532a7eab6a83b
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425604#discussion_r2208860007
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddccontrol-db/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+> @@ -164,7 +164,33 @@ in
+> [...]
+> +                  if config.video_transcription.enabled then
+> +                    lib.getExe pkgs.whisper-ctranslate2
+> +                  else
+> +                    # This will be in the error message when someone enables
+> +                    # transcription manually in the web UI and tries to run a
+> +                    # transcription job.
+> +                    "Set `services.peertube-runner.settings.video_transcription.enabled = true`.";
+> +                description = "Custom engine path for local transcription.";
 
-diff --git a/pkgs/by-name/dd/ddccontrol-db/package.nix b/pkgs/by-name/dd/ddccontrol-db/package.nix
-index 0d3316ffe133..1852996ec5ef 100644
---- a/pkgs/by-name/dd/ddccontrol-db/package.nix
-+++ b/pkgs/by-name/dd/ddccontrol-db/package.nix
-@@ -1,7 +1,9 @@
- {
-   lib,
-   stdenv,
--  autoreconfHook,
-+  autoconf,
-+  automake,
-+  libtool,
-   intltool,
-   fetchFromGitHub,
- }:
-@@ -18,10 +20,16 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [
--    autoreconfHook
-+    autoconf
-+    automake
-     intltool
-+    libtool
-   ];
- 
-+  preConfigure = ''
-+    ./autogen.sh
-+  '';
-+
-   meta = with lib; {
-     description = "Monitor database for DDCcontrol";
-     homepage = "https://github.com/ddccontrol/ddccontrol-db";
+This probably doesn't need to be an option since users aren't supposed to directly change it. Perhaps it would be better to move the code in `default` to `config.settings.video_transcription.engine_path`, instead.
