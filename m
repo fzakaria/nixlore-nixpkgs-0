@@ -1,28 +1,33 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: =?utf-8?q?Martin_Ha=CC=88cker?= <spamfaenger@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mailmap:_add_Martin_H=C3=A4cker?=
-Date: Tue, 15 Jul 2025 08:00:04 +0000
-Message-ID: <425318@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mailmap:_add_Martin_H=C3=A4cker?=
+Date: Tue, 15 Jul 2025 08:00:05 +0000
+Message-ID: <425318.patch.61bcf6429340@nixpkgs.nixlore.dev>
+In-Reply-To: <425318@nixpkgs.nixlore.dev>
+References: <425318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425318/commits/61bcf6429340b303791eca41b19f36a1681b4768
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I'm trying to clean up after myself, as I initially committed with my standard GitHub user name, which contains unicode characters that reverse the name - because I use that to track when and if GitHub and other tools finally get around to fixing that.
-
-However, I do not want to annoy this project and its users with this behavior. Still, there are already quite som commits under this name, so I would like to clean that up as best I can.
-
+This removes the unicode line direction character from my username. Some
+earlier commits by me still had them, and this causes issues with UIs
+that cannot handle that propperly.
 ---
+ .mailmap | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425318
-base-commit: 1e95fd75ac8ec3a9ce1f9cb45e8a8e849ad32aba
+diff --git a/.mailmap b/.mailmap
+index 9dc0ba7a17d5..78903382ab3c 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -18,6 +18,7 @@ Jörg Thalheim <joerg@thalheim.io> <Mic92@users.noreply.github.com>
+ Lin Jian <me@linj.tech> <linj.dev@outlook.com>
+ Lin Jian <me@linj.tech> <75130626+jian-lin@users.noreply.github.com>
+ Martin Weinelt <hexa@darmstadt.ccc.de> <mweinelt@users.noreply.github.com>
++Martin Häcker <spamfaenger@gmx.de> <spamfaenger@gmx.de>
+ moni <lythe1107@gmail.com> <lythe1107@icloud.com>
+ R. RyanTM <ryantm-bot@ryantm.com>
+ Robert Hensing <robert@roberthensing.nl> <roberth@users.noreply.github.com>
