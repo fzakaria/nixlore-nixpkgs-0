@@ -1,15 +1,27 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.12.14 -> 1.0.4
-Date: Tue, 15 Jul 2025 06:26:12 +0000
-Message-ID: <425108.c3072174396@nixpkgs.nixlore.dev>
-In-Reply-To: <425108@nixpkgs.nixlore.dev>
-References: <425108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 64tass: init at 1.60.3243
+Date: Tue, 15 Jul 2025 06:28:57 +0000
+Message-ID: <425210.rc2206520138@nixpkgs.nixlore.dev>
+In-Reply-To: <425210.patch.2e5f32fc6326@nixpkgs.nixlore.dev>
+References: <425210@nixpkgs.nixlore.dev> <425210.patch.2e5f32fc6326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425108#issuecomment-3072174396
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425210#discussion_r2206520138
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes it is...I was puzzled when I found a PR that I should have approved this morning.
+> diff --git a/pkgs/by-name/64/64tass/package.nix b/pkgs/by-name/64/64tass/package.nix
+> @@ -0,0 +1,25 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchzip,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
