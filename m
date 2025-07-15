@@ -1,48 +1,65 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mldonkey: fix build with gettext 0.25
-Date: Tue, 15 Jul 2025 21:15:42 +0000
-Message-ID: <425574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mldonkey: fix build with gettext 0.25
+Date: Tue, 15 Jul 2025 21:15:43 +0000
+Message-ID: <425574.patch.eefa00c56494@nixpkgs.nixlore.dev>
+In-Reply-To: <425574@nixpkgs.nixlore.dev>
+References: <425574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425574/commits/eefa00c564944941a0620f431b2efdfdd4d8db1c
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #425557.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../networking/p2p/mldonkey/default.nix            |  7 +++++++
+ .../networking/p2p/mldonkey/gettext-0.25.patch     | 14 ++++++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/applications/networking/p2p/mldonkey/gettext-0.25.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425574
-base-commit: c523da2ac5901323fd7b7f9950816b67309894ac
+diff --git a/pkgs/applications/networking/p2p/mldonkey/default.nix b/pkgs/applications/networking/p2p/mldonkey/default.nix
+index fb8cd5bf7197..ff24546291d7 100644
+--- a/pkgs/applications/networking/p2p/mldonkey/default.nix
++++ b/pkgs/applications/networking/p2p/mldonkey/default.nix
+@@ -20,6 +20,10 @@ stdenv.mkDerivation rec {
+     hash = "sha256-Dbb7163CdqHY7/FJY2yWBFRudT+hTFT6fO4sFgt6C/A=";
+   };
+ 
++  patches = [
++    ./gettext-0.25.patch
++  ];
++
+   postPatch = ''
+     substituteInPlace config/Makefile.in \
+       --replace-fail '+camlp4' '${ocamlPackages.camlp4}/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib/camlp4'
+@@ -56,6 +60,9 @@ stdenv.mkDerivation rec {
+     # https://github.com/ygrek/mldonkey/issues/117
+     // lib.optionalAttrs stdenv.cc.isClang {
+       CXXFLAGS = "-std=c++98";
++    }
++    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++      NIX_LDFLAGS = "-liconv";
+     };
+ 
+   meta = {
+diff --git a/pkgs/applications/networking/p2p/mldonkey/gettext-0.25.patch b/pkgs/applications/networking/p2p/mldonkey/gettext-0.25.patch
+new file mode 100644
+index 000000000000..1c4e6381ed54
+--- /dev/null
++++ b/pkgs/applications/networking/p2p/mldonkey/gettext-0.25.patch
+@@ -0,0 +1,14 @@
++diff --git a/config/configure.in b/config/configure.in
++index f2dd838b..e1b5ed47 100644
++--- a/config/configure.in
+++++ b/config/configure.in
++@@ -10,6 +10,9 @@ AC_CONFIG_SRCDIR([Makefile.config.in])
++ AC_CONFIG_HEADER(config.h)
++ AC_CONFIG_MACRO_DIR([m4])
++ 
+++AM_GNU_GETTEXT_VERSION([0.25])
+++AM_GNU_GETTEXT([external])
+++
++ CONFIGURE_RUN=yes
++ CONFIGURE_ARGUMENTS=$ac_configure_args
++ echo "Arguments to configure: $CONFIGURE_ARGUMENTS"
