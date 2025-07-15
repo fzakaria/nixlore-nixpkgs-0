@@ -1,15 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] limine: 9.4.0 -> 9.5.0, limine-install: fix profile enumeration
-Date: Tue, 15 Jul 2025 08:19:05 +0000
-Message-ID: <425159.merged.1752567545@nixpkgs.nixlore.dev>
-In-Reply-To: <425159@nixpkgs.nixlore.dev>
-References: <425159@nixpkgs.nixlore.dev>
+Subject: Re: nixos/limine: fails to install if you have multiple system profiles
+Date: Tue, 15 Jul 2025 08:19:06 +0000
+Message-ID: <425158.closed.1752567546@nixpkgs.nixlore.dev>
+In-Reply-To: <425158@nixpkgs.nixlore.dev>
+References: <425158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425158
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6baed48380f1f5b78ffd767b7694915a0a7d281d.
+Closed.
