@@ -1,18 +1,17 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lasuite-meet: fix preStart script for backend
-Date: Tue, 15 Jul 2025 20:35:09 +0000
-Message-ID: <425556.c3075514812@nixpkgs.nixlore.dev>
-In-Reply-To: <425556@nixpkgs.nixlore.dev>
-References: <425556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "emacs: disable native compilation on Darwin"
+Date: Tue, 15 Jul 2025 20:39:14 +0000
+Message-ID: <425558.rc2208622495@nixpkgs.nixlore.dev>
+In-Reply-To: <425558.rc2208586879@nixpkgs.nixlore.dev>
+References: <425558@nixpkgs.nixlore.dev> <425558.rc2208586879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425556#issuecomment-3075514812
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425558#discussion_r2208622495
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure what this PR is for, it looks mostly like two existing PRs? Am missing somwthing?
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
 
-You're fixing lasuite-docs, i'm fixing lasuite-meet ;)
-Those two are separate modules :)
+The point is, if any lisp file is native-compiled when building Emacs and the duplicated RPATH issue exists, the Emacs build fails.  Like I just said, native compilation does happen in the Emacs build.  You can find many `eln` files in `lib/emacs/30.1/native-lisp/*/`.  So hydra builds Emacs fine means hydra doesn't have duplicated RPATH issue.
