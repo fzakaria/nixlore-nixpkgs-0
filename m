@@ -1,42 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ejsonkms: 0.2.5 -> 0.2.7
-Date: Tue, 15 Jul 2025 08:37:54 +0000
-Message-ID: <425332.patch.98d9c88ab108@nixpkgs.nixlore.dev>
-In-Reply-To: <425332@nixpkgs.nixlore.dev>
-References: <425332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xloadimage: fix patch application
+Date: Tue, 15 Jul 2025 08:39:26 +0000
+Message-ID: <425187.rc2206851281@nixpkgs.nixlore.dev>
+In-Reply-To: <425187.rc2205946385@nixpkgs.nixlore.dev>
+References: <425187@nixpkgs.nixlore.dev> <425187.rc2205946385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425332/commits/98d9c88ab1088e7d08a8385451bbdb231c6daf0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425187#discussion_r2206851281
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ej/ejsonkms/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/xl/xloadimage/package.nix b/pkgs/by-name/xl/xloadimage/package.nix
+> @@ -31,11 +32,46 @@ stdenv.mkDerivation rec {
+> [...]
+>    };
+>  
+> -  patches = fetchurl {
+> +  debian_patches = fetchzip {
+>      url = "mirror://debian/pool/main/x/xloadimage/xloadimage_${version}-${deb_patch}.debian.tar.xz";
+> -    sha256 = "17k518vrdrya5c9dqhpmm4g0h2vlkq1iy87sg2ngzygypbli1xvn";
+> +    hash = "sha256-5FbkiYjI8ASUyi1DTFiAcJ9y2z1sEKrNNyKoqnca30I=";
+>    };
 
-diff --git a/pkgs/by-name/ej/ejsonkms/package.nix b/pkgs/by-name/ej/ejsonkms/package.nix
-index 5ad750655827..13a7281cee88 100644
---- a/pkgs/by-name/ej/ejsonkms/package.nix
-+++ b/pkgs/by-name/ej/ejsonkms/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "ejsonkms";
--  version = "0.2.5";
-+  version = "0.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "envato";
-     repo = "ejsonkms";
-     rev = "v${version}";
--    hash = "sha256-EcNvzkZmSASe+0UMixBe8qwZq1JN3zFvppdWu1LM46A=";
-+    hash = "sha256-G2rUcAjFSXnkRaQiu3WK5WRwNeQ0vyxj1Ql+vaRUUeM=";
+Sounds fine. Had to move `version` out as well:
+
+```diff
+--- a/pkgs/by-name/xl/xloadimage/package.nix
++++ b/pkgs/by-name/xl/xloadimage/package.nix
+@@ -21,22 +21,22 @@ assert withPngSupport -> libpng != null;
+ assert withTiffSupport -> libtiff != null;
+
+ let
++  version = "4.1";
+   deb_patch = "25";
++  debian_patches = fetchzip {
++    url = "mirror://debian/pool/main/x/xloadimage/xloadimage_${version}-${deb_patch}.debian.tar.xz";
++    hash = "sha256-5FbkiYjI8ASUyi1DTFiAcJ9y2z1sEKrNNyKoqnca30I=";
++  };
+ in
+ stdenv.mkDerivation rec {
+-  version = "4.1";
+   pname = "xloadimage";
++  inherit version;
+
+   src = fetchurl {
+     url = "mirror://debian/pool/main/x/xloadimage/xloadimage_${version}.orig.tar.gz";
+     sha256 = "1i7miyvk5ydhi6yi8593vapavhwxcwciir8wg9d2dcyg9pccf2s0";
    };
- 
--  vendorHash = "sha256-LS+iCTpE7+vXa25CTudNHLPRYSod4ozuErnoYWB9LNU=";
-+  vendorHash = "sha256-ulocGcRnkWBLnkoimkxrppO2i9lowFChlMYl0+kVXCo=";
- 
-   ldflags = [
-     "-X main.version=v${version}"
+
+-  debian_patches = fetchzip {
+-    url = "mirror://debian/pool/main/x/xloadimage/xloadimage_${version}-${deb_patch}.debian.tar.xz";
+-    hash = "sha256-5FbkiYjI8ASUyi1DTFiAcJ9y2z1sEKrNNyKoqnca30I=";
+-  };
+-
+   patches = [
+     "${debian_patches}/patches/01_libjpeg-support.patch"
+     "${debian_patches}/patches/02_png-support.patch"
+```
