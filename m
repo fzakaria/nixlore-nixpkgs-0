@@ -1,41 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.aioshelly: 13.7.1 -> 13.7.2
-Date: Tue, 15 Jul 2025 02:18:54 +0000
-Message-ID: <425268.patch.8d2e42a264ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.gios: 6.0.0 -> 6.1.1
+Date: Tue, 15 Jul 2025 02:18:55 +0000
+Message-ID: <425268.patch.0e210f2705a1@nixpkgs.nixlore.dev>
 In-Reply-To: <425268@nixpkgs.nixlore.dev>
 References: <425268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425268/commits/8d2e42a264ed6327826d3f3ae8916d0c58eca7fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425268/commits/0e210f2705a1ed149ea3ce8de6145f0a6e3b6ff6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/aioshelly/releases/tag/13.7.2
+https://github.com/bieniu/gios/releases/tag/6.1.1
 ---
- pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/gios/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
-index f5f24d1c7e24..0d41b5ac0eed 100644
---- a/pkgs/development/python-modules/aioshelly/default.nix
-+++ b/pkgs/development/python-modules/aioshelly/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/gios/default.nix b/pkgs/development/python-modules/gios/default.nix
+index 9272dcd18b06..53e507ebfdb1 100644
+--- a/pkgs/development/python-modules/gios/default.nix
++++ b/pkgs/development/python-modules/gios/default.nix
+@@ -15,16 +15,16 @@
  
  buildPythonPackage rec {
-   pname = "aioshelly";
--  version = "13.7.1";
-+  version = "13.7.2";
+   pname = "gios";
+-  version = "6.0.0";
++  version = "6.1.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "aioshelly";
+-  disabled = pythonOlder "3.11";
++  disabled = pythonOlder "3.12";
+ 
+   src = fetchFromGitHub {
+     owner = "bieniu";
+     repo = "gios";
      tag = version;
--    hash = "sha256-EQyq+l/WhM4mAQrq9D4F3hglk2EkvCrSD6tYbUr0aWw=";
-+    hash = "sha256-8OOg6+oKaeLk2kUJ44ynxuNx1ZGtAydLhgAhM2N9Hn0=";
+-    hash = "sha256-SCVyEHxTV+6+3mLh8HEutRXHV2Xt0JzOrNnIKtIcFXw=";
++    hash = "sha256-BjyeWg75JQd+VAIQmtFIwEdByMPdGG+nIOgKCavjF0c=";
    };
  
    build-system = [ setuptools ];
