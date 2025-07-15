@@ -1,55 +1,35 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "Jeff Huffman" <tejing@tejing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rxvt-unicode: cherry-pick upstream bug fix affecting tmux
-Date: Tue, 15 Jul 2025 04:50:05 +0000
-Message-ID: <425291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rxvt-unicode: cherry-pick upstream bug fix affecting tmux
+Date: Tue, 15 Jul 2025 04:50:06 +0000
+Message-ID: <425291.patch.a8e4187b10d4@nixpkgs.nixlore.dev>
+In-Reply-To: <425291@nixpkgs.nixlore.dev>
+References: <425291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425291/commits/a8e4187b10d41acf3f80eaf3c050721a72e70554
 X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picks an upstream change fixing a bug in urxvt's handling of certain OSC sequences, which causes tmux to leave garbage characters in the input buffer.
-
-Context:
-- https://discourse.nixos.org/t/https-bbs-archlinux-org-viewtopic-php-id-293022/66519
-- https://github.com/tmux/tmux/issues/3470
-- http://lists.schmorp.de/pipermail/rxvt-unicode/2023q1/002640.html
-
-Note: There is a *separate* issue causing garbage characters in the input buffer in urxvt right now, which isn't urxvt's bug, but rather a [bug](https://github.com/muesli/termenv/issues/189) in a go library. This pr is unrelated to that issue. If you found this pr because you're having issues with `treefmt` or `gh`, go check that out.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../terminal-emulators/rxvt-unicode/default.nix             | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425291
-base-commit: b476baeab6766430b43fe006d7370d4b3ddc5a87
+diff --git a/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix b/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
+index ee3b038e7970..e732da52817c 100644
+--- a/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
++++ b/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
+@@ -113,6 +113,12 @@ stdenv.mkDerivation {
+     )
+     ++ [
+       ./patches/256-color-resources.patch
++      (fetchPatchFromAUR {
++        name = "7-bit-queries.patch";
++        package = "rxvt-unicode-truecolor-wide-glyphs";
++        rev = "61ed186890a2bf37585e4704a095be61e6504ac6";
++        sha256 = "1xpv6g3bhxq5gp40k3rp8yjp4xrw7dr2g9sfkdmj0gi3rr0myx46";
++      })
+     ]
+     ++ lib.optional (perlSupport && lib.versionAtLeast perl.version "5.38") (fetchpatch {
+       name = "perl538-locale-c.patch";
