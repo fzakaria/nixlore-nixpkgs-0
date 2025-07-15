@@ -1,48 +1,69 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spek: unpin autoconf
-Date: Tue, 15 Jul 2025 22:07:36 +0000
-Message-ID: <425596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spek: unpin autoconf
+Date: Tue, 15 Jul 2025 22:07:37 +0000
+Message-ID: <425596.patch.eac4b71ded5c@nixpkgs.nixlore.dev>
+In-Reply-To: <425596@nixpkgs.nixlore.dev>
+References: <425596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425596/commits/eac4b71ded5cd87ca66e12f684905e4091e6b95d
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #425364.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/audio/spek/autoconf.patch | 12 ++++++++++++
+ pkgs/applications/audio/spek/default.nix    |  4 ++++
+ pkgs/top-level/all-packages.nix             |  4 +---
+ 3 files changed, 17 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/applications/audio/spek/autoconf.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425596
-base-commit: e179397aa16844813f14e85c0a9c41eadff268d0
+diff --git a/pkgs/applications/audio/spek/autoconf.patch b/pkgs/applications/audio/spek/autoconf.patch
+new file mode 100644
+index 000000000000..e566f465044d
+--- /dev/null
++++ b/pkgs/applications/audio/spek/autoconf.patch
+@@ -0,0 +1,12 @@
++diff --git a/configure.ac b/configure.ac
++index 5a80c6b..07c37bf 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -3,6 +3,7 @@ AC_CONFIG_SRCDIR([src/spek.cc])
++ AC_CONFIG_HEADERS([config.h])
++ AM_INIT_AUTOMAKE([1.11.1 foreign no-dist-gzip dist-xz serial-tests])
++ AM_SILENT_RULES([yes])
+++AC_CONFIG_MACRO_DIRS([m4])
++ 
++ AC_LANG([C++])
++ AM_PROG_AR
+diff --git a/pkgs/applications/audio/spek/default.nix b/pkgs/applications/audio/spek/default.nix
+index ad1c2ff5b7e2..721afb7766d4 100644
+--- a/pkgs/applications/audio/spek/default.nix
++++ b/pkgs/applications/audio/spek/default.nix
+@@ -22,6 +22,10 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-VYt2so2k3Rk3sLSV1Tf1G2pESYiXygrKr9Koop8ChCg=";
+   };
+ 
++  patches = [
++    ./autoconf.patch
++  ];
++
+   nativeBuildInputs = [
+     autoreconfHook
+     intltool
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1f6cde488533..1e9878ce841b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13809,9 +13809,7 @@ with pkgs;
+ 
+   sonic-visualiser = libsForQt5.callPackage ../applications/audio/sonic-visualiser { };
+ 
+-  spek = callPackage ../applications/audio/spek {
+-    autoreconfHook = buildPackages.autoreconfHook269;
+-  };
++  spek = callPackage ../applications/audio/spek { };
+ 
+   squeezelite-pulse = callPackage ../by-name/sq/squeezelite/package.nix {
+     audioBackend = "pulse";
