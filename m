@@ -1,35 +1,15 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "ozwaldorf" <ozwaldorf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm_10: 10.12.4 -> 10.13.1
-Date: Tue, 15 Jul 2025 22:47:53 +0000
-Message-ID: <425610.patch.4ff4f8b97c13@nixpkgs.nixlore.dev>
-In-Reply-To: <425610@nixpkgs.nixlore.dev>
-References: <425610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutgen-studio: init at 0.3.0
+Date: Tue, 15 Jul 2025 22:49:37 +0000
+Message-ID: <425609.c3075982921@nixpkgs.nixlore.dev>
+In-Reply-To: <425609@nixpkgs.nixlore.dev>
+References: <425609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425610/commits/4ff4f8b97c13345a1815c78d541bf5caa1b3ed0a
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425609#issuecomment-3075982921
+X-GitHub-Login: ozwaldorf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pnpm/pnpm/releases/tag/v10.13.1
-Diff: https://github.com/pnpm/pnpm/compare/v10.12.4...v10.13.1
----
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index f80c99449696..8f10f6065a66 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -16,8 +16,8 @@ let
-       hash = "sha256-z4anrXZEBjldQoam0J1zBxFyCsxtk+nc6ax6xNxKKKc=";
-     };
-     "10" = {
--      version = "10.12.4";
--      hash = "sha256-yt/Z5sn8wst2/nwHeaUlC2MomK6l9T2DOnNpDHeneNk=";
-+      version = "10.13.1";
-+      hash = "sha256-D57UjYCJlq4AeDX7XEZBz5owDe8u3cnpV9m75HaMXyg=";
-     };
-   };
- 
+Requested review since y'all are maintainers on the cli already, if interested I can add to the list here as well! :heart:
