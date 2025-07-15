@@ -1,31 +1,41 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] nixos/froide-govplan: Increase startup timeout
-Date: Tue, 15 Jul 2025 08:20:04 +0000
-Message-ID: <425325.patch.fed81c9355ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] froide: loosen dependency pinning
+Date: Tue, 15 Jul 2025 08:20:05 +0000
+Message-ID: <425325.patch.5fe0fdb9806b@nixpkgs.nixlore.dev>
 In-Reply-To: <425325@nixpkgs.nixlore.dev>
 References: <425325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425325/commits/fed81c9355eca6c4c4383a67f68b9b159345d9cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425325/commits/5fe0fdb9806bfe723fbab051789fe22049bfcdea
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d6e3516544e5754483496a5f6aa9c3d9e64932f3)
 ---
- nixos/modules/services/web-apps/froide-govplan.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/fr/froide/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/froide-govplan.nix b/nixos/modules/services/web-apps/froide-govplan.nix
-index 71e77c6f66db..a2b03f4a6a45 100644
---- a/nixos/modules/services/web-apps/froide-govplan.nix
-+++ b/nixos/modules/services/web-apps/froide-govplan.nix
-@@ -182,6 +182,7 @@ in
-             StateDirectory = lib.mkIf (cfg.dataDir == "/var/lib/froide-govplan") "froide-govplan";
-             User = "govplan";
-             Group = "govplan";
-+            TimeoutStartSec = "5m";
-           };
-           after = [
-             "postgresql.service"
+diff --git a/pkgs/by-name/fr/froide/package.nix b/pkgs/by-name/fr/froide/package.nix
+index 10fed1c6e595..674e7e3bc145 100644
+--- a/pkgs/by-name/fr/froide/package.nix
++++ b/pkgs/by-name/fr/froide/package.nix
+@@ -51,10 +51,16 @@ python.pkgs.buildPythonApplication rec {
+ 
+   patches = [ ./django_42_storages.patch ];
+ 
+-  # Relax dependency pinning
+-  # Channels: https://github.com/okfde/froide/issues/995
+   pythonRelaxDeps = [
++    # Relax dependency pinning
++    # Channels: https://github.com/okfde/froide/issues/995
+     "channels"
++    "django-celery-beat"
++    "django-leaflet"
++    "django"
++    "pikepdf"
++    "pypdf"
++    "reportlab"
+   ];
+ 
+   build-system = [ python.pkgs.setuptools ];
