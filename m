@@ -1,24 +1,20 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reapply "emacs: disable native compilation on Darwin"
-Date: Wed, 16 Jul 2025 07:13:07 +0000
-Message-ID: <425558.rc2209489160@nixpkgs.nixlore.dev>
-In-Reply-To: <425558.rc2208586879@nixpkgs.nixlore.dev>
-References: <425558@nixpkgs.nixlore.dev> <425558.rc2208586879@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.05]_python3Packages.osmpythont?= =?utf-8?q?ools:_0.3.5_=E2=86=92_0.3.6?=
+Date: Wed, 16 Jul 2025 07:15:37 +0000
+Message-ID: <425705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425558#discussion_r2209489160
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425705
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+Bot-based backport to `release-25.05`, triggered by a label in #425178.
 
-Tried on Macbook Air M3.
-```shell
-λ nix run github:nixos/nixpkgs/a421ac6595024edcfbb1ef950a3712b89161c359#emacs -- --script /dev/stdin <<<'(message "%s" system-configuration-features)'
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-LANG=en_US@rg=itzzzz.UTF-8 cannot be used, using en_US.UTF-8 instead.
-ACL GLIB GMP GNUTLS JPEG LIBXML2 MODULES NATIVE_COMP NOTIFY KQUEUE NS PDUMPER PNG RSVG SQLITE3 THREADS TIFF TOOLKIT_SCROLL_BARS TREE_SITTER WEBP XIM ZLIB
-```
-Seems fine to me
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425705
+base-commit: 32a4e87942101f1c9f9865e04dc3ddb175f5f32e
