@@ -1,18 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simdutf: 7.3.2 -> 7.3.3
-Date: Wed, 16 Jul 2025 01:39:23 +0000
-Message-ID: <425618.r3022831472@nixpkgs.nixlore.dev>
-In-Reply-To: <425618@nixpkgs.nixlore.dev>
-References: <425618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.edk2-pytool-library: 0.23.4 -> 0.23.6
+Date: Wed, 16 Jul 2025 01:47:16 +0000
+Message-ID: <425598.r3022842697@nixpkgs.nixlore.dev>
+In-Reply-To: <425598@nixpkgs.nixlore.dev>
+References: <425598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425618#pullrequestreview-3022831472
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425598#pullrequestreview-3022842697
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-r-ryantm  say ladybird failed to build on x86_64-linux
-cc @fgaz
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
