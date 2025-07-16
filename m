@@ -1,56 +1,15 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmc-cli: fix tests with Darwin sandbox
-Date: Wed, 16 Jul 2025 01:11:33 +0000
-Message-ID: <425643.patch.021ad40cfb6f@nixpkgs.nixlore.dev>
-In-Reply-To: <425643@nixpkgs.nixlore.dev>
-References: <425643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
+Date: Wed, 16 Jul 2025 01:13:02 +0000
+Message-ID: <425607.c3076408637@nixpkgs.nixlore.dev>
+In-Reply-To: <425607@nixpkgs.nixlore.dev>
+References: <425607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425643/commits/021ad40cfb6fc519d7267d3f4b562dd78e0632c0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#issuecomment-3076408637
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 59dd45742590ba664737d61e5bffeae37d8d9a4e)
----
- pkgs/by-name/tm/tmc-cli/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/pkgs/by-name/tm/tmc-cli/package.nix b/pkgs/by-name/tm/tmc-cli/package.nix
-index 03ec3a00e500..21d407b6729a 100644
---- a/pkgs/by-name/tm/tmc-cli/package.nix
-+++ b/pkgs/by-name/tm/tmc-cli/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   rustPlatform,
-   writableTmpDirAsHomeHook,
-@@ -23,6 +24,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
- 
-+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # When sandboxing, "Attempted to create a NULL object."
-+    # https://github.com/mullvad/system-configuration-rs/pull/59 may fix.
-+    "--skip=commands::courses::tests::list_courses_with_client_test"
-+    # Same
-+    "--skip=all_integration_tests"
-+    # When sandboxing, "Lazy instance has previously been poisoned."
-+    "--skip=commands::exercises::tests::list_exercises_with_client_test"
-+  ];
-+
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
-@@ -30,6 +41,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
-   versionCheckProgramArg = "--version";
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "CLI for using the TestMyCode programming assignment evaluator";
-     homepage = "https://github.com/rage/tmc-cli-rust";
+Was able to login with one of the previous commits on this PR about an hour ago, will try to find to play with the latest later. Good stuff @Vuks69 🚀
