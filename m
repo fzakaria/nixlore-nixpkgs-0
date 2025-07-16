@@ -1,84 +1,30 @@
-From: "George Huebner" <george@feyor.sh>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] polyfile: init at 0.5.5
-Date: Wed, 16 Jul 2025 23:06:46 +0000
-Message-ID: <425946.patch.dc4f0aaa7a41@nixpkgs.nixlore.dev>
-In-Reply-To: <425946@nixpkgs.nixlore.dev>
-References: <425946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.click: 8.1.8 -> 8.2.1
+Date: Wed, 16 Jul 2025 23:17:39 +0000
+Message-ID: <425929.rc2211801593@nixpkgs.nixlore.dev>
+In-Reply-To: <425929@nixpkgs.nixlore.dev>
+References: <425929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425946/commits/dc4f0aaa7a41d067f261c1f07a3c73f24aa7ff54
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425929#discussion_r2211801593
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polyfile/package.nix | 59 ++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/po/polyfile/package.nix
+> diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
+> @@ -17,26 +17,60 @@
+> [...]
+> +  ];
+>  
+>    disabledTests = [
+>      # test fails with filename normalization on zfs
+>      "test_file_surrogates"
+> +    # for some reason the tests fail to execute cat, even though they run with less just fine,
+> +    # even adding coreutils to nativeCheckInputs explicitly does not change anything
+> +    "test_echo_via_pager[test0-cat]"
 
-diff --git a/pkgs/by-name/po/polyfile/package.nix b/pkgs/by-name/po/polyfile/package.nix
-new file mode 100644
-index 000000000000..1cea8252d137
---- /dev/null
-+++ b/pkgs/by-name/po/polyfile/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  git,
-+  nix-update-script,
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "polyfile";
-+  version = "0.5.5";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "trailofbits";
-+    repo = pname;
-+    tag = "v${version}";
-+    hash = "sha256-o/hKgfdUWAgLByMk4/2DgEBTvUhidjIhyeyQuJR3YBo=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [ git ];
-+
-+  dependencies = with python3Packages; [
-+    abnf
-+    chardet
-+    cint
-+    fickling
-+    graphviz
-+    intervaltree
-+    jinja2
-+    kaitaistruct
-+    networkx
-+    pdfminer-six
-+    pillow
-+    pyyaml
-+    setuptools
-+  ];
-+
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+    distutils
-+  ];
-+
-+  disabledTestPaths = [
-+    "tests/test_corkami.py" # requires network
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "A utility to recursively map the structure of a file.";
-+    homepage = "https://github.com/trailofbits/polyfile";
-+    license = licenses.asl20;
-+    mainProgram = "polyfile";
-+    maintainers = with maintainers; [ feyorsh ];
-+  };
-+}
+```suggestion
+    "test_echo_via_pager"
+```
+It's fine to disable all instances of test_echo_via_pager, even though I would really like to know what goes wrong here. Reading the code wasn't very enlightening to me.
