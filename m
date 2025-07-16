@@ -1,52 +1,35 @@
-From: "enk-it" <enk-it@users.noreply.github.com>
+From: "enk-it" <gladysh.danil@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cxxmatrix: init at 0-unstable-2024-06-17
-Date: Wed, 16 Jul 2025 16:47:34 +0000
-Message-ID: <425836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add enk-it
+Date: Wed, 16 Jul 2025 16:47:35 +0000
+Message-ID: <425836.patch.c77a183b7417@nixpkgs.nixlore.dev>
+In-Reply-To: <425836@nixpkgs.nixlore.dev>
+References: <425836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425836/commits/c77a183b74177c6048907d08bb3e9d6cabbef9ca
 X-GitHub-Login: enk-it
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I've been using this little project when i was on archlinux and missed it a lot on nixos, so i decided to maintain it here. I've added myself to contributors, added cxxmatrix/package.nix in corresponding directory and tried building it with
-```sh
-nix-env -f . -iA cxxmatrix
-```
-in the root of my nixpkgs fork.
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425836
-base-commit: d7e4c9dc65e5bc6ec947d5054ac6790c7696b6d1
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 04a1e3c0b6d3..54e0bfb92c18 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7553,6 +7553,12 @@
+     name = "Zhenbo Li";
+     matrix = "@zhenbo:matrix.org";
+   };
++  enk-it = {
++    email = "gladysh.danil@gmail.com";
++    github = "enk-it";
++    githubId = 107684176;
++    name = "Gladysh Daniil";
++  };
+   enorris = {
+     name = "Eric Norris";
+     email = "erictnorris@gmail.com";
