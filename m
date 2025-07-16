@@ -1,15 +1,15 @@
-From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halloy: 2025.2 -> 2025.6
-Date: Wed, 16 Jul 2025 14:32:56 +0000
-Message-ID: <425788.c3078879429@nixpkgs.nixlore.dev>
-In-Reply-To: <425788@nixpkgs.nixlore.dev>
-References: <425788@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: guile-lib
+Date: Wed, 16 Jul 2025 14:33:33 +0000
+Message-ID: <425801.c3078881872@nixpkgs.nixlore.dev>
+In-Reply-To: <425801@nixpkgs.nixlore.dev>
+References: <425801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425788#issuecomment-3078879429
-X-GitHub-Login: hexadecimalDinosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425801#issuecomment-3078881872
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See squidowl/halloy#860
+Duplicate of #425317
