@@ -1,17 +1,23 @@
-From: "fnune" <fnune@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry-kwallet: init at 3.03
-Date: Wed, 16 Jul 2025 17:24:37 +0000
-Message-ID: <425755.c3079553502@nixpkgs.nixlore.dev>
-In-Reply-To: <425755@nixpkgs.nixlore.dev>
-References: <425755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
+Date: Wed, 16 Jul 2025 17:25:18 +0000
+Message-ID: <425831.c3079555445@nixpkgs.nixlore.dev>
+In-Reply-To: <425831@nixpkgs.nixlore.dev>
+References: <425831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425755#issuecomment-3079553502
-X-GitHub-Login: fnune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#issuecomment-3079555445
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not use `kwalletcli` itself? the module doesn't seem to have any specific checks/assertions
+I'm aware of the template limitation - that wasn't how I imagined it. I can make a mockup if people are interested.
 
-The goal of this package is to produce something that can be passed to `programs.gnupg.agent.pinentryPackage`, and the main binary in `kwalletcli` is not that. However, the `kwalletcli` includes a compatible binary, it's just it's not the main binary in the package. So this package solves for that.
+Anyways, that wasn't really the point of my comment. I feel like none of this work has been synchronized. You essentially blocked my PR, which aimed to make a small change to improve the status quo. I don't think we have to block an incremental change in favor of what's essentially a complete rewrite.
+
+This PR also makes controversial changes that SHOULD be discussed in-depth. I don't feel that my review comments were "out of scope", when each comment was addressing a direct part of the template. It comes across as a little dismissive.
+
+If it wasn't your intention to block the other PR for this one, I understand! But that's how it came across to me. There's a reason people get burnt out on contributing to nixpkgs - it feels like getting any change merged requires appeasing 1000 contributors who all have strong ideas and aren't willing to compromise on anything. This "turn-based combat" on PRs leads to nothing getting merged and everyone getting mad.
+
+I'd like to discuss this further on an issue, or on Matrix. I think this work needs to be collaborative to get out the door.
