@@ -1,30 +1,15 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mods: add delafthi as maintainer
-Date: Wed, 16 Jul 2025 10:04:28 +0000
-Message-ID: <425744.patch.1f4e74596ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <425744@nixpkgs.nixlore.dev>
-References: <425744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] pds: 0.4.107 -> 0.4.158
+Date: Wed, 16 Jul 2025 10:04:43 +0000
+Message-ID: <425739.merged.1752660283@nixpkgs.nixlore.dev>
+In-Reply-To: <425739@nixpkgs.nixlore.dev>
+References: <425739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425744/commits/1f4e74596ca82b14a9d37a27992a2d03e4613d84
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425739
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mods/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/mo/mods/package.nix b/pkgs/by-name/mo/mods/package.nix
-index 68228565eb93..81249486e604 100644
---- a/pkgs/by-name/mo/mods/package.nix
-+++ b/pkgs/by-name/mo/mods/package.nix
-@@ -71,6 +71,7 @@ buildGoModule (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       dit7ya
-       caarlos0
-+      delafthi
-     ];
-     mainProgram = "mods";
-   };
+Merged into release-25.05 as 6306a75bdad6e296da931655084f8f4cfa5e3348.
