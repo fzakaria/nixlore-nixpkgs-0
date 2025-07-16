@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spek: unpin autoconf
-Date: Wed, 16 Jul 2025 11:20:08 +0000
-Message-ID: <425596.c3078123286@nixpkgs.nixlore.dev>
-In-Reply-To: <425596@nixpkgs.nixlore.dev>
-References: <425596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aider-chat: move to top-level
+Date: Wed, 16 Jul 2025 11:21:52 +0000
+Message-ID: <425652.r3024405800@nixpkgs.nixlore.dev>
+In-Reply-To: <425652@nixpkgs.nixlore.dev>
+References: <425652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425596#issuecomment-3078123286
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425652#pullrequestreview-3024405800
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstreaming the patch here: https://github.com/alexkay/spek/pull/333
+Approved.
+
+Reviewed-by: happysalada <happysalada@users.noreply.github.com>
