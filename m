@@ -1,37 +1,38 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] libogg: 1.3.5 -> 1.3.6
-Date: Wed, 16 Jul 2025 20:10:11 +0000
-Message-ID: <425898.patch.624cb0a24830@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] libffi: 3.4.8 -> 3.5.1
+Date: Wed, 16 Jul 2025 20:10:12 +0000
+Message-ID: <425898.patch.4eec01995fcb@nixpkgs.nixlore.dev>
 In-Reply-To: <425898@nixpkgs.nixlore.dev>
 References: <425898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/624cb0a248309813a7e170e89768e2199d2018b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/4eec01995fcba21e00959c70444965aff8fb8bf8
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/xiph/ogg/releases/tag/v1.3.6
 ---
- pkgs/by-name/li/libogg/package.nix | 4 ++--
+ pkgs/development/libraries/libffi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libogg/package.nix b/pkgs/by-name/li/libogg/package.nix
-index 14ad2231d3bf..bdd0ba621967 100644
---- a/pkgs/by-name/li/libogg/package.nix
-+++ b/pkgs/by-name/li/libogg/package.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
+index c2c75286a86c..3bd6add13ca5 100644
+--- a/pkgs/development/libraries/libffi/default.nix
++++ b/pkgs/development/libraries/libffi/default.nix
+@@ -13,13 +13,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libogg";
--  version = "1.3.5";
-+  version = "1.3.6";
+   pname = "libffi";
+-  version = "3.4.8";
++  version = "3.5.1";
  
    src = fetchurl {
-     url = "http://downloads.xiph.org/releases/ogg/libogg-${finalAttrs.version}.tar.xz";
--    sha256 = "01b7050bghdvbxvw0gzv588fn4a27zh42ljpwzm4vrf8dziipnf4";
-+    hash = "sha256-XIJTQo4YGEDNINQfPKFlV6nMBLrUo9BMzoSAhnf6EGE=";
+     url =
+       with finalAttrs;
+       "https://github.com/libffi/libffi/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    hash = "sha256-vJhCoYiYv6yw7RJSxP68x+ePoTn9J/3Ho+MNnZNWEZs=";
++    hash = "sha256-+Z62imfH1Uhmt3Bq8kXoe6Bg1BmgYkdLRW07yNSr29E=";
    };
  
-   outputs = [
+   # Note: this package is used for bootstrapping fetchurl, and thus
