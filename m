@@ -1,130 +1,15 @@
-From: "emenel" <emenel@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: rich-cli
-Date: Wed, 16 Jul 2025 14:08:42 +0000
-Message-ID: <425800@nixpkgs.nixlore.dev>
+Subject: Re: yofi: cannot load default font noto-fonts face index is larger than the number of faces in the font
+Date: Wed, 16 Jul 2025 14:10:52 +0000
+Message-ID: <425735.c3078793641@nixpkgs.nixlore.dev>
+In-Reply-To: <425735@nixpkgs.nixlore.dev>
+References: <425735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425800
-X-GitHub-Login: emenel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425735#issuecomment-3078793641
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.11)
-
-### Steps to reproduce
-
-add `rich-cli` to config and rebuild
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/302273518
-
-### Relevant log output
-
-```console
-… while evaluating derivation 'rich-cli-1.8.0'
-         whose name attribute is located at /nix/store/n8gf8yr0571s1ld4nr6dmk143iv3rvmh-source/pkgs/stdenv/generic/make-derivation.nix:482:13
-
-       … while evaluating attribute 'propagatedBuildInputs' of derivation 'rich-cli-1.8.0'
-         at /nix/store/n8gf8yr0571s1ld4nr6dmk143iv3rvmh-source/pkgs/stdenv/generic/make-derivation.nix:544:13:
-          543|             depsHostHostPropagated = elemAt (elemAt propagatedDependencies 1) 0;
-          544|             propagatedBuildInputs = elemAt (elemAt propagatedDependencies 1) 1;
-             |             ^
-          545|             depsTargetTargetPropagated = elemAt (elemAt propagatedDependencies 2) 0;
-
-       … while evaluating the attribute 'out.outPath'
-         at /nix/store/n8gf8yr0571s1ld4nr6dmk143iv3rvmh-source/lib/customisation.nix:400:13:
-          399|               drv.${outputName}.drvPath;
-          400|             outPath =
-             |             ^
-          401|               assert condition;
-
-       … while evaluating the attribute 'out.outPath'
-         at /nix/store/n8gf8yr0571s1ld4nr6dmk143iv3rvmh-source/lib/customisation.nix:400:13:
-          399|               drv.${outputName}.drvPath;
-          400|             outPath =
-             |             ^
-          401|               assert condition;
-
-       … in the condition of the assert statement
-         at /nix/store/n8gf8yr0571s1ld4nr6dmk143iv3rvmh-source/lib/customisation.nix:401:15:
-          400|             outPath =
-          401|               assert condition;
-             |               ^
-          402|               drv.${outputName}.outPath;
-
-       … while evaluating the attribute 'handled'
-         at /nix/store/n8gf8yr0571s1ld4nr6dmk143iv3rvmh-source/pkgs/stdenv/generic/check-meta.nix:653:9:
-          652|         # or, alternatively, just output a warning message.
-          653|         handled = (
-             |         ^
-          654|           if valid == "yes" then
-
-       … from call site
-         at /nix/store/n8gf8yr0571s1ld4nr6dmk143iv3rvmh-source/pkgs/stdenv/generic/check-meta.nix:657:14:
-          656|           else if valid == "no" then
-          657|             (handleEvalIssue { inherit meta attrs; } { inherit (validity) reason errormsg; })
-             |              ^
-          658|           else if valid == "warn" then
-
-       … while calling 'handleEvalIssue'
-         at /nix/store/n8gf8yr0571s1ld4nr6dmk143iv3rvmh-source/pkgs/stdenv/generic/check-meta.nix:301:5:
-          300|     { meta, attrs }:
-          301|     {
-             |     ^
-          302|       reason,
-
-       … while calling the 'throw' builtin
-         at /nix/store/n8gf8yr0571s1ld4nr6dmk143iv3rvmh-source/pkgs/stdenv/generic/check-meta.nix:318:5:
-          317|     in
-          318|     handler msg;
-             |     ^
-          319|
-
-       error: Package ‘python3.13-textual-4.0.0’ in /nix/store/n8gf8yr0571s1ld4nr6dmk143iv3rvmh-source/pkgs/development/python-modules/textual/default.nix:93 is marked as broken, refusing to evaluate.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.15.5, NixOS, 25.11 (Xantusia), 25.11.20250708.9807714`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/bgl6ldj5ihbwcq8p42z3a0qzgqafgk2b-source`
-
-### Notify maintainers
-
-no maintainers
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/425800
+I have also left a comment upstream: https://github.com/l4l/yofi/issues/83#issuecomment-3077646532
