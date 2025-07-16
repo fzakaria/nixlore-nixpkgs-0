@@ -1,36 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] ethtool: 6.14 -> 6.15
-Date: Wed, 16 Jul 2025 20:10:13 +0000
-Message-ID: <425898.patch.4b2d88a9b458@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.safe-pysha3: 1.0.4 -> 1.0.5
+Date: Wed, 16 Jul 2025 20:10:14 +0000
+Message-ID: <425898.patch.4d3073ab5a26@nixpkgs.nixlore.dev>
 In-Reply-To: <425898@nixpkgs.nixlore.dev>
 References: <425898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/4b2d88a9b458ea727e4d0feb8edef8f22dc59241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/4d3073ab5a26b0468ac82f5c768571bff3b29d15
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/et/ethtool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/safe-pysha3/default.nix    | 23 ++++++++++---------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/et/ethtool/package.nix b/pkgs/by-name/et/ethtool/package.nix
-index 13b15abe5f2a..a648cc454034 100644
---- a/pkgs/by-name/et/ethtool/package.nix
-+++ b/pkgs/by-name/et/ethtool/package.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/safe-pysha3/default.nix b/pkgs/development/python-modules/safe-pysha3/default.nix
+index be79b88ef4ad..11b18b6c3237 100644
+--- a/pkgs/development/python-modules/safe-pysha3/default.nix
++++ b/pkgs/development/python-modules/safe-pysha3/default.nix
+@@ -2,31 +2,32 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   pythonOlder,
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "ethtool";
--  version = "6.14";
-+  version = "6.15";
+ buildPythonPackage rec {
+   pname = "safe-pysha3";
+-  version = "1.0.4";
+-  format = "setuptools";
+-  disabled = pythonOlder "3.8";
++  version = "1.0.5";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
  
-   src = fetchurl {
-     url = "mirror://kernel/software/network/ethtool/ethtool-${version}.tar.xz";
--    hash = "sha256-kzi7AOSSh407vjzSiU5g2zWBNjTCCNsLIPXH7oTaabE=";
-+    hash = "sha256-lHfDZRFNkQEgquxTNqHRYZbIM9hIb3xtpnvt71eICt4=";
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-5CkUax7dGYssqTSiBGplZWxdMbDsiUu9YFUSf03q/xc=";
++    pname = "safe_pysha3";
++    inherit version;
++    hash = "sha256-iM6q1q9La97NL1SzGtDl5eIQ1PXsq7G9H9NTmtYbe/E=";
    };
  
-   nativeBuildInputs = [
+-  # AttributeError: 'Keccak_224Tests' object has no attribute 'failIf'.
+-  postPatch = ''
+-    substituteInPlace tests.py \
+-      --replace "failIf" "assertFalse"
+-  '';
++  build-system = [
++    setuptools
++  ];
+ 
+   pythonImportsCheck = [ "sha3" ];
+ 
+   meta = {
+     changelog = "https://github.com/5afe/pysha3/releases/tag/v${version}";
+-    description = "SHA-3 (Keccak) for Python 3.9 - 3.11";
++    description = "SHA-3 (Keccak) for Python 3.9 - 3.13";
+     homepage = "https://github.com/5afe/pysha3";
+     license = lib.licenses.psfl;
+     maintainers = with lib.maintainers; [ wegank ];
