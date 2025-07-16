@@ -1,35 +1,155 @@
 From: "Kieran Klukas" <me@dunkirk.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add taciturnaxolotl
-Date: Wed, 16 Jul 2025 15:34:57 +0000
-Message-ID: <425819.patch.c62ef940f8b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rapidraw: init at 1.2.12
+Date: Wed, 16 Jul 2025 15:34:58 +0000
+Message-ID: <425819.patch.d63cfc8af389@nixpkgs.nixlore.dev>
 In-Reply-To: <425819@nixpkgs.nixlore.dev>
 References: <425819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819/commits/c62ef940f8b50bc218a35394f1e875b6fdb649fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819/commits/d63cfc8af389351f786640d9ca300bfa2742b252
 X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+added rapidraw a raw editor that just became popular on github
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ra/rapidraw/package.nix | 129 +++++++++++++++++++++++++++
+ 1 file changed, 129 insertions(+)
+ create mode 100644 pkgs/by-name/ra/rapidraw/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9b0b3417b9d6..8278c3f69939 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24532,6 +24532,12 @@
-     githubId = 28858039;
-     name = "Tuomas Mäkinen";
-   };
-+  taciturnaxolotl = {
-+    email = "me@dunkirk.sh";
-+    github = "taciturnaxolotl";
-+    githubId = 92754843;
-+    name = "Kieran Klukas";
+diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+new file mode 100644
+index 000000000000..79d0837f218b
+--- /dev/null
++++ b/pkgs/by-name/ra/rapidraw/package.nix
+@@ -0,0 +1,129 @@
++{
++  lib,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  rustPlatform,
++  makeWrapper,
++  pkg-config,
++  wrapGAppsHook4,
++  openssl,
++  onnxruntime,
++  webkitgtk_4_1,
++  gtk3,
++  glib,
++  gdk-pixbuf,
++  libappindicator,
++  cairo,
++  pango,
++  xorg,
++  libxkbcommon,
++  vulkan-loader,
++  libjpeg,
++  libpng,
++  zlib,
++  libGL,
++  dbus,
++  gvfs,
++  libheif,
++  glib-networking,
++  nodejs_20,
++  npmHooks,
++  cargo-tauri,
++  writableTmpDirAsHomeHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rapidraw";
++  version = "1.2.12";
++
++  src = fetchFromGitHub {
++    owner = "CyberTimon";
++    repo = "RapidRAW";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-KF7HXkR6Iuwxh/S3M3BojzAau/tVE+3Lycp4SYI1GG4=";
 +  };
-   tadfisher = {
-     email = "tadfisher@gmail.com";
-     github = "tadfisher";
++
++  cargoHash = "sha256-3YeAK7FaBs70DqAoQQlCoqakgPUehE83+bedCwFGFVk=";
++
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) src;
++    hash = "sha256-MULxH6gmHC58XdQe4ePvHcXP7/7fYNHgGHHltkODQ6w=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++    wrapGAppsHook4
++    nodejs_20
++    npmHooks.npmConfigHook
++    cargo-tauri.hook
++    writableTmpDirAsHomeHook
++  ];
++
++  buildInputs = [
++    nodejs_20
++    glib-networking
++    openssl
++    webkitgtk_4_1
++    gtk3
++    glib
++    gdk-pixbuf
++    libappindicator
++    cairo
++    pango
++    xorg.libX11
++    xorg.libXi
++    xorg.libXcursor
++    xorg.libXext
++    xorg.libXrandr
++    xorg.libXrender
++    xorg.libxcb
++    xorg.libXfixes
++    libxkbcommon
++    vulkan-loader
++    libjpeg
++    libpng
++    zlib
++    libGL
++    dbus
++    gvfs
++    libheif
++    onnxruntime
++    wrapGAppsHook4
++  ];
++
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = "src-tauri";
++
++  # Set HOME for npm to avoid permission issues and add node_modules to path
++  preBuild = ''
++    export PATH="$PWD/node_modules/.bin:$PATH"
++
++    # Configure Tauri to use lowercase binary name
++    substituteInPlace src-tauri/tauri.conf.json \
++      --replace '  "identifier": "com.rapidraw.app",' '  "identifier": "com.rapidraw.app", "mainBinaryName": "rapidraw",'
++  '';
++
++  dontWrapGApps = true;
++
++  # needs to be declared twice annoyingly
++  ORT_STRATEGY = "system";
++
++  postFixup = ''
++    wrapGApp $out/bin/rapidraw \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs} \
++      --set ORT_STRATEGY "system" \
++      --set ORT_DYLIB_PATH "${onnxruntime}/lib/libonnxruntime.so"
++
++    rm -rf $out/lib/RapidRAW/resources
++  '';
++
++  meta = {
++    description = "Blazingly-fast, non-destructive, and GPU-accelerated RAW image editor built with performance in mind";
++    homepage = "https://github.com/CyberTimon/RapidRAW";
++    license = lib.licenses.agpl3Only;
++    mainProgram = "rapidraw";
++    maintainers = with lib.maintainers; [ taciturnaxolotl ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
