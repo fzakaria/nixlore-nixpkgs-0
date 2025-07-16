@@ -1,46 +1,88 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-ld: 2.0.4 -> 2.0.5
-Date: Wed, 16 Jul 2025 09:19:53 +0000
-Message-ID: <425731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-ld: 2.0.4 -> 2.0.5
+Date: Wed, 16 Jul 2025 09:19:54 +0000
+Message-ID: <425731.patch.d709e7915788@nixpkgs.nixlore.dev>
+In-Reply-To: <425731@nixpkgs.nixlore.dev>
+References: <425731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425731/commits/d709e7915788297f013d382b3c821f7d5187b21a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+nix-ld: 2.0.4 -> 2.0.5
 ---
+ pkgs/by-name/ni/nix-ld/package.nix     |  9 +++----
+ pkgs/by-name/ni/nix-ld/rust-1.88.patch | 33 --------------------------
+ 2 files changed, 3 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/by-name/ni/nix-ld/rust-1.88.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425731
-base-commit: 9771deb49b9b8b0b83615d11c070b071b18db2ab
+diff --git a/pkgs/by-name/ni/nix-ld/package.nix b/pkgs/by-name/ni/nix-ld/package.nix
+index dd659a0aeebc..c82819d3554e 100644
+--- a/pkgs/by-name/ni/nix-ld/package.nix
++++ b/pkgs/by-name/ni/nix-ld/package.nix
+@@ -8,20 +8,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nix-ld";
+-  version = "2.0.4";
++  version = "2.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "nix-ld";
+     rev = version;
+-    hash = "sha256-ULoitJD5bMu0pFvh35cY5EEYywxj4e2fYOpqZwKB1lk=";
++    hash = "sha256-7ev9V128h7ZWi9JsFje6X1OzE5maJfmBMkxohxQysOA=";
+   };
+ 
+-  # Submitted upstream: https://github.com/nix-community/nix-ld/pull/169
+-  patches = [ ./rust-1.88.patch ];
+-
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-cDbszVjZcomag0HZvXM+17SjDiGS07iPj78zgsXstHc=";
++  cargoHash = "sha256-YR7j2dvZHMBUe0lW7GYFxJV11ZM+gX13NHj2uf3UEbQ=";
+ 
+   hardeningDisable = [ "stackprotector" ];
+ 
+diff --git a/pkgs/by-name/ni/nix-ld/rust-1.88.patch b/pkgs/by-name/ni/nix-ld/rust-1.88.patch
+deleted file mode 100644
+index dac1fcfa1c8b..000000000000
+--- a/pkgs/by-name/ni/nix-ld/rust-1.88.patch
++++ /dev/null
+@@ -1,33 +0,0 @@
+-diff --git a/src/arch.rs b/src/arch.rs
+-index a998697..45ec2cb 100644
+---- a/src/arch.rs
+-+++ b/src/arch.rs
+-@@ -140,7 +140,7 @@ cfg_match! {
+-     target_arch = "x86_64" => {
+-         pub const ENTRY_TRAMPOLINE: Option<unsafe extern "C" fn() -> !> = Some(entry_trampoline);
+- 
+--        #[naked]
+-+        #[unsafe(naked)]
+-         unsafe extern "C" fn entry_trampoline() -> ! {
+-             core::arch::naked_asm!(
+-                 "lea r10, [rip + {context}]",
+-@@ -159,7 +159,7 @@ cfg_match! {
+-     target_arch = "aarch64" => {
+-         pub const ENTRY_TRAMPOLINE: Option<unsafe extern "C" fn() -> !> = Some(entry_trampoline);
+- 
+--        #[naked]
+-+        #[unsafe(naked)]
+-         unsafe extern "C" fn entry_trampoline() -> ! {
+-             core::arch::naked_asm!(
+-                 "adrp x8, {context}",
+-diff --git a/src/sys.rs b/src/sys.rs
+-index 109d809..bf085d9 100644
+---- a/src/sys.rs
+-+++ b/src/sys.rs
+-@@ -181,6 +181,5 @@ pub fn new_slice_leak(size: usize) -> Option<&'static mut [u8]> {
+- 
+- #[cfg(not(test))]
+- #[lang = "eh_personality"]
+--#[no_mangle]
+- pub extern fn rust_eh_personality() {
+- }
