@@ -1,55 +1,62 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] docling: 2.31.2 -> 2.41.0
-Date: Wed, 16 Jul 2025 09:35:30 +0000
-Message-ID: <425736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.docling-ibm-models: 3.4.4 -> 3.8.1
+Date: Wed, 16 Jul 2025 09:35:31 +0000
+Message-ID: <425736.patch.429401d7e5b8@nixpkgs.nixlore.dev>
+In-Reply-To: <425736@nixpkgs.nixlore.dev>
+References: <425736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425736/commits/429401d7e5b8bb9da5a464bc84a7c61e14f87673
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR bumps docling and its related packages:
-
-* docling-ibm-models: 3.4.4 -> 3.8.1
-* docling-core: 2.31.2 -> 2.43.0
-* docling: 2.31.2 -> 2.41.0
-* docking-serve: 0.11.0 -> 0.14.0
-
-Please note that docking-serve is not bumped to the latest version, because since 0.15.0 it introduced a dependency that is not yet in nixpkgs: [scalar-fastapi](https://github.com/scalar/scalar). I may look into packaging this later in a separate PR.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/docling-ibm-models/default.nix          | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425736
-base-commit: da6da6de14417e2d5ad26fa2ce1ba2f40a9607e7
+diff --git a/pkgs/development/python-modules/docling-ibm-models/default.nix b/pkgs/development/python-modules/docling-ibm-models/default.nix
+index 16b6122db933..166ae7e7c5bc 100644
+--- a/pkgs/development/python-modules/docling-ibm-models/default.nix
++++ b/pkgs/development/python-modules/docling-ibm-models/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+@@ -15,6 +14,7 @@
+   opencv-python-headless,
+   pillow,
+   pydantic,
++  rtree,
+   safetensors,
+   torch,
+   torchvision,
+@@ -29,14 +29,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "docling-ibm-models";
+-  version = "3.4.4";
++  version = "3.8.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "docling-project";
+     repo = "docling-ibm-models";
+     tag = "v${version}";
+-    hash = "sha256-a2y4vXgALPRtLhdH0Tqqht1gpdcfa1Gv4puthKDMk7U=";
++    hash = "sha256-Yogg71CXQTdF5OUbdbma1rQxtLudTLjyOIFe2LS9CpI=";
+   };
+ 
+   build-system = [
+@@ -51,6 +51,7 @@ buildPythonPackage rec {
+     opencv-python-headless
+     pillow
+     pydantic
++    rtree
+     safetensors
+     torch
+     torchvision
