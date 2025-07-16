@@ -1,46 +1,19 @@
-From: "acrobertson" <acrobertson@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: twiggy-language-server
-Date: Wed, 16 Jul 2025 17:14:09 +0000
-Message-ID: <425846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbolyze: use pyproject = true, clean up
+Date: Wed, 16 Jul 2025 17:18:05 +0000
+Message-ID: <425835.c3079533356@nixpkgs.nixlore.dev>
+In-Reply-To: <425835@nixpkgs.nixlore.dev>
+References: <425835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425846
-X-GitHub-Login: acrobertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425835#issuecomment-3079533356
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+Weird that the patch wasn’t working; I usually check the contents of the patched source when working on something like this. Good catch though, it doesn’t look like it should work. 
 
-Twiggy is a language server for the Twig templating language.
+Broadly, these changes look like an improvement, ~but since we disable tests on this package (I wasn’t trying to set them up due to their complexity when packaging this), please run a Gerbonara build and check the outputs - that acts as an end to end test for Gerbolyze.~ Whoops, had the dependency order reversed in my head.
 
-### Upstream homepage
-
-https://github.com/moetelo/twiggy
-
-### Source URL
-
-https://github.com/moetelo/twiggy
-
-### License
-
-Mozilla Public License Version 2.0
-
-### Platforms
-
-- aarch64-darwin
-- aarch64-linux
-- i686-linux
-- x86_64-darwin
-- x86_64-linux
-
-### Additional context
-
-Not to be confused with [twiggy](https://rustwasm.github.io/twiggy/), a wasm profiler already in nixpkgs.
-
-Also not to be confused with [twig-language-server](https://github.com/kaermorchen/twig-language-server), which is already in nixpkgs. Twiggy is a fork of that LSP and has become the more popular option in the Twig ecosystem. For example, Twiggy is the only Twig LSP with an [entry in nvim-lspconfig](https://github.com/neovim/nvim-lspconfig/blob/master/lua/lspconfig/configs/twiggy_language_server.lua).
-
-For what it's worth, the [binary is also available on the npm registry](https://www.npmjs.com/package/twiggy-language-server).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/425846
+Further, feel free to add yourself as a maintainer to the package if you’d like! I still use this and will maintain it, but this is great work!
