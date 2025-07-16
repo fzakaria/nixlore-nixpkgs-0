@@ -1,40 +1,55 @@
-From: "Sergei Zimmerman" <xokdvium@proton.me>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-du: nixVersions.nix_2_24 -> nixVersions.nix_2_28
-Date: Wed, 16 Jul 2025 19:51:13 +0000
-Message-ID: <425890.patch.b5359b20f2cc@nixpkgs.nixlore.dev>
-In-Reply-To: <425890@nixpkgs.nixlore.dev>
-References: <425890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.05] vscode: 1.101.0 -> 1.102.1
+Date: Wed, 16 Jul 2025 19:53:09 +0000
+Message-ID: <425888.c3080090240@nixpkgs.nixlore.dev>
+In-Reply-To: <425888@nixpkgs.nixlore.dev>
+References: <425888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425890/commits/b5359b20f2ccf620822c95cba17db5a4756b7432
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425888#issuecomment-3080090240
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version of nix-du supports building with 2.28
-and 2.24 is being gradually phased out.
----
- pkgs/by-name/ni/nix-du/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/nix-du/package.nix b/pkgs/by-name/ni/nix-du/package.nix
-index a8e3d4cdd12f..27e8c487230e 100644
---- a/pkgs/by-name/ni/nix-du/package.nix
-+++ b/pkgs/by-name/ni/nix-du/package.nix
-@@ -25,13 +25,13 @@ rustPlatform.buildRustPackage rec {
- 
-   doCheck = true;
-   nativeCheckInputs = [
--    nixVersions.nix_2_24
-+    nixVersions.nix_2_28
-     graphviz
-   ];
- 
-   buildInputs = [
-     boost
--    nixVersions.nix_2_24
-+    nixVersions.nix_2_28
-     nlohmann_json
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 425888`
+
+Logs: https://github.com/PhiliPdB/nixpkgs-review-gha/actions/runs/16328901707
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- vscode
+- vscode-fhs
+- vscode-with-extensions
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- vscode
+- vscode-fhs
+- vscode-with-extensions
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- vscode
+- vscode-with-extensions
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- vscode
+- vscode-with-extensions
