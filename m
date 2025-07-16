@@ -1,44 +1,40 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] maturin: 1.8.6 -> 1.8.7
-Date: Wed, 16 Jul 2025 20:10:07 +0000
-Message-ID: <425898.patch.b034b4da127c@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] libde265: 1.0.15 -> 1.0.16
+Date: Wed, 16 Jul 2025 20:10:08 +0000
+Message-ID: <425898.patch.bf5143d4803b@nixpkgs.nixlore.dev>
 In-Reply-To: <425898@nixpkgs.nixlore.dev>
 References: <425898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/b034b4da127c26114b76d64481fd4a8bc280cf7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/bf5143d4803bea59f1c80ee80b3b72c4740fe4ae
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/PyO3/maturin/releases/tag/v1.8.7
+Changes: https://github.com/strukturag/libde265/compare/v1.0.15...v1.0.16
 ---
- pkgs/by-name/ma/maturin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libde265/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-index 140083a3e636..93e8826c9373 100644
---- a/pkgs/by-name/ma/maturin/package.nix
-+++ b/pkgs/by-name/ma/maturin/package.nix
-@@ -12,17 +12,17 @@
+diff --git a/pkgs/by-name/li/libde265/package.nix b/pkgs/by-name/li/libde265/package.nix
+index 286f8c37df2e..6749f8d7ccf2 100644
+--- a/pkgs/by-name/li/libde265/package.nix
++++ b/pkgs/by-name/li/libde265/package.nix
+@@ -15,14 +15,14 @@
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "1.8.6";
-+  version = "1.8.7";
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.0.15";
++  version = "1.0.16";
+   pname = "libde265";
  
    src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-Dfq8kBg6gk1j/Y1flOb2yw9hhY40n5gi4h08znI2Yw8=";
-+    hash = "sha256-uPtaojmAmMQcmkw7N6oRmE7nIpgyBXm3fLiyP0Ur7Ds=";
+     owner = "strukturag";
+     repo = "libde265";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-guiLM4RNe5O0qpeCoQUbs1Z7j0wp8iK9za2+6NIB8yY=";
++    hash = "sha256-4Y7tuVeDLoONU6/R/47QhGtzBiM9mtl4O++CN+KCUn4=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-LDVmNtpu+J8rnSlpTslwm6QcyN6E3ZlVdpmowKc/kZo=";
-+  cargoHash = "sha256-3/CP7A/nlx1Qd7j4SQKcxafKAFxnIU90sqaOOw/APOs=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     libiconv
+   nativeBuildInputs = [
