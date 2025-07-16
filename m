@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aider-chat: 0.85.1 -> 0.85.2
-Date: Wed, 16 Jul 2025 14:27:46 +0000
-Message-ID: <425804.patch.77cdaab25f22@nixpkgs.nixlore.dev>
-In-Reply-To: <425804@nixpkgs.nixlore.dev>
-References: <425804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halloy: 2025.2 -> 2025.6
+Date: Wed, 16 Jul 2025 14:28:17 +0000
+Message-ID: <425788.c3078859778@nixpkgs.nixlore.dev>
+In-Reply-To: <425788@nixpkgs.nixlore.dev>
+References: <425788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425804/commits/77cdaab25f222d68a05027ad90599d492232a669
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425788#issuecomment-3078859778
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aider-chat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aider-chat/default.nix b/pkgs/development/python-modules/aider-chat/default.nix
-index 11cbaaa39908..71edcc26a26b 100644
---- a/pkgs/development/python-modules/aider-chat/default.nix
-+++ b/pkgs/development/python-modules/aider-chat/default.nix
-@@ -126,7 +126,7 @@ let
-     d.stopwords
-   ]);
- 
--  version = "0.85.1";
-+  version = "0.85.2";
-   aider-chat = buildPythonPackage {
-     pname = "aider-chat";
-     inherit version;
-@@ -139,7 +139,7 @@ let
-       owner = "Aider-AI";
-       repo = "aider";
-       tag = "v${version}";
--      hash = "sha256-T2v07AFhrpq9a3XEU2B2orSu0afZFUsb3FRTBcJHDoQ=";
-+      hash = "sha256-J2xCx1edbu8mEGzNq2PKMxPCMlMZkArEwz6338Sm1tw=";
-     };
- 
-     pythonRelaxDeps = true;
+This is a duplicate of #390126. We haven't merged that pull request yet due to a bug in either the iced gui library or one of the other backend libraries that seems to be crashing the app in certain window managers (Wayland) and would like to not ship a broken package. Details can be found in that PR and linked issues.
