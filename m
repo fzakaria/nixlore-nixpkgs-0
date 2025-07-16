@@ -1,32 +1,45 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/38] kubo: fix source hash
-Date: Wed, 16 Jul 2025 21:41:19 +0000
-Message-ID: <425926.patch.fa9a2b5e1378@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/38] holo-cli: 0.5.0 -> 0.5.0-unstable-2025-07-01
+Date: Wed, 16 Jul 2025 21:41:20 +0000
+Message-ID: <425926.patch.feb978d50807@nixpkgs.nixlore.dev>
 In-Reply-To: <425926@nixpkgs.nixlore.dev>
 References: <425926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425926/commits/fa9a2b5e1378fb5f345ccf91f7acc0d452ffdc21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425926/commits/feb978d508076c09bfa217b878bd79c11e35d8ce
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tarball was changed for some reason. I compared the two archives and the only difference I could find were newer timestamps.
 ---
- pkgs/by-name/ku/kubo/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ho/holo-cli/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ku/kubo/package.nix b/pkgs/by-name/ku/kubo/package.nix
-index 72e95894d686..4c887e9c1dc2 100644
---- a/pkgs/by-name/ku/kubo/package.nix
-+++ b/pkgs/by-name/ku/kubo/package.nix
-@@ -16,7 +16,7 @@ buildGoModule rec {
-   # Kubo makes changes to its source tarball that don't match the git source.
-   src = fetchurl {
-     url = "https://github.com/ipfs/kubo/releases/download/${rev}/kubo-source.tar.gz";
--    hash = "sha256-KrNP3JMkyTo6hghLLGWerH1Oz3HsnTI5jCfqRbp6AR8=";
-+    hash = "sha256-JbWt6d1cX3F2lmivjszcxcyE+wKYk+Sy03xhb4E3oHw=";
+diff --git a/pkgs/by-name/ho/holo-cli/package.nix b/pkgs/by-name/ho/holo-cli/package.nix
+index 6816036a48f1..a37f02d39378 100644
+--- a/pkgs/by-name/ho/holo-cli/package.nix
++++ b/pkgs/by-name/ho/holo-cli/package.nix
+@@ -11,17 +11,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "holo-cli";
+-  version = "0.5.0";
++  version = "0.5.0-unstable-2025-07-01";
+ 
+   src = fetchFromGitHub {
+     owner = "holo-routing";
+     repo = "holo-cli";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-f34M3U7pitWuH1UQa4uJ/scIOAZiUtDXijOk8wZEm+c=";
++    rev = "f04c1d0dcd6d800e079f33b8431b17fa00afeeb1";
++    hash = "sha256-ZJeXGT5oajynk44550W4qz+OZEx7y52Wwy+DYzrHZig=";
    };
  
-   # tarball contains multiple files/directories
+-  cargoHash = "sha256-s2em9v4SRQdC0aCD4ZXyhNNYnVKkg9XFzxkOlEFHmL0=";
+-  passthru.updateScript = nix-update-script { };
++  cargoHash = "sha256-bsoxWjOMzRRtFGEaaqK0/adhGpDcejCIY0Pzw1HjQ5U=";
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+ 
+   # Use rust nightly features
+   RUSTC_BOOTSTRAP = 1;
