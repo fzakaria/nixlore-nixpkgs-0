@@ -1,77 +1,48 @@
-From: "Timon Schelling" <me@timon.zip>
+From: "iivusly" <iivusly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.wgsl-analyzer.wgsl-analyzer: init at 0.10.178
-Date: Wed, 16 Jul 2025 21:00:02 +0000
-Message-ID: <425915.patch.7a1df610a905@nixpkgs.nixlore.dev>
-In-Reply-To: <425915@nixpkgs.nixlore.dev>
-References: <425915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] whisky: 2.3.2 -> 2.3.5
+Date: Wed, 16 Jul 2025 21:02:11 +0000
+Message-ID: <425916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425915/commits/7a1df610a905a7d0f8621aa859ccd1e2555b8f4c
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425916
+X-GitHub-Login: iivusly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix     |  2 +
- .../wgsl-analyzer.wgsl-analyzer/default.nix   | 38 +++++++++++++++++++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/wgsl-analyzer.wgsl-analyzer/default.nix
+closes #425089
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 37d213f6d611..f68d75e3e96c 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5389,6 +5389,8 @@ let
- 
-       wakatime.vscode-wakatime = callPackage ./WakaTime.vscode-wakatime { };
- 
-+      wgsl-analyzer.wgsl-analyzer = callPackage ./wgsl-analyzer.wgsl-analyzer { };
-+
-       wholroyd.jinja = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "jinja";
-diff --git a/pkgs/applications/editors/vscode/extensions/wgsl-analyzer.wgsl-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/wgsl-analyzer.wgsl-analyzer/default.nix
-new file mode 100644
-index 000000000000..8adca965d6f3
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/wgsl-analyzer.wgsl-analyzer/default.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  vscode-utils,
-+  jq,
-+  moreutils,
-+  wgsl-analyzer,
-+}:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "wgsl-analyzer";
-+    publisher = "wgsl-analyzer";
-+    version = "0.10.178";
-+    hash = "sha256-ZYhvCZ/ww6GbFF5ythVSgI41dZsbC4Y77s6+KEeEkCY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    jq
-+    moreutils
-+  ];
-+
-+  postPatch = ''
-+    jq '(.contributes.configuration[] | select(.title == "server") | .properties."wgsl-analyzer.server.path".default) = $s' \
-+      --arg s "${lib.getExe wgsl-analyzer}" \
-+      package.json | sponge package.json
-+  '';
-+
-+  meta = {
-+    description = "Extension that integrates wgsl-analyzer a wgsl language server into VSCode";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=wgsl-analyzer.wgsl-analyzer";
-+    homepage = "https://github.com/wgsl-analyzer/wgsl-analyzer";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    maintainers = with lib.maintainers; [ timon ];
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425916
+base-commit: 6e23b486b92b4884fc9ed5ad36e0fac6476e2805
