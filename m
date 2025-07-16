@@ -1,82 +1,48 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] plausible: 2.1.5 -> 3.0.1
-Date: Wed, 16 Jul 2025 11:34:24 +0000
-Message-ID: <425757.patch.23a50c47d360@nixpkgs.nixlore.dev>
-In-Reply-To: <425757@nixpkgs.nixlore.dev>
-References: <425757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esphome: 2025.6.3 -> 2025.7.0
+Date: Wed, 16 Jul 2025 11:37:56 +0000
+Message-ID: <425758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425757/commits/23a50c47d3606aa7931f868a3f456c82c0bb4e0e
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425758
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plausible/package.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix       |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+https://github.com/esphome/esphome/releases/tag/2025.7.0
 
-diff --git a/pkgs/by-name/pl/plausible/package.nix b/pkgs/by-name/pl/plausible/package.nix
-index e3a854e51196..33ed6a68dd9b 100644
---- a/pkgs/by-name/pl/plausible/package.nix
-+++ b/pkgs/by-name/pl/plausible/package.nix
-@@ -17,14 +17,14 @@
- 
- let
-   pname = "plausible";
--  version = "2.1.5";
-+  version = "3.0.1";
-   mixEnv = "ce";
- 
-   src = fetchFromGitHub {
-     owner = "plausible";
-     repo = "analytics";
-     rev = "v${version}";
--    hash = "sha256-4gwK/AxzhsU0vgvKgIXrOyQLCgZMeZyKjj7PWbUmJ+8=";
-+    hash = "sha256-DQIRsqkH2zgIkb3yezuJEKJ99PS031GJ+bDAeHMLNUY=";
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} $out/assets/package-lock.json
-       sed -ie '
-@@ -46,7 +46,7 @@ let
-     pname = "${pname}-assets";
-     inherit version;
-     src = "${src}/assets";
--    npmDepsHash = "sha256-Rf1+G9F/CMK09KEh022vHe02FADJtARKX4QEVbmvSqk=";
-+    npmDepsHash = "sha256-hPbKEC8DE/gb483COG/ZbTuEP8Y44Fs7ppHMpXphCjg=";
-     dontNpmBuild = true;
-     installPhase = ''
-       runHook preInstall
-@@ -59,7 +59,7 @@ let
-     pname = "${pname}-tracker";
-     inherit version;
-     src = "${src}/tracker";
--    npmDepsHash = "sha256-ng0YpBZc0vcg5Bsr1LmgXtzNCtNV6hJIgLt3m3yRdh4=";
-+    npmDepsHash = "sha256-kfqJVUw3xnMT0sOkc5O42CwBxPQXiYnOQ5WpdZwzxfE";
-     dontNpmBuild = true;
-     installPhase = ''
-       runHook preInstall
-@@ -75,7 +75,7 @@ let
-       src
-       mixEnv
-       ;
--    hash = "sha256-edQ8byeV0WUaYDYMnmrstC6L2jztidR/JikGZLpX3WE=";
-+    hash = "sha256-caCbuMEDsLcxm8xehWEJiaTfgl435crBfnQFQpzGsLY";
-   };
- 
-   mjmlNif = rustPlatform.buildRustPackage {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2508a0cd8ee3..89618fec6717 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1761,8 +1761,8 @@ with pkgs;
-   lukesmithxyz-bible-kjv = callPackage ../applications/misc/kjv/lukesmithxyz-kjv.nix { };
- 
-   plausible = callPackage ../by-name/pl/plausible/package.nix {
--    elixir = elixir_1_17;
--    beamPackages = beamPackages.extend (self: super: { elixir = elixir_1_17; });
-+    elixir = elixir_1_18;
-+    beamPackages = beamPackages.extend (self: super: { elixir = elixir_1_18; });
-   };
- 
-   reattach-to-user-namespace = callPackage ../os-specific/darwin/reattach-to-user-namespace { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425758
+base-commit: 6acc670eb9f31f7a36468a69a65acfc5b6774eae
