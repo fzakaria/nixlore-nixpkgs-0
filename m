@@ -1,37 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dpkg: 1.22.20 -> 1.22.21
-Date: Wed, 16 Jul 2025 09:01:32 +0000
-Message-ID: <425727.patch.af63bf44b3de@nixpkgs.nixlore.dev>
-In-Reply-To: <425727@nixpkgs.nixlore.dev>
-References: <425727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mockery: 3.4.0 -> 3.5.1
+Date: Wed, 16 Jul 2025 09:02:50 +0000
+Message-ID: <425664.c3077638602@nixpkgs.nixlore.dev>
+In-Reply-To: <425664@nixpkgs.nixlore.dev>
+References: <425664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425727/commits/af63bf44b3de490c73f80e06c6b6bfc433e07e9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425664#issuecomment-3077638602
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dpkg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dp/dpkg/package.nix b/pkgs/by-name/dp/dpkg/package.nix
-index c8b0adb974dd..33928eba46c0 100644
---- a/pkgs/by-name/dp/dpkg/package.nix
-+++ b/pkgs/by-name/dp/dpkg/package.nix
-@@ -19,12 +19,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dpkg";
--  version = "1.22.20";
-+  version = "1.22.21";
- 
-   src = fetchgit {
-     url = "https://git.launchpad.net/ubuntu/+source/dpkg";
-     rev = "applied/${version}";
--    hash = "sha256-Sw4darMZNFWwvDVBuf0EEdG5Qo2ceiooBrbXWJfCw4o=";
-+    hash = "sha256-UiXZfwvgsgyXR6olNzKelt/3Fgtp7KU8UbTRRkDl8wY=";
-   };
- 
-   configureFlags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425664`
+Commit: `28a4ae2ba8145c89a6bde62dee9622aa32583afc`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- go-mockery
+- opencloud
