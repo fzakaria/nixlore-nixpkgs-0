@@ -1,49 +1,27 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.wgsl-analyzer.wgsl-analyzer: init at 0.10.178
-Date: Wed, 16 Jul 2025 21:07:50 +0000
-Message-ID: <425915.c3080774236@nixpkgs.nixlore.dev>
-In-Reply-To: <425915@nixpkgs.nixlore.dev>
-References: <425915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcping-rs: init at 1.2.18
+Date: Wed, 16 Jul 2025 21:14:25 +0000
+Message-ID: <425909.rc2211625808@nixpkgs.nixlore.dev>
+In-Reply-To: <425909.patch.3d0a214d1e98@nixpkgs.nixlore.dev>
+References: <425909@nixpkgs.nixlore.dev> <425909.patch.3d0a214d1e98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425915#issuecomment-3080774236
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425909#discussion_r2211625808
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/tc/tcping-rs/package.nix b/pkgs/by-name/tc/tcping-rs/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo = pname;
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-G9LZ9XlIl/JYji/GgznQnIbnV83qi9kZqCkaZJ0kENI=";
+> +  };
+> +
+> +  cargoHash = "sha256-INbXvNfn3vmXzZgaDUwl1wgbQ2wVQcCP0ZV2dpZedQY=";
+> +
+> +  doCheck = false;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 425915`
-
-Logs: https://github.com/timon-schelling/run-nixpkgs-review/actions/runs/16330217240
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.wgsl-analyzer.wgsl-analyzer
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.wgsl-analyzer.wgsl-analyzer
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.wgsl-analyzer.wgsl-analyzer
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.wgsl-analyzer.wgsl-analyzer
+A comment explaining why you disabled tests
