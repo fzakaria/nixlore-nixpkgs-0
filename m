@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clusterctl: 1.10.3 -> 1.10.4
-Date: Wed, 16 Jul 2025 00:20:26 +0000
-Message-ID: <425630.patch.f29205b74ba5@nixpkgs.nixlore.dev>
-In-Reply-To: <425630@nixpkgs.nixlore.dev>
-References: <425630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dix: 1.1.0 -> 1.2.1
+Date: Wed, 16 Jul 2025 00:23:46 +0000
+Message-ID: <425597.c3076335350@nixpkgs.nixlore.dev>
+In-Reply-To: <425597@nixpkgs.nixlore.dev>
+References: <425597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425630/commits/f29205b74ba507d7fc0edb7c8e42b94723227cf1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425597#issuecomment-3076335350
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clusterctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clusterctl/package.nix b/pkgs/by-name/cl/clusterctl/package.nix
-index ca106d31d6c3..fde68338ab8a 100644
---- a/pkgs/by-name/cl/clusterctl/package.nix
-+++ b/pkgs/by-name/cl/clusterctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "clusterctl";
--  version = "1.10.3";
-+  version = "1.10.4";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "cluster-api";
-     rev = "v${version}";
--    hash = "sha256-xbmhvGCSrGDX/sgq4T7tcWwY8gckXnTk79ukjYjdDig=";
-+    hash = "sha256-MMwM1hWZd1DdiymRAJrcFD4YoLqP0wrgDV5oIv7Lkxo=";
-   };
- 
--  vendorHash = "sha256-zNYChnY5U31pWCdtjv6HIivmkJoxWbqpmWqmUlb2gw8=";
-+  vendorHash = "sha256-YFtlu9ml7ZHG+m8se4K229+kzbiBZ4+dcJhFFIH7XgA=";
- 
-   subPackages = [ "cmd/clusterctl" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425597`
+Commit: `4737c910028c3b7ef7ab9e4d89290c990bf3f667`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dix
