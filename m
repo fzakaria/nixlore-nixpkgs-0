@@ -1,19 +1,29 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslogng: 4.8.3 -> 4.9.0
-Date: Wed, 16 Jul 2025 16:20:30 +0000
-Message-ID: <425783.r3025796448@nixpkgs.nixlore.dev>
-In-Reply-To: <425783@nixpkgs.nixlore.dev>
-References: <425783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapidraw: init at 1.2.12
+Date: Wed, 16 Jul 2025 16:21:27 +0000
+Message-ID: <425819.rc2210902048@nixpkgs.nixlore.dev>
+In-Reply-To: <425819.patch.d63cfc8af389@nixpkgs.nixlore.dev>
+References: <425819@nixpkgs.nixlore.dev> <425819.patch.d63cfc8af389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425783#pullrequestreview-3025796448
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819#discussion_r2210902048
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +  ];
+> +
+> +  cargoRoot = "src-tauri";
+> +  buildAndTestSubdir = "src-tauri";
+> +
+> +  # Set HOME for npm to avoid permission issues and add node_modules to path
+> +  preBuild = ''
+> +    export HOME=$(mktemp -d)
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+```suggestion
+```
+instead add `writableTmpDirAsHomeHook` to `nativeBuildInputs`
