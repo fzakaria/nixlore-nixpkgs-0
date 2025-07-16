@@ -1,36 +1,17 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox-beta-unwrapped: 141.0b8 -> 141.0b9
-Date: Wed, 16 Jul 2025 17:04:49 +0000
-Message-ID: <425842.patch.3dc83de344c9@nixpkgs.nixlore.dev>
-In-Reply-To: <425842@nixpkgs.nixlore.dev>
-References: <425842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.Agda: set `mainProgram`
+Date: Wed, 16 Jul 2025 17:04:59 +0000
+Message-ID: <425829.r3025957996@nixpkgs.nixlore.dev>
+In-Reply-To: <425829@nixpkgs.nixlore.dev>
+References: <425829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425842/commits/3dc83de344c93306a4b7c40560e6e9e28a5ecc9e
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425829#pullrequestreview-3025957996
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/firefox/packages/firefox-beta.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-index 5b8e791ec555..8dd14fbb7e1f 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-@@ -10,11 +10,11 @@
- buildMozillaMach rec {
-   pname = "firefox-beta";
-   binaryName = pname;
--  version = "141.0b8";
-+  version = "141.0b9";
-   applicationName = "Firefox Beta";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "6727f7543a6a00e557c282f9a94663bb789eba90ca261725f56277a3eff65bd26b28285618ca5949df1c9254d2f03bbc517b681d6a156b363476542af4c7f913";
-+    sha512 = "b474898f3e5955c35fa8bef05ea27d68604aad5ec00e3417bfc586e8a6abd55b19d98515719997b179209a38a032cc96245c67acb2fd7df14d8a355b832c6b77";
-   };
- 
-   meta = {
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
