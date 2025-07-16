@@ -1,8 +1,8 @@
 From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] booklore: init at 1.18.5, nixos/booklore: init module, nixos/tests/booklore: init tests
-Date: Wed, 16 Jul 2025 18:59:10 +0000
-Message-ID: <425872.closed.1752692350@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jul 2025 18:59:12 +0000
+Message-ID: <425872.reopened.1752692352@nixpkgs.nixlore.dev>
 In-Reply-To: <425872@nixpkgs.nixlore.dev>
 References: <425872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
