@@ -1,60 +1,76 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] analyze-build, intercept-build, scan-build: init at 19.1.7
-Date: Wed, 16 Jul 2025 22:03:00 +0000
-Message-ID: <425936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.libear: init at 19.1.7
+Date: Wed, 16 Jul 2025 22:03:01 +0000
+Message-ID: <425936.patch.2e8ddbf7f359@nixpkgs.nixlore.dev>
+In-Reply-To: <425936@nixpkgs.nixlore.dev>
+References: <425936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425936/commits/2e8ddbf7f359265962579988e0995fa3cacc440f
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are some tools bundled with Clang. They need a little bit of care to get running.
-
-Currently Clang does not have Python in its `buildInputs`, so their shebangs are not fixed-up, even though they are in the `/bin`. So currently they are impossible to run. They also require a couple libraries that are also in the clang
-
-## Things done
-
-1. Add python3Packages.libear
-2. Add python3Packages.libscanbuild
-3. Add intercept-build
-4. Add scan-build
-5. Add analyze-build
-
-Which are all really just different views of `libscanbuild`.
-
-There are tests, but since I don't want to include the entire LLVM source dir in the closure.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/libear/default.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libear/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425936
-base-commit: fd61c702ff794d4064ad295757271a57f4a3f6b0
+diff --git a/pkgs/development/python-modules/libear/default.nix b/pkgs/development/python-modules/libear/default.nix
+new file mode 100644
+index 000000000000..b1f00bc1e1aa
+--- /dev/null
++++ b/pkgs/development/python-modules/libear/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  llvmPackages,
++  buildPythonPackage,
++}:
++let
++  inherit (llvmPackages) clang-unwrapped;
++in
++buildPythonPackage rec {
++  pname = "libear";
++  inherit (clang-unwrapped) version;
++
++  format = "other";
++
++  src = clang-unwrapped.lib + "/lib/libear";
++
++  dontUnpack = true;
++
++  installPhase = ''
++    LIBPATH="$(toPythonPath "$out")/libear"
++    mkdir -p "$LIBPATH"
++
++    install -t "$LIBPATH" $src/*
++  '';
++
++  pythonImportsCheck = [ "libear" ];
++
++  meta = {
++    description = "Hooks into build systems to listen to which files are opened";
++    homepage = "https://github.com/llvm/llvm-project/tree/llvmorg-${version}/clang/tools/scan-build-py/lib/libear";
++    license = with lib.licenses; [
++      asl20
++      llvm-exception
++    ];
++    maintainers = with lib.maintainers; [ RossSmyth ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index da5ba1c36992..c6b8ea3651d6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8038,6 +8038,8 @@ self: super: with self; {
+     (p: p.py)
+   ];
+ 
++  libear = callPackage ../development/python-modules/libear { };
++
+   libevdev = callPackage ../development/python-modules/libevdev { };
+ 
+   libfdt = toPythonModule (
