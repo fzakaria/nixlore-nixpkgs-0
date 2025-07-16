@@ -1,84 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python313Packages.aiosmb: 0.4.11 -> 0.4.13
-Date: Wed, 16 Jul 2025 21:35:44 +0000
-Message-ID: <425922.c3081056250@nixpkgs.nixlore.dev>
-In-Reply-To: <425922@nixpkgs.nixlore.dev>
-References: <425922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telepresence2: completes build with definitions.json file
+Date: Wed, 16 Jul 2025 21:36:06 +0000
+Message-ID: <425925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425922#issuecomment-3081056250
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425925
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Resolves #424252
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 425922`
-Commit: `5e1be95daf99c318019120d3db4e0e84b9efea69`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 58 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- autobloody
-- autobloody.dist
-- knowsmore
-- knowsmore.dist
-- netexec
-- netexec.dist
-- python312Packages.aardwolf
-- python312Packages.aardwolf.dist
-- python312Packages.aiosmb
-- python312Packages.aiosmb.dist
-- python312Packages.asyauth
-- python312Packages.asyauth-bad
-- python312Packages.asyauth-bad.dist
-- python312Packages.asyauth.dist
-- python312Packages.asysocks
-- python312Packages.asysocks.dist
-- python312Packages.bloodyad
-- python312Packages.bloodyad.dist
-- python312Packages.lsassy
-- python312Packages.lsassy.dist
-- python312Packages.minikerberos
-- python312Packages.minikerberos-bad
-- python312Packages.minikerberos-bad.dist
-- python312Packages.minikerberos.dist
-- python312Packages.msldap
-- python312Packages.msldap-bad
-- python312Packages.msldap-bad.dist
-- python312Packages.msldap.dist
-- python312Packages.pypykatz
-- python312Packages.pypykatz.dist
-- python312Packages.winsspi
-- python312Packages.winsspi.dist
-- python313Packages.aardwolf
-- python313Packages.aardwolf.dist
-- python313Packages.aiosmb
-- python313Packages.aiosmb.dist
-- python313Packages.asyauth
-- python313Packages.asyauth-bad
-- python313Packages.asyauth-bad.dist
-- python313Packages.asyauth.dist
-- python313Packages.asysocks
-- python313Packages.asysocks.dist
-- python313Packages.bloodyad
-- python313Packages.bloodyad.dist
-- python313Packages.lsassy
-- python313Packages.lsassy.dist
-- python313Packages.minikerberos
-- python313Packages.minikerberos-bad
-- python313Packages.minikerberos-bad.dist
-- python313Packages.minikerberos.dist
-- python313Packages.msldap
-- python313Packages.msldap-bad
-- python313Packages.msldap-bad.dist
-- python313Packages.msldap.dist
-- python313Packages.pypykatz
-- python313Packages.pypykatz.dist
-- python313Packages.winsspi
-- python313Packages.winsspi.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425925
+base-commit: e9719adb0fa2800d3896c15a8aab213033264e3c
