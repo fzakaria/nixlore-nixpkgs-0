@@ -1,45 +1,39 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "re2: 2024-07-02 -> 2025-06-26b"
-Date: Wed, 16 Jul 2025 18:37:28 +0000
-Message-ID: <425871@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] vulkan-tools: 1.4.313.0 -> 1.4.321.0
+Date: Wed, 16 Jul 2025 18:37:29 +0000
+Message-ID: <425870.patch.dc07ed2230b7@nixpkgs.nixlore.dev>
+In-Reply-To: <425870@nixpkgs.nixlore.dev>
+References: <425870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425871
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425870/commits/dc07ed2230b70ad24e3530d16c5482c33ffc5ce9
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 44b4054d6f18a846f93719c10e60aea38070b700 from @r-ryantm
-
-- https://github.com/NixOS/nixpkgs/pull/420319
-
-No such tag exists in the repository. Perhaps it once did.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Diff: https://github.com/KhronosGroup/Vulkan-Tools/compare/vulkan-sdk-1.4.313.0...vulkan-sdk-1.4.321.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/425871
-base-commit: 14d0e71b1d3103d0f0af8809b5b089849d784c7e
+ pkgs/by-name/vu/vulkan-tools/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vu/vulkan-tools/package.nix b/pkgs/by-name/vu/vulkan-tools/package.nix
+index afc501655a0c..db6437b98449 100644
+--- a/pkgs/by-name/vu/vulkan-tools/package.nix
++++ b/pkgs/by-name/vu/vulkan-tools/package.nix
+@@ -24,13 +24,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vulkan-tools";
+-  version = "1.4.313.0";
++  version = "1.4.321.0";
+ 
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "Vulkan-Tools";
+     rev = "vulkan-sdk-${version}";
+-    hash = "sha256-47RVuhK9NDtOazG4awTjwbZSnG+thGw6GpyKmcCgWpQ=";
++    hash = "sha256-cd7aLDhXiZ4Wlnrx2dfCQG3j+9vosM3SeohhCNvVN48=";
+   };
+ 
+   patches = [ ./wayland-scanner.patch ];
