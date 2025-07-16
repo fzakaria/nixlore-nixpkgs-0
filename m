@@ -1,144 +1,68 @@
-From: "Sean Gilligan" <sean@msgilligan.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] WIP: jdk-dashboard
-Date: Wed, 16 Jul 2025 19:08:20 +0000
-Message-ID: <425878.patch.22609961ff9c@nixpkgs.nixlore.dev>
-In-Reply-To: <425878@nixpkgs.nixlore.dev>
-References: <425878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] readstat: fix build failure
+Date: Wed, 16 Jul 2025 19:09:47 +0000
+Message-ID: <425879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425878/commits/22609961ff9c2beccf948f557f9ec63e1b1a161f
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425879
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is *very* early work.
----
- maintainers/scripts/jdk-dashboard.nix | 107 ++++++++++++++++++++++++++
- maintainers/scripts/jdk-dashboard.sh  |   3 +
- 2 files changed, 110 insertions(+)
- create mode 100644 maintainers/scripts/jdk-dashboard.nix
- create mode 100755 maintainers/scripts/jdk-dashboard.sh
+Related: https://github.com/NixOS/nixpkgs/pull/405793
 
-diff --git a/maintainers/scripts/jdk-dashboard.nix b/maintainers/scripts/jdk-dashboard.nix
-new file mode 100644
-index 000000000000..6ba63967e8a7
---- /dev/null
-+++ b/maintainers/scripts/jdk-dashboard.nix
-@@ -0,0 +1,107 @@
-+let
-+  pkgs = import <nixpkgs> { };
-+  lib = pkgs.lib;
-+
-+  jdkPackages = {
-+    corretto = {
-+      hasDefault = false;
-+      versions = [
-+        "11"
-+        "17"
-+        "21"
-+      ];
-+    };
-+    #     jetbrains.jdk = {
-+    #       hasDefault = false;
-+    #       versions = [ "11" "17" "21"];
-+    #     };
-+    # graalvmPackages.graalvm-ce
-+    #     graalvm-ce = {
-+    #       hasDefault = true;
-+    #       versions = [];
-+    #     };
-+    # graalvmPackages.graalvm-oracle
-+    #     graalvm-oracle = {
-+    #       hasDefault = true;
-+    #       versions = [ "_17"];
-+    #     };
-+    openjdk = {
-+      hasDefault = true;
-+      versions = [
-+        "11"
-+        "17"
-+        "21"
-+        "24"
-+      ];
-+    };
-+    semeru-bin = {
-+      hasDefault = true;
-+      # -8 is unsupported on aarch64-darwin where I'm developing
-+      versions = [
-+        "-11"
-+        "-17"
-+        "-21"
-+      ];
-+    };
-+    semeru-jre-bin = {
-+      hasDefault = true;
-+      # -8 is unsupported on aarch64-darwin where I'm developing
-+      versions = [
-+        "-11"
-+        "-17"
-+        "-21"
-+      ];
-+    };
-+    temurin-bin = {
-+      hasDefault = true;
-+      versions = [
-+        "-23"
-+        "-24"
-+      ];
-+    };
-+    temurin-jre-bin = {
-+      hasDefault = true;
-+      # -8 is unsupported on aarch64-darwin where I'm developing
-+      versions = [
-+        "-11"
-+        "-17"
-+        "-21"
-+        "-23"
-+        "-24"
-+      ];
-+    };
-+    zulu = {
-+      hasDefault = true;
-+      versions = [
-+        "11"
-+        "17"
-+        "21"
-+        "24"
-+      ];
-+    };
-+  };
-+
-+  getVersion =
-+    name:
-+    let
-+      pkg = builtins.getAttr name pkgs;
-+    in
-+    pkg.version or (pkg.meta.version or "unknown");
-+
-+  flattenVersions =
-+    attrset:
-+    lib.flatten (
-+      lib.mapAttrsToList (name: value: lib.map (version: "${name}${version}") value.versions) attrset
-+    );
-+
-+  flatPackages = flattenVersions jdkPackages;
-+
-+  versionMap = builtins.listToAttrs (
-+    builtins.map (name: {
-+      inherit name;
-+      value = getVersion name;
-+    }) flatPackages
-+  );
-+
-+in
-+versionMap
-diff --git a/maintainers/scripts/jdk-dashboard.sh b/maintainers/scripts/jdk-dashboard.sh
-new file mode 100755
-index 000000000000..89b4c3c6f172
---- /dev/null
-+++ b/maintainers/scripts/jdk-dashboard.sh
-@@ -0,0 +1,3 @@
-+#!/bin/sh
-+nix-instantiate --eval --strict --json "$(dirname "$0")"/jdk-dashboard.nix
-+
+Build failure in Hydra https://hydra.nixos.org/eval/1816863?filter=readstat&compare=1816860&full=
+
+> libtoolize: Consider adding '-I m4' to ACLOCAL_AMFLAGS in Makefile.am.
+> autoreconf: configure.ac: not using Intltool
+> autoreconf: configure.ac: not using Gtkdoc
+> autoreconf: running: aclocal --force
+> configure.ac:43: warning: macro 'AM_ICONV' not found in library
+> autoreconf: running: /nix/store/lsy7k7f43r9kwpgjh70siy1l15kv1jds-autoconf-2.72/bin/autoconf --force
+> configure.ac:43: error: possibly undefined macro: AM_ICONV
+>       If this token and others are legitimate, please use m4_pattern_allow.
+>       See the Autoconf documentation.
+> autoreconf: error: /nix/store/lsy7k7f43r9kwpgjh70siy1l15kv1jds-autoconf-2.72/bin/autoconf failed with exit status: 1
+
+gettext 0.25 has been breaking older autoconf setups. Turns out we don't need it, it was there to supply `iconv()` which the app isn't using.
+
+### Changes
+
+1. File upstream bug and patch. Apply patch.
+2. Fix invocation of `autoreconf` to find `m4`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425879
+base-commit: 67293f24430d88bb9cd1a90e459637f9f38df685
