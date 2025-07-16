@@ -1,30 +1,131 @@
-From: "eymeric" <eymericdechelette@gmail.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/38] octave: add to release-cuda
-Date: Wed, 16 Jul 2025 21:41:11 +0000
-Message-ID: <425926.patch.f5e7f9cd0798@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/38] nixos/tsm-client: drop migration code from 2023 freeform update
+Date: Wed, 16 Jul 2025 21:41:12 +0000
+Message-ID: <425926.patch.c9ebaf5c581b@nixpkgs.nixlore.dev>
 In-Reply-To: <425926@nixpkgs.nixlore.dev>
 References: <425926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425926/commits/f5e7f9cd07989458512bb185fe2226402d9a3db5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425926/commits/c9ebaf5c581b1da4cdff833caac5cabfec5c6c25
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This manually reverts
+20a9a21b246ca684e4e5a45e543a8a53be46e1d2.
+Automatic revert is not possible due to nixfmt in
+4f0dadbf38ee4cf4cc38cbc232b7708fddf965bc.
 ---
- pkgs/top-level/release-cuda.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/programs/tsm-client.nix | 61 +--------------------------
+ 1 file changed, 2 insertions(+), 59 deletions(-)
 
-diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
-index 189a720e83a0..2fb616c2d46a 100644
---- a/pkgs/top-level/release-cuda.nix
-+++ b/pkgs/top-level/release-cuda.nix
-@@ -98,6 +98,7 @@ let
-       monado = linux; # Failed in https://github.com/NixOS/nixpkgs/pull/233581
-       noisetorch = linux;
-       obs-studio-plugins.obs-backgroundremoval = linux;
-+      octave = linux; # because depend on SuiteSparse which need rebuild when cuda enabled
-       ollama = linux;
-       onnxruntime = linux;
-       openmvg = linux;
+diff --git a/nixos/modules/programs/tsm-client.nix b/nixos/modules/programs/tsm-client.nix
+index abbcfa9055eb..e35dce45ff66 100644
+--- a/nixos/modules/programs/tsm-client.nix
++++ b/nixos/modules/programs/tsm-client.nix
+@@ -1,13 +1,9 @@
+ {
+   config,
+   lib,
+-  options,
+   pkgs,
+   ...
+-}: # XXX migration code for freeform settings: `options` can be removed in 2025
+-let
+-  optionsGlobal = options;
+-in
++}:
+ 
+ let
+ 
+@@ -150,27 +146,6 @@ let
+       };
+       config.commmethod = mkDefault "v6tcpip"; # uses v4 or v6, based on dns lookup result
+       config.passwordaccess = if config.genPasswd then "generate" else "prompt";
+-      # XXX migration code for freeform settings, these can be removed in 2025:
+-      options.warnings = optionsGlobal.warnings;
+-      options.assertions = optionsGlobal.assertions;
+-      imports =
+-        let
+-          inherit (lib.modules) mkRemovedOptionModule mkRenamedOptionModule;
+-        in
+-        [
+-          (mkRemovedOptionModule [ "extraConfig" ]
+-            "Please just add options directly to the server attribute set, cf. the description of `programs.tsmClient.servers`."
+-          )
+-          (mkRemovedOptionModule [ "text" ]
+-            "Please just add options directly to the server attribute set, cf. the description of `programs.tsmClient.servers`."
+-          )
+-          (mkRenamedOptionModule [ "name" ] [ "servername" ])
+-          (mkRenamedOptionModule [ "server" ] [ "tcpserveraddress" ])
+-          (mkRenamedOptionModule [ "port" ] [ "tcpport" ])
+-          (mkRenamedOptionModule [ "node" ] [ "nodename" ])
+-          (mkRenamedOptionModule [ "passwdDir" ] [ "passworddir" ])
+-          (mkRenamedOptionModule [ "includeExclude" ] [ "inclexcl" ])
+-        ];
+     };
+ 
+   options.programs.tsmClient = {
+@@ -291,16 +266,7 @@ let
+         contain duplicate names
+         (note that setting names are case insensitive).
+       '';
+-    }) cfg.servers)
+-    # XXX migration code for freeform settings, this can be removed in 2025:
+-    ++ (enrichMigrationInfos "assertions" (
+-      addText:
+-      { assertion, message }:
+-      {
+-        inherit assertion;
+-        message = addText message;
+-      }
+-    ));
++    }) cfg.servers);
+ 
+   makeDsmSysLines =
+     key: value:
+@@ -340,17 +306,6 @@ let
+       attrs = removeAttrs serverCfg [
+         "servername"
+         "genPasswd"
+-        # XXX migration code for freeform settings, these can be removed in 2025:
+-        "assertions"
+-        "warnings"
+-        "extraConfig"
+-        "text"
+-        "name"
+-        "server"
+-        "port"
+-        "node"
+-        "passwdDir"
+-        "includeExclude"
+       ];
+     in
+     ''
+@@ -369,16 +324,6 @@ let
+     ${concatLines (map makeDsmSysStanza (attrValues cfg.servers))}
+   '';
+ 
+-  # XXX migration code for freeform settings, this can be removed in 2025:
+-  enrichMigrationInfos =
+-    what: how:
+-    concatLists (
+-      mapAttrsToList (
+-        name: serverCfg:
+-        map (how (text: "In `programs.tsmClient.servers.${name}`: ${text}")) serverCfg."${what}"
+-      ) cfg.servers
+-    );
+-
+ in
+ 
+ {
+@@ -393,8 +338,6 @@ in
+       dsmSysApi = dsmSysCli;
+     };
+     environment.systemPackages = [ cfg.wrappedPackage ];
+-    # XXX migration code for freeform settings, this can be removed in 2025:
+-    warnings = enrichMigrationInfos "warnings" (addText: addText);
+   };
+ 
+   meta.maintainers = [ lib.maintainers.yarny ];
