@@ -1,15 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extractpdfmark: fix build with gettext 0.25
-Date: Wed, 16 Jul 2025 20:58:47 +0000
-Message-ID: <425806.merged.1752699527@nixpkgs.nixlore.dev>
-In-Reply-To: <425806@nixpkgs.nixlore.dev>
-References: <425806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fx: 37.0.0 -> 37.0.1
+Date: Wed, 16 Jul 2025 20:59:16 +0000
+Message-ID: <425868.r3026885725@nixpkgs.nixlore.dev>
+In-Reply-To: <425868@nixpkgs.nixlore.dev>
+References: <425868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425806
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425868#pullrequestreview-3026885725
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e23b486b92b4884fc9ed5ad36e0fac6476e2805.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
