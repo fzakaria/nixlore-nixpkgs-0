@@ -1,27 +1,48 @@
-From: "isker" <isker@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reapply "emacs: disable native compilation on Darwin"
-Date: Wed, 16 Jul 2025 04:23:42 +0000
-Message-ID: <425558.rc2209179910@nixpkgs.nixlore.dev>
-In-Reply-To: <425558.rc2208586879@nixpkgs.nixlore.dev>
-References: <425558@nixpkgs.nixlore.dev> <425558.rc2208586879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest-xdist: use fetchFromGitHub
+Date: Wed, 16 Jul 2025 04:24:30 +0000
+Message-ID: <425674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425558#discussion_r2209179910
-X-GitHub-Login: isker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425674
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+Changelog: https://github.com/pytest-dev/pytest-xdist/blob/v3.8.0/CHANGELOG.rst
 
-I have two darwin-aarch64 machines. Only on one of them (the one that caused me to file this PR), when I ran `nix run github:nixos/nixpkgs/a421ac6595024edcfbb1ef950a3712b89161c359#emacs`, `*Async-native-compile-log*` was full of messages like this:
-```
-dyld[2058]: Library not loaded: /nix/store/155mdir2ayga8fvki7sl9h67f8cf7m1i-libgccjit-14-20241116/lib/libgccjit.0.dylib
-  Referenced from: <DFCD489A-10BE-390F-B44D-267EF275AE36> /nix/store/4ppinmks1fhxfh4byjr97j08b3gg75sl-emacs-30.1/bin/emacs-30.1
-  Reason: tried: '/nix/store/155mdir2ayga8fvki7sl9h67f8cf7m1i-libgccjit-14-20241116/lib/libgccjit.0.dylib' (duplicate LC_RPATH '@loader_path'), '/System/Volumes/Preboot/Cryptexes/OS/nix/store/155mdir2ayga8fvki7sl9h67f8cf7m1i-libgccjit-14-20241116/lib/libgccjit.0.dylib' (no such file), '/nix/store/155mdir2ayga8fvki7sl9h67f8cf7m1i-libgccjit-14-20241116/lib/libgccjit.0.dylib' (duplicate LC_RPATH '@loader_path'), '/usr/local/lib/libgccjit.0.dylib' (no such file), '/usr/lib/libgccjit.0.dylib' (no such file, not in dyld cache)
-```
-I removed anything using emacs from my system, then aggressively pruned profile history and GC'd the store until libgccjit and emacs were no longer present in the store.  Then I ran that same `nix run` command again, and the problems went away.
+## Things done
 
-This indicates to me that I had some old libgccjit that still had the problem in my store, but the current one from hydra is OK.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-I am not sure whether this means it's OK to close this PR and leave things as is.  I'm not sure that the underlying problem is fundamentally solved, or how it came to be currently solved.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425674
+base-commit: a2144be99125bd4fe0e729d1051f2e7802d399c4
