@@ -1,27 +1,79 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "demo-err" <demo-err@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plwm: init at 0.5
-Date: Wed, 16 Jul 2025 18:42:59 +0000
-Message-ID: <425585.c3079861898@nixpkgs.nixlore.dev>
-In-Reply-To: <425585@nixpkgs.nixlore.dev>
-References: <425585@nixpkgs.nixlore.dev>
+Subject: libvirt: virbr0 always DOWN
+Date: Wed, 16 Jul 2025 18:43:12 +0000
+Message-ID: <425874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425585#issuecomment-3079861898
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425874
+X-GitHub-Login: demo-err
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 425585`
-Commit: `c2ade4fef5da580c51a1bfe49813fba550179333`
+### Describe the bug
+
+virbr0 remains DOWN even after doing `virsh net-autostart default` and `ip link set virbr0 up`
+
+### Steps to reproduce
+
+1. be on nixos-unstable and update
+2. enable libvirt and install virt-manager
+3. start a vm and it has no internet
+4. check status os virbr0 with `ip a` (it is always DOWN)
+
+### Expected behaviour
+
+vm supposed to have internet connection via NAT via virbr0 and virbr0 should be UP by default
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.37, NixOS, 25.11 (Xantusia), 25.11pre830073.62e0f05ede1d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/m305283ray2vnd2n01q228lb718kykh2-nixos/nixos`
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- plwm
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/425874
