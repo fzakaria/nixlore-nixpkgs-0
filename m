@@ -1,33 +1,43 @@
-From: "K900" <me@0upti.me>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.img2pdf: skip tests that fail on aarch64
-Date: Wed, 16 Jul 2025 04:58:13 +0000
-Message-ID: <425684.patch.36c6cb850b23@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] beets: refresh failing tests list
+Date: Wed, 16 Jul 2025 04:58:14 +0000
+Message-ID: <425684.patch.d56b67d2c1c5@nixpkgs.nixlore.dev>
 In-Reply-To: <425684@nixpkgs.nixlore.dev>
 References: <425684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425684/commits/36c6cb850b23cd1bb86d547554c0a385e7517399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425684/commits/d56b67d2c1c51736cb792396c6be90b90baa77c9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 68d85497cac3c732fb5a3d0a90507e9751d3bb0f)
----
- pkgs/development/python-modules/img2pdf/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+From some reason using the full path in the `disabledTests` list:
 
-diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
-index 2f9cd6a685d4..413eb08c4c86 100644
---- a/pkgs/development/python-modules/img2pdf/default.nix
-+++ b/pkgs/development/python-modules/img2pdf/default.nix
-@@ -83,6 +83,9 @@ buildPythonPackage rec {
-     "test_miff_cmyk16"
-     "test_png_gray16"
-     "test_png_rgb16"
-+    # these only fail on aarch64
-+    "test_png_rgba8"
-+    "test_png_gray8a"
+test/plugins/test_embedart.py::EmbedartCliTest::test_reject_different_art
+
+Did not disable the test. It could be that the tests this commit
+removed, also were not really disabled.
+
+(cherry picked from commit 6457af125a8ec29fc19d76a526248c070b2354ff)
+---
+ pkgs/tools/audio/beets/common.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
+index c914a44ef616..0fd7813d9a3a 100644
+--- a/pkgs/tools/audio/beets/common.nix
++++ b/pkgs/tools/audio/beets/common.nix
+@@ -172,10 +172,8 @@ python3Packages.buildPythonApplication {
+       "test/plugins/test_player.py"
+     ];
+   disabledTests = disabledTests ++ [
+-    # beets.ui.UserError: unknown command 'autobpm'
+-    "test/plugins/test_autobpm.py::TestAutoBPMPlugin::test_import"
+-    # AssertionError: assert 0 == 117
+-    "test/plugins/test_autobpm.py::TestAutoBPMPlugin::test_command"
++    # https://github.com/beetbox/beets/issues/5880
++    "test_reject_different_art"
    ];
  
-   pythonImportsCheck = [ "img2pdf" ];
+   # Perform extra "sanity checks", before running pytest tests.
