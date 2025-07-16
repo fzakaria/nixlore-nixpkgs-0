@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: update-python-libraries: script doesn't work when cwd is not update.nix's nixpkgs
-Date: Wed, 16 Jul 2025 16:10:29 +0000
-Message-ID: <425826.c3079310624@nixpkgs.nixlore.dev>
-In-Reply-To: <425826@nixpkgs.nixlore.dev>
-References: <425826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 25.1.5 -> 25.1.6
+Date: Wed, 16 Jul 2025 16:11:33 +0000
+Message-ID: <425824.merged.1752682293@nixpkgs.nixlore.dev>
+In-Reply-To: <425824@nixpkgs.nixlore.dev>
+References: <425824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425826#issuecomment-3079310624
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425824
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For context: the reason to do this is to avoid having to recompile any dependencies that might not be cached in `master`. The `updateScript` might be a bit outdated but that's a sacrifice I'm willing to make.
+Merged into master as a0b29e1b8d072a9f472500997c58252d064c5285.
