@@ -1,20 +1,28 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/waybar: Custom modules do not have access to installed packages
-Date: Wed, 16 Jul 2025 14:53:13 +0000
-Message-ID: <425797.c3078996917@nixpkgs.nixlore.dev>
-In-Reply-To: <425797@nixpkgs.nixlore.dev>
-References: <425797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scanmem: fix build with gettext 0.25
+Date: Wed, 16 Jul 2025 14:54:11 +0000
+Message-ID: <425712.c3079004291@nixpkgs.nixlore.dev>
+In-Reply-To: <425712@nixpkgs.nixlore.dev>
+References: <425712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425797#issuecomment-3078996917
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425712#issuecomment-3079004291
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Honestly I'm a _little_ surprised that `/usr/bin/env` isn't accessible for systemd services, but the rest of it I'm not terribly surprised by. I've never run into this issue since I've always started `waybar` through the WM configuration, which inherited the `PATH` with all my binaries.
+## `nixpkgs-review` result
 
-Here's some workarounds I can think of, involving making a derivation:
-1) add an `export PATH="@path@"` variable to the top of your script which has `PATH` extended via a combination of `substituteInPlace` and `lib.makeBinPath`
-2) use placeholder variables in place of where you want binaries, then `substituteInPlace` em
-3) create the _entire_ shell script via a derivation, like `writeShellApplication`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425712`
+Commit: `4e1c00747a1f35f6a9f6cb25f35f01d931f3f69a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- scanmem
+- ugtrain
