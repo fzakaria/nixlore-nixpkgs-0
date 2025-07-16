@@ -1,234 +1,29 @@
-From: "Tobias Bora" <tobias.bora@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] playwright-driver.browsers: fix #425505
-Date: Wed, 16 Jul 2025 09:14:07 +0000
-Message-ID: <425729.patch.0071dafe3aed@nixpkgs.nixlore.dev>
-In-Reply-To: <425729@nixpkgs.nixlore.dev>
-References: <425729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatchet: init at 0.6.0
+Date: Wed, 16 Jul 2025 09:14:16 +0000
+Message-ID: <425716.rc2209762398@nixpkgs.nixlore.dev>
+In-Reply-To: <425716.patch.5a0333fc63e9@nixpkgs.nixlore.dev>
+References: <425716@nixpkgs.nixlore.dev> <425716.patch.5a0333fc63e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425729/commits/0071dafe3aed3578004067bc7051aeb4a8603519
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425716#discussion_r2209762398
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/playwright/webkit.nix | 170 ++++++++++++++++-----
- 1 file changed, 135 insertions(+), 35 deletions(-)
+> diff --git a/pkgs/by-name/ha/hatchet/package.nix b/pkgs/by-name/ha/hatchet/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "hatchet";
+> +  version = "0.6.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "simagix";
+> +    repo = "hatchet";
+> +    tag = "v${version}";
 
-diff --git a/pkgs/development/web/playwright/webkit.nix b/pkgs/development/web/playwright/webkit.nix
-index 91eefb5f1b86..0d87a4282a93 100644
---- a/pkgs/development/web/playwright/webkit.nix
-+++ b/pkgs/development/web/playwright/webkit.nix
-@@ -7,20 +7,28 @@
-   autoPatchelfHook,
-   patchelfUnstable,
-   fetchpatch,
--  libjxl,
-   brotli,
-+  asciidoc,
-   at-spi2-atk,
-+  cmake,
-   cairo,
-+  doxygen,
-   flite,
-   fontconfig,
-   freetype,
-+  gdk-pixbuf,
-+  giflib,
-   glib,
-   glib-networking,
-+  gperftools,
-+  graphviz,
-   gst_all_1,
-+  gtest,
-   harfbuzz,
-   harfbuzzFull,
-   icu70,
-   lcms,
-+  lcms2,
-   libavif,
-   libdrm,
-   libepoxy,
-@@ -28,6 +36,8 @@
-   libgcc,
-   libgcrypt,
-   libgpg-error,
-+  libhwy,
-+  libjpeg,
-   libjpeg8,
-   libopus,
-   libpng,
-@@ -41,6 +51,9 @@
-   libxml2,
-   libxslt,
-   libgbm,
-+  openexr_3,
-+  pkg-config,
-+  python3,
-   sqlite,
-   systemdLibs,
-   wayland-scanner,
-@@ -84,41 +97,128 @@ let
-     }
-   );
- 
--  libjxl' = libjxl.overrideAttrs (
--    finalAttrs: previousAttrs: {
--      version = "0.8.2";
--      src = fetchFromGitHub {
--        owner = "libjxl";
--        repo = "libjxl";
--        rev = "v${finalAttrs.version}";
--        hash = "sha256-I3PGgh0XqRkCFz7lUZ3Q4eU0+0GwaQcVb6t4Pru1kKo=";
--        fetchSubmodules = true;
--      };
--      patches = [
--        # Add missing <atomic> content to fix gcc compilation for RISCV architecture
--        # https://github.com/libjxl/libjxl/pull/2211
--        (fetchpatch {
--          url = "https://github.com/libjxl/libjxl/commit/22d12d74e7bc56b09cfb1973aa89ec8d714fa3fc.patch";
--          hash = "sha256-X4fbYTMS+kHfZRbeGzSdBW5jQKw8UN44FEyFRUtw0qo=";
--        })
-+  # Basically copied derivation in an older version of libjxl.
-+  # This is needed since the pre-built binaries expect the version 0.8 of libjxl.
-+  # See also https://github.com/NixOS/nixpkgs/issues/425505
-+  libjxl' = stdenv.mkDerivation rec {
-+    pname = "libjxl";
-+    version = "0.8.2";
-+
-+    outputs = [
-+      "out"
-+      "dev"
-+    ];
-+
-+    src = fetchFromGitHub {
-+      owner = "libjxl";
-+      repo = "libjxl";
-+      rev = "v${version}";
-+      hash = "sha256-I3PGgh0XqRkCFz7lUZ3Q4eU0+0GwaQcVb6t4Pru1kKo=";
-+      fetchSubmodules = true;
-+    };
-+
-+    strictDeps = true;
-+
-+    patches = [
-+      # Add missing <atomic> content to fix gcc compilation for RISCV architecture
-+      # https://github.com/libjxl/libjxl/pull/2211
-+      (fetchpatch {
-+        url = "https://github.com/libjxl/libjxl/commit/22d12d74e7bc56b09cfb1973aa89ec8d714fa3fc.patch";
-+        hash = "sha256-X4fbYTMS+kHfZRbeGzSdBW5jQKw8UN44FEyFRUtw0qo=";
-+      })
-+    ];
-+
-+    nativeBuildInputs = [
-+      cmake
-+      pkg-config
-+      gdk-pixbuf
-+      makeWrapper
-+      asciidoc
-+      doxygen
-+      python3
-+    ];
-+
-+    depsBuildBuild = [
-+      graphviz
-+    ];
-+
-+    # Functionality not currently provided by this package
-+    # that the cmake build can apparently use:
-+    #     OpenGL/GLUT (for Examples -> comparison with sjpeg)
-+    #     viewer (see `cmakeFlags`)
-+    #     plugins like for GDK and GIMP (see `cmakeFlags`)
-+
-+    # Vendored libraries:
-+    # `libjxl` currently vendors many libraries as git submodules that they
-+    # might patch often (e.g. test/gmock, see
-+    # https://github.com/NixOS/nixpkgs/pull/103160#discussion_r519487734).
-+    # When it has stabilised in the future, we may want to tell the build
-+    # to use use nixpkgs system libraries.
-+
-+    # As of writing, libjxl does not point out all its dependencies
-+    # conclusively in its README or otherwise; they can best be determined
-+    # by checking the CMake output for "Could NOT find".
-+    buildInputs = [
-+      lcms2
-+      giflib
-+      gperftools # provides `libtcmalloc`
-+      gtest
-+      libjpeg
-+      libpng
-+      libwebp
-+      gdk-pixbuf
-+      openexr_3
-+      zlib
-+    ];
-+
-+    propagatedBuildInputs = [
-+      brotli
-+      libhwy
-+    ];
-+
-+    cmakeFlags =
-+      [
-+        # For C dependencies like brotli, which are dynamically linked,
-+        # we want to use the system libraries, so that we don't have to care about
-+        # installing their .so files generated by this build.
-+        # The other C++ dependencies are statically linked in, so there
-+        # using the vendorered ones is easier.
-+        "-DJPEGXL_FORCE_SYSTEM_BROTLI=ON"
-+
-+        # Use our version of highway, though it is still statically linked in
-+        "-DJPEGXL_FORCE_SYSTEM_HWY=ON"
-+
-+        # Use our version of gtest
-+        "-DJPEGXL_FORCE_SYSTEM_GTEST=ON"
-+
-+        # I suspect ld to be stricter in recent versions, hence a test fails
-+        # We avoid this by explicitly asking ld to allow multiple definitions
-+        # (anyway it is in a test, so it should not matter too much)
-+        # https://github.com/NixOS/nixpkgs/issues/425505
-+        "-DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition"
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isStatic [
-+        "-DJPEGXL_STATIC=ON"
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isAarch32 [
-+        "-DJPEGXL_FORCE_NEON=ON"
-       ];
--      postPatch = "";
--      postInstall = "";
--
--      cmakeFlags =
--        [
--          "-DJPEGXL_FORCE_SYSTEM_BROTLI=ON"
--          "-DJPEGXL_FORCE_SYSTEM_HWY=ON"
--          "-DJPEGXL_FORCE_SYSTEM_GTEST=ON"
--        ]
--        ++ lib.optionals stdenv.hostPlatform.isStatic [
--          "-DJPEGXL_STATIC=ON"
--        ]
--        ++ lib.optionals stdenv.hostPlatform.isAarch32 [
--          "-DJPEGXL_FORCE_NEON=ON"
--        ];
--    }
--  );
-+
-+    CXXFLAGS = lib.optionalString stdenv.hostPlatform.isAarch32 "-mfp16-format=ieee";
-+
-+    # FIXME x86_64-darwin:
-+    # https://github.com/NixOS/nixpkgs/pull/204030#issuecomment-1352768690
-+    doCheck = with stdenv; !(hostPlatform.isi686 || isDarwin && isx86_64);
-+
-+    meta = with lib; {
-+      homepage = "https://github.com/libjxl/libjxl";
-+      description = "JPEG XL image format reference implementation";
-+      license = licenses.bsd3;
-+      maintainers = with maintainers; [ nh2 ];
-+      platforms = platforms.all;
-+    };
-+  };
-+
-   webkit-linux = stdenv.mkDerivation {
-     name = "playwright-webkit";
-     src = fetchzip {
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
