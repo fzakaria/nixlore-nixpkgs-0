@@ -1,30 +1,24 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutgen-studio: init at 0.3.0
-Date: Wed, 16 Jul 2025 05:58:35 +0000
-Message-ID: <425609.rc2209318843@nixpkgs.nixlore.dev>
-In-Reply-To: <425609.patch.759eb5d4a946@nixpkgs.nixlore.dev>
-References: <425609@nixpkgs.nixlore.dev> <425609.patch.759eb5d4a946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] manifold: 3.1.1 -> 3.2.0
+Date: Wed, 16 Jul 2025 06:03:57 +0000
+Message-ID: <425590.rc2209332935@nixpkgs.nixlore.dev>
+In-Reply-To: <425590.patch.acd5e460a55e@nixpkgs.nixlore.dev>
+References: <425590@nixpkgs.nixlore.dev> <425590.patch.acd5e460a55e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425609#discussion_r2209318843
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425590#discussion_r2209332935
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lutgen-studio/package.nix b/pkgs/by-name/lu/lutgen-studio/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script {
-> +    extraArgs = [ "--version-regex=^lutgen-studio-v([0-9.]+)$" ];
-> +  };
-> +
-> +  meta = {
-> +    description = "Offical GUI for Lutgen, the best way to apply popular colorschemes to any image or wallpaper";
+> diff --git a/pkgs/by-name/ma/manifold/package.nix b/pkgs/by-name/ma/manifold/package.nix
+> @@ -41,14 +42,25 @@ stdenv.mkDerivation (finalAttrs: {
+>      test/manifold_test --gtest_filter=-CrossSection.RoundOffset
+>    '';
+>  
+> +  passthru = {
+> +    tbb = tbb_2021;
+> +    tests = {
 
-```suggestion
-    description = "Official GUI for Lutgen, the best way to apply popular colorschemes to any image or wallpaper";
-```
-Missed a typo
+is this passthru used anywhere?
