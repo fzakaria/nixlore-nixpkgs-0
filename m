@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] postgresqlPackages.hypopg: 1.4.1 -> 1.4.2
-Date: Wed, 16 Jul 2025 08:59:43 +0000
-Message-ID: <425726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] postgresqlPackages.hypopg: 1.4.1 -> 1.4.2
+Date: Wed, 16 Jul 2025 08:59:44 +0000
+Message-ID: <425726.patch.582cb85fd3fc@nixpkgs.nixlore.dev>
+In-Reply-To: <425726@nixpkgs.nixlore.dev>
+References: <425726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425726/commits/582cb85fd3fc9b4295e8e860c2a7c99b4a18ebac
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #423810.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit aa18f87e062c6acca74996ee2b1adb42c2abede9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/425726
-base-commit: 6d1ffa787d28ec351b40810d743ad5e08c8f3206
+ pkgs/servers/sql/postgresql/ext/hypopg.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/hypopg.nix b/pkgs/servers/sql/postgresql/ext/hypopg.nix
+index 4389862a5403..d5c0fd4cfe85 100644
+--- a/pkgs/servers/sql/postgresql/ext/hypopg.nix
++++ b/pkgs/servers/sql/postgresql/ext/hypopg.nix
+@@ -8,13 +8,13 @@
+ 
+ postgresqlBuildExtension (finalAttrs: {
+   pname = "hypopg";
+-  version = "1.4.1";
++  version = "1.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "HypoPG";
+     repo = "hypopg";
+     tag = finalAttrs.version;
+-    hash = "sha256-88uKPSnITRZ2VkelI56jZ9GWazG/Rn39QlyHKJKSKMM=";
++    hash = "sha256-J1ltvNHB2v2I9IbYjM8w2mhXvBX31NkMasCL0O7bV8w=";
+   };
+ 
+   passthru = {
