@@ -1,46 +1,54 @@
-From: "Tyler-Hardin" <Tyler-Hardin@users.noreply.github.com>
+From: "Tyler Hardin" <th020394@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goose-cli: 1.0.30 -> 1.1.4
-Date: Wed, 16 Jul 2025 00:04:11 +0000
-Message-ID: <425625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goose-cli: 1.0.30 -> 1.1.4
+Date: Wed, 16 Jul 2025 00:04:12 +0000
+Message-ID: <425625.patch.1494a7330917@nixpkgs.nixlore.dev>
+In-Reply-To: <425625@nixpkgs.nixlore.dev>
+References: <425625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425625/commits/1494a7330917ffbaa18f8a664585016d2b75f446
 X-GitHub-Login: Tyler-Hardin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/go/goose-cli/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425625
-base-commit: fcc122360ffd33054fd174ebee4070909c0a03e5
+diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
+index a141ede5fa8c..b88ce887d872 100644
+--- a/pkgs/by-name/go/goose-cli/package.nix
++++ b/pkgs/by-name/go/goose-cli/package.nix
+@@ -27,16 +27,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "goose-cli";
+-  version = "1.0.30";
++  version = "1.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "block";
+     repo = "goose";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Mhscs7yv3/FmJ/v1W0xcHya82ztrYGVULrtMyq4W4BY=";
++    hash = "sha256-LzQsx7b//C90w2nqDIR0AexRuD58tjiwL/KIzBrF5M4=";
+   };
+ 
+-  cargoHash = "sha256-TNmeu0nQHTFnbe7CY5b58ysN6+iMD6yFTktr4gjKNY0=";
++  cargoHash = "sha256-ENuNt6rr039iiUqj9eK5trEdZLvaI0CZr33j7D+X3oA=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -76,6 +76,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=providers::factory::tests::test_create_lead_worker_provider"
+     "--skip=providers::factory::tests::test_create_regular_provider_without_lead_config"
+     "--skip=providers::factory::tests::test_lead_model_env_vars_with_defaults"
++    # need network access
++    "--skip=test_concurrent_access"
++    "--skip=test_model_not_in_openrouter"
++    "--skip=test_pricing_cache_performance"
++    "--skip=test_pricing_refresh"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "--skip=providers::gcpauth::tests::test_load_from_metadata_server"
