@@ -1,21 +1,18 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] build-support/php: drop unused `moreutils` dependency
-Date: Wed, 16 Jul 2025 14:35:13 +0000
-Message-ID: <425760.c3078888417@nixpkgs.nixlore.dev>
-In-Reply-To: <425760@nixpkgs.nixlore.dev>
-References: <425760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libeufin: update deps
+Date: Wed, 16 Jul 2025 14:36:00 +0000
+Message-ID: <425714.c3078892078@nixpkgs.nixlore.dev>
+In-Reply-To: <425714@nixpkgs.nixlore.dev>
+References: <425714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425760#issuecomment-3078888417
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425714#issuecomment-3078892078
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build went fine but nixpkgs-review failed with many messages like
+> ### `aarch64-darwin`
+> ❌ 1 package failed to build:
 
-```
-pkgs.buildEnv warning: colliding subpath (ignored): `/nix/store/rgjy2wrp9dqqip7vpag4pg3xiqsqfkqm-pixelfed-0.12.5/vendor/nikic/php-parser/lib/PhpParser/BuilderHelpers.php' and `/nix/store/ym856h6x8zfsgxglbkcd47dxslziqzia-agorakit-1.11/vendor/nikic/php-parser/lib/PhpParser/BuilderHelpers.php'
-pkgs.buildEnv warning: colliding subpath (ignored): `/nix/store/rgjy2wrp9dqqip7vpag4pg3xiqsqfkqm-pixelfed-0.12.5/vendor/nikic/php-parser/lib/PhpParser/NodeVisitorAbstract.php' and `/nix/store/ym856h6x8zfsgxglbkcd47dxslziqzia-agorakit-1.11/vendor/nikic/php-parser/lib/PhpParser/NodeVisitorAbstract.php'
-pkgs.buildEnv warning: colliding subpath (ignored): `/nix/store/rgjy2wrp9dqqip7vpag4pg3xiqsqfkqm-pixelfed-0.12.5/vendor/nikic/php-parser/lib/PhpParser/NodeAbstract.php' and `/nix/store/ym856h6x8zfsgxglbkcd47dxslziqzia-agorakit-1.11/vendor/nikic/php-parser/lib/PhpParser/NodeAbstract.php'
-```
+Building with the sandbox enabled has been an issue for a while, but it should be fine since it's disabled on non-Linux platforms by default. This said, I'm not against removing libeufin support for darwin since no other Taler dependency is targeting it anyways.
