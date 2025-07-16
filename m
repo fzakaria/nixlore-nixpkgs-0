@@ -1,18 +1,14 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python3Packages.typer: 0.15.4 -> 0.16.0
-Date: Wed, 16 Jul 2025 04:35:31 +0000
-Message-ID: <425677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] e2fsprogs: fix static build
+Date: Wed, 16 Jul 2025 04:35:56 +0000
+Message-ID: <425678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425677
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425678
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Diff: https://github.com/fastapi/typer/compare/refs/tags/0.15.4...refs/tags/0.16.0
-
-Changelog: https://github.com/tiangolo/typer/releases/tag/0.16.0
 
 ## Things done
 
@@ -46,5 +42,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/425677
-base-commit: 2d8a1b84a1c41e9ab3932c2beb69f21b8678a45d
+GitHub: https://github.com/NixOS/nixpkgs/pull/425678
+base-commit: a3beea842d63eee116ed7caf6eb6aeb153a916ee
