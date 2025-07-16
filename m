@@ -1,40 +1,42 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] libde265: 1.0.15 -> 1.0.16
-Date: Wed, 16 Jul 2025 20:10:08 +0000
-Message-ID: <425898.patch.bf5143d4803b@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] rav1e: 0.8.0 -> 0.8.1
+Date: Wed, 16 Jul 2025 20:10:09 +0000
+Message-ID: <425898.patch.e2eae470a8ee@nixpkgs.nixlore.dev>
 In-Reply-To: <425898@nixpkgs.nixlore.dev>
 References: <425898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/bf5143d4803bea59f1c80ee80b3b72c4740fe4ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/e2eae470a8ee8fc6983f958dc337e686db75544c
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/strukturag/libde265/compare/v1.0.15...v1.0.16
+Changes: https://github.com/xiph/rav1e/releases/tag/v0.8.1
 ---
- pkgs/by-name/li/libde265/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ra/rav1e/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libde265/package.nix b/pkgs/by-name/li/libde265/package.nix
-index 286f8c37df2e..6749f8d7ccf2 100644
---- a/pkgs/by-name/li/libde265/package.nix
-+++ b/pkgs/by-name/li/libde265/package.nix
-@@ -15,14 +15,14 @@
- }:
+diff --git a/pkgs/by-name/ra/rav1e/package.nix b/pkgs/by-name/ra/rav1e/package.nix
+index 3b0b7c9fc061..cc233cde58f3 100644
+--- a/pkgs/by-name/ra/rav1e/package.nix
++++ b/pkgs/by-name/ra/rav1e/package.nix
+@@ -13,15 +13,15 @@
  
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.0.15";
-+  version = "1.0.16";
-   pname = "libde265";
+ rustPlatform.buildRustPackage rec {
+   pname = "rav1e";
+-  version = "0.8.0";
++  version = "0.8.1";
  
-   src = fetchFromGitHub {
-     owner = "strukturag";
-     repo = "libde265";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-guiLM4RNe5O0qpeCoQUbs1Z7j0wp8iK9za2+6NIB8yY=";
-+    hash = "sha256-4Y7tuVeDLoONU6/R/47QhGtzBiM9mtl4O++CN+KCUn4=";
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-hVeBrfZxqkxzUeuut0XgU4qph1z4gPzV/9mS7X9byto=";
++    hash = "sha256-GCfh2v3w5C8h4GuPKkTMUAhPspT1W0drrRpELCJWeTI=";
    };
  
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-EDXzpHrdaHd3FQEuVnkQzqsYAjShsGc4XLhDAfmVXK8=";
++  cargoHash = "sha256-KQsAEs608OyzwZtJRXw7Zwh5X+4yFJpacOMoij58vh0=";
+ 
    nativeBuildInputs = [
+     cargo-c
