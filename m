@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailwindcss-language-server: 0.14.24 -> 0.14.25
-Date: Wed, 16 Jul 2025 20:34:30 +0000
-Message-ID: <425856.merged.1752698070@nixpkgs.nixlore.dev>
-In-Reply-To: <425856@nixpkgs.nixlore.dev>
-References: <425856@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.aider-chat
+Date: Wed, 16 Jul 2025 20:36:52 +0000
+Message-ID: <425560.c3080465323@nixpkgs.nixlore.dev>
+In-Reply-To: <425560@nixpkgs.nixlore.dev>
+References: <425560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425560#issuecomment-3080465323
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2569d923cc8280f83996cb29a63e80a8eaec42c7.
+@dotlambda if the tests require the next work should we revert the PR to disable them ?
