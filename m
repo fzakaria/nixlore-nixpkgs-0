@@ -1,94 +1,65 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] dosfstools: fix build
-Date: Wed, 16 Jul 2025 20:10:16 +0000
-Message-ID: <425898.patch.94a5e9a6980e@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] libproxy: 0.5.9 -> 0.5.10
+Date: Wed, 16 Jul 2025 20:10:17 +0000
+Message-ID: <425898.patch.2a87e0c41583@nixpkgs.nixlore.dev>
 In-Reply-To: <425898@nixpkgs.nixlore.dev>
 References: <425898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/94a5e9a6980e6614b8ab1e3ef8eb9fb78cad6bee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/2a87e0c41583c4570913cc7e1ac50db7fba66e93
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/dosfstools/gettext-0.25.patch | 42 +++++++++++++++++++
- pkgs/by-name/do/dosfstools/package.nix        |  8 +---
- 2 files changed, 44 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/do/dosfstools/gettext-0.25.patch
+ pkgs/by-name/li/libproxy/hardcode-gsettings.patch | 6 +++---
+ pkgs/by-name/li/libproxy/package.nix              | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/do/dosfstools/gettext-0.25.patch b/pkgs/by-name/do/dosfstools/gettext-0.25.patch
-new file mode 100644
-index 000000000000..3b90d968ffa2
---- /dev/null
-+++ b/pkgs/by-name/do/dosfstools/gettext-0.25.patch
-@@ -0,0 +1,42 @@
-+From 893a84738606a8ac588ba1e9d4145cbbcbfff811 Mon Sep 17 00:00:00 2001
-+From: Alyssa Ross <hi@alyssa.is>
-+Date: Wed, 2 Jul 2025 12:03:53 +0200
-+Subject: [PATCH] Fix autoreconf with gettext 0.25
-+
-+This fixes the following error that appeared when running autoreconf
-+after updating to gettext 0.25:
-+
-+	configure.ac:76: error: possibly undefined macro: AM_ICONV
-+	      If this token and others are legitimate, please use m4_pattern_allow.
-+	      See the Autoconf documentation.
-+	autoreconf: error: /nix/store/dvpiwvz7an7icljfscdi76h11c03cma4-autoconf-2.72/bin/autoconf failed with exit status: 1
-+
-+The version of gettext given in AM_GNU_GETTEXT_VERSION() is picked
-+quite arbitrarily based on what's likely to be available in distros,
-+since gettext itself is not actually used here, just some supporting
-+stuff from it.
-+
-+Link: https://github.com/dosfstools/dosfstools/pull/218
-+---
-+ configure.ac | 3 +++
-+ 1 file changed, 3 insertions(+)
-+
-+diff --git a/configure.ac b/configure.ac
-+index efb8fb5..2cecab1 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -15,8 +15,11 @@
-+ # along with this program.  If not, see <http://www.gnu.org/licenses/>.
-+ 
-+ AC_INIT([dosfstools], [4.2])
-++AC_CONFIG_MACRO_DIRS([m4])
-+ AC_SUBST([RELEASE_DATE], [2021-01-31])
-+ AM_INIT_AUTOMAKE([1.11 foreign subdir-objects parallel-tests])
-++AM_GNU_GETTEXT_VERSION([0.20])
-++AM_GNU_GETTEXT([external])
-+ 
-+ AC_ARG_ENABLE([compat-symlinks],
-+ 	[AS_HELP_STRING([--enable-compat-symlinks],
-+-- 
-+2.49.0
-+
-diff --git a/pkgs/by-name/do/dosfstools/package.nix b/pkgs/by-name/do/dosfstools/package.nix
-index 9446485273d3..2ebf8b479b74 100644
---- a/pkgs/by-name/do/dosfstools/package.nix
-+++ b/pkgs/by-name/do/dosfstools/package.nix
-@@ -39,19 +39,15 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/dosfstools/dosfstools/commit/8da7bc93315cb0c32ad868f17808468b81fa76ec.patch";
-       sha256 = "sha256-Quegj5uYZgACgjSZef6cjrWQ64SToGQxbxyqCdl8C7o=";
-     })
-+    ./gettext-0.25.patch
-   ];
+diff --git a/pkgs/by-name/li/libproxy/hardcode-gsettings.patch b/pkgs/by-name/li/libproxy/hardcode-gsettings.patch
+index 6f4b3ec0e031..f3c8f3c61e8b 100644
+--- a/pkgs/by-name/li/libproxy/hardcode-gsettings.patch
++++ b/pkgs/by-name/li/libproxy/hardcode-gsettings.patch
+@@ -1,8 +1,8 @@
+ diff --git a/src/backend/plugins/config-gnome/config-gnome.c b/src/backend/plugins/config-gnome/config-gnome.c
+-index 52e812e..a1141c5 100644
++index 6d9bc65..7566c6d 100644
+ --- a/src/backend/plugins/config-gnome/config-gnome.c
+ +++ b/src/backend/plugins/config-gnome/config-gnome.c
+-@@ -83,11 +83,60 @@ px_config_gnome_init (PxConfigGnome *self)
++@@ -85,11 +85,60 @@ px_config_gnome_init (PxConfigGnome *self)
+    if (!self->available)
+      return;
+  
+@@ -69,7 +69,7 @@ index 52e812e..a1141c5 100644
+  
+  static void
+ diff --git a/tests/config-gnome-test.c b/tests/config-gnome-test.c
+-index 677a3e9..a28d277 100644
++index 315ef1b..1ede670 100644
+ --- a/tests/config-gnome-test.c
+ +++ b/tests/config-gnome-test.c
+ @@ -60,11 +60,60 @@ static void
+diff --git a/pkgs/by-name/li/libproxy/package.nix b/pkgs/by-name/li/libproxy/package.nix
+index 191a7d484d69..c7e21652f244 100644
+--- a/pkgs/by-name/li/libproxy/package.nix
++++ b/pkgs/by-name/li/libproxy/package.nix
+@@ -24,7 +24,7 @@
  
-   nativeBuildInputs = [
-     autoreconfHook
-+    gettext
-     pkg-config
-   ] ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libproxy";
+-  version = "0.5.9";
++  version = "0.5.10";
  
--  # configure.ac:75: error: required file './config.rpath' not found
--  # https://github.com/dosfstools/dosfstools/blob/master/autogen.sh
--  postPatch = ''
--    cp ${gettext}/share/gettext/config.rpath config.rpath
--  '';
--
-   configureFlags = [ "--enable-compat-symlinks" ];
+   outputs =
+     [
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libproxy";
+     repo = "libproxy";
+     rev = finalAttrs.version;
+-    hash = "sha256-Z70TjLk5zulyYMAK+uMDhpsdvLa6m25pY8jahUA6ASE=";
++    hash = "sha256-40GcyH4Oe9xQh9kXe8HohigtCGmIgqFmSV6/j9yolV4=";
+   };
  
-   nativeCheckInputs = [ xxd ];
+   patches =
