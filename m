@@ -1,96 +1,91 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/34] stripJavaArchivesHook: move to by-name
-Date: Wed, 16 Jul 2025 20:24:27 +0000
-Message-ID: <425903.patch.6ac185f7bbdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/34] updateAutotoolsGnuConfigScriptsHook: move to by-name
+Date: Wed, 16 Jul 2025 20:24:28 +0000
+Message-ID: <425903.patch.d9331a641312@nixpkgs.nixlore.dev>
 In-Reply-To: <425903@nixpkgs.nixlore.dev>
 References: <425903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/6ac185f7bbdd1537a758b86303f82331550e519e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/d9331a641312b3b0c3e1df519c0481c8ed14e357
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-hooks/strip-java-archives.sh           | 16 ----------------
- .../by-name/st/stripJavaArchivesHook/package.nix |  6 ++++++
- .../stripJavaArchivesHook/strip-java-archives.sh | 16 ++++++++++++++++
- pkgs/top-level/all-packages.nix                  |  5 -----
- 4 files changed, 22 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/build-support/setup-hooks/strip-java-archives.sh
- create mode 100644 pkgs/by-name/st/stripJavaArchivesHook/package.nix
- create mode 100644 pkgs/by-name/st/stripJavaArchivesHook/strip-java-archives.sh
+ .../update-autotools-gnu-config-scripts.sh           | 12 ------------
+ .../updateAutotoolsGnuConfigScriptsHook/package.nix  |  7 +++++++
+ .../update-autotools-gnu-config-scripts.sh           | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix                      |  7 -------
+ 4 files changed, 19 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/build-support/setup-hooks/update-autotools-gnu-config-scripts.sh
+ create mode 100644 pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/package.nix
+ create mode 100644 pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/update-autotools-gnu-config-scripts.sh
 
-diff --git a/pkgs/build-support/setup-hooks/strip-java-archives.sh b/pkgs/build-support/setup-hooks/strip-java-archives.sh
+diff --git a/pkgs/build-support/setup-hooks/update-autotools-gnu-config-scripts.sh b/pkgs/build-support/setup-hooks/update-autotools-gnu-config-scripts.sh
 deleted file mode 100644
-index 22322468f76d..000000000000
---- a/pkgs/build-support/setup-hooks/strip-java-archives.sh
+index 0c5e1a81c7af..000000000000
+--- a/pkgs/build-support/setup-hooks/update-autotools-gnu-config-scripts.sh
 +++ /dev/null
-@@ -1,16 +0,0 @@
--# This setup hook makes the fixup phase to repack all java archives in a
--# deterministic fashion. The most important change being done is the resetting
--# of the modification times of the archive entries
+@@ -1,12 +0,0 @@
+-appendToVar preConfigurePhases updateAutotoolsGnuConfigScriptsPhase
 -
--fixupOutputHooks+=('stripJavaArchivesIn $prefix')
+-updateAutotoolsGnuConfigScriptsPhase() {
+-    if [ -n "${dontUpdateAutotoolsGnuConfigScripts-}" ]; then return; fi
 -
--stripJavaArchivesIn() {
--    local dir="$1"
--    echo "stripping java archives in $dir"
--    find $dir -type f -regextype posix-egrep -regex ".*\.(jar|war|hpi|apk)$" -print0 |
--    while IFS= read -rd '' f; do
--        echo "stripping java archive $f"
--        strip-nondeterminism --type jar "$f"
+-    for script in config.sub config.guess; do
+-        for f in $(find . -type f -name "$script"); do
+-            echo "Updating Autotools / GNU config script to a newer upstream version: $f"
+-            cp -f "@gnu_config@/$script" "$f"
+-        done
 -    done
 -}
--
-diff --git a/pkgs/by-name/st/stripJavaArchivesHook/package.nix b/pkgs/by-name/st/stripJavaArchivesHook/package.nix
+diff --git a/pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/package.nix b/pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/package.nix
 new file mode 100644
-index 000000000000..96db7d00f9f5
+index 000000000000..647242f99f99
 --- /dev/null
-+++ b/pkgs/by-name/st/stripJavaArchivesHook/package.nix
-@@ -0,0 +1,6 @@
-+{ makeSetupHook, strip-nondeterminism }:
-+
++++ b/pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/package.nix
+@@ -0,0 +1,7 @@
++{ makeSetupHook, gnu-config }:
 +makeSetupHook {
-+  name = "strip-java-archives-hook";
-+  propagatedBuildInputs = [ strip-nondeterminism ];
-+} ./strip-java-archives.sh
-diff --git a/pkgs/by-name/st/stripJavaArchivesHook/strip-java-archives.sh b/pkgs/by-name/st/stripJavaArchivesHook/strip-java-archives.sh
++  name = "update-autotools-gnu-config-scripts-hook";
++  substitutions = {
++    gnu_config = gnu-config;
++  };
++} ./update-autotools-gnu-config-scripts.sh
+diff --git a/pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/update-autotools-gnu-config-scripts.sh b/pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/update-autotools-gnu-config-scripts.sh
 new file mode 100644
-index 000000000000..22322468f76d
+index 000000000000..0c5e1a81c7af
 --- /dev/null
-+++ b/pkgs/by-name/st/stripJavaArchivesHook/strip-java-archives.sh
-@@ -0,0 +1,16 @@
-+# This setup hook makes the fixup phase to repack all java archives in a
-+# deterministic fashion. The most important change being done is the resetting
-+# of the modification times of the archive entries
++++ b/pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/update-autotools-gnu-config-scripts.sh
+@@ -0,0 +1,12 @@
++appendToVar preConfigurePhases updateAutotoolsGnuConfigScriptsPhase
 +
-+fixupOutputHooks+=('stripJavaArchivesIn $prefix')
++updateAutotoolsGnuConfigScriptsPhase() {
++    if [ -n "${dontUpdateAutotoolsGnuConfigScripts-}" ]; then return; fi
 +
-+stripJavaArchivesIn() {
-+    local dir="$1"
-+    echo "stripping java archives in $dir"
-+    find $dir -type f -regextype posix-egrep -regex ".*\.(jar|war|hpi|apk)$" -print0 |
-+    while IFS= read -rd '' f; do
-+        echo "stripping java archive $f"
-+        strip-nondeterminism --type jar "$f"
++    for script in config.sub config.guess; do
++        for f in $(find . -type f -name "$script"); do
++            echo "Updating Autotools / GNU config script to a newer upstream version: $f"
++            cp -f "@gnu_config@/$script" "$f"
++        done
 +    done
 +}
-+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a6386b892362..76e109759eb1 100644
+index 76e109759eb1..9a37afb1332f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -220,11 +220,6 @@ with pkgs;
+@@ -267,13 +267,6 @@ with pkgs;
+   # ValueError: ZIP does not support timestamps before 1980
+   ensureNewerSourcesForZipFilesHook = ensureNewerSourcesHook { year = "1980"; };
  
-   appimageupdate-qt = appimageupdate.override { withQtUI = true; };
- 
--  stripJavaArchivesHook = makeSetupHook {
--    name = "strip-java-archives-hook";
--    propagatedBuildInputs = [ strip-nondeterminism ];
--  } ../build-support/setup-hooks/strip-java-archives.sh;
+-  updateAutotoolsGnuConfigScriptsHook = makeSetupHook {
+-    name = "update-autotools-gnu-config-scripts-hook";
+-    substitutions = {
+-      gnu_config = gnu-config;
+-    };
+-  } ../build-support/setup-hooks/update-autotools-gnu-config-scripts.sh;
 -
-   ensureNewerSourcesHook =
-     { year }:
-     makeSetupHook
+   gogUnpackHook = makeSetupHook {
+     name = "gog-unpack-hook";
+     propagatedBuildInputs = [
