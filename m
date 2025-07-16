@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python313Packages.asyauth: 0.0.21 -> 0.0.22
-Date: Wed, 16 Jul 2025 21:22:54 +0000
-Message-ID: <425922.patch.70ce112e3fc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python313Packages.aiosmb: 0.4.11 -> 0.4.13
+Date: Wed, 16 Jul 2025 21:22:55 +0000
+Message-ID: <425922.patch.5e1be95daf99@nixpkgs.nixlore.dev>
 In-Reply-To: <425922@nixpkgs.nixlore.dev>
 References: <425922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425922/commits/70ce112e3fc1b55209200279e20f031ecbc7d1f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425922/commits/5e1be95daf99c318019120d3db4e0e84b9efea69
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/skelsec/asyauth/releases/tag/0.0.22
+Changelog: https://github.com/skelsec/aiosmb/releases/tag/0.4.13
 ---
- pkgs/development/python-modules/asyauth/default.nix | 4 ++--
+ pkgs/development/python-modules/aiosmb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyauth/default.nix b/pkgs/development/python-modules/asyauth/default.nix
-index 56b1ad8712bc..4ae2a5b9ea4d 100644
---- a/pkgs/development/python-modules/asyauth/default.nix
-+++ b/pkgs/development/python-modules/asyauth/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/aiosmb/default.nix b/pkgs/development/python-modules/aiosmb/default.nix
+index 22b41376c464..ad439d3b420c 100644
+--- a/pkgs/development/python-modules/aiosmb/default.nix
++++ b/pkgs/development/python-modules/aiosmb/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-   pname = "asyauth";
--  version = "0.0.21";
-+  version = "0.0.22";
+   pname = "aiosmb";
+-  version = "0.4.11";
++  version = "0.4.13";
    pyproject = true;
  
    disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-NMwQxfhij/LiW1EW3JjvxcpFUy8WPM0/kUej4C3YEOs=";
-+    hash = "sha256-+qaDQDLTzkS/ZgYCv8gpc8DeRoBqdodis+uTEoF1nws=";
+-    hash = "sha256-bWb1HtI1T3byBmE+rA1j83z9ntRL6figZZTUECRCc9c=";
++    hash = "sha256-ytnzpUnshwKczXgqNPL0vouBMSgY52zONOrwraUVnk8=";
    };
  
    build-system = [ setuptools ];
