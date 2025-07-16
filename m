@@ -1,67 +1,84 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.mcpadapt: 0.1.10 -> 0.1.12
-Date: Wed, 16 Jul 2025 21:30:39 +0000
-Message-ID: <425924.patch.95c433aee910@nixpkgs.nixlore.dev>
-In-Reply-To: <425924@nixpkgs.nixlore.dev>
-References: <425924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python313Packages.aiosmb: 0.4.11 -> 0.4.13
+Date: Wed, 16 Jul 2025 21:35:44 +0000
+Message-ID: <425922.c3081056250@nixpkgs.nixlore.dev>
+In-Reply-To: <425922@nixpkgs.nixlore.dev>
+References: <425922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425924/commits/95c433aee910ee626770f2d5fb1f042d12b2d136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425922#issuecomment-3081056250
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/grll/mcpadapt/compare/refs/tags/v0.1.10...refs/tags/v0.1.12
+## `nixpkgs-review` result
 
-Changelog: https://github.com/grll/mcpadapt/releases/tag/v0.1.12
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425922`
+Commit: `5e1be95daf99c318019120d3db4e0e84b9efea69`
+
 ---
- pkgs/development/python-modules/mcpadapt/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/mcpadapt/default.nix b/pkgs/development/python-modules/mcpadapt/default.nix
-index 83fc4979cd11..08c8832a6c76 100644
---- a/pkgs/development/python-modules/mcpadapt/default.nix
-+++ b/pkgs/development/python-modules/mcpadapt/default.nix
-@@ -12,18 +12,20 @@
-   pytestCheckHook,
-   python-dotenv,
-   smolagents,
-+  soundfile,
-+  torchaudio,
- }:
- 
- buildPythonPackage rec {
-   pname = "mcpadapt";
--  version = "0.1.10";
-+  version = "0.1.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "grll";
-     repo = "mcpadapt";
-     tag = "v${version}";
--    hash = "sha256-605e28p1rlJ5teCLxL/Lh8p5zV7cPuSzZWwfkE1gM5I=";
-+    hash = "sha256-mU/zcNEHmPfSMEMgjj4u0iwmXBH2cJzGEANPxyiR1l0=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -35,12 +37,18 @@ buildPythonPackage rec {
-   ];
- 
-   optional-dependencies = {
-+    audio = [
-+      torchaudio
-+      soundfile
-+    ];
-+    # crewai = [ crewai ];
-     langchain = [
-       langchain
-       # langchain-anthropic
-       langgraph
-     ];
-     llamaindex = [ llama-index ];
-+    smolagents = [ smolagents ];
-   };
- 
-   pythonImportsCheck = [ "mcpadapt" ];
+  :white_check_mark: 58 packages built:
+
+- autobloody
+- autobloody.dist
+- knowsmore
+- knowsmore.dist
+- netexec
+- netexec.dist
+- python312Packages.aardwolf
+- python312Packages.aardwolf.dist
+- python312Packages.aiosmb
+- python312Packages.aiosmb.dist
+- python312Packages.asyauth
+- python312Packages.asyauth-bad
+- python312Packages.asyauth-bad.dist
+- python312Packages.asyauth.dist
+- python312Packages.asysocks
+- python312Packages.asysocks.dist
+- python312Packages.bloodyad
+- python312Packages.bloodyad.dist
+- python312Packages.lsassy
+- python312Packages.lsassy.dist
+- python312Packages.minikerberos
+- python312Packages.minikerberos-bad
+- python312Packages.minikerberos-bad.dist
+- python312Packages.minikerberos.dist
+- python312Packages.msldap
+- python312Packages.msldap-bad
+- python312Packages.msldap-bad.dist
+- python312Packages.msldap.dist
+- python312Packages.pypykatz
+- python312Packages.pypykatz.dist
+- python312Packages.winsspi
+- python312Packages.winsspi.dist
+- python313Packages.aardwolf
+- python313Packages.aardwolf.dist
+- python313Packages.aiosmb
+- python313Packages.aiosmb.dist
+- python313Packages.asyauth
+- python313Packages.asyauth-bad
+- python313Packages.asyauth-bad.dist
+- python313Packages.asyauth.dist
+- python313Packages.asysocks
+- python313Packages.asysocks.dist
+- python313Packages.bloodyad
+- python313Packages.bloodyad.dist
+- python313Packages.lsassy
+- python313Packages.lsassy.dist
+- python313Packages.minikerberos
+- python313Packages.minikerberos-bad
+- python313Packages.minikerberos-bad.dist
+- python313Packages.minikerberos.dist
+- python313Packages.msldap
+- python313Packages.msldap-bad
+- python313Packages.msldap-bad.dist
+- python313Packages.msldap.dist
+- python313Packages.pypykatz
+- python313Packages.pypykatz.dist
+- python313Packages.winsspi
+- python313Packages.winsspi.dist
