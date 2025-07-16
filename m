@@ -1,31 +1,41 @@
-From: "Emily" <vcs@emily.moe>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] makeDarwinBundle: fix `lib.generators.toPlist` calls for deprecation
-Date: Wed, 16 Jul 2025 22:24:44 +0000
-Message-ID: <425943.patch.47774411ccb6@nixpkgs.nixlore.dev>
-In-Reply-To: <425943@nixpkgs.nixlore.dev>
-References: <425943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.4.0 -> 0.7.0
+Date: Wed, 16 Jul 2025 22:33:48 +0000
+Message-ID: <425917.c3081514002@nixpkgs.nixlore.dev>
+In-Reply-To: <425917@nixpkgs.nixlore.dev>
+References: <425917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425943/commits/47774411ccb69b5ec7620228063bd221fe0ded19
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425917#issuecomment-3081514002
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/make-darwin-bundle/write-darwin-bundle.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/make-darwin-bundle/write-darwin-bundle.nix b/pkgs/build-support/make-darwin-bundle/write-darwin-bundle.nix
-index 9cf7ab277406..9da8304b7311 100644
---- a/pkgs/build-support/make-darwin-bundle/write-darwin-bundle.nix
-+++ b/pkgs/build-support/make-darwin-bundle/write-darwin-bundle.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  pListText = lib.generators.toPlist { } {
-+  pListText = lib.generators.toPlist { escape = true; } {
-     CFBundleDevelopmentRegion = "English";
-     CFBundleExecutable = "$name";
-     CFBundleIconFile = "$icon";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425917`
+Commit: `254c81f7b143b923274abdf73fb5d0c846e3a69e`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codex
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codex
