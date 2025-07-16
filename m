@@ -1,41 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonup-rs: 0.9.0 -> 0.9.1
-Date: Wed, 16 Jul 2025 08:58:44 +0000
-Message-ID: <425725.patch.d5cec82db7c1@nixpkgs.nixlore.dev>
-In-Reply-To: <425725@nixpkgs.nixlore.dev>
-References: <425725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] postgresqlPackages.hypopg: 1.4.1 -> 1.4.2
+Date: Wed, 16 Jul 2025 08:59:43 +0000
+Message-ID: <425726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425725/commits/d5cec82db7c1bd2625627ca7958fd7f30b2589da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425726
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protonup-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #423810.
 
-diff --git a/pkgs/by-name/pr/protonup-rs/package.nix b/pkgs/by-name/pr/protonup-rs/package.nix
-index 571e8058092a..a9ee44773429 100644
---- a/pkgs/by-name/pr/protonup-rs/package.nix
-+++ b/pkgs/by-name/pr/protonup-rs/package.nix
-@@ -6,15 +6,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "protonup-rs";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-OVdoXe83lH6wjYb36tT4P3sG1w6NdWhRYC0L3v8USs4=";
-+    hash = "sha256-zUsb+ZJmKUizBVwE4Uf/YnIukRn0AEQa7UeXdIIWYt8=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-qESp4z3HRe414Ro04NuiVNy0j/zJUmII4Gbacs3Bc48=";
-+  cargoHash = "sha256-baa3VtGUnVFMwlPdKSa4jXecSlKogRHjKMfcGbqUFM0=";
- 
-   checkFlags = [
-     # Requires internet access
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425726
+base-commit: 6d1ffa787d28ec351b40810d743ad5e08c8f3206
