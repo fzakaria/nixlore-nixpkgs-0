@@ -1,73 +1,84 @@
 From: "George Huebner" <george@feyor.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.cint: init at 1.0.0
-Date: Wed, 16 Jul 2025 23:06:45 +0000
-Message-ID: <425946.patch.525fa50d1096@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] polyfile: init at 0.5.5
+Date: Wed, 16 Jul 2025 23:06:46 +0000
+Message-ID: <425946.patch.dc4f0aaa7a41@nixpkgs.nixlore.dev>
 In-Reply-To: <425946@nixpkgs.nixlore.dev>
 References: <425946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425946/commits/525fa50d10961cc9226395ec02ee94c63fac8c23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425946/commits/dc4f0aaa7a41d067f261c1f07a3c73f24aa7ff54
 X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cint/default.nix           | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/cint/default.nix
+ pkgs/by-name/po/polyfile/package.nix | 59 ++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/po/polyfile/package.nix
 
-diff --git a/pkgs/development/python-modules/cint/default.nix b/pkgs/development/python-modules/cint/default.nix
+diff --git a/pkgs/by-name/po/polyfile/package.nix b/pkgs/by-name/po/polyfile/package.nix
 new file mode 100644
-index 000000000000..e4ccc306ce77
+index 000000000000..1cea8252d137
 --- /dev/null
-+++ b/pkgs/development/python-modules/cint/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/by-name/po/polyfile/package.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  setuptools-scm,
-+  wheel,
-+  pytestCheckHook,
++  python3Packages,
++  fetchFromGitHub,
++  git,
++  nix-update-script,
 +}:
-+buildPythonPackage rec {
-+  pname = "cint";
-+  version = "1.0.0";
-+  pyproject = true;
++python3Packages.buildPythonApplication rec {
++  pname = "polyfile";
++  version = "0.5.5";
++  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-ZvAm0oxG756pY1vlyzQlBsahr4DRHLHIgaiJjKQp/JE=";
++  src = fetchFromGitHub {
++    owner = "trailofbits";
++    repo = pname;
++    tag = "v${version}";
++    hash = "sha256-o/hKgfdUWAgLByMk4/2DgEBTvUhidjIhyeyQuJR3YBo=";
++    fetchSubmodules = true;
 +  };
 +
-+  build-system = [
++  nativeBuildInputs = [ git ];
++
++  dependencies = with python3Packages; [
++    abnf
++    chardet
++    cint
++    fickling
++    graphviz
++    intervaltree
++    jinja2
++    kaitaistruct
++    networkx
++    pdfminer-six
++    pillow
++    pyyaml
 +    setuptools
-+    setuptools-scm
-+    wheel
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  build-system = with python3Packages; [ setuptools ];
 +
-+  meta = {
-+    description = "C-like underflow/overflow and automatic type conversion semantics for ctypes.c_* types";
-+    homepage = "https://github.com/disconnect3d/cint";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ feyorsh ];
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++    distutils
++  ];
++
++  disabledTestPaths = [
++    "tests/test_corkami.py" # requires network
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "A utility to recursively map the structure of a file.";
++    homepage = "https://github.com/trailofbits/polyfile";
++    license = licenses.asl20;
++    mainProgram = "polyfile";
++    maintainers = with maintainers; [ feyorsh ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57da4cc27fa1..4cb44e2c0012 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2506,6 +2506,8 @@ self: super: with self; {
- 
-   cinemagoer = callPackage ../development/python-modules/cinemagoer { };
- 
-+  cint = callPackage ../development/python-modules/cint { };
-+
-   circuit-webhook = callPackage ../development/python-modules/circuit-webhook { };
- 
-   circuitbreaker = callPackage ../development/python-modules/circuitbreaker { };
