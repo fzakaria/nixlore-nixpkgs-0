@@ -1,38 +1,38 @@
 From: "polyfloyd" <floyd@polyfloyd.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] swaynotificationcenter: 0.12.0 -> 0.12.1
-Date: Wed, 16 Jul 2025 20:04:01 +0000
-Message-ID: <425896.patch.bc0bb4eaa07f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] swaynotificationcenter: Set up automatic updates
+Date: Wed, 16 Jul 2025 20:04:02 +0000
+Message-ID: <425896.patch.d639b2928f57@nixpkgs.nixlore.dev>
 In-Reply-To: <425896@nixpkgs.nixlore.dev>
 References: <425896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425896/commits/bc0bb4eaa07fab4383015b53a88b1f08a681da4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425896/commits/d639b2928f57449ea14252e1bf6966a81f6dd6ce
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/swaynotificationcenter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sw/swaynotificationcenter/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/sw/swaynotificationcenter/package.nix b/pkgs/by-name/sw/swaynotificationcenter/package.nix
-index 1248027bfcef..8249d4868787 100644
+index 8249d4868787..91a6438efb69 100644
 --- a/pkgs/by-name/sw/swaynotificationcenter/package.nix
 +++ b/pkgs/by-name/sw/swaynotificationcenter/package.nix
-@@ -35,13 +35,13 @@
+@@ -31,6 +31,7 @@
+   xvfb-run,
+   sassc,
+   pantheon,
++  nix-update-script,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "SwayNotificationCenter";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "ErikReider";
-     repo = "SwayNotificationCenter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F7fccUaQUSHHqXO0lvnW1H3Af2YTQwQ17rNFhprgFz4=";
-+    hash = "sha256-4DDlQRHG90ee4Tu9y0lkY6hZxhPFyJmacbWJMErfFlk=";
+@@ -93,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+     package = finalAttrs.finalPackage;
+     command = "${xvfb-run}/bin/xvfb-run swaync --version";
    };
++  passthru.updateScript = nix-update-script { };
  
-   # build pkg-config is required to locate the native `scdoc` input
+   meta = {
+     description = "Simple notification daemon with a GUI built for Sway";
