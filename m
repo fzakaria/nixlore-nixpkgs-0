@@ -1,36 +1,50 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
-Date: Wed, 16 Jul 2025 18:23:08 +0000
-Message-ID: <425831.c3079773781@nixpkgs.nixlore.dev>
-In-Reply-To: <425831@nixpkgs.nixlore.dev>
-References: <425831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krita: 5.2.10 -> 5.2.11
+Date: Wed, 16 Jul 2025 18:23:21 +0000
+Message-ID: <425865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#issuecomment-3079773781
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425865
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm aware of the template limitation - that wasn't how I imagined it. I can make a mockup if people are interested.
+release note: https://krita.org/en/posts/2025/krita-5.2.11-released/
 
-Absolutely, but as you say, this might be better off in a separate issue as it's not related to this PR.
+This is a bug fix release for Krita 5.2.10 which released 2 weeks ago
 
-> Anyways, that wasn't really the point of my comment. I feel like none of this work has been synchronized. You essentially blocked my PR, which aimed to make a small change to improve the status quo. I don't think we have to block an incremental change in favor of what's essentially a complete rewrite.
+## Things done
 
-To be clear, I did **not** block your PR. When I block a PR, I use "request changes" for the review type, which I did not do. I left my opinion on the PR, not more.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-(note that you *did* "request changes" here, which is the most blocking thing you can do)
+---
 
-> This PR also makes controversial changes that SHOULD be discussed in-depth. I don't feel that my review comments were "out of scope", when each comment was addressing a direct part of the template. It comes across as a little dismissive.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Yeah, I didn't explain this ~well~at all. I strongly believe that almost all changes in this PR are pretty much non-controversial. My intent is to back out any changes that become controversial and either let them go or put them in a separate PR - to advance this PR quickly enough for others to actually work with this as a base.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-That means that anything that is controversial is out of scope for me. Anything that is not "shorten the template, while keeping the basic message and items intact" is out of scope for me. Here, not elsewhere.
-
-> I'd like to discuss this further on an issue, or on Matrix. I think this work needs to be collaborative to get out the door.
-
-I'm not sure what "this" refers to:
-- The template in general? I'm not sure about that. We have multiple different proposal how to make changes to it, but they are mostly orthogonal or maybe building on each other, but not contradicting (in principle).
-- About the changes in this PR? No, the PR is exactly the right place to discuss these.
-- About your idea of "selecting the kind of PR"? That should certainly be discussed elsewhere, because it's not really related to this PR. Issue would be great.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425865
+base-commit: 265550a16842b79f976270ece6ba12fab2d0116f
