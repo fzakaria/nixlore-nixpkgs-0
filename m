@@ -1,113 +1,127 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python313Packages.certifi: 2025.4.26 -> 2025.6.15 (#420216)
-Date: Wed, 16 Jul 2025 20:10:50 +0000
-Message-ID: <425898.patch.8acf8df82d19@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] nodejs: split destCPU into stdenv.$platform.node
+Date: Wed, 16 Jul 2025 20:10:51 +0000
+Message-ID: <425898.patch.b3daf8c3a5d9@nixpkgs.nixlore.dev>
 In-Reply-To: <425898@nixpkgs.nixlore.dev>
 References: <425898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/8acf8df82d19adfffbf77df4e17b07b9eb04ad44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/b3daf8c3a5d916b5ee2c94cfefe57ab7ddfe750b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* python312Packages.certifi: 2025.4.26 -> 2025.6.15
-
-* python312Packages.certifi: upstream minimum
-
-* Update pkgs/development/python-modules/certifi/default.nix
-
----------
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+this architecture mapping is used broadly in the node ecosystem.
+an assortment of tools and hooks, like buildNpmPackage or
+pnpm.configHook, will benefit from reusing these values. placing them in
+stdenv makes sense because (1) several of these tools don't currently
+depend on nodejs, and may even be available where nodejs is not and (2)
+`stdenv.{build,host,target}Platform` seems to be less error-prone than
+`pkgs*.nodejs.{os,arch}` -- especially for setup hooks where the offsets
+are shifted.
 ---
- .../python-modules/certifi/default.nix        |  8 ++--
- .../python-modules/certifi/env.patch          | 40 ++-----------------
- 2 files changed, 7 insertions(+), 41 deletions(-)
+ lib/systems/default.nix                | 45 ++++++++++++++++++++++++++
+ pkgs/development/web/nodejs/nodejs.nix | 26 +--------------
+ 2 files changed, 46 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
-index 415e9292d3c5..7d4704c7917a 100644
---- a/pkgs/development/python-modules/certifi/default.nix
-+++ b/pkgs/development/python-modules/certifi/default.nix
-@@ -10,16 +10,16 @@
- 
- buildPythonPackage rec {
-   pname = "certifi";
--  version = "2025.04.26";
-+  version = "2025.06.15";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
--    owner = pname;
-+    owner = "certifi";
-     repo = "python-certifi";
-     rev = version;
--    hash = "sha256-OJ/XzywazpG0QpGTjTcLv1tDSqVdVP7xvp/tnyPPZzQ=";
-+    hash = "sha256-ah2a+Qspll3jZ8M7CRL7zhTIt2kuRIiWeI6vTgwb3vs=";
-   };
- 
-   patches = [
-diff --git a/pkgs/development/python-modules/certifi/env.patch b/pkgs/development/python-modules/certifi/env.patch
-index 97a48b46e05f..332087802b1a 100644
---- a/pkgs/development/python-modules/certifi/env.patch
-+++ b/pkgs/development/python-modules/certifi/env.patch
-@@ -1,5 +1,5 @@
- diff --git a/certifi/core.py b/certifi/core.py
--index 91f538b..1110ce0 100644
-+index 1c9661c..7039be3 100644
- --- a/certifi/core.py
- +++ b/certifi/core.py
- @@ -4,6 +4,7 @@ certifi.py
-@@ -41,8 +41,8 @@ index 91f538b..1110ce0 100644
- +            return open(_CACERT_PATH, encoding="utf-8").read()
-          return files("certifi").joinpath("cacert.pem").read_text(encoding="ascii")
-  
-- elif sys.version_info >= (3, 7):
--@@ -51,7 +63,7 @@ elif sys.version_info >= (3, 7):
-+ else:
-+@@ -51,7 +63,7 @@ else:
-      from importlib.resources import path as get_path, read_text
-  
-      _CACERT_CTX = None
-@@ -51,37 +51,3 @@ index 91f538b..1110ce0 100644
-  
-      def where() -> str:
-          # This is slightly terrible, but we want to delay extracting the
--@@ -80,7 +92,9 @@ elif sys.version_info >= (3, 7):
--         return _CACERT_PATH
-- 
--     def contents() -> str:
---        return read_text("certifi", "cacert.pem", encoding="ascii")
--+        if _CACERT_PATH is not None:
--+            return open(_CACERT_PATH, encoding="utf-8").read()
--+        return read_text("certifi", "cacert.pem", encoding="utf-8")
-- 
-- else:
--     import os
--@@ -90,6 +104,8 @@ else:
--     Package = Union[types.ModuleType, str]
--     Resource = Union[str, "os.PathLike"]
-- 
--+    _CACERT_PATH = get_cacert_path_from_environ()
--+
--     # This fallback will work for Python versions prior to 3.7 that lack the
--     # importlib.resources module but relies on the existing `where` function
--     # so won't address issues with environments like PyOxidizer that don't set
--@@ -108,7 +124,13 @@ else:
--     def where() -> str:
--         f = os.path.dirname(__file__)
-- 
--+        if _CACERT_PATH is not None:
--+            return _CACERT_PATH
--+
--         return os.path.join(f, "cacert.pem")
-- 
--     def contents() -> str:
--+        if _CACERT_PATH is not None:
--+            with open(_CACERT_PATH, encoding="utf-8") as data:
--+                return data.read()
--         return read_text("certifi", "cacert.pem", encoding="ascii")
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 6f5be39d29ac..2de5b6a858be 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -562,6 +562,51 @@ let
+             # See https://go.dev/wiki/GoArm
+             GOARM = toString (lib.intersectLists [ (final.parsed.cpu.version or "") ] [ "5" "6" "7" ]);
+           };
++
++          node = {
++            # See these locations for a list of known architectures/platforms:
++            # - https://nodejs.org/api/os.html#osarch
++            # - https://nodejs.org/api/os.html#osplatform
++            arch =
++              if final.isAarch then
++                "arm" + lib.optionalString final.is64bit "64"
++              else if final.isMips32 then
++                "mips" + lib.optionalString final.isLittleEndian "el"
++              else if final.isMips64 && final.isLittleEndian then
++                "mips64el"
++              else if final.isPower then
++                "ppc" + lib.optionalString final.is64bit "64"
++              else if final.isx86_64 then
++                "x64"
++              else if final.isx86_32 then
++                "ia32"
++              else if final.isS390x then
++                "s390x"
++              else if final.isRiscV64 then
++                "riscv64"
++              else if final.isLoongArch64 then
++                "loong64"
++              else
++                null;
++
++            platform =
++              if final.isAndroid then
++                "android"
++              else if final.isDarwin then
++                "darwin"
++              else if final.isFreeBSD then
++                "freebsd"
++              else if final.isLinux then
++                "linux"
++              else if final.isOpenBSD then
++                "openbsd"
++              else if final.isSunOS then
++                "sunos"
++              else if final.isWindows then
++                "win32"
++              else
++                null;
++          };
+         };
+     in
+     assert final.useAndroidPrebuilt -> final.isAndroid;
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 873a333e5f38..4c552a30fc31 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -70,30 +70,6 @@ let
+       "freebsd"
+     else
+       throw "unsupported os ${platform.uname.system}";
+-  destCPU =
+-    let
+-      platform = stdenv.hostPlatform;
+-    in
+-    if platform.isAarch then
+-      "arm" + lib.optionalString platform.is64bit "64"
+-    else if platform.isMips32 then
+-      "mips" + lib.optionalString platform.isLittleEndian "le"
+-    else if platform.isMips64 && platform.isLittleEndian then
+-      "mips64el"
+-    else if platform.isPower then
+-      "ppc" + lib.optionalString platform.is64bit "64"
+-    else if platform.isx86_64 then
+-      "x64"
+-    else if platform.isx86_32 then
+-      "ia32"
+-    else if platform.isS390x then
+-      "s390x"
+-    else if platform.isRiscV64 then
+-      "riscv64"
+-    else if platform.isLoongArch64 then
+-      "loong64"
+-    else
+-      throw "unsupported cpu ${platform.uname.processor}";
+   destARMFPU =
+     let
+       platform = stdenv.hostPlatform;
+@@ -258,7 +234,7 @@ let
+           # --cross-compiling flag enables use of CC_host et. al
+           (if canExecute || canEmulate then "--no-cross-compiling" else "--cross-compiling")
+           "--dest-os=${destOS}"
+-          "--dest-cpu=${destCPU}"
++          "--dest-cpu=${stdenv.hostPlatform.node.arch}"
+         ]
+         ++ lib.optionals (destARMFPU != null) [ "--with-arm-fpu=${destARMFPU}" ]
+         ++ lib.optionals (destARMFloatABI != null) [ "--with-arm-float-abi=${destARMFloatABI}" ]
