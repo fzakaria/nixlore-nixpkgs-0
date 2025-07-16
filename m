@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-runner: 6.3.1 -> 6.4.0
-Date: Wed, 16 Jul 2025 22:48:30 +0000
-Message-ID: <425944.patch.5f7a50dedda3@nixpkgs.nixlore.dev>
-In-Reply-To: <425944@nixpkgs.nixlore.dev>
-References: <425944@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualisation/qemu-vm: virtualisation.tpm does not exist
+Date: Wed, 16 Jul 2025 22:49:42 +0000
+Message-ID: <425910.c3081607835@nixpkgs.nixlore.dev>
+In-Reply-To: <425910@nixpkgs.nixlore.dev>
+References: <425910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425944/commits/5f7a50dedda3e6ab67ead57ce1122d14f2815469
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425910#issuecomment-3081607835
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c462c7cb4afc57e05482f658ce28383cd7a675e)
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index 8591abe8621c..6648a723b7e5 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -17,17 +17,17 @@ let
- in
- buildGoModule rec {
-   pname = "forgejo-runner";
--  version = "6.3.1";
-+  version = "6.4.0";
- 
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-eR7WsdnA9guEf/BXymWuJTy+4TTBUq9YxeFVKgvvAD8=";
-+    hash = "sha256-fEsT82h33XIBXyvcIYNsieQiV45jLnxLpFP5ji9pNlg=";
-   };
- 
--  vendorHash = "sha256-ZlXx0B2IdyeqPzQchmUI0peOZShUi0m9BMBQ1Xj2ftQ=";
-+  vendorHash = "sha256-KV8KYOjy3WO+yfVWEFwKZVAesmx4tFk/k/sTLDKk9lo=";
- 
-   ldflags = [
-     "-s"
+I know it's confusing, but there are many virt options that won't exist on the host (basically anything in `nixos/modules/virtualisation/qemu-vm.nix`). So you shouldn't use them on the host.
