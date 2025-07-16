@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.42.1 -> 0.42.2
-Date: Wed, 16 Jul 2025 16:04:39 +0000
-Message-ID: <425713.merged.1752681879@nixpkgs.nixlore.dev>
-In-Reply-To: <425713@nixpkgs.nixlore.dev>
-References: <425713@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.aider-chat
+Date: Wed, 16 Jul 2025 16:04:53 +0000
+Message-ID: <425560.c3079285158@nixpkgs.nixlore.dev>
+In-Reply-To: <425560@nixpkgs.nixlore.dev>
+References: <425560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425713
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425560#issuecomment-3079285158
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b29b51a8f3f06c1a23b674742e3759371a156912.
+EDIT: https://github.com/Aider-AI/aider/issues/4354
+
+The question is whether this codepath is only failing in tests (due to the network resource not being available) or is it being called from user-facing code without proper checking?
