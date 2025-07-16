@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/38] balena-cli: 22.1.1 -> 22.1.2
-Date: Wed, 16 Jul 2025 21:41:15 +0000
-Message-ID: <425926.patch.fff1654707aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/38] awscli2: 2.27.49 -> 2.27.50
+Date: Wed, 16 Jul 2025 21:41:16 +0000
+Message-ID: <425926.patch.780511f79b9a@nixpkgs.nixlore.dev>
 In-Reply-To: <425926@nixpkgs.nixlore.dev>
 References: <425926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425926/commits/fff1654707aa6ede731b94306a80bfc2461ec101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425926/commits/780511f79b9af53c8915e19f0c362dc83755b1ff
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/balena-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/aw/awscli2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ba/balena-cli/package.nix b/pkgs/by-name/ba/balena-cli/package.nix
-index 97415391a338..a5fa301abcf0 100644
---- a/pkgs/by-name/ba/balena-cli/package.nix
-+++ b/pkgs/by-name/ba/balena-cli/package.nix
-@@ -22,16 +22,16 @@ let
+diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
+index 18473f29f191..dcf23d26e92d 100644
+--- a/pkgs/by-name/aw/awscli2/package.nix
++++ b/pkgs/by-name/aw/awscli2/package.nix
+@@ -65,14 +65,14 @@ let
  in
- buildNpmPackage' rec {
-   pname = "balena-cli";
--  version = "22.1.1";
-+  version = "22.1.2";
+ py.pkgs.buildPythonApplication rec {
+   pname = "awscli2";
+-  version = "2.27.49"; # N.B: if you change this, check if overrides are still up-to-date
++  version = "2.27.50"; # N.B: if you change this, check if overrides are still up-to-date
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "balena-io";
-     repo = "balena-cli";
-     rev = "v${version}";
--    hash = "sha256-KEYzYIrcJdpicu4L09UVAU25fC8bWbIYJOuSpCHU3K4=";
-+    hash = "sha256-akrZca9bRKqEVgmTKS0n1XliVhDq2eeH1Bo5ubjpYnc=";
+     owner = "aws";
+     repo = "aws-cli";
+     tag = version;
+-    hash = "sha256-fg4UMAsylJJ0Xy8s84Qr7OdiFrzMIP9RsAH+pYDThrU=";
++    hash = "sha256-ITiZ144YFhwuRcfhulLF0jxpp1OgznEE8frx4Yn4V+A=";
    };
  
--  npmDepsHash = "sha256-jErFmkOQ3ySdLLXDh0Xl2tcWlfxnL2oob+x7QDuLJ8w=";
-+  npmDepsHash = "sha256-Xq5pp1NNOXyCXnq1mNDaxktbjSzz3T0vOYsYZ7drUNQ=";
- 
    postPatch = ''
-     ln -s npm-shrinkwrap.json package-lock.json
