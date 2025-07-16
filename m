@@ -1,34 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] psqlodbc: 17.00.0002 -> 17.00.0006
-Date: Wed, 16 Jul 2025 20:10:39 +0000
-Message-ID: <425898.patch.505b444fb6e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] Merge: sqlite, sqlite-analyzer: 3.50.1 -> 3.50.2 (#420837)
+Date: Wed, 16 Jul 2025 20:10:40 +0000
+Message-ID: <425898.patch.2d01f41e0240@nixpkgs.nixlore.dev>
 In-Reply-To: <425898@nixpkgs.nixlore.dev>
 References: <425898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/505b444fb6e991bc379065a2d2ffe9d263352895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/2d01f41e02400e149b995d751376baeb7361ee29
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/postgresql-interfaces/psqlodbc/compare/REL-17_00_0002...REL-17_00_0006
----
- pkgs/by-name/ps/psqlodbc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ps/psqlodbc/package.nix b/pkgs/by-name/ps/psqlodbc/package.nix
-index 9f86aabed1d4..65c15460903c 100644
---- a/pkgs/by-name/ps/psqlodbc/package.nix
-+++ b/pkgs/by-name/ps/psqlodbc/package.nix
-@@ -21,8 +21,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "postgresql-interfaces";
-     repo = "psqlodbc";
--    tag = "REL-17_00_0002";
--    hash = "sha256-zCjoX+Ew8sS5TWkFSgoqUN5ukEF38kq+MdfgCQQGv9w=";
-+    tag = "REL-17_00_0006";
-+    hash = "sha256-iu1PWkfOyWtMmy7/8W+acu8v+e8nUPkCIHtVNZ8HzRg=";
-   };
- 
-   buildInputs =
+[nixlore: commit 2d01f41e02400e149b995d751376baeb7361ee29 is a merge and has no patch of its own.]
