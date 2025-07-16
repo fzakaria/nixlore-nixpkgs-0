@@ -1,36 +1,38 @@
 From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ryujinx: remove
-Date: Wed, 16 Jul 2025 23:51:14 +0000
-Message-ID: <425950.patch.f348887f83b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ryubing: remove
+Date: Wed, 16 Jul 2025 23:51:15 +0000
+Message-ID: <425950.patch.38e28f6ddb9a@nixpkgs.nixlore.dev>
 In-Reply-To: <425950@nixpkgs.nixlore.dev>
 References: <425950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425950/commits/f348887f83b14b35dae80ed4d8807782f5b4a280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425950/commits/38e28f6ddb9aedfec943677e82f5677a8ffaf231
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ry/ryujinx/deps.json   | 1007 ---------------------------
- pkgs/by-name/ry/ryujinx/package.nix |  129 ----
+ pkgs/by-name/ry/ryubing/deps.json   | 1217 ---------------------------
+ pkgs/by-name/ry/ryubing/package.nix |  154 ----
+ pkgs/by-name/ry/ryubing/updater.sh  |   37 -
  pkgs/top-level/aliases.nix          |    1 +
- 3 files changed, 1 insertion(+), 1136 deletions(-)
- delete mode 100644 pkgs/by-name/ry/ryujinx/deps.json
- delete mode 100644 pkgs/by-name/ry/ryujinx/package.nix
+ 4 files changed, 1 insertion(+), 1408 deletions(-)
+ delete mode 100644 pkgs/by-name/ry/ryubing/deps.json
+ delete mode 100644 pkgs/by-name/ry/ryubing/package.nix
+ delete mode 100755 pkgs/by-name/ry/ryubing/updater.sh
 
-diff --git a/pkgs/by-name/ry/ryujinx/deps.json b/pkgs/by-name/ry/ryujinx/deps.json
+diff --git a/pkgs/by-name/ry/ryubing/deps.json b/pkgs/by-name/ry/ryubing/deps.json
 deleted file mode 100644
-index 9f4427172843..000000000000
---- a/pkgs/by-name/ry/ryujinx/deps.json
+index a98df2485f7a..000000000000
+--- a/pkgs/by-name/ry/ryubing/deps.json
 +++ /dev/null
-@@ -1,1007 +0,0 @@
+@@ -1,1217 +0,0 @@
 -[
 -  {
 -    "pname": "Avalonia",
--    "version": "11.0.10",
--    "hash": "sha256-FuGl5admJ9AeRNrg/faGfqx8pwxGxdkmbnth9Jxhelc="
+-    "version": "11.0.13",
+-    "hash": "sha256-D0KHUUC3FxhOxeVowzVHRtRYfoV1G8Xk55LMF4Rw8w4="
 -  },
 -  {
 -    "pname": "Avalonia.Angle.Windows.Natives",
@@ -44,8 +46,8 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "Avalonia.Controls.ColorPicker",
--    "version": "11.0.10",
--    "hash": "sha256-G0ooIjNRW5YHKvQ6qPxe5gaE3HPwGfiCQUo34PSxXGg="
+-    "version": "11.0.13",
+-    "hash": "sha256-FMZb1CAWdI/+aDeLFJfgQbbxTK2BYYY+qc4A3s1wIIk="
 -  },
 -  {
 -    "pname": "Avalonia.Controls.ColorPicker",
@@ -54,8 +56,8 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "Avalonia.Controls.DataGrid",
--    "version": "11.0.10",
--    "hash": "sha256-0v4evkV0jbLffwfQG/QO/RQbHXlCBmFv8A2pBZjS5Y0="
+-    "version": "11.0.13",
+-    "hash": "sha256-Mi6Z55KbQuU7RSiWkMjFzktZxuyuQyXnDw5B1ZS0bHc="
 -  },
 -  {
 -    "pname": "Avalonia.Controls.ItemsRepeater",
@@ -64,38 +66,33 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "Avalonia.Desktop",
--    "version": "11.0.10",
--    "hash": "sha256-fIty7TfiTC+OX9gCH4tA8Fs9dF4+G7Mhs9XnZadUR2g="
+-    "version": "11.0.13",
+-    "hash": "sha256-s3wC2g4wvrH7N2nsYSJL+TeF1u8K+EvKuqwP4IeKFaY="
 -  },
 -  {
 -    "pname": "Avalonia.Diagnostics",
--    "version": "11.0.10",
--    "hash": "sha256-itnN+LIZ2S+1CjD0ZS/woKtpgWbC/srMYzbYfX3a8LA="
+-    "version": "11.0.13",
+-    "hash": "sha256-JkUNex22YFPIezXZ8NxESXuWcVaQWnrqc7AqMW4vdoE="
 -  },
 -  {
 -    "pname": "Avalonia.FreeDesktop",
--    "version": "11.0.10",
--    "hash": "sha256-uVNOOVTQIqQ2pDgSsz5saI7+fMvps40vJlMp1/XdyaE="
+-    "version": "11.0.13",
+-    "hash": "sha256-MqUKd2AXfgneqVZGtSukWHx0qkaXAKKEclagB0h4gHY="
 -  },
 -  {
 -    "pname": "Avalonia.Markup.Xaml.Loader",
--    "version": "11.0.10",
--    "hash": "sha256-Xv6L8U34QEiH6r3SQWLwuVFk9N9REmCUHa9hEbv2m24="
+-    "version": "11.0.13",
+-    "hash": "sha256-PCPFXGY7GmryYjo2CfIiR56ZiXVblf6LOp2ffBjm+Ug="
 -  },
 -  {
 -    "pname": "Avalonia.Native",
--    "version": "11.0.10",
--    "hash": "sha256-P9j01FDXDpixo8wBVH3XK0Am6UBhG52HDrzt1ZqD8Ro="
+-    "version": "11.0.13",
+-    "hash": "sha256-RSVkyeOb79CjvmWwhRErOl5iH/nOikq0gYpcTGWyS+8="
 -  },
 -  {
 -    "pname": "Avalonia.Remote.Protocol",
--    "version": "11.0.10",
--    "hash": "sha256-qtvlczTg2yUZWyyqXkkboB8lK9aYv+STbfDvSKb55Vw="
--  },
--  {
--    "pname": "Avalonia.Remote.Protocol",
--    "version": "11.0.4",
--    "hash": "sha256-13qXDjlWElmwQ0sb00+ny9gOgKuDOHKvALuQB6EZxCQ="
+-    "version": "11.0.13",
+-    "hash": "sha256-mCIK3OjPRzaZYdSGjkO/EBKUa79nJo2HUBzlux5dqEc="
 -  },
 -  {
 -    "pname": "Avalonia.Skia",
@@ -104,8 +101,8 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "Avalonia.Skia",
--    "version": "11.0.10",
--    "hash": "sha256-1SU17j43Fiw4LbEEgqx10zE/iIVPfb8G1JVbfD2RhXA="
+-    "version": "11.0.13",
+-    "hash": "sha256-ar7m2gWTgkrHFKjBhdtbo6rFrrQdS2HUVB/9w7KgDkI="
 -  },
 -  {
 -    "pname": "Avalonia.Skia",
@@ -114,28 +111,28 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "Avalonia.Svg",
--    "version": "11.0.0.18",
--    "hash": "sha256-U4bafxxxFE0tKmKVxguxH+doFrTHlM6DjFP8wz6Xm9U="
+-    "version": "11.0.0.19",
+-    "hash": "sha256-1zLVEXhzv+LHBXPcSUt7DCvRXMRQALm2Hj781jPGdc0="
 -  },
 -  {
 -    "pname": "Avalonia.Svg.Skia",
--    "version": "11.0.0.18",
--    "hash": "sha256-M4AQkL42efqOSck4Lf7C1naIRjEPMlnxi3OVC8zLJaQ="
+-    "version": "11.0.0.19",
+-    "hash": "sha256-5e6xtJnn14ZDkiHsulG4Y3yH/aXPy1yNZMQXcb38EM0="
 -  },
 -  {
 -    "pname": "Avalonia.Themes.Simple",
--    "version": "11.0.10",
--    "hash": "sha256-54fc2g1yvM7pPRaF062lSjXaQDe2i61xQRM8m81vWm8="
+-    "version": "11.0.13",
+-    "hash": "sha256-rTCC/nvzyl1PDm1MtIFne6uplHvjacQW+Sva68A9aOs="
 -  },
 -  {
 -    "pname": "Avalonia.Win32",
--    "version": "11.0.10",
--    "hash": "sha256-+o228ElrBJBxBkZKGbo3x8/52wKpnAk/x6Yon5pyA74="
+-    "version": "11.0.13",
+-    "hash": "sha256-QMTh5cx1AxS93HoaRAOSAj/B4hwLFjHlR6NzoXNLaMU="
 -  },
 -  {
 -    "pname": "Avalonia.X11",
--    "version": "11.0.10",
--    "hash": "sha256-/CRivMxpcbW1FnIuwZbF2ucdcbn4TCyjKzLXgdGtCfQ="
+-    "version": "11.0.13",
+-    "hash": "sha256-OaqFH+F0VIFoCstISNuS4d5p97QCCQ+OZs6QJx0UH+o="
 -  },
 -  {
 -    "pname": "CommandLineParser",
@@ -143,9 +140,19 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-ApU9y1yX60daSjPk3KYDBeJ7XZByKW8hse9NRZGcjeo="
 -  },
 -  {
+-    "pname": "CommunityToolkit.Mvvm",
+-    "version": "8.4.0",
+-    "hash": "sha256-a0D550q+ffreU9Z+kQPdzJYPNaj1UjgyPofLzUg02ZI="
+-  },
+-  {
 -    "pname": "Concentus",
--    "version": "2.2.0",
--    "hash": "sha256-7wbB76WoTd2CISIODGhmEiPIrydI0dqDMZGf4gdkogM="
+-    "version": "2.2.2",
+-    "hash": "sha256-9If4kL72V1evHOz0IONX8ASIy/rAtAm6RhzLzu+BSB8="
+-  },
+-  {
+-    "pname": "csFastFloat",
+-    "version": "4.1.5",
+-    "hash": "sha256-dEbMPu/EmsRodI20P15F38QInil0IPcKE03akYp8tBY="
 -  },
 -  {
 -    "pname": "DiscordRichPresence",
@@ -173,14 +180,9 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-680VgvYbZbztPQosO17r5y8vxg/Y/4Vmr5K3iLIJKMo="
 -  },
 -  {
--    "pname": "GtkSharp.Dependencies",
--    "version": "1.1.1",
--    "hash": "sha256-/IpSj5JnUTREfQsdA3XW+eqNhqApTds65DQoNpjl3jk="
--  },
--  {
--    "pname": "HarfBuzzSharp",
--    "version": "2.8.2.3",
--    "hash": "sha256-4tbdgUabPjlkBm3aUFeocj4Fdslmms2olDFpzOLyqoQ="
+-    "pname": "Gommon",
+-    "version": "2.7.1.1",
+-    "hash": "sha256-2AnVtyEbg5A+K/LDjgOpKw/CNRDkAhjVa38L5LYYyrw="
 -  },
 -  {
 -    "pname": "HarfBuzzSharp",
@@ -188,9 +190,9 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-LlPQO/NYgIMWicvLOtWsQzCp512QpIImYDP9/n2rDOc="
 -  },
 -  {
--    "pname": "HarfBuzzSharp.NativeAssets.Linux",
--    "version": "2.8.2.3",
--    "hash": "sha256-3xwVfNfKTkuLdnT+e3bfG9tNTdEmar7ByzY+NTlUKLg="
+-    "pname": "HarfBuzzSharp",
+-    "version": "7.3.0.2",
+-    "hash": "sha256-ibgoqzT1NV7Qo5e7X2W6Vt7989TKrkd2M2pu+lhSDg8="
 -  },
 -  {
 -    "pname": "HarfBuzzSharp.NativeAssets.Linux",
@@ -199,18 +201,13 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "HarfBuzzSharp.NativeAssets.macOS",
--    "version": "2.8.2.3",
--    "hash": "sha256-ZohUEaovj/sRB4rjuJIOq6S9eim3m+qMlpHIebNDTRQ="
--  },
--  {
--    "pname": "HarfBuzzSharp.NativeAssets.macOS",
 -    "version": "7.3.0",
 -    "hash": "sha256-6oFcdKb17UX5wyAUeCCKXGvzkf0w3MNdZOVMvs54tqw="
 -  },
 -  {
--    "pname": "HarfBuzzSharp.NativeAssets.WebAssembly",
--    "version": "2.8.2.3",
--    "hash": "sha256-ZsiBGpXfODHUHPgU/50k9QR/j6Klo7rsB0SUt8zYcBA="
+-    "pname": "HarfBuzzSharp.NativeAssets.macOS",
+-    "version": "7.3.0.2",
+-    "hash": "sha256-dmEqR9MmpCwK8AuscfC7xUlnKIY7+Nvi06V0u5Jff08="
 -  },
 -  {
 -    "pname": "HarfBuzzSharp.NativeAssets.WebAssembly",
@@ -219,18 +216,268 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "HarfBuzzSharp.NativeAssets.Win32",
--    "version": "2.8.2.3",
--    "hash": "sha256-5GSzM5IUoOwK+zJg0d74WlT3n1VZly8pKlyjiqVocCI="
--  },
--  {
--    "pname": "HarfBuzzSharp.NativeAssets.Win32",
 -    "version": "7.3.0",
 -    "hash": "sha256-WnB7l73hneU9Kpbm8S9zEYbZHjFre24vWz0vl8+v28M="
 -  },
 -  {
--    "pname": "LibHac",
--    "version": "0.19.0",
--    "hash": "sha256-FDEmeGHbX/aCFjFbFk8QwO2rTfFizt9UKb+KFDt23hk="
+-    "pname": "HarfBuzzSharp.NativeAssets.Win32",
+-    "version": "7.3.0.2",
+-    "hash": "sha256-x4iM3NHs9VyweG57xA74yd4uLuXly147ooe0mvNQ8zo="
+-  },
+-  {
+-    "pname": "Humanizer",
+-    "version": "2.14.1",
+-    "hash": "sha256-1wGwf5KAmDeiH0Dz8KcTdZw+UMkiNsjKOIOt/VJnnqE="
+-  },
+-  {
+-    "pname": "Humanizer.Core",
+-    "version": "2.14.1",
+-    "hash": "sha256-EXvojddPu+9JKgOG9NSQgUTfWq1RpOYw7adxDPKDJ6o="
+-  },
+-  {
+-    "pname": "Humanizer.Core.af",
+-    "version": "2.14.1",
+-    "hash": "sha256-8CCgI7OweSa53cZWZBXQ8a7VVt/NPP16zHVBZvzU9KQ="
+-  },
+-  {
+-    "pname": "Humanizer.Core.ar",
+-    "version": "2.14.1",
+-    "hash": "sha256-JRoP+brQgYBZI8OccH/jaM1Z482ZWBiqU2XL3KsIPw8="
+-  },
+-  {
+-    "pname": "Humanizer.Core.az",
+-    "version": "2.14.1",
+-    "hash": "sha256-ubwkbes9zrrisuXTcT4ZgOAiFsUieC6OLd4pgzxsE40="
+-  },
+-  {
+-    "pname": "Humanizer.Core.bg",
+-    "version": "2.14.1",
+-    "hash": "sha256-Xv6DP1xxxGVUfP44TZasWpxgQ/DkriljvmIMtHf+nGk="
+-  },
+-  {
+-    "pname": "Humanizer.Core.bn-BD",
+-    "version": "2.14.1",
+-    "hash": "sha256-6JpReIc3fkExvJIXzk6fUw56wJ78aTEg1dWQ6o+dQow="
+-  },
+-  {
+-    "pname": "Humanizer.Core.cs",
+-    "version": "2.14.1",
+-    "hash": "sha256-MGL86KxSbz0PkDo9+NRj6h1fDjPZXlxAtYNf0Zreg/4="
+-  },
+-  {
+-    "pname": "Humanizer.Core.da",
+-    "version": "2.14.1",
+-    "hash": "sha256-Gpw8kJbgz0KQS2mGY5tmrHqpgUO4abD7dSKIy//ONYM="
+-  },
+-  {
+-    "pname": "Humanizer.Core.de",
+-    "version": "2.14.1",
+-    "hash": "sha256-Eswv8aEQoxI9MZr2CvWtBUn5X9JRZTWQjRzHJkGj80g="
+-  },
+-  {
+-    "pname": "Humanizer.Core.el",
+-    "version": "2.14.1",
+-    "hash": "sha256-wCK2Uy/AV6FxPUSUM0NMbV14pAP+ss25AaVAHMQIeJA="
+-  },
+-  {
+-    "pname": "Humanizer.Core.es",
+-    "version": "2.14.1",
+-    "hash": "sha256-iEHiQXKwg0ABDxh//HSrzwaVOlilQBFI96+GYzzTMwQ="
+-  },
+-  {
+-    "pname": "Humanizer.Core.fa",
+-    "version": "2.14.1",
+-    "hash": "sha256-2Js7k3nvwJvxAjq3yoLn7PUY2S8+vXfgESwU4SbvjaA="
+-  },
+-  {
+-    "pname": "Humanizer.Core.fi-FI",
+-    "version": "2.14.1",
+-    "hash": "sha256-jOWo43r3dhiBsV9cCoDfqK/YqWj5LejZsnfkG6mlkpA="
+-  },
+-  {
+-    "pname": "Humanizer.Core.fr",
+-    "version": "2.14.1",
+-    "hash": "sha256-WCbA+f4B3g/ml7KrkHkzpU2Fj38HtWc/ujoVY5F3lk4="
+-  },
+-  {
+-    "pname": "Humanizer.Core.fr-BE",
+-    "version": "2.14.1",
+-    "hash": "sha256-GydVmoEy+lwEQ1nM39QXSRhYNchqM47p7qhUEimN4Cw="
+-  },
+-  {
+-    "pname": "Humanizer.Core.he",
+-    "version": "2.14.1",
+-    "hash": "sha256-MMf3qjJ+yzxjMxOR7wMWf+eErxWLqpsdWKFhjNCOsyM="
+-  },
+-  {
+-    "pname": "Humanizer.Core.hr",
+-    "version": "2.14.1",
+-    "hash": "sha256-kBv2I9ns6L6D4XfXfyZS1VM6+YwF4yUkCmCA5zqvsok="
+-  },
+-  {
+-    "pname": "Humanizer.Core.hu",
+-    "version": "2.14.1",
+-    "hash": "sha256-vRje+kxqOsl1JCXAE0yDKvauUumzuEhNcnhNsdIdgVM="
+-  },
+-  {
+-    "pname": "Humanizer.Core.hy",
+-    "version": "2.14.1",
+-    "hash": "sha256-UL7PsK4msT5c96lk70/bVAxN63B71l8VOFtvuJQH9a0="
+-  },
+-  {
+-    "pname": "Humanizer.Core.id",
+-    "version": "2.14.1",
+-    "hash": "sha256-nIl64gCuZh4D527qI2hfQRvzt1mTJUCDGMIZwpS3C/A="
+-  },
+-  {
+-    "pname": "Humanizer.Core.is",
+-    "version": "2.14.1",
+-    "hash": "sha256-38vUQ1aVtlhK15kP9ZlDO0Nl0DcOA5iHx6F2SPN1gYM="
+-  },
+-  {
+-    "pname": "Humanizer.Core.it",
+-    "version": "2.14.1",
+-    "hash": "sha256-4ne0VRNi9OAj3bGCQgCy1BNYKMizoHykJ/lchmCsWdc="
+-  },
+-  {
+-    "pname": "Humanizer.Core.ja",
+-    "version": "2.14.1",
+-    "hash": "sha256-oAilMM8J6LumV6qv3gSIBNTm7u2L4vV38cQXtME3PhM="
+-  },
+-  {
+-    "pname": "Humanizer.Core.ko-KR",
+-    "version": "2.14.1",
+-    "hash": "sha256-b70HQl2IWVPATtaYGDyJ+Z6ioPtrM53vXzfTCHYgxpQ="
+-  },
+-  {
+-    "pname": "Humanizer.Core.ku",
+-    "version": "2.14.1",
+-    "hash": "sha256-8LiEH7MaapMtkHFMj7Y3pG+g0QYuIa5gD3VR9nYQn+k="
+-  },
+-  {
+-    "pname": "Humanizer.Core.lv",
+-    "version": "2.14.1",
+-    "hash": "sha256-zyCsE5cD++u5shNIqCQUd+66FkUWOl+NfFrs2JduCaQ="
+-  },
+-  {
+-    "pname": "Humanizer.Core.ms-MY",
+-    "version": "2.14.1",
+-    "hash": "sha256-pSdZLUi9oWo78nBh2DJunPhDR7THdZSZP0msCVbPsrY="
+-  },
+-  {
+-    "pname": "Humanizer.Core.mt",
+-    "version": "2.14.1",
+-    "hash": "sha256-mkX2reEvNpx9w6gtZw+6bkrnj3Di1qgVDMr9q0IeKCw="
+-  },
+-  {
+-    "pname": "Humanizer.Core.nb",
+-    "version": "2.14.1",
+-    "hash": "sha256-QvYJHqjO/SrelWYgtm8Sc7axs7J8wbJE+GbTgVw5LYs="
+-  },
+-  {
+-    "pname": "Humanizer.Core.nb-NO",
+-    "version": "2.14.1",
+-    "hash": "sha256-YW8y2XkmHjwqf2fztNB3rsn3+CgslF1TclITwp0fA9g="
+-  },
+-  {
+-    "pname": "Humanizer.Core.nl",
+-    "version": "2.14.1",
+-    "hash": "sha256-bQM7aXNQMBY+65NfMVQz/xYz9Ad2JC+ryXoB4lcYgmA="
+-  },
+-  {
+-    "pname": "Humanizer.Core.pl",
+-    "version": "2.14.1",
+-    "hash": "sha256-IrPxHI4uQvBeMM9/8PaNueKwVkbN+1zFQlNWRjNfXEA="
+-  },
+-  {
+-    "pname": "Humanizer.Core.pt",
+-    "version": "2.14.1",
+-    "hash": "sha256-XrlC15HNJFmDwLpHIUHb3Bec9A79msQCRB9Dvz8w4l0="
+-  },
+-  {
+-    "pname": "Humanizer.Core.ro",
+-    "version": "2.14.1",
+-    "hash": "sha256-llXtfq4Tr5V2Q4dVD7J0IKITtpiWrFs50DAtJhcSuRI="
+-  },
+-  {
+-    "pname": "Humanizer.Core.ru",
+-    "version": "2.14.1",
+-    "hash": "sha256-lD0dB3mkbFfGExwVWZk6fv24MyQQ8Cdv5OrleuZeChg="
+-  },
+-  {
+-    "pname": "Humanizer.Core.sk",
+-    "version": "2.14.1",
+-    "hash": "sha256-EmyE+wssZwY6tAuEiFXGn5/yzVMZe7QEuTjOcByOXaA="
+-  },
+-  {
+-    "pname": "Humanizer.Core.sl",
+-    "version": "2.14.1",
+-    "hash": "sha256-sWWxh7KZ8Y3Ps6GbBOHbU2GMsNZfkM+BOnUChf3fz4s="
+-  },
+-  {
+-    "pname": "Humanizer.Core.sr",
+-    "version": "2.14.1",
+-    "hash": "sha256-/bA3LULRFn5WYmCscr5R5vaFRjeHC0xjNiF7PXEJ8r0="
+-  },
+-  {
+-    "pname": "Humanizer.Core.sr-Latn",
+-    "version": "2.14.1",
+-    "hash": "sha256-43+o6oj0UNRJKiFoh57MGPSzlsWAq0eRtzlCrewDmVM="
+-  },
+-  {
+-    "pname": "Humanizer.Core.sv",
+-    "version": "2.14.1",
+-    "hash": "sha256-9lXrHveKDs1y/W3Qxd+MVcohhKEU7zNPx21GBVPp/rA="
+-  },
+-  {
+-    "pname": "Humanizer.Core.th-TH",
+-    "version": "2.14.1",
+-    "hash": "sha256-ldCsXINSvL2xom0SCtVQy+qX1IN5//EUoyIOwXiJ3k8="
+-  },
+-  {
+-    "pname": "Humanizer.Core.tr",
+-    "version": "2.14.1",
+-    "hash": "sha256-VZnO1vMXiR7egKEKJ6lBsj7eNgxhFzakFWsYYRW4u2U="
+-  },
+-  {
+-    "pname": "Humanizer.Core.uk",
+-    "version": "2.14.1",
+-    "hash": "sha256-rdvleUrKbj3c06A0O2MkgAZLtXLro9SPB1YqAGE1Vyg="
+-  },
+-  {
+-    "pname": "Humanizer.Core.uz-Cyrl-UZ",
+-    "version": "2.14.1",
+-    "hash": "sha256-Qso1Iz9MTLs63x4F00kK31TZAN4AoFaFsuVzM+1z38k="
+-  },
+-  {
+-    "pname": "Humanizer.Core.uz-Latn-UZ",
+-    "version": "2.14.1",
+-    "hash": "sha256-sVnkZTuEaHfMJIAZmSCqsspnKkYxK9eVBQZnAAqHNW4="
+-  },
+-  {
+-    "pname": "Humanizer.Core.vi",
+-    "version": "2.14.1",
+-    "hash": "sha256-5wDt72+HdNN3mt/iJkxV9LaH13Jc1qr1vB4Lz8ahIPs="
+-  },
+-  {
+-    "pname": "Humanizer.Core.zh-CN",
+-    "version": "2.14.1",
+-    "hash": "sha256-Z3qfFWyovcVT4Hqy51lgW2xGwyfI//Yfv90E0Liy1sw="
+-  },
+-  {
+-    "pname": "Humanizer.Core.zh-Hans",
+-    "version": "2.14.1",
+-    "hash": "sha256-BTGkMEkQYJKRp858EU7hwNOdsHRT+w6vAMa6H8JIyX4="
+-  },
+-  {
+-    "pname": "Humanizer.Core.zh-Hant",
+-    "version": "2.14.1",
+-    "hash": "sha256-N3D1z5aoGwAZ6+ZxrWMtXgacvQcgDG+aLrQQI9uysmM="
+-  },
+-  {
+-    "pname": "JetBrains.Annotations",
+-    "version": "2023.2.0",
+-    "hash": "sha256-Um10fSmO+21I7f+lbzzVq5e8GBijJ9amTvOlt362p1s="
 -  },
 -  {
 -    "pname": "MicroCom.CodeGenerator.MSBuild",
@@ -309,23 +556,23 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "Microsoft.IdentityModel.Abstractions",
--    "version": "8.0.1",
--    "hash": "sha256-zPWUKTCfGm4MWcYPU037NzezsFE1g8tEijjQkw5iooI="
+-    "version": "8.3.0",
+-    "hash": "sha256-LSZ91DbPswCWibHNSGWC3Jh3KQwAthVaU3r7XQJyutM="
 -  },
 -  {
 -    "pname": "Microsoft.IdentityModel.JsonWebTokens",
--    "version": "8.0.1",
--    "hash": "sha256-Xv9MUnjb66U3xeR9drOcSX5n2DjOCIJZPMNSKjWHo9Y="
+-    "version": "8.3.0",
+-    "hash": "sha256-Hiiv10LSOMIt7KsQSsteJV4DFkLebHMYmoISn/pl2F8="
 -  },
 -  {
 -    "pname": "Microsoft.IdentityModel.Logging",
--    "version": "8.0.1",
--    "hash": "sha256-FfwrH/2eLT521Kqw+RBIoVfzlTNyYMqlWP3z+T6Wy2Y="
+-    "version": "8.3.0",
+-    "hash": "sha256-0P14ilpV+9yp+nqZWI/ilkTnRas4pic8NjNVcYxuXWs="
 -  },
 -  {
 -    "pname": "Microsoft.IdentityModel.Tokens",
--    "version": "8.0.1",
--    "hash": "sha256-beVbbVQy874HlXkTKarPTT5/r7XR1NGHA/50ywWp7YA="
+-    "version": "8.3.0",
+-    "hash": "sha256-+TzBeZH2Tgs0EMoU5QuCdOD/5V8xM7MHClX578AUIxw="
 -  },
 -  {
 -    "pname": "Microsoft.IO.RecyclableMemoryStream",
@@ -408,6 +655,11 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-nDPiYdTFulqozEJrujr8/cqjG7m15Vkd/Frqem0Jr/w="
 -  },
 -  {
+-    "pname": "Open.NAT.Core",
+-    "version": "2.1.0.5",
+-    "hash": "sha256-LqG5L2APr11142fsZPQ3clk3tJfAYBMXi1rP0EM9zDg="
+-  },
+-  {
 -    "pname": "OpenTK.Audio.OpenAL",
 -    "version": "4.8.2",
 -    "hash": "sha256-i5KRiTYTNMB4Y5Qd5xewaYrb9sBbnXMDu2QXbM3RCeU="
@@ -438,9 +690,19 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-a1MGtU+27pBNns55g8mOsxXpZxfEr6M62zLkIkkJTIY="
 -  },
 -  {
--    "pname": "runtime.any.System.Collections",
--    "version": "4.3.0",
--    "hash": "sha256-4PGZqyWhZ6/HCTF2KddDsbmTTjxs2oW79YfkberDZS8="
+-    "pname": "Projektanker.Icons.Avalonia",
+-    "version": "9.4.0",
+-    "hash": "sha256-SVzkayPUk/7WXQW2Wn3ri4ia92WvJoXTrPmcT8C+J8U="
+-  },
+-  {
+-    "pname": "Projektanker.Icons.Avalonia.FontAwesome",
+-    "version": "9.4.0",
+-    "hash": "sha256-NscqtIdfn4vWrZbPeJuBq+w6ysAIOLXm3FI8TYUJv4M="
+-  },
+-  {
+-    "pname": "Projektanker.Icons.Avalonia.MaterialDesign",
+-    "version": "9.4.0",
+-    "hash": "sha256-OTXZAbTsIWjJ7CduyuW57RoExC0eHYIwk9yq3TEGEXE="
 -  },
 -  {
 -    "pname": "runtime.any.System.Globalization",
@@ -458,11 +720,6 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-ns6f++lSA+bi1xXgmW1JkWFb2NaMD+w+YNTfMvyAiQk="
 -  },
 -  {
--    "pname": "runtime.any.System.Reflection.Extensions",
--    "version": "4.3.0",
--    "hash": "sha256-Y2AnhOcJwJVYv7Rp6Jz6ma0fpITFqJW+8rsw106K2X8="
--  },
--  {
 -    "pname": "runtime.any.System.Reflection.Primitives",
 -    "version": "4.3.0",
 -    "hash": "sha256-LkPXtiDQM3BcdYkAm5uSNOiz3uF4J45qpxn5aBiqNXQ="
@@ -476,16 +733,6 @@ index 9f4427172843..000000000000
 -    "pname": "runtime.any.System.Runtime",
 -    "version": "4.3.0",
 -    "hash": "sha256-qwhNXBaJ1DtDkuRacgHwnZmOZ1u9q7N8j0cWOLYOELM="
--  },
--  {
--    "pname": "runtime.any.System.Runtime.Handles",
--    "version": "4.3.0",
--    "hash": "sha256-PQRACwnSUuxgVySO1840KvqCC9F8iI9iTzxNW0RcBS4="
--  },
--  {
--    "pname": "runtime.any.System.Runtime.InteropServices",
--    "version": "4.3.0",
--    "hash": "sha256-Kaw5PnLYIiqWbsoF3VKJhy7pkpoGsUwn4ZDCKscbbzA="
 -  },
 -  {
 -    "pname": "runtime.any.System.Text.Encoding",
@@ -558,11 +805,6 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-pVFUKuPPIx0edQKjzRon3zKq8zhzHEzko/lc01V/jdw="
 -  },
 -  {
--    "pname": "runtime.unix.System.Diagnostics.Debug",
--    "version": "4.3.0",
--    "hash": "sha256-ReoazscfbGH+R6s6jkg5sIEHWNEvjEoHtIsMbpc7+tI="
--  },
--  {
 -    "pname": "runtime.unix.System.Private.Uri",
 -    "version": "4.3.0",
 -    "hash": "sha256-c5tXWhE/fYbJVl9rXs0uHh3pTsg44YD1dJvyOA0WoMs="
@@ -573,39 +815,14 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-l8S9gt6dk3qYG6HYonHtdlYtBKyPb29uQ6NDjmrt3V4="
 -  },
 -  {
--    "pname": "Ryujinx.AtkSharp",
--    "version": "3.24.24.59-ryujinx",
--    "hash": "sha256-mK1zXkd6bdo7YqOm/rcI8MTniugvs5Kjw+esGmHYJxE="
--  },
--  {
 -    "pname": "Ryujinx.Audio.OpenAL.Dependencies",
 -    "version": "1.21.0.1",
 -    "hash": "sha256-NHGzMcYduuYJjduIlf8M8zSQQuJcXAEaMNmKIqAgs3w="
 -  },
 -  {
--    "pname": "Ryujinx.CairoSharp",
--    "version": "3.24.24.59-ryujinx",
--    "hash": "sha256-+gV4Vlkd0jMZ6yGCz1/KoiE32/O26gHOZiHXmZ292rE="
--  },
--  {
--    "pname": "Ryujinx.GdkSharp",
--    "version": "3.24.24.59-ryujinx",
--    "hash": "sha256-r1UK7YzhMOJ3Z8eWuUyTf0nGQ0Bdlic8Qri170ilEbs="
--  },
--  {
--    "pname": "Ryujinx.GioSharp",
--    "version": "3.24.24.59-ryujinx",
--    "hash": "sha256-sbfdn16UoQtcU9gAgvP2kjBUbYi9nKy09bmhvn9IGtU="
--  },
--  {
--    "pname": "Ryujinx.GLibSharp",
--    "version": "3.24.24.59-ryujinx",
--    "hash": "sha256-zZv0B4BvKuRdse8oqSbb4P6FFq79w4M+MCk8EqqLVWk="
--  },
--  {
--    "pname": "Ryujinx.Graphics.Nvdec.Dependencies",
--    "version": "5.0.3-build14",
--    "hash": "sha256-+ff+tlWggY+qZTBJroOOphRpOjBDg5cQgwGtVOTiqRQ="
+-    "pname": "Ryujinx.Graphics.Nvdec.Dependencies.AllArch",
+-    "version": "6.1.2-build3",
+-    "hash": "sha256-Glhvv00ZbrbB+Z4PMSTsmiP14HZDonp611s1gXGuyqI="
 -  },
 -  {
 -    "pname": "Ryujinx.Graphics.Vulkan.Dependencies.MoltenVK",
@@ -613,14 +830,9 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-vdDw6YGoyQzv6ustyXP6v7YWUIKEXaZOyUKAaVbRauI="
 -  },
 -  {
--    "pname": "Ryujinx.GtkSharp",
--    "version": "3.24.24.59-ryujinx",
--    "hash": "sha256-2duc6+KLuctobfwqeuewxRLZnXn83QomF4rN0hEoMTc="
--  },
--  {
--    "pname": "Ryujinx.PangoSharp",
--    "version": "3.24.24.59-ryujinx",
--    "hash": "sha256-gGAK/aEfTUAxEihjlBOtHlhPZZFAwCasgUB/Umapva0="
+-    "pname": "Ryujinx.LibHac",
+-    "version": "0.20.0",
+-    "hash": "sha256-msrn9BElOOGtQAz6oK3HbMeyLOQ10Xt8wT0Qyr8NwYU="
 -  },
 -  {
 -    "pname": "Ryujinx.SDL2-CS",
@@ -638,6 +850,11 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-Am+ZednCVJUDgB7TePyY3CTxKDQ6Lr8M8KiCVAJoouw="
 -  },
 -  {
+-    "pname": "Sep",
+-    "version": "0.6.0",
+-    "hash": "sha256-O7v1QBhdzoKTq0cGWEvXOk3H6l85TliETqCLeKnhZwE="
+-  },
+-  {
 -    "pname": "shaderc.net",
 -    "version": "0.1.0",
 -    "hash": "sha256-+K7ObC9ucilwWY+Tlf9KcrAVoTFS65V6Di7JDWDSZTg="
@@ -649,38 +866,28 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "ShimSkiaSharp",
--    "version": "1.0.0.18",
--    "hash": "sha256-72NV+OuW8bCfI/EOXwgS6dleLZnomLJTYeQPPmfhuu8="
+-    "version": "1.0.0.19",
+-    "hash": "sha256-hSE5GzYLGexJcTynPJX2Szru2ioRfEKoHXx3hKyyQak="
 -  },
 -  {
 -    "pname": "Silk.NET.Core",
--    "version": "2.21.0",
--    "hash": "sha256-D4ZUCm1Gf/EiRWrSwSLrdXT6U54icY2E/vrvCD/bRHw="
+-    "version": "2.22.0",
+-    "hash": "sha256-1aBiBwifLel9aaGI97gxbvID/XKbFm1dpVv2zm0NSEc="
 -  },
 -  {
 -    "pname": "Silk.NET.Vulkan",
--    "version": "2.21.0",
--    "hash": "sha256-Xnxl13+ziJ1+jNxMFSrEuh6NvL1FBrYmJ/d3HQXpgzY="
+-    "version": "2.22.0",
+-    "hash": "sha256-TxCjv6Q35PrJTs0SkiE1srJNZf1yh9k98Gfx8DWSWjY="
 -  },
 -  {
 -    "pname": "Silk.NET.Vulkan.Extensions.EXT",
--    "version": "2.21.0",
--    "hash": "sha256-udELG0ppCOP9eT2yl/sI9MgKOVOuK0py9znmoaBGDpk="
+-    "version": "2.22.0",
+-    "hash": "sha256-spbTFm5wHbVZqMNvAih6wexeZs61B8kbX4sKYSe5Syk="
 -  },
 -  {
 -    "pname": "Silk.NET.Vulkan.Extensions.KHR",
--    "version": "2.21.0",
--    "hash": "sha256-KyiGHW6CNkXE3EdHk3ufwTVG7oLvSyHwx+MmIJhsiBk="
--  },
--  {
--    "pname": "SkiaSharp",
--    "version": "2.88.3",
--    "hash": "sha256-WyMAjnQt8ZsuWpGLI89l/f4bHvv+cg7FdTAL7CtJBvs="
--  },
--  {
--    "pname": "SkiaSharp",
--    "version": "2.88.6",
--    "hash": "sha256-y0wzgwdQXtgl5boCz/EgLWbK3SwC0cFVRUbBxOUPQXc="
+-    "version": "2.22.0",
+-    "hash": "sha256-aXgS8UxYlfBIrxmoAOuy6Z3NZuV+ruSibQPvLO1wL/U="
 -  },
 -  {
 -    "pname": "SkiaSharp",
@@ -688,14 +895,19 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-Ip3afwTr4QOqtwOUKqK6g/9Ug4dMSebTci5K29Jc3Dg="
 -  },
 -  {
--    "pname": "SkiaSharp.HarfBuzz",
--    "version": "2.88.6",
--    "hash": "sha256-gpHiTuHfiXgbkBkzipXb8EXIatefsod75nyrFdPcwcA="
+-    "pname": "SkiaSharp",
+-    "version": "2.88.8",
+-    "hash": "sha256-rD5gc4SnlRTXwz367uHm8XG5eAIQpZloGqLRGnvNu0A="
 -  },
 -  {
--    "pname": "SkiaSharp.NativeAssets.Linux",
--    "version": "2.88.3",
--    "hash": "sha256-eExWAAURgnwwm2fRwsK/rf+TeOAPs2n02XZzC0zeUjU="
+-    "pname": "SkiaSharp",
+-    "version": "2.88.9",
+-    "hash": "sha256-jZ/4nVXYJtrz9SBf6sYc/s0FxS7ReIYM4kMkrhZS+24="
+-  },
+-  {
+-    "pname": "SkiaSharp.HarfBuzz",
+-    "version": "2.88.8",
+-    "hash": "sha256-W9jNuEo/8q+k2aHNC19FfKcBUIEWx2zDcGwM+jDZ1o8="
 -  },
 -  {
 -    "pname": "SkiaSharp.NativeAssets.Linux",
@@ -703,24 +915,19 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-QdQRN1IBjqohmI8U+6WJRPgOsh8a9soN2UvVObs1H1w="
 -  },
 -  {
--    "pname": "SkiaSharp.NativeAssets.macOS",
--    "version": "2.88.3",
--    "hash": "sha256-8G4swiLMr6XS3kjfO/YC1PyoVdfSq7nxZthZZ+KTKqQ="
+-    "pname": "SkiaSharp.NativeAssets.Linux",
+-    "version": "2.88.9",
+-    "hash": "sha256-mQ/oBaqRR71WfS66mJCvcc3uKW7CNEHoPN2JilDbw/A="
 -  },
 -  {
 -    "pname": "SkiaSharp.NativeAssets.macOS",
--    "version": "2.88.6",
--    "hash": "sha256-7hOMjlYTOiNPLNwfLFUjTcdgiGEtmYUI1EubiRiC6bo="
+-    "version": "2.88.8",
+-    "hash": "sha256-CdcrzQHwCcmOCPtS8EGtwsKsgdljnH41sFytW7N9PmI="
 -  },
 -  {
 -    "pname": "SkiaSharp.NativeAssets.macOS",
--    "version": "2.88.7",
--    "hash": "sha256-WgPldXSqPMm0TrdUWAyjge5rcRhd9G3/Ix/v/2NQvBc="
--  },
--  {
--    "pname": "SkiaSharp.NativeAssets.WebAssembly",
--    "version": "2.88.3",
--    "hash": "sha256-/SkV2pIZnt0ziSKB7gt7U2Rltk2Id+zOzbmqgfWUtvA="
+-    "version": "2.88.9",
+-    "hash": "sha256-qvGuAmjXGjGKMzOPBvP9VWRVOICSGb7aNVejU0lLe/g="
 -  },
 -  {
 -    "pname": "SkiaSharp.NativeAssets.WebAssembly",
@@ -729,18 +936,13 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "SkiaSharp.NativeAssets.Win32",
--    "version": "2.88.3",
--    "hash": "sha256-2PhMTwRHitT13KCKiZltKIFieAvNY4jBmVZ2ndVynA8="
+-    "version": "2.88.8",
+-    "hash": "sha256-b8Vb94rNjwPKSJDQgZ0Xv2dWV7gMVFl5GwTK/QiZPPM="
 -  },
 -  {
 -    "pname": "SkiaSharp.NativeAssets.Win32",
--    "version": "2.88.6",
--    "hash": "sha256-ljD4QmAO2/vwA6I8GIUNkONpOzmGsOVJJy9vPDnjVfA="
--  },
--  {
--    "pname": "SkiaSharp.NativeAssets.Win32",
--    "version": "2.88.7",
--    "hash": "sha256-+7RxCAr+ne9MZWdXKKpV4ZbHW0k6hLD20ZFWWOCiNYU="
+-    "version": "2.88.9",
+-    "hash": "sha256-kP5XM5GgwHGfNJfe4T2yO5NIZtiF71Ddp0pd1vG5V/4="
 -  },
 -  {
 -    "pname": "SPB",
@@ -749,18 +951,18 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "Svg.Custom",
--    "version": "1.0.0.18",
--    "hash": "sha256-RguRPwBM/KCogaiOgjELlvuqN1Tr+b3HA4Odz1rXBgU="
+-    "version": "1.0.0.19",
+-    "hash": "sha256-kjFMp24Jsq9pfCbpBZchMUWoSYHvic5GQYjk7gWxXnM="
 -  },
 -  {
 -    "pname": "Svg.Model",
--    "version": "1.0.0.18",
--    "hash": "sha256-CXZC45txfcd8MuRmDENw2ujlGk74YaUPNs7dXq+Zcg8="
+-    "version": "1.0.0.19",
+-    "hash": "sha256-j+5pz1bEvWgRph4E+P79cIfyaOQdkJlMLjj0LKgfd/I="
 -  },
 -  {
 -    "pname": "Svg.Skia",
--    "version": "1.0.0.18",
--    "hash": "sha256-o5VnCaAGX4LuwNyl7QM0KOg2gNfkD5uNMNthxB7w0m4="
+-    "version": "1.0.0.19",
+-    "hash": "sha256-0ieJcR766S4cEIgiHfj3fnWRS1m4Ez1bh47x0R4xIL8="
 -  },
 -  {
 -    "pname": "System.Buffers",
@@ -774,8 +976,8 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "System.CodeDom",
--    "version": "8.0.0",
--    "hash": "sha256-uwVhi3xcvX7eiOGQi7dRETk3Qx1EfHsUfchZsEto338="
+-    "version": "9.0.2",
+-    "hash": "sha256-hNhCSyuD9/teTgFuX4zrBn/LWlijczwrMqv+r3/yfHI="
 -  },
 -  {
 -    "pname": "System.Collections",
@@ -819,8 +1021,8 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "System.IO.Hashing",
--    "version": "8.0.0",
--    "hash": "sha256-szOGt0TNBo6dEdC3gf6H+e9YW3Nw0woa6UnCGGGK5cE="
+-    "version": "9.0.2",
+-    "hash": "sha256-CI1z3rCDA2XnYE7hA1Hh6+rPkdIRAcswCXu/Pbaavck="
 -  },
 -  {
 -    "pname": "System.IO.Pipelines",
@@ -839,8 +1041,8 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "System.Management",
--    "version": "8.0.0",
--    "hash": "sha256-HwpfDb++q7/vxR6q57mGFgl5U0vxy+oRJ6orFKORfP0="
+-    "version": "9.0.2",
+-    "hash": "sha256-7FhGnAYgoJnPcHy+HbVdK/fD8ICSLAttLtueTLBoWZc="
 -  },
 -  {
 -    "pname": "System.Memory",
@@ -944,6 +1146,16 @@ index 9f4427172843..000000000000
 -  },
 -  {
 -    "pname": "System.Runtime.CompilerServices.Unsafe",
+-    "version": "4.5.2",
+-    "hash": "sha256-8eUXXGWO2LL7uATMZye2iCpQOETn2jCcjUhG6coR5O8="
+-  },
+-  {
+-    "pname": "System.Runtime.CompilerServices.Unsafe",
+-    "version": "4.5.3",
+-    "hash": "sha256-lnZMUqRO4RYRUeSO8HSJ9yBHqFHLVbmenwHWkIU20ak="
+-  },
+-  {
+-    "pname": "System.Runtime.CompilerServices.Unsafe",
 -    "version": "4.7.1",
 -    "hash": "sha256-UvyoDV8O0oY3HPG1GbA56YVdvwTGEfjYR5gW1O7IK4U="
 -  },
@@ -961,11 +1173,6 @@ index 9f4427172843..000000000000
 -    "pname": "System.Runtime.Extensions",
 -    "version": "4.3.0",
 -    "hash": "sha256-wLDHmozr84v1W2zYCWYxxj0FR0JDYHSVRaRuDm0bd/o="
--  },
--  {
--    "pname": "System.Runtime.Handles",
--    "version": "4.3.0",
--    "hash": "sha256-KJ5aXoGpB56Y6+iepBkdpx/AfaJDAitx4vrkLqR7gms="
 -  },
 -  {
 -    "pname": "System.Runtime.InteropServices",
@@ -1008,6 +1215,11 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-XFcCHMW1u2/WujlWNHaIWkbW1wn8W4kI0QdrwPtWmow="
 -  },
 -  {
+-    "pname": "System.Text.Json",
+-    "version": "8.0.3",
+-    "hash": "sha256-ljBBGkResXv3MbrA14hR6QXo8SFLLV52GkpA+wxKdEo="
+-  },
+-  {
 -    "pname": "System.Threading",
 -    "version": "4.3.0",
 -    "hash": "sha256-ZDQ3dR4pzVwmaqBg4hacZaVenQ/3yAF/uV7BXZXjiWc="
@@ -1033,23 +1245,27 @@ index 9f4427172843..000000000000
 -    "hash": "sha256-NrJ4/o4FmCt2zoB1fWAzqdonvpYhTFsWwh3h0lxZg+Q="
 -  }
 -]
-diff --git a/pkgs/by-name/ry/ryujinx/package.nix b/pkgs/by-name/ry/ryujinx/package.nix
+diff --git a/pkgs/by-name/ry/ryubing/package.nix b/pkgs/by-name/ry/ryubing/package.nix
 deleted file mode 100644
-index 7c77f2631f8d..000000000000
---- a/pkgs/by-name/ry/ryujinx/package.nix
+index 4399fb5c3d55..000000000000
+--- a/pkgs/by-name/ry/ryubing/package.nix
 +++ /dev/null
-@@ -1,129 +0,0 @@
+@@ -1,154 +0,0 @@
 -{
 -  lib,
 -  buildDotnetModule,
+-  cctools,
+-  darwin,
 -  dotnetCorePackages,
--  fetchzip,
+-  fetchFromGitLab,
 -  libX11,
 -  libgdiplus,
+-  moltenvk,
 -  ffmpeg,
 -  openal,
 -  libsoundio,
 -  sndio,
+-  stdenv,
 -  pulseaudio,
 -  vulkan-loader,
 -  glew,
@@ -1066,18 +1282,26 @@ index 7c77f2631f8d..000000000000
 -}:
 -
 -buildDotnetModule rec {
--  pname = "ryujinx";
--  version = "1.1.1401"; # Based off of the official github actions builds: https://github.com/Ryujinx/Ryujinx/actions/workflows/release.yml
+-  pname = "ryubing";
+-  version = "1.3.2";
 -
--  src = fetchzip {
--    url = "https://archive.org/download/ryujinx-5dbba-07e-33e-83c-9047dcbb-701c-9655edbbe-89086.tar/Ryujinx-5dbba07e33e83c9047dcbb701c9655edbbe89086.tar.gz";
--    hash = "sha256-UeJ3KE5e5H9crqroAxjmxYTf/Z4cbj41a6/1HW2nLcA=";
+-  src = fetchFromGitLab {
+-    domain = "git.ryujinx.app";
+-    owner = "Ryubing";
+-    repo = "Ryujinx";
+-    tag = version;
+-    hash = "sha256-6BCDFd0nU96OgI5lqf4fbyNkG4PS5P4raHVbvBAhB5A=";
 -  };
+-
+-  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin [
+-    cctools
+-    darwin.sigtool
+-  ];
 -
 -  enableParallelBuilding = false;
 -
--  dotnet-sdk = dotnetCorePackages.sdk_8_0_4xx-bin;
--  dotnet-runtime = dotnetCorePackages.runtime_8_0;
+-  dotnet-sdk = dotnetCorePackages.sdk_9_0;
+-  dotnet-runtime = dotnetCorePackages.runtime_9_0;
 -
 -  nugetDeps = ./deps.json;
 -
@@ -1088,10 +1312,8 @@ index 7c77f2631f8d..000000000000
 -    openal
 -    libsoundio
 -    sndio
--    pulseaudio
 -    vulkan-loader
 -    ffmpeg
--    udev
 -
 -    # Avalonia UI
 -    glew
@@ -1105,78 +1327,136 @@ index 7c77f2631f8d..000000000000
 -    # Headless executable
 -    libGL
 -    SDL2
--  ];
+-  ]
+-  ++ lib.optional (!stdenv.hostPlatform.isDarwin) [
+-    udev
+-    pulseaudio
+-  ]
+-  ++ lib.optional stdenv.hostPlatform.isDarwin [ moltenvk ];
 -
 -  projectFile = "Ryujinx.sln";
 -  testProjectFile = "src/Ryujinx.Tests/Ryujinx.Tests.csproj";
--  doCheck = true;
+-
+-  # Tests on Darwin currently fail because of Ryujinx.Tests.Unicorn
+-  doCheck = !stdenv.hostPlatform.isDarwin;
 -
 -  dotnetFlags = [
 -    "/p:ExtraDefineConstants=DISABLE_UPDATER%2CFORCE_EXTERNAL_BASE_DIR"
 -  ];
 -
 -  executables = [
--    "Ryujinx.Headless.SDL2"
 -    "Ryujinx"
 -  ];
 -
--  makeWrapperArgs = [
+-  makeWrapperArgs = lib.optional stdenv.hostPlatform.isLinux [
 -    # Without this Ryujinx fails to start on wayland. See https://github.com/Ryujinx/Ryujinx/issues/2714
 -    "--set SDL_VIDEODRIVER x11"
 -  ];
 -
--  preInstall = ''
+-  preInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
 -    # workaround for https://github.com/Ryujinx/Ryujinx/issues/2349
 -    mkdir -p $out/lib/sndio-6
 -    ln -s ${sndio}/lib/libsndio.so $out/lib/sndio-6/libsndio.so.6
 -  '';
 -
 -  preFixup = ''
--    mkdir -p $out/share/{applications,icons/hicolor/scalable/apps,mime/packages}
--    pushd ${src}/distribution/linux
+-    ${lib.optionalString stdenv.hostPlatform.isLinux ''
+-      mkdir -p $out/share/{applications,icons/hicolor/scalable/apps,mime/packages}
 -
--    install -D ./Ryujinx.desktop $out/share/applications/Ryujinx.desktop
--    install -D ./Ryujinx.sh $out/bin/Ryujinx.sh
--    install -D ./mime/Ryujinx.xml $out/share/mime/packages/Ryujinx.xml
--    install -D ../misc/Logo.svg $out/share/icons/hicolor/scalable/apps/Ryujinx.svg
+-      pushd ${src}/distribution/linux
 -
--    ln -s $out/bin/Ryujinx $out/bin/ryujinx
+-      install -D ./Ryujinx.desktop  $out/share/applications/Ryujinx.desktop
+-      install -D ./Ryujinx.sh       $out/bin/Ryujinx.sh
+-      install -D ./mime/Ryujinx.xml $out/share/mime/packages/Ryujinx.xml
+-      install -D ../misc/Logo.svg   $out/share/icons/hicolor/scalable/apps/Ryujinx.svg
 -
--    popd
+-      popd
+-    ''}
+-
+-    # Don't make a softlink on OSX because of its case insensitivity
+-    ${lib.optionalString (!stdenv.hostPlatform.isDarwin) "ln -s $out/bin/Ryujinx $out/bin/ryujinx"}
 -  '';
 -
+-  passthru.updateScript = ./updater.sh;
+-
 -  meta = with lib; {
--    homepage = "https://ryujinx.org/";
--    changelog = "https://github.com/Ryujinx/Ryujinx/wiki/Changelog";
--    description = "Experimental Nintendo Switch Emulator written in C#";
+-    homepage = "https://ryujinx.app";
+-    changelog = "https://git.ryujinx.app/ryubing/ryujinx/-/wikis/changelog";
+-    description = "Experimental Nintendo Switch Emulator written in C# (community fork of Ryujinx)";
 -    longDescription = ''
 -      Ryujinx is an open-source Nintendo Switch emulator, created by gdkchan,
 -      written in C#. This emulator aims at providing excellent accuracy and
 -      performance, a user-friendly interface and consistent builds. It was
 -      written from scratch and development on the project began in September
--      2017.
+-      2017. The project has since been abandoned on October 1st 2024 and QoL
+-      updates are now managed under a fork.
 -    '';
 -    license = licenses.mit;
 -    maintainers = with maintainers; [
 -      jk
 -      artemist
+-      willow
 -    ];
 -    platforms = [
 -      "x86_64-linux"
 -      "aarch64-linux"
+-      "aarch64-darwin"
 -    ];
 -    mainProgram = "Ryujinx";
 -  };
 -}
+diff --git a/pkgs/by-name/ry/ryubing/updater.sh b/pkgs/by-name/ry/ryubing/updater.sh
+deleted file mode 100755
+index a851801cccea..000000000000
+--- a/pkgs/by-name/ry/ryubing/updater.sh
++++ /dev/null
+@@ -1,37 +0,0 @@
+-#! /usr/bin/env nix-shell
+-#! nix-shell -I nixpkgs=./. -i bash -p coreutils gnused curl common-updater-scripts nix-prefetch-git jq
+-# shellcheck shell=bash
+-set -euo pipefail
+-cd "$(dirname "${BASH_SOURCE[0]}")"
+-
+-# If NEW_VERSION or COMMIT are not set, fetch the latest version
+-if [ -z ${NEW_VERSION+x} ] && [ -z ${COMMIT+x} ]; then
+-    RELEASE_DATA=$(curl -s "https://git.ryujinx.app/api/v4/projects/1/repository/tags?order_by=updated&sort=desc")
+-    if [ -z "$RELEASE_DATA" ] || [[ $RELEASE_DATA =~ "imposed ratelimits" ]]; then
+-        echo "failed to get release job data" >&2
+-        exit 1
+-    fi
+-    NEW_VERSION=$(echo "$RELEASE_DATA" | jq -r '[.[] | select(.name | startswith("Canary") | not)][0].name')
+-fi
+-
+-OLD_VERSION="$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./package.nix)"
+-
+-echo "comparing versions $OLD_VERSION -> $NEW_VERSION"
+-if [[ "$OLD_VERSION" == "$NEW_VERSION" ]]; then
+-    echo "Already up to date!"
+-    if [[ "${1-default}" != "--deps-only" ]]; then
+-      exit 0
+-    fi
+-fi
+-
+-cd ../../../..
+-
+-if [[ "${1-default}" != "--deps-only" ]]; then
+-    SHA="$(nix-prefetch-git https://git.ryujinx.app/ryubing/ryujinx --rev "$NEW_VERSION" --quiet | jq -r '.sha256')"
+-    SRI=$(nix --experimental-features nix-command hash to-sri "sha256:$SHA")
+-    update-source-version ryubing "$NEW_VERSION" "$SRI"
+-fi
+-
+-echo "building Nuget lockfile"
+-
+-eval "$(nix-build -A ryubing.fetch-deps --no-out-link)"
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index eb16c933f6e8..2f6b38c68bd5 100644
+index 2f6b38c68bd5..14aaba1f2cc8 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
 @@ -1788,6 +1788,7 @@ mapAliases {
    rustic-rs = rustic; # Added 2024-08-02
    rxvt_unicode = throw "'rxvt_unicode' has been renamed to/replaced by 'rxvt-unicode-unwrapped'"; # Converted to throw 2024-10-17
    rxvt_unicode-with-plugins = throw "'rxvt_unicode-with-plugins' has been renamed to/replaced by 'rxvt-unicode'"; # Converted to throw 2024-10-17
-+  ryujinx = throw "'ryujinx' has been removed due to legal issues and absence of upstream."; # Added 2025-07-18
++  ryubing = throw "'ryubing' has been removed due to legal issues."; # Added 2025-07-18
+   ryujinx = throw "'ryujinx' has been removed due to legal issues and absence of upstream."; # Added 2025-07-18
    ryujinx-greemdev = ryubing; # Added 2025-01-20
  
-   # The alias for linuxPackages*.rtlwifi_new is defined in ./all-packages.nix,
