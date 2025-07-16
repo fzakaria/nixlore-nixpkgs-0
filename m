@@ -1,105 +1,98 @@
-From: "Johan Thomsen" <write@ownrisk.dk>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/cntlm: nix fmt
-Date: Wed, 16 Jul 2025 15:24:17 +0000
-Message-ID: <425815.patch.3d52aa71a849@nixpkgs.nixlore.dev>
-In-Reply-To: <425815@nixpkgs.nixlore.dev>
-References: <425815@nixpkgs.nixlore.dev>
+Subject: Build failure: electron-35.7.1
+Date: Wed, 16 Jul 2025 15:24:19 +0000
+Message-ID: <425816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425815/commits/3d52aa71a849a37b78484dec70be4098d0fd4c17
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425816
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/cntlm.nix | 60 +++++++++++----------
- 1 file changed, 31 insertions(+), 29 deletions(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/networking/cntlm.nix b/nixos/modules/services/networking/cntlm.nix
-index 61c76d908f37..0568bfe3dde6 100644
---- a/nixos/modules/services/networking/cntlm.nix
-+++ b/nixos/modules/services/networking/cntlm.nix
-@@ -8,27 +8,33 @@ let
- 
-   cfg = config.services.cntlm;
- 
--  needsPassNTLMv2 = builtins.elem cfg.authType ["NTLMv2"];
--  needsPassNT = builtins.elem cfg.authType ["NTLM2SR" "NT" "NTLM"];
--  needsPassLM = builtins.elem cfg.authType ["NTLM" "LM"];
--
--  buildConfig =
--    pkgs.runCommandNoCC "cntlm.conf" {} ''
--      set -euo pipefail
--      cat ${configPrelude} >$out
--      GENERATED=$(echo "${cfg.password}" | ${pkgs.cntlm}/bin/cntlm \
--        -u ${cfg.username} -d ${cfg.domain} -H)
--
--      ${lib.optionalString needsPassNTLMv2 ''
--        echo "$GENERATED" | grep 'PassNTLMv2 ' >>$out
--      ''}
--      ${lib.optionalString needsPassNT ''
--        echo "$GENERATED" | grep 'PassNT ' >>$out
--      ''}
--      ${lib.optionalString needsPassLM ''
--        echo "$GENERATED" | grep 'PassLM ' >>$out
--      ''}
--    '';
-+  needsPassNTLMv2 = builtins.elem cfg.authType [ "NTLMv2" ];
-+  needsPassNT = builtins.elem cfg.authType [
-+    "NT"
-+    "NTLM"
-+    "NTLM2SR"
-+  ];
-+  needsPassLM = builtins.elem cfg.authType [
-+    "LM"
-+    "NTLM"
-+  ];
-+
-+  buildConfig = pkgs.runCommandNoCC "cntlm.conf" { } ''
-+    set -euo pipefail
-+    cat ${configPrelude} >$out
-+    GENERATED=$(echo "${cfg.password}" | ${pkgs.cntlm}/bin/cntlm \
-+      -u ${cfg.username} -d ${cfg.domain} -H)
-+
-+    ${lib.optionalString needsPassNTLMv2 ''
-+      echo "$GENERATED" | grep 'PassNTLMv2 ' >>$out
-+    ''}
-+    ${lib.optionalString needsPassNT ''
-+      echo "$GENERATED" | grep 'PassNT ' >>$out
-+    ''}
-+    ${lib.optionalString needsPassLM ''
-+      echo "$GENERATED" | grep 'PassLM ' >>$out
-+    ''}
-+  '';
- 
-   configPrelude = pkgs.writeText "cntlm-prelude.conf" ''
-     # Cntlm Authentication Proxy Configuration
-@@ -46,11 +52,7 @@ let
-     ${cfg.extraConfig}
-   '';
- 
--  configFile =
--    if cfg.configFile != null then
--      cfg.configFile
--    else
--      buildConfig;
-+  configFile = if cfg.configFile != null then cfg.configFile else buildConfig;
- in
- {
-   imports = [
-@@ -77,11 +79,11 @@ in
- 
-     authType = lib.mkOption {
-       type = lib.types.enum [
--        "NTLMv2"
--        "NTLM2SR"
-+        "LM"
-         "NT"
-         "NTLM"
--        "LM"
-+        "NTLM2SR"
-+        "NTLMv2"
-       ];
-       description = "Authentication type for the ntlm proxy";
-     };
+- Unstable (25.11)
+
+### Steps to reproduce
+
+updated to latest nixpkgs-unstable 
+build those packages
+
+### Can Hydra reproduce this build failure?
+
+I don't know how to see Hydra
+
+### Link to Hydra build job
+
+I don't know how to see Hydra
+
+### Relevant log output
+
+```console
+building the system configuration...
+error: builder for '/nix/store/f6hr3mig2cs5z3f47rcll6vvwhqwxg7w-electron-v35.7.1-darwin-arm64.zip.drv' failed with exit code 1;
+       last 17 log lines:
+       >
+       > trying https://github.com/electron/electron/releases/download/v35.7.1/electron-v35.7.1-darwin-arm64.zip
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       >   0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+       > curl: (22) The requested URL returned error: 404
+       > Warning: Problem (retrying all errors). Will retry in 1 second. 3 retries left.
+       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+       > curl: (22) The requested URL returned error: 404
+       > Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries
+       > Warning: left.
+       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+       > curl: (22) The requested URL returned error: 404
+       > Warning: Problem (retrying all errors). Will retry in 4 seconds. 1 retry left.
+       >   0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0
+       > curl: (22) The requested URL returned error: 404
+       > error: cannot download electron-v35.7.1-darwin-arm64.zip from any mirror
+       For full logs, run:
+         nix log /nix/store/f6hr3mig2cs5z3f47rcll6vvwhqwxg7w-electron-v35.7.1-darwin-arm64.zip.drv
+error: 1 dependencies of derivation '/nix/store/bc5f5dwc28i3z7jxha177zcr4q9x5jhp-electron-35.7.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/jg9q5sicl4nlw52pxk2ph300q932qk66-youtube-music-3.9.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/3f9chkm80z58irirh9l3cax0i13xb0ym-system-applications.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/j7ifpzwqgvwa0cx9fn8w5yzf0n5055p9-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/78zf3knhph7h17pdf4rn9y78qvnp185z-darwin-system-25.11.e04a388.drv' failed to build
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.5.0, macOS 15.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/9g7vwfbsk7hcp12vrm8a82cnv6y9v8fb-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/425816
