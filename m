@@ -1,37 +1,44 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] libdrm: 2.4.124 -> 2.4.125
-Date: Wed, 16 Jul 2025 20:10:06 +0000
-Message-ID: <425898.patch.b5825dab3e5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] maturin: 1.8.6 -> 1.8.7
+Date: Wed, 16 Jul 2025 20:10:07 +0000
+Message-ID: <425898.patch.b034b4da127c@nixpkgs.nixlore.dev>
 In-Reply-To: <425898@nixpkgs.nixlore.dev>
 References: <425898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/b5825dab3e5e33de4a8261e94bcffa7f552fe635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/b034b4da127c26114b76d64481fd4a8bc280cf7d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.x.org/archives/xorg-announce/2025-June/003606.html
+Changes: https://github.com/PyO3/maturin/releases/tag/v1.8.7
 ---
- pkgs/by-name/li/libdrm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ma/maturin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libdrm/package.nix b/pkgs/by-name/li/libdrm/package.nix
-index 9ddf95cdbc1c..1019893a6dbd 100644
---- a/pkgs/by-name/li/libdrm/package.nix
-+++ b/pkgs/by-name/li/libdrm/package.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
+index 140083a3e636..93e8826c9373 100644
+--- a/pkgs/by-name/ma/maturin/package.nix
++++ b/pkgs/by-name/ma/maturin/package.nix
+@@ -12,17 +12,17 @@
  
- stdenv.mkDerivation rec {
-   pname = "libdrm";
--  version = "2.4.124";
-+  version = "2.4.125";
+ rustPlatform.buildRustPackage rec {
+   pname = "maturin";
+-  version = "1.8.6";
++  version = "1.8.7";
  
-   src = fetchurl {
-     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-rDYpP2HKSq+vSxaip6//MSqk9cN8n715fenjwIY8o3k=";
-+    hash = "sha256-1LrpJ5elD4GpNSR2LgQQpJzYTPoPmXeVvAFyrI+x2Wo=";
+   src = fetchFromGitHub {
+     owner = "PyO3";
+     repo = "maturin";
+     rev = "v${version}";
+-    hash = "sha256-Dfq8kBg6gk1j/Y1flOb2yw9hhY40n5gi4h08znI2Yw8=";
++    hash = "sha256-uPtaojmAmMQcmkw7N6oRmE7nIpgyBXm3fLiyP0Ur7Ds=";
    };
  
-   outputs = [
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-LDVmNtpu+J8rnSlpTslwm6QcyN6E3ZlVdpmowKc/kZo=";
++  cargoHash = "sha256-3/CP7A/nlx1Qd7j4SQKcxafKAFxnIU90sqaOOw/APOs=";
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     libiconv
