@@ -1,158 +1,607 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/34] fixDarwinDylibNames: move to by-name
-Date: Wed, 16 Jul 2025 20:24:37 +0000
-Message-ID: <425903.patch.8fcc8a39fde3@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/34] desktopToDarwinBundle: move to by-name
+Date: Wed, 16 Jul 2025 20:24:38 +0000
+Message-ID: <425903.patch.a6126da78949@nixpkgs.nixlore.dev>
 In-Reply-To: <425903@nixpkgs.nixlore.dev>
 References: <425903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/8fcc8a39fde3011630638a06f87673b4d1b1e70f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/a6126da78949e29f524fe7d88a9cf7cbafcb5e87
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-hooks/fix-darwin-dylib-names.sh     | 43 -------------------
- pkgs/by-name/fi/fixDarwinDylibNames/hook.sh   | 43 +++++++++++++++++++
- .../fi/fixDarwinDylibNames/package.nix        | 13 ++++++
- pkgs/top-level/all-packages.nix               |  6 ---
- 4 files changed, 56 insertions(+), 49 deletions(-)
- delete mode 100644 pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
- create mode 100644 pkgs/by-name/fi/fixDarwinDylibNames/hook.sh
- create mode 100644 pkgs/by-name/fi/fixDarwinDylibNames/package.nix
+ .../setup-hooks/desktop-to-darwin-bundle.sh   | 263 ------------------
+ pkgs/by-name/de/desktopToDarwinBundle/hook.sh | 263 ++++++++++++++++++
+ .../de/desktopToDarwinBundle/package.nix      |  18 ++
+ pkgs/top-level/all-packages.nix               |  10 -
+ 4 files changed, 281 insertions(+), 273 deletions(-)
+ delete mode 100644 pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
+ create mode 100644 pkgs/by-name/de/desktopToDarwinBundle/hook.sh
+ create mode 100644 pkgs/by-name/de/desktopToDarwinBundle/package.nix
 
-diff --git a/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh b/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
+diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
 deleted file mode 100644
-index 0b03460eacb6..000000000000
---- a/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
+index 6790754f740a..000000000000
+--- a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
 +++ /dev/null
-@@ -1,43 +0,0 @@
--# On macOS, binaries refer to dynamic library dependencies using
--# either relative paths (e.g. "libicudata.dylib", searched relative to
--# $DYLD_LIBRARY_PATH) or absolute paths
--# (e.g. "/nix/store/.../lib/libicudata.dylib").  In Nix, the latter is
--# preferred since it allows programs to just work.  When linking
--# against a library (e.g. "-licudata"), the linker uses the install
--# name embedded in the dylib (which can be shown using "otool -D").
--# Most packages create dylibs with absolute install names, but some do
--# not.  This setup hook fixes dylibs by setting their install names to
--# their absolute path (using "install_name_tool -id").  It also
--# rewrites references in other dylibs to absolute paths.
+@@ -1,263 +0,0 @@
+-# shellcheck shell=bash
+-fixupOutputHooks+=('convertDesktopFiles $prefix')
 -
--fixupOutputHooks+=('fixDarwinDylibNamesIn $prefix')
+-# Get a param out of a desktop file. First parameter is the file and the second
+-# is the key who's value we should fetch.
+-getDesktopParam() {
+-    local file="$1"
+-    local key="$2"
+-    local line k v
 -
--fixDarwinDylibNames() {
--    local flags=()
--    local old_id
+-    while read -r line; do
+-        if [[ "$line" = *=* ]]; then
+-            k="${line%%=*}"
+-            v="${line#*=}"
 -
--    for fn in "$@"; do
--        flags+=(-change "$(basename "$fn")" "$fn")
--    done
--
--    for fn in "$@"; do
--        if [ -L "$fn" ]; then continue; fi
--        echo "$fn: fixing dylib"
--        set +e
--        int_out=$(@targetPrefix@install_name_tool -id "$fn" "${flags[@]}" "$fn" 2>&1)
--        result=$?
--        set -e
--        if [ "$result" -ne 0 ] &&
--            ! grep -q -e "shared library stub file and can't be changed" \
--                      -e "is not a Mach-O file" <<< "$int_out"
--        then
--            echo "$int_out" >&2
--            exit "$result"
+-            if [[ "$k" = "$key" ]]; then
+-                echo "$v"
+-                return
+-            fi
 -        fi
--    done
+-    done < "$file"
+-
+-    return 1
 -}
 -
--fixDarwinDylibNamesIn() {
--    local dir="$1"
--    fixDarwinDylibNames $(find "$dir" -name "*.dylib" -o -name "*.so" -o -name "*.so.*")
+-# Convert a freedesktop.org icon theme for a given app to a .icns file. When possible, missing
+-# icons are synthesized from SVG or rescaled from existing ones (when within the size threshold).
+-convertIconTheme() {
+-    local -r out=$1
+-    local -r sharePath=$2
+-    local -r iconName=$3
+-    local -r theme=${4:-hicolor}
+-
+-    # Sizes based on archived Apple documentation:
+-    # https://developer.apple.com/design/human-interface-guidelines/macos/icons-and-images/app-icon#app-icon-sizes
+-    local -ra iconSizes=(16 32 128 256 512)
+-    local -ra scales=([1]="" [2]="@2")
+-
+-    # Based loosely on the algorithm at:
+-    # https://specifications.freedesktop.org/icon-theme-spec/latest/#icon_lookup
+-    # Assumes threshold = 2 for ease of implementation.
+-    function findIcon() {
+-        local -r iconSize=$1
+-        local -r scale=$2
+-
+-        local scaleSuffix=${scales[$scale]}
+-        local exactSize=${iconSize}x${iconSize}${scaleSuffix}
+-
+-        local -a validSizes=(
+-            ${exactSize}
+-            $((iconSize + 1))x$((iconSize + 1))${scaleSuffix}
+-            $((iconSize + 2))x$((iconSize + 2))${scaleSuffix}
+-            $((iconSize - 1))x$((iconSize - 1))${scaleSuffix}
+-            $((iconSize - 2))x$((iconSize - 2))${scaleSuffix}
+-        )
+-
+-        local fallbackIcon=
+-
+-        for iconIndex in "${!candidateIcons[@]}"; do
+-            for maybeSize in "${validSizes[@]}"; do
+-                icon=${candidateIcons[$iconIndex]}
+-                if [[ $icon = */$maybeSize/* ]]; then
+-                    if [[ $maybeSize = $exactSize ]]; then
+-                        echo "fixed $icon"
+-                        return 0
+-                    else
+-                        echo "threshold $icon"
+-                        return 0
+-                    fi
+-                elif [[ -a $icon && -z "$fallbackIcon" ]]; then
+-                    fallbackIcon="$icon"
+-                fi
+-            done
+-        done
+-
+-        if [[ -n "$fallbackIcon" ]]; then
+-            echo "fallback $fallbackIcon"
+-            return 0
+-        fi
+-
+-        echo "scalable"
+-    }
+-
+-    function resizeIcon() {
+-        local -r in=$1
+-        local -r out=$2
+-        local -r iconSize=$3
+-        local -r scale=$4
+-
+-        local density=$((72 * scale))x$((72 * scale))
+-        local dim=$((iconSize * scale))
+-
+-        echo "desktopToDarwinBundle: resizing icon $in to $out, size $dim" >&2
+-        magick convert -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
+-        convertIfUnsupportedIcon "$out" "$iconSize" "$scale"
+-    }
+-
+-    function synthesizeIcon() {
+-        local -r in=$1
+-        local -r out=$2
+-        local -r iconSize=$3
+-        local -r scale=$4
+-
+-        if [[ $in != '-' ]]; then
+-            local density=$((72 * scale))x$((72 * scale))
+-            local dim=$((iconSize * scale))
+-
+-            echo "desktopToDarwinBundle: rasterizing svg $in to $out, size $dim" >&2
+-            rsvg-convert --keep-aspect-ratio --width "$dim" --height "$dim" "$in" --output "$out"
+-            magick convert -density "$density" -units PixelsPerInch "$out" "$out"
+-            convertIfUnsupportedIcon "$out" "$iconSize" "$scale"
+-        else
+-            return 1
+-        fi
+-    }
+-
+-    # macOS does not correctly display 16x and 32x png icons on app bundles
+-    # they need to be converted to argb
+-    function convertIfUnsupportedIcon() {
+-        local -r in=$1
+-        local -r iconSize=$2
+-        local -r scale=$3
+-        local -r out=${in%.png}.argb
+-
+-        if [[ ($scale -eq 1) && ($iconSize -eq 32 || $iconSize -eq 16) ]]; then
+-            echo "desktopToDarwinBundle: converting ${iconSize}x icon to argb" >&2
+-            icnsutil convert "$out" "$in"
+-            rm "$in"
+-        fi
+-    }
+-
+-    function getIcons() {
+-        local -r sharePath=$1
+-        local -r iconname=$2
+-        local -r theme=$3
+-        local -r resultdir=$(mktemp -d)
+-
+-        local -ar candidateIcons=(
+-            "${sharePath}/icons/${theme}/"*"/${iconname}.png"
+-            "${sharePath}/icons/${theme}/"*"/${iconname}.xpm"
+-        )
+-
+-        local -a scalableIcon=("${sharePath}/icons/${theme}/scalable/${iconname}.svg"*)
+-        if [[ ${#scalableIcon[@]} = 0 ]]; then
+-            scalableIcon=('-')
+-        fi
+-
+-        # Tri-state variable, NONE means no icons have been found, an empty
+-        # icns file will be generated, not sure that's necessary because macOS
+-        # will default to a generic icon if no icon can be found.
+-        #
+-        # OTHER means an appropriate icon was found.
+-        #
+-        # Any other value is a path to an icon file that isn't scalable or
+-        # within the threshold. This is used as a fallback in case no better
+-        # icon can be found and will be scaled as much as
+-        # necessary to result in appropriate icon sizes.
+-        local foundIcon=NONE
+-        for iconSize in "${iconSizes[@]}"; do
+-            for scale in "${!scales[@]}"; do
+-                local iconResult=$(findIcon $iconSize $scale)
+-                local type=${iconResult%% *}
+-                local icon=${iconResult#* }
+-                local scaleSuffix=${scales[$scale]}
+-                local result=${resultdir}/${iconSize}x${iconSize}${scales[$scale]}${scaleSuffix:+x}.png
+-                echo "desktopToDarwinBundle: using $type icon $icon for size $iconSize$scaleSuffix" >&2
+-                case $type in
+-                    fixed)
+-                        local density=$((72 * scale))x$((72 * scale))
+-                        magick convert -density "$density" -units PixelsPerInch "$icon" "$result"
+-                        convertIfUnsupportedIcon "$result" "$iconSize" "$scale"
+-                        foundIcon=OTHER
+-                        ;;
+-                    threshold)
+-                        # Synthesize an icon of the exact size if a scalable icon is available
+-                        # instead of scaling one and ending up with a fuzzy icon.
+-                        if ! synthesizeIcon "${scalableIcon[0]}" "$result" "$iconSize" "$scale"; then
+-                            resizeIcon "$icon" "$result" "$iconSize" "$scale"
+-                        fi
+-                        foundIcon=OTHER
+-                        ;;
+-                    scalable)
+-                        synthesizeIcon "${scalableIcon[0]}" "$result" "$iconSize" "$scale" || true
+-                        foundIcon=OTHER
+-                        ;;
+-                    fallback)
+-                        # Use the largest size available to scale to
+-                        # appropriate sizes.
+-                        if [[ $foundIcon != OTHER ]]; then
+-                          foundIcon=$icon
+-                        fi
+-                        ;;
+-                    *)
+-                        ;;
+-                esac
+-            done
+-        done
+-        if [[ $foundIcon != NONE && $foundIcon != OTHER ]]; then
+-            # Ideally we'd only resize to whatever the closest sizes are,
+-            # starting from whatever icon sizes are available.
+-            for iconSize in 16 32 128 256 512; do
+-              local result=${resultdir}/${iconSize}x${iconSize}.png
+-              resizeIcon "$foundIcon" "$result" "$iconSize" 1
+-            done
+-        fi
+-        echo "$resultdir"
+-    }
+-
+-    iconsdir=$(getIcons "$sharePath" "apps/${iconName}" "$theme")
+-    if [[ -n "$(ls -A1 "$iconsdir")" ]]; then
+-        icnsutil compose --toc "$out/${iconName}.icns" "$iconsdir/"*
+-    else
+-        echo "Warning: no icons were found. Creating an empty icon for ${iconName}.icns."
+-        touch "$out/${iconName}.icns"
+-    fi
 -}
-diff --git a/pkgs/by-name/fi/fixDarwinDylibNames/hook.sh b/pkgs/by-name/fi/fixDarwinDylibNames/hook.sh
+-
+-processExecFieldCodes() {
+-  local -r file=$1
+-  local -r execRaw=$(getDesktopParam "${file}" "Exec")
+-  local -r execNoK="${execRaw/\%k/${file}}"
+-  local -r execNoKC="${execNoK/\%c/$(getDesktopParam "${file}" "Name")}"
+-  local -r icon=$(getDesktopParam "${file}" "Icon")
+-  local -r execNoKCI="${execNoKC/\%i/${icon:+--icon }${icon}}"
+-  local -r execNoKCIfu="${execNoKCI/ \%[fu]/}"
+-  local -r exec="${execNoKCIfu/ \%[FU]/}"
+-  if [[ "$exec" != "$execRaw" ]]; then
+-    echo 1>&2 "desktopToDarwinBundle: Application bundles do not understand desktop entry field codes. Changed '$execRaw' to '$exec'."
+-  fi
+-  echo "$exec"
+-}
+-
+-# For a given .desktop file, generate a darwin '.app' bundle for it.
+-convertDesktopFile() {
+-    local -r file=$1
+-    local -r sharePath=$(dirname "$(dirname "$file")")
+-    local -r name=$(getDesktopParam "${file}" "Name")
+-    local -r macOSExec=$(getDesktopParam "${file}" "X-macOS-Exec")
+-    if [[ "$macOSExec" ]]; then
+-      local -r exec="$macOSExec"
+-    else
+-      local -r exec=$(processExecFieldCodes "${file}")
+-    fi
+-    local -r iconName=$(getDesktopParam "${file}" "Icon")
+-    local -r squircle=$(getDesktopParam "${file}" "X-macOS-SquircleIcon")
+-
+-    mkdir -p "${!outputBin}/Applications/${name}.app/Contents/MacOS"
+-    mkdir -p "${!outputBin}/Applications/${name}.app/Contents/Resources"
+-
+-    convertIconTheme "${!outputBin}/Applications/${name}.app/Contents/Resources" "$sharePath" "$iconName"
+-
+-    write-darwin-bundle "${!outputBin}" "$name" "$exec" "$iconName" "$squircle"
+-}
+-
+-convertDesktopFiles() {
+-    local dir="$1/share/applications/"
+-
+-    if [ -d "${dir}" ]; then
+-        for desktopFile in $(find "$dir" -iname "*.desktop"); do
+-            convertDesktopFile "$desktopFile";
+-        done
+-    fi
+-}
+diff --git a/pkgs/by-name/de/desktopToDarwinBundle/hook.sh b/pkgs/by-name/de/desktopToDarwinBundle/hook.sh
 new file mode 100644
-index 000000000000..0b03460eacb6
+index 000000000000..6790754f740a
 --- /dev/null
-+++ b/pkgs/by-name/fi/fixDarwinDylibNames/hook.sh
-@@ -0,0 +1,43 @@
-+# On macOS, binaries refer to dynamic library dependencies using
-+# either relative paths (e.g. "libicudata.dylib", searched relative to
-+# $DYLD_LIBRARY_PATH) or absolute paths
-+# (e.g. "/nix/store/.../lib/libicudata.dylib").  In Nix, the latter is
-+# preferred since it allows programs to just work.  When linking
-+# against a library (e.g. "-licudata"), the linker uses the install
-+# name embedded in the dylib (which can be shown using "otool -D").
-+# Most packages create dylibs with absolute install names, but some do
-+# not.  This setup hook fixes dylibs by setting their install names to
-+# their absolute path (using "install_name_tool -id").  It also
-+# rewrites references in other dylibs to absolute paths.
++++ b/pkgs/by-name/de/desktopToDarwinBundle/hook.sh
+@@ -0,0 +1,263 @@
++# shellcheck shell=bash
++fixupOutputHooks+=('convertDesktopFiles $prefix')
 +
-+fixupOutputHooks+=('fixDarwinDylibNamesIn $prefix')
++# Get a param out of a desktop file. First parameter is the file and the second
++# is the key who's value we should fetch.
++getDesktopParam() {
++    local file="$1"
++    local key="$2"
++    local line k v
 +
-+fixDarwinDylibNames() {
-+    local flags=()
-+    local old_id
++    while read -r line; do
++        if [[ "$line" = *=* ]]; then
++            k="${line%%=*}"
++            v="${line#*=}"
 +
-+    for fn in "$@"; do
-+        flags+=(-change "$(basename "$fn")" "$fn")
-+    done
-+
-+    for fn in "$@"; do
-+        if [ -L "$fn" ]; then continue; fi
-+        echo "$fn: fixing dylib"
-+        set +e
-+        int_out=$(@targetPrefix@install_name_tool -id "$fn" "${flags[@]}" "$fn" 2>&1)
-+        result=$?
-+        set -e
-+        if [ "$result" -ne 0 ] &&
-+            ! grep -q -e "shared library stub file and can't be changed" \
-+                      -e "is not a Mach-O file" <<< "$int_out"
-+        then
-+            echo "$int_out" >&2
-+            exit "$result"
++            if [[ "$k" = "$key" ]]; then
++                echo "$v"
++                return
++            fi
 +        fi
-+    done
++    done < "$file"
++
++    return 1
 +}
 +
-+fixDarwinDylibNamesIn() {
-+    local dir="$1"
-+    fixDarwinDylibNames $(find "$dir" -name "*.dylib" -o -name "*.so" -o -name "*.so.*")
++# Convert a freedesktop.org icon theme for a given app to a .icns file. When possible, missing
++# icons are synthesized from SVG or rescaled from existing ones (when within the size threshold).
++convertIconTheme() {
++    local -r out=$1
++    local -r sharePath=$2
++    local -r iconName=$3
++    local -r theme=${4:-hicolor}
++
++    # Sizes based on archived Apple documentation:
++    # https://developer.apple.com/design/human-interface-guidelines/macos/icons-and-images/app-icon#app-icon-sizes
++    local -ra iconSizes=(16 32 128 256 512)
++    local -ra scales=([1]="" [2]="@2")
++
++    # Based loosely on the algorithm at:
++    # https://specifications.freedesktop.org/icon-theme-spec/latest/#icon_lookup
++    # Assumes threshold = 2 for ease of implementation.
++    function findIcon() {
++        local -r iconSize=$1
++        local -r scale=$2
++
++        local scaleSuffix=${scales[$scale]}
++        local exactSize=${iconSize}x${iconSize}${scaleSuffix}
++
++        local -a validSizes=(
++            ${exactSize}
++            $((iconSize + 1))x$((iconSize + 1))${scaleSuffix}
++            $((iconSize + 2))x$((iconSize + 2))${scaleSuffix}
++            $((iconSize - 1))x$((iconSize - 1))${scaleSuffix}
++            $((iconSize - 2))x$((iconSize - 2))${scaleSuffix}
++        )
++
++        local fallbackIcon=
++
++        for iconIndex in "${!candidateIcons[@]}"; do
++            for maybeSize in "${validSizes[@]}"; do
++                icon=${candidateIcons[$iconIndex]}
++                if [[ $icon = */$maybeSize/* ]]; then
++                    if [[ $maybeSize = $exactSize ]]; then
++                        echo "fixed $icon"
++                        return 0
++                    else
++                        echo "threshold $icon"
++                        return 0
++                    fi
++                elif [[ -a $icon && -z "$fallbackIcon" ]]; then
++                    fallbackIcon="$icon"
++                fi
++            done
++        done
++
++        if [[ -n "$fallbackIcon" ]]; then
++            echo "fallback $fallbackIcon"
++            return 0
++        fi
++
++        echo "scalable"
++    }
++
++    function resizeIcon() {
++        local -r in=$1
++        local -r out=$2
++        local -r iconSize=$3
++        local -r scale=$4
++
++        local density=$((72 * scale))x$((72 * scale))
++        local dim=$((iconSize * scale))
++
++        echo "desktopToDarwinBundle: resizing icon $in to $out, size $dim" >&2
++        magick convert -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
++        convertIfUnsupportedIcon "$out" "$iconSize" "$scale"
++    }
++
++    function synthesizeIcon() {
++        local -r in=$1
++        local -r out=$2
++        local -r iconSize=$3
++        local -r scale=$4
++
++        if [[ $in != '-' ]]; then
++            local density=$((72 * scale))x$((72 * scale))
++            local dim=$((iconSize * scale))
++
++            echo "desktopToDarwinBundle: rasterizing svg $in to $out, size $dim" >&2
++            rsvg-convert --keep-aspect-ratio --width "$dim" --height "$dim" "$in" --output "$out"
++            magick convert -density "$density" -units PixelsPerInch "$out" "$out"
++            convertIfUnsupportedIcon "$out" "$iconSize" "$scale"
++        else
++            return 1
++        fi
++    }
++
++    # macOS does not correctly display 16x and 32x png icons on app bundles
++    # they need to be converted to argb
++    function convertIfUnsupportedIcon() {
++        local -r in=$1
++        local -r iconSize=$2
++        local -r scale=$3
++        local -r out=${in%.png}.argb
++
++        if [[ ($scale -eq 1) && ($iconSize -eq 32 || $iconSize -eq 16) ]]; then
++            echo "desktopToDarwinBundle: converting ${iconSize}x icon to argb" >&2
++            icnsutil convert "$out" "$in"
++            rm "$in"
++        fi
++    }
++
++    function getIcons() {
++        local -r sharePath=$1
++        local -r iconname=$2
++        local -r theme=$3
++        local -r resultdir=$(mktemp -d)
++
++        local -ar candidateIcons=(
++            "${sharePath}/icons/${theme}/"*"/${iconname}.png"
++            "${sharePath}/icons/${theme}/"*"/${iconname}.xpm"
++        )
++
++        local -a scalableIcon=("${sharePath}/icons/${theme}/scalable/${iconname}.svg"*)
++        if [[ ${#scalableIcon[@]} = 0 ]]; then
++            scalableIcon=('-')
++        fi
++
++        # Tri-state variable, NONE means no icons have been found, an empty
++        # icns file will be generated, not sure that's necessary because macOS
++        # will default to a generic icon if no icon can be found.
++        #
++        # OTHER means an appropriate icon was found.
++        #
++        # Any other value is a path to an icon file that isn't scalable or
++        # within the threshold. This is used as a fallback in case no better
++        # icon can be found and will be scaled as much as
++        # necessary to result in appropriate icon sizes.
++        local foundIcon=NONE
++        for iconSize in "${iconSizes[@]}"; do
++            for scale in "${!scales[@]}"; do
++                local iconResult=$(findIcon $iconSize $scale)
++                local type=${iconResult%% *}
++                local icon=${iconResult#* }
++                local scaleSuffix=${scales[$scale]}
++                local result=${resultdir}/${iconSize}x${iconSize}${scales[$scale]}${scaleSuffix:+x}.png
++                echo "desktopToDarwinBundle: using $type icon $icon for size $iconSize$scaleSuffix" >&2
++                case $type in
++                    fixed)
++                        local density=$((72 * scale))x$((72 * scale))
++                        magick convert -density "$density" -units PixelsPerInch "$icon" "$result"
++                        convertIfUnsupportedIcon "$result" "$iconSize" "$scale"
++                        foundIcon=OTHER
++                        ;;
++                    threshold)
++                        # Synthesize an icon of the exact size if a scalable icon is available
++                        # instead of scaling one and ending up with a fuzzy icon.
++                        if ! synthesizeIcon "${scalableIcon[0]}" "$result" "$iconSize" "$scale"; then
++                            resizeIcon "$icon" "$result" "$iconSize" "$scale"
++                        fi
++                        foundIcon=OTHER
++                        ;;
++                    scalable)
++                        synthesizeIcon "${scalableIcon[0]}" "$result" "$iconSize" "$scale" || true
++                        foundIcon=OTHER
++                        ;;
++                    fallback)
++                        # Use the largest size available to scale to
++                        # appropriate sizes.
++                        if [[ $foundIcon != OTHER ]]; then
++                          foundIcon=$icon
++                        fi
++                        ;;
++                    *)
++                        ;;
++                esac
++            done
++        done
++        if [[ $foundIcon != NONE && $foundIcon != OTHER ]]; then
++            # Ideally we'd only resize to whatever the closest sizes are,
++            # starting from whatever icon sizes are available.
++            for iconSize in 16 32 128 256 512; do
++              local result=${resultdir}/${iconSize}x${iconSize}.png
++              resizeIcon "$foundIcon" "$result" "$iconSize" 1
++            done
++        fi
++        echo "$resultdir"
++    }
++
++    iconsdir=$(getIcons "$sharePath" "apps/${iconName}" "$theme")
++    if [[ -n "$(ls -A1 "$iconsdir")" ]]; then
++        icnsutil compose --toc "$out/${iconName}.icns" "$iconsdir/"*
++    else
++        echo "Warning: no icons were found. Creating an empty icon for ${iconName}.icns."
++        touch "$out/${iconName}.icns"
++    fi
 +}
-diff --git a/pkgs/by-name/fi/fixDarwinDylibNames/package.nix b/pkgs/by-name/fi/fixDarwinDylibNames/package.nix
++
++processExecFieldCodes() {
++  local -r file=$1
++  local -r execRaw=$(getDesktopParam "${file}" "Exec")
++  local -r execNoK="${execRaw/\%k/${file}}"
++  local -r execNoKC="${execNoK/\%c/$(getDesktopParam "${file}" "Name")}"
++  local -r icon=$(getDesktopParam "${file}" "Icon")
++  local -r execNoKCI="${execNoKC/\%i/${icon:+--icon }${icon}}"
++  local -r execNoKCIfu="${execNoKCI/ \%[fu]/}"
++  local -r exec="${execNoKCIfu/ \%[FU]/}"
++  if [[ "$exec" != "$execRaw" ]]; then
++    echo 1>&2 "desktopToDarwinBundle: Application bundles do not understand desktop entry field codes. Changed '$execRaw' to '$exec'."
++  fi
++  echo "$exec"
++}
++
++# For a given .desktop file, generate a darwin '.app' bundle for it.
++convertDesktopFile() {
++    local -r file=$1
++    local -r sharePath=$(dirname "$(dirname "$file")")
++    local -r name=$(getDesktopParam "${file}" "Name")
++    local -r macOSExec=$(getDesktopParam "${file}" "X-macOS-Exec")
++    if [[ "$macOSExec" ]]; then
++      local -r exec="$macOSExec"
++    else
++      local -r exec=$(processExecFieldCodes "${file}")
++    fi
++    local -r iconName=$(getDesktopParam "${file}" "Icon")
++    local -r squircle=$(getDesktopParam "${file}" "X-macOS-SquircleIcon")
++
++    mkdir -p "${!outputBin}/Applications/${name}.app/Contents/MacOS"
++    mkdir -p "${!outputBin}/Applications/${name}.app/Contents/Resources"
++
++    convertIconTheme "${!outputBin}/Applications/${name}.app/Contents/Resources" "$sharePath" "$iconName"
++
++    write-darwin-bundle "${!outputBin}" "$name" "$exec" "$iconName" "$squircle"
++}
++
++convertDesktopFiles() {
++    local dir="$1/share/applications/"
++
++    if [ -d "${dir}" ]; then
++        for desktopFile in $(find "$dir" -iname "*.desktop"); do
++            convertDesktopFile "$desktopFile";
++        done
++    fi
++}
+diff --git a/pkgs/by-name/de/desktopToDarwinBundle/package.nix b/pkgs/by-name/de/desktopToDarwinBundle/package.nix
 new file mode 100644
-index 000000000000..62956b1d2c55
+index 000000000000..839871aa0dd1
 --- /dev/null
-+++ b/pkgs/by-name/fi/fixDarwinDylibNames/package.nix
-@@ -0,0 +1,13 @@
++++ b/pkgs/by-name/de/desktopToDarwinBundle/package.nix
+@@ -0,0 +1,18 @@
 +{
-+  lib,
-+  darwin,
 +  makeSetupHook,
++  onlyBin,
++  writeDarwinBundle,
++  librsvg,
++  imagemagick,
++  python3Packages,
 +}:
 +
 +makeSetupHook {
-+  name = "fix-darwin-dylib-names-hook";
-+  substitutions = {
-+    inherit (darwin.binutils) targetPrefix;
-+  };
-+  meta.platforms = lib.platforms.darwin;
++  name = "desktop-to-darwin-bundle-hook";
++  propagatedBuildInputs = [
++    writeDarwinBundle
++    librsvg
++    imagemagick
++    (onlyBin python3Packages.icnsutil)
++  ];
 +} ./hook.sh
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f4cd9d42cc99..61f8ae12fb28 100644
+index 61f8ae12fb28..9e65b3f58777 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -794,12 +794,6 @@ with pkgs;
+@@ -796,16 +796,6 @@ with pkgs;
  
-   inherit (lib.systems) platforms;
- 
--  fixDarwinDylibNames = makeSetupHook {
--    name = "fix-darwin-dylib-names-hook";
--    substitutions = { inherit (darwin.binutils) targetPrefix; };
--    meta.platforms = lib.platforms.darwin;
--  } ../build-support/setup-hooks/fix-darwin-dylib-names.sh;
--
    writeDarwinBundle = callPackage ../build-support/make-darwin-bundle/write-darwin-bundle.nix { };
  
-   desktopToDarwinBundle = makeSetupHook {
+-  desktopToDarwinBundle = makeSetupHook {
+-    name = "desktop-to-darwin-bundle-hook";
+-    propagatedBuildInputs = [
+-      writeDarwinBundle
+-      librsvg
+-      imagemagick
+-      (onlyBin python3Packages.icnsutil)
+-    ];
+-  } ../build-support/setup-hooks/desktop-to-darwin-bundle.sh;
+-
+   keepBuildTree = makeSetupHook {
+     name = "keep-build-tree-hook";
+   } ../build-support/setup-hooks/keep-build-tree.sh;
