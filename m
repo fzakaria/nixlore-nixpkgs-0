@@ -1,43 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/38] bento: 1.8.2 -> 1.9.0
-Date: Wed, 16 Jul 2025 21:41:18 +0000
-Message-ID: <425926.patch.6e76213ffea7@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/38] kubo: fix source hash
+Date: Wed, 16 Jul 2025 21:41:19 +0000
+Message-ID: <425926.patch.fa9a2b5e1378@nixpkgs.nixlore.dev>
 In-Reply-To: <425926@nixpkgs.nixlore.dev>
 References: <425926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425926/commits/6e76213ffea796998af420f2817f5295d94cada5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425926/commits/fa9a2b5e1378fb5f345ccf91f7acc0d452ffdc21
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The tarball was changed for some reason. I compared the two archives and the only difference I could find were newer timestamps.
 ---
- pkgs/by-name/be/bento/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ku/kubo/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/be/bento/package.nix b/pkgs/by-name/be/bento/package.nix
-index 3769dc5d2e26..f660f06f2c0b 100644
---- a/pkgs/by-name/be/bento/package.nix
-+++ b/pkgs/by-name/be/bento/package.nix
-@@ -8,17 +8,17 @@
- 
- buildGoModule rec {
-   pname = "bento";
--  version = "1.8.2";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "warpstreamlabs";
-     repo = "bento";
-     tag = "v${version}";
--    hash = "sha256-EAEeyMWXL/OL/LGgOQxvXtwrrVXtqY05AMeU5z86tks=";
-+    hash = "sha256-rAm9Jn1elux02W0sbMOvQmYyg9ONuSqyStVt1ieTFBk=";
+diff --git a/pkgs/by-name/ku/kubo/package.nix b/pkgs/by-name/ku/kubo/package.nix
+index 72e95894d686..4c887e9c1dc2 100644
+--- a/pkgs/by-name/ku/kubo/package.nix
++++ b/pkgs/by-name/ku/kubo/package.nix
+@@ -16,7 +16,7 @@ buildGoModule rec {
+   # Kubo makes changes to its source tarball that don't match the git source.
+   src = fetchurl {
+     url = "https://github.com/ipfs/kubo/releases/download/${rev}/kubo-source.tar.gz";
+-    hash = "sha256-KrNP3JMkyTo6hghLLGWerH1Oz3HsnTI5jCfqRbp6AR8=";
++    hash = "sha256-JbWt6d1cX3F2lmivjszcxcyE+wKYk+Sy03xhb4E3oHw=";
    };
  
-   proxyVendor = true;
--  vendorHash = "sha256-N3YkY1wfxdPnwbEXDxHi/J3Oi3qiNtDMOwvSThX6cf0=";
-+  vendorHash = "sha256-Dwf4q5lXO2gtvfB0Ib5LmaXg/MSNir+RzLU4rfE/mB4=";
- 
-   subPackages = [
-     "cmd/bento"
+   # tarball contains multiple files/directories
