@@ -1,58 +1,50 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] scx.cscheds: fix build
-Date: Wed, 16 Jul 2025 09:39:57 +0000
-Message-ID: <425737.patch.6c456beaf796@nixpkgs.nixlore.dev>
-In-Reply-To: <425737@nixpkgs.nixlore.dev>
-References: <425737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubo: fix source hash
+Date: Wed, 16 Jul 2025 09:40:07 +0000
+Message-ID: <425738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425737/commits/6c456beaf79617621a5c95729d8a460c0d071655
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425738
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by doing this in postFixup, we hopefully don't create a cycle
-here obviously this is a dirty fix, but better solutions can be
-thought later
-Closes https://github.com/NixOS/nixpkgs/issues/425498
+The tarball was changed for some reason. I compared the two archives and the only difference I could find were newer timestamps.
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
-(cherry picked from commit a15f79a5d2abace70512fe3bdd2b7338baa85c1d)
+Fixes https://github.com/NixOS/nixpkgs/pull/425194#issuecomment-3073977759.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/os-specific/linux/scx/scx_cscheds.nix    | 7 +++----
- pkgs/os-specific/linux/scx/scx_rustscheds.nix | 3 +--
- 2 files changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/scx/scx_cscheds.nix b/pkgs/os-specific/linux/scx/scx_cscheds.nix
-index d262c8b0d513..e024239ccb50 100644
---- a/pkgs/os-specific/linux/scx/scx_cscheds.nix
-+++ b/pkgs/os-specific/linux/scx/scx_cscheds.nix
-@@ -118,10 +118,9 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
- 
-   # We copy the compiled header files to the dev output
-   # These are needed for the rust schedulers
--  preInstall = ''
--    mkdir -p ${placeholder "dev"}/libbpf ${placeholder "dev"}/bpftool
--    cp -r libbpf/* ${placeholder "dev"}/libbpf/
--    cp -r bpftool/* ${placeholder "dev"}/bpftool/
-+  postFixup = ''
-+    mkdir -p ${placeholder "dev"}
-+    cp -r libbpf ${placeholder "dev"}
-   '';
- 
-   outputs = [
-diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-index ed58e7bc7726..5678a8a788ba 100644
---- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-+++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-@@ -20,8 +20,7 @@ rustPlatform.buildRustPackage {
- 
-   # Copy compiled headers and libs from scx.cscheds
-   postPatch = ''
--    mkdir bpftool libbpf
--    cp -r ${scx.cscheds.dev}/bpftool/* bpftool/
-+    mkdir libbpf
-     cp -r ${scx.cscheds.dev}/libbpf/* libbpf/
-   '';
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425738
+base-commit: a15f79a5d2abace70512fe3bdd2b7338baa85c1d
