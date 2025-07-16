@@ -1,48 +1,99 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprland: 0.49.0 -> 0.50.0
-Date: Wed, 16 Jul 2025 14:19:48 +0000
-Message-ID: <425803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprland: 0.49.0 -> 0.50.0
+Date: Wed, 16 Jul 2025 14:19:49 +0000
+Message-ID: <425803.patch.98fb9b095b6c@nixpkgs.nixlore.dev>
+In-Reply-To: <425803@nixpkgs.nixlore.dev>
+References: <425803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425803/commits/98fb9b095b6c6280686575d0dc064d589fbc1cd5
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[CHANGELOG](https://github.com/hyprwm/Hyprland/releases/tag/v0.50.0)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/hy/hyprland/info.json   |  8 ++++----
+ pkgs/by-name/hy/hyprland/package.nix | 10 ++++++----
+ pkgs/top-level/all-packages.nix      |  2 +-
+ 3 files changed, 11 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425803
-base-commit: 1f2103d6b4eda043fcf9e3b9b1f92547c217ddb0
+diff --git a/pkgs/by-name/hy/hyprland/info.json b/pkgs/by-name/hy/hyprland/info.json
+index bb4eebd26add..a41610b398e6 100644
+--- a/pkgs/by-name/hy/hyprland/info.json
++++ b/pkgs/by-name/hy/hyprland/info.json
+@@ -1,7 +1,7 @@
+ {
+   "branch": "main",
+-  "commit_hash": "9958d297641b5c84dcff93f9039d80a5ad37ab00",
+-  "commit_message": "version: bump to 0.49.0",
+-  "date": "2025-05-08",
+-  "tag": "v0.49.0"
++  "commit_hash": "c4a4c341568944bd4fb9cd503558b2de602c0213",
++  "commit_message": "version: bump to 0.50.0",
++  "date": "2025-07-16",
++  "tag": "v0.50.0"
+ }
+diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
+index 4ad3601c78f8..95cf03e4f21e 100644
+--- a/pkgs/by-name/hy/hyprland/package.nix
++++ b/pkgs/by-name/hy/hyprland/package.nix
+@@ -41,13 +41,13 @@
+   xwayland,
+   debug ? false,
+   enableXWayland ? true,
+-  legacyRenderer ? false,
+   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+   wrapRuntimeDeps ? true,
+   # deprecated flags
+   nvidiaPatches ? false,
+   hidpiXWayland ? false,
+   enableNvidiaPatches ? false,
++  legacyRenderer ? false,
+ }:
+ let
+   inherit (builtins)
+@@ -83,17 +83,20 @@ assert assertMsg (!nvidiaPatches) "The option `nvidiaPatches` has been removed."
+ assert assertMsg (!enableNvidiaPatches) "The option `enableNvidiaPatches` has been removed.";
+ assert assertMsg (!hidpiXWayland)
+   "The option `hidpiXWayland` has been removed. Please refer https://wiki.hyprland.org/Configuring/XWayland";
++assert assertMsg (
++  !legacyRenderer
++) "The option `legacyRenderer` has been removed. Legacy renderer is no longer supported.";
+ 
+ customStdenv.mkDerivation (finalAttrs: {
+   pname = "hyprland" + optionalString debug "-debug";
+-  version = "0.49.0";
++  version = "0.50.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = "hyprland";
+     fetchSubmodules = true;
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3RVRQr+2WKBflZSsoLym9RwyqHWPk/J5WRtuJ0hgA+g=";
++    hash = "sha256-mXpj4jmQ4vwVPnsqqoQj87ZY2b1C4TFQlSOhYrjXeDI=";
+   };
+ 
+   postPatch = ''
+@@ -180,7 +183,6 @@ customStdenv.mkDerivation (finalAttrs: {
+   mesonFlags = concatLists [
+     (mapAttrsToList mesonEnable {
+       "xwayland" = enableXWayland;
+-      "legacy_renderer" = legacyRenderer;
+       "systemd" = withSystemd;
+       "uwsm" = false;
+       "hyprpm" = false;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 051406104167..a4142e731874 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2226,7 +2226,7 @@ with pkgs;
+   };
+ 
+   hyprland = callPackage ../by-name/hy/hyprland/package.nix {
+-    stdenv = gcc14Stdenv;
++    stdenv = gcc15Stdenv;
+   };
+ 
+   hyprpolkitagent = callPackage ../by-name/hy/hyprpolkitagent/package.nix {
