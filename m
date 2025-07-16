@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoneminder: set platforms to linux
-Date: Wed, 16 Jul 2025 08:10:03 +0000
-Message-ID: <425689.merged.1752653403@nixpkgs.nixlore.dev>
-In-Reply-To: <425689@nixpkgs.nixlore.dev>
-References: <425689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig-zlint: 0.7.6 -> 0.7.8
+Date: Wed, 16 Jul 2025 08:11:57 +0000
+Message-ID: <425658.r3023699636@nixpkgs.nixlore.dev>
+In-Reply-To: <425658@nixpkgs.nixlore.dev>
+References: <425658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425689
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425658#pullrequestreview-3023699636
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1953fb551ccd83b75497a8800b28df5d0ef2f74.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
