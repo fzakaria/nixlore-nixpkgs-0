@@ -1,48 +1,76 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] esphome: 2025.6.3 -> 2025.7.0
-Date: Wed, 16 Jul 2025 11:37:56 +0000
-Message-ID: <425758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] esphome: 2025.6.3 -> 2025.7.0
+Date: Wed, 16 Jul 2025 11:37:57 +0000
+Message-ID: <425758.patch.4e8394cfa77c@nixpkgs.nixlore.dev>
+In-Reply-To: <425758@nixpkgs.nixlore.dev>
+References: <425758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425758/commits/4e8394cfa77c9e26dbd7ca070f3c33901c31a767
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/esphome/esphome/releases/tag/2025.7.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/es/esphome/package.nix | 25 +++++--------------------
+ 1 file changed, 5 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425758
-base-commit: 6acc670eb9f31f7a36468a69a65acfc5b6774eae
+diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
+index 28a769b5bff1..018a519aa37c 100644
+--- a/pkgs/by-name/es/esphome/package.nix
++++ b/pkgs/by-name/es/esphome/package.nix
+@@ -34,14 +34,14 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "esphome";
+-  version = "2025.6.3";
++  version = "2025.7.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "esphome";
+     repo = "esphome";
+     tag = version;
+-    hash = "sha256-3Xcxn12QKQg0jxdOPP7y01YaikvxmPPX9JL2JBvdsUM=";
++    hash = "sha256-EUnptlO9Ya6GWLP7FU3gWOAs2O5xzrHhyHr8LpomapY=";
+   };
+ 
+   build-system = with python.pkgs; [
+@@ -82,6 +82,7 @@ python.pkgs.buildPythonApplication rec {
+     esphome-glyphsets
+     freetype-py
+     icmplib
++    jinja2
+     kconfiglib
+     packaging
+     paho-mqtt
+@@ -135,25 +136,9 @@ python.pkgs.buildPythonApplication rec {
+     ]
+     ++ [ versionCheckHook ];
+ 
+-  disabledTests = [
+-    # race condition, also visible in upstream tests
+-    # tests/dashboard/test_web_server.py:78: IndexError
+-    "test_devices_page"
+-
++  disabledTestPaths = [
+     # platformio builds; requires networking for dependency resolution
+-    "test_api_message_size_batching"
+-    "test_host_mode_basic"
+-    "test_host_mode_batch_delay"
+-    "test_host_mode_empty_string_options"
+-    "test_host_mode_entity_fields"
+-    "test_host_mode_fan_preset"
+-    "test_host_mode_many_entities"
+-    "test_host_mode_many_entities_multiple_connections"
+-    "test_host_mode_noise_encryption"
+-    "test_host_mode_noise_encryption_wrong_key"
+-    "test_host_mode_reconnect"
+-    "test_host_mode_with_sensor"
+-    "test_large_message_batching"
++    "tests/integration"
+   ];
+ 
+   preCheck = ''
