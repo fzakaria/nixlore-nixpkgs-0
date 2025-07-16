@@ -1,15 +1,50 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish-lsp: 1.0.9-1 -> 1.0.11-pre.3
-Date: Wed, 16 Jul 2025 16:53:17 +0000
-Message-ID: <425832.c3079445915@nixpkgs.nixlore.dev>
-In-Reply-To: <425832@nixpkgs.nixlore.dev>
-References: <425832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] extractpdfmark: fix build with gettext 0.25
+Date: Wed, 16 Jul 2025 16:53:20 +0000
+Message-ID: <425806.c3079446055@nixpkgs.nixlore.dev>
+In-Reply-To: <425806@nixpkgs.nixlore.dev>
+References: <425806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425832#issuecomment-3079445915
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425806#issuecomment-3079446055
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workflow failing for x86_64-linux... but maybe that's just a Github Actions problem. I've only got `x86_64-darwin` access right now, so can't test it locally.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425806`
+Commit: `f754332301d564c2b456d122da352295d6f9c428`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- clevis
+- clevis.man
+- denemo
+- disorderfs
+- extractpdfmark
+- frescobaldi
+- frescobaldi.dist
+- rep (kakounePlugins.rep)
+- lilypond
+- lilypond-unstable
+- lilypond-unstable-with-fonts
+- lilypond-with-fonts
+- luksmeta
+- python312Packages.jianpu-ly
+- python312Packages.jianpu-ly.dist
+- python313Packages.jianpu-ly
+- python313Packages.jianpu-ly.dist
+- solfege
+- tang
+- tang.man
