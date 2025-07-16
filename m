@@ -1,37 +1,31 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] kbd: 2.7.1 -> 2.8.0
-Date: Wed, 16 Jul 2025 20:10:04 +0000
-Message-ID: <425898.patch.e54843b9a7ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] kbd: enable parallel building
+Date: Wed, 16 Jul 2025 20:10:05 +0000
+Message-ID: <425898.patch.2f6b53822a3b@nixpkgs.nixlore.dev>
 In-Reply-To: <425898@nixpkgs.nixlore.dev>
 References: <425898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/e54843b9a7bae09e40616cb4bf8910522b716cbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/2f6b53822a3b3c4008f4d7d552d2af134a810567
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lore.kernel.org/kbd/aDmDTB_oRNU8UsWy@example.org/T/#u
 ---
- pkgs/by-name/kb/kbd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/kb/kbd/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
-index c85e05fc552f..f14dbb6a9afe 100644
+index f14dbb6a9afe..d6e0b28ba3c0 100644
 --- a/pkgs/by-name/kb/kbd/package.nix
 +++ b/pkgs/by-name/kb/kbd/package.nix
-@@ -18,11 +18,11 @@
+@@ -75,6 +75,8 @@ stdenv.mkDerivation rec {
+       src/vlock/Makefile.am
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "kbd";
--  version = "2.7.1";
-+  version = "2.8.0";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/kbd/${pname}-${version}.tar.xz";
--    sha256 = "sha256-8WfYmdkrVszxL29JNVFz+ThwqV8V2K7r9f3NKKYhrKg=";
-+    hash = "sha256-AfWAbafR009ZS3sqauGrIyFTRM8QZOjtzTqQ/vl3ahE=";
-   };
- 
-   # vlock is moved into its own output, since it depends on pam. This
++  enableParallelBuilding = true;
++
+   postInstall = ''
+     for i in $out/bin/unicode_{start,stop}; do
+       substituteInPlace "$i" \
