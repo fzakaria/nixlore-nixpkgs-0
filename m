@@ -1,110 +1,115 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/34] validatePkgConfig: move to by-name
-Date: Wed, 16 Jul 2025 20:24:47 +0000
-Message-ID: <425903.patch.211abdb2e01a@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/34] mesonEmulatorHook: move to by-name
+Date: Wed, 16 Jul 2025 20:24:48 +0000
+Message-ID: <425903.patch.ba49643c29c3@nixpkgs.nixlore.dev>
 In-Reply-To: <425903@nixpkgs.nixlore.dev>
 References: <425903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/211abdb2e01a95c49ef797159fae07aeb0ab89bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/ba49643c29c35711fc5802de301d6dde4e7eb634
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-hooks/validate-pkg-config.sh         | 18 ------------------
- pkgs/by-name/va/validatePkgConfig/hook.sh      | 18 ++++++++++++++++++
- pkgs/by-name/va/validatePkgConfig/package.nix  | 13 +++++++++++++
- pkgs/top-level/all-packages.nix                |  8 --------
- 4 files changed, 31 insertions(+), 26 deletions(-)
- delete mode 100644 pkgs/build-support/setup-hooks/validate-pkg-config.sh
- create mode 100644 pkgs/by-name/va/validatePkgConfig/hook.sh
- create mode 100644 pkgs/by-name/va/validatePkgConfig/package.nix
+ pkgs/by-name/me/meson/emulator-hook.sh        |  5 ----
+ pkgs/by-name/me/mesonEmulatorHook/hook.sh     |  5 ++++
+ pkgs/by-name/me/mesonEmulatorHook/package.nix | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 25 -----------------
+ 4 files changed, 32 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/by-name/me/meson/emulator-hook.sh
+ create mode 100644 pkgs/by-name/me/mesonEmulatorHook/hook.sh
+ create mode 100644 pkgs/by-name/me/mesonEmulatorHook/package.nix
 
-diff --git a/pkgs/build-support/setup-hooks/validate-pkg-config.sh b/pkgs/build-support/setup-hooks/validate-pkg-config.sh
+diff --git a/pkgs/by-name/me/meson/emulator-hook.sh b/pkgs/by-name/me/meson/emulator-hook.sh
 deleted file mode 100644
-index c212a1f5301a..000000000000
---- a/pkgs/build-support/setup-hooks/validate-pkg-config.sh
+index 4f08087cf5f5..000000000000
+--- a/pkgs/by-name/me/meson/emulator-hook.sh
 +++ /dev/null
-@@ -1,18 +0,0 @@
--# This setup hook validates each pkgconfig file in each output.
--
--fixupOutputHooks+=(_validatePkgConfig)
--
--_validatePkgConfig() {
--    local bail=0
--    for pc in $(find "$prefix" -name '*.pc'); do
--        # Do not fail immediately. It's nice to see all errors when
--        # there are multiple pkgconfig files.
--        if ! $PKG_CONFIG --validate "$pc"; then
--            bail=1
--        fi
--    done
--
--    if [ $bail -eq 1 ]; then
--        exit 1
--    fi
+@@ -1,5 +0,0 @@
+-add_meson_exe_wrapper_cross_flag() {
+-  mesonFlagsArray+=(--cross-file=@crossFile@)
 -}
-diff --git a/pkgs/by-name/va/validatePkgConfig/hook.sh b/pkgs/by-name/va/validatePkgConfig/hook.sh
+-
+-preConfigureHooks+=(add_meson_exe_wrapper_cross_flag)
+diff --git a/pkgs/by-name/me/mesonEmulatorHook/hook.sh b/pkgs/by-name/me/mesonEmulatorHook/hook.sh
 new file mode 100644
-index 000000000000..c212a1f5301a
+index 000000000000..4f08087cf5f5
 --- /dev/null
-+++ b/pkgs/by-name/va/validatePkgConfig/hook.sh
-@@ -0,0 +1,18 @@
-+# This setup hook validates each pkgconfig file in each output.
-+
-+fixupOutputHooks+=(_validatePkgConfig)
-+
-+_validatePkgConfig() {
-+    local bail=0
-+    for pc in $(find "$prefix" -name '*.pc'); do
-+        # Do not fail immediately. It's nice to see all errors when
-+        # there are multiple pkgconfig files.
-+        if ! $PKG_CONFIG --validate "$pc"; then
-+            bail=1
-+        fi
-+    done
-+
-+    if [ $bail -eq 1 ]; then
-+        exit 1
-+    fi
++++ b/pkgs/by-name/me/mesonEmulatorHook/hook.sh
+@@ -0,0 +1,5 @@
++add_meson_exe_wrapper_cross_flag() {
++  mesonFlagsArray+=(--cross-file=@crossFile@)
 +}
-diff --git a/pkgs/by-name/va/validatePkgConfig/package.nix b/pkgs/by-name/va/validatePkgConfig/package.nix
++
++preConfigureHooks+=(add_meson_exe_wrapper_cross_flag)
+diff --git a/pkgs/by-name/me/mesonEmulatorHook/package.nix b/pkgs/by-name/me/mesonEmulatorHook/package.nix
 new file mode 100644
-index 000000000000..a46c6c475f16
+index 000000000000..0605ef42f23a
 --- /dev/null
-+++ b/pkgs/by-name/va/validatePkgConfig/package.nix
-@@ -0,0 +1,13 @@
++++ b/pkgs/by-name/me/mesonEmulatorHook/package.nix
+@@ -0,0 +1,27 @@
++# While building documentation, meson may want to run binaries for host, which needs an emulator.
++# Example of an error which this fixes
++# [Errno 8] Exec format error: './gdk3-scan'
 +{
++  lib,
++  stdenv,
 +  makeSetupHook,
-+  findutils,
-+  pkg-config,
++  writeText,
++  pkgs,
 +}:
 +
++let
++  hook =
++    assert lib.assertMsg (!stdenv.hostPlatform.canExecute stdenv.targetPlatform)
++      "mesonEmulatorHook may only be added to nativeBuildInputs when the target binaries can't be executed; however you are attempting to use it in a situation where ${stdenv.hostPlatform.config} can execute ${stdenv.targetPlatform.config}. Consider only adding mesonEmulatorHook according to a conditional based canExecute in your package expression.";
++    ./hook.sh;
++in
++
 +makeSetupHook {
-+  name = "validate-pkg-config";
-+  propagatedBuildInputs = [
-+    findutils
-+    pkg-config
-+  ];
-+} ./hook.sh
++  name = "mesonEmulatorHook";
++  substitutions = {
++    crossFile = writeText "cross-file.conf" ''
++      [binaries]
++      exe_wrapper = '${lib.escape [ "'" "\\" ] (stdenv.targetPlatform.emulator pkgs)}'
++    '';
++  };
++} hook
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 26a7667ec52f..681e7b8202b5 100644
+index 681e7b8202b5..e7a01f16158d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -818,14 +818,6 @@ with pkgs;
-     name = "separate-debug-info-hook";
-   } ../build-support/setup-hooks/separate-debug-info.sh;
+@@ -2103,31 +2103,6 @@ with pkgs;
  
--  validatePkgConfig = makeSetupHook {
--    name = "validate-pkg-config";
--    propagatedBuildInputs = [
--      findutils
--      pkg-config
--    ];
--  } ../build-support/setup-hooks/validate-pkg-config.sh;
+   materialx = with python3Packages; toPythonApplication materialx;
+ 
+-  # while building documentation meson may want to run binaries for host
+-  # which needs an emulator
+-  # example of an error which this fixes
+-  # [Errno 8] Exec format error: './gdk3-scan'
+-  mesonEmulatorHook =
+-    makeSetupHook
+-      {
+-        name = "mesonEmulatorHook";
+-        substitutions = {
+-          crossFile = writeText "cross-file.conf" ''
+-            [binaries]
+-            exe_wrapper = '${lib.escape [ "'" "\\" ] (stdenv.targetPlatform.emulator pkgs)}'
+-          '';
+-        };
+-      }
+-      # The throw is moved into the `makeSetupHook` derivation, so that its
+-      # outer level, but not its outPath can still be evaluated if the condition
+-      # doesn't hold. This ensures that splicing still can work correctly.
+-      (
+-        if (!stdenv.hostPlatform.canExecute stdenv.targetPlatform) then
+-          ../by-name/me/meson/emulator-hook.sh
+-        else
+-          throw "mesonEmulatorHook may only be added to nativeBuildInputs when the target binaries can't be executed; however you are attempting to use it in a situation where ${stdenv.hostPlatform.config} can execute ${stdenv.targetPlatform.config}. Consider only adding mesonEmulatorHook according to a conditional based canExecute in your package expression."
+-      );
 -
-   #package writers
-   writers = callPackage ../build-support/writers { };
+   mkspiffs = callPackage ../tools/filesystems/mkspiffs { };
  
+   mkspiffs-presets = recurseIntoAttrs (callPackages ../tools/filesystems/mkspiffs/presets.nix { });
