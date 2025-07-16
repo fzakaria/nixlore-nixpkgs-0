@@ -1,15 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
-Date: Wed, 16 Jul 2025 19:50:59 +0000
-Message-ID: <425831.r3026529546@nixpkgs.nixlore.dev>
-In-Reply-To: <425831@nixpkgs.nixlore.dev>
-References: <425831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapidraw: init at 1.2.12
+Date: Wed, 16 Jul 2025 20:03:50 +0000
+Message-ID: <425819.rc2211458876@nixpkgs.nixlore.dev>
+In-Reply-To: <425819.rc2211371498@nixpkgs.nixlore.dev>
+References: <425819@nixpkgs.nixlore.dev> <425819.rc2211371498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#pullrequestreview-3026529546
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819#discussion_r2211458876
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea. I see no issue with doing this; other than normal merge conflicts, I don't see why it would significantly impact any other planned changes to the template either.
+> diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +    [Desktop Entry]
+> +    Name=RapidRAW
+> +    Exec=rapidraw
+> +    Icon=rapidraw
+> +    Type=Application
+> +    Categories=Graphics;Photography;
+> +    Comment=A blazingly-fast, non-destructive, and GPU-accelerated RAW image editor
+> +    EOF
+
+Ooooh thats a thing??? ofc it is; it's nix
