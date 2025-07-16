@@ -1,15 +1,30 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.Agda: set `mainProgram`
+Subject: Re: [PATCH 0/2] cxxmatrix: init at 0-unstable-2024-06-17
 Date: Wed, 16 Jul 2025 17:27:49 +0000
-Message-ID: <425829.merged.1752686869@nixpkgs.nixlore.dev>
-In-Reply-To: <425829@nixpkgs.nixlore.dev>
-References: <425829@nixpkgs.nixlore.dev>
+Message-ID: <425836.rc2211064582@nixpkgs.nixlore.dev>
+In-Reply-To: <425836.patch.93f3f912bf07@nixpkgs.nixlore.dev>
+References: <425836@nixpkgs.nixlore.dev> <425836.patch.93f3f912bf07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425829
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425836#discussion_r2211064582
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5b7598a480af24935f0fea82c4ca5aa1d099d39.
+> diff --git a/pkgs/by-name/cx/cxxmatrix/package.nix b/pkgs/by-name/cx/cxxmatrix/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "akinomyoga";
+> +    repo = "cxxmatrix";
+> +    rev = "c8d4ecfb8b6c22bb93f3e10a9d203209ba193591";
+> +    hash = "sha256-5f0frZc5okqBhSU5wuv33DflvK9enBjmTSaUviaAFGo=";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+
+This isn't being used?
+
+```suggestion
+```
