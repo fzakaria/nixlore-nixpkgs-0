@@ -1,107 +1,48 @@
-From: "nikolaiser" <mail@nikolaiser.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vectorchord: update for rust 1.88.0
-Date: Wed, 16 Jul 2025 15:04:26 +0000
-Message-ID: <425811.patch.6b5d556b4f68@nixpkgs.nixlore.dev>
-In-Reply-To: <425811@nixpkgs.nixlore.dev>
-References: <425811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] game-music-emu: remove meta with lib
+Date: Wed, 16 Jul 2025 15:06:11 +0000
+Message-ID: <425812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425811/commits/6b5d556b4f6823062f362280969aba6b48f8549c
-X-GitHub-Login: nikolaiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425812
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0003-select_unpredictable-on-bool.diff    | 65 -------------------
- .../postgresql/ext/vectorchord/package.nix    |  5 --
- 2 files changed, 70 deletions(-)
- delete mode 100644 pkgs/servers/sql/postgresql/ext/vectorchord/0003-select_unpredictable-on-bool.diff
+Refactor meta section of game-music-emu.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/vectorchord/0003-select_unpredictable-on-bool.diff b/pkgs/servers/sql/postgresql/ext/vectorchord/0003-select_unpredictable-on-bool.diff
-deleted file mode 100644
-index 3a0bdbf7121e..000000000000
---- a/pkgs/servers/sql/postgresql/ext/vectorchord/0003-select_unpredictable-on-bool.diff
-+++ /dev/null
-@@ -1,65 +0,0 @@
--diff --git a/crates/algorithm/src/operator.rs b/crates/algorithm/src/operator.rs
--index 7de8d07..c496dcd 100644
----- a/crates/algorithm/src/operator.rs
--+++ b/crates/algorithm/src/operator.rs
--@@ -672,7 +672,7 @@ impl Operator for Op<VectOwned<f32>, L2> {
--                 use std::iter::zip;
--                 let dims = vector.dims();
--                 let t = zip(&code.1, centroid.slice())
---                    .map(|(&sign, &num)| std::hint::select_unpredictable(sign, num, -num))
--+                    .map(|(&sign, &num)| sign.select_unpredictable(num, -num))
--                     .sum::<f32>()
--                     / (dims as f32).sqrt();
--                 let sum_of_x_2 = code.0.dis_u_2;
--@@ -763,7 +763,7 @@ impl Operator for Op<VectOwned<f32>, Dot> {
--                 use std::iter::zip;
--                 let dims = vector.dims();
--                 let t = zip(&code.1, centroid.slice())
---                    .map(|(&sign, &num)| std::hint::select_unpredictable(sign, num, -num))
--+                    .map(|(&sign, &num)| sign.select_unpredictable(num, -num))
--                     .sum::<f32>()
--                     / (dims as f32).sqrt();
--                 let sum_of_x_2 = code.0.dis_u_2;
--@@ -854,7 +854,7 @@ impl Operator for Op<VectOwned<f16>, L2> {
--                 use std::iter::zip;
--                 let dims = vector.dims();
--                 let t = zip(&code.1, centroid.slice())
---                    .map(|(&sign, &num)| std::hint::select_unpredictable(sign, num, -num).to_f32())
--+                    .map(|(&sign, &num)| sign.select_unpredictable(num, -num).to_f32())
--                     .sum::<f32>()
--                     / (dims as f32).sqrt();
--                 let sum_of_x_2 = code.0.dis_u_2;
--@@ -945,7 +945,7 @@ impl Operator for Op<VectOwned<f16>, Dot> {
--                 use std::iter::zip;
--                 let dims = vector.dims();
--                 let t = zip(&code.1, centroid.slice())
---                    .map(|(&sign, &num)| std::hint::select_unpredictable(sign, num, -num).to_f32())
--+                    .map(|(&sign, &num)| sign.select_unpredictable(num, -num).to_f32())
--                     .sum::<f32>()
--                     / (dims as f32).sqrt();
--                 let sum_of_x_2 = code.0.dis_u_2;
--diff --git a/crates/simd/src/rotate.rs b/crates/simd/src/rotate.rs
--index 7a211e5..0fcd955 100644
----- a/crates/simd/src/rotate.rs
--+++ b/crates/simd/src/rotate.rs
--@@ -31,18 +31,17 @@ pub fn givens(lhs: &mut [f32], rhs: &mut [f32]) {
-- pub mod flip {
--     #[crate::multiversion("v4", "v3", "v2", "a2")]
--     pub fn flip(bits: &[u64; 1024], result: &mut [f32]) {
---        use std::hint::select_unpredictable;
--         let result: &mut [u32] = unsafe { std::mem::transmute(result) };
--         let (slice, remainder) = result.as_chunks_mut::<64>();
--         let n = slice.len();
--         assert!(n <= 1024);
--         for i in 0..n {
--             for j in 0..64 {
---                slice[i][j] ^= select_unpredictable((bits[i] & (1 << j)) != 0, 0x80000000, 0);
--+                slice[i][j] ^= ((bits[i] & (1 << j)) != 0).select_unpredictable(0x80000000, 0);
--             }
--         }
--         for j in 0..remainder.len() {
---            remainder[j] ^= select_unpredictable((bits[n] & (1 << j)) != 0, 0x80000000, 0);
--+            remainder[j] ^= ((bits[n] & (1 << j)) != 0).select_unpredictable(0x80000000, 0);
--         }
--     }
-- }
-diff --git a/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix b/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix
-index ea71102357fc..fe024e7092d9 100644
---- a/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix
-+++ b/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix
-@@ -44,11 +44,6 @@ buildPgrxExtension (finalAttrs: {
-     })
-     # Add feature flags needed for features not yet stabilised in rustc stable
-     ./0002-add-feature-flags.diff
--    # The select_predictable function has been moved from std::bool to std::hint before it has been stabilized.
--    # This move isn't present in rustc 1.87, but upstream is using nightly so they have already updated their code.
--    # This patch changes the code to use the function on std::bool instead.
--    # See https://github.com/rust-lang/rust/pull/139726
--    ./0003-select_unpredictable-on-bool.diff
-   ];
- 
-   buildInputs = lib.optionals (useSystemJemalloc) [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425812
+base-commit: 1bc93cba2307d05e7da19e56cbcfe157cdbef5ef
