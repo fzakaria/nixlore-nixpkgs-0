@@ -1,561 +1,239 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/34] makeShellWrapper: move to by-name
-Date: Wed, 16 Jul 2025 20:24:34 +0000
-Message-ID: <425903.patch.bab4e8ed179d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/34] shortenPerlShebang: move to by-name
+Date: Wed, 16 Jul 2025 20:24:35 +0000
+Message-ID: <425903.patch.3b8284901246@nixpkgs.nixlore.dev>
 In-Reply-To: <425903@nixpkgs.nixlore.dev>
 References: <425903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/bab4e8ed179de777dae9b939422e03211180f613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/3b828490124663b6baa67d2838d075fa84f4a552
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../build-support/setup-hooks/make-wrapper.sh | 235 ------------------
- pkgs/by-name/ma/makeShellWrapper/hook.sh      | 235 ++++++++++++++++++
- pkgs/by-name/ma/makeShellWrapper/package.nix  |  22 ++
- pkgs/top-level/all-packages.nix               |  16 --
- 4 files changed, 257 insertions(+), 251 deletions(-)
- delete mode 100644 pkgs/build-support/setup-hooks/make-wrapper.sh
- create mode 100644 pkgs/by-name/ma/makeShellWrapper/hook.sh
- create mode 100644 pkgs/by-name/ma/makeShellWrapper/package.nix
+ .../setup-hooks/shorten-perl-shebang.sh       | 88 -------------------
+ pkgs/by-name/sh/shortenPerlShebang/hook.sh    | 88 +++++++++++++++++++
+ .../by-name/sh/shortenPerlShebang/package.nix |  5 ++
+ pkgs/top-level/all-packages.nix               |  5 --
+ 4 files changed, 93 insertions(+), 93 deletions(-)
+ delete mode 100644 pkgs/build-support/setup-hooks/shorten-perl-shebang.sh
+ create mode 100644 pkgs/by-name/sh/shortenPerlShebang/hook.sh
+ create mode 100644 pkgs/by-name/sh/shortenPerlShebang/package.nix
 
-diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+diff --git a/pkgs/build-support/setup-hooks/shorten-perl-shebang.sh b/pkgs/build-support/setup-hooks/shorten-perl-shebang.sh
 deleted file mode 100644
-index 0fb5aac50a7a..000000000000
---- a/pkgs/build-support/setup-hooks/make-wrapper.sh
+index 825da1bde962..000000000000
+--- a/pkgs/build-support/setup-hooks/shorten-perl-shebang.sh
 +++ /dev/null
-@@ -1,235 +0,0 @@
--# Assert that FILE exists and is executable
+@@ -1,88 +0,0 @@
+-# This setup hook modifies a Perl script so that any "-I" flags in its shebang
+-# line are rewritten into a "use lib ..." statement on the next line. This gets
+-# around a limitation in Darwin, which will not properly handle a script whose
+-# shebang line exceeds 511 characters.
 -#
--# assertExecutable FILE
--assertExecutable() {
--    local file="$1"
--    [[ -f "$file" && -x "$file" ]] || \
--        die "Cannot wrap '$file' because it is not an executable file"
--}
+-# Each occurrence of "-I /path/to/lib1" or "-I/path/to/lib2" is removed from
+-# the shebang line, along with the single space that preceded it. These library
+-# paths are placed into a new line of the form
+-#
+-#     use lib "/path/to/lib1", "/path/to/lib2";
+-#
+-# immediately following the shebang line. If a library appeared in the original
+-# list more than once, only its first occurrence will appear in the output
+-# list. In other words, the libraries are deduplicated, but the ordering of the
+-# first appearance of each one is preserved.
+-#
+-# Any flags other than "-I" in the shebang line are left as-is, and the
+-# interpreter is also left alone (although the script will abort if the
+-# interpreter does not seem to be either "perl" or else "env" with "perl" as
+-# its argument). Each line after the shebang line is left unchanged. Each file
+-# is modified in place.
+-#
+-# Usage:
+-#     shortenPerlShebang SCRIPT...
 -
--# construct an executable file that wraps the actual executable
--# makeWrapper EXECUTABLE OUT_PATH ARGS
--
--# ARGS:
--# --argv0        NAME    : set the name of the executed process to NAME
--#                          (if unset or empty, defaults to EXECUTABLE)
--# --inherit-argv0        : the executable inherits argv0 from the wrapper.
--#                          (use instead of --argv0 '$0')
--# --resolve-argv0        : if argv0 doesn't include a / character, resolve it against PATH
--# --set          VAR VAL : add VAR with value VAL to the executable's environment
--# --set-default  VAR VAL : like --set, but only adds VAR if not already set in
--#                          the environment
--# --unset        VAR     : remove VAR from the environment
--# --chdir        DIR     : change working directory (use instead of --run "cd DIR")
--# --run          COMMAND : run command before the executable
--# --add-flag     ARG     : prepend the single argument ARG to the invocation of the executable
--#                          (that is, *before* any arguments passed on the command line)
--# --append-flag  ARG     : append the single argument ARG to the invocation of the executable
--#                          (that is, *after* any arguments passed on the command line)
--# --add-flags    ARGS    : prepend ARGS verbatim to the Bash-interpreted invocation of the executable
--# --append-flags ARGS    : append ARGS verbatim to the Bash-interpreted invocation of the executable
--
--# --prefix          ENV SEP VAL   : suffix/prefix ENV with VAL, separated by SEP
--# --suffix
--# --prefix-each     ENV SEP VALS  : like --prefix, but VALS is a list
--# --suffix-each     ENV SEP VALS  : like --suffix, but VALS is a list
--# --prefix-contents ENV SEP FILES : like --suffix-each, but contents of FILES
--#                                   are read first and used as VALS
--# --suffix-contents
--makeWrapper() { makeShellWrapper "$@"; }
--makeShellWrapper() {
--    local original="$1"
--    local wrapper="$2"
--    local params varName value command separator n fileNames
--    local argv0 flagsBefore flagsAfter flags
--
--    assertExecutable "$original"
--
--    # Write wrapper code which adds `value` to the beginning or end of
--    # the list variable named by `varName`, depending on the `mode`
--    # specified.
--    #
--    # A value which is already part of the list will not be added
--    # again. If this is the case and the `suffix` mode is used, the
--    # list won't be touched at all. The `prefix` mode will however
--    # move the last matching instance of the value to the beginning
--    # of the list. Any remaining duplicates of the value will be left
--    # as-is.
--    addValue() {
--        local mode="$1"       # `prefix` or `suffix` to add to the beginning or end respectively
--        local varName="$2"    # name of list variable to add to
--        local separator="$3"  # character used to separate elements of list
--        local value="$4"      # one value, or multiple values separated by `separator`, to add to list
--
--        # Disable file globbing, since bash will otherwise try to find
--        # filenames matching the the value to be prefixed/suffixed if
--        # it contains characters considered wildcards, such as `?` and
--        # `*`. We want the value as is, except we also want to split
--        # it on on the separator; hence we can't quote it.
--        local reenableGlob=0
--        if [[ ! -o noglob ]]; then
--            reenableGlob=1
--        fi
--        set -o noglob
--
--        if [[ -n "$value" ]]; then
--            local old_ifs=$IFS
--            IFS=$separator
--
--            if [[ "$mode" == '--prefix'* ]]; then
--                # Keep the order of the components as written when
--                # prefixing; normally, they would be added in the
--                # reverse order.
--                local tmp=
--                for v in $value; do
--                    tmp=$v${tmp:+$separator}$tmp
--                done
--                value="$tmp"
--            fi
--            for v in $value; do
--                {
--                    echo "$varName=\${$varName:+${separator@Q}\$$varName${separator@Q}}"               # add separators on both ends unless empty
--                    if [[ "$mode" == '--prefix'* ]]; then                                              # -- in prefix mode --
--                        echo "$varName=\${$varName/${separator@Q}${v@Q}${separator@Q}/${separator@Q}}" # remove the first instance of the value (if any)
--                        echo "$varName=${v@Q}\$$varName"                                               # prepend the value
--                    elif [[ "$mode" == '--suffix'* ]]; then                                            # -- in suffix mode --
--                        echo "if [[ \$$varName != *${separator@Q}${v@Q}${separator@Q}* ]]; then"       # if the value isn't already in the list
--                        echo "    $varName=\$$varName${v@Q}"                                           # append the value
--                        echo "fi"
--                    else
--                        echo "unknown mode $mode!" 1>&2
--                        exit 1
--                    fi
--                    echo "$varName=\${$varName#${separator@Q}}"                                        # remove leading separator
--                    echo "$varName=\${$varName%${separator@Q}}"                                        # remove trailing separator
--                    echo "export $varName"
--                } >> "$wrapper"
--            done
--            IFS=$old_ifs
--        fi
--
--        if (( reenableGlob )); then
--            set +o noglob
--        fi
--    }
--
--    mkdir -p "$(dirname "$wrapper")"
--
--    echo "#! @shell@ -e" > "$wrapper"
--
--    params=("$@")
--    for ((n = 2; n < ${#params[*]}; n += 1)); do
--        p="${params[$n]}"
--
--        if [[ "$p" == "--set" ]]; then
--            varName="${params[$((n + 1))]}"
--            value="${params[$((n + 2))]}"
--            n=$((n + 2))
--            echo "export $varName=${value@Q}" >> "$wrapper"
--        elif [[ "$p" == "--set-default" ]]; then
--            varName="${params[$((n + 1))]}"
--            value="${params[$((n + 2))]}"
--            n=$((n + 2))
--            echo "export $varName=\${$varName-${value@Q}}" >> "$wrapper"
--        elif [[ "$p" == "--unset" ]]; then
--            varName="${params[$((n + 1))]}"
--            n=$((n + 1))
--            echo "unset $varName" >> "$wrapper"
--        elif [[ "$p" == "--chdir" ]]; then
--            dir="${params[$((n + 1))]}"
--            n=$((n + 1))
--            echo "cd ${dir@Q}" >> "$wrapper"
--        elif [[ "$p" == "--run" ]]; then
--            command="${params[$((n + 1))]}"
--            n=$((n + 1))
--            echo "$command" >> "$wrapper"
--        elif [[ ("$p" == "--suffix") || ("$p" == "--prefix") ]]; then
--            varName="${params[$((n + 1))]}"
--            separator="${params[$((n + 2))]}"
--            value="${params[$((n + 3))]}"
--            n=$((n + 3))
--            addValue "$p" "$varName" "$separator" "$value"
--        elif [[ ("$p" == "--suffix-each") || ("$p" == "--prefix-each") ]]; then
--            varName="${params[$((n + 1))]}"
--            separator="${params[$((n + 2))]}"
--            values="${params[$((n + 3))]}"
--            n=$((n + 3))
--            for value in $values; do
--                addValue "$p" "$varName" "$separator" "$value"
--            done
--        elif [[ ("$p" == "--suffix-contents") || ("$p" == "--prefix-contents") ]]; then
--            varName="${params[$((n + 1))]}"
--            separator="${params[$((n + 2))]}"
--            fileNames="${params[$((n + 3))]}"
--            n=$((n + 3))
--            for fileName in $fileNames; do
--                contents="$(cat "$fileName")"
--                addValue "$p" "$varName" "$separator" "$contents"
--            done
--        elif [[ "$p" == "--add-flag" ]]; then
--            flags=${params[n + 1]@Q}
--            n=$((n + 1))
--            flagsBefore="${flagsBefore-} $flags"
--        elif [[ "$p" == "--append-flag" ]]; then
--            flags=${params[n + 1]@Q}
--            n=$((n + 1))
--            flagsAfter="${flagsAfter-} $flags"
--        elif [[ "$p" == "--add-flags" ]]; then
--            flags="${params[$((n + 1))]}"
--            n=$((n + 1))
--            flagsBefore="${flagsBefore-} $flags"
--        elif [[ "$p" == "--append-flags" ]]; then
--            flags="${params[$((n + 1))]}"
--            n=$((n + 1))
--            flagsAfter="${flagsAfter-} $flags"
--        elif [[ "$p" == "--argv0" ]]; then
--            argv0="${params[$((n + 1))]}"
--            n=$((n + 1))
--        elif [[ "$p" == "--inherit-argv0" ]]; then
--            # Whichever comes last of --argv0 and --inherit-argv0 wins
--            argv0='$0'
--        elif [[ "$p" == "--resolve-argv0" ]]; then
--            # this is noop in shell wrappers, since bash will always resolve $0
--            resolve_argv0=1
--        else
--            die "makeWrapper doesn't understand the arg $p"
--        fi
--    done
--
--    echo exec ${argv0:+-a \"$argv0\"} \""$original"\" \
--         "${flagsBefore-}" '"$@"' "${flagsAfter-}" >> "$wrapper"
--
--    chmod +x "$wrapper"
--}
--
--addSuffix() {
--    suffix="$1"
--    shift
--    for name in "$@"; do
--        echo "$name$suffix"
+-shortenPerlShebang() {
+-    while [ $# -gt 0 ]; do
+-        _shortenPerlShebang "$1"
+-        shift
 -    done
 -}
 -
--filterExisting() {
--    for fn in "$@"; do
--        if test -e "$fn"; then
--            echo "$fn"
--        fi
--    done
+-_shortenPerlShebang() {
+-    local program="$1"
+-
+-    echo "shortenPerlShebang: rewriting shebang line in $program"
+-
+-    if ! isScript "$program"; then
+-        die "shortenPerlShebang: refusing to modify $program because it is not a script"
+-    fi
+-
+-    local temp="$(mktemp)"
+-
+-    gawk '
+-        (NR == 1) {
+-            if (!($0 ~ /\/(perl|env +perl)\>/)) {
+-                print "shortenPerlShebang: script does not seem to be a Perl script" > "/dev/stderr"
+-                exit 1
+-            }
+-            idx = 0
+-            while (match($0, / -I ?([^ ]+)/, pieces)) {
+-                matches[idx] = pieces[1]
+-                idx++
+-                $0 = gensub(/ -I ?[^ ]+/, "", 1, $0)
+-            }
+-            print $0
+-            if (idx > 0) {
+-                prefix = "use lib "
+-                for (idx in matches) {
+-                    path = matches[idx]
+-                    if (!(path in seen)) {
+-                        printf "%s\"%s\"", prefix, path
+-                        seen[path] = 1
+-                        prefix = ", "
+-                    }
+-                }
+-                print ";"
+-            }
+-        }
+-        (NR > 1 ) {
+-            print
+-        }
+-    ' "$program" > "$temp" || die
+-    # Preserve the mode of the original file
+-    cp --preserve=mode --attributes-only "$program" "$temp"
+-    mv "$temp" "$program"
+-
+-    # Measure the new shebang line length and make sure it's okay. We subtract
+-    # one to account for the trailing newline that "head" included in its
+-    # output.
+-    local new_length=$(( $(head -n 1 "$program" | wc -c) - 1 ))
+-
+-    # Darwin is okay when the shebang line contains 511 characters, but not
+-    # when it contains 512 characters.
+-    if [ $new_length -ge 512 ]; then
+-        die "shortenPerlShebang: shebang line is $new_length characters--still too long for Darwin!"
+-    fi
 -}
--
--# Syntax: wrapProgram <PROGRAM> <MAKE-WRAPPER FLAGS...>
--wrapProgram() { wrapProgramShell "$@"; }
--wrapProgramShell() {
--    local prog="$1"
--    local hidden
--
--    assertExecutable "$prog"
--
--    hidden="$(dirname "$prog")/.$(basename "$prog")"-wrapped
--    while [ -e "$hidden" ]; do
--      hidden="${hidden}_"
--    done
--    mv "$prog" "$hidden"
--    makeShellWrapper "$hidden" "$prog" --inherit-argv0 "${@:2}"
--}
-diff --git a/pkgs/by-name/ma/makeShellWrapper/hook.sh b/pkgs/by-name/ma/makeShellWrapper/hook.sh
+diff --git a/pkgs/by-name/sh/shortenPerlShebang/hook.sh b/pkgs/by-name/sh/shortenPerlShebang/hook.sh
 new file mode 100644
-index 000000000000..0fb5aac50a7a
+index 000000000000..825da1bde962
 --- /dev/null
-+++ b/pkgs/by-name/ma/makeShellWrapper/hook.sh
-@@ -0,0 +1,235 @@
-+# Assert that FILE exists and is executable
++++ b/pkgs/by-name/sh/shortenPerlShebang/hook.sh
+@@ -0,0 +1,88 @@
++# This setup hook modifies a Perl script so that any "-I" flags in its shebang
++# line are rewritten into a "use lib ..." statement on the next line. This gets
++# around a limitation in Darwin, which will not properly handle a script whose
++# shebang line exceeds 511 characters.
 +#
-+# assertExecutable FILE
-+assertExecutable() {
-+    local file="$1"
-+    [[ -f "$file" && -x "$file" ]] || \
-+        die "Cannot wrap '$file' because it is not an executable file"
-+}
++# Each occurrence of "-I /path/to/lib1" or "-I/path/to/lib2" is removed from
++# the shebang line, along with the single space that preceded it. These library
++# paths are placed into a new line of the form
++#
++#     use lib "/path/to/lib1", "/path/to/lib2";
++#
++# immediately following the shebang line. If a library appeared in the original
++# list more than once, only its first occurrence will appear in the output
++# list. In other words, the libraries are deduplicated, but the ordering of the
++# first appearance of each one is preserved.
++#
++# Any flags other than "-I" in the shebang line are left as-is, and the
++# interpreter is also left alone (although the script will abort if the
++# interpreter does not seem to be either "perl" or else "env" with "perl" as
++# its argument). Each line after the shebang line is left unchanged. Each file
++# is modified in place.
++#
++# Usage:
++#     shortenPerlShebang SCRIPT...
 +
-+# construct an executable file that wraps the actual executable
-+# makeWrapper EXECUTABLE OUT_PATH ARGS
-+
-+# ARGS:
-+# --argv0        NAME    : set the name of the executed process to NAME
-+#                          (if unset or empty, defaults to EXECUTABLE)
-+# --inherit-argv0        : the executable inherits argv0 from the wrapper.
-+#                          (use instead of --argv0 '$0')
-+# --resolve-argv0        : if argv0 doesn't include a / character, resolve it against PATH
-+# --set          VAR VAL : add VAR with value VAL to the executable's environment
-+# --set-default  VAR VAL : like --set, but only adds VAR if not already set in
-+#                          the environment
-+# --unset        VAR     : remove VAR from the environment
-+# --chdir        DIR     : change working directory (use instead of --run "cd DIR")
-+# --run          COMMAND : run command before the executable
-+# --add-flag     ARG     : prepend the single argument ARG to the invocation of the executable
-+#                          (that is, *before* any arguments passed on the command line)
-+# --append-flag  ARG     : append the single argument ARG to the invocation of the executable
-+#                          (that is, *after* any arguments passed on the command line)
-+# --add-flags    ARGS    : prepend ARGS verbatim to the Bash-interpreted invocation of the executable
-+# --append-flags ARGS    : append ARGS verbatim to the Bash-interpreted invocation of the executable
-+
-+# --prefix          ENV SEP VAL   : suffix/prefix ENV with VAL, separated by SEP
-+# --suffix
-+# --prefix-each     ENV SEP VALS  : like --prefix, but VALS is a list
-+# --suffix-each     ENV SEP VALS  : like --suffix, but VALS is a list
-+# --prefix-contents ENV SEP FILES : like --suffix-each, but contents of FILES
-+#                                   are read first and used as VALS
-+# --suffix-contents
-+makeWrapper() { makeShellWrapper "$@"; }
-+makeShellWrapper() {
-+    local original="$1"
-+    local wrapper="$2"
-+    local params varName value command separator n fileNames
-+    local argv0 flagsBefore flagsAfter flags
-+
-+    assertExecutable "$original"
-+
-+    # Write wrapper code which adds `value` to the beginning or end of
-+    # the list variable named by `varName`, depending on the `mode`
-+    # specified.
-+    #
-+    # A value which is already part of the list will not be added
-+    # again. If this is the case and the `suffix` mode is used, the
-+    # list won't be touched at all. The `prefix` mode will however
-+    # move the last matching instance of the value to the beginning
-+    # of the list. Any remaining duplicates of the value will be left
-+    # as-is.
-+    addValue() {
-+        local mode="$1"       # `prefix` or `suffix` to add to the beginning or end respectively
-+        local varName="$2"    # name of list variable to add to
-+        local separator="$3"  # character used to separate elements of list
-+        local value="$4"      # one value, or multiple values separated by `separator`, to add to list
-+
-+        # Disable file globbing, since bash will otherwise try to find
-+        # filenames matching the the value to be prefixed/suffixed if
-+        # it contains characters considered wildcards, such as `?` and
-+        # `*`. We want the value as is, except we also want to split
-+        # it on on the separator; hence we can't quote it.
-+        local reenableGlob=0
-+        if [[ ! -o noglob ]]; then
-+            reenableGlob=1
-+        fi
-+        set -o noglob
-+
-+        if [[ -n "$value" ]]; then
-+            local old_ifs=$IFS
-+            IFS=$separator
-+
-+            if [[ "$mode" == '--prefix'* ]]; then
-+                # Keep the order of the components as written when
-+                # prefixing; normally, they would be added in the
-+                # reverse order.
-+                local tmp=
-+                for v in $value; do
-+                    tmp=$v${tmp:+$separator}$tmp
-+                done
-+                value="$tmp"
-+            fi
-+            for v in $value; do
-+                {
-+                    echo "$varName=\${$varName:+${separator@Q}\$$varName${separator@Q}}"               # add separators on both ends unless empty
-+                    if [[ "$mode" == '--prefix'* ]]; then                                              # -- in prefix mode --
-+                        echo "$varName=\${$varName/${separator@Q}${v@Q}${separator@Q}/${separator@Q}}" # remove the first instance of the value (if any)
-+                        echo "$varName=${v@Q}\$$varName"                                               # prepend the value
-+                    elif [[ "$mode" == '--suffix'* ]]; then                                            # -- in suffix mode --
-+                        echo "if [[ \$$varName != *${separator@Q}${v@Q}${separator@Q}* ]]; then"       # if the value isn't already in the list
-+                        echo "    $varName=\$$varName${v@Q}"                                           # append the value
-+                        echo "fi"
-+                    else
-+                        echo "unknown mode $mode!" 1>&2
-+                        exit 1
-+                    fi
-+                    echo "$varName=\${$varName#${separator@Q}}"                                        # remove leading separator
-+                    echo "$varName=\${$varName%${separator@Q}}"                                        # remove trailing separator
-+                    echo "export $varName"
-+                } >> "$wrapper"
-+            done
-+            IFS=$old_ifs
-+        fi
-+
-+        if (( reenableGlob )); then
-+            set +o noglob
-+        fi
-+    }
-+
-+    mkdir -p "$(dirname "$wrapper")"
-+
-+    echo "#! @shell@ -e" > "$wrapper"
-+
-+    params=("$@")
-+    for ((n = 2; n < ${#params[*]}; n += 1)); do
-+        p="${params[$n]}"
-+
-+        if [[ "$p" == "--set" ]]; then
-+            varName="${params[$((n + 1))]}"
-+            value="${params[$((n + 2))]}"
-+            n=$((n + 2))
-+            echo "export $varName=${value@Q}" >> "$wrapper"
-+        elif [[ "$p" == "--set-default" ]]; then
-+            varName="${params[$((n + 1))]}"
-+            value="${params[$((n + 2))]}"
-+            n=$((n + 2))
-+            echo "export $varName=\${$varName-${value@Q}}" >> "$wrapper"
-+        elif [[ "$p" == "--unset" ]]; then
-+            varName="${params[$((n + 1))]}"
-+            n=$((n + 1))
-+            echo "unset $varName" >> "$wrapper"
-+        elif [[ "$p" == "--chdir" ]]; then
-+            dir="${params[$((n + 1))]}"
-+            n=$((n + 1))
-+            echo "cd ${dir@Q}" >> "$wrapper"
-+        elif [[ "$p" == "--run" ]]; then
-+            command="${params[$((n + 1))]}"
-+            n=$((n + 1))
-+            echo "$command" >> "$wrapper"
-+        elif [[ ("$p" == "--suffix") || ("$p" == "--prefix") ]]; then
-+            varName="${params[$((n + 1))]}"
-+            separator="${params[$((n + 2))]}"
-+            value="${params[$((n + 3))]}"
-+            n=$((n + 3))
-+            addValue "$p" "$varName" "$separator" "$value"
-+        elif [[ ("$p" == "--suffix-each") || ("$p" == "--prefix-each") ]]; then
-+            varName="${params[$((n + 1))]}"
-+            separator="${params[$((n + 2))]}"
-+            values="${params[$((n + 3))]}"
-+            n=$((n + 3))
-+            for value in $values; do
-+                addValue "$p" "$varName" "$separator" "$value"
-+            done
-+        elif [[ ("$p" == "--suffix-contents") || ("$p" == "--prefix-contents") ]]; then
-+            varName="${params[$((n + 1))]}"
-+            separator="${params[$((n + 2))]}"
-+            fileNames="${params[$((n + 3))]}"
-+            n=$((n + 3))
-+            for fileName in $fileNames; do
-+                contents="$(cat "$fileName")"
-+                addValue "$p" "$varName" "$separator" "$contents"
-+            done
-+        elif [[ "$p" == "--add-flag" ]]; then
-+            flags=${params[n + 1]@Q}
-+            n=$((n + 1))
-+            flagsBefore="${flagsBefore-} $flags"
-+        elif [[ "$p" == "--append-flag" ]]; then
-+            flags=${params[n + 1]@Q}
-+            n=$((n + 1))
-+            flagsAfter="${flagsAfter-} $flags"
-+        elif [[ "$p" == "--add-flags" ]]; then
-+            flags="${params[$((n + 1))]}"
-+            n=$((n + 1))
-+            flagsBefore="${flagsBefore-} $flags"
-+        elif [[ "$p" == "--append-flags" ]]; then
-+            flags="${params[$((n + 1))]}"
-+            n=$((n + 1))
-+            flagsAfter="${flagsAfter-} $flags"
-+        elif [[ "$p" == "--argv0" ]]; then
-+            argv0="${params[$((n + 1))]}"
-+            n=$((n + 1))
-+        elif [[ "$p" == "--inherit-argv0" ]]; then
-+            # Whichever comes last of --argv0 and --inherit-argv0 wins
-+            argv0='$0'
-+        elif [[ "$p" == "--resolve-argv0" ]]; then
-+            # this is noop in shell wrappers, since bash will always resolve $0
-+            resolve_argv0=1
-+        else
-+            die "makeWrapper doesn't understand the arg $p"
-+        fi
-+    done
-+
-+    echo exec ${argv0:+-a \"$argv0\"} \""$original"\" \
-+         "${flagsBefore-}" '"$@"' "${flagsAfter-}" >> "$wrapper"
-+
-+    chmod +x "$wrapper"
-+}
-+
-+addSuffix() {
-+    suffix="$1"
-+    shift
-+    for name in "$@"; do
-+        echo "$name$suffix"
++shortenPerlShebang() {
++    while [ $# -gt 0 ]; do
++        _shortenPerlShebang "$1"
++        shift
 +    done
 +}
 +
-+filterExisting() {
-+    for fn in "$@"; do
-+        if test -e "$fn"; then
-+            echo "$fn"
-+        fi
-+    done
++_shortenPerlShebang() {
++    local program="$1"
++
++    echo "shortenPerlShebang: rewriting shebang line in $program"
++
++    if ! isScript "$program"; then
++        die "shortenPerlShebang: refusing to modify $program because it is not a script"
++    fi
++
++    local temp="$(mktemp)"
++
++    gawk '
++        (NR == 1) {
++            if (!($0 ~ /\/(perl|env +perl)\>/)) {
++                print "shortenPerlShebang: script does not seem to be a Perl script" > "/dev/stderr"
++                exit 1
++            }
++            idx = 0
++            while (match($0, / -I ?([^ ]+)/, pieces)) {
++                matches[idx] = pieces[1]
++                idx++
++                $0 = gensub(/ -I ?[^ ]+/, "", 1, $0)
++            }
++            print $0
++            if (idx > 0) {
++                prefix = "use lib "
++                for (idx in matches) {
++                    path = matches[idx]
++                    if (!(path in seen)) {
++                        printf "%s\"%s\"", prefix, path
++                        seen[path] = 1
++                        prefix = ", "
++                    }
++                }
++                print ";"
++            }
++        }
++        (NR > 1 ) {
++            print
++        }
++    ' "$program" > "$temp" || die
++    # Preserve the mode of the original file
++    cp --preserve=mode --attributes-only "$program" "$temp"
++    mv "$temp" "$program"
++
++    # Measure the new shebang line length and make sure it's okay. We subtract
++    # one to account for the trailing newline that "head" included in its
++    # output.
++    local new_length=$(( $(head -n 1 "$program" | wc -c) - 1 ))
++
++    # Darwin is okay when the shebang line contains 511 characters, but not
++    # when it contains 512 characters.
++    if [ $new_length -ge 512 ]; then
++        die "shortenPerlShebang: shebang line is $new_length characters--still too long for Darwin!"
++    fi
 +}
-+
-+# Syntax: wrapProgram <PROGRAM> <MAKE-WRAPPER FLAGS...>
-+wrapProgram() { wrapProgramShell "$@"; }
-+wrapProgramShell() {
-+    local prog="$1"
-+    local hidden
-+
-+    assertExecutable "$prog"
-+
-+    hidden="$(dirname "$prog")/.$(basename "$prog")"-wrapped
-+    while [ -e "$hidden" ]; do
-+      hidden="${hidden}_"
-+    done
-+    mv "$prog" "$hidden"
-+    makeShellWrapper "$hidden" "$prog" --inherit-argv0 "${@:2}"
-+}
-diff --git a/pkgs/by-name/ma/makeShellWrapper/package.nix b/pkgs/by-name/ma/makeShellWrapper/package.nix
+diff --git a/pkgs/by-name/sh/shortenPerlShebang/package.nix b/pkgs/by-name/sh/shortenPerlShebang/package.nix
 new file mode 100644
-index 000000000000..728c7fbb0b24
+index 000000000000..927f24760730
 --- /dev/null
-+++ b/pkgs/by-name/ma/makeShellWrapper/package.nix
-@@ -0,0 +1,22 @@
-+{
-+  makeSetupHook,
-+  dieHook,
-+  targetPackages,
-+  tests,
-+}:
-+
++++ b/pkgs/by-name/sh/shortenPerlShebang/package.nix
+@@ -0,0 +1,5 @@
++{ makeSetupHook, dieHook }:
 +makeSetupHook {
-+  name = "make-shell-wrapper-hook";
++  name = "shorten-perl-shebang-hook";
 +  propagatedBuildInputs = [ dieHook ];
-+  substitutions = {
-+    # targetPackages.runtimeShell only exists when pkgs == targetPackages (when targetPackages is not  __raw)
-+    shell =
-+      if targetPackages ? runtimeShell then
-+        targetPackages.runtimeShell
-+      else
-+        throw "makeWrapper/makeShellWrapper must be in nativeBuildInputs";
-+  };
-+  passthru = {
-+    tests = tests.makeWrapper;
-+  };
 +} ./hook.sh
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41f307be2373..8ce5b58c3ab6 100644
+index 8ce5b58c3ab6..cdb943a5d0d3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -684,22 +684,6 @@ with pkgs;
+@@ -739,11 +739,6 @@ with pkgs;
  
-   makeWrapper = makeShellWrapper;
+   setupSystemdUnits = callPackage ../build-support/setup-systemd-units.nix { };
  
--  makeShellWrapper = makeSetupHook {
--    name = "make-shell-wrapper-hook";
+-  shortenPerlShebang = makeSetupHook {
+-    name = "shorten-perl-shebang-hook";
 -    propagatedBuildInputs = [ dieHook ];
--    substitutions = {
--      # targetPackages.runtimeShell only exists when pkgs == targetPackages (when targetPackages is not  __raw)
--      shell =
--        if targetPackages ? runtimeShell then
--          targetPackages.runtimeShell
--        else
--          throw "makeWrapper/makeShellWrapper must be in nativeBuildInputs";
--    };
--    passthru = {
--      tests = tests.makeWrapper;
--    };
--  } ../build-support/setup-hooks/make-wrapper.sh;
+-  } ../build-support/setup-hooks/shorten-perl-shebang.sh;
 -
-   compressFirmwareXz = callPackage ../build-support/kernel/compress-firmware.nix { type = "xz"; };
- 
-   compressFirmwareZstd = callPackage ../build-support/kernel/compress-firmware.nix { type = "zstd"; };
+   sile = callPackage ../by-name/si/sile/package.nix {
+     lua = luajit;
+   };
