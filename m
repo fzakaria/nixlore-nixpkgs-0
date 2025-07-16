@@ -1,40 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] xterm: 400 -> 401
-Date: Wed, 16 Jul 2025 20:10:37 +0000
-Message-ID: <425898.patch.5a0a89d8da60@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] Merge staging-next into staging
+Date: Wed, 16 Jul 2025 20:10:38 +0000
+Message-ID: <425898.patch.30a3eceaaa20@nixpkgs.nixlore.dev>
 In-Reply-To: <425898@nixpkgs.nixlore.dev>
 References: <425898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/5a0a89d8da60084a69becb38533f923c14cb7af9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/30a3eceaaa20ee5ad670d63b2f1c60116cb91950
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://invisible-island.net/xterm/xterm.log.html#xterm_401
----
- pkgs/by-name/xt/xterm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
-index 92f0964117f4..92fc78de047b 100644
---- a/pkgs/by-name/xt/xterm/package.nix
-+++ b/pkgs/by-name/xt/xterm/package.nix
-@@ -16,14 +16,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xterm";
--  version = "400";
-+  version = "401";
- 
-   src = fetchurl {
-     urls = [
-       "ftp://ftp.invisible-island.net/xterm/${pname}-${version}.tgz"
-       "https://invisible-mirror.net/archives/xterm/${pname}-${version}.tgz"
-     ];
--    hash = "sha256-7thOzAXvpj1YnFoqP1qUfhS3mNA7U0LMaINxD2SPGgY=";
-+    hash = "sha256-PaK15ky0mwOqEwV9heYuHy5k98dEcZwA0zjRHNPmyho=";
-   };
- 
-   patches = [ ./sixel-256.support.patch ];
+[nixlore: commit 30a3eceaaa20ee5ad670d63b2f1c60116cb91950 is a merge and has no patch of its own.]
