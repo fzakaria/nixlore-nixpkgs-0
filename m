@@ -1,15 +1,407 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2025.6.3 -> 2025.7.0
-Date: Wed, 16 Jul 2025 11:50:44 +0000
-Message-ID: <425758.merged.1752666644@nixpkgs.nixlore.dev>
-In-Reply-To: <425758@nixpkgs.nixlore.dev>
-References: <425758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook: 0.4.51 -> 0.4.52
+Date: Wed, 16 Jul 2025 11:51:14 +0000
+Message-ID: <425693.c3078228382@nixpkgs.nixlore.dev>
+In-Reply-To: <425693@nixpkgs.nixlore.dev>
+References: <425693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425758
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425693#issuecomment-3078228382
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b7df465fa1b5affa21e9b62bb8f7d61db657766.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425693`
+Commit: `bd16676f18040e23761b54a98e9d906a962220ae`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 13 packages marked as broken and skipped:
+
+- lixPackageSets.lix_2_90.colmena
+- lixPackageSets.lix_2_90.lix
+- lixPackageSets.lix_2_90.lix.debug
+- lixPackageSets.lix_2_90.lix.dev
+- lixPackageSets.lix_2_90.lix.devdoc
+- lixPackageSets.lix_2_90.lix.doc
+- lixPackageSets.lix_2_90.lix.man
+- lixPackageSets.lix_2_90.nix-direnv
+- lixPackageSets.lix_2_90.nix-eval-jobs
+- lixPackageSets.lix_2_90.nix-fast-build
+- lixPackageSets.lix_2_90.nix-fast-build.dist
+- lixPackageSets.lix_2_90.nixpkgs-review
+- lixPackageSets.lix_2_90.nixpkgs-review.dist
+
+  :fast_forward: 3 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+- tests.pkg-config.defaultPkgConfigPackages.tests-combined
+
+  :x: 5 packages failed to build:
+
+- nixStatic
+- nixStatic.debug
+- nixStatic.dev
+- nixStatic.doc
+- nixStatic.man
+
+  :white_check_mark: 351 packages built:
+
+- aba
+- appvm
+- attic-client
+- bower2nix
+- bundix
+- cabal2nix
+- cached-nix-shell
+- cachix (cachix.bin, cachix.doc)
+- catppuccin-cursors
+- catppuccin-cursors.frappeBlue
+- catppuccin-cursors.frappeDark
+- catppuccin-cursors.frappeFlamingo
+- catppuccin-cursors.frappeGreen
+- catppuccin-cursors.frappeLavender
+- catppuccin-cursors.frappeLight
+- catppuccin-cursors.frappeMaroon
+- catppuccin-cursors.frappeMauve
+- catppuccin-cursors.frappePeach
+- catppuccin-cursors.frappePink
+- catppuccin-cursors.frappeRed
+- catppuccin-cursors.frappeRosewater
+- catppuccin-cursors.frappeSapphire
+- catppuccin-cursors.frappeSky
+- catppuccin-cursors.frappeTeal
+- catppuccin-cursors.frappeYellow
+- catppuccin-cursors.latteBlue
+- catppuccin-cursors.latteDark
+- catppuccin-cursors.latteFlamingo
+- catppuccin-cursors.latteGreen
+- catppuccin-cursors.latteLavender
+- catppuccin-cursors.latteLight
+- catppuccin-cursors.latteMaroon
+- catppuccin-cursors.latteMauve
+- catppuccin-cursors.lattePeach
+- catppuccin-cursors.lattePink
+- catppuccin-cursors.latteRed
+- catppuccin-cursors.latteRosewater
+- catppuccin-cursors.latteSapphire
+- catppuccin-cursors.latteSky
+- catppuccin-cursors.latteTeal
+- catppuccin-cursors.latteYellow
+- catppuccin-cursors.macchiatoBlue
+- catppuccin-cursors.macchiatoDark
+- catppuccin-cursors.macchiatoFlamingo
+- catppuccin-cursors.macchiatoGreen
+- catppuccin-cursors.macchiatoLavender
+- catppuccin-cursors.macchiatoLight
+- catppuccin-cursors.macchiatoMaroon
+- catppuccin-cursors.macchiatoMauve
+- catppuccin-cursors.macchiatoPeach
+- catppuccin-cursors.macchiatoPink
+- catppuccin-cursors.macchiatoRed
+- catppuccin-cursors.macchiatoRosewater
+- catppuccin-cursors.macchiatoSapphire
+- catppuccin-cursors.macchiatoSky
+- catppuccin-cursors.macchiatoTeal
+- catppuccin-cursors.macchiatoYellow
+- catppuccin-cursors.mochaBlue
+- catppuccin-cursors.mochaDark
+- catppuccin-cursors.mochaFlamingo
+- catppuccin-cursors.mochaGreen
+- catppuccin-cursors.mochaLavender
+- catppuccin-cursors.mochaLight
+- catppuccin-cursors.mochaMaroon
+- catppuccin-cursors.mochaMauve
+- catppuccin-cursors.mochaPeach
+- catppuccin-cursors.mochaPink
+- catppuccin-cursors.mochaRed
+- catppuccin-cursors.mochaRosewater
+- catppuccin-cursors.mochaSapphire
+- catppuccin-cursors.mochaSky
+- catppuccin-cursors.mochaTeal
+- catppuccin-cursors.mochaYellow
+- catppuccin-sddm
+- celeste
+- chirpstack-concentratord
+- colmena
+- common-updater-scripts
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-randr
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-store
+- cosmic-term
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- crate2nix
+- devenv
+- disko
+- dogdns
+- dogdns.man
+- dub-to-nix
+- dydisnix
+- examine
+- find-billy
+- forecast
+- fusionInventory
+- gcalcli
+- gcalcli.dist
+- gclient2nix
+- glpi-agent
+- haskellPackages.cabal2nix-unstable
+- haskellPackages.cachix
+- haskellPackages.cachix.bin
+- haskellPackages.cachix.doc
+- haskellPackages.cli-nix
+- haskellPackages.cli-nix.doc
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-agent.doc
+- haskellPackages.hercules-ci-cli
+- haskellPackages.hercules-ci-cli.doc
+- haskellPackages.hercules-ci-cnix-expr
+- haskellPackages.hercules-ci-cnix-expr.doc
+- haskellPackages.hercules-ci-cnix-store
+- haskellPackages.hercules-ci-cnix-store.doc
+- haskellPackages.niv
+- haskellPackages.niv.bin
+- haskellPackages.niv.data
+- haskellPackages.niv.doc
+- haskellPackages.nix-paths
+- haskellPackages.nix-paths.doc
+- haskellPackages.nix-serve-ng
+- haskellPackages.nix-serve-ng.doc
+- haskellPackages.nix-thunk
+- haskellPackages.nix-thunk.doc
+- haskellPackages.nvfetcher
+- haskellPackages.nvfetcher.doc
+- haskellPackages.update-nix-fetchgit
+- haskellPackages.update-nix-fetchgit.doc
+- hci
+- hercules-ci-agent
+- home-manager
+- hydra
+- hydra.doc
+- just
+- just.doc
+- just.man
+- kabeljau
+- kcl
+- libcosmicAppHook
+- libnixxml
+- lix (lixPackageSets.lix_2_91.lix, lixPackageSets.stable.lix)
+- lix.debug (lixPackageSets.lix_2_91.lix.debug, lixPackageSets.stable.lix.debug)
+- lix.dev (lixPackageSets.lix_2_91.lix.dev, lixPackageSets.stable.lix.dev)
+- lix.devdoc (lixPackageSets.lix_2_91.lix.devdoc, lixPackageSets.stable.lix.devdoc)
+- lix.doc (lixPackageSets.lix_2_91.lix.doc, lixPackageSets.stable.lix.doc)
+- lix.man (lixPackageSets.lix_2_91.lix.man, lixPackageSets.stable.lix.man)
+- lixPackageSets.git.colmena
+- lixPackageSets.git.lix
+- lixPackageSets.git.lix.debug
+- lixPackageSets.git.lix.dev
+- lixPackageSets.git.lix.devdoc
+- lixPackageSets.git.lix.doc
+- lixPackageSets.git.lix.man
+- lixPackageSets.git.nix-direnv
+- lixPackageSets.git.nix-eval-jobs
+- lixPackageSets.git.nix-fast-build
+- lixPackageSets.git.nix-fast-build.dist
+- lixPackageSets.git.nixpkgs-review
+- lixPackageSets.git.nixpkgs-review.dist
+- lixPackageSets.latest.colmena (lixPackageSets.lix_2_93.colmena)
+- lixPackageSets.latest.lix (lixPackageSets.lix_2_93.lix)
+- lixPackageSets.latest.lix.debug (lixPackageSets.lix_2_93.lix.debug)
+- lixPackageSets.latest.lix.dev (lixPackageSets.lix_2_93.lix.dev)
+- lixPackageSets.latest.lix.devdoc (lixPackageSets.lix_2_93.lix.devdoc)
+- lixPackageSets.latest.lix.doc (lixPackageSets.lix_2_93.lix.doc)
+- lixPackageSets.latest.lix.man (lixPackageSets.lix_2_93.lix.man)
+- lixPackageSets.latest.nix-direnv (lixPackageSets.lix_2_93.nix-direnv)
+- lixPackageSets.latest.nix-eval-jobs (lixPackageSets.lix_2_93.nix-eval-jobs)
+- lixPackageSets.latest.nix-fast-build (lixPackageSets.lix_2_93.nix-fast-build)
+- lixPackageSets.latest.nix-fast-build.dist (lixPackageSets.lix_2_93.nix-fast-build.dist)
+- lixPackageSets.latest.nixpkgs-review (lixPackageSets.lix_2_93.nixpkgs-review)
+- lixPackageSets.latest.nixpkgs-review.dist (lixPackageSets.lix_2_93.nixpkgs-review.dist)
+- lixPackageSets.stable.colmena (lixPackageSets.lix_2_91.colmena)
+- lixPackageSets.stable.nix-direnv (lixPackageSets.lix_2_91.nix-direnv)
+- lixPackageSets.stable.nix-eval-jobs (lixPackageSets.lix_2_91.nix-eval-jobs)
+- lixPackageSets.stable.nix-fast-build (lixPackageSets.lix_2_91.nix-fast-build)
+- lixPackageSets.stable.nix-fast-build.dist (lixPackageSets.lix_2_91.nix-fast-build.dist)
+- lixPackageSets.stable.nixpkgs-review (lixPackageSets.lix_2_91.nixpkgs-review)
+- lixPackageSets.stable.nixpkgs-review.dist (lixPackageSets.lix_2_91.nixpkgs-review.dist)
+- lixPackageSets.lix_2_92.colmena
+- lixPackageSets.lix_2_92.lix
+- lixPackageSets.lix_2_92.lix.debug
+- lixPackageSets.lix_2_92.lix.dev
+- lixPackageSets.lix_2_92.lix.devdoc
+- lixPackageSets.lix_2_92.lix.doc
+- lixPackageSets.lix_2_92.lix.man
+- lixPackageSets.lix_2_92.nix-direnv
+- lixPackageSets.lix_2_92.nix-eval-jobs
+- lixPackageSets.lix_2_92.nix-fast-build
+- lixPackageSets.lix_2_92.nix-fast-build.dist
+- lixPackageSets.lix_2_92.nixpkgs-review
+- lixPackageSets.lix_2_92.nixpkgs-review.dist
+- lua51Packages.luarocks-nix
+- luarocks-nix (luaPackages.luarocks-nix)
+- lua53Packages.luarocks-nix
+- lua54Packages.luarocks-nix
+- luajitPackages.luarocks-nix
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- lux-cli
+- mdbook
+- mdbook-cmdrun
+- mlv-app
+- nil
+- nim_lk
+- niv (niv.bin, niv.data)
+- nix (nixForLinking, nixVersions.nix_2_28, nixVersions.stable)
+- nix-bundle
+- nix-direnv
+- nix-du
+- nix-eval-jobs
+- nix-fast-build
+- nix-fast-build.dist
+- nix-forecast
+- nix-heuristic-gc
+- nix-heuristic-gc.dist
+- nix-index
+- nix-init
+- nix-inspect
+- nix-pin
+- nix-plugins
+- nix-prefetch
+- nix-prefetch-docker
+- nix-prefetch-github (python313Packages.nix-prefetch-github)
+- nix-prefetch-github.dist (python313Packages.nix-prefetch-github.dist)
+- nix-prefetch-github.man (python313Packages.nix-prefetch-github.man)
+- nix-required-mounts
+- nix-required-mounts.dist
+- nix-serve
+- nix-serve-ng
+- nix-template
+- nix-unit
+- nix-update
+- nix-update.dist
+- nix-visualize
+- nix-visualize.dist
+- nix-web
+- nix.dev (nixForLinking.dev, nixVersions.nix_2_28.dev, nixVersions.stable.dev)
+- nix.doc (nixForLinking.doc, nixVersions.nix_2_28.doc, nixVersions.stable.doc)
+- nix.man (nixForLinking.man, nixVersions.nix_2_28.man, nixVersions.stable.man)
+- nixVersions.git
+- nixVersions.git.dev
+- nixVersions.git.doc
+- nixVersions.git.man
+- nixVersions.latest (nixVersions.nix_2_29)
+- nixVersions.latest.dev (nixVersions.nix_2_29.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_29.doc)
+- nixVersions.latest.man (nixVersions.nix_2_29.man)
+- nixVersions.nix_2_24
+- nixVersions.nix_2_24.debug
+- nixVersions.nix_2_24.dev
+- nixVersions.nix_2_24.doc
+- nixVersions.nix_2_24.man
+- nixVersions.nix_2_26
+- nixVersions.nix_2_26.dev
+- nixVersions.nix_2_26.doc
+- nixVersions.nix_2_26.man
+- nixVersions.nix_2_30
+- nixVersions.nix_2_30.dev
+- nixVersions.nix_2_30.doc
+- nixVersions.nix_2_30.man
+- nixci
+- nixd
+- nixos-anywhere
+- nixos-generators
+- nixos-option
+- nixos-rebuild
+- nixos-rebuild-ng
+- nixos-rebuild-ng.dist
+- nixos-shell
+- nixpkgs-hammering
+- nixpkgs-manual
+- nixpkgs-review
+- nixpkgs-review.dist
+- nixt
+- nixt.dev
+- nixtract
+- node2nix
+- npins
+- nps
+- nuget-to-json
+- nuget-to-nix
+- nurl
+- nvfetcher
+- oboete
+- omnix
+- onagre
+- pop-launcher
+- python312Packages.nix-kernel
+- python312Packages.nix-kernel.dist
+- python312Packages.nix-prefetch-github
+- python312Packages.nix-prefetch-github.dist
+- python312Packages.nix-prefetch-github.man
+- python312Packages.nixpkgs-updaters-library
+- python312Packages.nixpkgs-updaters-library.dist
+- python313Packages.nix-kernel
+- python313Packages.nix-kernel.dist
+- python313Packages.nixpkgs-updaters-library
+- python313Packages.nixpkgs-updaters-library.dist
+- quick-webapps
+- ragenix
+- rofi-games
+- sbomnix
+- sbomnix.dist
+- ssh-openpgp-auth
+- sshd-openpgp-auth
+- sus-compiler
+- swiftpm2nix (swiftPackages.swiftpm2nix)
+- tasks
+- terranix
+- tests.devShellTools.nixos
+- tests.haskell.cabalSdist.hercules-ci-cnix-store
+- tests.haskell.cabalSdist.hercules-ci-cnix-store.doc
+- tests.pkg-config.defaultPkgConfigPackages.nix-cmd
+- tests.pkg-config.defaultPkgConfigPackages.nix-expr
+- tests.pkg-config.defaultPkgConfigPackages.nix-main
+- tests.pkg-config.defaultPkgConfigPackages.nix-store
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- update-nix-fetchgit
+- update-python-libraries
+- vimPluginsUpdater
+- vulnix
+- vulnix.dist
+- vulnix.doc
+- vulnix.man
+- wp4nix
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
+- zon2nix
