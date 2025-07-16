@@ -1,43 +1,49 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] beets: refresh failing tests list
-Date: Wed, 16 Jul 2025 04:58:14 +0000
-Message-ID: <425684.patch.d56b67d2c1c5@nixpkgs.nixlore.dev>
-In-Reply-To: <425684@nixpkgs.nixlore.dev>
-References: <425684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.skl2onnx: 0.18.0 -> 0.19.1
+Date: Wed, 16 Jul 2025 05:00:35 +0000
+Message-ID: <425685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425684/commits/d56b67d2c1c51736cb792396c6be90b90baa77c9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425685
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From some reason using the full path in the `disabledTests` list:
+Changelog: https://github.com/onnx/sklearn-onnx/releases/tag/v1.19.1
+Changelog: https://github.com/onnx/sklearn-onnx/releases/tag/v1.19.0.1
 
-test/plugins/test_embedart.py::EmbedartCliTest::test_reject_different_art
+## Things done
 
-Did not disable the test. It could be that the tests this commit
-removed, also were not really disabled.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-(cherry picked from commit 6457af125a8ec29fc19d76a526248c070b2354ff)
 ---
- pkgs/tools/audio/beets/common.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
-index c914a44ef616..0fd7813d9a3a 100644
---- a/pkgs/tools/audio/beets/common.nix
-+++ b/pkgs/tools/audio/beets/common.nix
-@@ -172,10 +172,8 @@ python3Packages.buildPythonApplication {
-       "test/plugins/test_player.py"
-     ];
-   disabledTests = disabledTests ++ [
--    # beets.ui.UserError: unknown command 'autobpm'
--    "test/plugins/test_autobpm.py::TestAutoBPMPlugin::test_import"
--    # AssertionError: assert 0 == 117
--    "test/plugins/test_autobpm.py::TestAutoBPMPlugin::test_command"
-+    # https://github.com/beetbox/beets/issues/5880
-+    "test_reject_different_art"
-   ];
- 
-   # Perform extra "sanity checks", before running pytest tests.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425685
+base-commit: d34f46d887b26df06d143f27ba8a5a8c46936796
