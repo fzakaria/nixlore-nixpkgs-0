@@ -1,42 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] rav1e: 0.8.0 -> 0.8.1
-Date: Wed, 16 Jul 2025 20:10:09 +0000
-Message-ID: <425898.patch.e2eae470a8ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] build-support/rust: support default_features in cargo manifest
+Date: Wed, 16 Jul 2025 20:10:10 +0000
+Message-ID: <425898.patch.64f7da590915@nixpkgs.nixlore.dev>
 In-Reply-To: <425898@nixpkgs.nixlore.dev>
 References: <425898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/e2eae470a8ee8fc6983f958dc337e686db75544c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/64f7da590915f6fc01f58a0fd8e5d57ac1a3bb45
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/xiph/rav1e/releases/tag/v0.8.1
 ---
- pkgs/by-name/ra/rav1e/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/build-support/rust/replace-workspace-values.py | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ra/rav1e/package.nix b/pkgs/by-name/ra/rav1e/package.nix
-index 3b0b7c9fc061..cc233cde58f3 100644
---- a/pkgs/by-name/ra/rav1e/package.nix
-+++ b/pkgs/by-name/ra/rav1e/package.nix
-@@ -13,15 +13,15 @@
+diff --git a/pkgs/build-support/rust/replace-workspace-values.py b/pkgs/build-support/rust/replace-workspace-values.py
+index a03bf42eae38..426d1b961296 100644
+--- a/pkgs/build-support/rust/replace-workspace-values.py
++++ b/pkgs/build-support/rust/replace-workspace-values.py
+@@ -43,8 +43,14 @@ def replace_key(
+             if merged_features:
+                 final["features"] = merged_features
  
- rustPlatform.buildRustPackage rec {
-   pname = "rav1e";
--  version = "0.8.0";
-+  version = "0.8.1";
+-            local_default_features = local_dep.pop("default-features", None)
+-            workspace_default_features = workspace_dep.get("default-features")
++            local_default_features = local_dep.pop(
++                "default-features",
++                local_dep.pop("default_features", None)
++            )
++            workspace_default_features = workspace_dep.get(
++                "default-features",
++                workspace_dep.get("default_features")
++            )
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-hVeBrfZxqkxzUeuut0XgU4qph1z4gPzV/9mS7X9byto=";
-+    hash = "sha256-GCfh2v3w5C8h4GuPKkTMUAhPspT1W0drrRpELCJWeTI=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-EDXzpHrdaHd3FQEuVnkQzqsYAjShsGc4XLhDAfmVXK8=";
-+  cargoHash = "sha256-KQsAEs608OyzwZtJRXw7Zwh5X+4yFJpacOMoij58vh0=";
- 
-   nativeBuildInputs = [
-     cargo-c
+             if not workspace_default_features and local_default_features:
+                 final["default-features"] = True
