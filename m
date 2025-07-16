@@ -1,65 +1,46 @@
-From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] urh: modernize
-Date: Wed, 16 Jul 2025 19:56:27 +0000
-Message-ID: <425892.patch.9b3860ff4854@nixpkgs.nixlore.dev>
-In-Reply-To: <425892@nixpkgs.nixlore.dev>
-References: <425892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.102.0 -> 1.102.1
+Date: Wed, 16 Jul 2025 19:58:51 +0000
+Message-ID: <425893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425892/commits/9b3860ff48544505b294cd70ffa316ef7ac729f7
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425893
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ur/urh/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ur/urh/package.nix b/pkgs/by-name/ur/urh/package.nix
-index 869cb105daab..d38d294d11bf 100644
---- a/pkgs/by-name/ur/urh/package.nix
-+++ b/pkgs/by-name/ur/urh/package.nix
-@@ -20,7 +20,7 @@
- python3Packages.buildPythonApplication rec {
-   pname = "urh";
-   version = "2.9.8-unstable-2025-07-07";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jopohl";
-@@ -29,6 +29,8 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-MjgEa33geZ8Icn7H/Zxvux6rMnSOFcMuwG5n/5cwuMI=";
-   };
- 
-+  build-system = [ python3Packages.setuptools ];
-+
-   nativeBuildInputs = [
-     qt5.wrapQtAppsHook
-     wrapGAppsHook3
-@@ -46,7 +48,7 @@ python3Packages.buildPythonApplication rec {
-     ++ lib.optional USRPSupport uhd
-     ++ lib.optional stdenv.hostPlatform.isLinux qt5.qtwayland;
- 
--  propagatedBuildInputs = with python3Packages; [
-+  dependencies = with python3Packages; [
-     pyqt5
-     numpy
-     psutil
-@@ -87,11 +89,11 @@ python3Packages.buildPythonApplication rec {
-     install -Dm644 data/icons/appicon.png $out/share/pixmaps/urh.png
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/jopohl/urh";
-     description = "Universal Radio Hacker: investigate wireless protocols like a boss";
--    license = licenses.gpl3;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ fpletz ];
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ fpletz ];
-   };
- }
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425893
+base-commit: d8ec5f7c5143d99b4f49a14976aa73c7f04394d8
