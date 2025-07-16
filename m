@@ -1,48 +1,419 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] plausible: 2.1.5 -> 3.0.1
-Date: Wed, 16 Jul 2025 11:34:21 +0000
-Message-ID: <425757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] plausible: move to by-name
+Date: Wed, 16 Jul 2025 11:34:22 +0000
+Message-ID: <425757.patch.bf3eddaa7296@nixpkgs.nixlore.dev>
+In-Reply-To: <425757@nixpkgs.nixlore.dev>
+References: <425757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425757/commits/bf3eddaa729694d36085b7ebc537fbada4ce94c7
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs to be rebased after #423137 hits master.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/pl/plausible/package.nix       | 186 ++++++++++++++++++++
+ pkgs/servers/web-apps/plausible/default.nix | 186 --------------------
+ pkgs/top-level/all-packages.nix             |   2 +-
+ 3 files changed, 187 insertions(+), 187 deletions(-)
+ create mode 100644 pkgs/by-name/pl/plausible/package.nix
+ delete mode 100644 pkgs/servers/web-apps/plausible/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425757
-base-commit: 897310182f0a20a9922fec41315d19acf4505790
+diff --git a/pkgs/by-name/pl/plausible/package.nix b/pkgs/by-name/pl/plausible/package.nix
+new file mode 100644
+index 000000000000..3b4a01bfabc3
+--- /dev/null
++++ b/pkgs/by-name/pl/plausible/package.nix
+@@ -0,0 +1,186 @@
++{
++  lib,
++  beamPackages,
++  buildNpmPackage,
++  rustPlatform,
++  fetchFromGitHub,
++  nodejs,
++  runCommand,
++  nixosTests,
++  npm-lockfile-fix,
++  nix-update-script,
++  brotli,
++  tailwindcss_3,
++  esbuild,
++  ...
++}:
++
++let
++  pname = "plausible";
++  version = "2.1.5";
++  mixEnv = "ce";
++
++  src = fetchFromGitHub {
++    owner = "plausible";
++    repo = "analytics";
++    rev = "v${version}";
++    hash = "sha256-4gwK/AxzhsU0vgvKgIXrOyQLCgZMeZyKjj7PWbUmJ+8=";
++    postFetch = ''
++      ${lib.getExe npm-lockfile-fix} $out/assets/package-lock.json
++      sed -ie '
++        /defp deps do/ {
++          n
++          /\[/ a\
++            \{:rustler, ">= 0.0.0", optional: true \},
++          }
++      ' $out/mix.exs
++      cat >> $out/config/config.exs <<EOF
++      config :mjml, Mjml.Native,
++        crate: :mjml_nif,
++        skip_compilation?: true
++      EOF
++    '';
++  };
++
++  assets = buildNpmPackage {
++    pname = "${pname}-assets";
++    inherit version;
++    src = "${src}/assets";
++    npmDepsHash = "sha256-Rf1+G9F/CMK09KEh022vHe02FADJtARKX4QEVbmvSqk=";
++    dontNpmBuild = true;
++    installPhase = ''
++      runHook preInstall
++      cp -r . "$out"
++      runHook postInstall
++    '';
++  };
++
++  tracker = buildNpmPackage {
++    pname = "${pname}-tracker";
++    inherit version;
++    src = "${src}/tracker";
++    npmDepsHash = "sha256-ng0YpBZc0vcg5Bsr1LmgXtzNCtNV6hJIgLt3m3yRdh4=";
++    dontNpmBuild = true;
++    installPhase = ''
++      runHook preInstall
++      cp -r . "$out"
++      runHook postInstall
++    '';
++  };
++
++  mixFodDeps = beamPackages.fetchMixDeps {
++    inherit
++      pname
++      version
++      src
++      mixEnv
++      ;
++    hash = "sha256-edQ8byeV0WUaYDYMnmrstC6L2jztidR/JikGZLpX3WE=";
++  };
++
++  mjmlNif = rustPlatform.buildRustPackage {
++    pname = "mjml-native";
++    version = "";
++    src = "${mixFodDeps}/mjml/native/mjml_nif";
++
++    cargoHash = "sha256-zDWOik65PWAMpIDDcG+DibprPVW/k+Q83+fjFI5vWaY=";
++    doCheck = false;
++
++    env = {
++      RUSTLER_PRECOMPILED_FORCE_BUILD_ALL = "true";
++      RUSTLER_PRECOMPILED_GLOBAL_CACHE_PATH = "unused-but-required";
++    };
++  };
++
++  patchedMixFodDeps =
++    runCommand mixFodDeps.name
++      {
++        inherit (mixFodDeps) hash;
++      }
++      ''
++        mkdir $out
++        cp -r --no-preserve=mode ${mixFodDeps}/. $out
++
++        mkdir -p $out/mjml/priv/native
++        for lib in ${mjmlNif}/lib/*
++        do
++          # normalies suffix to .so, otherswise build would fail on darwin
++          file=''${lib##*/}
++          base=''${file%.*}
++          ln -s "$lib" $out/mjml/priv/native/$base.so
++        done
++      '';
++
++in
++beamPackages.mixRelease rec {
++  inherit
++    pname
++    version
++    src
++    mixEnv
++    ;
++
++  nativeBuildInputs = [
++    nodejs
++    brotli
++  ];
++
++  mixFodDeps = patchedMixFodDeps;
++
++  passthru = {
++    tests = {
++      inherit (nixosTests) plausible;
++    };
++    updateScript = nix-update-script {
++      extraArgs = [
++        "-s"
++        "tracker"
++        "-s"
++        "assets"
++        "-s"
++        "mjmlNif"
++      ];
++    };
++    inherit
++      assets
++      tracker
++      mjmlNif
++      ;
++  };
++
++  env = {
++    APP_VERSION = version;
++    RUSTLER_PRECOMPILED_FORCE_BUILD_ALL = "true";
++    RUSTLER_PRECOMPILED_GLOBAL_CACHE_PATH = "unused-but-required";
++  };
++
++  preBuild = ''
++    rm -r assets tracker
++    cp --no-preserve=mode -r ${assets} assets
++    cp -r ${tracker} tracker
++
++    cat >> config/config.exs <<EOF
++    config :tailwind, path: "${lib.getExe tailwindcss_3}"
++    config :esbuild, path: "${lib.getExe esbuild}"
++    EOF
++  '';
++
++  postBuild = ''
++    npm run deploy --prefix ./tracker
++
++    # for external task you need a workaround for the no deps check flag
++    # https://github.com/phoenixframework/phoenix/issues/2690
++    mix do deps.loadpaths --no-deps-check, assets.deploy
++    mix do deps.loadpaths --no-deps-check, phx.digest priv/static
++  '';
++
++  meta = with lib; {
++    license = licenses.agpl3Plus;
++    homepage = "https://plausible.io/";
++    changelog = "https://github.com/plausible/analytics/blob/${src.rev}/CHANGELOG.md";
++    description = "Simple, open-source, lightweight (< 1 KB) and privacy-friendly web analytics alternative to Google Analytics";
++    mainProgram = "plausible";
++    teams = [ teams.cyberus ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/servers/web-apps/plausible/default.nix b/pkgs/servers/web-apps/plausible/default.nix
+deleted file mode 100644
+index 3b4a01bfabc3..000000000000
+--- a/pkgs/servers/web-apps/plausible/default.nix
++++ /dev/null
+@@ -1,186 +0,0 @@
+-{
+-  lib,
+-  beamPackages,
+-  buildNpmPackage,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  nodejs,
+-  runCommand,
+-  nixosTests,
+-  npm-lockfile-fix,
+-  nix-update-script,
+-  brotli,
+-  tailwindcss_3,
+-  esbuild,
+-  ...
+-}:
+-
+-let
+-  pname = "plausible";
+-  version = "2.1.5";
+-  mixEnv = "ce";
+-
+-  src = fetchFromGitHub {
+-    owner = "plausible";
+-    repo = "analytics";
+-    rev = "v${version}";
+-    hash = "sha256-4gwK/AxzhsU0vgvKgIXrOyQLCgZMeZyKjj7PWbUmJ+8=";
+-    postFetch = ''
+-      ${lib.getExe npm-lockfile-fix} $out/assets/package-lock.json
+-      sed -ie '
+-        /defp deps do/ {
+-          n
+-          /\[/ a\
+-            \{:rustler, ">= 0.0.0", optional: true \},
+-          }
+-      ' $out/mix.exs
+-      cat >> $out/config/config.exs <<EOF
+-      config :mjml, Mjml.Native,
+-        crate: :mjml_nif,
+-        skip_compilation?: true
+-      EOF
+-    '';
+-  };
+-
+-  assets = buildNpmPackage {
+-    pname = "${pname}-assets";
+-    inherit version;
+-    src = "${src}/assets";
+-    npmDepsHash = "sha256-Rf1+G9F/CMK09KEh022vHe02FADJtARKX4QEVbmvSqk=";
+-    dontNpmBuild = true;
+-    installPhase = ''
+-      runHook preInstall
+-      cp -r . "$out"
+-      runHook postInstall
+-    '';
+-  };
+-
+-  tracker = buildNpmPackage {
+-    pname = "${pname}-tracker";
+-    inherit version;
+-    src = "${src}/tracker";
+-    npmDepsHash = "sha256-ng0YpBZc0vcg5Bsr1LmgXtzNCtNV6hJIgLt3m3yRdh4=";
+-    dontNpmBuild = true;
+-    installPhase = ''
+-      runHook preInstall
+-      cp -r . "$out"
+-      runHook postInstall
+-    '';
+-  };
+-
+-  mixFodDeps = beamPackages.fetchMixDeps {
+-    inherit
+-      pname
+-      version
+-      src
+-      mixEnv
+-      ;
+-    hash = "sha256-edQ8byeV0WUaYDYMnmrstC6L2jztidR/JikGZLpX3WE=";
+-  };
+-
+-  mjmlNif = rustPlatform.buildRustPackage {
+-    pname = "mjml-native";
+-    version = "";
+-    src = "${mixFodDeps}/mjml/native/mjml_nif";
+-
+-    cargoHash = "sha256-zDWOik65PWAMpIDDcG+DibprPVW/k+Q83+fjFI5vWaY=";
+-    doCheck = false;
+-
+-    env = {
+-      RUSTLER_PRECOMPILED_FORCE_BUILD_ALL = "true";
+-      RUSTLER_PRECOMPILED_GLOBAL_CACHE_PATH = "unused-but-required";
+-    };
+-  };
+-
+-  patchedMixFodDeps =
+-    runCommand mixFodDeps.name
+-      {
+-        inherit (mixFodDeps) hash;
+-      }
+-      ''
+-        mkdir $out
+-        cp -r --no-preserve=mode ${mixFodDeps}/. $out
+-
+-        mkdir -p $out/mjml/priv/native
+-        for lib in ${mjmlNif}/lib/*
+-        do
+-          # normalies suffix to .so, otherswise build would fail on darwin
+-          file=''${lib##*/}
+-          base=''${file%.*}
+-          ln -s "$lib" $out/mjml/priv/native/$base.so
+-        done
+-      '';
+-
+-in
+-beamPackages.mixRelease rec {
+-  inherit
+-    pname
+-    version
+-    src
+-    mixEnv
+-    ;
+-
+-  nativeBuildInputs = [
+-    nodejs
+-    brotli
+-  ];
+-
+-  mixFodDeps = patchedMixFodDeps;
+-
+-  passthru = {
+-    tests = {
+-      inherit (nixosTests) plausible;
+-    };
+-    updateScript = nix-update-script {
+-      extraArgs = [
+-        "-s"
+-        "tracker"
+-        "-s"
+-        "assets"
+-        "-s"
+-        "mjmlNif"
+-      ];
+-    };
+-    inherit
+-      assets
+-      tracker
+-      mjmlNif
+-      ;
+-  };
+-
+-  env = {
+-    APP_VERSION = version;
+-    RUSTLER_PRECOMPILED_FORCE_BUILD_ALL = "true";
+-    RUSTLER_PRECOMPILED_GLOBAL_CACHE_PATH = "unused-but-required";
+-  };
+-
+-  preBuild = ''
+-    rm -r assets tracker
+-    cp --no-preserve=mode -r ${assets} assets
+-    cp -r ${tracker} tracker
+-
+-    cat >> config/config.exs <<EOF
+-    config :tailwind, path: "${lib.getExe tailwindcss_3}"
+-    config :esbuild, path: "${lib.getExe esbuild}"
+-    EOF
+-  '';
+-
+-  postBuild = ''
+-    npm run deploy --prefix ./tracker
+-
+-    # for external task you need a workaround for the no deps check flag
+-    # https://github.com/phoenixframework/phoenix/issues/2690
+-    mix do deps.loadpaths --no-deps-check, assets.deploy
+-    mix do deps.loadpaths --no-deps-check, phx.digest priv/static
+-  '';
+-
+-  meta = with lib; {
+-    license = licenses.agpl3Plus;
+-    homepage = "https://plausible.io/";
+-    changelog = "https://github.com/plausible/analytics/blob/${src.rev}/CHANGELOG.md";
+-    description = "Simple, open-source, lightweight (< 1 KB) and privacy-friendly web analytics alternative to Google Analytics";
+-    mainProgram = "plausible";
+-    teams = [ teams.cyberus ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6ac586e25d62..2508a0cd8ee3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1760,7 +1760,7 @@ with pkgs;
+ 
+   lukesmithxyz-bible-kjv = callPackage ../applications/misc/kjv/lukesmithxyz-kjv.nix { };
+ 
+-  plausible = callPackage ../servers/web-apps/plausible {
++  plausible = callPackage ../by-name/pl/plausible/package.nix {
+     elixir = elixir_1_17;
+     beamPackages = beamPackages.extend (self: super: { elixir = elixir_1_17; });
+   };
