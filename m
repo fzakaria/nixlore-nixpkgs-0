@@ -1,15 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 138.0.7204.100 -> 138.0.7204.157
-Date: Wed, 16 Jul 2025 12:57:49 +0000
-Message-ID: <425645.merged.1752670669@nixpkgs.nixlore.dev>
-In-Reply-To: <425645@nixpkgs.nixlore.dev>
-References: <425645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.45.1 -> 1.46.2
+Date: Wed, 16 Jul 2025 13:01:38 +0000
+Message-ID: <425774.c3078494102@nixpkgs.nixlore.dev>
+In-Reply-To: <425774@nixpkgs.nixlore.dev>
+References: <425774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425645
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425774#issuecomment-3078494102
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 1630f2ef4bb1adeed7a2449e3a4a7dfe961de465.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425774`
+Commit: `59c6bfcfaa069d22194e8def4ec361cb61c701ca`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mongodb-atlas-cli
