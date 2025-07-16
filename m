@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dazl: 8.3.0 -> 8.4.2
-Date: Wed, 16 Jul 2025 16:40:55 +0000
-Message-ID: <425834.patch.8e81d2171d7c@nixpkgs.nixlore.dev>
-In-Reply-To: <425834@nixpkgs.nixlore.dev>
-References: <425834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
+Date: Wed, 16 Jul 2025 16:41:12 +0000
+Message-ID: <425831.rc2210942049@nixpkgs.nixlore.dev>
+In-Reply-To: <425831.patch.7288dfa6c204@nixpkgs.nixlore.dev>
+References: <425831@nixpkgs.nixlore.dev> <425831.patch.7288dfa6c204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425834/commits/8e81d2171d7c28b56568958c8b7dd043c7eabfd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2210942049
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dazl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -1,51 +1,41 @@
+> [...]
+> -
+> -[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+> -[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+> +- Tested:
+> +  - [ ] [NixOS test][1] in [nixos/tests][2]
+> +  - [ ] [package tests][3] at `passthru.tests`
+> +  - [ ] tests in [lib/tests][4] or [pkgs/test][5] for functions and "core" functionality
+> +- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage][7].
 
-diff --git a/pkgs/development/python-modules/dazl/default.nix b/pkgs/development/python-modules/dazl/default.nix
-index ee74e5e21878..be4ac05588ff 100644
---- a/pkgs/development/python-modules/dazl/default.nix
-+++ b/pkgs/development/python-modules/dazl/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "dazl";
--  version = "8.3.0";
-+  version = "8.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "digital-asset";
-     repo = "dazl-client";
-     tag = "v${version}";
--    hash = "sha256-w0jWhOOjOVLKUcfY2zR8dgckp7r/Gko+p3cuO8IIrM4=";
-+    hash = "sha256-NJHcjzdtKTUnFideUm4fHof4A16nEFeYIXehR9/Bn1s=";
-   };
- 
-   pythonRelaxDeps = [
+I was hoping we would actually remove this. For something that's just a package bump, I don't think `nixpkgs-review` is very helpful. It's great for changes heading to `staging`, to see what builds fail - but encouraging new contributors to use it doesn't really make sense IMO.
