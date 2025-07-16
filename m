@@ -1,54 +1,82 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "ibizaman" <ibizaman@tiserbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lldap-bootstrap: init 0.6.2, lldap: add ensure options
-Date: Wed, 16 Jul 2025 21:30:22 +0000
-Message-ID: <425923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lldap-bootstrap: init 0.6.2
+Date: Wed, 16 Jul 2025 21:30:23 +0000
+Message-ID: <425923.patch.fd37f336c429@nixpkgs.nixlore.dev>
+In-Reply-To: <425923@nixpkgs.nixlore.dev>
+References: <425923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425923/commits/fd37f336c429d9ca60b266d65ee40e2c890ad355
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~This PR requires https://github.com/NixOS/nixpkgs/pull/425912 and https://github.com/NixOS/nixpkgs/pull/425918 to be merged first.~ EDIT: Done!
-
-This PR adds support for the bootstrap script provided in LLDAP.
-
-~It relies on a not yet merged upstream PR https://github.com/lldap/lldap/pull/1218.~ ~It relies on another PR https://github.com/lldap/lldap/pull/1223. That's why the `lldap-bootstrap` script still relies on my fork of LLDAP.~ EDIT: all upstream PRs are merged. The PR adds support for specifying the password as a path to a file, instead of embedding it directly in the json file. This is best practice.
-
-I explained what I though was important in comments, but I could've missed something.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ll/lldap-bootstrap/package.nix | 57 +++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/ll/lldap-bootstrap/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425923
-base-commit: 84607fd8efabe45b1fe1fcc3f8e4316238b663f4
+diff --git a/pkgs/by-name/ll/lldap-bootstrap/package.nix b/pkgs/by-name/ll/lldap-bootstrap/package.nix
+new file mode 100644
+index 000000000000..8b9a915b18f4
+--- /dev/null
++++ b/pkgs/by-name/ll/lldap-bootstrap/package.nix
+@@ -0,0 +1,57 @@
++{
++  curl,
++  fetchFromGitHub,
++  jq,
++  jo,
++  lib,
++  lldap,
++  lldap-bootstrap,
++  makeWrapper,
++  stdenv,
++}:
++let
++  version = "0.6.2";
++in
++stdenv.mkDerivation {
++  pname = "lldap-bootstrap";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "lldap";
++    repo = "lldap";
++    rev = "v${version}";
++    hash = "sha256-UBQWOrHika8X24tYdFfY8ETPh9zvI7/HV5j4aK8Uq+Y=";
++  };
++
++  dontBuild = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp ./scripts/bootstrap.sh $out/bin/lldap-bootstrap
++
++    wrapProgram $out/bin/lldap-bootstrap \
++      --set LLDAP_SET_PASSWORD_PATH ${lldap}/bin/lldap_set_password \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          curl
++          jq
++          jo
++        ]
++      }
++  '';
++
++  meta = {
++    description = "Bootstrap script for LLDAP";
++    homepage = "https://github.com/lldap/lldap";
++    changelog = "https://github.com/lldap/lldap/blob/v${lldap-bootstrap.version}/CHANGELOG.md";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      bendlas
++      ibizaman
++    ];
++    mainProgram = "lldap-bootstrap";
++  };
++}
