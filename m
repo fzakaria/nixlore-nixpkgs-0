@@ -1,40 +1,30 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Revert "python3Packages.tree-sitter-rust: 0.23.2 -> 0.24.0"
-Date: Wed, 16 Jul 2025 07:25:56 +0000
-Message-ID: <425707.patch.1707ad61b78d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.textual: unbreak
+Date: Wed, 16 Jul 2025 07:25:57 +0000
+Message-ID: <425707.patch.a83cb1d89ceb@nixpkgs.nixlore.dev>
 In-Reply-To: <425707@nixpkgs.nixlore.dev>
 References: <425707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425707/commits/1707ad61b78deb2fe4dd99c0858a17adfe0bd107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425707/commits/a83cb1d89ceb00365baef204d85582a1f627eb29
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 56cca54190e87044fa8d3e863b8bb217ecd53e7e.
 ---
- pkgs/development/python-modules/tree-sitter-rust/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/textual/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tree-sitter-rust/default.nix b/pkgs/development/python-modules/tree-sitter-rust/default.nix
-index f720341200b1..8820bd0680b4 100644
---- a/pkgs/development/python-modules/tree-sitter-rust/default.nix
-+++ b/pkgs/development/python-modules/tree-sitter-rust/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "tree-sitter-rust";
--  version = "0.24.0";
-+  version = "0.23.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tree-sitter";
-     repo = "tree-sitter-rust";
-     tag = "v${version}";
--    hash = "sha256-y3sJURlSTM7LRRN5WGIAeslsdRZU522Tfcu6dnXH/XQ=";
-+    hash = "sha256-aT+tlrEKMgWqTEq/NHh8Vj92h6i1aU6uPikDyaP2vfc=";
+diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
+index 33410f6c2ce8..db79df989841 100644
+--- a/pkgs/development/python-modules/textual/default.nix
++++ b/pkgs/development/python-modules/textual/default.nix
+@@ -95,7 +95,5 @@ buildPythonPackage rec {
+     changelog = "https://github.com/Textualize/textual/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ gepbird ];
+-    # https://github.com/Textualize/textual/issues/5868
+-    broken = true;
    };
- 
-   build-system = [
+ }
