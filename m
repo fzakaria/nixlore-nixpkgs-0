@@ -1,42 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.mcp: 1.12.2 -> 1.12.4
-Date: Wed, 16 Jul 2025 21:30:38 +0000
-Message-ID: <425924.patch.f4384b38da47@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.mcpadapt: 0.1.10 -> 0.1.12
+Date: Wed, 16 Jul 2025 21:30:39 +0000
+Message-ID: <425924.patch.95c433aee910@nixpkgs.nixlore.dev>
 In-Reply-To: <425924@nixpkgs.nixlore.dev>
 References: <425924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425924/commits/f4384b38da4794861342c0058eb732ca0cfbc785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425924/commits/95c433aee910ee626770f2d5fb1f042d12b2d136
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/modelcontextprotocol/python-sdk/compare/refs/tags/v1.12.2...refs/tags/v1.12.4
+Diff: https://github.com/grll/mcpadapt/compare/refs/tags/v0.1.10...refs/tags/v0.1.12
 
-Changelog: https://github.com/modelcontextprotocol/python-sdk/releases/tag/v1.12.4
+Changelog: https://github.com/grll/mcpadapt/releases/tag/v0.1.12
 ---
- pkgs/development/python-modules/mcp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mcpadapt/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
-index 82e3584482c8..97ab3ceefe0c 100644
---- a/pkgs/development/python-modules/mcp/default.nix
-+++ b/pkgs/development/python-modules/mcp/default.nix
-@@ -40,14 +40,14 @@
+diff --git a/pkgs/development/python-modules/mcpadapt/default.nix b/pkgs/development/python-modules/mcpadapt/default.nix
+index 83fc4979cd11..08c8832a6c76 100644
+--- a/pkgs/development/python-modules/mcpadapt/default.nix
++++ b/pkgs/development/python-modules/mcpadapt/default.nix
+@@ -12,18 +12,20 @@
+   pytestCheckHook,
+   python-dotenv,
+   smolagents,
++  soundfile,
++  torchaudio,
+ }:
  
  buildPythonPackage rec {
-   pname = "mcp";
--  version = "1.12.2";
-+  version = "1.12.4";
+   pname = "mcpadapt";
+-  version = "0.1.10";
++  version = "0.1.12";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "modelcontextprotocol";
-     repo = "python-sdk";
+     owner = "grll";
+     repo = "mcpadapt";
      tag = "v${version}";
--    hash = "sha256-K3S+2Z4yuo8eAOo8gDhrI8OOfV6ADH4dAb1h8PqYntc=";
-+    hash = "sha256-FHVhufv4O7vM/9fNHyDU4L15dNLFMmoVaYd98Iw6l2o=";
+-    hash = "sha256-605e28p1rlJ5teCLxL/Lh8p5zV7cPuSzZWwfkE1gM5I=";
++    hash = "sha256-mU/zcNEHmPfSMEMgjj4u0iwmXBH2cJzGEANPxyiR1l0=";
    };
  
-   postPatch = ''
+   build-system = [ hatchling ];
+@@ -35,12 +37,18 @@ buildPythonPackage rec {
+   ];
+ 
+   optional-dependencies = {
++    audio = [
++      torchaudio
++      soundfile
++    ];
++    # crewai = [ crewai ];
+     langchain = [
+       langchain
+       # langchain-anthropic
+       langgraph
+     ];
+     llamaindex = [ llama-index ];
++    smolagents = [ smolagents ];
+   };
+ 
+   pythonImportsCheck = [ "mcpadapt" ];
