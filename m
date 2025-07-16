@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-unstable: 1.15.3+20250707gita02ab2a10 -> 1.15.3+20250711gitb35bde0fb
-Date: Wed, 16 Jul 2025 18:02:42 +0000
-Message-ID: <425861.patch.e316a7450b5d@nixpkgs.nixlore.dev>
-In-Reply-To: <425861@nixpkgs.nixlore.dev>
-References: <425861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_4: 3.4.4 -> 3.4.5
+Date: Wed, 16 Jul 2025 18:04:34 +0000
+Message-ID: <425566.r3026224358@nixpkgs.nixlore.dev>
+In-Reply-To: <425566@nixpkgs.nixlore.dev>
+References: <425566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425861/commits/e316a7450b5dd7733f5769c5282746e464c042c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425566#pullrequestreview-3026224358
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-unstable/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
-index 85ab1af50016..d7b3b3247a3c 100644
---- a/pkgs/by-name/re/renode-unstable/package.nix
-+++ b/pkgs/by-name/re/renode-unstable/package.nix
-@@ -7,11 +7,11 @@
- renode.overrideAttrs (
-   finalAttrs: _: {
-     pname = "renode-unstable";
--    version = "1.15.3+20250707gita02ab2a10";
-+    version = "1.15.3+20250711gitb35bde0fb";
- 
-     src = fetchurl {
-       url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-dotnet.tar.gz";
--      hash = "sha256-T5ptBT0xuxCRwPOR9YnCvVSgrj6aJh7YVeRgRsjJhvI=";
-+      hash = "sha256-jjs8e8+ipyrF96c/lKwS8S6JXyiRLy9Lf1RYsU+Tk6s=";
-     };
- 
-     passthru.updateScript =
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
