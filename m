@@ -1,53 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] vscode: 1.101.1 -> 1.101.2
-Date: Wed, 16 Jul 2025 19:45:55 +0000
-Message-ID: <425888.patch.ed13324e0fe1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] vscode: 1.101.2 -> 1.102.0
+Date: Wed, 16 Jul 2025 19:45:56 +0000
+Message-ID: <425888.patch.ba806c429cc2@nixpkgs.nixlore.dev>
 In-Reply-To: <425888@nixpkgs.nixlore.dev>
 References: <425888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425888/commits/ed13324e0fe152702d0bee9ba1f7804bc954e886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425888/commits/ba806c429cc2e38842a10792a5ce09ee7e421333
 X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 380c95f350aa155906735c5b52b1108f9bf6b463)
+(cherry picked from commit c8f05bbd5cfbfd6cfcb92c5b6312a11c69a2629c)
 ---
  pkgs/applications/editors/vscode/vscode.nix | 16 ++++++++--------
  1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 1a49065fdcfb..8940d99462e4 100644
+index 8940d99462e4..8c434e2d68c7 100644
 --- a/pkgs/applications/editors/vscode/vscode.nix
 +++ b/pkgs/applications/editors/vscode/vscode.nix
 @@ -36,22 +36,22 @@ let
  
    hash =
      {
--      x86_64-linux = "sha256-Rr7JNWloV4VkgGk9zDEnD/WRHSYv5su8UrOSIl3247c=";
--      x86_64-darwin = "sha256-hHAJVmFKwD0Z8YyqvNlM4SpWnSIniVvdMwR3fhk/mKE=";
--      aarch64-linux = "sha256-/pYykG/1IJU7aJ9wtO5oo3dUdCGtfxklre0SGMpgnq8=";
--      aarch64-darwin = "sha256-pWMCQlgxoJ4EGfycuz3H76r9Sc3x006el1ITOM6E4wE=";
--      armv7l-linux = "sha256-M0fK1n/HMuNQvN85I4g5GV8QAg3n6vQtR6V/B1PFAwQ=";
-+      x86_64-linux = "sha256-72KrCDUBe+xJjnSY/nnrNH92EP4tp71x1fadh0Pe0DM=";
-+      x86_64-darwin = "sha256-Ua3oh0Hv0oiW15u3Rb0pSYu+JD8m1oYMAm5pEzXD6Rw=";
-+      aarch64-linux = "sha256-5L0ZArj+7M5dhZDGzYj6NaxYYZEb8q89Vhngvjuw7wQ=";
-+      aarch64-darwin = "sha256-uWOF/QGgXocKZAkFMN4Kh7HjiQTSIi+PVPy3V90wrAA=";
-+      armv7l-linux = "sha256-FyGPvQeVz8yLhLjFGtCXPTVPvCB0/EX6pRe5RCAmXTU=";
+-      x86_64-linux = "sha256-72KrCDUBe+xJjnSY/nnrNH92EP4tp71x1fadh0Pe0DM=";
+-      x86_64-darwin = "sha256-Ua3oh0Hv0oiW15u3Rb0pSYu+JD8m1oYMAm5pEzXD6Rw=";
+-      aarch64-linux = "sha256-5L0ZArj+7M5dhZDGzYj6NaxYYZEb8q89Vhngvjuw7wQ=";
+-      aarch64-darwin = "sha256-uWOF/QGgXocKZAkFMN4Kh7HjiQTSIi+PVPy3V90wrAA=";
+-      armv7l-linux = "sha256-FyGPvQeVz8yLhLjFGtCXPTVPvCB0/EX6pRe5RCAmXTU=";
++      x86_64-linux = "sha256-zgrNohvsmhcRQmkX7Io2/U3qbVWdcqwT7VK7Y3ENb9g=";
++      x86_64-darwin = "sha256-depSpPZm6bMQv9yvLUJ6yacCwTDtcpoFu15b67oiFJY=";
++      aarch64-linux = "sha256-Fo2X4VAWcyySQ+CE/bt+lJneLoEKVl6tLwPSW5LwvFY=";
++      aarch64-darwin = "sha256-WdYmlopeVsFCndnTALKiQgx2O4zzkDtotR/qj7A56bY=";
++      armv7l-linux = "sha256-OF4qjhgQiagpQP8p9gV63I/B8s/CSl8KlA+FoNhl3/c=";
      }
      .${system} or throwSystem;
  in
  callPackage ./generic.nix rec {
    # Please backport all compatible updates to the stable release.
    # This is important for the extension ecosystem.
--  version = "1.101.1";
-+  version = "1.101.2";
+-  version = "1.101.2";
++  version = "1.102.0";
    pname = "vscode" + lib.optionalString isInsiders "-insiders";
  
    # This is used for VS Code - Remote SSH test
--  rev = "18e3a1ec544e6907be1e944a94c496e302073435";
-+  rev = "2901c5ac6db8a986a5666c3af51ff804d05af0d4";
+-  rev = "2901c5ac6db8a986a5666c3af51ff804d05af0d4";
++  rev = "cb0c47c0cfaad0757385834bd89d410c78a856c0";
  
    executableName = "code" + lib.optionalString isInsiders "-insiders";
    longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
@@ -55,8 +55,8 @@ index 1a49065fdcfb..8940d99462e4 100644
      src = fetchurl {
        name = "vscode-server-${rev}.tar.gz";
        url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
--      hash = "sha256-Myq0OUrwv6bq53Q5FDCVtt+wfGlEX2bjz9CMeVLfd+4=";
-+      hash = "sha256-Bocoiz8pxQNAZxmWdOgh+y44QTnqvDjcqFCodny7VoY=";
+-      hash = "sha256-Bocoiz8pxQNAZxmWdOgh+y44QTnqvDjcqFCodny7VoY=";
++      hash = "sha256-Hf/pukcQf7PaHORItWO74gC54TWto+nHiKaCHzD0TmI=";
      };
      stdenv = stdenvNoCC;
    };
