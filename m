@@ -1,17 +1,15 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-driver: 25.1.4 -> 25.2.6
-Date: Wed, 16 Jul 2025 14:03:40 +0000
-Message-ID: <425794.c3078767992@nixpkgs.nixlore.dev>
-In-Reply-To: <425794@nixpkgs.nixlore.dev>
-References: <425794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] make-{iso9660-image,squashfs,system-tarball}: drop references to build closure
+Date: Wed, 16 Jul 2025 14:05:39 +0000
+Message-ID: <425700.c3078774662@nixpkgs.nixlore.dev>
+In-Reply-To: <425700@nixpkgs.nixlore.dev>
+References: <425700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425794#issuecomment-3078767992
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425700#issuecomment-3078774662
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it make sense to configure automatic updates for the future while we are at it?
-
-This should be as easy as adding `passthru.updateScript = nix-update-script { };` to the derivation
+Afaik the presents of this attribute doesn't prevent nix 2.3 from building these images - it might not able to substitute from nixos.org but I think that's an acceptable breakage because the substitution of still maintained nix versions will be vastly improved. Regarding the version bump, I don't know if requiring a certain nix version is meaningful at all anymore with the presents of forks. We might rather need feature checks... but I think this discussion shouldn't be done here and is out of scope for this pull request.
