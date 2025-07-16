@@ -1,15 +1,33 @@
-From: "langsjo" <langsjo@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cxxmatrix: init at 0-unstable-2024-06-17
-Date: Wed, 16 Jul 2025 20:40:36 +0000
-Message-ID: <425836.c3080499649@nixpkgs.nixlore.dev>
-In-Reply-To: <425836@nixpkgs.nixlore.dev>
-References: <425836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: fix source hash
+Date: Wed, 16 Jul 2025 20:53:48 +0000
+Message-ID: <425738.c3080622057@nixpkgs.nixlore.dev>
+In-Reply-To: <425738@nixpkgs.nixlore.dev>
+References: <425738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425836#issuecomment-3080499649
-X-GitHub-Login: langsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425738#issuecomment-3080622057
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change the PR title to 'cxxmatrix: init at 0-unstable-2024-06-17', which should also be the commit message of the commit that adds the package. Change the commit message of the commit that adds you as a maintainer to 'maintainers: add enk-it', and once you're ready, squash all the commits to just these two. Welcome to nixpkgs!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425738`
+Commit: `fa9a2b5e1378fb5f345ccf91f7acc0d452ffdc21`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- kubo
+- kubo.systemd_unit
+- kubo.systemd_unit_hardened
+- python312Packages.ipwhl
+- python312Packages.ipwhl.dist
+- python313Packages.ipwhl
+- python313Packages.ipwhl.dist
