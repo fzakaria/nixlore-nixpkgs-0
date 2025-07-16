@@ -1,19 +1,27 @@
-From: "zyhe16" <zyhe16@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] UFAS fonts: fix disappearing source
-Date: Wed, 16 Jul 2025 05:28:32 +0000
-Message-ID: <425659.r3023156059@nixpkgs.nixlore.dev>
-In-Reply-To: <425659@nixpkgs.nixlore.dev>
-References: <425659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/peertube: only include whisper when transcription is enabled
+Date: Wed, 16 Jul 2025 05:29:14 +0000
+Message-ID: <425604.rc2209260397@nixpkgs.nixlore.dev>
+In-Reply-To: <425604.rc2208860007@nixpkgs.nixlore.dev>
+References: <425604@nixpkgs.nixlore.dev> <425604.rc2208860007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425659#pullrequestreview-3023156059
-X-GitHub-Login: zyhe16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425604#discussion_r2209260397
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+> @@ -164,7 +164,33 @@ in
+> [...]
+> +                  if config.video_transcription.enabled then
+> +                    lib.getExe pkgs.whisper-ctranslate2
+> +                  else
+> +                    # This will be in the error message when someone enables
+> +                    # transcription manually in the web UI and tries to run a
+> +                    # transcription job.
+> +                    "Set `services.peertube-runner.settings.video_transcription.enabled = true`.";
+> +                description = "Custom engine path for local transcription.";
 
-LGTM
-
-Reviewed-by: zyhe16 <zyhe16@users.noreply.github.com>
+Alright. Guess I just confused myself.
