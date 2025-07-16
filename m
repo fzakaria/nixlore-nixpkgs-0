@@ -1,20 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] tmc-cli: fix tests with Darwin sandbox
-Date: Wed, 16 Jul 2025 01:11:32 +0000
-Message-ID: <425643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmc-cli: fix tests with Darwin sandbox
+Date: Wed, 16 Jul 2025 01:11:33 +0000
+Message-ID: <425643.patch.021ad40cfb6f@nixpkgs.nixlore.dev>
+In-Reply-To: <425643@nixpkgs.nixlore.dev>
+References: <425643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425643/commits/021ad40cfb6fc519d7267d3f4b562dd78e0632c0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #424389.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 59dd45742590ba664737d61e5bffeae37d8d9a4e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/425643
-base-commit: 32a4e87942101f1c9f9865e04dc3ddb175f5f32e
+ pkgs/by-name/tm/tmc-cli/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/by-name/tm/tmc-cli/package.nix b/pkgs/by-name/tm/tmc-cli/package.nix
+index 03ec3a00e500..21d407b6729a 100644
+--- a/pkgs/by-name/tm/tmc-cli/package.nix
++++ b/pkgs/by-name/tm/tmc-cli/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   rustPlatform,
+   writableTmpDirAsHomeHook,
+@@ -23,6 +24,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     writableTmpDirAsHomeHook
+   ];
+ 
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    # When sandboxing, "Attempted to create a NULL object."
++    # https://github.com/mullvad/system-configuration-rs/pull/59 may fix.
++    "--skip=commands::courses::tests::list_courses_with_client_test"
++    # Same
++    "--skip=all_integration_tests"
++    # When sandboxing, "Lazy instance has previously been poisoned."
++    "--skip=commands::exercises::tests::list_exercises_with_client_test"
++  ];
++
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
+@@ -30,6 +41,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
+   versionCheckProgramArg = "--version";
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "CLI for using the TestMyCode programming assignment evaluator";
+     homepage = "https://github.com/rage/tmc-cli-rust";
