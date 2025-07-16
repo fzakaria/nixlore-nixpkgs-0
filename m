@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syslogng: 4.8.3 -> 4.9.0
-Date: Wed, 16 Jul 2025 13:08:37 +0000
-Message-ID: <425783.patch.228ceaaa7f77@nixpkgs.nixlore.dev>
-In-Reply-To: <425783@nixpkgs.nixlore.dev>
-References: <425783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging 25.05]: xapian, xapian-omega, pythonPackages.xapian: 1.4.27 -> 1.4.28
+Date: Wed, 16 Jul 2025 13:08:58 +0000
+Message-ID: <425776.c3078537897@nixpkgs.nixlore.dev>
+In-Reply-To: <425776@nixpkgs.nixlore.dev>
+References: <425776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425783/commits/228ceaaa7f775cc0d5e8387b8955f56c550566d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425776#issuecomment-3078537897
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syslogng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> But this is now staging-25.05. Why are you going for 25.05 suddenly?
 
-diff --git a/pkgs/by-name/sy/syslogng/package.nix b/pkgs/by-name/sy/syslogng/package.nix
-index adb58f52b316..f16d1f3bbef0 100644
---- a/pkgs/by-name/sy/syslogng/package.nix
-+++ b/pkgs/by-name/sy/syslogng/package.nix
-@@ -66,13 +66,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "syslog-ng";
--  version = "4.8.3";
-+  version = "4.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "syslog-ng";
-     repo = "syslog-ng";
-     rev = "syslog-ng-${finalAttrs.version}";
--    hash = "sha256-eYcDdNbUYDsM4k/BDABj/8aV7tZty52XzZ4nqXRC39M=";
-+    hash = "sha256-/hLrUwJhA0jesOl7gmWHfTVO2M7IG8QNPRzc/TIGTH4=";
-     fetchSubmodules = true;
-   };
-   nativeBuildInputs = [
+Because I messed this part up :disappointed: 
+
+> should just be retargeted for staging
+
+That's the intention of this PR. Just switching the target does not work because the patch is based on master.
