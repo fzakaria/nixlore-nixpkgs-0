@@ -1,17 +1,29 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fx: 37.0.0 -> 37.0.1
-Date: Wed, 16 Jul 2025 20:59:16 +0000
-Message-ID: <425868.r3026885725@nixpkgs.nixlore.dev>
-In-Reply-To: <425868@nixpkgs.nixlore.dev>
-References: <425868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readstat: fix build failure
+Date: Wed, 16 Jul 2025 21:01:05 +0000
+Message-ID: <425879.rc2211603072@nixpkgs.nixlore.dev>
+In-Reply-To: <425879.rc2211542765@nixpkgs.nixlore.dev>
+References: <425879@nixpkgs.nixlore.dev> <425879.rc2211542765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425868#pullrequestreview-3026885725
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425879#discussion_r2211603072
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/readstat/package.nix b/pkgs/by-name/re/readstat/package.nix
+> @@ -36,12 +45,9 @@ stdenv.mkDerivation rec {
+> [...]
+>      autoreconfHook
+> +    libtool
+>    ];
+>  
+> -  buildInputs = [ libiconv ];
+> -
+> -  enableParallelBuilding = true;
+> -
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+libiconv wasn't actually used.
+
+I thought that we didn't need the parallel building. I'll restore it.
