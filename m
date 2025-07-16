@@ -1,52 +1,39 @@
-From: "zen" <tuxing@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nomachine-client: 8.13.1 -> 9.1.24
-Date: Wed, 16 Jul 2025 19:14:09 +0000
-Message-ID: <425882.patch.9be36806391f@nixpkgs.nixlore.dev>
-In-Reply-To: <425882@nixpkgs.nixlore.dev>
-References: <425882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
+Date: Wed, 16 Jul 2025 19:15:19 +0000
+Message-ID: <425831.rc2211340410@nixpkgs.nixlore.dev>
+In-Reply-To: <425831.rc2210942049@nixpkgs.nixlore.dev>
+References: <425831@nixpkgs.nixlore.dev> <425831.rc2210942049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425882/commits/9be36806391f1801dd1de6e8f9832dac37b8ca0e
-X-GitHub-Login: tuxing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2211340410
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nomachine-client/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -1,51 +1,41 @@
+> [...]
+> -
+> -[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+> -[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+> +- Tested:
+> +  - [ ] [NixOS test][1] in [nixos/tests][2]
+> +  - [ ] [package tests][3] at `passthru.tests`
+> +  - [ ] tests in [lib/tests][4] or [pkgs/test][5] for functions and "core" functionality
+> +- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage][7].
 
-diff --git a/pkgs/by-name/no/nomachine-client/package.nix b/pkgs/by-name/no/nomachine-client/package.nix
-index 3db6002bf042..b1c361007da9 100644
---- a/pkgs/by-name/no/nomachine-client/package.nix
-+++ b/pkgs/by-name/no/nomachine-client/package.nix
-@@ -9,10 +9,10 @@
-   libpulseaudio,
- }:
- let
--  versionMajor = "9.0";
--  versionMinor = "188";
--  versionBuild_x86_64 = "11";
--  versionBuild_i686 = "11";
-+  versionMajor = "9.1";
-+  versionMinor = "24";
-+  versionBuild_x86_64 = "6";
-+  versionBuild_i686 = "6";
- in
- stdenv.mkDerivation rec {
-   pname = "nomachine-client";
-@@ -22,12 +22,12 @@ stdenv.mkDerivation rec {
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_x86_64}_x86_64.tar.gz";
--        sha256 = "sha256-+p8gSHqP6HTcrw0sMsD5WIPliiYzyQOUAF3lLABDmdA=";
-+        sha256 = "sha256-y5w2kcs0KEiYwFyglRgLIFYgqnmHATF6/Y8zm9aDnx8=";
-       }
-     else if stdenv.hostPlatform.system == "i686-linux" then
-       fetchurl {
-         url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_i686}_i686.tar.gz";
--        sha256 = "sha256-kibteY8UR32w6n3rfRagc+uvrZIifxP16BCB6AwJY08=";
-+        sha256 = "sha256-60GobS5cOKfsnx8prm5oOYHTcw5iNIFHqfeBMAYFXns=";
-       }
-     else
-       throw "NoMachine client is not supported on ${stdenv.hostPlatform.system}";
+> I don't think `nixpkgs-review` is very helpful.
+
+I strongly disagree.
+
+Nixpkgs' CI checks which packages produce a different derivation because of the PR, but it doesn't check that any of those derivations actually build. This is what nixpkgs-review is for; checking that the affected derivations still build.
+
+Too often I come across PRs that broke packages but were merged anyway, because no one thought to check something like nixpkgs-review.
+
+---
+
+Sidenote: in addition to the eval CI that checks which packages are modified, there is also the ofgorg CI that checks a few specific derivations build. However, the packages checked by ofborg are determined by parsing the commit message, **not** by checking the list of affected packages.
+
+Even then, few committers actually wait for ofborg to finish, because it sometimes takes a long time for the queued builds to actually start.
