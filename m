@@ -1,66 +1,66 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.safe-pysha3: 1.0.4 -> 1.0.5
-Date: Wed, 16 Jul 2025 20:10:14 +0000
-Message-ID: <425898.patch.4d3073ab5a26@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] sqlite, sqlite-analyzer: 3.50.1 -> 3.50.2
+Date: Wed, 16 Jul 2025 20:10:15 +0000
+Message-ID: <425898.patch.67c23f0648b6@nixpkgs.nixlore.dev>
 In-Reply-To: <425898@nixpkgs.nixlore.dev>
 References: <425898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/4d3073ab5a26b0468ac82f5c768571bff3b29d15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425898/commits/67c23f0648b68430a32e381c1916e9390e0fdb7d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://sqlite.org/releaselog/3_50_2.html
 ---
- .../python-modules/safe-pysha3/default.nix    | 23 ++++++++++---------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/sqlite/default.nix | 6 +++---
+ pkgs/development/libraries/sqlite/tools.nix   | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/safe-pysha3/default.nix b/pkgs/development/python-modules/safe-pysha3/default.nix
-index be79b88ef4ad..11b18b6c3237 100644
---- a/pkgs/development/python-modules/safe-pysha3/default.nix
-+++ b/pkgs/development/python-modules/safe-pysha3/default.nix
-@@ -2,31 +2,32 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   pythonOlder,
- }:
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index bd98b5bd89fb..7e0005464451 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -27,17 +27,17 @@ in
  
- buildPythonPackage rec {
-   pname = "safe-pysha3";
--  version = "1.0.4";
--  format = "setuptools";
--  disabled = pythonOlder "3.8";
-+  version = "1.0.5";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
+ stdenv.mkDerivation rec {
+   pname = "sqlite${lib.optionalString interactive "-interactive"}";
+-  version = "3.50.1";
++  version = "3.50.2";
  
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-5CkUax7dGYssqTSiBGplZWxdMbDsiUu9YFUSf03q/xc=";
-+    pname = "safe_pysha3";
-+    inherit version;
-+    hash = "sha256-iM6q1q9La97NL1SzGtDl5eIQ1PXsq7G9H9NTmtYbe/E=";
+   # nixpkgs-update: no auto update
+   # NB! Make sure to update ./tools.nix src (in the same directory).
+   src = fetchurl {
+     url = "https://sqlite.org/2025/sqlite-autoconf-${archiveVersion version}.tar.gz";
+-    hash = "sha256-AKZRFNaXz6qP4GMCgddv0bd6/Nlc1eQOxqAsu62/6nE=";
++    hash = "sha256-hKYW/9MXOORZC2W6uzqeHvk3DzY4422yIO4Oc/itIVY=";
+   };
+   docsrc = fetchurl {
+     url = "https://sqlite.org/2025/sqlite-doc-${archiveVersion version}.zip";
+-    hash = "sha256-ZiIF9jOC5X0Qceqr08eQjdchFKggqOvPGg1xqdazgrQ=";
++    hash = "sha256-n4uitTo6oskWbUagLZEbhdO4sLhAxJHTIdX8YhUONBk=";
    };
  
--  # AttributeError: 'Keccak_224Tests' object has no attribute 'failIf'.
--  postPatch = ''
--    substituteInPlace tests.py \
--      --replace "failIf" "assertFalse"
--  '';
-+  build-system = [
-+    setuptools
-+  ];
+   outputs = [
+diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
+index 62d2f3c915d9..0528448da7ff 100644
+--- a/pkgs/development/libraries/sqlite/tools.nix
++++ b/pkgs/development/libraries/sqlite/tools.nix
+@@ -19,14 +19,14 @@ let
+     }:
+     stdenv.mkDerivation rec {
+       inherit pname;
+-      version = "3.50.1";
++      version = "3.50.2";
  
-   pythonImportsCheck = [ "sha3" ];
+       # nixpkgs-update: no auto update
+       src =
+         assert version == sqlite.version;
+         fetchurl {
+           url = "https://sqlite.org/2025/sqlite-src-${archiveVersion version}.zip";
+-          hash = "sha256-kJBZd3PGCknK67PBrFfbYm+sTZfLUYkIFai1KaTZw9w=";
++          hash = "sha256-CR7uw64sy5Gqwh0OmkpYlE+yyxEvpnv/w+CMLsothcg=";
+         };
  
-   meta = {
-     changelog = "https://github.com/5afe/pysha3/releases/tag/v${version}";
--    description = "SHA-3 (Keccak) for Python 3.9 - 3.11";
-+    description = "SHA-3 (Keccak) for Python 3.9 - 3.13";
-     homepage = "https://github.com/5afe/pysha3";
-     license = lib.licenses.psfl;
-     maintainers = with lib.maintainers; [ wegank ];
+       nativeBuildInputs = [ unzip ];
