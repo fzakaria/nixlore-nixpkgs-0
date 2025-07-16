@@ -1,15 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fselect: 0.8.12 -> 0.9.0
-Date: Wed, 16 Jul 2025 16:27:18 +0000
-Message-ID: <425706.merged.1752683238@nixpkgs.nixlore.dev>
-In-Reply-To: <425706@nixpkgs.nixlore.dev>
-References: <425706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapidraw: init at 1.2.12
+Date: Wed, 16 Jul 2025 16:27:52 +0000
+Message-ID: <425819.rc2210913987@nixpkgs.nixlore.dev>
+In-Reply-To: <425819.rc2210895028@nixpkgs.nixlore.dev>
+References: <425819@nixpkgs.nixlore.dev> <425819.rc2210895028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425706
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819#discussion_r2210913987
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f636a6eb97084ceeb47afceb997d29d0ad4d39b4.
+> diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "rapidraw";
+> +  version = "1.2.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "CyberTimon";
+> +    repo = "RapidRAW";
+> +    rev = "70de8ed1bb77f0d7243c1a79be7c83143d59d085";
+
+oh sweet! i had originally done it that way but when reading the checklist thought it advised against that
