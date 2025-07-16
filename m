@@ -1,53 +1,51 @@
-From: "fnune" <fnune@users.noreply.github.com>
+From: =?utf-8?q?Fausto_N=C3=BA=C3=B1ez_Alberro?= <fausto.nunez@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinentry-kwallet: init at 3.03
-Date: Wed, 16 Jul 2025 11:10:59 +0000
-Message-ID: <425755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinentry-kwallet: init at 3.03
+Date: Wed, 16 Jul 2025 11:11:00 +0000
+Message-ID: <425755.patch.cff95ae49e5e@nixpkgs.nixlore.dev>
+In-Reply-To: <425755@nixpkgs.nixlore.dev>
+References: <425755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425755/commits/cff95ae49e5ec3296fe2f670e1a1c4ba2423e703
 X-GitHub-Login: fnune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is an attempt to revive and merge #344299. It incorporates feedback on that PR (https://github.com/NixOS/nixpkgs/pull/344299#issuecomment-2975828670).
-
 pinentry-kwallet is a pinentry program for GnuPG that uses KWallet to store passphrases. This allows automatically unlocking GnuPG keys on login. This package is a thin wrapper that symlinks to the pinentry-kwallet binary in the kwalletcli package to make it compatible with the `programs.gnupg.agent.pinentryPackage` option in NixOS.
-
-I am using it in my own config like so:
-https://github.com/fnune/home.nix/blob/6f58a7cfcd0aad7c5b0732de84605aa769e3cc26/os/plasma.nix#L38
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/pi/pinentry-kwallet/package.nix | 25 ++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/pi/pinentry-kwallet/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425755
-base-commit: 9771deb49b9b8b0b83615d11c070b071b18db2ab
+diff --git a/pkgs/by-name/pi/pinentry-kwallet/package.nix b/pkgs/by-name/pi/pinentry-kwallet/package.nix
+new file mode 100644
+index 000000000000..33d9e0c8d3e4
+--- /dev/null
++++ b/pkgs/by-name/pi/pinentry-kwallet/package.nix
+@@ -0,0 +1,25 @@
++{
++  lib,
++  runCommandLocal,
++  kwalletcli,
++}:
++let
++  bin = "pinentry-kwallet";
++  bin' = lib.getExe' kwalletcli bin;
++in
++runCommandLocal bin
++  {
++    pname = "pinentry-kwallet";
++    inherit (kwalletcli) version;
++    meta = {
++      description = "Pinentry program for GnuPG that uses KWallet to store passphrases";
++      # Note: this meta value is why another package is required. The module will execute the mainProgram as pinentry.
++      mainProgram = bin;
++      inherit (kwalletcli.meta) homepage license maintainers;
++    };
++  }
++  ''
++    mkdir -p $out/bin
++    test -e ${bin'}
++    ln -s ${bin'} $out/bin/${bin}
++  ''
