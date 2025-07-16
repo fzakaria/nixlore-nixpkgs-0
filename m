@@ -1,115 +1,128 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/34] mesonEmulatorHook: move to by-name
-Date: Wed, 16 Jul 2025 20:24:48 +0000
-Message-ID: <425903.patch.ba49643c29c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/34] xcbuildHook: move to by-name
+Date: Wed, 16 Jul 2025 20:24:49 +0000
+Message-ID: <425903.patch.ad0fca41f754@nixpkgs.nixlore.dev>
 In-Reply-To: <425903@nixpkgs.nixlore.dev>
 References: <425903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/ba49643c29c35711fc5802de301d6dde4e7eb634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/ad0fca41f7540bf2adfa367c528640d943f8f55b
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/meson/emulator-hook.sh        |  5 ----
- pkgs/by-name/me/mesonEmulatorHook/hook.sh     |  5 ++++
- pkgs/by-name/me/mesonEmulatorHook/package.nix | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               | 25 -----------------
- 4 files changed, 32 insertions(+), 30 deletions(-)
- delete mode 100644 pkgs/by-name/me/meson/emulator-hook.sh
- create mode 100644 pkgs/by-name/me/mesonEmulatorHook/hook.sh
- create mode 100644 pkgs/by-name/me/mesonEmulatorHook/package.nix
+ pkgs/by-name/xc/xcbuild/setup-hook.sh   | 32 -------------------------
+ pkgs/by-name/xc/xcbuildHook/hook.sh     | 32 +++++++++++++++++++++++++
+ pkgs/by-name/xc/xcbuildHook/package.nix |  6 +++++
+ pkgs/top-level/all-packages.nix         |  5 ----
+ 4 files changed, 38 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/by-name/xc/xcbuild/setup-hook.sh
+ create mode 100644 pkgs/by-name/xc/xcbuildHook/hook.sh
+ create mode 100644 pkgs/by-name/xc/xcbuildHook/package.nix
 
-diff --git a/pkgs/by-name/me/meson/emulator-hook.sh b/pkgs/by-name/me/meson/emulator-hook.sh
+diff --git a/pkgs/by-name/xc/xcbuild/setup-hook.sh b/pkgs/by-name/xc/xcbuild/setup-hook.sh
 deleted file mode 100644
-index 4f08087cf5f5..000000000000
---- a/pkgs/by-name/me/meson/emulator-hook.sh
+index cd8bfa59f1fb..000000000000
+--- a/pkgs/by-name/xc/xcbuild/setup-hook.sh
 +++ /dev/null
-@@ -1,5 +0,0 @@
--add_meson_exe_wrapper_cross_flag() {
--  mesonFlagsArray+=(--cross-file=@crossFile@)
+@@ -1,32 +0,0 @@
+-xcbuildBuildPhase() {
+-    export DSTROOT=$out
+-
+-    runHook preBuild
+-
+-    local flagsArray=()
+-    concatTo flagsArray xcbuildFlags
+-
+-    echoCmd 'running xcodebuild' "${flagsArray[@]}"
+-
+-    xcodebuild SYMROOT=$PWD/Products OBJROOT=$PWD/Intermediates "${flagsArray[@]}" build
+-
+-    runHook postBuild
 -}
 -
--preConfigureHooks+=(add_meson_exe_wrapper_cross_flag)
-diff --git a/pkgs/by-name/me/mesonEmulatorHook/hook.sh b/pkgs/by-name/me/mesonEmulatorHook/hook.sh
+-xcbuildInstallPhase () {
+-    runHook preInstall
+-
+-    # not implemented
+-    # xcodebuild install
+-
+-    runHook postInstall
+-}
+-
+-buildPhase=xcbuildBuildPhase
+-if [ -z "${installPhase-}" ]; then
+-    installPhase=xcbuildInstallPhase
+-fi
+-
+-# if [ -d "*.xcodeproj" ]; then
+-#     buildPhase=xcbuildPhase
+-# fi
+diff --git a/pkgs/by-name/xc/xcbuildHook/hook.sh b/pkgs/by-name/xc/xcbuildHook/hook.sh
 new file mode 100644
-index 000000000000..4f08087cf5f5
+index 000000000000..cd8bfa59f1fb
 --- /dev/null
-+++ b/pkgs/by-name/me/mesonEmulatorHook/hook.sh
-@@ -0,0 +1,5 @@
-+add_meson_exe_wrapper_cross_flag() {
-+  mesonFlagsArray+=(--cross-file=@crossFile@)
++++ b/pkgs/by-name/xc/xcbuildHook/hook.sh
+@@ -0,0 +1,32 @@
++xcbuildBuildPhase() {
++    export DSTROOT=$out
++
++    runHook preBuild
++
++    local flagsArray=()
++    concatTo flagsArray xcbuildFlags
++
++    echoCmd 'running xcodebuild' "${flagsArray[@]}"
++
++    xcodebuild SYMROOT=$PWD/Products OBJROOT=$PWD/Intermediates "${flagsArray[@]}" build
++
++    runHook postBuild
 +}
 +
-+preConfigureHooks+=(add_meson_exe_wrapper_cross_flag)
-diff --git a/pkgs/by-name/me/mesonEmulatorHook/package.nix b/pkgs/by-name/me/mesonEmulatorHook/package.nix
-new file mode 100644
-index 000000000000..0605ef42f23a
---- /dev/null
-+++ b/pkgs/by-name/me/mesonEmulatorHook/package.nix
-@@ -0,0 +1,27 @@
-+# While building documentation, meson may want to run binaries for host, which needs an emulator.
-+# Example of an error which this fixes
-+# [Errno 8] Exec format error: './gdk3-scan'
-+{
-+  lib,
-+  stdenv,
-+  makeSetupHook,
-+  writeText,
-+  pkgs,
-+}:
++xcbuildInstallPhase () {
++    runHook preInstall
 +
-+let
-+  hook =
-+    assert lib.assertMsg (!stdenv.hostPlatform.canExecute stdenv.targetPlatform)
-+      "mesonEmulatorHook may only be added to nativeBuildInputs when the target binaries can't be executed; however you are attempting to use it in a situation where ${stdenv.hostPlatform.config} can execute ${stdenv.targetPlatform.config}. Consider only adding mesonEmulatorHook according to a conditional based canExecute in your package expression.";
-+    ./hook.sh;
-+in
++    # not implemented
++    # xcodebuild install
++
++    runHook postInstall
++}
++
++buildPhase=xcbuildBuildPhase
++if [ -z "${installPhase-}" ]; then
++    installPhase=xcbuildInstallPhase
++fi
++
++# if [ -d "*.xcodeproj" ]; then
++#     buildPhase=xcbuildPhase
++# fi
+diff --git a/pkgs/by-name/xc/xcbuildHook/package.nix b/pkgs/by-name/xc/xcbuildHook/package.nix
+new file mode 100644
+index 000000000000..f550a1671a90
+--- /dev/null
++++ b/pkgs/by-name/xc/xcbuildHook/package.nix
+@@ -0,0 +1,6 @@
++{ makeSetupHook, xcbuild }:
 +
 +makeSetupHook {
-+  name = "mesonEmulatorHook";
-+  substitutions = {
-+    crossFile = writeText "cross-file.conf" ''
-+      [binaries]
-+      exe_wrapper = '${lib.escape [ "'" "\\" ] (stdenv.targetPlatform.emulator pkgs)}'
-+    '';
-+  };
-+} hook
++  name = "xcbuild-hook";
++  propagatedBuildInputs = [ xcbuild ];
++} ./hook.sh
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 681e7b8202b5..e7a01f16158d 100644
+index e7a01f16158d..1a530bca7df7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2103,31 +2103,6 @@ with pkgs;
+@@ -7482,11 +7482,6 @@ with pkgs;
+       if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
+   };
  
-   materialx = with python3Packages; toPythonApplication materialx;
- 
--  # while building documentation meson may want to run binaries for host
--  # which needs an emulator
--  # example of an error which this fixes
--  # [Errno 8] Exec format error: './gdk3-scan'
--  mesonEmulatorHook =
--    makeSetupHook
--      {
--        name = "mesonEmulatorHook";
--        substitutions = {
--          crossFile = writeText "cross-file.conf" ''
--            [binaries]
--            exe_wrapper = '${lib.escape [ "'" "\\" ] (stdenv.targetPlatform.emulator pkgs)}'
--          '';
--        };
--      }
--      # The throw is moved into the `makeSetupHook` derivation, so that its
--      # outer level, but not its outPath can still be evaluated if the condition
--      # doesn't hold. This ensures that splicing still can work correctly.
--      (
--        if (!stdenv.hostPlatform.canExecute stdenv.targetPlatform) then
--          ../by-name/me/meson/emulator-hook.sh
--        else
--          throw "mesonEmulatorHook may only be added to nativeBuildInputs when the target binaries can't be executed; however you are attempting to use it in a situation where ${stdenv.hostPlatform.config} can execute ${stdenv.targetPlatform.config}. Consider only adding mesonEmulatorHook according to a conditional based canExecute in your package expression."
--      );
+-  xcbuildHook = makeSetupHook {
+-    name = "xcbuild-hook";
+-    propagatedBuildInputs = [ xcbuild ];
+-  } ../by-name/xc/xcbuild/setup-hook.sh;
 -
-   mkspiffs = callPackage ../tools/filesystems/mkspiffs { };
+   xcodebuild = xcbuild;
  
-   mkspiffs-presets = recurseIntoAttrs (callPackages ../tools/filesystems/mkspiffs/presets.nix { });
+   xxdiff = libsForQt5.callPackage ../development/tools/misc/xxdiff { };
