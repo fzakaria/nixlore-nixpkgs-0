@@ -1,44 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stunner: 0.0.8 -> 0.0.10
-Date: Wed, 16 Jul 2025 19:40:04 +0000
-Message-ID: <425886.patch.20f84f1e3e60@nixpkgs.nixlore.dev>
-In-Reply-To: <425886@nixpkgs.nixlore.dev>
-References: <425886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
+Date: Wed, 16 Jul 2025 19:40:09 +0000
+Message-ID: <425831.rc2211385855@nixpkgs.nixlore.dev>
+In-Reply-To: <425831.patch.7288dfa6c204@nixpkgs.nixlore.dev>
+References: <425831@nixpkgs.nixlore.dev> <425831.patch.7288dfa6c204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425886/commits/20f84f1e3e605c8323db8e9dd423fae54a009357
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2211385855
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stunner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -1,51 +1,41 @@
+> [...]
+> -Add a :+1: [reaction] to [pull requests you find important].
+> -
+> -[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+> -[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+> +- Tested:
+> +  - [ ] [NixOS test][1] in [nixos/tests][2]
+> +  - [ ] [package tests][3] at `passthru.tests`
+> +  - [ ] tests in [lib/tests][4] or [pkgs/test][5] for functions and "core" functionality
 
-diff --git a/pkgs/by-name/st/stunner/package.nix b/pkgs/by-name/st/stunner/package.nix
-index 4ca82acfd99b..e840f10848aa 100644
---- a/pkgs/by-name/st/stunner/package.nix
-+++ b/pkgs/by-name/st/stunner/package.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "0.0.8";
-+  version = "0.0.10";
- in
- buildGoModule {
-   pname = "stunner";
-@@ -15,10 +15,10 @@ buildGoModule {
-     owner = "jaxxstorm";
-     repo = "stunner";
-     tag = "v${version}";
--    hash = "sha256-jZNM58aP2hBfuAIFjSCwdBkCbDA5KDTlZV8AkoWnhD4=";
-+    hash = "sha256-rwoid49YkrXU59XiC6zY6562MShomozQNV0KFPv7oMM=";
-   };
- 
--  vendorHash = "sha256-arWRaTqaN6Ji6MjTZdp8J7bs6NjbdY7YkueKMBdAAts=";
-+  vendorHash = "sha256-tO61UBZxPBg6oFKOuMjPSb4EHZ9wPAyBsdQZb7DLdw0=";
- 
-   ldflags = [
-     "-X=main.Version=${version}"
+Let's capitalise for consistency, and add full stops:
+
+
+```suggestion
+  - [ ] [NixOS test][1] in [nixos/tests][2].
+  - [ ] [Package tests][3] at `passthru.tests`.
+  - [ ] Tests in [lib/tests][4] or [pkgs/test][5] for functions and "core" functionality.
+```
