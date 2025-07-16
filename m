@@ -1,91 +1,95 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/34] updateAutotoolsGnuConfigScriptsHook: move to by-name
-Date: Wed, 16 Jul 2025 20:24:28 +0000
-Message-ID: <425903.patch.d9331a641312@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/34] gogUnpackHook: move to by-name
+Date: Wed, 16 Jul 2025 20:24:29 +0000
+Message-ID: <425903.patch.f04123a1c80b@nixpkgs.nixlore.dev>
 In-Reply-To: <425903@nixpkgs.nixlore.dev>
 References: <425903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/d9331a641312b3b0c3e1df519c0481c8ed14e357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/f04123a1c80bbe716187bab7cbcbd847e087fc7b
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../update-autotools-gnu-config-scripts.sh           | 12 ------------
- .../updateAutotoolsGnuConfigScriptsHook/package.nix  |  7 +++++++
- .../update-autotools-gnu-config-scripts.sh           | 12 ++++++++++++
- pkgs/top-level/all-packages.nix                      |  7 -------
- 4 files changed, 19 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/build-support/setup-hooks/update-autotools-gnu-config-scripts.sh
- create mode 100644 pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/package.nix
- create mode 100644 pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/update-autotools-gnu-config-scripts.sh
+ pkgs/build-support/setup-hooks/gog-unpack.sh | 11 -----------
+ pkgs/by-name/go/gogUnpackHook/gog-unpack.sh  | 11 +++++++++++
+ pkgs/by-name/go/gogUnpackHook/package.nix    | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix              |  8 --------
+ 4 files changed, 23 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/build-support/setup-hooks/gog-unpack.sh
+ create mode 100644 pkgs/by-name/go/gogUnpackHook/gog-unpack.sh
+ create mode 100644 pkgs/by-name/go/gogUnpackHook/package.nix
 
-diff --git a/pkgs/build-support/setup-hooks/update-autotools-gnu-config-scripts.sh b/pkgs/build-support/setup-hooks/update-autotools-gnu-config-scripts.sh
+diff --git a/pkgs/build-support/setup-hooks/gog-unpack.sh b/pkgs/build-support/setup-hooks/gog-unpack.sh
 deleted file mode 100644
-index 0c5e1a81c7af..000000000000
---- a/pkgs/build-support/setup-hooks/update-autotools-gnu-config-scripts.sh
+index 559b543fadfc..000000000000
+--- a/pkgs/build-support/setup-hooks/gog-unpack.sh
 +++ /dev/null
-@@ -1,12 +0,0 @@
--appendToVar preConfigurePhases updateAutotoolsGnuConfigScriptsPhase
+@@ -1,11 +0,0 @@
+-unpackPhase="unpackGog"
 -
--updateAutotoolsGnuConfigScriptsPhase() {
--    if [ -n "${dontUpdateAutotoolsGnuConfigScripts-}" ]; then return; fi
+-unpackGog() {
+-    runHook preUnpackGog
 -
--    for script in config.sub config.guess; do
--        for f in $(find . -type f -name "$script"); do
--            echo "Updating Autotools / GNU config script to a newer upstream version: $f"
--            cp -f "@gnu_config@/$script" "$f"
--        done
--    done
+-    innoextract --silent --extract --exclude-temp "${src}"
+-
+-    find . -depth -print -execdir rename -f 'y/A-Z/a-z/' '{}' \;
+-
+-    runHook postUnpackGog
 -}
-diff --git a/pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/package.nix b/pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/package.nix
+diff --git a/pkgs/by-name/go/gogUnpackHook/gog-unpack.sh b/pkgs/by-name/go/gogUnpackHook/gog-unpack.sh
 new file mode 100644
-index 000000000000..647242f99f99
+index 000000000000..559b543fadfc
 --- /dev/null
-+++ b/pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/package.nix
-@@ -0,0 +1,7 @@
-+{ makeSetupHook, gnu-config }:
-+makeSetupHook {
-+  name = "update-autotools-gnu-config-scripts-hook";
-+  substitutions = {
-+    gnu_config = gnu-config;
-+  };
-+} ./update-autotools-gnu-config-scripts.sh
-diff --git a/pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/update-autotools-gnu-config-scripts.sh b/pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/update-autotools-gnu-config-scripts.sh
-new file mode 100644
-index 000000000000..0c5e1a81c7af
---- /dev/null
-+++ b/pkgs/by-name/up/updateAutotoolsGnuConfigScriptsHook/update-autotools-gnu-config-scripts.sh
-@@ -0,0 +1,12 @@
-+appendToVar preConfigurePhases updateAutotoolsGnuConfigScriptsPhase
++++ b/pkgs/by-name/go/gogUnpackHook/gog-unpack.sh
+@@ -0,0 +1,11 @@
++unpackPhase="unpackGog"
 +
-+updateAutotoolsGnuConfigScriptsPhase() {
-+    if [ -n "${dontUpdateAutotoolsGnuConfigScripts-}" ]; then return; fi
++unpackGog() {
++    runHook preUnpackGog
 +
-+    for script in config.sub config.guess; do
-+        for f in $(find . -type f -name "$script"); do
-+            echo "Updating Autotools / GNU config script to a newer upstream version: $f"
-+            cp -f "@gnu_config@/$script" "$f"
-+        done
-+    done
++    innoextract --silent --extract --exclude-temp "${src}"
++
++    find . -depth -print -execdir rename -f 'y/A-Z/a-z/' '{}' \;
++
++    runHook postUnpackGog
 +}
+diff --git a/pkgs/by-name/go/gogUnpackHook/package.nix b/pkgs/by-name/go/gogUnpackHook/package.nix
+new file mode 100644
+index 000000000000..ba17db3f5c81
+--- /dev/null
++++ b/pkgs/by-name/go/gogUnpackHook/package.nix
+@@ -0,0 +1,12 @@
++{
++  makeSetupHook,
++  innoextract,
++  file-rename,
++}:
++makeSetupHook {
++  name = "gog-unpack-hook";
++  propagatedBuildInputs = [
++    innoextract
++    file-rename
++  ];
++} ./gog-unpack.sh
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 76e109759eb1..9a37afb1332f 100644
+index 9a37afb1332f..588ef4cce244 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -267,13 +267,6 @@ with pkgs;
+@@ -267,14 +267,6 @@ with pkgs;
    # ValueError: ZIP does not support timestamps before 1980
    ensureNewerSourcesForZipFilesHook = ensureNewerSourcesHook { year = "1980"; };
  
--  updateAutotoolsGnuConfigScriptsHook = makeSetupHook {
--    name = "update-autotools-gnu-config-scripts-hook";
--    substitutions = {
--      gnu_config = gnu-config;
--    };
--  } ../build-support/setup-hooks/update-autotools-gnu-config-scripts.sh;
+-  gogUnpackHook = makeSetupHook {
+-    name = "gog-unpack-hook";
+-    propagatedBuildInputs = [
+-      innoextract
+-      file-rename
+-    ];
+-  } ../build-support/setup-hooks/gog-unpack.sh;
 -
-   gogUnpackHook = makeSetupHook {
-     name = "gog-unpack-hook";
-     propagatedBuildInputs = [
+   buildEnv = callPackage ../build-support/buildenv { }; # not actually a package
+ 
+   buildFHSEnv = buildFHSEnvBubblewrap;
