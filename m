@@ -1,146 +1,150 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/34] copyDesktopItems: move to by-name
-Date: Wed, 16 Jul 2025 20:24:32 +0000
-Message-ID: <425903.patch.e2681f556b27@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/34] copyPkgconfigItems: move to by-name
+Date: Wed, 16 Jul 2025 20:24:33 +0000
+Message-ID: <425903.patch.a01cff7eb815@nixpkgs.nixlore.dev>
 In-Reply-To: <425903@nixpkgs.nixlore.dev>
 References: <425903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/e2681f556b272488acae1cc562c4e1e6543c3920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425903/commits/a01cff7eb815924ce2ca349f7f40672a39d94b3c
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-hooks/copy-desktop-items.sh         | 43 -------------------
- pkgs/by-name/co/copyDesktopItems/hook.sh      | 43 +++++++++++++++++++
- pkgs/by-name/co/copyDesktopItems/package.nix  |  3 ++
+ .../setup-hooks/copy-pkgconfig-items.sh       | 46 -------------------
+ pkgs/by-name/co/copyPkgconfigItems/hook.sh    | 46 +++++++++++++++++++
+ .../by-name/co/copyPkgconfigItems/package.nix |  1 +
  pkgs/top-level/all-packages.nix               |  4 --
- 4 files changed, 46 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/build-support/setup-hooks/copy-desktop-items.sh
- create mode 100644 pkgs/by-name/co/copyDesktopItems/hook.sh
- create mode 100644 pkgs/by-name/co/copyDesktopItems/package.nix
+ 4 files changed, 47 insertions(+), 50 deletions(-)
+ delete mode 100644 pkgs/build-support/setup-hooks/copy-pkgconfig-items.sh
+ create mode 100644 pkgs/by-name/co/copyPkgconfigItems/hook.sh
+ create mode 100644 pkgs/by-name/co/copyPkgconfigItems/package.nix
 
-diff --git a/pkgs/build-support/setup-hooks/copy-desktop-items.sh b/pkgs/build-support/setup-hooks/copy-desktop-items.sh
+diff --git a/pkgs/build-support/setup-hooks/copy-pkgconfig-items.sh b/pkgs/build-support/setup-hooks/copy-pkgconfig-items.sh
 deleted file mode 100644
-index 313ebc980344..000000000000
---- a/pkgs/build-support/setup-hooks/copy-desktop-items.sh
+index 8c04ec9b5f0e..000000000000
+--- a/pkgs/build-support/setup-hooks/copy-pkgconfig-items.sh
 +++ /dev/null
-@@ -1,43 +0,0 @@
+@@ -1,46 +0,0 @@
 -# shellcheck shell=bash
 -
--# Setup hook that installs specified desktop items.
+-# Setup hook that installs specified pkgconfig items.
 -#
 -# Example usage in a derivation:
 -#
--#   { …, makeDesktopItem, copyDesktopItems, … }:
+-#   { …, makePkgconfigItem, copyPkgconfigItems, … }:
 -#
--#   let desktopItem = makeDesktopItem { … }; in
+-#   let pkgconfigItem = makePkgconfigItem { … }; in
 -#   stdenv.mkDerivation {
 -#     …
--#     nativeBuildInputs = [ copyDesktopItems ];
+-#     nativeBuildInputs = [ copyPkgconfigItems ];
 -#
--#     desktopItems =  [ desktopItem ];
+-#     pkgconfigItems =  [ pkgconfigItem ];
 -#     …
 -#   }
 -#
 -# This hook will copy files which are either given by full path
--# or all '*.desktop' files placed inside the 'share/applications'
--# folder of each `desktopItems` argument.
+-# or all '*.pc' files placed inside the 'lib/pkgconfig'
+-# folder of each `pkgconfigItems` argument.
 -
--postInstallHooks+=(copyDesktopItems)
+-postInstallHooks+=(copyPkgconfigItems)
 -
--copyDesktopItems() {
--    if [ "${dontCopyDesktopItems-}" = 1 ]; then return; fi
+-copyPkgconfigItems() {
+-    if [ "${dontCopyPkgconfigItems-}" = 1 ]; then return; fi
 -
--    if [ -z "$desktopItems" ]; then
+-    if [ -z "$pkgconfigItems" ]; then
 -        return
 -    fi
 -
--    applications="${!outputBin}/share/applications"
--    for desktopItem in $desktopItems; do
--        if [[ -f "$desktopItem" ]]; then
--            echo "Copying '$desktopItem' into '${applications}'"
--            install -D -m 444 -t "${applications}" "$desktopItem"
+-    pkgconfigdir="${!outputDev}/lib/pkgconfig"
+-    for pkgconfigItem in $pkgconfigItems; do
+-        if [[ -f "$pkgconfigItem" ]]; then
+-            substituteAllInPlace "$pkgconfigItem"
+-            echo "Copying '$pkgconfigItem' into '${pkgconfigdir}'"
+-            install -D -m 444 -t "${pkgconfigdir}" "$pkgconfigItem"
+-            substituteAllInPlace "${pkgconfigdir}"/*
 -        else
--            for f in "$desktopItem"/share/applications/*.desktop; do
--                echo "Copying '$f' into '${applications}'"
--                install -D -m 444 -t "${applications}" "$f"
+-            for f in "$pkgconfigItem"/lib/pkgconfig/*.pc; do
+-                echo "Copying '$f' into '${pkgconfigdir}'"
+-                install -D -m 444 -t "${pkgconfigdir}" "$f"
+-                substituteAllInPlace "${pkgconfigdir}"/*
 -            done
 -        fi
 -    done
 -}
-diff --git a/pkgs/by-name/co/copyDesktopItems/hook.sh b/pkgs/by-name/co/copyDesktopItems/hook.sh
+diff --git a/pkgs/by-name/co/copyPkgconfigItems/hook.sh b/pkgs/by-name/co/copyPkgconfigItems/hook.sh
 new file mode 100644
-index 000000000000..313ebc980344
+index 000000000000..8c04ec9b5f0e
 --- /dev/null
-+++ b/pkgs/by-name/co/copyDesktopItems/hook.sh
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/co/copyPkgconfigItems/hook.sh
+@@ -0,0 +1,46 @@
 +# shellcheck shell=bash
 +
-+# Setup hook that installs specified desktop items.
++# Setup hook that installs specified pkgconfig items.
 +#
 +# Example usage in a derivation:
 +#
-+#   { …, makeDesktopItem, copyDesktopItems, … }:
++#   { …, makePkgconfigItem, copyPkgconfigItems, … }:
 +#
-+#   let desktopItem = makeDesktopItem { … }; in
++#   let pkgconfigItem = makePkgconfigItem { … }; in
 +#   stdenv.mkDerivation {
 +#     …
-+#     nativeBuildInputs = [ copyDesktopItems ];
++#     nativeBuildInputs = [ copyPkgconfigItems ];
 +#
-+#     desktopItems =  [ desktopItem ];
++#     pkgconfigItems =  [ pkgconfigItem ];
 +#     …
 +#   }
 +#
 +# This hook will copy files which are either given by full path
-+# or all '*.desktop' files placed inside the 'share/applications'
-+# folder of each `desktopItems` argument.
++# or all '*.pc' files placed inside the 'lib/pkgconfig'
++# folder of each `pkgconfigItems` argument.
 +
-+postInstallHooks+=(copyDesktopItems)
++postInstallHooks+=(copyPkgconfigItems)
 +
-+copyDesktopItems() {
-+    if [ "${dontCopyDesktopItems-}" = 1 ]; then return; fi
++copyPkgconfigItems() {
++    if [ "${dontCopyPkgconfigItems-}" = 1 ]; then return; fi
 +
-+    if [ -z "$desktopItems" ]; then
++    if [ -z "$pkgconfigItems" ]; then
 +        return
 +    fi
 +
-+    applications="${!outputBin}/share/applications"
-+    for desktopItem in $desktopItems; do
-+        if [[ -f "$desktopItem" ]]; then
-+            echo "Copying '$desktopItem' into '${applications}'"
-+            install -D -m 444 -t "${applications}" "$desktopItem"
++    pkgconfigdir="${!outputDev}/lib/pkgconfig"
++    for pkgconfigItem in $pkgconfigItems; do
++        if [[ -f "$pkgconfigItem" ]]; then
++            substituteAllInPlace "$pkgconfigItem"
++            echo "Copying '$pkgconfigItem' into '${pkgconfigdir}'"
++            install -D -m 444 -t "${pkgconfigdir}" "$pkgconfigItem"
++            substituteAllInPlace "${pkgconfigdir}"/*
 +        else
-+            for f in "$desktopItem"/share/applications/*.desktop; do
-+                echo "Copying '$f' into '${applications}'"
-+                install -D -m 444 -t "${applications}" "$f"
++            for f in "$pkgconfigItem"/lib/pkgconfig/*.pc; do
++                echo "Copying '$f' into '${pkgconfigdir}'"
++                install -D -m 444 -t "${pkgconfigdir}" "$f"
++                substituteAllInPlace "${pkgconfigdir}"/*
 +            done
 +        fi
 +    done
 +}
-diff --git a/pkgs/by-name/co/copyDesktopItems/package.nix b/pkgs/by-name/co/copyDesktopItems/package.nix
+diff --git a/pkgs/by-name/co/copyPkgconfigItems/package.nix b/pkgs/by-name/co/copyPkgconfigItems/package.nix
 new file mode 100644
-index 000000000000..b185e5eb846c
+index 000000000000..bb09df5e8625
 --- /dev/null
-+++ b/pkgs/by-name/co/copyDesktopItems/package.nix
-@@ -0,0 +1,3 @@
-+{ makeSetupHook }:
-+
-+makeSetupHook { name = "copy-desktop-items-hook"; } ./hook.sh
++++ b/pkgs/by-name/co/copyPkgconfigItems/package.nix
+@@ -0,0 +1 @@
++{ makeSetupHook }: makeSetupHook { name = "copy-pkg-config-items-hook"; } ./hook.sh
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a51e7369d28..5991df9b36fb 100644
+index 5991df9b36fb..41f307be2373 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -667,10 +667,6 @@ with pkgs;
-       inherit url;
-     };
+@@ -669,10 +669,6 @@ with pkgs;
  
--  copyDesktopItems = makeSetupHook {
--    name = "copy-desktop-items-hook";
--  } ../build-support/setup-hooks/copy-desktop-items.sh;
--
    makeDesktopItem = callPackage ../build-support/make-desktopitem { };
  
-   copyPkgconfigItems = makeSetupHook {
+-  copyPkgconfigItems = makeSetupHook {
+-    name = "copy-pkg-config-items-hook";
+-  } ../build-support/setup-hooks/copy-pkgconfig-items.sh;
+-
+   makePkgconfigItem = callPackage ../build-support/make-pkgconfigitem { };
+ 
+   makeDarwinBundle = callPackage ../build-support/make-darwin-bundle { };
