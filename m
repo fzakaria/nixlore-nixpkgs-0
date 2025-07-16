@@ -1,15 +1,23 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] electron{-source,-bin,-chromedriver}: updates
-Date: Wed, 16 Jul 2025 16:36:22 +0000
-Message-ID: <425750.c3079400013@nixpkgs.nixlore.dev>
-In-Reply-To: <425750@nixpkgs.nixlore.dev>
-References: <425750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
+Date: Wed, 16 Jul 2025 16:37:45 +0000
+Message-ID: <425831.rc2210934232@nixpkgs.nixlore.dev>
+In-Reply-To: <425831.patch.7288dfa6c204@nixpkgs.nixlore.dev>
+References: <425831@nixpkgs.nixlore.dev> <425831.patch.7288dfa6c204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425750#issuecomment-3079400013
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2210934232
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully built `electron_35`, `electron_35-bin` and `electron_35-chromedriver` on `x86_64-linux` :white_check_mark:
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -1,51 +1,41 @@
+> 
+>  ## Things done
+> 
+> -
+> +
+
+I think this decreases clarity - which ones ARE hard requirements? I understand that length is vital here, but "merely serve as information for reviewers" was an important piece of info.
