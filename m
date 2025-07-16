@@ -1,57 +1,31 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <write@ownrisk.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/cntlm: fix config generator
-Date: Wed, 16 Jul 2025 15:24:14 +0000
-Message-ID: <425815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/cntlm: fix c/p mistake
+Date: Wed, 16 Jul 2025 15:24:15 +0000
+Message-ID: <425815.patch.c35dd7759a54@nixpkgs.nixlore.dev>
+In-Reply-To: <425815@nixpkgs.nixlore.dev>
+References: <425815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425815/commits/c35dd7759a5496d1853836c957714479a7f35d6b
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting the 'Password' config file keyword to a path doesn't work.
-Instead, cntlm expects hashed passwords with hashing algorithms based
-on the selected authType. The config generator will now actually
-facilitate that. See: man cntlm. https://linux.die.net/man/1/cntlm
-
-For users that don't want hashed passwords in the nix store, the
-services.cntlm.configFile option is now available.
-
-services.cntlm.configText has been removed, as its functionality can
-easily be replicated with configFile = pkgs.writeText ...
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
-cc @qknight @carlosdagos
-
 ---
+ nixos/modules/services/networking/cntlm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425815
-base-commit: ad3d0962952124dd0c264d9483776bc09048a42a
+diff --git a/nixos/modules/services/networking/cntlm.nix b/nixos/modules/services/networking/cntlm.nix
+index 13a9bb7b04ec..b709af75f0b7 100644
+--- a/nixos/modules/services/networking/cntlm.nix
++++ b/nixos/modules/services/networking/cntlm.nix
+@@ -14,7 +14,7 @@ let
+         ${cfg.configText}
+       ''
+     else
+-      pkgs.writeText "lighttpd.conf" ''
++      pkgs.writeText "cntlm.conf" ''
+         # Cntlm Authentication Proxy Configuration
+         Username ${cfg.username}
+         Domain ${cfg.domain}
