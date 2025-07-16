@@ -1,43 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpnote: 1.25.11 -> 1.25.12
-Date: Wed, 16 Jul 2025 19:36:09 +0000
-Message-ID: <425885.patch.685c7d2757e1@nixpkgs.nixlore.dev>
-In-Reply-To: <425885@nixpkgs.nixlore.dev>
-References: <425885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
+Date: Wed, 16 Jul 2025 19:37:11 +0000
+Message-ID: <425831.rc2211381232@nixpkgs.nixlore.dev>
+In-Reply-To: <425831.patch.7288dfa6c204@nixpkgs.nixlore.dev>
+References: <425831@nixpkgs.nixlore.dev> <425831.patch.7288dfa6c204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425885/commits/685c7d2757e1d7383e6e90a79bffbaafc3cc69f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2211381232
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tp/tpnote/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -1,51 +1,41 @@
+> [...]
+> +[3]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+> +[4]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+> +[5]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+> +[6]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package
+> +[7]: https://github.com/Mic92/nixpkgs-review#usage
+> +
+> +[nixos-25.11]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md
+> +[nixpkgs-25.11]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md
 
-diff --git a/pkgs/by-name/tp/tpnote/package.nix b/pkgs/by-name/tp/tpnote/package.nix
-index b731a3bab140..07de8aa2f2fa 100644
---- a/pkgs/by-name/tp/tpnote/package.nix
-+++ b/pkgs/by-name/tp/tpnote/package.nix
-@@ -12,17 +12,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tpnote";
--  version = "1.25.11";
-+  version = "1.25.12";
- 
-   src = fetchFromGitHub {
-     owner = "getreu";
-     repo = "tp-note";
-     tag = "v${version}";
--    hash = "sha256-5YqOOHz4L+kho+08mYQSjcm1SFDeAas+xNaMhuY7H4s=";
-+    hash = "sha256-rjRZVD0EDRtSiF8kU3VyQJhBJEGDqDsjJgEZkVeC+L0=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-qYQ6MJQfffiqXyvjZAl1qjbMZYeEw3Dt4uKlaKoh+vQ=";
-+  cargoHash = "sha256-lUwusYFt7shEt2fTV4N5bn6bYTWDjUU7hY9VsC2bDHo=";
- 
-   nativeBuildInputs = [
-     cmake
+These are already named 🎉 
+
+I'd probably add `rl` to indicate these relate to release notes:
+
+
+```suggestion
+[nixos-rl-25.11]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md
+[nixpkgs-rl-25.11]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md
+```
+
+Or use the actual text as the link name, allowing the shorthand syntax to be used elsewhere:
+
+
+```suggestion
+[NixOS 25.11 Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md
+[Nixpkgs 25.11 Release Notes]]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md
+```
+
+----
+
+Further, if we're no longer linking to the "backport" release notes (currently 25.05), I think we can drop the release from the link text/name. That way we only need to update the link target, not the link text, when bumping releases:
+
+
+```suggestion
+[nixos-rl]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md
+[nixpkgs-rl]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md
+```
+
+or
+
+
+```suggestion
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md
+[Nixpkgs Release Notes]]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md
+```
