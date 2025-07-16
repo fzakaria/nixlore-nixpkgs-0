@@ -1,33 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: update oldestSupportedRelease
-Date: Wed, 16 Jul 2025 22:18:44 +0000
-Message-ID: <425942.patch.9795053bcdbb@nixpkgs.nixlore.dev>
-In-Reply-To: <425942@nixpkgs.nixlore.dev>
-References: <425942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.scipy: fix build by disabling a test
+Date: Wed, 16 Jul 2025 22:20:16 +0000
+Message-ID: <425900.c3081419341@nixpkgs.nixlore.dev>
+In-Reply-To: <425900@nixpkgs.nixlore.dev>
+References: <425900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425942/commits/9795053bcdbbb675d22005cfbfbb03c244c515d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425900#issuecomment-3081419341
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was forgotten during the release process and was cause for
-confusion on Matrix.
----
- lib/trivial.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The numpy version we have is not compatible with 3.10, so it is fine to disable because we won't reintroduce a compatible version any more.
 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index 2364002668a9..2dc8516d8ed1 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -409,7 +409,7 @@ in
-   */
-   oldestSupportedRelease =
-     # Update on master only. Do not backport.
--    2411;
-+    2505;
- 
-   /**
-     Whether a feature is supported in all supported releases (at the time of
+Numpy is a dependency of scipy, so it blocks the build of python310Packages.scipy, which is why it is related.
