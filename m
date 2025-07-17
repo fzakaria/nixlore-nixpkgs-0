@@ -1,86 +1,30 @@
-From: "Zexin Yuan" <git@yzx9.xyz>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] aider-chat: update variants pname
-Date: Thu, 17 Jul 2025 04:18:19 +0000
-Message-ID: <425990.patch.d12371a51680@nixpkgs.nixlore.dev>
-In-Reply-To: <425990@nixpkgs.nixlore.dev>
-References: <425990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pandera: 0.24.0 -> 0.25.0
+Date: Thu, 17 Jul 2025 04:18:31 +0000
+Message-ID: <425899.c3082436489@nixpkgs.nixlore.dev>
+In-Reply-To: <425899@nixpkgs.nixlore.dev>
+References: <425899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425990/commits/d12371a516806be2b160a626e2c9f998e54b0e54
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425899#issuecomment-3082436489
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ai/aider-chat/package.nix | 30 ++++++++++++++++----------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ai/aider-chat/package.nix b/pkgs/by-name/ai/aider-chat/package.nix
-index 4f8c70aa4e9a..3cfc044433cf 100644
---- a/pkgs/by-name/ai/aider-chat/package.nix
-+++ b/pkgs/by-name/ai/aider-chat/package.nix
-@@ -222,15 +222,16 @@ let
-     passthru = {
-       withOptional =
-         {
--          withPlaywright ? false,
--          withBrowser ? false,
--          withHelp ? false,
--          withBedrock ? false,
-           withAll ? false,
-+          withPlaywright ? withAll,
-+          withBrowser ? withAll,
-+          withHelp ? withAll,
-+          withBedrock ? withAll,
-           ...
-         }:
-         aider-chat.overridePythonAttrs (
-           {
-+            pname,
-             dependencies,
-             makeWrapperArgs,
-             propagatedBuildInputs ? [ ],
-@@ -238,20 +239,27 @@ let
-           }:
- 
-           {
-+            pname =
-+              pname
-+              + lib.optionalString withPlaywright "-playwright"
-+              + lib.optionalString withBrowser "-browser"
-+              + lib.optionalString withHelp "-help"
-+              + lib.optionalString withBedrock "-bedrock";
-+
-             dependencies =
-               dependencies
--              ++ lib.optionals (withAll || withPlaywright) aider-chat.optional-dependencies.playwright
--              ++ lib.optionals (withAll || withBrowser) aider-chat.optional-dependencies.browser
--              ++ lib.optionals (withAll || withHelp) aider-chat.optional-dependencies.help
--              ++ lib.optionals (withAll || withBedrock) aider-chat.optional-dependencies.bedrock;
-+              ++ lib.optionals withPlaywright aider-chat.optional-dependencies.playwright
-+              ++ lib.optionals withBrowser aider-chat.optional-dependencies.browser
-+              ++ lib.optionals withHelp aider-chat.optional-dependencies.help
-+              ++ lib.optionals withBedrock aider-chat.optional-dependencies.bedrock;
- 
-             propagatedBuildInputs =
-               propagatedBuildInputs
--              ++ lib.optionals (withAll || withPlaywright) [ playwright-driver.browsers ];
-+              ++ lib.optionals withPlaywright [ playwright-driver.browsers ];
- 
-             makeWrapperArgs =
-               makeWrapperArgs
--              ++ lib.optionals (withAll || withPlaywright) [
-+              ++ lib.optionals withPlaywright [
-                 "--set"
-                 "PLAYWRIGHT_BROWSERS_PATH"
-                 "${playwright-driver.browsers}"
-@@ -259,7 +267,7 @@ let
-                 "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS"
-                 "true"
-               ]
--              ++ lib.optionals (withAll || withHelp) [
-+              ++ lib.optionals withHelp [
-                 "--set"
-                 "NLTK_DATA"
-                 "${aider-nltk-data}"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425899`
+Commit: `59f4f1cd0c78784b1f38f541b316b697e7250e64`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
