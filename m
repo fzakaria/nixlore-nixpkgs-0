@@ -1,84 +1,113 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Libadoxon" <Libadoxon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upbound-main: 0.39.0-115.gbdd4b5af -> 0.39.0-271.g57336119
-Date: Thu, 17 Jul 2025 17:24:09 +0000
-Message-ID: <426153.patch.db39015b3335@nixpkgs.nixlore.dev>
-In-Reply-To: <426153@nixpkgs.nixlore.dev>
-References: <426153@nixpkgs.nixlore.dev>
+Subject: Build failure: chatterino7
+Date: Thu, 17 Jul 2025 17:25:44 +0000
+Message-ID: <426154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426153/commits/db39015b333591544237722def493be869a5d52e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426154
+X-GitHub-Login: Libadoxon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/upbound/sources-main.json | 34 +++++++++++------------
- 1 file changed, 17 insertions(+), 17 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/up/upbound/sources-main.json b/pkgs/by-name/up/upbound/sources-main.json
-index af98b2112da7..f6cc87331774 100644
---- a/pkgs/by-name/up/upbound/sources-main.json
-+++ b/pkgs/by-name/up/upbound/sources-main.json
-@@ -8,38 +8,38 @@
-   "fetchurlAttrSet": {
-     "docker-credential-up": {
-       "aarch64-darwin": {
--        "hash": "sha256-9X6D0WI9Vru/M3oQ/yK0AJjth6MTGfxeEf5Axx2rAlc=",
--        "url": "https://cli.upbound.io/main/v0.39.0-115.gbdd4b5af/bundle/docker-credential-up/darwin_arm64.tar.gz"
-+        "hash": "sha256-UmKkYVuy6MvGVMlXvY0KLu5eotq5UEv8AWVk0nanvFg=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-271.g57336119/bundle/docker-credential-up/darwin_arm64.tar.gz"
-       },
-       "aarch64-linux": {
--        "hash": "sha256-g7AzAp4cdJIsZ3mtkYF2MzlLHgwauFORaIkQ6mdwkuI=",
--        "url": "https://cli.upbound.io/main/v0.39.0-115.gbdd4b5af/bundle/docker-credential-up/linux_arm64.tar.gz"
-+        "hash": "sha256-PRCQXzUE+TbkgSQe5xVBgkXGT3eQFkldTJ78OpsYAts=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-271.g57336119/bundle/docker-credential-up/linux_arm64.tar.gz"
-       },
-       "x86_64-darwin": {
--        "hash": "sha256-8F7r3o3e3Mo+GDicS+5Hg6qNz5B+Tt8OHcosHzpZUQM=",
--        "url": "https://cli.upbound.io/main/v0.39.0-115.gbdd4b5af/bundle/docker-credential-up/darwin_amd64.tar.gz"
-+        "hash": "sha256-TOiriDNCW9RnjGRXeMvvayTWv9mWj6Eaqgj04wsMLqc=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-271.g57336119/bundle/docker-credential-up/darwin_amd64.tar.gz"
-       },
-       "x86_64-linux": {
--        "hash": "sha256-3TduM86fAb3cIFhb8SNrAFisu9RjQ7H0gtd7csJfSb0=",
--        "url": "https://cli.upbound.io/main/v0.39.0-115.gbdd4b5af/bundle/docker-credential-up/linux_amd64.tar.gz"
-+        "hash": "sha256-UO8G1YHY2Ds6zUatsrCggJ1yXkiJPMaEhIhEVO85Ohw=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-271.g57336119/bundle/docker-credential-up/linux_amd64.tar.gz"
-       }
-     },
-     "up": {
-       "aarch64-darwin": {
--        "hash": "sha256-xLIdYSR+ILRY2qf5lPMroxZDvDEfDYxrz3cX4ZI0+h0=",
--        "url": "https://cli.upbound.io/main/v0.39.0-115.gbdd4b5af/bundle/up/darwin_arm64.tar.gz"
-+        "hash": "sha256-Ea7y2TQqP2/KFnbJHJ7CwcVMOcgFMIeUZ0Xi/PG1dxI=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-271.g57336119/bundle/up/darwin_arm64.tar.gz"
-       },
-       "aarch64-linux": {
--        "hash": "sha256-nUOTdWTUJe8eyHTIF4b/00Q9J0Qb4QaAIdAz90h4yHo=",
--        "url": "https://cli.upbound.io/main/v0.39.0-115.gbdd4b5af/bundle/up/linux_arm64.tar.gz"
-+        "hash": "sha256-NxYU5dCFzv0uCKIkPJ0qymcDseozQWaXYpKimxjRM9w=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-271.g57336119/bundle/up/linux_arm64.tar.gz"
-       },
-       "x86_64-darwin": {
--        "hash": "sha256-qn2cfprwaLP7chMcWN+zw8+G/tHGNlJtPMX6iB9XjCY=",
--        "url": "https://cli.upbound.io/main/v0.39.0-115.gbdd4b5af/bundle/up/darwin_amd64.tar.gz"
-+        "hash": "sha256-C+Wiv/1ud5ICrURlIf89TZNZTn7Tv3JGYKbuzFqScpg=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-271.g57336119/bundle/up/darwin_amd64.tar.gz"
-       },
-       "x86_64-linux": {
--        "hash": "sha256-AAmdDWW0MmLYP5viRJ0BpXIVpmU7R6iSN5hwGm6HIuc=",
--        "url": "https://cli.upbound.io/main/v0.39.0-115.gbdd4b5af/bundle/up/linux_amd64.tar.gz"
-+        "hash": "sha256-e1LCjCXXM/7JoC2G+WqsSUz447+LwwvSPeO+OyLtdz8=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-271.g57336119/bundle/up/linux_amd64.tar.gz"
-       }
-     }
-   },
-@@ -49,5 +49,5 @@
-     "x86_64-darwin",
-     "x86_64-linux"
-   ],
--  "version": "0.39.0-115.gbdd4b5af"
-+  "version": "0.39.0-271.g57336119"
- }
+- Unstable (25.11)
+
+### Steps to reproduce
+
+using latest unstable
+nix build nixpkgs#chatterino7
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/302521326
+
+### Relevant log output
+
+```console
+CMake Error in CMakeLists.txt:
+  Imported target "avif" includes non-existent path
+
+    "/nix/store/haaq8xdpnm7sir968pfsfdzq9qxhhy1d-libavif-1.3.0/include"
+
+  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
+
+  * The path was deleted, renamed, or moved to another location.
+
+  * An install or uninstall procedure did not complete successfully.
+
+  * The installation package was faulty and references files it does not
+  provide.
+
+
+
+CMake Error in CMakeLists.txt:
+  Imported target "avif" includes non-existent path
+
+    "/nix/store/haaq8xdpnm7sir968pfsfdzq9qxhhy1d-libavif-1.3.0/include"
+
+  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
+
+  * The path was deleted, renamed, or moved to another location.
+
+  * An install or uninstall procedure did not complete successfully.
+
+  * The installation package was faulty and references files it does not
+  provide.
+
+
+
+-- Generating done (0.2s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_TESTING
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    CMAKE_POLICY_DEFAULT_CMP0025
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.3-cachyos, NixOS, 25.11 (Xantusia), 25.11.20250624.4b1164c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/gi1bdb5fzaqn0qhhhqwr3v46p6zndvsh-source`
+
+### Notify maintainers
+
+@nycodeghg @0Supa
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/426154
