@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-xdist: use fetchFromGitHub
-Date: Thu, 17 Jul 2025 01:28:11 +0000
-Message-ID: <425674.reopened.1752715691@nixpkgs.nixlore.dev>
-In-Reply-To: <425674@nixpkgs.nixlore.dev>
-References: <425674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypaperless: 4.1.1 -> 5.0.0
+Date: Thu, 17 Jul 2025 01:28:29 +0000
+Message-ID: <425676.merged.1752715709@nixpkgs.nixlore.dev>
+In-Reply-To: <425676@nixpkgs.nixlore.dev>
+References: <425676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425674
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425676
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 51d85991510232fdeebcdc1046ce570021cd305a.
