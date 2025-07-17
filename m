@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jdk{8,11,17,23,24}: always enable __structuredAttrs; cleanup
-Date: Thu, 17 Jul 2025 00:36:54 +0000
-Message-ID: <425773.c3081959841@nixpkgs.nixlore.dev>
-In-Reply-To: <425773@nixpkgs.nixlore.dev>
-References: <425773@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.aider-chat
+Date: Thu, 17 Jul 2025 00:45:33 +0000
+Message-ID: <425560.c3081976799@nixpkgs.nixlore.dev>
+In-Reply-To: <425560@nixpkgs.nixlore.dev>
+References: <425560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425773#issuecomment-3081959841
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425560#issuecomment-3081976799
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 to the doing the code and targeting for staging instead :P better than a hack tbh
+UPDATE: Checking out the original r-ryantm commit (08840c0) builds correctly, so it's something else on our side. Running bisect.
