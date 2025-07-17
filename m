@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncrack: fix build
-Date: Thu, 17 Jul 2025 12:44:18 +0000
-Message-ID: <425606.c3083935137@nixpkgs.nixlore.dev>
-In-Reply-To: <425606@nixpkgs.nixlore.dev>
-References: <425606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-authentication-service: 0.17.1 -> 0.19.0
+Date: Thu, 17 Jul 2025 12:49:21 +0000
+Message-ID: <425579.r3029399167@nixpkgs.nixlore.dev>
+In-Reply-To: <425579@nixpkgs.nixlore.dev>
+References: <425579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425606#issuecomment-3083935137
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425579#pullrequestreview-3029399167
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 425606`
-Commit: `a7e5f352619ca796418e9af933ea6374034c784e`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ncrack
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
