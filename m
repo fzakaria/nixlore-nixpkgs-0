@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Vuks69" <Vuks69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] manifold: 3.1.1 -> 3.2.0
-Date: Thu, 17 Jul 2025 18:20:51 +0000
-Message-ID: <425590.merged.1752776451@nixpkgs.nixlore.dev>
-In-Reply-To: <425590@nixpkgs.nixlore.dev>
-References: <425590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
+Date: Thu, 17 Jul 2025 19:06:46 +0000
+Message-ID: <425607.rc2214085046@nixpkgs.nixlore.dev>
+In-Reply-To: <425607.rc2213970663@nixpkgs.nixlore.dev>
+References: <425607@nixpkgs.nixlore.dev> <425607.rc2213970663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425590
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#discussion_r2214085046
+X-GitHub-Login: Vuks69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cef5334b0b3676c41a37cd57847dd77d49fd6871.
+> diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "The AI IDE for prototype to production built on VSCode";
+> +    homepage = "https://kiro.dev";
+> +    license = lib.licenses.unfree;
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +    maintainers = with lib.maintainers; [ ];
+> +    platforms = [ "x86_64-linux" ];
+
+Right now I'm unable to determine if Kiro uses the same tarball for both linux and darwin, because they have locked access to the actual download links behind a waitlist due to demand.
+
+If anyone has a download link for MacOS and/or other architectures, please let me know what it looks like and whether it shares the build number/ID with the linux one.
