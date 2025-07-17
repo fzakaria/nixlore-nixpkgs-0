@@ -1,48 +1,109 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/vscode: init
-Date: Thu, 17 Jul 2025 05:23:59 +0000
-Message-ID: <425996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vscode: init
+Date: Thu, 17 Jul 2025 05:24:00 +0000
+Message-ID: <425996.patch.93e74db1da84@nixpkgs.nixlore.dev>
+In-Reply-To: <425996@nixpkgs.nixlore.dev>
+References: <425996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425996/commits/93e74db1da84fcc27ce572ecffe29e108f8a001f
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows for configuring extensions, the package, and setting the default editor.
+Allows for configuring extensions, the package, and setting the default
+editor.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Co-authored-by: lzcnt <lzcunt@disroot.org>
+Co-authored-by: isabel <isabel@isabelroses.com>
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+Co-authored-by: Acid Bong <acidbong@tilde.club>
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ nixos/modules/module-list.nix     |  1 +
+ nixos/modules/programs/vscode.nix | 63 +++++++++++++++++++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 nixos/modules/programs/vscode.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425996
-base-commit: a1407c95bfe33c8f253c26d1333718e47f6f6e67
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index c87b80333d81..8be0fe87a9cd 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -333,6 +333,7 @@
+   ./programs/vim.nix
+   ./programs/virt-manager.nix
+   ./programs/vivid.nix
++  ./programs/vscode.nix
+   ./programs/wavemon.nix
+   ./programs/wayland/cardboard.nix
+   ./programs/wayland/dwl.nix
+diff --git a/nixos/modules/programs/vscode.nix b/nixos/modules/programs/vscode.nix
+new file mode 100644
+index 000000000000..f7d427eba14e
+--- /dev/null
++++ b/nixos/modules/programs/vscode.nix
+@@ -0,0 +1,63 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.programs.vscode;
++in
++{
++  options.programs.vscode = {
++    enable = lib.mkEnableOption "VSCode editor";
++
++    defaultEditor = lib.mkEnableOption "" // {
++      description = ''
++        When enabled, configures VSCode to be the default editor
++        using the EDITOR environment variable.
++      '';
++    };
++
++    package = lib.mkPackageOption pkgs "vscode" {
++      extraDescription = "The final package will be customized with extensions from {option}`programs.vscode.extensions`";
++    };
++
++    extensions = lib.mkOption {
++      type = lib.types.listOf lib.types.package;
++      default = [ ];
++      example = lib.literalExpression ''
++        with pkgs.vscode-extensions; [
++          bbenoist.nix
++          golang.go
++          twxs.cmake
++        ]
++      '';
++      description = "List of extensions to install.";
++    };
++
++    finalPackage = lib.mkOption {
++      type = lib.types.package;
++      visible = false;
++      readOnly = true;
++      description = "Resulting customized VSCode package.";
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [
++      cfg.finalPackage
++    ];
++
++    environment.variables.EDITOR = lib.mkIf cfg.defaultEditor (
++      lib.mkOverride 900 cfg.finalPackage.meta.mainProgram
++    );
++
++    programs.vscode.finalPackage = pkgs.vscode-with-extensions.override {
++      vscode = cfg.package;
++      vscodeExtensions = cfg.extensions;
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [ ethancedwards8 ];
++}
