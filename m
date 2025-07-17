@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.quaternion: 2024.0.9 -> 2024.0.10
-Date: Thu, 17 Jul 2025 19:26:53 +0000
-Message-ID: <425799.merged.1752780413@nixpkgs.nixlore.dev>
-In-Reply-To: <425799@nixpkgs.nixlore.dev>
-References: <425799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapidraw: init at 1.2.12
+Date: Thu, 17 Jul 2025 19:27:08 +0000
+Message-ID: <425819.rc2214121611@nixpkgs.nixlore.dev>
+In-Reply-To: <425819.rc2213446024@nixpkgs.nixlore.dev>
+References: <425819@nixpkgs.nixlore.dev> <425819.rc2213446024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425799
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819#discussion_r2214121611
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9dc8d2a1c58a783c026849f8ca5df5cd859c5c1.
+> diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  # Post-installation steps to install icons and set up the environment
+> +  postInstall = ''
+> +    # Copy icons
+> +    mkdir -p $out/share/icons/hicolor/128x128/apps
+> +    cp $src/src-tauri/icons/128x128.png $out/share/icons/hicolor/128x128/apps/rapidraw.png
+> +
+
+seems it wasn't needed :D
