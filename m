@@ -1,21 +1,27 @@
-From: "Verity-Freedom" <Verity-Freedom@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Portable dependencies?
-Date: Thu, 17 Jul 2025 11:35:14 +0000
-Message-ID: <425977.c3083719190@nixpkgs.nixlore.dev>
-In-Reply-To: <425977@nixpkgs.nixlore.dev>
-References: <425977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vscode: init
+Date: Thu, 17 Jul 2025 11:42:38 +0000
+Message-ID: <425996.rc2213114145@nixpkgs.nixlore.dev>
+In-Reply-To: <425996.patch.93e74db1da84@nixpkgs.nixlore.dev>
+References: <425996@nixpkgs.nixlore.dev> <425996.patch.93e74db1da84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425977#issuecomment-3083719190
-X-GitHub-Login: Verity-Freedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425996#discussion_r2213114145
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> NixOS seeks to do away entirely with this manner of dynamic linking, hence why it's prohibited.
+> diff --git a/nixos/modules/programs/vscode.nix b/nixos/modules/programs/vscode.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +in
+> +{
+> +  options.programs.vscode = {
+> +    enable = lib.mkOption {
+> +      type = lib.types.bool;
+> +      default = false;
+> +      example = true;
+> +      description = "Whether to enable Vscode.";
 
-That's why there are also custom fixes for this already https://github.com/nix-community/nix-ld
-
-> to differentiate your use-case vs. any other use cases of `LD_LIBRARY_PATH`
-
-Ho-ho! It was the intention of original developers! They put three rare dependencies inside the folder so you use it if you need, and I took another 6 in my mod for the full determinism. It's just a mod so I can't make it statically linked myself JUST FOR NIX OS, and no one will ever do it. That's a use-case that would make life on nixos just a little bit easier, but apparently it's not what people need here. Right what I thought. Hope this atrocity will never be popular.
+Can be shorter with `lib.mkEnableOption`! :)
