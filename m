@@ -1,46 +1,64 @@
-From: "Cryolitia PukNgae" <cryolitia@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shanggu-fonts: 1.021 -> 1.022
-Date: Thu, 17 Jul 2025 17:06:26 +0000
-Message-ID: <426149.patch.7e78a6b45ca0@nixpkgs.nixlore.dev>
-In-Reply-To: <426149@nixpkgs.nixlore.dev>
-References: <426149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.50.7 -> 0.50.9
+Date: Thu, 17 Jul 2025 17:11:14 +0000
+Message-ID: <426146.c3084818676@nixpkgs.nixlore.dev>
+In-Reply-To: <426146@nixpkgs.nixlore.dev>
+References: <426146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426149/commits/7e78a6b45ca0fb0511d072bf8240cc102cb9ed93
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426146#issuecomment-3084818676
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shanggu-fonts/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Some tests are failing:
 
-diff --git a/pkgs/by-name/sh/shanggu-fonts/package.nix b/pkgs/by-name/sh/shanggu-fonts/package.nix
-index 8de63b3266e9..db5b5ecaa1c1 100644
---- a/pkgs/by-name/sh/shanggu-fonts/package.nix
-+++ b/pkgs/by-name/sh/shanggu-fonts/package.nix
-@@ -5,7 +5,7 @@
-   p7zip,
- }:
- let
--  version = "1.021";
-+  version = "1.022";
- 
-   source =
-     with lib.attrsets;
-@@ -18,10 +18,10 @@ let
-         })
-       )
-       {
--        Mono = "sha256-3WwknXSMH12Lu/HA/f647AyhDg2O9Eg5ZGDBrFp4SbE=";
--        Round = "sha256-vRL2YQkcp5vDSbLaMDEYd7HJVohZFYKlBfxAdY2l3mA=";
--        Sans = "sha256-x5z6GYsfQ+8a8W0djJTY8iutuLNYvaemIpdYh94krk0=";
--        Serif = "sha256-3WK7vty3zZFNKkwViEsozU3qa+5hymYwXk6ta9AxmNM=";
-+        Mono = "sha256-kRUnhNXTcU6DCgM0yDVZTzr+2SooANoSkj5bJ1zK+YI=";
-+        Round = "sha256-5VJsgTSOGNW87ybKtu55rn+1wp7aUBBC3IPwZopcb9o=";
-+        Sans = "sha256-Bss244+gG00tnWUt6hri3BO11tBMWB3+VUEuWqHqr6Y=";
-+        Serif = "sha256-PYuqBGxU/T6dlVpa5gqaxe5BShiaIlVisRGtPamlykE=";
-       };
- 
-   extraOutputs = builtins.attrNames source;
+```
+--- FAIL: TestSwitchNS (0.00s)
+    --- FAIL: TestSwitchNS/no-op (0.00s)
+        interpreter_test.go:112:
+                Error Trace:    /build/source/internal/view/cmd/interpreter_test.go:112
+                Error:          Not equal:
+                                expected: "pod blee"
+                                actual  : "pod fred"
+
+                                Diff:
+                                --- Expected
+                                +++ Actual
+                                @@ -1 +1 @@
+                                -pod blee
+                                +pod fred
+                Test:           TestSwitchNS/no-op
+    --- FAIL: TestSwitchNS/no-ns (0.00s)
+        interpreter_test.go:112:
+                Error Trace:    /build/source/internal/view/cmd/interpreter_test.go:112
+                Error:          Not equal:
+                                expected: "pod blee"
+                                actual  : "pod"
+
+                                Diff:
+                                --- Expected
+                                +++ Actual
+                                @@ -1 +1 @@
+                                -pod blee
+                                +pod
+                Test:           TestSwitchNS/no-ns
+    --- FAIL: TestSwitchNS/happy (0.00s)
+        interpreter_test.go:112:
+                Error Trace:    /build/source/internal/view/cmd/interpreter_test.go:112
+                Error:          Not equal:
+                                expected: "pod app=blee @zorg blee"
+                                actual  : "pod app=blee @zorg fred"
+
+                                Diff:
+                                --- Expected
+                                +++ Actual
+                                @@ -1 +1 @@
+                                -pod app=blee @zorg blee
+                                +pod app=blee @zorg fred
+                Test:           TestSwitchNS/happy
+FAIL
+FAIL    github.com/derailed/k9s/internal/view/cmd       0.012s
+FAIL
+```
