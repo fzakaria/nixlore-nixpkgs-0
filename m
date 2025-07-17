@@ -1,48 +1,76 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deniseemu: init at 2.6
-Date: Thu, 17 Jul 2025 16:10:30 +0000
-Message-ID: <426137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deniseemu: init at 2.6
+Date: Thu, 17 Jul 2025 16:10:31 +0000
+Message-ID: <426137.patch.24d285e61fad@nixpkgs.nixlore.dev>
+In-Reply-To: <426137@nixpkgs.nixlore.dev>
+References: <426137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426137/commits/24d285e61fad95d8868597a77e7d6d7e26908884
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-For some reason the default language is German, not sure why.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Co-authored-by: Angel J <78835633+Iamanaws@users.noreply.github.com>
 ---
+ pkgs/by-name/de/deniseemu/package.nix | 50 +++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/de/deniseemu/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426137
-base-commit: 530db85404635b8f74c25826e415ca403203e79a
+diff --git a/pkgs/by-name/de/deniseemu/package.nix b/pkgs/by-name/de/deniseemu/package.nix
+new file mode 100644
+index 000000000000..dfc536f64bec
+--- /dev/null
++++ b/pkgs/by-name/de/deniseemu/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchFromBitbucket,
++  cmake,
++  freetype,
++  pkg-config,
++  pulseaudio,
++  gtk3,
++  libxkbcommon,
++  udev,
++  libuuid,
++  wrapGAppsHook3,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "deniseemu";
++  version = "2.6";
++
++  src = fetchFromBitbucket {
++    owner = "piciji";
++    repo = "denise";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-+PJtYuiZ1eawuVCTo1kqtCmIoBjNKOGRDnbuH3KRpNM=";
++  };
++
++  buildInputs = [
++    gtk3
++    udev
++    libuuid
++    libxkbcommon
++    freetype
++    pulseaudio
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    wrapGAppsHook3
++  ];
++
++  meta = {
++    homepage = "https://bitbucket.org/piciji/denise";
++    downloadPage = "https://sourceforge.net/projects/deniseemu/";
++    description = "C64 / Amiga Emulator";
++    license = [ lib.licenses.gpl3Plus ];
++    maintainers = [ lib.maintainers.matthewcroughan ];
++    platforms = lib.platforms.linux;
++  };
++})
