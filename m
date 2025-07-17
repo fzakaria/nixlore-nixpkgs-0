@@ -1,27 +1,17 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
-Date: Thu, 17 Jul 2025 19:08:45 +0000
-Message-ID: <425607.rc2214088940@nixpkgs.nixlore.dev>
-In-Reply-To: <425607.rc2213970663@nixpkgs.nixlore.dev>
-References: <425607@nixpkgs.nixlore.dev> <425607.rc2213970663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.json-logging: 1.5.0-rc0 -> 1.5.1
+Date: Thu, 17 Jul 2025 19:09:23 +0000
+Message-ID: <425594.r3030703265@nixpkgs.nixlore.dev>
+In-Reply-To: <425594@nixpkgs.nixlore.dev>
+References: <425594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#discussion_r2214088940
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425594#pullrequestreview-3030703265
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "The AI IDE for prototype to production built on VSCode";
-> +    homepage = "https://kiro.dev";
-> +    license = lib.licenses.unfree;
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    maintainers = with lib.maintainers; [ ];
-> +    platforms = [ "x86_64-linux" ];
+Approved.
 
-If that's the case, probably best to not have `useVSCodeRipgrep ? stdenv.hostPlatform.isDarwin` at all then.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
