@@ -1,32 +1,17 @@
-From: "Glen Huang" <me@glenhuang.com>
+From: "bashfulrobot" <bashfulrobot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dnsmasq: make dnsmasq --test test the config file
-Date: Thu, 17 Jul 2025 05:55:46 +0000
-Message-ID: <426004.patch.9d50f2dd2fd1@nixpkgs.nixlore.dev>
-In-Reply-To: <426004@nixpkgs.nixlore.dev>
-References: <426004@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_helix_25.01.1_=E2=86=92_25.7.0?=
+Date: Thu, 17 Jul 2025 05:58:41 +0000
+Message-ID: <425991.c3082666389@nixpkgs.nixlore.dev>
+In-Reply-To: <425991@nixpkgs.nixlore.dev>
+References: <425991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426004/commits/9d50f2dd2fd1b2cb793caf4467f64883abfe9043
-X-GitHub-Login: hgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425991#issuecomment-3082666389
+X-GitHub-Login: bashfulrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently it's testing an empty configuration
----
- nixos/modules/services/networking/dnsmasq.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Ah ok. I was doing a search, and it was showing 25.01.1 on unstable. 
 
-diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
-index b345b51d4bda..605c4666ab60 100644
---- a/nixos/modules/services/networking/dnsmasq.nix
-+++ b/nixos/modules/services/networking/dnsmasq.nix
-@@ -173,7 +173,7 @@ in
-         touch ${stateDir}/dnsmasq.leases
-         chown -R dnsmasq ${stateDir}
-         ${lib.optionalString cfg.resolveLocalQueries "touch /etc/dnsmasq-{conf,resolv}.conf"}
--        dnsmasq --test
-+        dnsmasq --test -C ${cfg.configFile}
-       '';
-       serviceConfig = {
-         Type = "dbus";
+![image](https://github.com/user-attachments/assets/f5c4feb6-778f-4702-9e0f-af68211eadbb)
