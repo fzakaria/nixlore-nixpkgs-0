@@ -1,31 +1,20 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fenics-dolfinx: disable test test_cube_distance
-Date: Thu, 17 Jul 2025 22:00:18 +0000
-Message-ID: <426219.patch.2e79bb876648@nixpkgs.nixlore.dev>
-In-Reply-To: <426219@nixpkgs.nixlore.dev>
-References: <426219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] k3s_1_33: 1.33.1+k3s1 -> 1.33.2+k3s1
+Date: Thu, 17 Jul 2025 22:01:36 +0000
+Message-ID: <426220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426219/commits/2e79bb876648c02bed2bcfb001b208d83fc6c2d4
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426220
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fenics-dolfinx/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #422220.
 
-diff --git a/pkgs/development/python-modules/fenics-dolfinx/default.nix b/pkgs/development/python-modules/fenics-dolfinx/default.nix
-index ffb5ead74482..158cf7dec173 100644
---- a/pkgs/development/python-modules/fenics-dolfinx/default.nix
-+++ b/pkgs/development/python-modules/fenics-dolfinx/default.nix
-@@ -126,6 +126,8 @@ buildPythonPackage rec {
-     # require cffi<1.17
-     "test_cffi_expression"
-     "test_hexahedron_mesh"
-+    # https://github.com/FEniCS/dolfinx/issues/1104
-+    "test_cube_distance"
-   ];
- 
-   passthru = {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426220
+base-commit: b3526eb730a768cc3b92e39f65334c955b327c83
