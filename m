@@ -1,20 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gcc15 on aarch64-darwin
-Date: Thu, 17 Jul 2025 05:37:01 +0000
-Message-ID: <425992.c3082610861@nixpkgs.nixlore.dev>
-In-Reply-To: <425992@nixpkgs.nixlore.dev>
-References: <425992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcping-rs: init at 1.2.18
+Date: Thu, 17 Jul 2025 05:37:07 +0000
+Message-ID: <425909.rc2212317933@nixpkgs.nixlore.dev>
+In-Reply-To: <425909.patch.3d0a214d1e98@nixpkgs.nixlore.dev>
+References: <425909@nixpkgs.nixlore.dev> <425909.patch.3d0a214d1e98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425992#issuecomment-3082610861
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425909#discussion_r2212317933
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/job/nixpkgs/nixpkgs-25.05-darwin/gcc15.aarch64-darwin
+> diff --git a/pkgs/by-name/tc/tcping-rs/package.nix b/pkgs/by-name/tc/tcping-rs/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "TCP Ping (tcping) Utility for Port Reachability.";
+> +    homepage = "https://github.com/lvillis/tcping-rs";
+> +    license = licenses.mit;
+> +  };
 
-It also fails on nixpkgs master, but with a different log:
-https://hydra.nixos.org/job/nixpkgs/trunk/gcc15.aarch64-darwin
-
-x86_64-darwin seems fine on both branches.
+```suggestion
+  meta = {
+    description = "TCP Ping (tcping) Utility for Port Reachability.";
+    homepage = "https://github.com/lvillis/tcping-rs";
+    license = lib.licenses.mit;
+    mainProgram = "tcping";
+  };
+```
+1. `with lib` is generally discouraged in Nixpkgs
+2. Too empty `meta`:
+  a. the code compiles to a single executable, so it must be set as `mainProgram`
+  b. you must add maintainers: yourself (highly preferably; if you're not in `maintainers/maintainer-list.nix`, add yourself in a separate commit (within this PR, not in a new PR!) that precedes new content) and/or other willing folks
