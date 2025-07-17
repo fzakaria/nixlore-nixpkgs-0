@@ -1,44 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsop: 0.7.1 -> 0.7.2
-Date: Thu, 17 Jul 2025 20:20:22 +0000
-Message-ID: <426202.patch.19b7e7fe0bc0@nixpkgs.nixlore.dev>
-In-Reply-To: <426202@nixpkgs.nixlore.dev>
-References: <426202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] matrix-authentication-service: 0.17.1 -> 0.19.0
+Date: Thu, 17 Jul 2025 20:20:29 +0000
+Message-ID: <426203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426202/commits/19b7e7fe0bc088f779c83d5ffab0e7309ad9e79a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426203
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rsop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #425579.
 
-diff --git a/pkgs/by-name/rs/rsop/package.nix b/pkgs/by-name/rs/rsop/package.nix
-index f1722067888a..f3f7d979c420 100644
---- a/pkgs/by-name/rs/rsop/package.nix
-+++ b/pkgs/by-name/rs/rsop/package.nix
-@@ -11,18 +11,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rsop";
--  version = "0.7.1";
-+  version = "0.7.2";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "heiko";
-     repo = "rsop";
-     rev = "rsop/v${version}";
--    hash = "sha256-8Zp+sdEV+HJfreBuIaB952Go0LBxMzYFl557TWSxxMk=";
-+    hash = "sha256-6vP+epxsDid3M7cpfpOY29VWeIbuCB30qtmotPhzShc=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-3/pdOkgd4X9HpJN3LHMCmWchb/qwaNM7pE/dKHxSi5U=";
-+  cargoHash = "sha256-BSsqI3zo7eC4zGIsU1xScnjWNwt4iTqs4SWzbOUt7Iw=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426203
+base-commit: b26179213a11b6315d80d5f13979b456649a7914
