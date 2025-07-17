@@ -1,27 +1,17 @@
-From: "heitorPB" <heitorPB@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tcping-rs: init at 1.2.18
-Date: Thu, 17 Jul 2025 13:51:19 +0000
-Message-ID: <425909.rc2213410576@nixpkgs.nixlore.dev>
-In-Reply-To: <425909.rc2213355142@nixpkgs.nixlore.dev>
-References: <425909@nixpkgs.nixlore.dev> <425909.rc2213355142@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 13:51:23 +0000
+Message-ID: <425909.c3084164302@nixpkgs.nixlore.dev>
+In-Reply-To: <425909@nixpkgs.nixlore.dev>
+References: <425909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425909#discussion_r2213410576
-X-GitHub-Login: heitorPB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425909#issuecomment-3084164302
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tc/tcping-rs/package.nix b/pkgs/by-name/tc/tcping-rs/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  cargoHash = "sha256-INbXvNfn3vmXzZgaDUwl1wgbQ2wVQcCP0ZV2dpZedQY=";
-> +
-> +  checkFlags = [
-> +    # This test requires external network access
-> +    "--skip=resolve_domain"
-> +  ];
-> +
+You forgot to run the code formatter.  The error in CI has the command to format the code.
 
-That's beautiful.
+Edit: happens with me all the time lol
