@@ -1,33 +1,37 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mopidy-listenbrainz: init 0.3.0
-Date: Thu, 17 Jul 2025 05:13:54 +0000
-Message-ID: <425939.c3082547220@nixpkgs.nixlore.dev>
-In-Reply-To: <425939@nixpkgs.nixlore.dev>
-References: <425939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openvscode-server: 1.99.3 -> 1.101.2
+Date: Thu, 17 Jul 2025 05:14:59 +0000
+Message-ID: <425995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425939#issuecomment-3082547220
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425995
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm pretty sure I need to put my 7 commits in one commit but I have no idea how to do that
+bump openvscode-server
 
-```sh
-$ git branch master
-# or `git switch master`
-# also don't use master for your personal commits,
-#   create a branch instead
-$ git rebase -i HEAD~7
-# means "interactively rebase 7 latest commits"
-# and, when your editor opens, change `pick` to `fixup`
-#   everywhere but the first one (they are listed
-#   in the order opposite of that in `git log`)
-```
+## Things done
+bumped hashes
 
-And also maintainer addition should be a separate commit (within this PR, not a new PR!), preceding the new content (see the linked docs at the end of the checklist).
+## Things need to be done (help?)
+- [ ] test it
+- [ ] test with the NixOS module 
 
-Ah, and also don't merge branches inside a PR, they must remain linear. Rebase instead (and that's why you need a separate branch for your edits).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
 
-And rename the PR and the resulting commits according to the conventions (in the same docs).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425995
+base-commit: 1e65ae640ec963e7770dbc902d517a5b822c8ec0
