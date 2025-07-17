@@ -1,46 +1,90 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/oku: init
-Date: Thu, 17 Jul 2025 00:46:43 +0000
-Message-ID: <425960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/oku: init
+Date: Thu, 17 Jul 2025 00:46:44 +0000
+Message-ID: <425960.patch.c4be68f06e8d@nixpkgs.nixlore.dev>
+In-Reply-To: <425960@nixpkgs.nixlore.dev>
+References: <425960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425960/commits/c4be68f06e8dc9212aa348be524c7029289c899f
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/all-tests.nix       |  1 +
+ nixos/tests/oku.nix             | 27 +++++++++++++++++++++++++++
+ pkgs/by-name/ok/oku/package.nix |  6 +++++-
+ 3 files changed, 33 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/oku.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425960
-base-commit: 6c6254bd01ea09bc528cf3933a4df7eb7363777e
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7aa2dbdbdaf5..00dd3eaec3e5 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -687,6 +687,7 @@ in
+     imports = [ ./odoo.nix ];
+     _module.args.package = pkgs.odoo16;
+   };
++  oku = runTest ./oku.nix;
+   oncall = runTest ./web-apps/oncall.nix;
+   # 9pnet_virtio used to mount /nix partition doesn't support
+   # hibernation. This test happens to work on x86_64-linux but
+diff --git a/nixos/tests/oku.nix b/nixos/tests/oku.nix
+new file mode 100644
+index 000000000000..c63b343eab4c
+--- /dev/null
++++ b/nixos/tests/oku.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  pkgs,
++  ...
++}:
++{
++  name = "oku";
++
++  meta.maintainers = with lib.maintainers; [ ethancedwards8 ];
++
++  nodes.machine = {
++    imports = [ ./common/x11.nix ];
++
++    environment.systemPackages = with pkgs; [ oku ];
++  };
++
++  enableOCR = true;
++
++  testScript = ''
++    machine.wait_for_x()
++
++    with subtest("Wait until Oku has finished loading the Valgrind docs page"):
++      machine.execute("xterm -e 'oku -n file://${pkgs.valgrind.doc}/share/doc/valgrind/html/index.html' >&2 &");
++      machine.wait_for_window("oku")
++  '';
++
++}
+diff --git a/pkgs/by-name/ok/oku/package.nix b/pkgs/by-name/ok/oku/package.nix
+index 08dcd44594a9..8b2a87d90e2f 100644
+--- a/pkgs/by-name/ok/oku/package.nix
++++ b/pkgs/by-name/ok/oku/package.nix
+@@ -12,6 +12,7 @@
+   pango,
+   webkitgtk_6_0,
+   nix-update-script,
++  nixosTests,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -55,7 +56,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     cp -r ${finalAttrs.src}/data/hicolor $out/share/icons
+   '';
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = { inherit (nixosTests) oku; };
++  };
+ 
+   meta = {
+     description = "Browser for the Oku Network and Peer-to-peer sites";
