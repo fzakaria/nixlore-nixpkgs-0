@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging-next] Libreoffice adjacent fixes
-Date: Thu, 17 Jul 2025 11:04:17 +0000
-Message-ID: <426045.merged.1752750257@nixpkgs.nixlore.dev>
-In-Reply-To: <426045@nixpkgs.nixlore.dev>
-References: <426045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aider-chat: 0.85.1 -> 0.85.2, fix tree-sitter query
+Date: Thu, 17 Jul 2025 11:04:28 +0000
+Message-ID: <425990.merged.1752750268@nixpkgs.nixlore.dev>
+In-Reply-To: <425990@nixpkgs.nixlore.dev>
+References: <425990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426045
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425990
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 4b4be07b3267c7d58729197b6512368f3e495f9e.
+Merged into master as 30e83797b37a8550fd167bb05b7cd57fc6febfbe.
