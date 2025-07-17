@@ -1,16 +1,15 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jdk{8,11,17,23,24}: always enable __structuredAttrs; cleanup
-Date: Thu, 17 Jul 2025 22:46:48 +0000
-Message-ID: <425773.c3085736473@nixpkgs.nixlore.dev>
-In-Reply-To: <425773@nixpkgs.nixlore.dev>
-References: <425773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.80.120 -> 1.80.122
+Date: Thu, 17 Jul 2025 23:05:28 +0000
+Message-ID: <425841.c3085780531@nixpkgs.nixlore.dev>
+In-Reply-To: <425841@nixpkgs.nixlore.dev>
+References: <425841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425773#issuecomment-3085736473
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425841#issuecomment-3085780531
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out `autoPatchelf` can be used to dramatically simplify the `postFixup` hook.
-I don't think it can get simpler than this... The PR is ready!
+I am merging this without any additional review of another maintainer given the severity (zero-day in chromium)
