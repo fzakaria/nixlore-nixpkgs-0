@@ -1,12 +1,12 @@
 From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 0.2.33 -> 0.3.22
-Date: Thu, 17 Jul 2025 09:47:41 +0000
-Message-ID: <426047.c3083393241@nixpkgs.nixlore.dev>
-In-Reply-To: <426047@nixpkgs.nixlore.dev>
-References: <426047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-07-14 -> 0-unstable-2025-07-16
+Date: Thu, 17 Jul 2025 09:51:51 +0000
+Message-ID: <426050.c3083406644@nixpkgs.nixlore.dev>
+In-Reply-To: <426050@nixpkgs.nixlore.dev>
+References: <426050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426047#issuecomment-3083393241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426050#issuecomment-3083406644
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 426047`
-Commit: `d816fb0d48d53519829a305f0d08db014f8a6f34`
+Command: `nixpkgs-review pr 426050`
+Commit: `30f54df56cd4521753c8c10edb423b0714fdc574`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- models-dev
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- opencode
+- models-dev
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- models-dev
 
 ---
 ### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- opencode
+- models-dev
