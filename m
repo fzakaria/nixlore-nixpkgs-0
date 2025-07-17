@@ -1,48 +1,93 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redshift: drop autotools patch
-Date: Thu, 17 Jul 2025 15:58:26 +0000
-Message-ID: <426135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redshift: drop autotools patch
+Date: Thu, 17 Jul 2025 15:58:27 +0000
+Message-ID: <426135.patch.6905b9d80ab5@nixpkgs.nixlore.dev>
+In-Reply-To: <426135@nixpkgs.nixlore.dev>
+References: <426135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426135/commits/6905b9d80ab5d574dd49bdc391c72f0b2a8a326e
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #426122.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/misc/redshift/575.patch   | 51 ---------------------
+ pkgs/applications/misc/redshift/default.nix |  5 --
+ 2 files changed, 56 deletions(-)
+ delete mode 100644 pkgs/applications/misc/redshift/575.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426135
-base-commit: b1b37296c3f5697322eb2676bc14de3dc5ad4b4e
+diff --git a/pkgs/applications/misc/redshift/575.patch b/pkgs/applications/misc/redshift/575.patch
+deleted file mode 100644
+index f5beeb6ce518..000000000000
+--- a/pkgs/applications/misc/redshift/575.patch
++++ /dev/null
+@@ -1,51 +0,0 @@
+-From 467156efccc5e36a36bec8c0b64cc5a70f14d5ed Mon Sep 17 00:00:00 2001
+-From: Yana Timoshenko <yana@riseup.net>
+-Date: Tue, 16 Jan 2018 11:43:46 +0000
+-Subject: [PATCH] Fix Autoconf script
+-
+-gettext/intltool macros are not used correctly, see:
+-https://bugs.launchpad.net/inkscape/+bug/1418943
+----
+- bootstrap    | 6 +-----
+- configure.ac | 5 +----
+- 2 files changed, 2 insertions(+), 9 deletions(-)
+-
+-diff --git a/bootstrap b/bootstrap
+-index 0599cf5..40b1dca 100755
+---- a/bootstrap
+-+++ b/bootstrap
+-@@ -1,7 +1,3 @@
+- #!/bin/sh
+- 
+--# change to root directory
+--cd $(dirname "$0")
+--
+--autopoint --force && \
+--	AUTOPOINT="intltoolize --automake --copy" autoreconf --force --install --verbose
+-+autoreconf --force --install && intltoolize
+-diff --git a/configure.ac b/configure.ac
+-index be0b51a..a2e7c42 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -17,6 +17,7 @@ AC_PROG_OBJC # For macOS support modules
+- AC_LANG([C])
+- 
+- AC_PROG_INTLTOOL([0.50])
+-+AC_SUBST(LIBINTL)
+- 
+- AC_CANONICAL_HOST
+- 
+-@@ -51,10 +52,6 @@ AC_COMPILE_IFELSE([AC_LANG_PROGRAM([])], [
+- ])
+- AC_LANG_POP([Objective C])
+- 
+--# Checks for libraries.
+--AM_GNU_GETTEXT_VERSION([0.17])
+--AM_GNU_GETTEXT([external])
+--
+- GETTEXT_PACKAGE=redshift
+- AC_SUBST(GETTEXT_PACKAGE)
+- AC_DEFINE_UNQUOTED(GETTEXT_PACKAGE, "$GETTEXT_PACKAGE", [Package name for gettext])
+--- 
+-2.15.1
+-
+diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
+index 0780b6812c7d..5ec4714ad7d9 100644
+--- a/pkgs/applications/misc/redshift/default.nix
++++ b/pkgs/applications/misc/redshift/default.nix
+@@ -51,11 +51,6 @@ let
+         meta
+         ;
+ 
+-      patches = lib.optionals (pname != "gammastep") [
+-        # https://github.com/jonls/redshift/pull/575
+-        ./575.patch
+-      ];
+-
+       strictDeps = true;
+ 
+       depsBuildBuild = [ pkg-config ];
