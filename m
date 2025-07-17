@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pygame-sdl2: 8.3.7.25031702 -> 8.4.0.25071206
-Date: Thu, 17 Jul 2025 16:42:13 +0000
-Message-ID: <426144.patch.a867e7f50d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <426144@nixpkgs.nixlore.dev>
-References: <426144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail: fix 16 KB page size on ARM systems
+Date: Thu, 17 Jul 2025 16:47:20 +0000
+Message-ID: <426090.rc2213836048@nixpkgs.nixlore.dev>
+In-Reply-To: <426090.rc2213271058@nixpkgs.nixlore.dev>
+References: <426090@nixpkgs.nixlore.dev> <426090.rc2213271058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426144/commits/a867e7f50d9f373997217a1b5caf64e5442bdd37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426090#discussion_r2213836048
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygame-sdl2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
+> @@ -60,12 +60,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    {
+> +      OPENSSL_NO_VENDOR = true;
+> +      ZSTD_SYS_USE_PKG_CONFIG = true;
+> +      ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
+> +      ROCKSDB_LIB_DIR = "${rocksdb}/lib";
+> +    }
+> +    // lib.optionalAttrs
+> +      (stdenv.hostPlatform.isLinux && (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isArmv7))
 
-diff --git a/pkgs/development/python-modules/pygame-sdl2/default.nix b/pkgs/development/python-modules/pygame-sdl2/default.nix
-index 5f06206bed72..273a79e04a9a 100644
---- a/pkgs/development/python-modules/pygame-sdl2/default.nix
-+++ b/pkgs/development/python-modules/pygame-sdl2/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "pygame-sdl2";
--  version = "8.3.7.25031702";
-+  version = "8.4.0.25071206";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "renpy";
-     repo = "pygame_sdl2";
-     tag = "renpy-${version}";
--    hash = "sha256-7MoQpCkBd20qck7eycs/MX0sjj4XRIrZmYPkKhuct6w=";
-+    hash = "sha256-I4zk19aNfVZstkVDLkwI/TBXliGAqVmOjeQLbRFri8Y=";
-   };
- 
-   build-system = [
+> Is this an ARM specific thing or is it a non-x86 specific thing (e.g. RISC-V)?
+
+I'm not sure about that. The official build scripts for stalwart only do this for ARM. To my knowledge, stalwart only supports x86_64 and ARM anyway.
