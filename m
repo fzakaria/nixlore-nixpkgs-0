@@ -1,27 +1,27 @@
-From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rapidraw: init at 1.2.12
-Date: Thu, 17 Jul 2025 16:39:48 +0000
-Message-ID: <425819.rc2213823253@nixpkgs.nixlore.dev>
-In-Reply-To: <425819.rc2213446024@nixpkgs.nixlore.dev>
-References: <425819@nixpkgs.nixlore.dev> <425819.rc2213446024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
+Date: Thu, 17 Jul 2025 16:40:27 +0000
+Message-ID: <425831.rc2213824565@nixpkgs.nixlore.dev>
+In-Reply-To: <425831.rc2213663406@nixpkgs.nixlore.dev>
+References: <425831@nixpkgs.nixlore.dev> <425831.rc2213663406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819#discussion_r2213823253
-X-GitHub-Login: taciturnaxolotl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2213824565
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
-> @@ -0,0 +1,141 @@
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -10,42 +10,34 @@ For new packages please briefly describe the package or provide a link to its ho
 > [...]
-> +  doCheck = false;
-> +
-> +  # Post-installation steps to install icons and set up the environment
-> +  postInstall = ''
-> +    # Copy icons
-> +    mkdir -p $out/share/icons/hicolor/128x128/apps
-> +    cp $src/src-tauri/icons/128x128.png $out/share/icons/hicolor/128x128/apps/rapidraw.png
-> +
+> -  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+> -  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+> -  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+> -- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+> -- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+> -- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+> -  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+> -- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
 
-hmm; I'll remove it in favor of simplicity
+I removed the links to release notes entirely.
