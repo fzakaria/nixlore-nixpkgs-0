@@ -1,27 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Verity-Freedom" <Verity-Freedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] srcOnly: differentiate between computed and passed `drvAttrs` via `overrideAttrs`
-Date: Thu, 17 Jul 2025 23:32:14 +0000
-Message-ID: <425937.rc2214491690@nixpkgs.nixlore.dev>
-In-Reply-To: <425937.rc2214461740@nixpkgs.nixlore.dev>
-References: <425937@nixpkgs.nixlore.dev> <425937.rc2214461740@nixpkgs.nixlore.dev>
+Subject: Re: Portable dependencies?
+Date: Thu, 17 Jul 2025 23:34:39 +0000
+Message-ID: <425977.c3085835409@nixpkgs.nixlore.dev>
+In-Reply-To: <425977@nixpkgs.nixlore.dev>
+References: <425977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425937#discussion_r2214491690
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425977#issuecomment-3085835409
+X-GitHub-Login: Verity-Freedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/src-only/default.nix b/pkgs/build-support/src-only/default.nix
-> @@ -56,8 +55,27 @@ let
-> [...]
-> +# builtins.derivation. This can lead to evaluation failures, if we assume
-> +# that drvAttrs is equivalent to the arguments passed to mkDerivation.
-> +# See https://github.com/NixOS/nixpkgs/issues/269539.
-> +if lib.isDerivation attrs && attrs ? overrideAttrs then
-> +  attrs.overrideAttrs (_finalAttrs: prevAttrs: argsToOverride prevAttrs)
-> +else
-> +  let
-> +    # TODO(@sternenseemann): remove drvAttrs special casing
+> ./ld-linux-x86-64.so.2
 
-I'll remember.
+so with
+
+#!/usr/bin/env bash
+LD_LIBRARY_PATH=.
+./ld-linux-x86-64.so.2 ./program -arg1
+
+It will work correctly? Would be lovable!
