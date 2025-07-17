@@ -1,17 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Portable dependencies?
-Date: Thu, 17 Jul 2025 13:50:34 +0000
-Message-ID: <425977.c3084161479@nixpkgs.nixlore.dev>
-In-Reply-To: <425977@nixpkgs.nixlore.dev>
-References: <425977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcping-rs: init at 1.2.18
+Date: Thu, 17 Jul 2025 13:51:19 +0000
+Message-ID: <425909.rc2213410576@nixpkgs.nixlore.dev>
+In-Reply-To: <425909.rc2213355142@nixpkgs.nixlore.dev>
+References: <425909@nixpkgs.nixlore.dev> <425909.rc2213355142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425977#issuecomment-3084161479
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425909#discussion_r2213410576
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't use NixOS, don't want to use NixOS, not the upstream devs, posting AI slop as "solutions" to nonexistent problems, and abusive responses... this is trolling at this point. This issue should be closed/locked.
+> diff --git a/pkgs/by-name/tc/tcping-rs/package.nix b/pkgs/by-name/tc/tcping-rs/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  cargoHash = "sha256-INbXvNfn3vmXzZgaDUwl1wgbQ2wVQcCP0ZV2dpZedQY=";
+> +
+> +  checkFlags = [
+> +    # This test requires external network access
+> +    "--skip=resolve_domain"
+> +  ];
+> +
 
-@Nixos/moderation
+That's beautiful.
