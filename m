@@ -1,27 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] srcOnly: differentiate between computed and passed `drvAttrs` via `overrideAttrs`
-Date: Thu, 17 Jul 2025 23:30:11 +0000
-Message-ID: <425937.rc2214489826@nixpkgs.nixlore.dev>
-In-Reply-To: <425937.rc2214457654@nixpkgs.nixlore.dev>
-References: <425937@nixpkgs.nixlore.dev> <425937.rc2214457654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] axel: fix build with gettext 0.25
+Date: Thu, 17 Jul 2025 23:31:11 +0000
+Message-ID: <425975.c3085829601@nixpkgs.nixlore.dev>
+In-Reply-To: <425975@nixpkgs.nixlore.dev>
+References: <425975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425937#discussion_r2214489826
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425975#issuecomment-3085829601
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/src-only/default.nix b/pkgs/build-support/src-only/default.nix
-> @@ -56,8 +55,27 @@ let
-> [...]
-> +# what arguments were effectively passed *to* mkDerivation as opposed to
-> +# builtins.derivation (by mkDerivation). For example, stdenv.mkDerivation
-> +# accepts an `env` attribute set which is postprocessed before being passed to
-> +# builtins.derivation. This can lead to evaluation failures, if we assume
-> +# that drvAttrs is equivalent to the arguments passed to mkDerivation.
-> +# See https://github.com/NixOS/nixpkgs/issues/269539.
-> +if lib.isDerivation attrs && attrs ? overrideAttrs then
-> +  attrs.overrideAttrs (_finalAttrs: prevAttrs: argsToOverride prevAttrs)
+## `nixpkgs-review` result
 
-I guess we could write `overrideAttrs argsToOverride`, but if you're starting to split hairs, I'd agree it's better to be boring and explicit in Nix(pkgs) code.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425975`
+Commit: `b340dd83aaa4828883f15789318e88d85b210f6e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- axel
