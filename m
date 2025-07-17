@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Vuks69" <Vuks69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
-Date: Thu, 17 Jul 2025 19:55:26 +0000
-Message-ID: <425831.c3085294441@nixpkgs.nixlore.dev>
-In-Reply-To: <425831@nixpkgs.nixlore.dev>
-References: <425831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
+Date: Thu, 17 Jul 2025 19:55:55 +0000
+Message-ID: <425607.rc2214176998@nixpkgs.nixlore.dev>
+In-Reply-To: <425607.rc2213967424@nixpkgs.nixlore.dev>
+References: <425607@nixpkgs.nixlore.dev> <425607.rc2213967424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#issuecomment-3085294441
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#discussion_r2214176998
+X-GitHub-Login: Vuks69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you everyone for the plenty of feedback, so far. I hope to have backed out everything controversial, all open threads are about *more* changes to be made, but AFAICT nothing against any of the changes currently done. I'm hoping that the current changes are not controversial anymore, as well as not considered as "significantly different" as to require broader community feedback. With this in mind, I'd like to merge this tomorrow to give us a good base for the other related PRs on the topic. (I would also like to avoid getting into a situation where I'd make changes along the line of "shorten this as much as possible" *just after another PR was merged*, thus effectively changing their stuff immediately again. I'd like to avoid that for all parties involved)
+> diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  };
+> +  source = sources.${stdenv.hostPlatform.system} or (throw "Unsupported platform for Kiro");
+> +in
+> +(callPackage vscode-generic {
+> +  inherit useVSCodeRipgrep;
+> +  commandLineArgs = extraCommandLineArgs;
+> +
+> +  version = "0.1.0";
 
-If anybody thinks any of the changes in here are still controversial for themselves or potentially for others, please speak up!
+Jugding by discussions in their discord, that version is being updated. Seen a mention of 0.1.6 somewhere.
