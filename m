@@ -1,18 +1,30 @@
-From: "botnk" <botnk@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.194.3 -> 0.195.3
-Date: Thu, 17 Jul 2025 03:46:05 +0000
-Message-ID: <425971.c3082354760@nixpkgs.nixlore.dev>
-In-Reply-To: <425971@nixpkgs.nixlore.dev>
-References: <425971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: support vegehub component
+Date: Thu, 17 Jul 2025 03:46:16 +0000
+Message-ID: <425966.c3082355051@nixpkgs.nixlore.dev>
+In-Reply-To: <425966@nixpkgs.nixlore.dev>
+References: <425966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425971#issuecomment-3082354760
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425966#issuecomment-3082355051
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
 
-nix-build was successful! Marking this PR as ready for review.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/16334277127)
+Command: `nixpkgs-review pr 425966`
+Commit: `143e2beb6309f851536a173573d5a877fc424010`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.vegehub
+- python312Packages.vegehub.dist
+- python313Packages.vegehub
+- python313Packages.vegehub.dist
