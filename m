@@ -1,48 +1,82 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "Philipp Riegger" <philipp@riegger.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeroad: 0.27.0 -> 0.27.1
-Date: Thu, 17 Jul 2025 13:59:26 +0000
-Message-ID: <426110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zeroad: 0.27.0 -> 0.27.1
+Date: Thu, 17 Jul 2025 13:59:27 +0000
+Message-ID: <426110.patch.a25a705ff39e@nixpkgs.nixlore.dev>
+In-Reply-To: <426110@nixpkgs.nixlore.dev>
+References: <426110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426110/commits/a25a705ff39e53caec80b1d9ef1fce8afe13e055
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://play0ad.com/patch-release-27-1-for-0-a-d/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ze/zeroad-data/package.nix             |  2 +-
+ .../ze/zeroad-unwrapped/fix-build-script.patch      | 13 -------------
+ pkgs/by-name/ze/zeroad-unwrapped/package.nix        |  8 ++------
+ 3 files changed, 3 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/by-name/ze/zeroad-unwrapped/fix-build-script.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426110
-base-commit: 151a2eced20fc3ced498e2314cce33487478bf75
+diff --git a/pkgs/by-name/ze/zeroad-data/package.nix b/pkgs/by-name/ze/zeroad-data/package.nix
+index 1a2fc18052ec..74eea77ad053 100644
+--- a/pkgs/by-name/ze/zeroad-data/package.nix
++++ b/pkgs/by-name/ze/zeroad-data/package.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://releases.wildfiregames.com/0ad-${version}-unix-data.tar.xz";
+-    hash = "sha256-PkiFWrjh74EnAzhGLIJwsBUhPxT14FSquSrXTV6lneo=";
++    hash = "sha256-g34tbd8TiwJfwCAXJF11gaS7hP2UtCwOYF0yG3AXqZg=";
+   };
+ 
+   installPhase = ''
+diff --git a/pkgs/by-name/ze/zeroad-unwrapped/fix-build-script.patch b/pkgs/by-name/ze/zeroad-unwrapped/fix-build-script.patch
+deleted file mode 100644
+index be341779561d..000000000000
+--- a/pkgs/by-name/ze/zeroad-unwrapped/fix-build-script.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/libraries/build-source-libs.sh b/libraries/build-source-libs.sh
+-index 323260a5..da67b293 100755
+---- a/libraries/build-source-libs.sh
+-+++ b/libraries/build-source-libs.sh
+-@@ -62,7 +62,7 @@ while [ "$#" -gt 0 ]; do
+- 		--with-system-cxxtest) with_system_cxxtest=true ;;
+- 		--with-system-nvtt) with_system_nvtt=true ;;
+- 		--with-system-mozjs) with_system_mozjs=true ;;
+--		--with-system-premake) with_system_mozjs=true ;;
+-+		--with-system-premake) with_system_premake=true ;;
+- 		--with-spirv-reflect) with_spirv_reflect=true ;;
+- 		-j*) JOBS="$1" ;;
+- 		*)
+diff --git a/pkgs/by-name/ze/zeroad-unwrapped/package.nix b/pkgs/by-name/ze/zeroad-unwrapped/package.nix
+index 58298f94c1ea..bfa07cc46860 100644
+--- a/pkgs/by-name/ze/zeroad-unwrapped/package.nix
++++ b/pkgs/by-name/ze/zeroad-unwrapped/package.nix
+@@ -42,11 +42,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "0ad";
+-  version = "0.27.0";
++  version = "0.27.1";
+ 
+   src = fetchurl {
+     url = "http://releases.wildfiregames.com/0ad-${version}-unix-build.tar.xz";
+-    hash = "sha256-qpSFcAl1DV9h2/AWvBUOO9y9s6zfyK0gtzq4tD6aG6Y=";
++    hash = "sha256-oKU1XutZaNJPKDdwc2FQ2XTa/sugd1TUZicH3BcBa/s=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -101,10 +101,6 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./rootdir_env.patch
+-    # Fix build script when using system premake
+-    # https://gitea.wildfiregames.com/0ad/0ad/pulls/7571
+-    # FIXME: Remove with next package update
+-    ./fix-build-script.patch
+   ];
+ 
+   configurePhase = ''
