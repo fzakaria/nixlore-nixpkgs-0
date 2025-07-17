@@ -1,19 +1,17 @@
-From: "szkiba" <szkiba@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xk6: 1.0.1 -> 1.1.1
-Date: Thu, 17 Jul 2025 09:52:01 +0000
-Message-ID: <426003.r3028800993@nixpkgs.nixlore.dev>
-In-Reply-To: <426003@nixpkgs.nixlore.dev>
-References: <426003@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ntpd-rs:_1.6.0_=E2=86=92_1.6.1?=
+Date: Thu, 17 Jul 2025 10:02:05 +0000
+Message-ID: <425941.r3028831581@nixpkgs.nixlore.dev>
+In-Reply-To: <425941@nixpkgs.nixlore.dev>
+References: <425941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426003#pullrequestreview-3028800993
-X-GitHub-Login: szkiba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425941#pullrequestreview-3028831581
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: szkiba <szkiba@users.noreply.github.com>
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
