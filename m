@@ -1,104 +1,72 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gmsh: add desktopItem
-Date: Thu, 17 Jul 2025 09:22:38 +0000
-Message-ID: <426043.patch.02e8e9815236@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gmsh: 4.13.1 -> 4.14.0
+Date: Thu, 17 Jul 2025 09:22:39 +0000
+Message-ID: <426043.patch.2de67f8be5de@nixpkgs.nixlore.dev>
 In-Reply-To: <426043@nixpkgs.nixlore.dev>
 References: <426043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426043/commits/02e8e98152361c02cbbf0a9562f176b1626f2d6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426043/commits/2de67f8be5de0e25ddb2c2b0ab7aa2f50205da2d
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+changelog: https://gitlab.onelab.info/gmsh/gmsh/-/releases/gmsh_4_14_0#changelog
 ---
- pkgs/by-name/gm/gmsh/package.nix | 46 +++++++++++++++++++++++++-------
- 1 file changed, 37 insertions(+), 9 deletions(-)
+ pkgs/by-name/gm/gmsh/package.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/by-name/gm/gmsh/package.nix b/pkgs/by-name/gm/gmsh/package.nix
-index 2f5793d4b950..098cf4e51eaf 100644
+index 098cf4e51eaf..c2b341e5f15e 100644
 --- a/pkgs/by-name/gm/gmsh/package.nix
 +++ b/pkgs/by-name/gm/gmsh/package.nix
-@@ -3,6 +3,8 @@
+@@ -2,7 +2,6 @@
+   lib,
    stdenv,
    fetchurl,
-   fetchpatch,
-+  makeDesktopItem,
-+  copyDesktopItems,
+-  fetchpatch,
+   makeDesktopItem,
+   copyDesktopItems,
    cmake,
-   blas,
-   lapack,
-@@ -22,12 +24,12 @@
+@@ -26,11 +25,11 @@ assert (!blas.isILP64) && (!lapack.isILP64);
  
- assert (!blas.isILP64) && (!lapack.isILP64);
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "gmsh";
-   version = "4.13.1";
+-  version = "4.13.1";
++  version = "4.14.0";
  
    src = fetchurl {
--    url = "https://gmsh.info/src/gmsh-${version}-source.tgz";
-+    url = "https://gmsh.info/src/gmsh-${finalAttrs.version}-source.tgz";
-     hash = "sha256-d5chRfQxcmAm1QWWpqRPs8HJXCElUhjWaVWAa4btvo0=";
+     url = "https://gmsh.info/src/gmsh-${finalAttrs.version}-source.tgz";
+-    hash = "sha256-d5chRfQxcmAm1QWWpqRPs8HJXCElUhjWaVWAa4btvo0=";
++    hash = "sha256-2019ogYumkNWqCCDITirmfl69jiL/rIVmaLq37C3aig=";
    };
  
-@@ -37,7 +39,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+@@ -66,18 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
    ]
-   ++ lib.optional (
-     enablePython && stdenv.buildPlatform == stdenv.hostPlatform
--  ) python3Packages.pythonImportsCheckHook;
-+  ) python3Packages.pythonImportsCheckHook
-+  ++ lib.optional stdenv.hostPlatform.isLinux copyDesktopItems;
+   ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
  
-   buildInputs = [
-     blas
-@@ -84,11 +87,36 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
--  postInstall = lib.optionalString enablePython ''
--    mkdir -p $out/${python3Packages.python.sitePackages}
--    mv $out/lib/gmsh.py $out/${python3Packages.python.sitePackages}
--    mv $out/lib/*.dist-info $out/${python3Packages.python.sitePackages}
+-  patches = [
+-    (fetchpatch {
+-      url = "https://gitlab.onelab.info/gmsh/gmsh/-/commit/7d5094fb0a5245cb435afd3f3e8c35e2ecfe70fd.patch";
+-      hash = "sha256-3atm1NGsMI4KEct2xakRG6EasRpF6YRI4raoVYxBV4g=";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace api/gmsh.py \
+-      --replace-fail 'find_library("gmsh")' \"$out/lib/libgmsh${stdenv.hostPlatform.extensions.sharedLibrary}\"
 -  '';
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "gmsh";
-+      exec = "gmsh";
-+      comment = finalAttrs.meta.description;
-+      desktopName = "Gmsh";
-+      genericName = "3D Mesh Generator";
-+      categories = [
-+        "Science"
-+        "Math"
-+      ];
-+      icon = "gmsh";
-+    })
-+  ];
-+
-+  postInstall =
-+    let
-+      logo = fetchurl {
-+        url = "https://salsa.debian.org/science-team/gmsh/-/raw/d2d8b4e3488c7b0f51879f809f624b537b4bd28f/debian/gmsh.svg";
-+        hash = "sha256-p69Cju3bn1ShWmESOSOmJj0x3IYDGI9oD25SFTh2GLo=";
-+      };
-+    in
-+    lib.optionalString stdenv.hostPlatform.isLinux ''
-+      install -Dm644 ${logo} $out/share/icons/hicolor/scalable/apps/gmsh.svg
-+    ''
-+    + lib.optionalString enablePython ''
-+      mkdir -p $out/${python3Packages.python.sitePackages}
-+      mv $out/lib/gmsh.py $out/${python3Packages.python.sitePackages}
-+      mv $out/lib/*.dist-info $out/${python3Packages.python.sitePackages}
-+    '';
- 
-   pythonImportsCheck = [ "gmsh" ];
- 
-@@ -98,4 +126,4 @@ stdenv.mkDerivation rec {
+-
+   # N.B. the shared object is used by bindings
+   cmakeFlags = [
+     "-DENABLE_BUILD_SHARED=ON"
+@@ -124,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Three-dimensional finite element mesh generator";
+     mainProgram = "gmsh";
      homepage = "https://gmsh.info/";
++    changelog = "https://gitlab.onelab.info/gmsh/gmsh/-/releases/gmsh_${lib.concatStringsSep "_" (lib.versions.splitVersion finalAttrs.version)}#changelog";
      license = lib.licenses.gpl2Plus;
    };
--}
-+})
+ })
