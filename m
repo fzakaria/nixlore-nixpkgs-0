@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
-Date: Thu, 17 Jul 2025 16:20:22 +0000
-Message-ID: <425831.rc2213784654@nixpkgs.nixlore.dev>
-In-Reply-To: <425831.patch.7288dfa6c204@nixpkgs.nixlore.dev>
-References: <425831@nixpkgs.nixlore.dev> <425831.patch.7288dfa6c204@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 16:20:40 +0000
+Message-ID: <425831.rc2213785303@nixpkgs.nixlore.dev>
+In-Reply-To: <425831.rc2213663406@nixpkgs.nixlore.dev>
+References: <425831@nixpkgs.nixlore.dev> <425831.rc2213663406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2213784654
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2213785303
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
 > @@ -10,42 +10,34 @@ For new packages please briefly describe the package or provide a link to its ho
 > [...]
-> -[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-> +- Tested:
-> +  - [ ] [NixOS tests] in [nixos/tests].
-> +  - [ ] [Package tests] at `passthru.tests`.
-> +  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-> +- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-> +- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-> +- [Nixpkgs Release Notes]
+> -  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+> -  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+> -  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+> -- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+> -- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+> -- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+> -  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+> -- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
 
-Rather than nest the checklist like this, we could divide it into proper sections with each their own `##` heading. This will increase the height but greatly improve visual clarity.
+I feel the links here are low‐value and add to the Markdown noise. When is anyone going to click them? When is a PR author going to use them except by extracting the local path to the release notes from them?
