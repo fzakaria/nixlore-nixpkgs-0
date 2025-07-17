@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jdk24: 24.0.1+9 -> 24.0.2+12
-Date: Thu, 17 Jul 2025 18:36:25 +0000
-Message-ID: <426171.patch.c841163aaad9@nixpkgs.nixlore.dev>
-In-Reply-To: <426171@nixpkgs.nixlore.dev>
-References: <426171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.178 -> 2.199 and fixes
+Date: Thu, 17 Jul 2025 18:38:13 +0000
+Message-ID: <426078.c3085057746@nixpkgs.nixlore.dev>
+In-Reply-To: <426078@nixpkgs.nixlore.dev>
+References: <426078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426171/commits/c841163aaad97e004ea8e1f4f8f9385d8a16d443
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426078#issuecomment-3085057746
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/24/source.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/openjdk/24/source.json b/pkgs/development/compilers/openjdk/24/source.json
-index 83e95cd07610..ef9e52624b4c 100644
---- a/pkgs/development/compilers/openjdk/24/source.json
-+++ b/pkgs/development/compilers/openjdk/24/source.json
-@@ -1,6 +1,6 @@
- {
--  "hash": "sha256-vXZNi6whn0GpL02DBaGAp40vYOP6BkJrLOhhL9df2kA=",
-+  "hash": "sha256-YgkTSh7U/tJxiJIi8fxCkVgcogMQbcN4PgjmlcHcOBE=",
-   "owner": "openjdk",
-   "repo": "jdk24u",
--  "rev": "refs/tags/jdk-24.0.1+9"
-+  "rev": "refs/tags/jdk-24.0.2+12"
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426078`
+Commit: `3879f9d005544e8924330d9ad69ec88bf47379c7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ed-odyssey-materials-helper
