@@ -1,48 +1,83 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] connman-gtk: 1.1.1 -> 1.1.1-unstable-2018-06-26
-Date: Thu, 17 Jul 2025 23:24:55 +0000
-Message-ID: <426239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] connman-gtk: 1.1.1 -> 1.1.1-unstable-2018-06-26
+Date: Thu, 17 Jul 2025 23:24:56 +0000
+Message-ID: <426239.patch.1d5d60cd29cb@nixpkgs.nixlore.dev>
+In-Reply-To: <426239@nixpkgs.nixlore.dev>
+References: <426239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426239/commits/1d5d60cd29cb8e49e1fc8b01cf87f8c25c9a8135
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #426206.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/co/connman-gtk/package.nix | 31 ++++++++++++-------------
+ 1 file changed, 15 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426239
-base-commit: 2a5055783183d70d78fe1f4ed40fd5fc405bb005
+diff --git a/pkgs/by-name/co/connman-gtk/package.nix b/pkgs/by-name/co/connman-gtk/package.nix
+index fb784c8aae7a..21ed440396f6 100644
+--- a/pkgs/by-name/co/connman-gtk/package.nix
++++ b/pkgs/by-name/co/connman-gtk/package.nix
+@@ -3,32 +3,36 @@
+   stdenv,
+   fetchFromGitHub,
+   fetchpatch,
+-  autoconf,
+-  automake,
+-  intltool,
++  meson,
++  ninja,
+   pkg-config,
++  python3,
+   gtk3,
+   connman,
+   openconnect,
+   wrapGAppsHook3,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "connman-gtk";
+-  version = "1.1.1";
++  version = "1.1.1-unstable-2018-06-26";
+ 
+   src = fetchFromGitHub {
+     owner = "jgke";
+     repo = "connman-gtk";
+-    rev = "v${version}";
+-    hash = "sha256-2bfoGXzy4wXRALLXEEa7vPWbsBNUhE31nn7dDkuHYCY=";
++    rev = "b72c6ab3bb19c07325c8e659902b046daa23c506";
++    hash = "sha256-6lX6FYERDgLj9G6nwnP35kF5x8dpRJqfJB/quZFtFzM=";
+   };
+ 
++  postPatch = ''
++    patchShebangs --build data/meson_post_install.py
++  '';
++
+   nativeBuildInputs = [
+-    autoconf
+-    automake
+-    intltool
++    meson
++    ninja
+     pkg-config
++    python3
+     wrapGAppsHook3
+   ];
+ 
+@@ -45,12 +49,7 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  preConfigure = ''
+-    # m4/intltool.m4 is an invalid symbolic link
+-    rm m4/intltool.m4
+-    ln -s ${intltool}/share/aclocal/intltool.m4 m4/
+-    ./autogen.sh
+-  '';
++  env.MESON_INSTALL_PREFIX = placeholder "out";
+ 
+   meta = with lib; {
+     description = "GTK GUI for Connman";
