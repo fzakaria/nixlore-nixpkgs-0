@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 570.169 -> 570.172.08
-Date: Thu, 17 Jul 2025 19:56:49 +0000
-Message-ID: <426151.r3030843320@nixpkgs.nixlore.dev>
-In-Reply-To: <426151@nixpkgs.nixlore.dev>
-References: <426151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kwok: use platforms.unix
+Date: Thu, 17 Jul 2025 19:57:00 +0000
+Message-ID: <426165.c3085297956@nixpkgs.nixlore.dev>
+In-Reply-To: <426165@nixpkgs.nixlore.dev>
+References: <426165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426151#pullrequestreview-3030843320
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426165#issuecomment-3085297956
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I recommend lib.platforms.unix for this case.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Please also reformat the commits to match the commit convention.
