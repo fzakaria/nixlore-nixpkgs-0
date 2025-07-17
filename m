@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsop: 0.7.1 -> 0.7.2
-Date: Thu, 17 Jul 2025 20:46:44 +0000
-Message-ID: <426202.c3085422946@nixpkgs.nixlore.dev>
-In-Reply-To: <426202@nixpkgs.nixlore.dev>
-References: <426202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-blosc2: 2.19.0 -> 2.19.1
+Date: Thu, 17 Jul 2025 20:51:16 +0000
+Message-ID: <426138.r3030983333@nixpkgs.nixlore.dev>
+In-Reply-To: <426138@nixpkgs.nixlore.dev>
+References: <426138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426202#issuecomment-3085422946
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426138#pullrequestreview-3030983333
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 12 x86_64, nixos x86_64 & aarch64-linux. Successfully built `pkgsCross.riscv64`, `pkgsi686Linux`, `pkgsStatic`, `pkgsLLVM` variants.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
