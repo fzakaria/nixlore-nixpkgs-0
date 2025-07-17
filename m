@@ -1,30 +1,49 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Swarsel" <Swarsel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 4.4.7 -> 4.4.8
-Date: Thu, 17 Jul 2025 07:20:53 +0000
-Message-ID: <425965.c3082906514@nixpkgs.nixlore.dev>
-In-Reply-To: <425965@nixpkgs.nixlore.dev>
-References: <425965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terragrunt: 0.83.0 -> 0.83.2
+Date: Thu, 17 Jul 2025 07:22:54 +0000
+Message-ID: <426020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425965#issuecomment-3082906514
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426020
+X-GitHub-Login: Swarsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `wireshark` aborts with message ` ** (wireshark:6784) 08:57:32.753242 [GUI ERROR] -- Cannot mix incompatible Qt library (6.9.0) with this library (6.9.1)`
-> 
-> is that a me problem?
+changelog: https://github.com/gruntwork-io/terragrunt/releases
+diff: https://github.com/gruntwork-io/terragrunt/compare/v0.83.0...v0.83.2
 
-It works for me, on NixOS 25.05 with GNOME:
+## Things done
 
-```
-$ ./result/bin/wireshark
-qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
-qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
-[...GUI is open...]
-[...I close the GUI here....]
- ** (wireshark:813850) 09:19:06.477022 [GUI WARNING] -- QObject::disconnect: wildcard call disconnects from destroyed signal of QStackedWidget::mainStack
-$ echo $?
-0
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426020
+base-commit: e9719adb0fa2800d3896c15a8aab213033264e3c
