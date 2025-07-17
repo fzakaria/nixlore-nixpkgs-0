@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
-Date: Thu, 17 Jul 2025 16:21:50 +0000
-Message-ID: <425831.rc2213787673@nixpkgs.nixlore.dev>
-In-Reply-To: <425831.patch.7288dfa6c204@nixpkgs.nixlore.dev>
-References: <425831@nixpkgs.nixlore.dev> <425831.patch.7288dfa6c204@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 16:22:55 +0000
+Message-ID: <425831.rc2213789757@nixpkgs.nixlore.dev>
+In-Reply-To: <425831.rc2213787673@nixpkgs.nixlore.dev>
+References: <425831@nixpkgs.nixlore.dev> <425831.rc2213787673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2213787673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2213789757
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
 > +
 
-```suggestion
-
-<!-- == Below this line you'll find only link definitions == -->
-```
-:+1:/:-1:?
+With this change we could drop the CI action
