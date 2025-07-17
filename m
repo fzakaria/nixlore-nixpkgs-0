@@ -1,17 +1,20 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ability to build a GraalVM native-image calling native libraries through FFM using Nix
-Date: Thu, 17 Jul 2025 22:09:50 +0000
-Message-ID: <426214.c3085672088@nixpkgs.nixlore.dev>
-In-Reply-To: <426214@nixpkgs.nixlore.dev>
-References: <426214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.05] redmine: 6.0.5 -> 6.0.6
+Date: Thu, 17 Jul 2025 22:09:55 +0000
+Message-ID: <426224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426214#issuecomment-3085672088
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426224
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created https://github.com/nixpkgs-jdk-ea/nixpkgs as a place for working on 25-EA.
+Manual backport of #424253 (and some of a treewide) to `release-25.05`.
 
-My plan is to work on PRs for `temurin-bin` and `graalvm-oracle` that add 25-EA support and try to keep them up-to-date. Obviously, I would like to see `openjdk` and `graalvm-ce` support 25-EA, but I think `temurin-bin` and `graalvm-oracle` will be the easiest to get going in the short run.
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426224
+base-commit: 6fb7778f0f183af58648cceb9527152f25950993
