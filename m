@@ -1,19 +1,20 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hollywood: migrate to by-name
-Date: Thu, 17 Jul 2025 22:16:03 +0000
-Message-ID: <426218.r3031176492@nixpkgs.nixlore.dev>
-In-Reply-To: <426218@nixpkgs.nixlore.dev>
-References: <426218@nixpkgs.nixlore.dev>
+Subject: Use jlink to create a Temurin with OpenJFX
+Date: Thu, 17 Jul 2025 22:17:35 +0000
+Message-ID: <426225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426218#pullrequestreview-3031176492
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426225
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+In the NixOS JVM Matrix group, @emilazy suggested that it might be possible to add OpenJFX support to `temurin-bin` by using `jlink` to add it and create a new package.
 
-Diff LGTM
+This issue is a reminder or invitation to try this approach. I can try to add more detail if anyone is interested.
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+This is related to Issue #313216 and the effort to migrate Darwin to `temurin-bin` from `zulu`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/426225
