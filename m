@@ -1,29 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
-Date: Thu, 17 Jul 2025 16:28:14 +0000
-Message-ID: <425831.rc2213800199@nixpkgs.nixlore.dev>
-In-Reply-To: <425831.rc2213777550@nixpkgs.nixlore.dev>
-References: <425831@nixpkgs.nixlore.dev> <425831.rc2213777550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncrack: fix build
+Date: Thu, 17 Jul 2025 16:28:49 +0000
+Message-ID: <425606.c3084691479@nixpkgs.nixlore.dev>
+In-Reply-To: <425606@nixpkgs.nixlore.dev>
+References: <425606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2213800199
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425606#issuecomment-3084691479
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -10,42 +10,34 @@ For new packages please briefly describe the package or provide a link to its ho
-> [...]
-> -
-> -Add a :+1: [reaction] to [pull requests you find important].
-> -
-> -[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-> -[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-> +- Tested:
-> +  - [ ] [NixOS tests] in [nixos/tests].
-> +  - [ ] [Package tests] at `passthru.tests`.
+## `nixpkgs-review` result
 
-I don't like to group "nixpkgs-review" with "tests". That's two distinct things for me. Also see my argument in https://github.com/NixOS/nixpkgs/pull/425516#discussion_r2213773561, where I propose to have these in the two different sections, even.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I consider this too controversial (for me, at least!) for this PR.
+Command: `nixpkgs-review pr 425606`
+Commit: `a7e5f352619ca796418e9af933ea6374034c784e`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ncrack
