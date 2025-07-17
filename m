@@ -1,30 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vscode: init
-Date: Thu, 17 Jul 2025 12:06:42 +0000
-Message-ID: <425996.rc2213160630@nixpkgs.nixlore.dev>
-In-Reply-To: <425996.patch.93e74db1da84@nixpkgs.nixlore.dev>
-References: <425996@nixpkgs.nixlore.dev> <425996.patch.93e74db1da84@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] firefox-{devedition,beta}-unwrapped: 141.0b8 -> 141.0b9
+Date: Thu, 17 Jul 2025 12:08:07 +0000
+Message-ID: <426022.merged.1752754087@nixpkgs.nixlore.dev>
+In-Reply-To: <426022@nixpkgs.nixlore.dev>
+References: <426022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425996#discussion_r2213160630
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426022
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/vscode.nix b/nixos/modules/programs/vscode.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +      '';
-> +    };
-> +
-> +    package = lib.mkPackageOption pkgs "vscode" { };
-> +
-> +    extensions = lib.mkOption {
-> +      type = lib.types.listOf lib.types.package;
-> +      default = { };
-
-if its a list the default shouldn't be an attrset :p
-```suggestion
-      default = [ ];
-```
+Merged into release-25.05 as ed31845c00b7096bcfcc0ed9019c5135dadc0e44.
