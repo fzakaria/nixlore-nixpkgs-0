@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pgvector: temporarily disable checkPhase
-Date: Thu, 17 Jul 2025 13:05:02 +0000
-Message-ID: <426048.merged.1752757502@nixpkgs.nixlore.dev>
-In-Reply-To: <426048@nixpkgs.nixlore.dev>
-References: <426048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcping-rs: init at 1.2.18
+Date: Thu, 17 Jul 2025 13:05:45 +0000
+Message-ID: <425909.rc2213297290@nixpkgs.nixlore.dev>
+In-Reply-To: <425909.rc2211625808@nixpkgs.nixlore.dev>
+References: <425909@nixpkgs.nixlore.dev> <425909.rc2211625808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426048
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425909#discussion_r2213297290
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as caa49d26b30f8f0cd298b263916c3095014c8c5e.
+> diff --git a/pkgs/by-name/tc/tcping-rs/package.nix b/pkgs/by-name/tc/tcping-rs/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo = pname;
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-G9LZ9XlIl/JYji/GgznQnIbnV83qi9kZqCkaZJ0kENI=";
+> +  };
+> +
+> +  cargoHash = "sha256-INbXvNfn3vmXzZgaDUwl1wgbQ2wVQcCP0ZV2dpZedQY=";
+> +
+> +  doCheck = false;
+
+Nervermind, found it.
