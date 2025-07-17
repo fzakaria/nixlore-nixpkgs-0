@@ -1,125 +1,52 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/owi: init
-Date: Thu, 17 Jul 2025 14:47:21 +0000
-Message-ID: <426120.patch.3e1ac8bcddcf@nixpkgs.nixlore.dev>
-In-Reply-To: <426120@nixpkgs.nixlore.dev>
-References: <426120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixosTests.omnom: test snapshot workflow
+Date: Thu, 17 Jul 2025 14:48:59 +0000
+Message-ID: <426121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426120/commits/3e1ac8bcddcfb9a0a62a701b7b14b3ccd71cc70c
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426121
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- nixos/tests/all-tests.nix       |  1 +
- nixos/tests/owi.nix             | 61 +++++++++++++++++++++++++++++++++
- pkgs/by-name/ow/owi/package.nix |  6 +++-
- 3 files changed, 67 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/owi.nix
+An alternative to https://github.com/NixOS/nixpkgs/pull/420506.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7aa2dbdbdaf5..2a251331675a 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1073,6 +1073,7 @@ in
-   open-web-calendar = runTest ./web-apps/open-web-calendar.nix;
-   ocsinventory-agent = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./ocsinventory-agent.nix { };
-   orthanc = runTest ./orthanc.nix;
-+  owi = runTest ./owi.nix;
-   owncast = runTest ./owncast.nix;
-   outline = runTest ./outline.nix;
-   i18n = runTest ./i18n.nix;
-diff --git a/nixos/tests/owi.nix b/nixos/tests/owi.nix
-new file mode 100644
-index 000000000000..74e9d2d394fd
---- /dev/null
-+++ b/nixos/tests/owi.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+{
-+  name = "owi";
-+
-+  meta.maintainers = with lib.maintainers; [ ethancedwards8 ];
-+
-+  nodes.machine = {
-+    environment.systemPackages = with pkgs; [ owi ];
-+
-+    environment.etc."owipass.rs".source = pkgs.writeText "owi.rs" ''
-+      use owi_sym::Symbolic;
-+
-+      fn mean_one(x: i32, y: i32) -> i32 {
-+          (x + y)/2
-+      }
-+
-+      fn mean_two(x: i32, y: i32) -> i32 {
-+          (y + x)/2
-+      }
-+
-+      fn main() {
-+          let x = i32::symbol();
-+          let y = i32::symbol();
-+          // proving the commutative property of addition!
-+          owi_sym::assert(mean_one(x, y) == mean_two(x, y))
-+      }
-+    '';
-+
-+    environment.etc."owifail.rs".source = pkgs.writeText "owi.rs" ''
-+      use owi_sym::Symbolic;
-+
-+      fn mean_wrong(x: i32, y: i32) -> i32 {
-+          (x + y) / 2
-+      }
-+
-+      fn mean_correct(x: i32, y: i32) -> i32 {
-+          (x & y) + ((x ^ y) >> 1)
-+      }
-+
-+      fn main() {
-+          let x = i32::symbol();
-+          let y = i32::symbol();
-+          owi_sym::assert(mean_wrong(x, y) == mean_correct(x, y))
-+      }
-+    '';
-+  };
-+
-+  testScript =
-+    { nodes, ... }:
-+    ''
-+      start_all()
-+
-+      # testing
-+      machine.succeed("owi rust --fail-on-assertion-only /etc/owipass.rs")
-+      machine.fail("owi rust --fail-on-assertion-only /etc/owifail.rs")
-+    '';
-+}
-diff --git a/pkgs/by-name/ow/owi/package.nix b/pkgs/by-name/ow/owi/package.nix
-index 18ce88812f6e..9462b2fbde61 100644
---- a/pkgs/by-name/ow/owi/package.nix
-+++ b/pkgs/by-name/ow/owi/package.nix
-@@ -7,6 +7,7 @@
-   zig,
-   makeWrapper,
-   unstableGitUpdater,
-+  nixosTests,
- }:
- 
- let
-@@ -75,7 +76,10 @@ ocamlPackages.buildDunePackage rec {
- 
-   doCheck = false;
- 
--  passthru.updateScript = unstableGitUpdater { };
-+  passthru = {
-+    updateScript = unstableGitUpdater { };
-+    tests = { inherit (nixosTests) owi; };
-+  };
- 
-   meta = {
-     description = "Symbolic execution for Wasm, C, C++, Rust and Zig";
+Related to:
+- https://github.com/NixOS/nixpkgs/pull/409314
+- https://github.com/ngi-nix/projects/issues/1821
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426121
+base-commit: dc9f1c06c97c0a8c8ec7649e6cc84887f265a2ae
