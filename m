@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arkade: 0.11.39 -> 0.11.40
-Date: Thu, 17 Jul 2025 16:29:03 +0000
-Message-ID: <426091.c3084692062@nixpkgs.nixlore.dev>
-In-Reply-To: <426091@nixpkgs.nixlore.dev>
-References: <426091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] flyctl: 0.3.149 -> 0.3.157
+Date: Thu, 17 Jul 2025 16:29:13 +0000
+Message-ID: <426141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426091#issuecomment-3084692062
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426141
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-25.05`, triggered by a label in #425931.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426141
+base-commit: 14ab08dbe038601b2d1ebeb5270e7d8fc499679e
