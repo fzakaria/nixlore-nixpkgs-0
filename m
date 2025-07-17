@@ -1,21 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programs.vim: enforce enable setting
-Date: Thu, 17 Jul 2025 06:00:31 +0000
-Message-ID: <425997.r3028010285@nixpkgs.nixlore.dev>
-In-Reply-To: <425997@nixpkgs.nixlore.dev>
-References: <425997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.28.0 -> 0.28.1-prerelease.2
+Date: Thu, 17 Jul 2025 06:03:47 +0000
+Message-ID: <425948.c3082682618@nixpkgs.nixlore.dev>
+In-Reply-To: <425948@nixpkgs.nixlore.dev>
+References: <425948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425997#pullrequestreview-3028010285
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425948#issuecomment-3082682618
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not think I am the right person to review this because I do not use vim and I do not have the context of this module.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425948`
+Commit: `5bbf675572638dcf7ca694a7b95fe12a7e34bffb`
 
 ---
+### `x86_64-linux`
 
-People involved in #326162 may be interested in reviewing this.
+  :white_check_mark: 1 package built:
 
-I also find a similar PR: #421449
+- cargo-dist
