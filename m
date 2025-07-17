@@ -1,27 +1,22 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2025-07-09 -> 2025-07-17
-Date: Thu, 17 Jul 2025 14:34:52 +0000
-Message-ID: <426093.c3084322084@nixpkgs.nixlore.dev>
-In-Reply-To: <426093@nixpkgs.nixlore.dev>
-References: <426093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: Update Gemfile to 6.0.6
+Date: Thu, 17 Jul 2025 14:35:50 +0000
+Message-ID: <426068.c3084325602@nixpkgs.nixlore.dev>
+In-Reply-To: <426068@nixpkgs.nixlore.dev>
+References: <426068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426093#issuecomment-3084322084
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426068#issuecomment-3084325602
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I get a diff in the .lock file for this:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+BUNDLED WITH
+   2.6.6
+```
 
-Command: `nixpkgs-review pr 426093`
-Commit: `21204f703d72d92e215c7a14f44c10e8aced3d4c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
+I get 2.6.9 there.
