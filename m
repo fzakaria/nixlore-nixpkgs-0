@@ -1,27 +1,27 @@
-From: "heitorPB" <heitorPB@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tcping-rs: init at 1.2.18
-Date: Thu, 17 Jul 2025 13:05:45 +0000
-Message-ID: <425909.rc2213297290@nixpkgs.nixlore.dev>
-In-Reply-To: <425909.rc2211625808@nixpkgs.nixlore.dev>
-References: <425909@nixpkgs.nixlore.dev> <425909.rc2211625808@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 13:20:50 +0000
+Message-ID: <425909.c3084052322@nixpkgs.nixlore.dev>
+In-Reply-To: <425909@nixpkgs.nixlore.dev>
+References: <425909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425909#discussion_r2213297290
-X-GitHub-Login: heitorPB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425909#issuecomment-3084052322
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tc/tcping-rs/package.nix b/pkgs/by-name/tc/tcping-rs/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    repo = pname;
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-G9LZ9XlIl/JYji/GgznQnIbnV83qi9kZqCkaZJ0kENI=";
-> +  };
-> +
-> +  cargoHash = "sha256-INbXvNfn3vmXzZgaDUwl1wgbQ2wVQcCP0ZV2dpZedQY=";
-> +
-> +  doCheck = false;
+## `nixpkgs-review` result
 
-Nervermind, found it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425909`
+Commit: `42054cef19aa72b63fc36bc3542909c3ad60fd32`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tcping-rs
