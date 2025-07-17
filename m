@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Vuks69" <Vuks69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-gtk: 5.1.3 -> 5.1.4
-Date: Thu, 17 Jul 2025 19:08:16 +0000
-Message-ID: <425614.merged.1752779296@nixpkgs.nixlore.dev>
-In-Reply-To: <425614@nixpkgs.nixlore.dev>
-References: <425614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
+Date: Thu, 17 Jul 2025 19:08:27 +0000
+Message-ID: <425607.rc2214088335@nixpkgs.nixlore.dev>
+In-Reply-To: <425607.rc2213969755@nixpkgs.nixlore.dev>
+References: <425607@nixpkgs.nixlore.dev> <425607.rc2213969755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425614
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#discussion_r2214088335
+X-GitHub-Login: Vuks69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d7f14539671f274e986ceec727dea12790f5a5e.
+> diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
+> @@ -0,0 +1,60 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  callPackage,
+> +  vscode-generic,
+> +  fetchurl,
+> +  extraCommandLineArgs ? "",
+> +  useVSCodeRipgrep ? stdenv.hostPlatform.isDarwin,
+
+This was copied over from Cursor's package.nix, and they do provide a package for MacOS. I'll change or resolve this once I'm able to confirm what the darwin package download link is.
