@@ -1,15 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 4.4.7 -> 4.4.8
-Date: Thu, 17 Jul 2025 10:10:33 +0000
-Message-ID: <425965.merged.1752747033@nixpkgs.nixlore.dev>
-In-Reply-To: <425965@nixpkgs.nixlore.dev>
-References: <425965@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_ntpd-rs:_1.6.0_?= =?utf-8?q?=E2=86=92_1.6.1?=
+Date: Thu, 17 Jul 2025 10:11:00 +0000
+Message-ID: <426052.r3028869527@nixpkgs.nixlore.dev>
+In-Reply-To: <426052@nixpkgs.nixlore.dev>
+References: <426052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426052#pullrequestreview-3028869527
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9bb81c68a78506fd29c449b3e0c6921875a83c7.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
