@@ -1,17 +1,28 @@
-From: "hgl" <hgl@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnsmasq: make dnsmasq --test actually test the config file
-Date: Thu, 17 Jul 2025 12:32:06 +0000
-Message-ID: <426004.c3083892979@nixpkgs.nixlore.dev>
-In-Reply-To: <426004@nixpkgs.nixlore.dev>
-References: <426004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.194.3 -> 0.195.3
+Date: Thu, 17 Jul 2025 12:32:39 +0000
+Message-ID: <425971.c3083895260@nixpkgs.nixlore.dev>
+In-Reply-To: <425971@nixpkgs.nixlore.dev>
+References: <425971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426004#issuecomment-3083892979
-X-GitHub-Login: hgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425971#issuecomment-3083895260
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+## `nixpkgs-review` result
 
-The previous commit of this file used `dnsmasq:`, so I thought that would be accepted.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425971`
+Commit: `43b828dba11aaf046d446d89c2fd27a75600655b`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
