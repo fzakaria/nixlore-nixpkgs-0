@@ -1,47 +1,60 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "MarkGhanz" <MarkGhanz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k9s: 0.50.7 -> 0.50.9
-Date: Thu, 17 Jul 2025 17:00:48 +0000
-Message-ID: <426146.patch.ace8fbb1ad4a@nixpkgs.nixlore.dev>
-In-Reply-To: <426146@nixpkgs.nixlore.dev>
-References: <426146@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_hyprland_0.49.0_=E2=86=92_0.50.0?=
+Date: Thu, 17 Jul 2025 17:02:51 +0000
+Message-ID: <426147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426146/commits/ace8fbb1ad4aba68f6f2bc710c8e4141e0768b66
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426147
+X-GitHub-Login: MarkGhanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/k9/k9s/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/k9/k9s/package.nix b/pkgs/by-name/k9/k9s/package.nix
-index f25b2d4eb652..190668e9d1f4 100644
---- a/pkgs/by-name/k9/k9s/package.nix
-+++ b/pkgs/by-name/k9/k9s/package.nix
-@@ -12,13 +12,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "k9s";
--  version = "0.50.7";
-+  version = "0.50.9";
- 
-   src = fetchFromGitHub {
-     owner = "derailed";
-     repo = "k9s";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-K0JETHs2vOOfDUPw22x+2O5WN0rtkXsRxMnUHrCpkDg=";
-+    hash = "sha256-wTQOBxJgrDPcWSiezCwHNgvfGa6oWBM+DNa7RC/9PJA=";
-   };
- 
-   ldflags = [
-@@ -32,7 +32,7 @@ buildGoModule (finalAttrs: {
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-6Xyvgy+V0vLCqMgkUR+n6M6wGs7eU78ckLCKF9WrI2w=";
-+  vendorHash = "sha256-SDl47tAYiE00gFpCvoBeiV8XL/E29457b1RQW3pogmM=";
- 
-   # TODO investigate why some config tests are failing
-   doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64);
+- Unstable (25.11)
+
+### Package name
+
+hyprland
+
+### Upstream version
+
+0.50.0
+
+### Nixpkgs version
+
+0.49.0
+
+### Changelog
+
+https://github.com/hyprwm/Hyprland/releases/tag/v0.50.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+@donovanglover @fufexan @johnrtitor @khaneliman @NotAShelf
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/426147
