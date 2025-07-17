@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
-Date: Thu, 17 Jul 2025 16:32:02 +0000
-Message-ID: <425831.rc2213807442@nixpkgs.nixlore.dev>
-In-Reply-To: <425831.rc2213784654@nixpkgs.nixlore.dev>
-References: <425831@nixpkgs.nixlore.dev> <425831.rc2213784654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mesa: 25.1.7 -> 25.2.0
+Date: Thu, 17 Jul 2025 16:32:29 +0000
+Message-ID: <425843.rc2213808343@nixpkgs.nixlore.dev>
+In-Reply-To: <425843.rc2213709486@nixpkgs.nixlore.dev>
+References: <425843@nixpkgs.nixlore.dev> <425843.rc2213709486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2213807442
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425843#discussion_r2213808343
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -10,42 +10,34 @@ For new packages please briefly describe the package or provide a link to its ho
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -44,62 +44,53 @@
 > [...]
-> -[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-> +- Tested:
-> +  - [ ] [NixOS tests] in [nixos/tests].
-> +  - [ ] [Package tests] at `passthru.tests`.
-> +  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-> +- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-> +- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-> +- [Nixpkgs Release Notes]
+> -    ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+> -      "tegra" # Nvidia Tegra SoCs
+> -      "v3d" # Broadcom VC5 (Raspberry Pi 4)
+> -    ]
+> -    ++ lib.optionals stdenv.hostPlatform.isx86 [
+> -      "crocus" # Intel legacy, x86 only
+> -      "i915" # Intel extra legacy, x86 only
+> -    ],
 
-Splitting into sections would go into the territory of #425516, which I specifically don't intend to do here.
+Done.
