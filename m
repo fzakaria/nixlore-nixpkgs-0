@@ -1,27 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.click: 8.1.8 -> 8.2.1
-Date: Thu, 17 Jul 2025 11:59:41 +0000
-Message-ID: <425929.rc2213147836@nixpkgs.nixlore.dev>
-In-Reply-To: <425929.rc2211782403@nixpkgs.nixlore.dev>
-References: <425929@nixpkgs.nixlore.dev> <425929.rc2211782403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vscode: init
+Date: Thu, 17 Jul 2025 12:06:42 +0000
+Message-ID: <425996.rc2213160630@nixpkgs.nixlore.dev>
+In-Reply-To: <425996.patch.93e74db1da84@nixpkgs.nixlore.dev>
+References: <425996@nixpkgs.nixlore.dev> <425996.patch.93e74db1da84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425929#discussion_r2213147836
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425996#discussion_r2213160630
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
-> @@ -17,26 +17,60 @@
+> diff --git a/nixos/modules/programs/vscode.nix b/nixos/modules/programs/vscode.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    less
-> +  ];
->  
->    disabledTests = [
->      # test fails with filename normalization on zfs
->      "test_file_surrogates"
+> +      '';
+> +    };
+> +
+> +    package = lib.mkPackageOption pkgs "vscode" { };
+> +
+> +    extensions = lib.mkOption {
+> +      type = lib.types.listOf lib.types.package;
+> +      default = { };
 
-But it can't be changed once a pool is set up, so we should be forgiving here.
+if its a list the default shouldn't be an attrset :p
+```suggestion
+      default = [ ];
+```
