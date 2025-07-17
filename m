@@ -1,13 +1,13 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
-Date: Thu, 17 Jul 2025 20:07:08 +0000
-Message-ID: <425607.rc2214194956@nixpkgs.nixlore.dev>
-In-Reply-To: <425607.rc2213967424@nixpkgs.nixlore.dev>
-References: <425607@nixpkgs.nixlore.dev> <425607.rc2213967424@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 20:09:08 +0000
+Message-ID: <425607.rc2214197884@nixpkgs.nixlore.dev>
+In-Reply-To: <425607.rc2213772874@nixpkgs.nixlore.dev>
+References: <425607@nixpkgs.nixlore.dev> <425607.rc2213772874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#discussion_r2214194956
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#discussion_r2214197884
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
 > @@ -0,0 +1,60 @@
 > [...]
-> +  };
-> +  source = sources.${stdenv.hostPlatform.system} or (throw "Unsupported platform for Kiro");
-> +in
-> +(callPackage vscode-generic {
-> +  inherit useVSCodeRipgrep;
-> +  commandLineArgs = extraCommandLineArgs;
+> +  sourceRoot = "Kiro";
+> +  patchVSCodePath = true;
 > +
-> +  version = "0.1.0";
+> +  tests = { };
+> +  updateScript = null;
+> +
+> +  meta = {
+> +    description = "The AI IDE for prototype to production built on VSCode";
 
-Yea, that sounds like a pain and a half. Good luck.
+IDE for Agentic AI workflows based on VS Code
