@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gallery-dl: 1.29.7 -> 1.30.0
-Date: Thu, 17 Jul 2025 23:40:30 +0000
-Message-ID: <426240.patch.991ac9a4c203@nixpkgs.nixlore.dev>
-In-Reply-To: <426240@nixpkgs.nixlore.dev>
-References: <426240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upbound-main: 0.39.0-115.gbdd4b5af -> 0.39.0-271.g57336119
+Date: Thu, 17 Jul 2025 23:46:17 +0000
+Message-ID: <426153.c3085870008@nixpkgs.nixlore.dev>
+In-Reply-To: <426153@nixpkgs.nixlore.dev>
+References: <426153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426240/commits/991ac9a4c2034d5f074cd7dea761c981518b7778
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426153#issuecomment-3085870008
+X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gallery-dl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ga/gallery-dl/package.nix b/pkgs/by-name/ga/gallery-dl/package.nix
-index acc5f57b012f..a960d5a9ce18 100644
---- a/pkgs/by-name/ga/gallery-dl/package.nix
-+++ b/pkgs/by-name/ga/gallery-dl/package.nix
-@@ -8,7 +8,7 @@
- 
- let
-   pname = "gallery-dl";
--  version = "1.29.7";
-+  version = "1.30.0";
- in
- python3Packages.buildPythonApplication {
-   inherit pname version;
-@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication {
-     owner = "mikf";
-     repo = "gallery-dl";
-     tag = "v${version}";
--    hash = "sha256-OngtJ6E7Gvr+/5Vjv1vepPVVksNDRlXZkU9yMYRvh2k=";
-+    hash = "sha256-puxkxrAkYu8oBmMltr1IfjNIAuoOu7yv6UZo6VqC6L8=";
-   };
- 
-   build-system = [ python3Packages.setuptools ];
+@NixOS/nixpkgs-merge-bot merge
