@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonraker: 0.9.3-unstable-2025-07-08 -> 0.9.3-unstable-2025-07-16
-Date: Thu, 17 Jul 2025 21:51:37 +0000
-Message-ID: <426216.patch.9eb6b2aebc4f@nixpkgs.nixlore.dev>
-In-Reply-To: <426216@nixpkgs.nixlore.dev>
-References: <426216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] k3s_1_31: 1.31.9+k3s1 -> 1.31.10+k3s1
+Date: Thu, 17 Jul 2025 21:52:16 +0000
+Message-ID: <426217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426216/commits/9eb6b2aebc4f517947c462bfe21565db67513a56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426217
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moonraker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #423976.
 
-diff --git a/pkgs/by-name/mo/moonraker/package.nix b/pkgs/by-name/mo/moonraker/package.nix
-index aa7388a913d9..4590494ac88b 100644
---- a/pkgs/by-name/mo/moonraker/package.nix
-+++ b/pkgs/by-name/mo/moonraker/package.nix
-@@ -35,13 +35,13 @@ let
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "moonraker";
--  version = "0.9.3-unstable-2025-07-08";
-+  version = "0.9.3-unstable-2025-07-16";
- 
-   src = fetchFromGitHub {
-     owner = "Arksine";
-     repo = "moonraker";
--    rev = "06cdffa169109f5ca1309903ad0ee7c2f7f62111";
--    sha256 = "sha256-zTwC96WdlUsHCi1a1Owaun207AzbvDTT5SvhLaZmTVM=";
-+    rev = "b1b515a1fb444be161b73776c5250e013e2550f8";
-+    sha256 = "sha256-YY+5LHYDh6ZuocUeDBux15wM8X1M8yp6C3LO2mlNVD8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426217
+base-commit: b3526eb730a768cc3b92e39f65334c955b327c83
