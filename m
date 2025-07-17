@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] myks: 4.11.0 -> 4.11.2
-Date: Thu, 17 Jul 2025 22:59:28 +0000
-Message-ID: <426231.patch.5e8df6fceef5@nixpkgs.nixlore.dev>
-In-Reply-To: <426231@nixpkgs.nixlore.dev>
-References: <426231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 11.0.3 -> 12.0.0
+Date: Thu, 17 Jul 2025 22:59:33 +0000
+Message-ID: <426131.c3085765869@nixpkgs.nixlore.dev>
+In-Reply-To: <426131@nixpkgs.nixlore.dev>
+References: <426131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426231/commits/5e8df6fceef5a6af06e9b5b84f69c55c5338fe46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426131#issuecomment-3085765869
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/myks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> @adamcstephens Should this be backported despite the breaking changes? 11.x.x still gets security updates until July 2026 per the release notes...
 
-diff --git a/pkgs/by-name/my/myks/package.nix b/pkgs/by-name/my/myks/package.nix
-index 7c8b727e5c9f..f7794e704c60 100644
---- a/pkgs/by-name/my/myks/package.nix
-+++ b/pkgs/by-name/my/myks/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "myks";
--  version = "4.11.0";
-+  version = "4.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "mykso";
-     repo = "myks";
-     tag = "v${version}";
--    hash = "sha256-NXb+7JEk5w1hq7ML6LQD1QXbnOqp+BJ9K+uqrwUsrDs=";
-+    hash = "sha256-T+ur6JSSC71mStc8/HxkGN4tMS4pEvoHBpsYkukYvRQ=";
-   };
- 
--  vendorHash = "sha256-iAihVBR63OcORNAW7szKPOMyc+X1X76u++j5HLHU35I=";
-+  vendorHash = "sha256-9dT3Y+d6JNSzVLxB8I0rsVLSPDH4ijeeehX9RWWo7hI=";
- 
-   subPackages = ".";
- 
+Yes, we have separate forgejo-lts (default in module) and forgejo packages for precisely this reason. We consider the non LTS acceptable for backport, even with breaking changes. Users who aren't comfortable with that should stay on LTS.
