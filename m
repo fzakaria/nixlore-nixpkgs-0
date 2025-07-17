@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1423 -> 3.0.1424
-Date: Thu, 17 Jul 2025 06:15:04 +0000
-Message-ID: <425928.merged.1752732904@nixpkgs.nixlore.dev>
-In-Reply-To: <425928@nixpkgs.nixlore.dev>
-References: <425928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.numpy: disable
+Date: Thu, 17 Jul 2025 06:18:05 +0000
+Message-ID: <425967.r3028053914@nixpkgs.nixlore.dev>
+In-Reply-To: <425967@nixpkgs.nixlore.dev>
+References: <425967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425928
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425967#pullrequestreview-3028053914
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a042ade77edbe70e3f3a15dce0bd4d7bc6c1016c.
+Approved.
+
+I personally prefer the commit message `python310Packages.numpy: disable`, but other then that LGTM.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
