@@ -1,51 +1,54 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caribou: fix build with gettext 0.25
-Date: Thu, 17 Jul 2025 07:58:52 +0000
-Message-ID: <426025.patch.5c0641265503@nixpkgs.nixlore.dev>
-In-Reply-To: <426025@nixpkgs.nixlore.dev>
-References: <426025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apko: 0.29.3 -> 0.29.7
+Date: Thu, 17 Jul 2025 08:01:47 +0000
+Message-ID: <426026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426025/commits/5c06412655034b7dcc4f1362b438c614dac5a8ce
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426026
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/caribou/gettext-0.25.patch | 12 ++++++++++++
- pkgs/by-name/ca/caribou/package.nix        |  2 ++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/by-name/ca/caribou/gettext-0.25.patch
+## Things done
 
-diff --git a/pkgs/by-name/ca/caribou/gettext-0.25.patch b/pkgs/by-name/ca/caribou/gettext-0.25.patch
-new file mode 100644
-index 000000000000..6c36e45f6b01
---- /dev/null
-+++ b/pkgs/by-name/ca/caribou/gettext-0.25.patch
-@@ -0,0 +1,12 @@
-+diff --git a/configure.ac b/configure.ac
-+index 52dea73..6b1a818 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -5,6 +5,8 @@ AC_INIT([caribou],
-+         [caribou])
-+
-+ AC_CONFIG_MACRO_DIR([m4])
-++AM_GNU_GETTEXT([external])
-++AM_GNU_GETTEXT_VERSION([0.25])
-+
-+ AM_PROG_LIBTOOL
-diff --git a/pkgs/by-name/ca/caribou/package.nix b/pkgs/by-name/ca/caribou/package.nix
-index 6f1092e0da7d..be87c6bf92fd 100644
---- a/pkgs/by-name/ca/caribou/package.nix
-+++ b/pkgs/by-name/ca/caribou/package.nix
-@@ -58,6 +58,8 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.gnome.org/GNOME/caribou/-/commit/d41c8e44b12222a290eaca16703406b113a630c6.patch";
-       hash = "sha256-yIsEqSflpAdQPAB6eNr6fctxzyACu7N1HVfMIdCQou0=";
-     })
-+    # Fix build with gettext 0.25
-+    ./gettext-0.25.patch
-   ];
- 
-   nativeBuildInputs = [
+Diff: https://github.com/chainguard-dev/apko/compare/refs/tags/v0.29.3...refs/tags/v0.29.7
+
+Changelog: https://github.com/chainguard-dev/apko/releases/tag/v0.29.7
+
+Patch go.mod go directive and chainguard.dev/sdk dependency forcing `1.24.5` to let us build with `1.24.1+`
+
+related: https://github.com/chainguard-dev/apko/issues/1454 https://github.com/chainguard-dev/sdk/issues/147
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - (Module updates) Added a release notes entry if the change is significant
+  - (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426026
+base-commit: 0f7ea5e75f46b5b13d5ec6d6978ff4d6d9210528
