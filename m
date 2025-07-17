@@ -1,13 +1,13 @@
-From: "Vuks69" <Vuks69@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
-Date: Thu, 17 Jul 2025 19:59:55 +0000
-Message-ID: <425607.rc2214184180@nixpkgs.nixlore.dev>
-In-Reply-To: <425607.rc2213970663@nixpkgs.nixlore.dev>
-References: <425607@nixpkgs.nixlore.dev> <425607.rc2213970663@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 19:59:57 +0000
+Message-ID: <425607.rc2214184240@nixpkgs.nixlore.dev>
+In-Reply-To: <425607.rc2213967424@nixpkgs.nixlore.dev>
+References: <425607@nixpkgs.nixlore.dev> <425607.rc2213967424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#discussion_r2214184180
-X-GitHub-Login: Vuks69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#discussion_r2214184240
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
 > @@ -0,0 +1,60 @@
 > [...]
+> +  };
+> +  source = sources.${stdenv.hostPlatform.system} or (throw "Unsupported platform for Kiro");
+> +in
+> +(callPackage vscode-generic {
+> +  inherit useVSCodeRipgrep;
+> +  commandLineArgs = extraCommandLineArgs;
 > +
-> +  meta = {
-> +    description = "The AI IDE for prototype to production built on VSCode";
-> +    homepage = "https://kiro.dev";
-> +    license = lib.licenses.unfree;
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    maintainers = with lib.maintainers; [ ];
-> +    platforms = [ "x86_64-linux" ];
+> +  version = "0.1.0";
 
-awesome, I managed to even find the link for windows .exe, though I'm not sure if the vscode-generic package handles that (and if it's worth the effort)
+Okay, are we sure that `0.1.0` is the currect version for this package then? Asking b/c 0.1.6 > 0.1.0
