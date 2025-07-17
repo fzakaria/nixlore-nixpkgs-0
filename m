@@ -1,10 +1,12 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lychee: re-enable some tests
-Date: Thu, 17 Jul 2025 15:02:18 +0000
-Message-ID: <426124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lychee: re-enable some tests
+Date: Thu, 17 Jul 2025 15:02:19 +0000
+Message-ID: <426124.patch.2bdeaaf1c407@nixpkgs.nixlore.dev>
+In-Reply-To: <426124@nixpkgs.nixlore.dev>
+References: <426124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426124/commits/2bdeaaf1c407e3742a736f733ea9c6a7c6ceb7d7
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 as discussed in https://github.com/NixOS/nixpkgs/pull/423986#discussion_r2213305197
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
+ pkgs/by-name/ly/lychee/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426124
-base-commit: 7e479454de61a65961af7999c0abe71a6ddb7f23
+diff --git a/pkgs/by-name/ly/lychee/package.nix b/pkgs/by-name/ly/lychee/package.nix
+index 38c0ac3e7f47..a2b54b4155a0 100644
+--- a/pkgs/by-name/ly/lychee/package.nix
++++ b/pkgs/by-name/ly/lychee/package.nix
+@@ -36,8 +36,7 @@ rustPlatform.buildRustPackage rec {
+   checkFlags = [
+     #  Network errors for all of these tests
+     # "error reading DNS system conf: No such file or directory (os error 2)" } }
+-    "--skip=archive::wayback::tests::wayback_suggestion"
+-    "--skip=archive::wayback::tests::wayback_suggestion_unknown_url"
++    "--skip=archive::wayback::tests::wayback_suggestion_real_unknown"
+     "--skip=archive::wayback::tests::wayback_api_no_breaking_changes"
+     "--skip=cli::test_dont_dump_data_uris_by_default"
+     "--skip=cli::test_dump_data_uris_in_verbose_mode"
