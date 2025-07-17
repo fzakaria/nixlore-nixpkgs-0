@@ -1,27 +1,19 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
-Date: Thu, 17 Jul 2025 20:03:42 +0000
-Message-ID: <425607.rc2214189994@nixpkgs.nixlore.dev>
-In-Reply-To: <425607.rc2213968758@nixpkgs.nixlore.dev>
-References: <425607@nixpkgs.nixlore.dev> <425607.rc2213968758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gerbonara: 1.4.0 -> 1.5.0
+Date: Thu, 17 Jul 2025 20:04:06 +0000
+Message-ID: <425770.r3030860778@nixpkgs.nixlore.dev>
+In-Reply-To: <425770@nixpkgs.nixlore.dev>
+References: <425770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#discussion_r2214189994
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425770#pullrequestreview-3030860778
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  fetchurl,
-> +  extraCommandLineArgs ? "",
-> +  useVSCodeRipgrep ? stdenv.hostPlatform.isDarwin,
-> +}:
-> +
-> +let
-> +  build = "202507140012";
-> +  sources = {
+Approved.
 
-Maybe a function that takes in the system double as a parameter would be better then.
+Gerbolyze tests pass, should be good to go.
+
+Reviewed-by: Wulfsta <Wulfsta@users.noreply.github.com>
