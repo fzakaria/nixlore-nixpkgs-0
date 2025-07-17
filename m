@@ -1,17 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
-Date: Thu, 17 Jul 2025 16:38:17 +0000
-Message-ID: <425831.rc2213819241@nixpkgs.nixlore.dev>
-In-Reply-To: <425831.rc2213294001@nixpkgs.nixlore.dev>
-References: <425831@nixpkgs.nixlore.dev> <425831.rc2213294001@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 16:38:39 +0000
+Message-ID: <425831.rc2213820522@nixpkgs.nixlore.dev>
+In-Reply-To: <425831.rc2213787673@nixpkgs.nixlore.dev>
+References: <425831@nixpkgs.nixlore.dev> <425831.rc2213787673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2213819241
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2213820522
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/created.yml b/.github/workflows/created.yml
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -10,42 +10,34 @@ For new packages please briefly describe the package or provide a link to its ho
+> [...]
+> +- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+> +- [Nixpkgs Release Notes]
+> +  - [ ] Package update: when the change is major or breaking.
+> +- [NixOS Release Notes]
+> +  - [ ] Module addition: when adding a new NixOS module.
+> +  - [ ] Module update: when the change is significant.
+> +- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+> +
 
-It's mostly useless for bumps but great for `init at` PRs. A large chunk of the stale PRs are package and nixos module additions. The :+1:'s help determine whether the package/module should be in nixpkgs or not. The ghostty example is an outlier, i usually only start looking at `init at` PRs if it has 3+ approvals or 3-5+ upvotes.
+> ``
+
+I tried it - but I don't think it actually helps. After this PR this list is really short already and very well readable - also the list of URLs at the bottom is easily identified as such. Plus, I don't want to limit the position of these links for when this section is split - it could be argued that the links should then become footnotes *in their respective section*, in which case this comment won't work anymore.
