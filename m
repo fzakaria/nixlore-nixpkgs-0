@@ -1,60 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "thomas-zahner" <thomas-zahner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_python3Packages.willow_1.9.0_=E2=86=92_1.11.0?=
-Date: Thu, 17 Jul 2025 15:13:24 +0000
-Message-ID: <426126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lychee: re-enable some tests
+Date: Thu, 17 Jul 2025 15:14:17 +0000
+Message-ID: <426124.c3084462090@nixpkgs.nixlore.dev>
+In-Reply-To: <426124@nixpkgs.nixlore.dev>
+References: <426124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426126
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426124#issuecomment-3084462090
+X-GitHub-Login: thomas-zahner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.11)
-
-### Package name
-
-python3Packages.willow
-
-### Upstream version
-
-1.11.0
-
-### Nixpkgs version
-
-1.9.0
-
-### Changelog
-
-https://willow.wagtail.org/latest/changelog.html
-
-### Additional context
-
-required for #424448, verified to fix issues in 1.10.0
-
-### Notify maintainers
-
-@desiderius
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/426126
+Thanks :+1:  @katexochen
