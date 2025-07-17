@@ -1,21 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv: assert that `env` is an attrset
-Date: Thu, 17 Jul 2025 22:12:31 +0000
-Message-ID: <426211.c3085676392@nixpkgs.nixlore.dev>
-In-Reply-To: <426211@nixpkgs.nixlore.dev>
-References: <426211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 11.0.3 -> 12.0.0
+Date: Thu, 17 Jul 2025 22:13:39 +0000
+Message-ID: <426131.c3085678419@nixpkgs.nixlore.dev>
+In-Reply-To: <426131@nixpkgs.nixlore.dev>
+References: <426131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426211#issuecomment-3085676392
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426131#issuecomment-3085678419
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I do think that making env throw when not an attrset makes sense, but didn't think that I had enough knowledge to make that decision, so opened this PR instead.
-
-I think I'm gutsy enough to merge that PR now.
-
-> There was a bug in one of llama.cpp's nix files
-
-Yeah -- I think either I or @SomeoneSerge wrote that bug 😳 Thanks for the real-life example. I do have commit rights over there and I have let the derivation rot somewhat so please tag me on the PR to fix.
+@adamcstephens Should this be backported despite the breaking changes? 11.x.x still gets security updates until July 2026 per the release notes...
