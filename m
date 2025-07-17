@@ -1,49 +1,33 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fixDarwinDylibNames: use callPackage; use targetPackages.stdenv.cc for targetPrefix
-Date: Thu, 17 Jul 2025 05:09:36 +0000
-Message-ID: <425994.patch.ec28f43a92c2@nixpkgs.nixlore.dev>
-In-Reply-To: <425994@nixpkgs.nixlore.dev>
-References: <425994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mopidy-listenbrainz: init 0.3.0
+Date: Thu, 17 Jul 2025 05:13:54 +0000
+Message-ID: <425939.c3082547220@nixpkgs.nixlore.dev>
+In-Reply-To: <425939@nixpkgs.nixlore.dev>
+References: <425939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425994/commits/ec28f43a92c2004cd4e7417a52de495096809811
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425939#issuecomment-3082547220
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was the only place in the codebase which used `darwin.binutils.targetPrefix`.
-Others use `stdenv.cc.targetPrefix`; on static builds, that produces an empty `targetPrefix` where previously it was including the platform name.
-Still others use this one (`targetPackages.stdenv.cc.targetPrefix`) and that produces no rebuilds.
----
- pkgs/top-level/all-packages.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+> I'm pretty sure I need to put my 7 commits in one commit but I have no idea how to do that
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4eeae5c1dece..90aec23b0d9e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -892,11 +892,18 @@ with pkgs;
-     name = "set-java-classpath-hook";
-   } ../build-support/setup-hooks/set-java-classpath.sh;
- 
--  fixDarwinDylibNames = makeSetupHook {
--    name = "fix-darwin-dylib-names-hook";
--    substitutions = { inherit (darwin.binutils) targetPrefix; };
--    meta.platforms = lib.platforms.darwin;
--  } ../build-support/setup-hooks/fix-darwin-dylib-names.sh;
-+  fixDarwinDylibNames = callPackage (
-+    {
-+      lib,
-+      targetPackages,
-+      makeSetupHook,
-+    }:
-+    makeSetupHook {
-+      name = "fix-darwin-dylib-names-hook";
-+      substitutions = { inherit (targetPackages.stdenv.cc) targetPrefix; };
-+      meta.platforms = lib.platforms.darwin;
-+    } ../build-support/setup-hooks/fix-darwin-dylib-names.sh
-+  ) { };
- 
-   writeDarwinBundle = callPackage ../build-support/make-darwin-bundle/write-darwin-bundle.nix { };
- 
+```sh
+$ git branch master
+# or `git switch master`
+# also don't use master for your personal commits,
+#   create a branch instead
+$ git rebase -i HEAD~7
+# means "interactively rebase 7 latest commits"
+# and, when your editor opens, change `pick` to `fixup`
+#   everywhere but the first one (they are listed
+#   in the order opposite of that in `git log`)
+```
+
+And also maintainer addition should be a separate commit (within this PR, not a new PR!), preceding the new content (see the linked docs at the end of the checklist).
+
+Ah, and also don't merge branches inside a PR, they must remain linear. Rebase instead (and that's why you need a separate branch for your edits).
+
+And rename the PR and the resulting commits according to the conventions (in the same docs).
