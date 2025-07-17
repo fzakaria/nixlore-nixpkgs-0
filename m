@@ -1,113 +1,48 @@
-From: "Libadoxon" <Libadoxon@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: chatterino7
-Date: Thu, 17 Jul 2025 17:25:44 +0000
-Message-ID: <426154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Kernel updates for 2025-07-17
+Date: Thu, 17 Jul 2025 17:26:19 +0000
+Message-ID: <426155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426154
-X-GitHub-Login: Libadoxon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426155
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.15.7
 
-- Unstable (25.11)
+## Things done
 
-### Steps to reproduce
-
-using latest unstable
-nix build nixpkgs#chatterino7
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/302521326
-
-### Relevant log output
-
-```console
-CMake Error in CMakeLists.txt:
-  Imported target "avif" includes non-existent path
-
-    "/nix/store/haaq8xdpnm7sir968pfsfdzq9qxhhy1d-libavif-1.3.0/include"
-
-  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
-
-  * The path was deleted, renamed, or moved to another location.
-
-  * An install or uninstall procedure did not complete successfully.
-
-  * The installation package was faulty and references files it does not
-  provide.
-
-
-
-CMake Error in CMakeLists.txt:
-  Imported target "avif" includes non-existent path
-
-    "/nix/store/haaq8xdpnm7sir968pfsfdzq9qxhhy1d-libavif-1.3.0/include"
-
-  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
-
-  * The path was deleted, renamed, or moved to another location.
-
-  * An install or uninstall procedure did not complete successfully.
-
-  * The installation package was faulty and references files it does not
-  provide.
-
-
-
--- Generating done (0.2s)
-CMake Warning:
-  Manually-specified variables were not used by the project:
-
-    BUILD_TESTING
-    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
-    CMAKE_POLICY_DEFAULT_CMP0025
-
-
-CMake Generate step failed.  Build files cannot be regenerated correctly.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.15.3-cachyos, NixOS, 25.11 (Xantusia), 25.11.20250624.4b1164c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/gi1bdb5fzaqn0qhhhqwr3v46p6zndvsh-source`
-
-### Notify maintainers
-
-@nycodeghg @0Supa
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/426154
+GitHub: https://github.com/NixOS/nixpkgs/pull/426155
+base-commit: 5f80e84354c082848fdd6face80de409321ebd00
