@@ -1,43 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 2.75.0 -> 2.75.1
-Date: Thu, 17 Jul 2025 05:34:56 +0000
-Message-ID: <426000.patch.84bb6b6ed5fe@nixpkgs.nixlore.dev>
-In-Reply-To: <426000@nixpkgs.nixlore.dev>
-References: <426000@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gcc15 on aarch64-darwin
+Date: Thu, 17 Jul 2025 05:37:01 +0000
+Message-ID: <425992.c3082610861@nixpkgs.nixlore.dev>
+In-Reply-To: <425992@nixpkgs.nixlore.dev>
+References: <425992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426000/commits/84bb6b6ed5feb9e1bc2efb9584f006be4441e6c5
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425992#issuecomment-3082610861
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/cli/cli/releases/tag/v2.75.1
----
- pkgs/by-name/gh/gh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://hydra.nixos.org/job/nixpkgs/nixpkgs-25.05-darwin/gcc15.aarch64-darwin
 
-diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
-index 50d93d9514ad..cbfb245ffd40 100644
---- a/pkgs/by-name/gh/gh/package.nix
-+++ b/pkgs/by-name/gh/gh/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "2.75.0";
-+  version = "2.75.1";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     tag = "v${version}";
--    hash = "sha256-nxGCNwSC/vDETSRhwE4AY/wVysCFPPk9Y915gBLkjM8=";
-+    hash = "sha256-NZcU7ai/Tvg8j65w7qA5FY21R8M8az9tjDTu8YBhV4w=";
-   };
- 
--  vendorHash = "sha256-HbcMoQsvYf1ffQPpe7KQVF2vXv5eNiYFuknKPYIgn2U=";
-+  vendorHash = "sha256-go5hB6vjZZrTa3PMHWpv+J0yNewijXkRD8iGL6O2GgM=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+It also fails on nixpkgs master, but with a different log:
+https://hydra.nixos.org/job/nixpkgs/trunk/gcc15.aarch64-darwin
+
+x86_64-darwin seems fine on both branches.
