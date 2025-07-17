@@ -1,52 +1,37 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/installation-cd-base: fix installer expecting LUKS devices
-Date: Thu, 17 Jul 2025 06:05:13 +0000
-Message-ID: <426005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/installation-cd-base: fix installer expecting LUKS devices
+Date: Thu, 17 Jul 2025 06:05:14 +0000
+Message-ID: <426005.patch.3aed2ac768c7@nixpkgs.nixlore.dev>
+In-Reply-To: <426005@nixpkgs.nixlore.dev>
+References: <426005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426005/commits/3aed2ac768c72c0041b8b0b006a6e4c1554d0416
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we create an installer based on a configuration that uses LUKS and we try to boot it on an unformatted machine, it will fail waiting for the LUKS device to appear.
+If we create an installer based on a configuration that uses LUKS and we try to
+boot it on an unformatted machine, it will fail waiting for the LUKS device to
+appear.
 
 We override `boot.initrd.luks.devices` like the `qemu-vm` module to solve this issue:
 
 https://github.com/NixOS/nixpkgs/blob/f23e0d855a4f6f055724f539a57dd95f57147778/nixos/modules/virtualisation/qemu-vm.nix#L1407-L1408
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/modules/installer/cd-dvd/installation-cd-base.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426005
-base-commit: 558243f9250d98ab34959cff321fa3bfd58ca6dd
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+index d620e5e30fdf..48aabadb16a8 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-base.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+@@ -34,6 +34,7 @@
+   # system layout on a fresh machine, before it has been formatted.
+   swapDevices = lib.mkImageMediaOverride [ ];
+   fileSystems = lib.mkImageMediaOverride config.lib.isoFileSystems;
++  boot.initrd.luks.devices = lib.mkImageMediaOverride { };
+ 
+   boot.postBootCommands = ''
+     for o in $(</proc/cmdline); do
