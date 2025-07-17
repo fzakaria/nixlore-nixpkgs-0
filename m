@@ -1,16 +1,49 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.aider-chat
-Date: Thu, 17 Jul 2025 00:14:15 +0000
-Message-ID: <425560.c3081897134@nixpkgs.nixlore.dev>
-In-Reply-To: <425560@nixpkgs.nixlore.dev>
-References: <425560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squawk: 2.15.0 -> 2.21.0
+Date: Thu, 17 Jul 2025 00:19:35 +0000
+Message-ID: <425768.c3081918828@nixpkgs.nixlore.dev>
+In-Reply-To: <425768@nixpkgs.nixlore.dev>
+References: <425768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425560#issuecomment-3081897134
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425768#issuecomment-3081918828
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The snipped in this thread points to two https connection failures too right ?
-I do agree that the failures including tree sitter output do seem to point like a version incompatibility issue.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 425768 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16332901320
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- squawk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- squawk
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- squawk
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- squawk
