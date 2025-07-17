@@ -1,48 +1,19 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "szkiba" <szkiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-07-14 -> 0-unstable-2025-07-16
-Date: Thu, 17 Jul 2025 09:51:51 +0000
-Message-ID: <426050.c3083406644@nixpkgs.nixlore.dev>
-In-Reply-To: <426050@nixpkgs.nixlore.dev>
-References: <426050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xk6: 1.0.1 -> 1.1.1
+Date: Thu, 17 Jul 2025 09:52:01 +0000
+Message-ID: <426003.r3028800993@nixpkgs.nixlore.dev>
+In-Reply-To: <426003@nixpkgs.nixlore.dev>
+References: <426003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426050#issuecomment-3083406644
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426003#pullrequestreview-3028800993
+X-GitHub-Login: szkiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 426050`
-Commit: `30f54df56cd4521753c8c10edb423b0714fdc574`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- models-dev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- models-dev
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- models-dev
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- models-dev
+Reviewed-by: szkiba <szkiba@users.noreply.github.com>
