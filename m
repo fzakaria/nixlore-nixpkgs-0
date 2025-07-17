@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typescript-go: 0-unstable-2025-07-08 -> 0-unstable-2025-07-17
-Date: Thu, 17 Jul 2025 23:03:34 +0000
-Message-ID: <426232.patch.affce0bfd044@nixpkgs.nixlore.dev>
-In-Reply-To: <426232@nixpkgs.nixlore.dev>
-References: <426232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] brave: 1.80.120 -> 1.80.122
+Date: Thu, 17 Jul 2025 23:06:23 +0000
+Message-ID: <426233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426232/commits/affce0bfd044c044e9af3b07302d80d4b611d91f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426233
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typescript-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #425841.
 
-diff --git a/pkgs/by-name/ty/typescript-go/package.nix b/pkgs/by-name/ty/typescript-go/package.nix
-index 334caa0e95e8..619806cc2a6f 100644
---- a/pkgs/by-name/ty/typescript-go/package.nix
-+++ b/pkgs/by-name/ty/typescript-go/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule {
-   pname = "typescript-go";
--  version = "0-unstable-2025-07-08";
-+  version = "0-unstable-2025-07-17";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "typescript-go";
--    rev = "bc8d29cb2f6248c9f6fbbc9a7625634c070b8f67";
--    hash = "sha256-XpqQxL2aC0xfRVrPAj7gERIHI1Po3d5DGOrY9raNB14=";
-+    rev = "4fd6eb1694aeac7a1ea4d6754c9d888501911cd8";
-+    hash = "sha256-l4MH6wLDqTP+z8dVxDjyzDlX7KTZSDOptp/EVqxXUxc=";
-     fetchSubmodules = false;
-   };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426233
+base-commit: 6fb7778f0f183af58648cceb9527152f25950993
