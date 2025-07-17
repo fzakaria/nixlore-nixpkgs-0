@@ -1,15 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.aider-chat
-Date: Thu, 17 Jul 2025 00:55:09 +0000
-Message-ID: <425560.reopened.1752713709@nixpkgs.nixlore.dev>
-In-Reply-To: <425560@nixpkgs.nixlore.dev>
-References: <425560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-xdist: use fetchFromGitHub
+Date: Thu, 17 Jul 2025 00:56:30 +0000
+Message-ID: <425674.r3027372167@nixpkgs.nixlore.dev>
+In-Reply-To: <425674@nixpkgs.nixlore.dev>
+References: <425674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425560
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425674#pullrequestreview-3027372167
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+This is 40k rebuilds on Linux, and 28k on Darwin. Shouldn't this target staging?
