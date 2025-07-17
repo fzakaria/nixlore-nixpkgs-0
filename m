@@ -1,38 +1,25 @@
-From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] cjdns-tools: remove usage of with lib
-Date: Thu, 17 Jul 2025 18:13:58 +0000
-Message-ID: <426168.patch.72626fff03ab@nixpkgs.nixlore.dev>
-In-Reply-To: <426168@nixpkgs.nixlore.dev>
-References: <426168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleuthkit: 4.12.1 -> 4.14.0
+Date: Thu, 17 Jul 2025 18:14:52 +0000
+Message-ID: <426123.rc2213989023@nixpkgs.nixlore.dev>
+In-Reply-To: <426123.patch.0bb0b203b874@nixpkgs.nixlore.dev>
+References: <426123@nixpkgs.nixlore.dev> <426123.patch.0bb0b203b874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426168/commits/72626fff03ab539951e0f0855acac2cad232c477
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426123#discussion_r2213989023
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cj/cjdns-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sl/sleuthkit/package.nix b/pkgs/by-name/sl/sleuthkit/package.nix
+> @@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>      outputHashMode = "recursive";
+>      outputHashAlgo = "sha256";
+> -    outputHash = "sha256-mc/KQrwn3xpPI0ngOLcpoQDaJJm/rM8XgaX//5PiRZk=";
+> +    outputHash = "sha256-mC/KQrwn3xpPI0ngOLcpoQDaJJm/rM8XgaX//5PiRZk=";
 
-diff --git a/pkgs/by-name/cj/cjdns-tools/package.nix b/pkgs/by-name/cj/cjdns-tools/package.nix
-index 90ab4d61ae82..43c2fb28cafb 100644
---- a/pkgs/by-name/cj/cjdns-tools/package.nix
-+++ b/pkgs/by-name/cj/cjdns-tools/package.nix
-@@ -37,12 +37,12 @@ stdenv.mkDerivation {
-     cp -r node_modules $out/node_modules
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/cjdelisle/cjdns";
-     description = "Tools for cjdns managment";
--    license = licenses.gpl3Plus;
-+    license = lib.licenses.gpl3Plus;
-     maintainers = [ ];
--    platforms = platforms.linux ++ platforms.darwin;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     mainProgram = "cjdns-tools";
-   };
- }
+```suggestion
+    outputHash = "sha256-HfO8yWlL16NuXQ+NWIHwii69Vfb1vvSmNC3+6p0ALdg=";
+```
