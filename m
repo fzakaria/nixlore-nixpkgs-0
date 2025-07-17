@@ -1,48 +1,94 @@
-From: "loicreynier" <loicreynier@users.noreply.github.com>
+From: =?utf-8?q?Lo=C3=AFc_Reynier?= <loic@loicreynier.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dmsuite: init at 0.3.0
-Date: Thu, 17 Jul 2025 19:05:23 +0000
-Message-ID: <426180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dmsuite: init at 0.3.0
+Date: Thu, 17 Jul 2025 19:05:24 +0000
+Message-ID: <426180.patch.126b37d7a379@nixpkgs.nixlore.dev>
+In-Reply-To: <426180@nixpkgs.nixlore.dev>
+References: <426180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426180/commits/126b37d7a3793ba77461fdb2d19933a074a46510
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `dmsuite`, a Python scientific library (spectral collocation differentiation matrices) depending on NumPy and SciPy.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
+ .../python-modules/dmsuite/default.nix        | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dmsuite/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426180
-base-commit: 59f73fa14403c5ff6cf1e1a752675e8a5546a4e0
+diff --git a/pkgs/development/python-modules/dmsuite/default.nix b/pkgs/development/python-modules/dmsuite/default.nix
+new file mode 100644
+index 000000000000..3c7cf92a9bee
+--- /dev/null
++++ b/pkgs/development/python-modules/dmsuite/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchPypi,
++  numpy,
++  pythonOlder,
++  pytestCheckHook,
++  setuptools,
++  setuptools-scm,
++  scipy,
++}:
++
++buildPythonPackage rec {
++  pname = "dmsuite";
++  version = "0.3.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-IqLsHkGNgPz2yZm0QMyMMo6Mr2RsU2DPGxYpoNwC3fs=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    numpy
++    scipy
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # Slight precision error probably due to different BLAS backend on Darwin
++  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
++    "test_cheb_scaled"
++  ];
++
++  pythonImportsCheck = [ "dmsuite" ];
++
++  meta = {
++    description = "Scientific library providing a collection of spectral collocation differentiation matrices";
++    homepage = "https://github.com/labrosse/dmsuite";
++    changelog = "https://github.com/labrosse/dmsuite/releases/tag/v${version}";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ loicreynier ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d231cd21957d..329b0a37a9c1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4152,6 +4152,8 @@ self: super: with self; {
+ 
+   dmgbuild = callPackage ../development/python-modules/dmgbuild { };
+ 
++  dmsuite = callPackage ../development/python-modules/dmsuite { };
++
+   dmt-core = callPackage ../development/python-modules/dmt-core { };
+ 
+   dnachisel = callPackage ../development/python-modules/dnachisel { };
