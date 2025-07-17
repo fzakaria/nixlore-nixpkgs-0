@@ -1,40 +1,52 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hollywood: move definition out of top-level
-Date: Thu, 17 Jul 2025 22:00:16 +0000
-Message-ID: <426218.patch.30919bd4e0f2@nixpkgs.nixlore.dev>
-In-Reply-To: <426218@nixpkgs.nixlore.dev>
-References: <426218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fenics-dolfinx: disable test test_cube_distance
+Date: Thu, 17 Jul 2025 22:00:17 +0000
+Message-ID: <426219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426218/commits/30919bd4e0f273657b8d223086491382648799f6
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426219
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/hollywood/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fix build/tests
 
-diff --git a/pkgs/by-name/ho/hollywood/package.nix b/pkgs/by-name/ho/hollywood/package.nix
-index 3761121dabd3..c45f76163b3a 100644
---- a/pkgs/by-name/ho/hollywood/package.nix
-+++ b/pkgs/by-name/ho/hollywood/package.nix
-@@ -8,7 +8,7 @@
-   atop,
-   bmon,
-   cmatrix,
--  pygments,
-+  python3Packages,
-   moreutils,
-   util-linux,
-   jp2a,
-@@ -57,7 +57,7 @@ stdenv.mkDerivation {
-         atop
-         bmon
-         cmatrix
--        pygments
-+        python3Packages.pygments
-         moreutils
-         util-linux
-         man
+fail log: https://hydra.nixos.org/build/302686235/nixlog/2
+related issue: https://github.com/FEniCS/dolfinx/issues/1104
+related pr (can not patch on tag 0.9.0.post1): https://github.com/FEniCS/dolfinx/pull/3770
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426219
+base-commit: 969257e149e2bb22bd04f775161ac333d9270455
