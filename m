@@ -1,40 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-storage-file-share: 12.21.0 -> 12.22.0
-Date: Thu, 17 Jul 2025 19:37:22 +0000
-Message-ID: <426190.patch.593c9ec5909a@nixpkgs.nixlore.dev>
-In-Reply-To: <426190@nixpkgs.nixlore.dev>
-References: <426190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgmq: 1.5.1 -> 1.6.1
+Date: Thu, 17 Jul 2025 19:45:04 +0000
+Message-ID: <426170.c3085270143@nixpkgs.nixlore.dev>
+In-Reply-To: <426170@nixpkgs.nixlore.dev>
+References: <426170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426190/commits/593c9ec5909a6d668b3f74fed4ad174bc93dc46f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426170#issuecomment-3085270143
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-storage-file-share/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/azure-storage-file-share/default.nix b/pkgs/development/python-modules/azure-storage-file-share/default.nix
-index 2fa9f218cced..0c9b0fc40afe 100644
---- a/pkgs/development/python-modules/azure-storage-file-share/default.nix
-+++ b/pkgs/development/python-modules/azure-storage-file-share/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-storage-file-share";
--  version = "12.21.0";
-+  version = "12.22.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "azure_storage_file_share";
-     inherit version;
--    hash = "sha256-20K/a0OzwMJ8kVIgKVUnffwmpZ9/rSbAWEMaaumVgM4=";
-+    hash = "sha256-5YPI4IbufW7FDMI9r0KDnBjc4Rs2s9E2TBNxTAi1NFI=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426170`
+Commit: `d046d74dbd1c80fad31f81f9716022eb79ff25c8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pgmq
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pgmq
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pgmq
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pgmq
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
