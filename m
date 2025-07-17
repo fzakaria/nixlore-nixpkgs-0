@@ -1,48 +1,53 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "Patrizio Bekerle" <patrizio@bekerle.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qownnotes: 25.6.5 -> 25.7.7
-Date: Thu, 17 Jul 2025 13:00:55 +0000
-Message-ID: <426096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qownnotes: 25.6.5 -> 25.7.7
+Date: Thu, 17 Jul 2025 13:00:56 +0000
+Message-ID: <426096.patch.ad8aaecc3731@nixpkgs.nixlore.dev>
+In-Reply-To: <426096@nixpkgs.nixlore.dev>
+References: <426096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426096/commits/ad8aaecc3731f01d6cc2c0ccb5f5656014fc049e
 X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did the same update as in https://github.com/NixOS/nixpkgs/pull/426008, but with fixed tests, since OCR isn't picking up a text properly anymore.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Patrizio Bekerle <patrizio@bekerle.com>
 ---
+ nixos/tests/qownnotes.nix             | 4 +++-
+ pkgs/by-name/qo/qownnotes/package.nix | 4 ++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426096
-base-commit: c49b43c11a63a0a296a055e27a69503baa5d3191
+diff --git a/nixos/tests/qownnotes.nix b/nixos/tests/qownnotes.nix
+index 3c5de65e5cfc..aafdd080be70 100644
+--- a/nixos/tests/qownnotes.nix
++++ b/nixos/tests/qownnotes.nix
+@@ -54,7 +54,9 @@
+           machine.send_key("ret")
+           machine.wait_for_text("Nextcloud")
+           machine.send_key("ret")
+-          machine.wait_for_text("App metric")
++
++          # OCR can't detect "App metric" anymore, so we will wait for another text
++          machine.wait_for_text("Open network settings")
+           machine.send_key("ret")
+ 
+           # Doesn't work for non-root
+diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
+index 8f943ca004ec..1932047a1b0a 100644
+--- a/pkgs/by-name/qo/qownnotes/package.nix
++++ b/pkgs/by-name/qo/qownnotes/package.nix
+@@ -18,11 +18,11 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qownnotes";
+   appname = "QOwnNotes";
+-  version = "25.6.5";
++  version = "25.7.7";
+ 
+   src = fetchurl {
+     url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-P53v7Zcx6TtCRyFUTea9tpYTFx6DpXL5R60uH8qcbXk=";
++    hash = "sha256-9ldUIT3pQlkO2YhQ3cF9H6Soe8IU4AGEGNRWg0LA1MQ=";
+   };
+ 
+   nativeBuildInputs =
