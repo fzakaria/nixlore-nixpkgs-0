@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 1.0.53 -> 1.0.54
-Date: Thu, 17 Jul 2025 23:26:35 +0000
-Message-ID: <426227.merged.1752794795@nixpkgs.nixlore.dev>
-In-Reply-To: <426227@nixpkgs.nixlore.dev>
-References: <426227@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dvdauthor
+Date: Thu, 17 Jul 2025 23:27:23 +0000
+Message-ID: <426212.c3085823613@nixpkgs.nixlore.dev>
+In-Reply-To: <426212@nixpkgs.nixlore.dev>
+References: <426212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426227
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426212#issuecomment-3085823613
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca0afe8ff3b8bd812f4146eb7f4276246d768206.
+Closed by #425196, which hasn't reached nixos-unstable yet: https://nixpk.gs/pr-tracker.html?pr=425196
