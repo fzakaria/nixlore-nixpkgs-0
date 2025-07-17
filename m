@@ -1,29 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
-Date: Thu, 17 Jul 2025 16:38:39 +0000
-Message-ID: <425831.rc2213820522@nixpkgs.nixlore.dev>
-In-Reply-To: <425831.rc2213787673@nixpkgs.nixlore.dev>
-References: <425831@nixpkgs.nixlore.dev> <425831.rc2213787673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapidraw: init at 1.2.12
+Date: Thu, 17 Jul 2025 16:39:48 +0000
+Message-ID: <425819.rc2213823253@nixpkgs.nixlore.dev>
+In-Reply-To: <425819.rc2213446024@nixpkgs.nixlore.dev>
+References: <425819@nixpkgs.nixlore.dev> <425819.rc2213446024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2213820522
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819#discussion_r2213823253
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -10,42 +10,34 @@ For new packages please briefly describe the package or provide a link to its ho
+> diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+> @@ -0,0 +1,141 @@
 > [...]
-> +- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-> +- [Nixpkgs Release Notes]
-> +  - [ ] Package update: when the change is major or breaking.
-> +- [NixOS Release Notes]
-> +  - [ ] Module addition: when adding a new NixOS module.
-> +  - [ ] Module update: when the change is significant.
-> +- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+> +  doCheck = false;
+> +
+> +  # Post-installation steps to install icons and set up the environment
+> +  postInstall = ''
+> +    # Copy icons
+> +    mkdir -p $out/share/icons/hicolor/128x128/apps
+> +    cp $src/src-tauri/icons/128x128.png $out/share/icons/hicolor/128x128/apps/rapidraw.png
 > +
 
-> ``
-
-I tried it - but I don't think it actually helps. After this PR this list is really short already and very well readable - also the list of URLs at the bottom is easily identified as such. Plus, I don't want to limit the position of these links for when this section is split - it could be argued that the links should then become footnotes *in their respective section*, in which case this comment won't work anymore.
+hmm; I'll remove it in favor of simplicity
