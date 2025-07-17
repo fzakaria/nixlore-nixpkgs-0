@@ -1,31 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rapidraw: init at 1.2.12
-Date: Thu, 17 Jul 2025 19:27:22 +0000
-Message-ID: <425819.r3030760833@nixpkgs.nixlore.dev>
-In-Reply-To: <425819@nixpkgs.nixlore.dev>
-References: <425819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-freeze-filter: 0.3.4 -> 0.3.5
+Date: Thu, 17 Jul 2025 19:27:23 +0000
+Message-ID: <425791.r3030760886@nixpkgs.nixlore.dev>
+In-Reply-To: <425791@nixpkgs.nixlore.dev>
+References: <425791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819#pullrequestreview-3030760833
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425791#pullrequestreview-3030760886
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 425819`
-Commit: `73d8862ff3829cabd388da3f39197bcb4c903b8d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rapidraw
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
