@@ -1,17 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnsmasq: make dnsmasq --test actually test the config file
-Date: Thu, 17 Jul 2025 12:14:43 +0000
-Message-ID: <426004.r3029263665@nixpkgs.nixlore.dev>
-In-Reply-To: <426004@nixpkgs.nixlore.dev>
-References: <426004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 6.4.0 -> 7.0.0
+Date: Thu, 17 Jul 2025 12:22:04 +0000
+Message-ID: <426038.c3083862604@nixpkgs.nixlore.dev>
+In-Reply-To: <426038@nixpkgs.nixlore.dev>
+References: <426038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426004#pullrequestreview-3029263665
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426038#issuecomment-3083862604
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) when naming your commits as stated in the comment above this one.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426038 --package forgejo-runner.tests`
+Commit: `8db6dc57b4d654cdacb7c65fe2c8b616ae838bed`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- forgejo-runner.tests.sqlite3
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- forgejo-runner.tests.sqlite3
