@@ -1,45 +1,47 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ci/github-script/commits: ignore whitespace on diff
-Date: Thu, 17 Jul 2025 10:12:45 +0000
-Message-ID: <426053.patch.a11220895ff2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ci/github-script/commits: keep formatting for diffs of markdown blocks
+Date: Thu, 17 Jul 2025 10:12:46 +0000
+Message-ID: <426053.patch.e2ac5f530c66@nixpkgs.nixlore.dev>
 In-Reply-To: <426053@nixpkgs.nixlore.dev>
 References: <426053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426053/commits/a11220895ff21e0b49b053c2a5dd1b05219d4693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426053/commits/e2ac5f530c666eb9927a6d4b799363a4de2e713c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reduces noise that the cherry-pick reviews produce when formatting
-related conflicts had to be resolved. We only do this in the
-length-limited review comment, though. All changes, including
-whitespace, can still be double-checked in the job log if needed.
+Previously, when the diff contained a context line with ```, this would
+end the code block and entirely break the markdown rendering.
 
-(cherry picked from commit 40dcbb1483f527d919430386efb08401be8be55a)
+Now we use the html code blocks provided by `core.summary` and properly
+escape the content, so that it never escapes via html tags.
+
+(cherry picked from commit b19798c8b03cc378373aac1a9e01cfdbb5f12305)
 ---
- ci/github-script/commits.js | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ ci/github-script/commits.js | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/ci/github-script/commits.js b/ci/github-script/commits.js
-index f64299c49886..7a3290faba42 100644
+index 7a3290faba42..7ed5f94db003 100644
 --- a/ci/github-script/commits.js
 +++ b/ci/github-script/commits.js
-@@ -70,6 +70,7 @@ module.exports = async function ({ github, context, core }) {
-         __dirname,
-         'range-diff',
-         '--no-color',
-+        '--ignore-all-space',
-         '--no-notes',
-         // 100 means "any change will be reported"; 0 means "no change will be reported"
-         '--creation-factor=100',
-@@ -119,7 +120,7 @@ module.exports = async function ({ github, context, core }) {
+@@ -179,9 +179,14 @@ module.exports = async function ({ github, context, core }) {
+         }
  
-     const results = await Promise.all(commits.map(handle))
+         core.summary.addRaw('<details><summary>Show diff</summary>')
+-        core.summary.addRaw('\n\n```diff', true)
+-        core.summary.addRaw(truncated.join('\n'), true)
+-        core.summary.addRaw('```', true)
++        core.summary.addCodeBlock(
++          truncated
++            .join('\n')
++            .replace(/&/g, '&amp;')
++            .replace(/</g, '&lt;')
++            .replace(/>/g, '&gt;'),
++          'diff',
++        )
+         core.summary.addRaw('</details>')
+       }
  
--    // Log all results without truncation and with better highlighting to the job log.
-+    // Log all results without truncation, with better highlighting and all whitespace changes to the job log.
-     results.forEach(({ sha, commit, severity, message, colored_diff }) => {
-       core.startGroup(`Commit ${sha}`)
-       core.info(`Author: ${commit.author.name} ${commit.author.email}`)
