@@ -1,59 +1,30 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aider-chat: 0.85.1 -> 0.85.2, fix tree-sitter query
-Date: Thu, 17 Jul 2025 05:24:47 +0000
-Message-ID: <425990.c3082576469@nixpkgs.nixlore.dev>
-In-Reply-To: <425990@nixpkgs.nixlore.dev>
-References: <425990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcping-rs: init at 1.2.18
+Date: Thu, 17 Jul 2025 05:25:31 +0000
+Message-ID: <425909.rc2212297126@nixpkgs.nixlore.dev>
+In-Reply-To: <425909.patch.3d0a214d1e98@nixpkgs.nixlore.dev>
+References: <425909@nixpkgs.nixlore.dev> <425909.patch.3d0a214d1e98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425990#issuecomment-3082576469
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425909#discussion_r2212297126
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/tc/tcping-rs/package.nix b/pkgs/by-name/tc/tcping-rs/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "tcping-rs";
+> +  version = "1.2.18";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "lvillis";
+> +    repo = pname;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 425990`
-Commit: `d12371a516806be2b160a626e2c9f998e54b0e54`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
-
-  :white_check_mark: 8 packages built:
-
-- aider-chat
-- aider-chat-with-bedrock
-- aider-chat-with-bedrock.dist
-- aider-chat-with-browser
-- aider-chat-with-browser.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- aider-chat.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- aider-chat
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-bedrock
-- aider-chat-with-bedrock.dist
-- aider-chat-with-browser
-- aider-chat-with-browser.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
-- aider-chat.dist
+```suggestion
+    repo = "tcping-rs";
+```
+Don't rely on repo and program name matching: the source could be a monorepo, containing multiple programs, or its name doesn't fully represent the program (like [Catppuccin themes](https://github.com/orgs/catppuccin/repositories))
