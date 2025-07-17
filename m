@@ -1,13 +1,13 @@
-From: "Vuks69" <Vuks69@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
-Date: Thu, 17 Jul 2025 20:05:39 +0000
-Message-ID: <425607.rc2214192880@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 20:07:08 +0000
+Message-ID: <425607.rc2214194956@nixpkgs.nixlore.dev>
 In-Reply-To: <425607.rc2213967424@nixpkgs.nixlore.dev>
 References: <425607@nixpkgs.nixlore.dev> <425607.rc2213967424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#discussion_r2214192880
-X-GitHub-Login: Vuks69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#discussion_r2214194956
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  version = "0.1.0";
 
-For the specific package under x86_64-linux it is. For the other links for other architectures/systems, probably not. I'll have to figure out a way to find that version in the downloaded artifact files, or wait for/figure out an API for them, like what Cursor does.
+Yea, that sounds like a pain and a half. Good luck.
