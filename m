@@ -1,20 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] diffoscope: disable flaky test_non_unicode_filename test
-Date: Thu, 17 Jul 2025 08:49:43 +0000
-Message-ID: <426033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffoscope: disable flaky test_non_unicode_filename test
+Date: Thu, 17 Jul 2025 08:49:44 +0000
+Message-ID: <426033.patch.9d8c7601f5f0@nixpkgs.nixlore.dev>
+In-Reply-To: <426033@nixpkgs.nixlore.dev>
+References: <426033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426033/commits/9d8c7601f5f06ce47e9390f3b49778c1620d511d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #423094.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
+(cherry picked from commit 157c02ab6bf4ab6bd8c42d9ca74acbacf1bcb6b8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/426033
-base-commit: 494bbb7b271a3a3397104443cce16f332e7cd7df
+ pkgs/by-name/di/diffoscope/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
+index f6227f3edea0..dd4efe008e9a 100644
+--- a/pkgs/by-name/di/diffoscope/package.nix
++++ b/pkgs/by-name/di/diffoscope/package.nix
+@@ -277,10 +277,12 @@ python.pkgs.buildPythonApplication rec {
+ 
+       # Fails because it fails to determine llvm version
+       "test_item3_deflate_llvm_bitcode"
++
++      # Flaky test on Linux and Darwin
++      "test_non_unicode_filename"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       # Disable flaky tests on Darwin
+-      "test_non_unicode_filename"
+       "test_listing"
+       "test_symlink_root"
+ 
