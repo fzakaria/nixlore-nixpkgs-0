@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lychee: re-enable some tests
-Date: Thu, 17 Jul 2025 15:04:34 +0000
-Message-ID: <426124.c3084424832@nixpkgs.nixlore.dev>
-In-Reply-To: <426124@nixpkgs.nixlore.dev>
-References: <426124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroad: 0.27.0 -> 0.27.1
+Date: Thu, 17 Jul 2025 15:06:30 +0000
+Message-ID: <426110.c3084432660@nixpkgs.nixlore.dev>
+In-Reply-To: <426110@nixpkgs.nixlore.dev>
+References: <426110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426124#issuecomment-3084424832
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426110#issuecomment-3084432660
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @thomas-zahner
+Played the tutorial, found no issues.
