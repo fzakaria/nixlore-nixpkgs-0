@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.05] ci/github-script/commits: various fixes and improvements
-Date: Thu, 17 Jul 2025 10:24:47 +0000
-Message-ID: <426053.merged.1752747887@nixpkgs.nixlore.dev>
-In-Reply-To: <426053@nixpkgs.nixlore.dev>
-References: <426053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-resolver: 5.7.5 -> 5.7.6
+Date: Thu, 17 Jul 2025 10:25:17 +0000
+Message-ID: <426040.r3028918895@nixpkgs.nixlore.dev>
+In-Reply-To: <426040@nixpkgs.nixlore.dev>
+References: <426040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426053
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426040#pullrequestreview-3028918895
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 8206189510a5413445c32ac866d3318adc23553a.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
