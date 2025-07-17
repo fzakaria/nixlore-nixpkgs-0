@@ -1,17 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-authentication-service: 0.17.1 -> 0.19.0
-Date: Thu, 17 Jul 2025 12:49:21 +0000
-Message-ID: <425579.r3029399167@nixpkgs.nixlore.dev>
-In-Reply-To: <425579@nixpkgs.nixlore.dev>
-References: <425579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
+Date: Thu, 17 Jul 2025 13:04:14 +0000
+Message-ID: <425831.rc2213294001@nixpkgs.nixlore.dev>
+In-Reply-To: <425831@nixpkgs.nixlore.dev>
+References: <425831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425579#pullrequestreview-3029399167
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2213294001
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/created.yml b/.github/workflows/created.yml
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Quite unrelated to this PR, but I always delete this stupid footer. People use reactions naturally, and it doesn't actually add anything IMO.
