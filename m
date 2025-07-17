@@ -1,52 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manifold: disable Manifold.Simplify on darwin, enable CrossSection.RoundOffset everywhere
-Date: Thu, 17 Jul 2025 21:48:42 +0000
-Message-ID: <426188.c3085630031@nixpkgs.nixlore.dev>
-In-Reply-To: <426188@nixpkgs.nixlore.dev>
-References: <426188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.5.3735.47 -> 7.5.3735.54 with CVE fix
+Date: Thu, 17 Jul 2025 21:48:51 +0000
+Message-ID: <426084.merged.1752788931@nixpkgs.nixlore.dev>
+In-Reply-To: <426084@nixpkgs.nixlore.dev>
+References: <426084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426188#issuecomment-3085630031
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426084
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 426188`
-Commit: `6a0e8a365927ec1c9cf60e05f6574f33d3e53a25`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- manifold
-- openscad-unstable
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- manifold
-- openscad-unstable
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- manifold
-- openscad-unstable
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- manifold
-- openscad-unstable
+Merged into master as 69acebc86df39a611f29eaae581a5b027f05db71.
