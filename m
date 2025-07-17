@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
-Date: Thu, 17 Jul 2025 16:40:27 +0000
-Message-ID: <425831.rc2213824565@nixpkgs.nixlore.dev>
-In-Reply-To: <425831.rc2213663406@nixpkgs.nixlore.dev>
-References: <425831@nixpkgs.nixlore.dev> <425831.rc2213663406@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 16:41:12 +0000
+Message-ID: <425831.rc2213825886@nixpkgs.nixlore.dev>
+In-Reply-To: <425831.rc2213294001@nixpkgs.nixlore.dev>
+References: <425831@nixpkgs.nixlore.dev> <425831.rc2213294001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2213824565
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#discussion_r2213825886
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -10,42 +10,34 @@ For new packages please briefly describe the package or provide a link to its ho
-> [...]
-> -  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-> -  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-> -  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-> -- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-> -- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-> -- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-> -  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-> -- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+> diff --git a/.github/workflows/created.yml b/.github/workflows/created.yml
 
-I removed the links to release notes entirely.
+We have had cases where PRs for a new package with significant concerns have a large number of 👍s leading to people asking why it’s not getting merged; I feel it’s usually not hard to gauge popularity and our popularity bar is low to begin with. But if people are regularly sorting by 👍s and triaging to good results then I withdraw that part of my claim. However I still doubt the existence of the footer makes a meaningful difference to the reactions PRs get.
