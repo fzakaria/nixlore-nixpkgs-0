@@ -1,50 +1,61 @@
-From: "RichardJActon" <RichardJActon@users.noreply.github.com>
+From: "Richard J. Acton" <richardjacton@richardjacton.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ia-writer-duospace: unstable-2018-07-21 -> 0-unstable-2023-06-16
-Date: Fri, 18 Jul 2025 07:40:33 +0000
-Message-ID: <426310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ia-writer-duospace: unstable-2018-07-21 -> 0-unstable-2023-06-17
+Date: Fri, 18 Jul 2025 07:40:34 +0000
+Message-ID: <426310.patch.cf5f58cb7671@nixpkgs.nixlore.dev>
+In-Reply-To: <426310@nixpkgs.nixlore.dev>
+References: <426310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426310/commits/cf5f58cb7671ebdfa1a8fd1a784d63eb77bcb54f
 X-GitHub-Login: RichardJActon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Updated this package to the latest upstream version
-- Removed use of with lib in the metadata (#208242)
-- This package was orphaned - I've added myself as a maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ia/ia-writer-duospace/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426310
-base-commit: 3a48782ff35113209b3bc3aea0189fa14900b9df
+diff --git a/pkgs/by-name/ia/ia-writer-duospace/package.nix b/pkgs/by-name/ia/ia-writer-duospace/package.nix
+index 8cceaa95c5fb..c5ecc5aab4f9 100644
+--- a/pkgs/by-name/ia/ia-writer-duospace/package.nix
++++ b/pkgs/by-name/ia/ia-writer-duospace/package.nix
+@@ -6,29 +6,29 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "ia-writer-duospace";
+-  version = "0-unstable-2018-07-21";
++  version = "0-unstable-2023-06-16";
+ 
+   src = fetchFromGitHub {
+     owner = "iaolo";
+     repo = "iA-Fonts";
+-    rev = "55edf60f544078ab1e14987bc67e9029a200e0eb";
+-    hash = "sha256-/ifzOScILLuFkjFIgpy0ArCcelgealbpypKvZ46xApU=";
++    rev = "f32c04c3058a75d7ce28919ce70fe8800817491b";
++    hash = "sha256-2T165nFfCzO65/PIHauJA//S+zug5nUwPcg8NUEydfc=";
+   };
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share/fonts/opentype
+-    cp "iA Writer Duospace/OTF (Mac)/"*.otf $out/share/fonts/opentype/
++    mkdir -p $out/share/fonts/truetype
++    cp iA\ Writer\ Duo/Variable/*.ttf $out/share/fonts/truetype
+ 
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "iA Writer Duospace Typeface";
+     homepage = "https://ia.net/topics/in-search-of-the-perfect-writing-font";
+-    license = licenses.ofl;
+-    platforms = platforms.all;
+-    maintainers = [ ];
++    license = lib.licenses.ofl;
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.richardjacton ];
+   };
+ }
