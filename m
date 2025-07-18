@@ -1,15 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Zebradil" <Zebradil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.50.7 -> 0.50.9
-Date: Fri, 18 Jul 2025 06:09:57 +0000
-Message-ID: <426146.c3087119899@nixpkgs.nixlore.dev>
-In-Reply-To: <426146@nixpkgs.nixlore.dev>
-References: <426146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] myks: 4.11.0 -> 4.11.2
+Date: Fri, 18 Jul 2025 06:10:38 +0000
+Message-ID: <426231.c3087124102@nixpkgs.nixlore.dev>
+In-Reply-To: <426231@nixpkgs.nixlore.dev>
+References: <426231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426146#issuecomment-3087119899
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426231#issuecomment-3087124102
+X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discussion upstream moved to https://github.com/derailed/k9s/issues/3469
+@NixOS/nixpkgs-merge-bot merge
