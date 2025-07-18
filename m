@@ -1,33 +1,20 @@
-From: "Dmitry Bogatov" <kaction.cc@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3.pkgs.sphinx-hoverxref: Fix build with sphinx-prompt=1.10.0
-Date: Fri, 18 Jul 2025 18:32:53 +0000
-Message-ID: <426455.patch.7a9aba51d76a@nixpkgs.nixlore.dev>
-In-Reply-To: <426455@nixpkgs.nixlore.dev>
-References: <426455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.05] {amazon,sd,disk-image,openstack}-image: Fix image.filePath, image.extensions
+Date: Fri, 18 Jul 2025 18:35:46 +0000
+Message-ID: <426456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426455/commits/7a9aba51d76a708d75bd2be20ef73f51a899318f
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426456
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sphinx-hoverxref/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #409571.
 
-diff --git a/pkgs/development/python-modules/sphinx-hoverxref/default.nix b/pkgs/development/python-modules/sphinx-hoverxref/default.nix
-index 903005d0df9a..af5f7ad7facc 100644
---- a/pkgs/development/python-modules/sphinx-hoverxref/default.nix
-+++ b/pkgs/development/python-modules/sphinx-hoverxref/default.nix
-@@ -34,6 +34,10 @@ buildPythonPackage rec {
-     hash = "sha256-DJ+mHu9IeEYEyf/SD+nDNtWpTf6z7tQzG0ogaECDpkU=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace docs/conf.py --replace-fail "sphinx-prompt" "sphinx_prompt"
-+  '';
-+
-   nativeBuildInputs = [
-     flit-core
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426456
+base-commit: d1fb78acc163b7d89100acf3ef4809862270786f
