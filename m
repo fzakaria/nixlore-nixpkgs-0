@@ -1,57 +1,91 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/comma: init
-Date: Fri, 18 Jul 2025 14:42:17 +0000
-Message-ID: <426405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/comma: init
+Date: Fri, 18 Jul 2025 14:42:18 +0000
+Message-ID: <426405.patch.f8225c39df44@nixpkgs.nixlore.dev>
+In-Reply-To: <426405@nixpkgs.nixlore.dev>
+References: <426405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426405/commits/f8225c39df4421cc40726adbd57ffebf94126c65
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes https://github.com/NixOS/nixpkgs/issues/426379
-
-CC @Artturin
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/module-list.nix    |  1 +
+ nixos/modules/programs/comma.nix | 52 ++++++++++++++++++++++++++++++++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 nixos/modules/programs/comma.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426405
-base-commit: 04b4e759e84353279524e23661cd1622f76df6ed
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 692b4462c928..9ded7df50ebf 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -193,6 +193,7 @@
+   ./programs/chrysalis.nix
+   ./programs/clash-verge.nix
+   ./programs/cnping.nix
++  ./programs/comma.nix
+   ./programs/command-not-found/command-not-found.nix
+   ./programs/coolercontrol.nix
+   ./programs/corefreq.nix
+diff --git a/nixos/modules/programs/comma.nix b/nixos/modules/programs/comma.nix
+new file mode 100644
+index 000000000000..89fa20fd4812
+--- /dev/null
++++ b/nixos/modules/programs/comma.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  config,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.programs.comma;
++in
++{
++  options.programs.comma = {
++    enable = lib.mkEnableOption "comma";
++    package = lib.mkPackageOption pkgs "comma" { };
++    enableBashIntegration = lib.mkEnableOption "comma command-not-found handler for bash" // {
++      default = true;
++    };
++    enableZshIntegration = lib.mkEnableOption "comma command-not-found handler for zsh" // {
++      default = true;
++    };
++    enableFishIntegration = lib.mkEnableOption "comma command-not-found handler for fish" // {
++      default = true;
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    programs = {
++      bash.interactiveShellInit = lib.mkIf cfg.enableBashIntegration ''
++        source ${cfg.package}/share/comma/command-not-found.sh
++      '';
++      zsh.interactiveShellInit = lib.mkIf cfg.enableZshIntegration ''
++        source ${cfg.package}/share/comma/command-not-found.sh
++      '';
++      fish.interactiveShellInit = ''
++        source ${cfg.package}/share/comma/command-not-found.fish
++      '';
++
++      # Disable *other* command-not-found handlers
++      command-not-found.enable = lib.mkIf (
++        cfg.enableBashIntegration || cfg.enableZshIntegration || cfg.enableFishIntegration
++      ) (lib.mkDefault false);
++      nix-index = {
++        enableBashIntegration = lib.mkIf (cfg.enableBashIntegration) (lib.mkDefault false);
++        enableZshIntegration = lib.mkIf (cfg.enableZshIntegration) (lib.mkDefault false);
++        enableFishIntegration = lib.mkIf (cfg.enableFishIntegration) (lib.mkDefault false);
++      };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [ pandapip1 ];
++}
