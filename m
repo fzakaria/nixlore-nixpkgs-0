@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memogram: 0.2.6 -> 0.3.0
-Date: Fri, 18 Jul 2025 10:19:29 +0000
-Message-ID: <426330.patch.72b4f827a1a0@nixpkgs.nixlore.dev>
-In-Reply-To: <426330@nixpkgs.nixlore.dev>
-References: <426330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: shorten inline comments
+Date: Fri, 18 Jul 2025 10:26:26 +0000
+Message-ID: <426309.c3088959560@nixpkgs.nixlore.dev>
+In-Reply-To: <426309@nixpkgs.nixlore.dev>
+References: <426309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426330/commits/72b4f827a1a010378477dbd81823438f1f45879b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426309#issuecomment-3088959560
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memogram/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> TL;DR: Encourage reading docs, but don't discourage creating (imperfect) PRs.
 
-diff --git a/pkgs/by-name/me/memogram/package.nix b/pkgs/by-name/me/memogram/package.nix
-index 017741ca6c72..9856dd9adbbb 100644
---- a/pkgs/by-name/me/memogram/package.nix
-+++ b/pkgs/by-name/me/memogram/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "memogram";
--  version = "0.2.6";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "usememos";
-     repo = "telegram-integration";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vpDwa5MvNyJUNCdeNK7PhXBoEHtKKsyFdbMsNRBLqW4=";
-+    hash = "sha256-yQmdUphgGr/db2FJ5tghUhjWt7QGs0mCAI/NrBNRABk=";
-   };
- 
--  vendorHash = "sha256-F8JllhYMvBWEeHa4boFbTHLFTa0s+Tarqtf4NfVqK7s=";
-+  vendorHash = "sha256-8tQ5MQ0XcBIx74EFAXxXInADFd4BnlTazeIFNXNN/Ww=";
- 
-   subPackages = [ "bin/memogram" ];
- 
+I do agree with that, absolutely. The bigger underlying theme I'd like to go for is to increase the ability for authors to help themselves, without relying on feedback from reviewers - especially in the early phases of a PR. Speeding up that process helps everyone involved - including the learning process for new contributors.
+
+Some of the TODOs in these lists require judgement by more experienced people. But some of these points don't. And I think we should put the latter more in focus.
+
+> The notes about the changelog or the upstream homepage are important.. but are too late to add here. They should already be in the commit
+
+We can also solve that via CI and automation. We want some basic commit message validation anyway. I plan to extend `ci/github-script/commits.js` with that, because it works on the commit structure of a PR anyway. It also has the "require changes" review thing. I can imagine something like a dismissable warning for a package update commit without a commit message body - this warning can then tell them to add changelog/release note references. (Before we can do that, we need to make sure that all auto-updates add *something* to the commit message body, too, to avoid flagging all of these)
