@@ -1,48 +1,75 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nvidia-container-toolkit: fix tests
-Date: Fri, 18 Jul 2025 03:56:30 +0000
-Message-ID: <426273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nvidia-container-toolkit: fix tests
+Date: Fri, 18 Jul 2025 03:56:31 +0000
+Message-ID: <426273.patch.d287c86c08de@nixpkgs.nixlore.dev>
+In-Reply-To: <426273@nixpkgs.nixlore.dev>
+References: <426273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426273/commits/d287c86c08ded17c7cb2659bb78c477e6d2a7f58
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Big thank you to @ereslibre for fixing the tests! Originally from https://github.com/ConnorBaker/nixpkgs/pull/12.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../hardware/nvidia-container-toolkit/cdi-generate.nix |  2 +-
+ nixos/tests/nvidia-container-toolkit.nix               | 10 +++++++---
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426273
-base-commit: e821e03193486359aa942372be2d9c1f377b7a18
+diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
+index 69b1c52a533e..33a47013bab4 100644
+--- a/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
++++ b/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
+@@ -39,7 +39,7 @@ writeScriptBin "nvidia-cdi-generator" ''
+       --device-name-strategy ${device-name-strategy} \
+       --ldconfig-path ${lib.getExe' glibc "ldconfig"} \
+       --library-search-path ${lib.getLib nvidia-driver}/lib \
+-      --nvidia-cdi-hook-path ${lib.getExe' nvidia-container-toolkit.tools "nvidia-cdi-hook"} \
++      --nvidia-cdi-hook-path ${lib.getOutput "tools" nvidia-container-toolkit}/bin/nvidia-cdi-hook \
+       ${lib.escapeShellArgs extraArgs}
+   }
+ 
+diff --git a/nixos/tests/nvidia-container-toolkit.nix b/nixos/tests/nvidia-container-toolkit.nix
+index 1b894a1cddd9..a0be2983747f 100644
+--- a/nixos/tests/nvidia-container-toolkit.nix
++++ b/nixos/tests/nvidia-container-toolkit.nix
+@@ -85,6 +85,7 @@ let
+       '';
+       meta.mainProgram = "nvidia-ctk";
+     };
++    suppressNvidiaDriverAssertion = true;
+   };
+ in
+ {
+@@ -100,7 +101,10 @@ in
+     {
+       environment.systemPackages = with pkgs; [ jq ];
+       virtualisation.diskSize = lib.mkDefault 10240;
+-      virtualisation.containers.enable = lib.mkDefault true;
++      virtualisation.containers = {
++        containersConf.settings.engine.cdi_spec_dirs = [ "/var/run/cdi" ];
++        enable = lib.mkDefault true;
++      };
+       hardware = {
+         inherit nvidia-container-toolkit;
+         nvidia = {
+@@ -113,8 +117,8 @@ in
+   nodes = {
+     no-gpus = {
+       virtualisation.containers.enable = false;
+-      hardware.graphics.enable = false;
+     };
++
+     one-gpu =
+       { pkgs, ... }:
+       {
+@@ -142,7 +146,7 @@ in
+       one_gpu.wait_for_unit("nvidia-container-toolkit-cdi-generator.service")
+       one_gpu.succeed("cat /var/run/cdi/nvidia-container-toolkit.json | jq")
+       one_gpu.succeed("podman load < ${testContainerImage}")
+-      print(one_gpu.succeed("podman run --pull=never --device=nvidia.com/gpu=all -v /run/opengl-driver:/run/opengl-driver:ro cdi-test:latest"))
++      one_gpu.succeed("podman run --pull=never --device=nvidia.com/gpu=all -v /run/opengl-driver:/run/opengl-driver:ro cdi-test:latest")
+ 
+     # Issue: https://github.com/NixOS/nixpkgs/issues/319201
+     with subtest("The generated CDI spec skips specified non-existant paths in the host"):
