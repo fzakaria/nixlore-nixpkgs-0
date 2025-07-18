@@ -1,25 +1,16 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lixPackageSets.lix_2_9{1,2}: drop
-Date: Fri, 18 Jul 2025 02:17:38 +0000
-Message-ID: <426260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lixPackageSets.lix_2_91: drop
+Date: Fri, 18 Jul 2025 02:17:39 +0000
+Message-ID: <426260.patch.debb9e3a45c0@nixpkgs.nixlore.dev>
+In-Reply-To: <426260@nixpkgs.nixlore.dev>
+References: <426260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260/commits/debb9e3a45c0d5dac25af8ae368333fa228b5184
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-~~## Lix 2.90 series~~
-
-~~Lix 2.90 is vulnerable to critical CVEs, known vulnerabilities warnings
-were emitted. Users should have migrated by then.~~
-
-~~There's no reason to keep it in-tree anymore.~~
-
-This was already dropped in a previous PR.
-
-## Lix 2.91 series
 
 Lix 2.91 has been one of our historical LTS releases given that the Lix
 2.92 series suffered from an unfortunate curl upstream bug and it took a
@@ -39,49 +30,75 @@ Plans are the following:
 * Lix 2.93 is the new stable.
 * Lix 2.94 is the next stable.
 
-Once NixOS 25.11 releases, Lix 2.92 will be dropped.
+Once NixOS 25.11 releases, Lix 2.92 will be dropped, therefore: it's
+dropped from the HEAD as of now.
 
 Lix 2.92 suffers from slight performance issues that are made up in Lix
 2.93, your mileage may vary.
 
-## Lix 2.92 series
-
-Lix 2.92 is also dropped as we concluded that it is safe to skip over to 2.93 directly which we consider to be strongly stable. This simplifies maintenance for the Lix team.
-
-If you are a user that discovers major regression in your workflows that worked in Lix 2.92, please contact or reach out the Lix team.
-
-## Things done
-
-- [x] Add aliases for dropped packages
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Change-Id: I83d0d1764edfc4009e4373f6b22d728390419e30
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
+ pkgs/tools/package-management/lix/default.nix | 42 -------------------
+ 1 file changed, 42 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426260
-base-commit: 8696ed82939eb0fd6eda44a9904e9bf1a1a307e0
+diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
+index 57d697f7ea56..22534b5336e9 100644
+--- a/pkgs/tools/package-management/lix/default.nix
++++ b/pkgs/tools/package-management/lix/default.nix
+@@ -131,47 +131,6 @@ in
+ lib.makeExtensible (self: {
+   inherit makeLixScope;
+ 
+-  lix_2_91 = self.makeLixScope {
+-    attrName = "lix_2_91";
+-
+-    lix-args = rec {
+-      version = "2.91.3";
+-
+-      src = fetchFromGitHub {
+-        owner = "lix-project";
+-        repo = "lix";
+-        rev = version;
+-        hash = "sha256-b5d+HnPcyHz0ZJW1+LZl4qm4LGTB/TiaDFQVlVL2xpE=";
+-      };
+-
+-      patches = [
+-        # Support for lowdown >= 1.4, https://gerrit.lix.systems/c/lix/+/3731
+-        (fetchpatch2 {
+-          name = "lix-2.91-lowdown-1.4.0.patch";
+-          url = "https://git.lix.systems/lix-project/lix/commit/ecff59d77371b21fef229c33ebb629bc49a8fad5.patch";
+-          sha256 = "sha256-2M5oId5kObwzpw67rddAPI2RbWPEVlGBrMUXZWqqmEo=";
+-        })
+-      ];
+-
+-      docCargoDeps = rustPlatform.fetchCargoVendor {
+-        name = "lix-doc-${version}";
+-        inherit src;
+-        sourceRoot = "${src.name or src}/lix-doc";
+-        hash = "sha256-U820gvcbQIBaFr2OWPidfFIDXycDFGgXX1NpWDDqENs=";
+-      };
+-    };
+-
+-    nix-eval-jobs-args = {
+-      version = "2.91.0";
+-      src = fetchgit {
+-        url = "https://git.lix.systems/lix-project/nix-eval-jobs.git";
+-        # https://git.lix.systems/lix-project/nix-eval-jobs/commits/branch/release-2.91
+-        rev = "1f98b0c016a6285f29ad278fa5cd82b8f470d66a";
+-        hash = "sha256-ZJKOC/iLuO8qjPi9/ql69Vgh3NIu0tU6CSI0vbiCrKA=";
+-      };
+-    };
+-  };
+-
+   lix_2_92 = self.makeLixScope {
+     attrName = "lix_2_92";
+ 
+@@ -279,7 +238,6 @@ lib.makeExtensible (self: {
+           self.${version}.lix;
+     in
+     lib.dontRecurseIntoAttrs {
+-      lix_2_91 = mkAlias "lix_2_91";
+       # NOTE: Do not add new versions of Lix here.
+       stable = mkAlias "stable";
+       latest = mkAlias "latest";
