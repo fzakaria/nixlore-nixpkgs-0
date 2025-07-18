@@ -1,40 +1,53 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] properties-cpp: fix build
-Date: Fri, 18 Jul 2025 16:54:54 +0000
-Message-ID: <426439.patch.777e946599ae@nixpkgs.nixlore.dev>
-In-Reply-To: <426439@nixpkgs.nixlore.dev>
-References: <426439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mnemosyne: use pyproject = true, clean up, fix locales
+Date: Fri, 18 Jul 2025 16:56:01 +0000
+Message-ID: <426440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426439/commits/777e946599ae8ac6211229eafe64d8d4246604d7
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426440
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/properties-cpp/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/pr/properties-cpp/package.nix b/pkgs/by-name/pr/properties-cpp/package.nix
-index 887c1e2eeec9..c0fd98e597e1 100644
---- a/pkgs/by-name/pr/properties-cpp/package.nix
-+++ b/pkgs/by-name/pr/properties-cpp/package.nix
-@@ -23,9 +23,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-C/BDEuKNMQHOjATO5aWBptjIlgfv6ykzjFAsHb6uP3Q=";
-   };
- 
--  postPatch = lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
--    sed -i "/add_subdirectory(tests)/d" CMakeLists.txt
--  '';
-+  postPatch =
-+    ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail "-std=c++14" "-std=c++17"
-+    ''
-+    + lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
-+      sed -i "/add_subdirectory(tests)/d" CMakeLists.txt
-+    '';
- 
-   strictDeps = true;
- 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426440
+base-commit: 043f8454b6d54ca4b453a3628a995c55a857f8f4
