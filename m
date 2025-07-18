@@ -1,40 +1,52 @@
-From: "Defelo" <mail@defelo.de>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastfetch: 2.48.0 -> 2.48.1
-Date: Fri, 18 Jul 2025 23:07:44 +0000
-Message-ID: <426518.patch.6f71d58f5514@nixpkgs.nixlore.dev>
-In-Reply-To: <426518@nixpkgs.nixlore.dev>
-References: <426518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vertical canvas: fix build
+Date: Fri, 18 Jul 2025 23:09:07 +0000
+Message-ID: <426516.c3091221702@nixpkgs.nixlore.dev>
+In-Reply-To: <426516@nixpkgs.nixlore.dev>
+References: <426516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426518/commits/6f71d58f5514dbf51783c126a24132d720b85557
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426516#issuecomment-3091221702
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fastfetch-cli/fastfetch/releases/tag/2.48.1
-Diff: https://github.com/fastfetch-cli/fastfetch/compare/2.48.0...2.48.1
----
- pkgs/by-name/fa/fastfetch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
-index 7c966e3cbe22..7ae2635a1575 100644
---- a/pkgs/by-name/fa/fastfetch/package.nix
-+++ b/pkgs/by-name/fa/fastfetch/package.nix
-@@ -59,13 +59,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastfetch";
--  version = "2.48.0";
-+  version = "2.48.1";
- 
-   src = fetchFromGitHub {
-     owner = "fastfetch-cli";
-     repo = "fastfetch";
-     tag = finalAttrs.version;
--    hash = "sha256-PYGczt2wmxpExuPlu6U7vecePzuEH9IJIKKZtCC8FgU=";
-+    hash = "sha256-+0TN4tSay2fpSl5Aoy8M6y3fsWPKGfWWdLiVvg+r978=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 426516`
+
+Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/16381932689
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-426516-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/haw98m3jpsw1zlg4hqk60flm07ygmmh4-obs-vertical-canvas-1.4.10
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-vertical-canvas
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
