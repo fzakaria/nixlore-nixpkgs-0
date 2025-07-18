@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.9.0 -> 0.9.1
-Date: Fri, 18 Jul 2025 11:01:33 +0000
-Message-ID: <426335.c3089082882@nixpkgs.nixlore.dev>
-In-Reply-To: <426335@nixpkgs.nixlore.dev>
-References: <426335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.54 -> 1.0.55
+Date: Fri, 18 Jul 2025 11:03:49 +0000
+Message-ID: <426295.r3033141644@nixpkgs.nixlore.dev>
+In-Reply-To: <426295@nixpkgs.nixlore.dev>
+References: <426295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426335#issuecomment-3089082882
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426295#pullrequestreview-3033141644
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>
