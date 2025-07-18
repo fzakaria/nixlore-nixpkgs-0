@@ -1,28 +1,22 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zed-editor: 0.195.3 -> 0.195.5
-Date: Fri, 18 Jul 2025 15:52:25 +0000
-Message-ID: <426257.c3089922154@nixpkgs.nixlore.dev>
-In-Reply-To: <426257@nixpkgs.nixlore.dev>
-References: <426257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry: remove libgpod dependency/feature
+Date: Fri, 18 Jul 2025 15:52:54 +0000
+Message-ID: <426403.rc2216385787@nixpkgs.nixlore.dev>
+In-Reply-To: <426403.patch.e5b653435f65@nixpkgs.nixlore.dev>
+References: <426403@nixpkgs.nixlore.dev> <426403.patch.e5b653435f65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426257#issuecomment-3089922154
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426403#discussion_r2216385787
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
+> @@ -13,6 +13,7 @@
+>    libXdmcp,
+>    libcdio,
+>    libebur128,
+> +  withlibgpod ? false,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 426257`
-Commit: `6f9af695fa117cfdcb6f0745cbedab7895e9112c`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
+just drop libgpod completely - if anyone needs it, they can still override
