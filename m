@@ -1,33 +1,55 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] virtualboxKvm: use the patch from the 7.1.6 version
-Date: Fri, 18 Jul 2025 21:16:30 +0000
-Message-ID: <426494.patch.f9b47f7e9840@nixpkgs.nixlore.dev>
-In-Reply-To: <426494@nixpkgs.nixlore.dev>
-References: <426494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/users-groups: group members filter by enabled
+Date: Fri, 18 Jul 2025 21:16:32 +0000
+Message-ID: <426495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426494/commits/f9b47f7e98401ea8135a25ad08f9149e03193f45
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426495
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/virtualbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+closes https://github.com/NixOS/nixpkgs/issues/426469
 
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index 92c84d2cc6f9..6a6b819f2770 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -247,8 +247,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ optional enableKvm (
-       let
-         patchVboxVersion =
--          # There is no updated patch for 7.1.10 yet, but the older one still applies.
--          if finalAttrs.virtualboxVersion == "7.1.10" then "7.1.6" else finalAttrs.virtualboxVersion;
-+          # There is no updated patch for 7.1.12 yet, but the older one still applies.
-+          if finalAttrs.virtualboxVersion == "7.1.12" then "7.1.6" else finalAttrs.virtualboxVersion;
-       in
-       fetchpatch {
-         name = "virtualbox-${finalAttrs.virtualboxVersion}-kvm-dev-${finalAttrs.kvmPatchVersion}.patch";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426495
+base-commit: 6bacb6b4831a22c06c81f0b771a237e9a7718679
