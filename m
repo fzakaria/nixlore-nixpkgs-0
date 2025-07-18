@@ -1,15 +1,23 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 138.0.7204.100-1 -> 138.0.7204.157-1
-Date: Fri, 18 Jul 2025 22:02:00 +0000
-Message-ID: <426502.merged.1752876120@nixpkgs.nixlore.dev>
-In-Reply-To: <426502@nixpkgs.nixlore.dev>
-References: <426502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slacky: 0.0.5 -> 0.0.6, add electron ozone flags
+Date: Fri, 18 Jul 2025 22:03:19 +0000
+Message-ID: <426352.rc2216978170@nixpkgs.nixlore.dev>
+In-Reply-To: <426352.rc2216975804@nixpkgs.nixlore.dev>
+References: <426352@nixpkgs.nixlore.dev> <426352.rc2216975804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426502
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426352#discussion_r2216978170
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 4e7849a5dbd1b1becd5be9a4b8a4ee9d38a10186.
+> diff --git a/pkgs/by-name/sl/slacky/package.nix b/pkgs/by-name/sl/slacky/package.nix
+> @@ -32,7 +41,8 @@ buildNpmPackage (finalAttrs: {
+>    postInstall = ''
+>      mkdir -p $out/share/icons
+>      ln -s $out/lib/node_modules/slacky/build/icons/icon.png $out/share/icons/slacky.png
+> -    makeWrapper ${electron}/bin/electron $out/bin/slacky \
+> +    makeWrapper ${lib.getExe electron}/bin/electron $out/bin/slacky \
+
+oh yeah, my bad
