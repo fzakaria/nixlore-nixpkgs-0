@@ -1,45 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefoxpwa: 2.14.1 -> 2.15.0
-Date: Fri, 18 Jul 2025 20:32:47 +0000
-Message-ID: <426480.patch.673c9c577f6e@nixpkgs.nixlore.dev>
-In-Reply-To: <426480@nixpkgs.nixlore.dev>
-References: <426480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.compiler: (make built) add libnuma paths to pkg db
+Date: Fri, 18 Jul 2025 20:36:14 +0000
+Message-ID: <426196.c3090651821@nixpkgs.nixlore.dev>
+In-Reply-To: <426196@nixpkgs.nixlore.dev>
+References: <426196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426480/commits/673c9c577f6e5c56ff318c4c40910f12bc8be07a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426196#issuecomment-3090651821
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefoxpwa/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It could fix the `pkgsStatic` failure, but that doesn't change that this is clearly a bug. The package db tracks the relevant library and include directories for all libraries it links against except numa currently (for GHC >= 9.6 this is fixed by hadrian). This is relevant for some use cases (like GHC outside of stdenv) and prevents from other versions of dependencies leaking into invocations of GHC.
 
-diff --git a/pkgs/by-name/fi/firefoxpwa/package.nix b/pkgs/by-name/fi/firefoxpwa/package.nix
-index 220ba56dfa04..0cbd3a10643f 100644
---- a/pkgs/by-name/fi/firefoxpwa/package.nix
-+++ b/pkgs/by-name/fi/firefoxpwa/package.nix
-@@ -28,19 +28,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "firefoxpwa";
--  version = "2.14.1";
-+  version = "2.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "filips123";
-     repo = "PWAsForFirefox";
-     rev = "v${version}";
--    hash = "sha256-yYvQxz+lAxKXpAWeLiBnepGuwYfNLyIhu4vQ8NdH3pc=";
-+    hash = "sha256-UqgPAGDekM9bKx4kNH+IuB31ML/Jn4E6g86suVESRRU=";
-   };
- 
-   sourceRoot = "${src.name}/native";
-   buildFeatures = [ "immutable-runtime" ];
- 
--  cargoHash = "sha256-elVthXdjlI9DSQgaIRzu3M72dgGNXGgMiUXEICaBJCQ=";
-+  cargoHash = "sha256-7v+Ohll8k3YHKYoQZIWvV+YLHT62ygFb0kPEIXh0jP4=";
- 
-   preConfigure = ''
-     sed -i 's;version = "0.0.0";version = "${version}";' Cargo.toml
+I hope to get to your PR soon, btw, sorry!
