@@ -1,104 +1,57 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.48.0 -> 2.48.1
-Date: Fri, 18 Jul 2025 23:16:48 +0000
-Message-ID: <426518.c3091230152@nixpkgs.nixlore.dev>
-In-Reply-To: <426518@nixpkgs.nixlore.dev>
-References: <426518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/testing: fix pyflakes builtins with bash 5.3p0
+Date: Fri, 18 Jul 2025 23:19:04 +0000
+Message-ID: <426520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426518#issuecomment-3091230152
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426520
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Printing the file contents with `< file` does not seem to work any more.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+cc #425387
 
-Command: `nixpkgs-review pr 426518`
-Commit: [`6f71d58f5514dbf51783c126a24132d720b85557`](https://github.com/NixOS/nixpkgs/commit/6f71d58f5514dbf51783c126a24132d720b85557) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f71d58f5514dbf51783c126a24132d720b85557..pull/426518/head))
-Merge: [`69531757b990a21c268993fa37c06a08d26a3bef`](https://github.com/NixOS/nixpkgs/commit/69531757b990a21c268993fa37c06a08d26a3bef)
+## Things done
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16381974978
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-426518-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/wqjl0b4rr40vv7rwxns56mggx9p0i13j-fastfetch-2.48.1 \
-  /nix/store/9rbgr2ffrwqllw4w52c8jch9zzj4h3yp-fastfetch-2.48.1-man \
-  /nix/store/nblz41r0djw8b4nq3g6ha3rsldjnbxxf-fastfetch-2.48.1 \
-  /nix/store/hwxkkljgypi6831ap8w34hq612v4kxlc-fastfetch-2.48.1-man
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-426518-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/gqrmcihm2flsypx5630vva7yc6h0valz-fastfetch-2.48.1 \
-  /nix/store/g2b8w250s8a6j5pasi6f5vawzhsxz700-fastfetch-2.48.1-man \
-  /nix/store/ckzmix5si6b1gv0va6dd1arqc5q0vyrx-fastfetch-2.48.1 \
-  /nix/store/93wmxlxf81dljx7vsza8im7i5qrgsh7s-fastfetch-2.48.1-man
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-426518-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/jbjjihqp43p0zbpwczvyv43g4hh3cc9f-fastfetch-2.48.1 \
-  /nix/store/l820sl0i2dk2l8f052fal2l75i8y6iil-fastfetch-2.48.1-man \
-  /nix/store/r9xsagzkwip4cy5156yixb9fg6q0fd73-fastfetch-2.48.1 \
-  /nix/store/nj3hza9ymisv64sr0v1sbgc2i6qsjc94-fastfetch-2.48.1-man
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- fastfetch
-- fastfetch.man
-- fastfetchMinimal
-- fastfetchMinimal.man
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- fastfetch
-- fastfetch.man
-- fastfetchMinimal
-- fastfetchMinimal.man
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- fastfetch
-- fastfetch.man
-- fastfetchMinimal
-- fastfetchMinimal.man
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- fastfetch
-- fastfetch.man
-- fastfetchMinimal
-- fastfetchMinimal.man
+GitHub: https://github.com/NixOS/nixpkgs/pull/426520
+base-commit: 8cc55ae6ec6e835bd75123ee3a7efd15660d25a1
