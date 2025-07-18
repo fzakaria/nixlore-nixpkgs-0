@@ -1,27 +1,61 @@
-From: "Honnip" <me@honnip.page>
+From: "wulpine" <wulpine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: auto-update
-Date: Fri, 18 Jul 2025 09:50:45 +0000
-Message-ID: <426325.patch.b13d48b61e88@nixpkgs.nixlore.dev>
-In-Reply-To: <426325@nixpkgs.nixlore.dev>
-References: <426325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ossapi: 5.2.1 -> 5.3.0
+Date: Fri, 18 Jul 2025 09:51:36 +0000
+Message-ID: <426238.c3088850979@nixpkgs.nixlore.dev>
+In-Reply-To: <426238@nixpkgs.nixlore.dev>
+References: <426238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426325/commits/b13d48b61e88a03bc20aba0807756d83bb68efd1
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426238#issuecomment-3088850979
+X-GitHub-Login: wulpine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 426238`
+
+Logs: https://github.com/wulpine/nixpkgs-review-gha/actions/runs/16367474158
+
 ---
- .../desktops/gnome/extensions/collisions.json |    1 +
- .../gnome/extensions/extensionRenames.nix     |    1 +
- .../desktops/gnome/extensions/extensions.json | 1374 +++++++++++------
- 3 files changed, 861 insertions(+), 515 deletions(-)
+### `x86_64-linux`
 
-[nixlore: this patch is 1693536 bytes, so its hunks are left out. The file headers below are complete.]
+  :white_check_mark: 4 packages built:
 
-diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
-diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
+- python312Packages.ossapi
+- python312Packages.ossapi.dist
+- python313Packages.ossapi
+- python313Packages.ossapi.dist
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/b13d48b61e88a03bc20aba0807756d83bb68efd1.patch
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ossapi
+- python312Packages.ossapi.dist
+- python313Packages.ossapi
+- python313Packages.ossapi.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ossapi
+- python312Packages.ossapi.dist
+- python313Packages.ossapi
+- python313Packages.ossapi.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ossapi
+- python312Packages.ossapi.dist
+- python313Packages.ossapi
+- python313Packages.ossapi.dist
