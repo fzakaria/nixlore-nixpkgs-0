@@ -1,155 +1,309 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lix: add "removal messages" and restore old aliases
-Date: Fri, 18 Jul 2025 02:17:41 +0000
-Message-ID: <426260.patch.db848140ebc7@nixpkgs.nixlore.dev>
-In-Reply-To: <426260@nixpkgs.nixlore.dev>
-References: <426260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.formulaic: 1.1.1 -> 1.2.0
+Date: Fri, 18 Jul 2025 02:18:45 +0000
+Message-ID: <426255.c3086440841@nixpkgs.nixlore.dev>
+In-Reply-To: <426255@nixpkgs.nixlore.dev>
+References: <426255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260/commits/db848140ebc769990ed8b86d610d511bc5c45b92
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426255#issuecomment-3086440841
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures that evaluation doesn't suddenly break with cryptic
-messages and add a nice message for users.
+## `nixpkgs-review` result
 
-Change-Id: I1959ae7421c8a46ed93476bb014b84cfb26a4322
-Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 426255`
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/16360101209
+
 ---
- pkgs/tools/package-management/lix/default.nix | 102 +++++++++++-------
- 1 file changed, 61 insertions(+), 41 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index 2cfab091c302..727ae28b0feb 100644
---- a/pkgs/tools/package-management/lix/default.nix
-+++ b/pkgs/tools/package-management/lix/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  config,
-   stdenv,
-   makeScopeWithSplicing',
-   generateSplicesForMkScope,
-@@ -127,6 +128,12 @@ let
-           };
-         };
-     };
-+
-+  removedMessage = version: ''
-+    Lix ${version} is now removed from this revision of Nixpkgs. Consider upgrading to stable or the latest version.
-+
-+          If you notice a problem while upgrading disrupting your workflows which did not occur in version ${version}, please reach out to the Lix team.
-+  '';
- in
- lib.makeExtensible (
-   self:
-@@ -147,53 +154,66 @@ lib.makeExtensible (
-           hash = "sha256-Oqw04eboDM8rrUgAXiT7w5F2uGrQdt8sGX+Mk6mVXZQ=";
-         };
- 
--      cargoDeps = rustPlatform.fetchCargoVendor {
--        name = "lix-${version}";
--        inherit src;
--        hash = "sha256-YMyNOXdlx0I30SkcmdW/6DU0BYc3ZOa2FMJSKMkr7I8=";
-+        cargoDeps = rustPlatform.fetchCargoVendor {
-+          name = "lix-${version}";
-+          inherit src;
-+          hash = "sha256-YMyNOXdlx0I30SkcmdW/6DU0BYc3ZOa2FMJSKMkr7I8=";
-+        };
-       };
-     };
--  };
- 
--  git = self.makeLixScope {
--    attrName = "git";
-+    git = self.makeLixScope {
-+      attrName = "git";
- 
--    lix-args = rec {
--      version = "2.94.0-pre-20250807_${builtins.substring 0 12 src.rev}";
-+      lix-args = rec {
-+        version = "2.94.0-pre-20250807_${builtins.substring 0 12 src.rev}";
- 
--      src = fetchFromGitea {
--        domain = "git.lix.systems";
--        owner = "lix-project";
--        repo = "lix";
--        rev = "8bbd5e1d0df9c31b4d86ba07bc85beb952e42ccb";
--        hash = "sha256-P+WiN95OjCqHhfygglS/VOFTSj7qNdL5XQDo2wxhQqg=";
--      };
-+        src = fetchFromGitea {
-+          domain = "git.lix.systems";
-+          owner = "lix-project";
-+          repo = "lix";
-+          rev = "8bbd5e1d0df9c31b4d86ba07bc85beb952e42ccb";
-+          hash = "sha256-P+WiN95OjCqHhfygglS/VOFTSj7qNdL5XQDo2wxhQqg=";
-+        };
- 
--      cargoDeps = rustPlatform.fetchCargoVendor {
--        name = "lix-${version}";
--        inherit src;
--        hash = "sha256-APm8m6SVEAO17BBCka13u85/87Bj+LePP7Y3zHA3Mpg=";
-+        cargoDeps = rustPlatform.fetchCargoVendor {
-+          name = "lix-${version}";
-+          inherit src;
-+          hash = "sha256-APm8m6SVEAO17BBCka13u85/87Bj+LePP7Y3zHA3Mpg=";
-+        };
-       };
-     };
--  };
--
--  latest = self.lix_2_93;
--
--  stable = self.lix_2_93;
- 
--  # Previously, `nix-eval-jobs` was not packaged here, so we export an
--  # attribute with the previously-expected structure for compatibility. This
--  # is also available (for now) as `pkgs.lixVersions`.
--  renamedDeprecatedLixVersions =
--    let
--      mkAlias =
--        version:
--        lib.warnOnInstantiate "'lixVersions.${version}' has been renamed to 'lixPackageSets.${version}.lix'"
--          self.${version}.lix;
--    in
--    lib.dontRecurseIntoAttrs {
--      # NOTE: Do not add new versions of Lix here.
--      stable = mkAlias "stable";
--      latest = mkAlias "latest";
--    };
--})
-+    latest = self.lix_2_93;
-+
-+    stable = self.lix_2_93;
-+
-+    # Previously, `nix-eval-jobs` was not packaged here, so we export an
-+    # attribute with the previously-expected structure for compatibility. This
-+    # is also available (for now) as `pkgs.lixVersions`.
-+    renamedDeprecatedLixVersions =
-+      let
-+        mkAlias =
-+          version:
-+          lib.warnOnInstantiate "'lixVersions.${version}' has been renamed to 'lixPackageSets.${version}.lix'"
-+            self.${version}.lix;
-+      in
-+      lib.dontRecurseIntoAttrs {
-+        # NOTE: Do not add new versions of Lix here.
-+        stable = mkAlias "stable";
-+        latest = mkAlias "latest";
-+      }
-+      // lib.optionalAttrs config.allowAliases {
-+        # Legacy removed versions. We keep their aliases until the lixPackageSets one is dropped.
-+        lix_2_90 = mkAlias "lix_2_90";
-+        lix_2_91 = mkAlias "lix_2_91";
-+      };
-+  }
-+  // lib.optionalAttrs config.allowAliases {
-+    # Removed versions.
-+    # When removing a version, add an alias with a date attached to it so we can clean it up after a while.
-+    lix_2_90 = throw (removedMessage "2.90"); # added in 2025-09-11
-+    lix_2_91 = throw (removedMessage "2.91"); # added in 2025-09-11
-+    lix_2_92 = throw (removedMessage "2.92"); # added in 2025-09-11
-+  }
-+)
+  :x: 4 packages failed to build:
+
+- python312Packages.lifelines
+- python312Packages.lifelines.dist
+- python313Packages.lifelines
+- python313Packages.lifelines.dist
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.formulaic
+- python312Packages.formulaic.dist
+- python312Packages.heudiconv
+- python312Packages.heudiconv.dist
+- python312Packages.nipype
+- python312Packages.nipype.dist
+- python312Packages.niworkflows
+- python312Packages.niworkflows.dist
+- python312Packages.pybids
+- python312Packages.pybids.dist
+- python312Packages.templateflow
+- python312Packages.templateflow.dist
+- python313Packages.formulaic
+- python313Packages.formulaic.dist
+- python313Packages.pybids
+- python313Packages.pybids.dist
+- python313Packages.templateflow
+- python313Packages.templateflow.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python312Packages.lifelines
+<pre>
+lifelines/tests/utils/test_utils.py::test_qth_survival_time_accepts_a_model
+  /build/source/lifelines/fitters/__init__.py:279: ApproximationWarning: Approximating using `survival_function_`. To increase accuracy, try using or increasing the resolution of the timeline kwarg in `.fit(..., timeline=timeline)`.
+
+    warnings.warn(
+
+lifelines/tests/utils/test_utils.py::test_rmst_works_with_return_variance
+  /build/source/lifelines/utils/__init__.py:263: ApproximationWarning: Approximating RMST using the precomputed survival function. You likely will get a more accurate estimate if you provide the fitted Model instead of the survival function.
+
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+===Flaky Test Report===
+
+test_rmst_approximate_solution passed 1 out of the required 1 times. Success!
+
+===End Flaky Test Report===
+=========================== short test summary info ============================
+FAILED lifelines/tests/test_npmle.py::test_mice_scipy - AssertionError:
+= 1 failed, 143 passed, 75 skipped, 1 deselected, 58 warnings in 212.78s (0:03:32) =</pre>
+
+python313Packages.lifelines
+<pre>
+lifelines/tests/utils/test_utils.py::test_qth_survival_time_accepts_a_model
+  /build/source/lifelines/fitters/__init__.py:279: ApproximationWarning: Approximating using `survival_function_`. To increase accuracy, try using or increasing the resolution of the timeline kwarg in `.fit(..., timeline=timeline)`.
+
+    warnings.warn(
+
+lifelines/tests/utils/test_utils.py::test_rmst_works_with_return_variance
+  /build/source/lifelines/utils/__init__.py:263: ApproximationWarning: Approximating RMST using the precomputed survival function. You likely will get a more accurate estimate if you provide the fitted Model instead of the survival function.
+
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+===Flaky Test Report===
+
+test_rmst_approximate_solution passed 1 out of the required 1 times. Success!
+
+===End Flaky Test Report===
+=========================== short test summary info ============================
+FAILED lifelines/tests/test_npmle.py::test_mice_scipy - AssertionError:
+= 1 failed, 143 passed, 75 skipped, 1 deselected, 58 warnings in 193.00s (0:03:13) =</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.lifelines
+- python312Packages.lifelines.dist
+- python313Packages.lifelines
+- python313Packages.lifelines.dist
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.formulaic
+- python312Packages.formulaic.dist
+- python312Packages.heudiconv
+- python312Packages.heudiconv.dist
+- python312Packages.nipype
+- python312Packages.nipype.dist
+- python312Packages.niworkflows
+- python312Packages.niworkflows.dist
+- python312Packages.pybids
+- python312Packages.pybids.dist
+- python312Packages.templateflow
+- python312Packages.templateflow.dist
+- python313Packages.formulaic
+- python313Packages.formulaic.dist
+- python313Packages.pybids
+- python313Packages.pybids.dist
+- python313Packages.templateflow
+- python313Packages.templateflow.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+python312Packages.lifelines
+<pre>
+lifelines/tests/utils/test_utils.py::test_qth_survival_time_accepts_a_model
+  /build/source/lifelines/fitters/__init__.py:279: ApproximationWarning: Approximating using `survival_function_`. To increase accuracy, try using or increasing the resolution of the timeline kwarg in `.fit(..., timeline=timeline)`.
+
+    warnings.warn(
+
+lifelines/tests/utils/test_utils.py::test_rmst_works_with_return_variance
+  /build/source/lifelines/utils/__init__.py:263: ApproximationWarning: Approximating RMST using the precomputed survival function. You likely will get a more accurate estimate if you provide the fitted Model instead of the survival function.
+
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+===Flaky Test Report===
+
+test_rmst_approximate_solution passed 1 out of the required 1 times. Success!
+
+===End Flaky Test Report===
+=========================== short test summary info ============================
+FAILED lifelines/tests/test_npmle.py::test_mice_scipy - AssertionError:
+= 1 failed, 143 passed, 75 skipped, 1 deselected, 61 warnings in 96.99s (0:01:36) =</pre>
+
+python313Packages.lifelines
+<pre>
+lifelines/tests/utils/test_utils.py::test_qth_survival_time_accepts_a_model
+  /build/source/lifelines/fitters/__init__.py:279: ApproximationWarning: Approximating using `survival_function_`. To increase accuracy, try using or increasing the resolution of the timeline kwarg in `.fit(..., timeline=timeline)`.
+
+    warnings.warn(
+
+lifelines/tests/utils/test_utils.py::test_rmst_works_with_return_variance
+  /build/source/lifelines/utils/__init__.py:263: ApproximationWarning: Approximating RMST using the precomputed survival function. You likely will get a more accurate estimate if you provide the fitted Model instead of the survival function.
+
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+===Flaky Test Report===
+
+test_rmst_approximate_solution passed 1 out of the required 1 times. Success!
+
+===End Flaky Test Report===
+=========================== short test summary info ============================
+FAILED lifelines/tests/test_npmle.py::test_mice_scipy - AssertionError:
+= 1 failed, 143 passed, 75 skipped, 1 deselected, 58 warnings in 91.20s (0:01:31) =</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 4 packages failed to build:
+
+- python312Packages.lifelines
+- python312Packages.lifelines.dist
+- python313Packages.lifelines
+- python313Packages.lifelines.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.formulaic
+- python312Packages.formulaic.dist
+- python313Packages.formulaic
+- python313Packages.formulaic.dist
+
+---
+
+Error logs: `x86_64-darwin`
+
+python312Packages.lifelines
+<pre>
+lifelines/tests/utils/test_utils.py::test_qth_survival_time_accepts_a_model
+  /nix/build/nix-build-python3.12-lifelines-0.30.0.drv-0/source/lifelines/fitters/__init__.py:279: ApproximationWarning: Approximating using `survival_function_`. To increase accuracy, try using or increasing the resolution of the timeline kwarg in `.fit(..., timeline=timeline)`.
+
+    warnings.warn(
+
+lifelines/tests/utils/test_utils.py::test_rmst_works_with_return_variance
+  /nix/build/nix-build-python3.12-lifelines-0.30.0.drv-0/source/lifelines/utils/__init__.py:263: ApproximationWarning: Approximating RMST using the precomputed survival function. You likely will get a more accurate estimate if you provide the fitted Model instead of the survival function.
+
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+===Flaky Test Report===
+
+test_rmst_approximate_solution passed 1 out of the required 1 times. Success!
+
+===End Flaky Test Report===
+=========================== short test summary info ============================
+FAILED lifelines/tests/test_npmle.py::test_mice_scipy - AssertionError:
+= 1 failed, 143 passed, 75 skipped, 1 deselected, 61 warnings in 63.91s (0:01:03) =</pre>
+
+python313Packages.lifelines
+<pre>
+lifelines/tests/utils/test_utils.py::test_qth_survival_time_accepts_a_model
+  /nix/build/nix-build-python3.13-lifelines-0.30.0.drv-0/source/lifelines/fitters/__init__.py:279: ApproximationWarning: Approximating using `survival_function_`. To increase accuracy, try using or increasing the resolution of the timeline kwarg in `.fit(..., timeline=timeline)`.
+
+    warnings.warn(
+
+lifelines/tests/utils/test_utils.py::test_rmst_works_with_return_variance
+  /nix/build/nix-build-python3.13-lifelines-0.30.0.drv-0/source/lifelines/utils/__init__.py:263: ApproximationWarning: Approximating RMST using the precomputed survival function. You likely will get a more accurate estimate if you provide the fitted Model instead of the survival function.
+
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+===Flaky Test Report===
+
+test_rmst_approximate_solution passed 1 out of the required 1 times. Success!
+
+===End Flaky Test Report===
+=========================== short test summary info ============================
+FAILED lifelines/tests/test_npmle.py::test_mice_scipy - AssertionError:
+==== 1 failed, 143 passed, 75 skipped, 1 deselected, 61 warnings in 58.42s =====</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 4 packages failed to build:
+
+- python312Packages.lifelines
+- python312Packages.lifelines.dist
+- python313Packages.lifelines
+- python313Packages.lifelines.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.formulaic
+- python312Packages.formulaic.dist
+- python313Packages.formulaic
+- python313Packages.formulaic.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+python312Packages.lifelines
+<pre>
+lifelines/tests/utils/test_utils.py::test_qth_survival_time_accepts_a_model
+  /nix/build/nix-build-python3.12-lifelines-0.30.0.drv-0/source/lifelines/fitters/__init__.py:279: ApproximationWarning: Approximating using `survival_function_`. To increase accuracy, try using or increasing the resolution of the timeline kwarg in `.fit(..., timeline=timeline)`.
+
+    warnings.warn(
+
+lifelines/tests/utils/test_utils.py::test_rmst_works_with_return_variance
+  /nix/build/nix-build-python3.12-lifelines-0.30.0.drv-0/source/lifelines/utils/__init__.py:263: ApproximationWarning: Approximating RMST using the precomputed survival function. You likely will get a more accurate estimate if you provide the fitted Model instead of the survival function.
+
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+===Flaky Test Report===
+
+test_rmst_approximate_solution passed 1 out of the required 1 times. Success!
+
+===End Flaky Test Report===
+=========================== short test summary info ============================
+FAILED lifelines/tests/test_npmle.py::test_mice_scipy - AssertionError:
+==== 1 failed, 143 passed, 75 skipped, 1 deselected, 61 warnings in 34.36s =====</pre>
+
+python313Packages.lifelines
+<pre>
+lifelines/tests/utils/test_utils.py::test_qth_survival_time_accepts_a_model
+  /nix/build/nix-build-python3.13-lifelines-0.30.0.drv-0/source/lifelines/fitters/__init__.py:279: ApproximationWarning: Approximating using `survival_function_`. To increase accuracy, try using or increasing the resolution of the timeline kwarg in `.fit(..., timeline=timeline)`.
+
+    warnings.warn(
+
+lifelines/tests/utils/test_utils.py::test_rmst_works_with_return_variance
+  /nix/build/nix-build-python3.13-lifelines-0.30.0.drv-0/source/lifelines/utils/__init__.py:263: ApproximationWarning: Approximating RMST using the precomputed survival function. You likely will get a more accurate estimate if you provide the fitted Model instead of the survival function.
+
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+===Flaky Test Report===
+
+test_rmst_approximate_solution passed 1 out of the required 1 times. Success!
+
+===End Flaky Test Report===
+=========================== short test summary info ============================
+FAILED lifelines/tests/test_npmle.py::test_mice_scipy - AssertionError:
+==== 1 failed, 143 passed, 75 skipped, 1 deselected, 61 warnings in 33.34s =====</pre>
