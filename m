@@ -1,27 +1,49 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mnemosyne: use pyproject = true, clean up, fix locales
-Date: Fri, 18 Jul 2025 16:57:21 +0000
-Message-ID: <426440.rc2216497461@nixpkgs.nixlore.dev>
-In-Reply-To: <426440.patch.f2c2c77abf8e@nixpkgs.nixlore.dev>
-References: <426440@nixpkgs.nixlore.dev> <426440.patch.f2c2c77abf8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitify: 6.4.1 -> 6.5.0
+Date: Fri, 18 Jul 2025 16:58:10 +0000
+Message-ID: <426359.c3090083361@nixpkgs.nixlore.dev>
+In-Reply-To: <426359@nixpkgs.nixlore.dev>
+References: <426359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426440#discussion_r2216497461
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426359#issuecomment-3090083361
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mn/mnemosyne/package.nix b/pkgs/by-name/mn/mnemosyne/package.nix
-> @@ -1,49 +1,48 @@
-> [...]
-> -
->    # No tests/ directory in tarball
->    doCheck = false;
->  
-> -  postInstall = ''
-> -    mkdir -p $out/share/applications
-> -    mv mnemosyne.desktop $out/share/applications
-> -  '';
+## `nixpkgs-review` result for [#426359](https://github.com/NixOS/nixpkgs/pull/426359)
 
-By fixing the installation logic above, this happens automatically.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 426359`
+
+Logs: https://github.com/pineapplehunter/nixpkgs-review-gha/actions/runs/16375879950
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitify
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitify
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- gitify
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- gitify
