@@ -1,19 +1,41 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antimatter-dimensions: 0-unstable-2025-05-08 -> 0-unstable-2025-07-15
-Date: Fri, 18 Jul 2025 13:59:56 +0000
-Message-ID: <426386.r3033653376@nixpkgs.nixlore.dev>
-In-Reply-To: <426386@nixpkgs.nixlore.dev>
-References: <426386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydrogen: migrate to by-name
+Date: Fri, 18 Jul 2025 14:01:15 +0000
+Message-ID: <426384.c3089577631@nixpkgs.nixlore.dev>
+In-Reply-To: <426384@nixpkgs.nixlore.dev>
+References: <426384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426386#pullrequestreview-3033653376
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426384#issuecomment-3089577631
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: amozeo <amozeo@users.noreply.github.com>
+Command: `nixpkgs-review pr 426384`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16372370416
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
