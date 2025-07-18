@@ -1,53 +1,89 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mnemosyne: use pyproject = true, clean up, fix locales
-Date: Fri, 18 Jul 2025 16:56:01 +0000
-Message-ID: <426440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mnemosyne: use pyproject = true, clean up, fix locales
+Date: Fri, 18 Jul 2025 16:56:02 +0000
+Message-ID: <426440.patch.f2c2c77abf8e@nixpkgs.nixlore.dev>
+In-Reply-To: <426440@nixpkgs.nixlore.dev>
+References: <426440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426440/commits/f2c2c77abf8e7aa4f0caf1e7efea6d837488c7f4
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mn/mnemosyne/package.nix | 35 +++++++++++++--------------
+ 1 file changed, 17 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426440
-base-commit: 043f8454b6d54ca4b453a3628a995c55a857f8f4
+diff --git a/pkgs/by-name/mn/mnemosyne/package.nix b/pkgs/by-name/mn/mnemosyne/package.nix
+index 325bb12d7164..6da389c143ff 100644
+--- a/pkgs/by-name/mn/mnemosyne/package.nix
++++ b/pkgs/by-name/mn/mnemosyne/package.nix
+@@ -1,49 +1,48 @@
+ {
+   python3Packages,
+   fetchurl,
+-  anki,
++  qt6,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "mnemosyne";
+   version = "2.10.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/project/mnemosyne-proj/mnemosyne/mnemosyne-${version}/Mnemosyne-${version}.tar.gz";
+     sha256 = "sha256-zI79iuRXb5S0Y87KfdG+HKc0XVNQOAcBR7Zt/OdaBP4=";
+   };
+ 
+-  nativeBuildInputs = with python3Packages; [ pyqtwebengine.wrapQtAppsHook ];
++  postPatch = ''
++    # fix wrong installation location
++    substituteInPlace setup.py \
++      --replace-fail "path.join(sys.exec_prefix," "path.join("
++
++    substituteInPlace mnemosyne/libmnemosyne/gui_translators/gettext_gui_translator.py \
++      --replace-fail "path.join(sys.exec_prefix," "path.join('$out', "
++  '';
++
++  nativeBuildInputs = [ qt6.wrapQtAppsHook ];
++
++  buildInputs = [ qt6.qtbase ];
+ 
+-  buildInputs = [ anki ];
++  build-system = with python3Packages; [ setuptools ];
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  dependencies = with python3Packages; [
+     cheroot
+-    cherrypy
+-    googletrans
++    googletrans # we should be using google-trans-new instead, but it's currently unpackaged
+     gtts
+     matplotlib
+-    pyopengl
+     pyqt6
+     pyqt6-webengine
+     argon2-cffi
+     webob
+   ];
+ 
+-  prePatch = ''
+-    substituteInPlace setup.py \
+-      --replace '("", ["/usr/local/bin/mplayer"])' ""
+-  '';
+-
+   # No tests/ directory in tarball
+   doCheck = false;
+ 
+-  postInstall = ''
+-    mkdir -p $out/share/applications
+-    mv mnemosyne.desktop $out/share/applications
+-  '';
+-
+   dontWrapQtApps = true;
+ 
+   makeWrapperArgs = [
