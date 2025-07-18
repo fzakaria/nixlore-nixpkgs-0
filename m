@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] earthly: 0.8.15 -> 0.8.16
-Date: Fri, 18 Jul 2025 20:10:54 +0000
-Message-ID: <425921.merged.1752869454@nixpkgs.nixlore.dev>
-In-Reply-To: <425921@nixpkgs.nixlore.dev>
-References: <425921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swaynotificationcenter: 0.12.0 -> 0.12.1
+Date: Fri, 18 Jul 2025 20:36:47 +0000
+Message-ID: <425896.merged.1752871007@nixpkgs.nixlore.dev>
+In-Reply-To: <425896@nixpkgs.nixlore.dev>
+References: <425896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425921
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425896
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fb25d3c9cfe96b4ce17825685752676aeb23823.
+Merged into master as 82a3319a68297fbc89418cf792eca80593f931f4.
