@@ -1,39 +1,41 @@
-From: "Philipp Arras" <c@philipp-arras.de>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nuclear: 2.3.1 -> 2.4.0
-Date: Fri, 18 Jul 2025 10:02:04 +0000
-Message-ID: <426329.patch.78b2f5da32a5@nixpkgs.nixlore.dev>
-In-Reply-To: <426329@nixpkgs.nixlore.dev>
-References: <426329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: shorten inline comments
+Date: Fri, 18 Jul 2025 10:05:22 +0000
+Message-ID: <426309.c3088889701@nixpkgs.nixlore.dev>
+In-Reply-To: <426309@nixpkgs.nixlore.dev>
+References: <426309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426329/commits/78b2f5da32a5c06ef9700517bb72d193fbb2af87
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426309#issuecomment-3088889701
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nuclear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Before I address this pr itself, I'd like to ~~rant about~~ _clarify_ a subtle difference between _encouraging_ better contributions vs _expecting_ high quality contributions.
 
-diff --git a/pkgs/development/python-modules/nuclear/default.nix b/pkgs/development/python-modules/nuclear/default.nix
-index 5daade948aa8..c25cd24c53bc 100644
---- a/pkgs/development/python-modules/nuclear/default.nix
-+++ b/pkgs/development/python-modules/nuclear/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "nuclear";
--  version = "2.3.1";
-+  version = "2.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "igrek51";
-     repo = "nuclear";
-     rev = version;
--    hash = "sha256-UeU803SYMBLSWXjuxtWP2R2dBumRom+qsj2ljTiYFm0=";
-+    hash = "sha256-0jeRoWk1PRyIEoEhWsA/9FtMy7CcN4mZpLpC6FZyM/A=";
-   };
- 
-   build-system = [ setuptools ];
+I'm not saying you _are_ advocating for perfection, but I worry that without clarification it could be interpreted that way and/or become a slippery slope in that direction.
+
+> We'll somehow need to find a way to motivate authors to understand the contribution guidelines first, before they open the PR - so that they already have the changelog sorted out.
+
+I don't think this is an achievable goal, at least for the majority of (new or casual) authors.
+
+I'm all for encouraging contributors to read guidance, but the harder we push for this being an expectation or prerequisite, the more friction we create for contributors.
+
+I don't think it is controversial to say that most people learn best via practical experience. In this case that means the best way to learn to contribute to nixpkgs is to attempt contribute to nixpkgs. By definition, this means mistakes will be made, and that is ok.
+
+The more (or the more prominently) we reference guidance like CONTRIBUTING.md, the more likely people are to know it exists and the more likely they are to read or reference it; but the more we _insist_ upon it being read, the more likely we are to discourage new contributors (who may otherwise grow into experienced contributors).
+
+I don't recall how much documentation I consumed before/while creating my first PRs, but I can guarantee I didn't read CONTRIBUTING.md cover-to-cover!
+
+TL;DR: Encourage reading docs, but don't discourage creating (imperfect) PRs.
+
+---
+
+> The notes about the changelog or the upstream homepage are important.. but are too late to add here. They should already be in the commit 
+
+Yes, they are technically too late. However even so, a reminder about something that should already have been done can still cause someone to go back and amend their commits before continuing with the PR.
+
+I don't think the template _not being the ideal place_ to learn or be reminded of some important guidance means it definitely shouldn't be there. Rather, I think this can be judged on a case-by-case basis. This comment isn't an argument either way for this specific reminder, though.
+
+I'll address this in the relevant thread, but I suspect we can compromise here.
