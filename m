@@ -1,46 +1,127 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extension-update: remove unused script and fix some ruff warning
-Date: Fri, 18 Jul 2025 03:07:57 +0000
-Message-ID: <426267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extension-update: remove unused script
+Date: Fri, 18 Jul 2025 03:07:58 +0000
+Message-ID: <426267.patch.78f79d0ec685@nixpkgs.nixlore.dev>
+In-Reply-To: <426267@nixpkgs.nixlore.dev>
+References: <426267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426267/commits/78f79d0ec685be56b722d1b01c336860d63ba253
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../vscode_extension_batch_update.py          | 102 ------------------
+ 1 file changed, 102 deletions(-)
+ delete mode 100755 pkgs/by-name/vs/vscode-extension-update/vscode_extension_batch_update.py
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426267
-base-commit: eb1bf80cfe7aa2bc5d59a24f8249885b75f0eb1d
+diff --git a/pkgs/by-name/vs/vscode-extension-update/vscode_extension_batch_update.py b/pkgs/by-name/vs/vscode-extension-update/vscode_extension_batch_update.py
+deleted file mode 100755
+index 7d85cde5a9c2..000000000000
+--- a/pkgs/by-name/vs/vscode-extension-update/vscode_extension_batch_update.py
++++ /dev/null
+@@ -1,102 +0,0 @@
+-#! /usr/bin/env nix-shell
+-#! nix-shell -i python3 -p nix python3 python3Packages.loguru nix-search-tv vscode-extension-update gitMinimal
+-
+-import argparse
+-import subprocess
+-
+-from loguru import logger
+-
+-
+-class VSCodeExtensionBatchUpdater:
+-    # Extensions to be skipped
+-    _excluded_extensions = [
+-        # wrong upstream constraint: 0.10.x
+-        "vscode-extensions.ms-vscode.theme-tomorrowkit",
+-        "vscode-extensions.richie5um2.snake-trail",
+-        # not supported
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-cs",
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-de",
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-es",
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-fr",
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-it",
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-ja",
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-ko",
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-pl",
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-pt-br",
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-qps-ploc",
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-ru",
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-tr",
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-zh-hans",
+-        "vscode-extensions.ms-ceintl.vscode-language-pack-zh-hant",
+-    ]
+-
+-    # Unable to determine the correct file location
+-    _extension_file_map = {
+-        "vscode-extensions.hashicorp.terraform": "pkgs/applications/editors/vscode/extensions/hashicorp.terraform/default.nix",
+-        "vscode-extensions.betterthantomorrow.calva": "pkgs/applications/editors/vscode/extensions/betterthantomorrow.calva/default.nix",
+-    }
+-
+-    def __init__(self):
+-        self.parser = argparse.ArgumentParser(
+-            description="Batch update VSCode extensions"
+-        )
+-
+-    def execute_command(
+-        self, command, env: dict[str, str] = None, shell: bool = False
+-    ) -> str:
+-        logger.debug("Executing command: {} (shell={})", command, shell)
+-        return subprocess.run(
+-            command,
+-            check=True,
+-            capture_output=True,
+-            text=True,
+-            env=env,
+-            shell=shell,
+-        ).stdout.strip()
+-
+-    def _get_extension_list(self) -> list[str]:
+-        # Get extension list from nix-search-tv output
+-        command = "nix-search-tv print | grep '^nixpkgs/ vscode-extensions\\.' | cut -d' ' -f2-"
+-        output = self.execute_command(command, shell=True)
+-        extension_list = output.splitlines()
+-        logger.info("Found {} extensions: {}", len(extension_list), extension_list)
+-        return extension_list
+-
+-    def _has_update_script(self, extension: str) -> bool:
+-        try:
+-            result = self._get_nix_attribute(f"{extension}.updateScript")
+-            return "not found" not in result
+-        except subprocess.CalledProcessError:
+-            return False
+-
+-    def _get_nix_attribute(self, attribute: str) -> str:
+-        return self.execute_command(["nix", "eval", "--raw", "-f", ".", attribute])
+-
+-    def _get_extension_filename(self, extension: str) -> str | None:
+-        return self._extension_file_map.get(extension)
+-
+-    def _update_extension(self, extension: str) -> None:
+-        logger.info("Updating extension: {}", extension)
+-        if extension in self._excluded_extensions:
+-            return
+-        try:
+-            if self._has_update_script(extension):
+-                return
+-            update_command = ["vscode-extension-update", extension, "--commit"]
+-            filename = self._get_extension_filename(extension)
+-            if filename:
+-                update_command.extend(["--override-filename", filename])
+-            self.execute_command(update_command)
+-            logger.info("Updated extension: {}", extension)
+-        except subprocess.CalledProcessError:
+-            logger.error("Failed to update extension: {}", extension)
+-            self.execute_command(["git", "restore", "."])
+-
+-    def run(self) -> None:
+-        for extension in self._get_extension_list():
+-            self._update_extension(extension)
+-
+-
+-if __name__ == "__main__":
+-    updater = VSCodeExtensionBatchUpdater()
+-    updater.run()
