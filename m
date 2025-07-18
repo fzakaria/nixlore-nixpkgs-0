@@ -1,17 +1,23 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: 31.1.0 -> 31.1.1
-Date: Fri, 18 Jul 2025 21:17:28 +0000
-Message-ID: <426305.r3034847104@nixpkgs.nixlore.dev>
-In-Reply-To: <426305@nixpkgs.nixlore.dev>
-References: <426305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flow-control: 0.3.2 > 0.4.0
+Date: Fri, 18 Jul 2025 21:18:31 +0000
+Message-ID: <426453.c3090739843@nixpkgs.nixlore.dev>
+In-Reply-To: <426453@nixpkgs.nixlore.dev>
+References: <426453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426305#pullrequestreview-3034847104
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426453#issuecomment-3090739843
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Due to slow internet I just managed to rebase. Regarding the changelog and diff, could you help by elaborating? I included a link to the GitHub Release of the project that this PR is for. I'm not aware of any other changelog for this project
 
-Reviewed-by: jonhermansen <jonhermansen@users.noreply.github.com>
+I usually put the following into the commit message of the update commit:
+
+Changelog: https://github.com/neurocyte/flow/releases/tag/v0.4.0
+Diff: https://github.com/neurocyte/flow/compare/v0.3.2...v0.4.0
+
+So similar to how you did it, just with additional diff URL.
+I get the diff URL by visiting the release page then selecting `Compare` to the right and choosing the version we are updating from.
