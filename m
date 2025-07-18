@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.taglib: 2.1 -> 2.1.1
-Date: Fri, 18 Jul 2025 21:30:16 +0000
-Message-ID: <426498.patch.577422ac4fe1@nixpkgs.nixlore.dev>
-In-Reply-To: <426498@nixpkgs.nixlore.dev>
-References: <426498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] _7zz: 24.09 -> 25.00
+Date: Fri, 18 Jul 2025 21:31:00 +0000
+Message-ID: <426499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426498/commits/577422ac4fe15bfdc35e75442cab66e1908d3623
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426499
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taglib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #423616.
 
-diff --git a/pkgs/by-name/ta/taglib/package.nix b/pkgs/by-name/ta/taglib/package.nix
-index fc9ad9d6f58a..8b23abdf2c27 100644
---- a/pkgs/by-name/ta/taglib/package.nix
-+++ b/pkgs/by-name/ta/taglib/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "taglib";
--  version = "2.1";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "taglib";
-     repo = "taglib";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-1eIx4Lp/GZEBdHJcMN1zvctxJK2OAywuPzBwgtZgbmE=";
-+    hash = "sha256-pzsjZgtr9icfXWxsZoA5GXf9k3gh92DzJRcp87T0PVQ=";
-   };
- 
-   strictDeps = true;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426499
+base-commit: f01fe91b0108a7aff99c99f2e9abbc45db0adc2a
