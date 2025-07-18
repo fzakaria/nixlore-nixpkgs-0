@@ -1,15 +1,16 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-gtk-theme: fix wallpaper installation
-Date: Fri, 18 Jul 2025 03:01:15 +0000
-Message-ID: <425616.merged.1752807675@nixpkgs.nixlore.dev>
-In-Reply-To: <425616@nixpkgs.nixlore.dev>
-References: <425616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.12.2 -> 0.12.3
+Date: Fri, 18 Jul 2025 04:23:17 +0000
+Message-ID: <425761.c3086673277@nixpkgs.nixlore.dev>
+In-Reply-To: <425761@nixpkgs.nixlore.dev>
+References: <425761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425616
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425761#issuecomment-3086673277
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb1bf80cfe7aa2bc5d59a24f8249885b75f0eb1d.
+Successfully created backport PR for `release-25.05`:
+- #426279
