@@ -1,55 +1,89 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ctypes_stubs_js: remove at 0.1
-Date: Fri, 18 Jul 2025 20:13:22 +0000
-Message-ID: <426476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ctypes_stubs_js: remove at 0.1
+Date: Fri, 18 Jul 2025 20:13:23 +0000
+Message-ID: <426476.patch.3d30418b541f@nixpkgs.nixlore.dev>
+In-Reply-To: <426476@nixpkgs.nixlore.dev>
+References: <426476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426476/commits/3d30418b541ff502ad024e64fc47b4c4c5d07a38
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc maintainer @bezmuth
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ocaml-modules/ctypes_stubs_js/default.nix | 48 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  4 --
+ 2 files changed, 52 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426476
-base-commit: 6336f6a7cb7b0fd914c9d33c45a7613dc3d7cc3c
+diff --git a/pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix b/pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix
+deleted file mode 100644
+index d80c1c5f3d10..000000000000
+--- a/pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitLab,
+-  buildDunePackage,
+-  integers_stubs_js,
+-  ctypes,
+-  ppx_expect,
+-  js_of_ocaml-compiler,
+-  nodejs,
+-  stdenv,
+-}:
+-
+-buildDunePackage rec {
+-  pname = "ctypes_stubs_js";
+-  version = "0.1";
+-
+-  minimalOCamlVersion = "4.08";
+-
+-  src = fetchFromGitLab {
+-    owner = "nomadic-labs";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-OJIzg2hnwkXkQHd4bRR051eLf4HNWa/XExxbj46SyUs=";
+-  };
+-
+-  propagatedBuildInputs = [ integers_stubs_js ];
+-  nativeCheckInputs = [
+-    nodejs
+-    (
+-      if lib.versionAtLeast js_of_ocaml-compiler.version "6.0" then
+-        js_of_ocaml-compiler.override { version = "5.9.1"; }
+-      else
+-        js_of_ocaml-compiler
+-    )
+-  ];
+-  checkInputs = [
+-    ctypes
+-    ppx_expect
+-  ];
+-  doCheck = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
+-
+-  meta = {
+-    description = "Js_of_ocaml Javascript stubs for the OCaml ctypes library";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ bezmuth ];
+-    homepage = "https://gitlab.com/nomadic-labs/ctypes_stubs_js";
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 6a323c16944d..e29e116697ab 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -324,10 +324,6 @@ let
+ 
+         ctypes-foreign = callPackage ../development/ocaml-modules/ctypes/foreign.nix { };
+ 
+-        ctypes_stubs_js = callPackage ../development/ocaml-modules/ctypes_stubs_js {
+-          inherit (pkgs) nodejs;
+-        };
+-
+         cudf = callPackage ../development/ocaml-modules/cudf { };
+ 
+         curly = callPackage ../development/ocaml-modules/curly {
