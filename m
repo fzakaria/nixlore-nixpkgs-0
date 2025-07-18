@@ -1,19 +1,31 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flow-control: 0.3.2 > 0.4.0
-Date: Fri, 18 Jul 2025 21:32:42 +0000
-Message-ID: <426453.c3090769766@nixpkgs.nixlore.dev>
-In-Reply-To: <426453@nixpkgs.nixlore.dev>
-References: <426453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 2.1.1 -> 2.1.2
+Date: Fri, 18 Jul 2025 21:33:45 +0000
+Message-ID: <426127.c3090771402@nixpkgs.nixlore.dev>
+In-Reply-To: <426127@nixpkgs.nixlore.dev>
+References: <426127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426453#issuecomment-3090769766
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426127#issuecomment-3090771402
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh I see, thanks for the help. I'll include that if you think it's necessary
+## `nixpkgs-review` result
 
-No thank you for updating! I tried it myself but didn't get the zon2nix working. I even tried using https://github.com/nix-community/zon2nix which led to a `parseError`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-As for including the diff, I am not sure whether that's just good style or a hard requirement for merging.
+Command: `nixpkgs-review pr 426127`
+Commit: `c2d7b8bfc494f234d191322a7c387a9ff67e1786`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- commafeed
+
+  :white_check_mark: 1 package built:
+
+- biome
