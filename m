@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnd: 0.19.1 -> 0.19.2
-Date: Fri, 18 Jul 2025 09:13:02 +0000
-Message-ID: <425839.merged.1752829982@nixpkgs.nixlore.dev>
-In-Reply-To: <425839@nixpkgs.nixlore.dev>
-References: <425839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mesa: 25.1.7 -> 25.2.0
+Date: Fri, 18 Jul 2025 09:34:22 +0000
+Message-ID: <425843.r3032866503@nixpkgs.nixlore.dev>
+In-Reply-To: <425843@nixpkgs.nixlore.dev>
+References: <425843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425839
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425843#pullrequestreview-3032866503
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc8036146d631ad528ca5e9a4dfae96a344d461d.
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
