@@ -1,121 +1,155 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lixPackageSets.lix_2_92: drop
-Date: Fri, 18 Jul 2025 02:17:40 +0000
-Message-ID: <426260.patch.5d4210ba4e9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lix: add "removal messages" and restore old aliases
+Date: Fri, 18 Jul 2025 02:17:41 +0000
+Message-ID: <426260.patch.db848140ebc7@nixpkgs.nixlore.dev>
 In-Reply-To: <426260@nixpkgs.nixlore.dev>
 References: <426260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260/commits/5d4210ba4e9e0a5b100c3b84c7e5c8b6e17f5aa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260/commits/db848140ebc769990ed8b86d610d511bc5c45b92
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After discussing with the nixpkgs developers and Lix developers, we came
-to the conclusion that we could also drop directly 2.92 as this is not a
-much used version and 2.93 has no known regression over 2.92 (only
-advantages).
+This ensures that evaluation doesn't suddenly break with cryptic
+messages and add a nice message for users.
 
-To reduce the maintenance churn on the Lix team, we drop this version
-for 25.11 and will maintain only for the lifetime of 25.05.
-
-Change-Id: I4ee310df31d36b92e394ff2dfebd589d10b12228
+Change-Id: I1959ae7421c8a46ed93476bb014b84cfb26a4322
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/tools/package-management/lix/default.nix | 82 ++++---------------
- 1 file changed, 18 insertions(+), 64 deletions(-)
+ pkgs/tools/package-management/lix/default.nix | 102 +++++++++++-------
+ 1 file changed, 61 insertions(+), 41 deletions(-)
 
 diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index 22534b5336e9..2cfab091c302 100644
+index 2cfab091c302..727ae28b0feb 100644
 --- a/pkgs/tools/package-management/lix/default.nix
 +++ b/pkgs/tools/package-management/lix/default.nix
-@@ -128,70 +128,24 @@ let
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  config,
+   stdenv,
+   makeScopeWithSplicing',
+   generateSplicesForMkScope,
+@@ -127,6 +128,12 @@ let
+           };
          };
      };
++
++  removedMessage = version: ''
++    Lix ${version} is now removed from this revision of Nixpkgs. Consider upgrading to stable or the latest version.
++
++          If you notice a problem while upgrading disrupting your workflows which did not occur in version ${version}, please reach out to the Lix team.
++  '';
  in
--lib.makeExtensible (self: {
--  inherit makeLixScope;
--
--  lix_2_92 = self.makeLixScope {
--    attrName = "lix_2_92";
--
--    lix-args = rec {
--      version = "2.92.3";
--
--      src = fetchFromGitHub {
--        owner = "lix-project";
--        repo = "lix";
--        rev = version;
--        hash = "sha256-iP2iUDxA99RcgQyZROs7bQw8pqxa1vFudRqjAIHg9Iw=";
--      };
--
--      patches = [
--        # Support for lowdown >= 1.4, https://gerrit.lix.systems/c/lix/+/3731
--        (fetchpatch2 {
--          name = "lix-lowdown-1.4.0.patch";
--          url = "https://git.lix.systems/lix-project/lix/commit/858de5f47a1bfd33835ec97794ece339a88490f1.patch";
--          hash = "sha256-FfLO2dFSWV1qwcupIg8dYEhCHir2XX6/Hs89eLwd+SY=";
--        })
--      ];
--
+ lib.makeExtensible (
+   self:
+@@ -147,53 +154,66 @@ lib.makeExtensible (
+           hash = "sha256-Oqw04eboDM8rrUgAXiT7w5F2uGrQdt8sGX+Mk6mVXZQ=";
+         };
+ 
 -      cargoDeps = rustPlatform.fetchCargoVendor {
 -        name = "lix-${version}";
 -        inherit src;
 -        hash = "sha256-YMyNOXdlx0I30SkcmdW/6DU0BYc3ZOa2FMJSKMkr7I8=";
--      };
--    };
--
--    nix-eval-jobs-args = rec {
--      version = "2.92.0";
--      src = fetchgit {
--        url = "https://git.lix.systems/lix-project/nix-eval-jobs.git";
--        rev = version;
--        hash = "sha256-tPr61X9v/OMVt7VXOs1RRStciwN8gDGxEKx+h0/Fg48=";
--      };
--    };
++        cargoDeps = rustPlatform.fetchCargoVendor {
++          name = "lix-${version}";
++          inherit src;
++          hash = "sha256-YMyNOXdlx0I30SkcmdW/6DU0BYc3ZOa2FMJSKMkr7I8=";
++        };
+       };
+     };
 -  };
--
--  lix_2_93 = self.makeLixScope {
--    attrName = "lix_2_93";
--
+ 
+-  git = self.makeLixScope {
+-    attrName = "git";
++    git = self.makeLixScope {
++      attrName = "git";
+ 
 -    lix-args = rec {
--      version = "2.93.3";
--
+-      version = "2.94.0-pre-20250807_${builtins.substring 0 12 src.rev}";
++      lix-args = rec {
++        version = "2.94.0-pre-20250807_${builtins.substring 0 12 src.rev}";
+ 
 -      src = fetchFromGitea {
 -        domain = "git.lix.systems";
 -        owner = "lix-project";
 -        repo = "lix";
--        rev = version;
--        hash = "sha256-Oqw04eboDM8rrUgAXiT7w5F2uGrQdt8sGX+Mk6mVXZQ=";
+-        rev = "8bbd5e1d0df9c31b4d86ba07bc85beb952e42ccb";
+-        hash = "sha256-P+WiN95OjCqHhfygglS/VOFTSj7qNdL5XQDo2wxhQqg=";
 -      };
--
--      patches = [
--        # Support for lowdown >= 1.4, https://gerrit.lix.systems/c/lix/+/3731
--        (fetchpatch2 {
--          name = "lix-lowdown-1.4.0.patch";
--          url = "https://git.lix.systems/lix-project/lix/commit/858de5f47a1bfd33835ec97794ece339a88490f1.patch";
--          hash = "sha256-FfLO2dFSWV1qwcupIg8dYEhCHir2XX6/Hs89eLwd+SY=";
--        })
--      ];
-+lib.makeExtensible (
-+  self:
-+  {
-+    inherit makeLixScope;
-+
-+    lix_2_93 = self.makeLixScope {
-+      attrName = "lix_2_93";
-+
-+      lix-args = rec {
-+        version = "2.93.3";
-+
 +        src = fetchFromGitea {
 +          domain = "git.lix.systems";
 +          owner = "lix-project";
 +          repo = "lix";
-+          rev = version;
-+          hash = "sha256-Oqw04eboDM8rrUgAXiT7w5F2uGrQdt8sGX+Mk6mVXZQ=";
++          rev = "8bbd5e1d0df9c31b4d86ba07bc85beb952e42ccb";
++          hash = "sha256-P+WiN95OjCqHhfygglS/VOFTSj7qNdL5XQDo2wxhQqg=";
 +        };
  
-       cargoDeps = rustPlatform.fetchCargoVendor {
-         name = "lix-${version}";
+-      cargoDeps = rustPlatform.fetchCargoVendor {
+-        name = "lix-${version}";
+-        inherit src;
+-        hash = "sha256-APm8m6SVEAO17BBCka13u85/87Bj+LePP7Y3zHA3Mpg=";
++        cargoDeps = rustPlatform.fetchCargoVendor {
++          name = "lix-${version}";
++          inherit src;
++          hash = "sha256-APm8m6SVEAO17BBCka13u85/87Bj+LePP7Y3zHA3Mpg=";
++        };
+       };
+     };
+-  };
+-
+-  latest = self.lix_2_93;
+-
+-  stable = self.lix_2_93;
+ 
+-  # Previously, `nix-eval-jobs` was not packaged here, so we export an
+-  # attribute with the previously-expected structure for compatibility. This
+-  # is also available (for now) as `pkgs.lixVersions`.
+-  renamedDeprecatedLixVersions =
+-    let
+-      mkAlias =
+-        version:
+-        lib.warnOnInstantiate "'lixVersions.${version}' has been renamed to 'lixPackageSets.${version}.lix'"
+-          self.${version}.lix;
+-    in
+-    lib.dontRecurseIntoAttrs {
+-      # NOTE: Do not add new versions of Lix here.
+-      stable = mkAlias "stable";
+-      latest = mkAlias "latest";
+-    };
+-})
++    latest = self.lix_2_93;
++
++    stable = self.lix_2_93;
++
++    # Previously, `nix-eval-jobs` was not packaged here, so we export an
++    # attribute with the previously-expected structure for compatibility. This
++    # is also available (for now) as `pkgs.lixVersions`.
++    renamedDeprecatedLixVersions =
++      let
++        mkAlias =
++          version:
++          lib.warnOnInstantiate "'lixVersions.${version}' has been renamed to 'lixPackageSets.${version}.lix'"
++            self.${version}.lix;
++      in
++      lib.dontRecurseIntoAttrs {
++        # NOTE: Do not add new versions of Lix here.
++        stable = mkAlias "stable";
++        latest = mkAlias "latest";
++      }
++      // lib.optionalAttrs config.allowAliases {
++        # Legacy removed versions. We keep their aliases until the lixPackageSets one is dropped.
++        lix_2_90 = mkAlias "lix_2_90";
++        lix_2_91 = mkAlias "lix_2_91";
++      };
++  }
++  // lib.optionalAttrs config.allowAliases {
++    # Removed versions.
++    # When removing a version, add an alias with a date attached to it so we can clean it up after a while.
++    lix_2_90 = throw (removedMessage "2.90"); # added in 2025-09-11
++    lix_2_91 = throw (removedMessage "2.91"); # added in 2025-09-11
++    lix_2_92 = throw (removedMessage "2.92"); # added in 2025-09-11
++  }
++)
