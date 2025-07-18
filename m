@@ -1,68 +1,119 @@
-From: "xllvrr" <xllvrr@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?redshift-1.12_failed_with_exit_code_1_after_=E2=8F=B1_10s_in_co?= =?utf-8?q?nfigurePhase?=
-Date: Fri, 18 Jul 2025 10:59:46 +0000
-Message-ID: <426342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Fri, 18 Jul 2025 11:01:20 +0000
+Message-ID: <426325.c3089082369@nixpkgs.nixlore.dev>
+In-Reply-To: <426325@nixpkgs.nixlore.dev>
+References: <426325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426342
-X-GitHub-Login: xllvrr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426325#issuecomment-3089082369
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that there is an error with the redshift package where some autoconf macros are obsolete. The AC_HELP_STRING one in particular occurs about 4 times. Tried to run the autoupdate command but it's not available to path so not quite sure what to do. (Also tried removing redshift config from configuration.nix but it doesn't seem to take hold)
+## `nixpkgs-review` result for [#426325](https://github.com/NixOS/nixpkgs/pull/426325)
 
-```
-error: builder for '/nix/store/3qsci70phw1hn446whflkm62g3fnmmil-redshift-1.12.drv' failed with exit code 1;
-      Running phase: unpackPhase
-      @nix { "action": "setPhase", "phase": "unpackPhase" }
-      unpacking source archive /nix/store/dpx45gfjiqayfgx0qzld94acaid3n1rc-source
-      source root is source
-      Running phase: patchPhase
-      @nix { "action": "setPhase", "phase": "patchPhase" }
-      applying patch /nix/store/bwsmlqhwwc4pag6raa759n2b01xr9bz7-575.patch
-      patching file bootstrap
-      patching file configure.ac
-      Running phase: updateAutotoolsGnuConfigScriptsPhase
-      @nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-      Running phase: configurePhase
-      @nix { "action": "setPhase", "phase": "configurePhase" }
-      aclocal: warning: couldn't open directory 'm4': No such file or directory
-      libtoolize: putting auxiliary files in '.'.
-      libtoolize: copying file './ltmain.sh'
-      libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
-      libtoolize: copying file 'm4/libtool.m4'
-      libtoolize: copying file 'm4/ltoptions.m4'
-      libtoolize: copying file 'm4/ltsugar.m4'
-      libtoolize: copying file 'm4/ltversion.m4'
-      libtoolize: copying file 'm4/lt~obsolete.m4'
-      configure.ac:14: warning: The macro 'AC_PROG_CC_C99' is obsolete.
-      configure.ac:14: You should run autoupdate.
-      ./lib/autoconf/c.m4:1662: AC_PROG_CC_C99 is expanded from...
-      configure.ac:14: the top level
-      configure.ac:15: warning: The macro 'AC_PROG_LIBTOOL' is obsolete.
-      configure.ac:15: You should run autoupdate.
-      m4/libtool.m4:100: AC_PROG_LIBTOOL is expanded from...
-      configure.ac:15: the top level
-      configure.ac:19: warning: The macro 'AC_PROG_INTLTOOL' is obsolete.
-      configure.ac:19: You should run autoupdate.
-      m4/intltool.m4:209: AC_PROG_INTLTOOL is expanded from...
-      configure.ac:19: the top level
-      configure.ac:19: warning: AM_NLS is m4_require'd but not m4_defun'd
-      m4/intltool.m4:27: IT_PROG_INTLTOOL is expanded from...
-      m4/intltool.m4:209: AC_PROG_INTLTOOL is expanded from...
-      configure.ac:19: the top level
-       > configure.ac:227: the top level
-       > configure.ac:251: warning: The macro 'AC_HELP_STRING' is obsolete.
-       > configure.ac:251: You should run autoupdate.
-       > ./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
-       > ./lib/autoconf/general.m4:1534: AC_ARG_ENABLE is expanded from...
-       > configure.ac:251: the top level
-       > configure:14086: error: possibly undefined macro: AM_NLS
-       >       If this token and others are legitimate, please use m4_pattern_allow.
-       >       See the Autoconf documentation.
-       > autoreconf: error: /nix/store/0qmqybsb86p5g6vqxj992grj9hyh72wa-autoconf-2.72/bin/autoconf failed with exit status: 1
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 426325`
+
+Logs: https://github.com/honnip/nixpkgs-review-gha/actions/runs/16367646808
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/426342
+### `aarch64-linux`
+
+  :white_check_mark: 86 packages built:
+
+- gnomeExtensions.aare-guru
+- gnomeExtensions.add-custom-text-to-workspace-indicators
+- gnomeExtensions.airpod-battery-monitor
+- gnomeExtensions.alternate-menu-for-hplip2
+- gnomeExtensions.always-on-top
+- gnomeExtensions.amd-gpu-rocm-info
+- gnomeExtensions.app-hider
+- gnomeExtensions.app-icons-taskbar
+- gnomeExtensions.application-and-window-view-key-remapper
+- gnomeExtensions.application-tabs
+- gnomeExtensions.apps
+- gnomeExtensions.ascii-emoji
+- gnomeExtensions.audio-switch-shortcuts
+- gnomeExtensions.auto-cpufreq-switcher
+- gnomeExtensions.autohide-battery-percentage
+- gnomeExtensions.battery-drop-rate
+- gnomeExtensions.bluetooth-battery-meter
+- gnomeExtensions.break-reminder
+- gnomeExtensions.currency-conversion-rate
+- gnomeExtensions.custom-command-list
+- gnomeExtensions.custom-window-controls
+- gnomeExtensions.dash-to-dock
+- gnomeExtensions.disable-workspace-switch-animation-for-gnome-40
+- gnomeExtensions.files-launcher
+- gnomeExtensions.floating-mini-panel
+- gnomeExtensions.frequency-boost-switch
+- gnomeExtensions.gjs-osk
+- gnomeExtensions.gnoming-profiles
+- gnomeExtensions.gtk3-auto-dark
+- gnomeExtensions.gtk4-desktop-icons-ng-ding
+- gnomeExtensions.headsetcontrol
+- gnomeExtensions.hijri-date
+- gnomeExtensions.hue-control
+- gnomeExtensions.kmonad-toggle
+- gnomeExtensions.lilypad
+- gnomeExtensions.lockscreen-extension
+- gnomeExtensions.media-controls
+- gnomeExtensions.messaging-menu
+- gnomeExtensions.move-all-windows-to-primary-screen
+- gnomeExtensions.network-share-automount
+- gnomeExtensions.notes-with-history
+- gnomeExtensions.notification-banner-reloaded
+- gnomeExtensions.notification-configurator
+- gnomeExtensions.notification-filter
+- gnomeExtensions.openrgb-accent-color-sync
+- gnomeExtensions.otp-keys
+- gnomeExtensions.passwordstore-manager
+- gnomeExtensions.quick-launch
+- gnomeExtensions.quick-settings-audio-panel
+- gnomeExtensions.quick-settings-tweaker
+- gnomeExtensions.quran-player
+- gnomeExtensions.reminder-alarm-clock
+- gnomeExtensions.scale-by-display
+- gnomeExtensions.screen-brightness-governor
+- gnomeExtensions.server-status-indicator
+- gnomeExtensions.shyriiwook
+- gnomeExtensions.simple-break-reminder
+- gnomeExtensions.simpleweather
+- gnomeExtensions.smart-auto-move-ng
+- gnomeExtensions.somafm-internet-radio
+- gnomeExtensions.stretch-break-companion
+- gnomeExtensions.strings
+- gnomeExtensions.system-hud
+- gnomeExtensions.system-monitor-3
+- gnomeExtensions.systemd-offline-update-indicator
+- gnomeExtensions.task-up-ultralite
+- gnomeExtensions.temptracker
+- gnomeExtensions.thinkpad-battery-threshold
+- gnomeExtensions.thinkpad-thermal
+- gnomeExtensions.tlp-profile-switcher
+- gnomeExtensions.toggle-headphone
+- gnomeExtensions.top-bar-organizer
+- gnomeExtensions.tophat
+- gnomeExtensions.topnetgraph
+- gnomeExtensions.touchpad-switcher
+- gnomeExtensions.transparent-inactive-windows
+- gnomeExtensions.ulauncher-toggle
+- gnomeExtensions.uptimerobot-monitor
+- gnomeExtensions.uxplay-control
+- gnomeExtensions.wallpaper-slideshow
+- gnomeExtensions.whoami-in-top-bar
+- gnomeExtensions.window-centering
+- gnomeExtensions.window-is-ready-remover
+- gnomeExtensions.workday-reminder
+- gnomeExtensions.xwayland-indicator
+- gnomeExtensions.yaru-like-panel
+
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.gnome-extensions
