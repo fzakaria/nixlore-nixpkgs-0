@@ -1,15 +1,22 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] erlang: 26.2.5.13 -> 26.2.5.14, 27.3.4.1 -> 27.3.4.2, 28.0.1 -> 28.0.2
-Date: Fri, 18 Jul 2025 12:20:11 +0000
-Message-ID: <426160.merged.1752841211@nixpkgs.nixlore.dev>
-In-Reply-To: <426160@nixpkgs.nixlore.dev>
-References: <426160@nixpkgs.nixlore.dev>
+Subject: Re: `nix flake update` on system flake seems to break `nixos-rebuild` some times
+Date: Fri, 18 Jul 2025 12:20:12 +0000
+Message-ID: <426332.c3089306755@nixpkgs.nixlore.dev>
+In-Reply-To: <426332@nixpkgs.nixlore.dev>
+References: <426332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426160
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426332#issuecomment-3089306755
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be5b18ea26d590343313d748d389003089893332.
+`dvdauthor` fails to build, so report _that_.
+
+And that was fixed, see https://github.com/NixOS/nixpkgs/issues/426212, so next step is to just wait. But this is issue should be closed as duplicate.
+
+> * why does this happen?
+> * is it error on my side, or nixpkgs side?
+
+You have to read the error. In this case the issue was in nixpkgs, next time it might not be.
