@@ -1,22 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_91: mark as broken on darwin
-Date: Fri, 18 Jul 2025 16:32:18 +0000
-Message-ID: <426430.rc2216454012@nixpkgs.nixlore.dev>
-In-Reply-To: <426430.rc2216432524@nixpkgs.nixlore.dev>
-References: <426430@nixpkgs.nixlore.dev> <426430.rc2216432524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nauty: 2.8.9 -> 2.9.0
+Date: Fri, 18 Jul 2025 16:41:05 +0000
+Message-ID: <426254.merged.1752856865@nixpkgs.nixlore.dev>
+In-Reply-To: <426254@nixpkgs.nixlore.dev>
+References: <426254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426430#discussion_r2216454012
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426254
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/couchdb/3.nix b/pkgs/servers/http/couchdb/3.nix
-> @@ -68,6 +68,7 @@ stdenv.mkDerivation rec {
->      homepage = "https://couchdb.apache.org";
->      license = licenses.asl20;
->      platforms = platforms.all;
-> +    broken = stdenv.hostPlatform.isDarwin; # spidermonkey is broken on darwin
-
-Alternatively I can change `platforms` to only be Linux.
+Merged into master as 69f3e77cb542b21f82e81003562b7fc598740cef.
