@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebrowser: 2.36.0 -> 2.40.1
-Date: Fri, 18 Jul 2025 22:48:04 +0000
-Message-ID: <425949.c3091158962@nixpkgs.nixlore.dev>
-In-Reply-To: <425949@nixpkgs.nixlore.dev>
-References: <425949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcping-rs: init at 1.2.18
+Date: Fri, 18 Jul 2025 23:05:09 +0000
+Message-ID: <425909.r3034965438@nixpkgs.nixlore.dev>
+In-Reply-To: <425909@nixpkgs.nixlore.dev>
+References: <425909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425949#issuecomment-3091158962
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425909#pullrequestreview-3034965438
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, i'll check tomorrow once CI has had a crack at it :)
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
