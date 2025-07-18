@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slacky: a few fixes
-Date: Fri, 18 Jul 2025 17:13:22 +0000
-Message-ID: <426438.c3090134244@nixpkgs.nixlore.dev>
-In-Reply-To: <426438@nixpkgs.nixlore.dev>
-References: <426438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/comma: init
+Date: Fri, 18 Jul 2025 17:13:23 +0000
+Message-ID: <426405.c3090134264@nixpkgs.nixlore.dev>
+In-Reply-To: <426405@nixpkgs.nixlore.dev>
+References: <426405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426438#issuecomment-3090134244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426405#issuecomment-3090134264
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
