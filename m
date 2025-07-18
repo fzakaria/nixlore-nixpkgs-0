@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.61.0 -> 7.62.0
-Date: Fri, 18 Jul 2025 17:40:03 +0000
-Message-ID: <426360.c3090197008@nixpkgs.nixlore.dev>
-In-Reply-To: <426360@nixpkgs.nixlore.dev>
-References: <426360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] signal-desktop: 7.61.0 -> 7.62.0
+Date: Fri, 18 Jul 2025 17:40:40 +0000
+Message-ID: <426448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426360#issuecomment-3090197008
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426448
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-25.05`, triggered by a label in #426360.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426448
+base-commit: 141713f9af3a8670f06a52296edfa6710a208896
