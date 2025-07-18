@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosign: 2.5.0 -> 2.5.3
-Date: Fri, 18 Jul 2025 22:44:46 +0000
-Message-ID: <426513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosign: 2.5.0 -> 2.5.3
+Date: Fri, 18 Jul 2025 22:44:47 +0000
+Message-ID: <426513.patch.dffa225eb8b1@nixpkgs.nixlore.dev>
+In-Reply-To: <426513@nixpkgs.nixlore.dev>
+References: <426513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426513/commits/dffa225eb8b1b169df7a4dabc969f180eb41e0f3
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +16,64 @@ Changes:
 https://github.com/sigstore/cosign/releases/tag/v2.5.3
 https://github.com/sigstore/cosign/releases/tag/v2.5.2
 https://github.com/sigstore/cosign/releases/tag/v2.5.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/co/cosign/package.nix | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426513
-base-commit: 64f4c4f8a07663461ba66735cc4608e266c4de93
+diff --git a/pkgs/by-name/co/cosign/package.nix b/pkgs/by-name/co/cosign/package.nix
+index 52de7fc557cd..30556885da1d 100644
+--- a/pkgs/by-name/co/cosign/package.nix
++++ b/pkgs/by-name/co/cosign/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "cosign";
+-  version = "2.5.0";
++  version = "2.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "sigstore";
+     repo = "cosign";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-QvU+JpIcE9EX+ehRWvs2bS2VGgGVekNX8f5+mITIwU0=";
++    hash = "sha256-EpCG20SSZFNc/oMgyUP/oARNTrpkzNsTvsA0Wx+zI00=";
+   };
+ 
+   buildInputs = lib.optional (stdenv.hostPlatform.isLinux && pivKeySupport) (lib.getDev pcsclite);
+@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
+     installShellFiles
+   ];
+ 
+-  vendorHash = "sha256-qIi+Pp4XZg1GxOhM9fCyD9rPaIiQHhoQudB50gzWgrM=";
++  vendorHash = "sha256-YwSi1TqtcGE1sV9NLJ3lxA8kk0gL+9kTgcJzvIJRanE=";
+ 
+   subPackages = [
+     "cmd/cosign"
+@@ -50,14 +50,21 @@ buildGoModule (finalAttrs: {
+   preCheck = ''
+     # test all paths
+     unset subPackages
+-
+-    rm pkg/cosign/ctlog_test.go # Require network access
+-    rm pkg/cosign/tlog_test.go # Require network access
+-    rm cmd/cosign/cli/verify/verify_test.go # Require network access
+-    rm cmd/cosign/cli/verify/verify_blob_attestation_test.go # Require network access
+-    rm cmd/cosign/cli/verify/verify_blob_test.go # Require network access
+   '';
+ 
++  checkFlags =
++    let
++      # Skip tests that require network access
++      skippedTests = [
++        "TestLoadCertsKeylessVerification/default_fulcio"
++        "TestGetCTLogPubKeys"
++        "TestGetRekorPubKeys"
++        "TestVerifyEmbeddedSCT"
++        "TestValidateAndUnpackCertWithSCT"
++      ];
++    in
++    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
++
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd cosign \
+       --bash <($out/bin/cosign completion bash) \
