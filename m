@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] pkgsStatic.difftastic: fix build
-Date: Fri, 18 Jul 2025 08:36:33 +0000
-Message-ID: <426318.r3032597729@nixpkgs.nixlore.dev>
-In-Reply-To: <426318@nixpkgs.nixlore.dev>
-References: <426318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.7.21 -> 0.7.22
+Date: Fri, 18 Jul 2025 08:45:10 +0000
+Message-ID: <426276.c3088575182@nixpkgs.nixlore.dev>
+In-Reply-To: <426276@nixpkgs.nixlore.dev>
+References: <426276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426318#pullrequestreview-3032597729
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426276#issuecomment-3088575182
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+This will be the last version of `uv` that we backport, as `uv 0.8.0` was released. I'll open a PR for it once this is merged.
