@@ -1,20 +1,93 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] elixir-ls: fix elixir stdlib code detection, elixir: fix deterministic builds and 1.17 max OTP
-Date: Fri, 18 Jul 2025 16:18:52 +0000
-Message-ID: <426433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] elixir: add stdlib source and fix deterministic builds
+Date: Fri, 18 Jul 2025 16:18:53 +0000
+Message-ID: <426433.patch.1c10909eea3b@nixpkgs.nixlore.dev>
+In-Reply-To: <426433@nixpkgs.nixlore.dev>
+References: <426433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426433/commits/1c10909eea3b6fe7ed6bc4681c50296fe7cbb455
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #423588.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 480d93609df29cd3a244f112a76239cceab8aaed)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/426433
-base-commit: 7614d2e689489dd581b76ac70eb4407c855a41f3
+ .../interpreters/elixir/generic-builder.nix   | 32 +++++++++++--------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
+index d014d0cab673..4a15f07b3f58 100644
+--- a/pkgs/development/interpreters/elixir/generic-builder.nix
++++ b/pkgs/development/interpreters/elixir/generic-builder.nix
+@@ -1,5 +1,4 @@
+ {
+-  pkgs,
+   lib,
+   stdenv,
+   fetchFromGitHub,
+@@ -32,7 +31,7 @@ let
+     assertMsg
+     concatStringsSep
+     getVersion
+-    optional
++    optionals
+     optionalString
+     toInt
+     versions
+@@ -67,11 +66,13 @@ let
+       "${coreutils}/bin/env $out/bin/elixir"
+     else
+       "$out/bin/elixir";
++
++  erlc_opts = [ "deterministic" ] ++ optionals debugInfo [ "debug_info" ];
+ in
+ assert assertMsg (versionAtLeast (getVersion erlang) minimumOTPVersion) compatibilityMsg;
+ assert assertMsg maxAssert compatibilityMsg;
+ 
+-stdenv.mkDerivation ({
++stdenv.mkDerivation {
+   pname = "${baseName}";
+ 
+   inherit src version debugInfo;
+@@ -79,20 +80,23 @@ stdenv.mkDerivation ({
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ erlang ];
+ 
+-  LANG = "C.UTF-8";
+-  LC_TYPE = "C.UTF-8";
+-
+-  ERLC_OPTS =
+-    let
+-      erlc_opts = [ "deterministic" ] ++ optional debugInfo "debug_info";
+-    in
+-    "[${concatStringsSep "," erlc_opts}]";
++  env = {
++    LANG = "C.UTF-8";
++    LC_TYPE = "C.UTF-8";
++    DESTDIR = placeholder "out";
++    PREFIX = "/";
++    ERL_COMPILER_OPTIONS = "[${concatStringsSep "," erlc_opts}]";
++  };
+ 
+   preBuild = ''
+     patchShebangs ${escriptPath} || true
++  '';
+ 
+-    substituteInPlace Makefile \
+-      --replace "/usr/local" $out
++  # copy stdlib source files for LSP access
++  postInstall = ''
++    for d in lib/*; do
++      cp -R "$d/lib" "$out/lib/elixir/$d"
++    done
+   '';
+ 
+   postFixup = ''
+@@ -134,4 +138,4 @@ stdenv.mkDerivation ({
+     platforms = platforms.unix;
+     teams = [ teams.beam ];
+   };
+-})
++}
