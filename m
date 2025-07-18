@@ -1,22 +1,17 @@
-From: "Janrupf" <Janrupf@users.noreply.github.com>
+From: "isker" <isker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-jdk-17: fix build
-Date: Fri, 18 Jul 2025 02:10:03 +0000
-Message-ID: <425814.c3086427219@nixpkgs.nixlore.dev>
-In-Reply-To: <425814@nixpkgs.nixlore.dev>
-References: <425814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "emacs: disable native compilation on Darwin"
+Date: Fri, 18 Jul 2025 02:34:15 +0000
+Message-ID: <425558.rc2214745115@nixpkgs.nixlore.dev>
+In-Reply-To: <425558.rc2208586879@nixpkgs.nixlore.dev>
+References: <425558@nixpkgs.nixlore.dev> <425558.rc2208586879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425814#issuecomment-3086427219
-X-GitHub-Login: Janrupf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425558#discussion_r2214745115
+X-GitHub-Login: isker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to understand whats going on and I'm confused what this PR does. Does the `export BOOT_JDK` have the desired effect or does it just export an empty variable?
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
 
-What is the reason for the change in the configure args escaping?
-
----
-EDIT: I think I figured it out and I believe the changes in this PR aren't correct, at least not all the way. The reason `BOOT_JDK` now needs to be `export`ed is because due to `__structuredAttrs` its not passed as an environment variable anymore, but instead as a shell variable directly. IMO the better fix would be to move it to `env.BOOT_JDK` instead.
-
-I also think its better to `export NIX_CONFIGURE_FLAGS="$configureFlags"` instead of directly referencing them in the `sed` command, because if a `|` somehow ever ends up in the configure flags the sed command will break. This can be solved by substituting the way this was originally done via an environment variable, ie `NIX_CONFIGURE_FLAGS`
+At this point I guess we can close this PR? The situation remains spooky, in that we have no idea why things are fixed now. I think https://github.com/reckenrode/ld64/pull/1 will fix things fundamentally but it's unclear when/if that'll happen.
