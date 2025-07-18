@@ -1,15 +1,15 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: 0.16.0 -> 0.17.0
-Date: Fri, 18 Jul 2025 14:12:16 +0000
-Message-ID: <425887.closed.1752847936@nixpkgs.nixlore.dev>
-In-Reply-To: <425887@nixpkgs.nixlore.dev>
-References: <425887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] .github/PULL_REQUEST_TEMPLATE: shorten
+Date: Fri, 18 Jul 2025 15:08:32 +0000
+Message-ID: <425831.c3089801591@nixpkgs.nixlore.dev>
+In-Reply-To: <425831@nixpkgs.nixlore.dev>
+References: <425831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425887
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425831#issuecomment-3089801591
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for navigating this fairly intense community discussion Wolfgang. Appreciate the shortness of the new template.
