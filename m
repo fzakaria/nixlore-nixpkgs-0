@@ -1,32 +1,17 @@
-From: "Brian Olsen" <brian@maven-group.org>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] replace-workspace-values.py: Fix missing write trigger
-Date: Fri, 18 Jul 2025 13:58:00 +0000
-Message-ID: <426393.patch.66c22929ea8d@nixpkgs.nixlore.dev>
-In-Reply-To: <426393@nixpkgs.nixlore.dev>
-References: <426393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: remove +1 footer
+Date: Fri, 18 Jul 2025 13:58:12 +0000
+Message-ID: <426306.c3089569179@nixpkgs.nixlore.dev>
+In-Reply-To: <426306@nixpkgs.nixlore.dev>
+References: <426306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426393/commits/66c22929ea8d2bda5b083bbaf75f8c6cae8946f2
-X-GitHub-Login: griff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426306#issuecomment-3089569179
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When only the lints section had workspace reference replace-workspace-values.py
-would not modify Cargo.toml due to missing assignment to `changed` variable.
----
- pkgs/build-support/rust/replace-workspace-values.py | 1 +
- 1 file changed, 1 insertion(+)
+> Why is having the footer "Either in every PR or nowhere" a requirement? Yes it initially sounds like some correct thing to expect, but what really is the benefit? It is at best a nice-to-have, not a rule, that most PRs feature that footer.
 
-diff --git a/pkgs/build-support/rust/replace-workspace-values.py b/pkgs/build-support/rust/replace-workspace-values.py
-index 426d1b961296..708ce14a7e8f 100644
---- a/pkgs/build-support/rust/replace-workspace-values.py
-+++ b/pkgs/build-support/rust/replace-workspace-values.py
-@@ -123,6 +123,7 @@ def main() -> None:
-         and crate_manifest["lints"]["workspace"] is True
-     ):
-         crate_manifest["lints"] = workspace_manifest["lints"]
-+        changed = True
- 
-     if not changed:
-         return
+Benefit for me personally: If having the footer in place is wanted by the project, I want to keep it in my PRs as well. But often I have PRs where I write up my own TODO list. It's considerably simpler to just wipe everything from the TODO list down, than having to check each piece: Should this remain, should it not?
