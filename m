@@ -1,17 +1,21 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Verity-Freedom" <Verity-Freedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exercism: 3.5.6 -> 3.5.7
-Date: Fri, 18 Jul 2025 08:24:37 +0000
-Message-ID: <426019.r3032548364@nixpkgs.nixlore.dev>
-In-Reply-To: <426019@nixpkgs.nixlore.dev>
-References: <426019@nixpkgs.nixlore.dev>
+Subject: Re: Portable dependencies?
+Date: Fri, 18 Jul 2025 10:45:05 +0000
+Message-ID: <425977.c3089031370@nixpkgs.nixlore.dev>
+In-Reply-To: <425977@nixpkgs.nixlore.dev>
+References: <425977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426019#pullrequestreview-3032548364
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425977#issuecomment-3089031370
+X-GitHub-Login: Verity-Freedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@7c6f434c the initial error is gone but there is another error. Any ideas why this still doesn't work?
 
-Reviewed-by: NobbZ <NobbZ@users.noreply.github.com>
+https://github.com/user-attachments/assets/ed2d4ed6-31d5-49f8-8aa9-b37ebfa5f15f
+
+https://github.com/user-attachments/assets/b5880faf-1bfd-43a8-b981-367eceb0b25d
+
+https://github.com/user-attachments/assets/a363b9d1-d5e7-4c91-b926-3ed473e94cef
