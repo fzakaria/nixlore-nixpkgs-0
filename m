@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: remove +1 footer
-Date: Fri, 18 Jul 2025 13:58:12 +0000
-Message-ID: <426306.c3089569179@nixpkgs.nixlore.dev>
-In-Reply-To: <426306@nixpkgs.nixlore.dev>
-References: <426306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.willow: 1.9.0 -> 1.11.0, with lib refactor, adopt, remove invalid test skips
+Date: Fri, 18 Jul 2025 13:58:22 +0000
+Message-ID: <426297.rc2216112367@nixpkgs.nixlore.dev>
+In-Reply-To: <426297.patch.3fbea50a3ca4@nixpkgs.nixlore.dev>
+References: <426297@nixpkgs.nixlore.dev> <426297.patch.3fbea50a3ca4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426306#issuecomment-3089569179
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426297#discussion_r2216112367
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is having the footer "Either in every PR or nowhere" a requirement? Yes it initially sounds like some correct thing to expect, but what really is the benefit? It is at best a nice-to-have, not a rule, that most PRs feature that footer.
+> diff --git a/pkgs/development/python-modules/willow/default.nix b/pkgs/development/python-modules/willow/default.nix
 
-Benefit for me personally: If having the footer in place is wanted by the project, I want to keep it in my PRs as well. But often I have PRs where I write up my own TODO list. It's considerably simpler to just wipe everything from the TODO list down, than having to check each piece: Should this remain, should it not?
+`defusedxml` doesn't need to be relaxed anymore.
