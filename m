@@ -1,35 +1,23 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.7.21 -> 0.8.0
-Date: Fri, 18 Jul 2025 10:14:57 +0000
-Message-ID: <426319.c3088922652@nixpkgs.nixlore.dev>
-In-Reply-To: <426319@nixpkgs.nixlore.dev>
-References: <426319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stdenv: assert that `env` is an attrset
+Date: Fri, 18 Jul 2025 10:15:21 +0000
+Message-ID: <426211.rc2215669754@nixpkgs.nixlore.dev>
+In-Reply-To: <426211.rc2215581921@nixpkgs.nixlore.dev>
+References: <426211@nixpkgs.nixlore.dev> <426211.rc2215581921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426319#issuecomment-3088922652
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426211#discussion_r2215669754
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ev/evil-winrm/package.nix b/pkgs/by-name/ev/evil-winrm/package.nix
+> @@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-8Lyo7BgypzrHMEcbYlxo/XWwOtBqs2tczYnc3+XEbeA=";
+>    };
+>  
+> -  env = bundlerEnv {
+> +  rubyEnv = bundlerEnv {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 426319 --package python313Packages.uv --package python313Packages.uv-build --package python312Packages.uv --package uv --package python312Packages.uv-build`
-Commit: `25cbeca1edd28c9f359b326eaf9de02ab4203238`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- python312Packages.uv
-- python312Packages.uv-build
-- python312Packages.uv-build.dist (python312Packages.uv-build.dist.dist)
-- python312Packages.uv.dist (python312Packages.uv.dist.dist)
-- python313Packages.uv
-- python313Packages.uv-build
-- python313Packages.uv-build.dist (python313Packages.uv-build.dist.dist)
-- python313Packages.uv.dist (python313Packages.uv.dist.dist)
-- uv
+Changed for all the Ruby packages I touched, thanks!
