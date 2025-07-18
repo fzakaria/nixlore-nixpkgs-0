@@ -1,35 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RichardJActon" <RichardJActon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osquery: 5.17.0 -> 5.18.1
-Date: Fri, 18 Jul 2025 08:00:38 +0000
-Message-ID: <426313.patch.9f3d5d1e60ad@nixpkgs.nixlore.dev>
-In-Reply-To: <426313@nixpkgs.nixlore.dev>
-References: <426313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ia-writer-quattro: unstable-2023-06-16 -> 0-unstable-2023-06-16
+Date: Fri, 18 Jul 2025 08:07:37 +0000
+Message-ID: <426314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426313/commits/9f3d5d1e60adf719aa0246368b3f18bd0ab56ea5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426314
+X-GitHub-Login: RichardJActon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8777f023a31d21a639f2f47cc6462fb12a721c7e)
----
- pkgs/by-name/os/osquery/info.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- use new version naming convention
+- Removed use of with lib in the metadata (#208242)
+- Removes static fonts redundant with the variable ones
 
-diff --git a/pkgs/by-name/os/osquery/info.json b/pkgs/by-name/os/osquery/info.json
-index dfc1eff28dc9..a525fd791a82 100644
---- a/pkgs/by-name/os/osquery/info.json
-+++ b/pkgs/by-name/os/osquery/info.json
-@@ -5,9 +5,9 @@
-     },
-     "osquery": {
-         "fetchSubmodules": true,
--        "hash": "sha256-zv6R6MR9uaizwkDWw0sT3XSzT1qmPDAkL9crbzBTKTk=",
-+        "hash": "sha256-oNH+mDTtg4m6wnE5XBWRQHWhBasy9ssSrxA/TPCd2pI=",
-         "owner": "osquery",
-         "repo": "osquery",
--        "rev": "5.17.0"
-+        "rev": "5.18.1"
-     }
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426314
+base-commit: 6dc65e4c5d704fced7062b5b42c1e535713c1046
