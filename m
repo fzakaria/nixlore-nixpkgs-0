@@ -1,55 +1,68 @@
-From: "thtrf" <thtrf@users.noreply.github.com>
+From: "thtrf" <r3769.tv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maigret: fix build
-Date: Fri, 18 Jul 2025 18:58:16 +0000
-Message-ID: <426461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maigret: fix build
+Date: Fri, 18 Jul 2025 18:58:17 +0000
+Message-ID: <426461.patch.06d470f5d501@nixpkgs.nixlore.dev>
+In-Reply-To: <426461@nixpkgs.nixlore.dev>
+References: <426461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426461/commits/06d470f5d501affb2feb79baf08e154efc03a22c
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #425353
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ma/maigret/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426461
-base-commit: 98f5074f3d4f5ff381c7f93e74e685a9a6d82dde
+diff --git a/pkgs/by-name/ma/maigret/package.nix b/pkgs/by-name/ma/maigret/package.nix
+index cdea13a209a5..898427f51863 100644
+--- a/pkgs/by-name/ma/maigret/package.nix
++++ b/pkgs/by-name/ma/maigret/package.nix
+@@ -3,10 +3,10 @@
+   stdenv,
+   fetchFromGitHub,
+   fetchpatch,
+-  python3,
++  python312,
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python312.pkgs.buildPythonApplication rec {
+   pname = "maigret";
+   version = "0.4.4";
+   pyproject = true;
+@@ -27,9 +27,9 @@ python3.pkgs.buildPythonApplication rec {
+     })
+   ];
+ 
+-  build-system = with python3.pkgs; [ setuptools ];
++  build-system = with python312.pkgs; [ setuptools ];
+ 
+-  dependencies = with python3.pkgs; [
++  dependencies = with python312.pkgs; [
+     aiodns
+     aiohttp
+     aiohttp-socks
+@@ -70,7 +70,7 @@ python3.pkgs.buildPythonApplication rec {
+     yarl
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [
++  nativeCheckInputs = with python312.pkgs; [
+     pytest-httpserver
+     pytest-asyncio
+     pytestCheckHook
+@@ -107,7 +107,10 @@ python3.pkgs.buildPythonApplication rec {
+     description = "Tool to collect details about an username";
+     homepage = "https://maigret.readthedocs.io";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
++    maintainers = with maintainers; [
++      fab
++      thtrf
++    ];
+     broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
