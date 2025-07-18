@@ -1,48 +1,34 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix-required-mounts: add driverLink symlink target
-Date: Fri, 18 Jul 2025 04:26:12 +0000
-Message-ID: <426280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix-required-mounts: add driverLink symlink target to NVIDIA defaults
+Date: Fri, 18 Jul 2025 04:26:13 +0000
+Message-ID: <426280.patch.0b47ed1b35e2@nixpkgs.nixlore.dev>
+In-Reply-To: <426280@nixpkgs.nixlore.dev>
+References: <426280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426280/commits/0b47ed1b35e2a894f4ace1d2280220fca4a9ad2c
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change (and because `unsafeFollowSymlinks` is false by default), the symlink `/run/opengl-driver` is made available in the sandbox, but `/run/opengl-driver/lib` is inaccessible because the symlink's target is not made available, requiring work-arounds like this: https://github.com/ConnorBaker/nixos-configs/blob/cd11c4e795169476b1889dd0d1dfa8536eb2d99b/devices/nixos-desktop/hardware.nix#L25-L41
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
+ nixos/modules/programs/nix-required-mounts.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426280
-base-commit: e821e03193486359aa942372be2d9c1f377b7a18
+diff --git a/nixos/modules/programs/nix-required-mounts.nix b/nixos/modules/programs/nix-required-mounts.nix
+index 787947226e79..625baa0514e5 100644
+--- a/nixos/modules/programs/nix-required-mounts.nix
++++ b/nixos/modules/programs/nix-required-mounts.nix
+@@ -47,7 +47,10 @@ let
+     );
+ 
+   driverPaths = [
++    # opengl:
++    # NOTE: Since driverLink is just a symlink, we need to include its target as well.
+     pkgs.addDriverRunpath.driverLink
++    config.systemd.tmpfiles.settings.graphics-driver."/run/opengl-driver"."L+".argument
+ 
+     # mesa:
+     config.hardware.graphics.package
