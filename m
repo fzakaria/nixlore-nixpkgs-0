@@ -1,147 +1,104 @@
 From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.docling-jobkit: init at 1.1.0
-Date: Fri, 18 Jul 2025 14:46:03 +0000
-Message-ID: <426406.patch.4f0bc94fcc9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.scalar-fastapi: init at 1.2.2
+Date: Fri, 18 Jul 2025 14:46:04 +0000
+Message-ID: <426406.patch.50d128bee651@nixpkgs.nixlore.dev>
 In-Reply-To: <426406@nixpkgs.nixlore.dev>
 References: <426406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426406/commits/4f0bc94fcc9d219d6a237a2b7b8cdd7e48a82f52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426406/commits/50d128bee65175c95fb8e5175d348f03bd39bc05
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/docling-jobkit/default.nix | 108 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 110 insertions(+)
- create mode 100644 pkgs/development/python-modules/docling-jobkit/default.nix
+ .../python-modules/scalar-fastapi/default.nix | 65 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scalar-fastapi/default.nix
 
-diff --git a/pkgs/development/python-modules/docling-jobkit/default.nix b/pkgs/development/python-modules/docling-jobkit/default.nix
+diff --git a/pkgs/development/python-modules/scalar-fastapi/default.nix b/pkgs/development/python-modules/scalar-fastapi/default.nix
 new file mode 100644
-index 000000000000..53ef19db014a
+index 000000000000..b6c4791faab2
 --- /dev/null
-+++ b/pkgs/development/python-modules/docling-jobkit/default.nix
-@@ -0,0 +1,108 @@
++++ b/pkgs/development/python-modules/scalar-fastapi/default.nix
+@@ -0,0 +1,65 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +
 +  # build-system
-+  hatchling,
-+  poetry-core,
++  setuptools,
 +
-+  # dependencies
-+  docling,
-+  pydantic-settings,
-+  typer,
-+  boto3,
-+  pandas,
-+  fastparquet,
-+  pyarrow,
-+  httpx,
-+
-+  # optional dependencies
-+  tesserocr,
-+  rapidocr-onnxruntime,
-+  onnxruntime,
-+  ray,
++  # python dependencies
++  annotated-types,
++  anyio,
++  fastapi,
++  idna,
++  pydantic,
++  sniffio,
++  starlette,
++  typing-extensions,
 +
 +  # tests
 +  pytestCheckHook,
-+  pytest-asyncio,
-+  writableTmpDirAsHomeHook,
-+
-+  # options
-+  withTesserocr ? false,
-+  withRapidocr ? false,
-+  withRay ? false,
++  httpx,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "docling-jobkit";
-+  version = "1.1.0";
++  pname = "scalar-fastapi";
++  version = "1.2.2";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "docling-project";
-+    repo = "docling-jobkit";
-+    tag = "v${version}";
-+    hash = "sha256-V+Sc/eEuv0Q3q/wjGpkraD6ZR4Kfhorc3meg7fy0LTA=";
++  src = fetchPypi {
++    pname = "scalar_fastapi";
++    inherit version;
++    hash = "sha256-r5GoX6f7Ru078WcRvGNyhyYDxL1w4yjbfHvlf+ZF/sc=";
 +  };
 +
 +  build-system = [
-+    hatchling
-+    poetry-core
++    setuptools
 +  ];
 +
-+  dependencies =
-+    [
-+      docling
-+      pydantic-settings
-+      typer
-+      boto3
-+      pandas
-+      fastparquet
-+      pyarrow
-+      httpx
-+    ]
-+    ++ lib.optionals withTesserocr optional-dependencies.tesserocr
-+    ++ lib.optionals withRapidocr optional-dependencies.rapidocr
-+    ++ lib.optionals withRay optional-dependencies.ray;
-+
-+  optional-dependencies = {
-+    tesserocr = [ tesserocr ];
-+    rapidocr = [
-+      rapidocr-onnxruntime
-+      onnxruntime
-+    ];
-+    ray = [ ray ];
-+  };
-+
-+  pythonRelaxDeps = [
-+    "boto3"
-+    "pyarrow"
++  dependencies = [
++    annotated-types
++    anyio
++    fastapi
++    idna
++    pydantic
++    sniffio
++    starlette
++    typing-extensions
 +  ];
 +
 +  pythonImportsCheck = [
-+    "docling"
-+    "docling_jobkit"
++    "scalar_fastapi"
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-asyncio
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  disabledTests = [
-+    # requires network access
-+    "test_convert_url"
-+    "test_convert_file"
-+    "test_convert_warmup"
++    httpx
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/docling-project/docling-jobkit/blob/${src.tag}/CHANGELOG.md";
-+    description = "Running a distributed job processing documents with Docling";
-+    homepage = "https://github.com/docling-project/docling-jobkit";
++    description = "A plugin for FastAPI to render a reference for your OpenAPI document";
++    homepage = "https://github.com/scalar/scalar/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ codgician ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d231cd21957d..bd6d682fd308 100644
+index bd6d682fd308..1f15efa5402c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4192,6 +4192,8 @@ self: super: with self; {
+@@ -15951,6 +15951,8 @@ self: super: with self; {
  
-   docling-ibm-models = callPackage ../development/python-modules/docling-ibm-models { };
+   sbom4files = callPackage ../development/python-modules/sbom4files { };
  
-+  docling-jobkit = callPackage ../development/python-modules/docling-jobkit { };
++  scalar-fastapi = callPackage ../development/python-modules/scalar-fastapi { };
 +
-   docling-parse = callPackage ../development/python-modules/docling-parse {
-     loguru-cpp = pkgs.loguru;
-   };
+   scalene = callPackage ../development/python-modules/scalene { };
+ 
+   scales = callPackage ../development/python-modules/scales { };
