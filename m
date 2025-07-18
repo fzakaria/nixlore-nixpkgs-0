@@ -1,42 +1,17 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "dominik-lukacs" <dominik-lukacs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.AuthenSASL: apply patch for CVE-2025-40918
-Date: Fri, 18 Jul 2025 21:43:50 +0000
-Message-ID: <426501.patch.ff1f353e6772@nixpkgs.nixlore.dev>
-In-Reply-To: <426501@nixpkgs.nixlore.dev>
-References: <426501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flow-control: 0.3.2 > 0.4.0
+Date: Fri, 18 Jul 2025 21:44:10 +0000
+Message-ID: <426453.c3090787531@nixpkgs.nixlore.dev>
+In-Reply-To: <426453@nixpkgs.nixlore.dev>
+References: <426453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426501/commits/ff1f353e6772a42e63ae4e8bd36a4a8c337a44c1
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426453#issuecomment-3090787531
+X-GitHub-Login: dominik-lukacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2025/07/16/5
----
- pkgs/top-level/perl-packages.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+> As for including the diff, I am not sure whether that's just good style or a hard requirement for merging.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b12f50e790f2..3ad07232359b 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -2062,7 +2062,17 @@ with self;
-       url = "mirror://cpan/authors/id/E/EH/EHUELS/Authen-SASL-2.1700.tar.gz";
-       hash = "sha256-uG1aV2uNOHruJPOfR6VK/RS7ZrCQA9tQZQAfHeA6js4=";
-     };
--    propagatedBuildInputs = [ DigestHMAC ];
-+    patches = [
-+      (fetchurl {
-+        name = "CVE-2025-40918.patch";
-+        url = "https://security.metacpan.org/patches/A/Authen-SASL/2.1800/CVE-2025-40918-r1.patch";
-+        hash = "sha256-2Mk6RoD7tI8V6YFV8gs08LLs0QeMJqwGz/eZ6zXBBpw=";
-+      })
-+    ];
-+    propagatedBuildInputs = [
-+      DigestHMAC
-+      CryptURandom
-+    ];
-     meta = {
-       description = "SASL Authentication framework";
-       license = with lib.licenses; [
+Either way, I included it and hope to have this reviewed by the time I can look at it in the morning. So far I was surprised how fast I got a response for such a large repo. Thanks for all the help!
