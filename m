@@ -1,41 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _7zz: 24.09 -> 25.00
-Date: Fri, 18 Jul 2025 21:31:01 +0000
-Message-ID: <426499.patch.3ffd1541d254@nixpkgs.nixlore.dev>
-In-Reply-To: <426499@nixpkgs.nixlore.dev>
-References: <426499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flow-control: 0.3.2 > 0.4.0
+Date: Fri, 18 Jul 2025 21:32:42 +0000
+Message-ID: <426453.c3090769766@nixpkgs.nixlore.dev>
+In-Reply-To: <426453@nixpkgs.nixlore.dev>
+References: <426453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426499/commits/3ffd1541d254f4af52325e0565996c4279391ca1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426453#issuecomment-3090769766
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 91403a363877deb3f88c57f7d50bd530f7f7f26a)
----
- pkgs/by-name/_7/_7zz/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Oh I see, thanks for the help. I'll include that if you think it's necessary
 
-diff --git a/pkgs/by-name/_7/_7zz/package.nix b/pkgs/by-name/_7/_7zz/package.nix
-index a2cc041d0e07..c59e94acd2f0 100644
---- a/pkgs/by-name/_7/_7zz/package.nix
-+++ b/pkgs/by-name/_7/_7zz/package.nix
-@@ -28,14 +28,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "7zz";
--  version = "24.09";
-+  version = "25.00";
- 
-   src = fetchzip {
-     url = "https://7-zip.org/a/7z${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}-src.tar.xz";
-     hash =
-       {
--        free = "sha256-iQJ2m2OZrdkzf2sDIbKuyu0wIUktfvySTpsGFSLDZOM=";
--        unfree = "sha256-HVSu5GvdCY3lVXLUkHxaXco22WO52J2ldkGgfsyMVVg=";
-+        free = "sha256-YY2Nw1aeQjXay9IEd4SwuhgqzeK95nH4nlZGwAlud6o=";
-+        unfree = "sha256-gwC/5OkIAHp0OHJWhwD7JpJVSx06oCFs1Ndf+iG5qB8=";
-       }
-       .${if enableUnfree then "unfree" else "free"};
-     stripRoot = false;
+No thank you for updating! I tried it myself but didn't get the zon2nix working. I even tried using https://github.com/nix-community/zon2nix which led to a `parseError`.
+
+As for including the diff, I am not sure whether that's just good style or a hard requirement for merging.
