@@ -1,42 +1,37 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gleam: 1.11.1 -> 1.12.0
-Date: Fri, 18 Jul 2025 15:33:15 +0000
-Message-ID: <426416.patch.deef2074f145@nixpkgs.nixlore.dev>
-In-Reply-To: <426416@nixpkgs.nixlore.dev>
-References: <426416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lixPackageSets.lix_2_9{1,2}: drop
+Date: Fri, 18 Jul 2025 15:36:04 +0000
+Message-ID: <426260.c3089878791@nixpkgs.nixlore.dev>
+In-Reply-To: <426260@nixpkgs.nixlore.dev>
+References: <426260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426416/commits/deef2074f14559dd1ac62d57347ea7a047efac19
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260#issuecomment-3089878791
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/gleam/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I didn't drop them on purpose to let users reintroduce those versions
+without breaking the build code, on the next release, I'd drop them.
 
-diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
-index a5d62130972f..48980b3fc182 100644
---- a/pkgs/by-name/gl/gleam/package.nix
-+++ b/pkgs/by-name/gl/gleam/package.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gleam";
--  version = "1.11.1";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = "gleam";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZNDN9MRA9D+5xdVp3Lxt76bLzHRK7304O6WVPrlUq2U=";
-+    hash = "sha256-Qjl+I09tnBbGc771SVJVb6fzAZ2tVOnBNhGfrIUh824=";
-   };
- 
--  cargoHash = "sha256-TJqylGjXdkunE5mHkpFnvv3SENBFwtQehV0q2k3hNMY=";
-+  cargoHash = "sha256-Ya0glVECB3cb9kgguuH4nY0ClK5NPH1mKAX9INDLzx4=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Le ven. 18 juil. 2025, 17:16, alois31 ***@***.***> a écrit :
+
+> *alois31* left a comment (NixOS/nixpkgs#426260)
+> <https://github.com/NixOS/nixpkgs/pull/426260#issuecomment-3089820956>
+>
+> There are quite a few conditionals for older versions in common-lix.nix
+> <https://github.com/NixOS/nixpkgs/blob/c4ea7e484bd1de914d3b75481d6457bb06c6144e/pkgs/tools/package-management/lix/common-lix.nix>
+> which could be removed along with the old versions. Similar for the
+> nix-eval-jobs source which can always be assumed to be the same as lix if
+> you end up dropping everything below 2.93.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/426260#issuecomment-3089820956>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AACMZRGE7Z6RETM3LVL5MZL3JEFT3AVCNFSM6AAAAACBZNX7TOVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZTAOBZHAZDAOJVGY>
+> .
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+>
