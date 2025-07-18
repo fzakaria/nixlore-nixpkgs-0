@@ -1,20 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.4.0 -> 24.4.1
-Date: Fri, 18 Jul 2025 08:27:42 +0000
-Message-ID: <426316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprgraphics: 0.1.4 -> 0.1.5
+Date: Fri, 18 Jul 2025 08:27:43 +0000
+Message-ID: <426294.merged.1752827263@nixpkgs.nixlore.dev>
+In-Reply-To: <426294@nixpkgs.nixlore.dev>
+References: <426294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426316
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426294
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #425602.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426316
-base-commit: 7caa330c498ab94740287efe79ba3345b2ada8a5
+Merged into master as b6b1464727003e9b4aa7a7dd1b40eb59253fa2f1.
