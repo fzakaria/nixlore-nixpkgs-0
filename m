@@ -1,17 +1,15 @@
-From: "Vuks69" <Vuks69@users.noreply.github.com>
+From: "nicegamer7" <nicegamer7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
-Date: Fri, 18 Jul 2025 17:01:47 +0000
-Message-ID: <425607.c3090101464@nixpkgs.nixlore.dev>
-In-Reply-To: <425607@nixpkgs.nixlore.dev>
-References: <425607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iio: add package option
+Date: Fri, 18 Jul 2025 17:35:11 +0000
+Message-ID: <425730.c3090185181@nixpkgs.nixlore.dev>
+In-Reply-To: <425730@nixpkgs.nixlore.dev>
+References: <425730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#issuecomment-3090101464
-X-GitHub-Login: Vuks69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425730#issuecomment-3090185181
+X-GitHub-Login: nicegamer7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually I think I managed to find the link they're using for their internal update process, in the package.json file. This might allow me to grab the latest artifacts, including the ARM one for linux. Stay tuned.
-
-Edit: Works for linux, but not for darwin. The darwin artifact has a completely different filesystem tree and update system, it seems to involve some awfully weird .js/.mjs files, and I'm not finding anything useful with `find`/`grep` related to updating.
+Hey, I know this isn't directly related to this PR, but would you be able to take a look at #421532? It's still a fix related to IIO, but it seems no one has taken a look at it. Let me know if you can, thanks!
