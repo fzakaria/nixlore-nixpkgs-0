@@ -1,23 +1,27 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flow-control: 0.3.2 > 0.4.0
-Date: Fri, 18 Jul 2025 21:18:31 +0000
-Message-ID: <426453.c3090739843@nixpkgs.nixlore.dev>
-In-Reply-To: <426453@nixpkgs.nixlore.dev>
-References: <426453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence2: 2.23.3 -> 2.23.4
+Date: Fri, 18 Jul 2025 21:19:10 +0000
+Message-ID: <426373.c3090740874@nixpkgs.nixlore.dev>
+In-Reply-To: <426373@nixpkgs.nixlore.dev>
+References: <426373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426453#issuecomment-3090739843
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426373#issuecomment-3090740874
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Due to slow internet I just managed to rebase. Regarding the changelog and diff, could you help by elaborating? I included a link to the GitHub Release of the project that this PR is for. I'm not aware of any other changelog for this project
+## `nixpkgs-review` result
 
-I usually put the following into the commit message of the update commit:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Changelog: https://github.com/neurocyte/flow/releases/tag/v0.4.0
-Diff: https://github.com/neurocyte/flow/compare/v0.3.2...v0.4.0
+Command: `nixpkgs-review pr 426373`
+Commit: `9c59940951fda1dd4b05921f78eb0f7498605122`
 
-So similar to how you did it, just with additional diff URL.
-I get the diff URL by visiting the release page then selecting `Compare` to the right and choosing the version we are updating from.
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- telepresence2
