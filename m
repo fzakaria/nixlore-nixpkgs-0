@@ -1,57 +1,31 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "Philipp Riegger" <philipp@riegger.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/open-webui: fix env configuration url
-Date: Fri, 18 Jul 2025 11:51:06 +0000
-Message-ID: <426351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/open-webui: fix env configuration url
+Date: Fri, 18 Jul 2025 11:51:07 +0000
+Message-ID: <426351.patch.4d12980c748e@nixpkgs.nixlore.dev>
+In-Reply-To: <426351@nixpkgs.nixlore.dev>
+References: <426351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426351/commits/4d12980c748e9c686c3acb8d372dd33386c9c35b
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The URL has changed, this PR updates the module option description.
-
-This PR should be backported.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/misc/open-webui.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426351
-base-commit: d69cbe23e19b65c34f17c3a3dcd3e9564bab4780
+diff --git a/nixos/modules/services/misc/open-webui.nix b/nixos/modules/services/misc/open-webui.nix
+index 521aacd39939..3bf8c0dcba3b 100644
+--- a/nixos/modules/services/misc/open-webui.nix
++++ b/nixos/modules/services/misc/open-webui.nix
+@@ -56,7 +56,7 @@ in
+         '';
+         description = ''
+           Extra environment variables for Open-WebUI.
+-          For more details see <https://docs.openwebui.com/getting-started/advanced-topics/env-configuration/>
++          For more details see <https://docs.openwebui.com/getting-started/env-configuration>
+         '';
+       };
+ 
