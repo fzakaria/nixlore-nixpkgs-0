@@ -2,14 +2,14 @@ From: "xllvrr" <xllvrr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: error: pnpm.fetchDeps: `fetcherVersion` is not set, see https://nixos.org/manual/nixpkgs/stable/#javascript-pnpm-fetcherVersion.
 Date: Fri, 18 Jul 2025 17:04:13 +0000
-Message-ID: <426301.c3090109429@nixpkgs.nixlore.dev>
+Message-ID: <426301.closed.1752858253@nixpkgs.nixlore.dev>
 In-Reply-To: <426301@nixpkgs.nixlore.dev>
 References: <426301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426301#issuecomment-3090109429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426301
 X-GitHub-Login: xllvrr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue for vencord has been resolved in their PR
+Closed.
