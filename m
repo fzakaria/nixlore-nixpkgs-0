@@ -1,59 +1,44 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "Fugi" <me@fugi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sieve-editor-gui: add darwin support, 0.6.1-unstable-{2024-01-06 -> 2025-03-12}
-Date: Fri, 18 Jul 2025 11:35:00 +0000
-Message-ID: <426349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sieve-editor-gui: 0.6.1-unstable-2024-01-06 -> 0.6.1-unstable-2025-03-12
+Date: Fri, 18 Jul 2025 11:35:01 +0000
+Message-ID: <426349.patch.790bfe7a5f1a@nixpkgs.nixlore.dev>
+In-Reply-To: <426349@nixpkgs.nixlore.dev>
+References: <426349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426349/commits/790bfe7a5f1a6338f2b7a60426710c4cee849661
 X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update to the latest commit, for changes see https://github.com/thsmi/sieve/compare/5879679ed8d16a34af760ee56bfec16a1a322b4e...4bcefba15314177521a45a833e53969b50f4351e
-- add packaging for darwin (some of it taken from my previous PR #331070)
-- remove not needed build inputs and nodejs override
-- add application icon on linux
-- enable Wayland support
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/si/sieve-editor-gui/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426349
-base-commit: 5b48b63e28ec14db1ab81e4fa9264e4c9aea5b7e
+diff --git a/pkgs/by-name/si/sieve-editor-gui/package.nix b/pkgs/by-name/si/sieve-editor-gui/package.nix
+index 6b74bde75e0f..d4232a98a1c9 100644
+--- a/pkgs/by-name/si/sieve-editor-gui/package.nix
++++ b/pkgs/by-name/si/sieve-editor-gui/package.nix
+@@ -10,17 +10,17 @@
+ }:
+ buildNpmPackage {
+   pname = "sieve-editor-gui";
+-  version = "0.6.1-unstable-2024-01-06";
++  version = "0.6.1-unstable-2025-03-12";
+   nodejs = nodejs_20;
+ 
+   src = fetchFromGitHub {
+     owner = "thsmi";
+     repo = "sieve";
+-    rev = "5879679ed8d16a34af760ee56bfec16a1a322b4e";
+-    hash = "sha256-wl6dwKoGan+DrpXk2p1fD/QN/C2qT4h/g3N73gF8sOI=";
++    rev = "4bcefba15314177521a45a833e53969b50f4351e";
++    hash = "sha256-jR3+YaVQ+Yd2Xm40SzQNvwWMPe0mJ6bhT96hlUz3/qU=";
+   };
+ 
+-  npmDepsHash = "sha256-a2I9csxFZJekG1uCOHqdRaLLi5v/BLTz4SU+uBd855A=";
++  npmDepsHash = "sha256-w2i7XsTx3hlsh/JbvShaxvDyFGcBpL66lMy7KL2tnzM=";
+ 
+   nativeBuildInputs = [
+     electron
