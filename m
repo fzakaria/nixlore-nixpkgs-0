@@ -1,48 +1,107 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imaginer: remove
-Date: Fri, 18 Jul 2025 03:20:04 +0000
-Message-ID: <426269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imaginer: remove
+Date: Fri, 18 Jul 2025 03:20:05 +0000
+Message-ID: <426269.patch.dcfbb38d92f9@nixpkgs.nixlore.dev>
+In-Reply-To: <426269@nixpkgs.nixlore.dev>
+References: <426269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426269/commits/dcfbb38d92f975c4928c88ad8d4010bab1067f25
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream has not been maintained for a long time, and it is basically unusable.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/im/imaginer/package.nix | 69 ----------------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ 2 files changed, 1 insertion(+), 69 deletions(-)
+ delete mode 100644 pkgs/by-name/im/imaginer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426269
-base-commit: eb1bf80cfe7aa2bc5d59a24f8249885b75f0eb1d
+diff --git a/pkgs/by-name/im/imaginer/package.nix b/pkgs/by-name/im/imaginer/package.nix
+deleted file mode 100644
+index 598d6fb2b93c..000000000000
+--- a/pkgs/by-name/im/imaginer/package.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{
+-  lib,
+-  appstream-glib,
+-  blueprint-compiler,
+-  desktop-file-utils,
+-  fetchFromGitHub,
+-  gettext,
+-  glib,
+-  gobject-introspection,
+-  libadwaita,
+-  libsoup_3,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  python3Packages,
+-  wrapGAppsHook4,
+-}:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "imaginer";
+-  version = "0.1.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "ImaginerApp";
+-    repo = "Imaginer";
+-    rev = "v${version}";
+-    hash = "sha256-x1ZnmfaMfxnITiuFDlMPfTU8KZbd1ME9jDevnlsrbJs=";
+-  };
+-
+-  format = "other";
+-  dontWrapGApps = true;
+-
+-  nativeBuildInputs = [
+-    appstream-glib
+-    blueprint-compiler
+-    desktop-file-utils
+-    gettext
+-    glib
+-    gobject-introspection
+-    meson
+-    ninja
+-    pkg-config
+-    wrapGAppsHook4
+-  ];
+-
+-  buildInputs = [
+-    libadwaita
+-    libsoup_3
+-  ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    openai
+-    pillow
+-    pygobject3
+-    requests
+-  ];
+-
+-  preFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/ImaginerApp/Imaginer";
+-    description = "Imaginer with AI";
+-    mainProgram = "imaginer";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ _0xMRTT ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 05ec44e3fbe6..2c02297060f1 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -928,6 +928,7 @@ mapAliases {
+   imagemagick7Big = throw "'imagemagick7Big' has been renamed to/replaced by 'imagemagickBig'"; # Converted to throw 2024-10-17
+   imagemagick7 = throw "'imagemagick7' has been renamed to/replaced by 'imagemagick'"; # Converted to throw 2024-10-17
+   imagemagick7_light = throw "'imagemagick7_light' has been renamed to/replaced by 'imagemagick_light'"; # Converted to throw 2024-10-17
++  imaginer = throw "'imaginer' has been removed due to lack of upstream maintenance"; # Added 2025-07-18
+   immersed-vr = lib.warnOnInstantiate "'immersed-vr' has been renamed to 'immersed'" immersed; # Added 2024-08-11
+   inconsolata-nerdfont = lib.warnOnInstantiate "inconsolata-nerdfont is redundant. Use nerd-fonts.inconsolata instead." nerd-fonts.inconsolata; # Added 2024-11-10
+   incrtcl = tclPackages.incrtcl; # Added 2024-10-02
