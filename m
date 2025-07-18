@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/44] python312Packages.mypy-boto3-quicksight: 1.39.0 -> 1.39.5
-Date: Fri, 18 Jul 2025 18:56:34 +0000
-Message-ID: <426460.patch.ea20d3c82eed@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/44] python312Packages.mypy-boto3-s3: 1.39.2 -> 1.39.5
+Date: Fri, 18 Jul 2025 18:56:35 +0000
+Message-ID: <426460.patch.01d1dda6422c@nixpkgs.nixlore.dev>
 In-Reply-To: <426460@nixpkgs.nixlore.dev>
 References: <426460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426460/commits/ea20d3c82eed40edf60af64fb483c51db53bc76a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426460/commits/01d1dda6422c23d3b7116132183f29091da64f0b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index e698bac80688..cd8d52c6a575 100644
+index cd8d52c6a575..8afc28ecb5c0 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -869,7 +869,7 @@ in rec {
-     "sha256-FP0MEiK2+lkRtRxNBWgIGYottfyVH/L1AjG+8j1BWI8=";
+@@ -941,7 +941,7 @@ in rec {
+     "sha256-MWw9jSrR4rJP3y+FXjt4vvckjh9lQ0IDZLA7wqA90q4=";
  
-   mypy-boto3-quicksight = buildMypyBoto3Package "quicksight" "1.39.0"
--    "sha256-n0qaoG/iw5LipecXFaYnQTwqnqN3mymqXC/vVXXTxiE=";
-+    "sha256-tMTUaV1y3CrDqBVPgxdgboXRjbEXUZaOexfNHNfMuVM=";
+   mypy-boto3-s3 = buildMypyBoto3Package "s3" "1.39.2"
+-    "sha256-4Zd+6TrVei2VM6OX5iVaQcobIGAYdiwc9GFCceb+3ok=";
++    "sha256-szmpEo6W6vdPh8QO5CcR24LTGkUIW6eLJirnaDy55fA=";
  
-   mypy-boto3-ram = buildMypyBoto3Package "ram" "1.39.0"
-     "sha256-VS6ico3IN5+uAzOZ5NkmZtPIMgV8Vf2eIUWYnhSKlv0=";
+   mypy-boto3-s3control = buildMypyBoto3Package "s3control" "1.39.2"
+     "sha256-KIwVQgvR3sITCkqYS1zkp1QWz0qnpb7EwrvB6GHTC9c=";
