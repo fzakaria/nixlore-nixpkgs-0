@@ -1,17 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "jaschutte" <jaschutte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.4.0 -> 24.4.1
-Date: Fri, 18 Jul 2025 09:23:26 +0000
-Message-ID: <426316.r3032828445@nixpkgs.nixlore.dev>
-In-Reply-To: <426316@nixpkgs.nixlore.dev>
-References: <426316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mphidflash: init at version 1.8
+Date: Fri, 18 Jul 2025 09:23:42 +0000
+Message-ID: <426213.c3088766970@nixpkgs.nixlore.dev>
+In-Reply-To: <426213@nixpkgs.nixlore.dev>
+References: <426213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426316#pullrequestreview-3032828445
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426213#issuecomment-3088766970
+X-GitHub-Login: jaschutte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+I addressed your feedback, if you could take look at it again I'd be grateful!
