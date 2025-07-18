@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lock: 1.6.5 -> 1.6.6
-Date: Fri, 18 Jul 2025 02:25:03 +0000
-Message-ID: <426261.patch.be69bd031f59@nixpkgs.nixlore.dev>
-In-Reply-To: <426261@nixpkgs.nixlore.dev>
-References: <426261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2025-07-08 -> 0-unstable-2025-07-17
+Date: Fri, 18 Jul 2025 02:30:53 +0000
+Message-ID: <426232.r3031604085@nixpkgs.nixlore.dev>
+In-Reply-To: <426232@nixpkgs.nixlore.dev>
+References: <426232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426261/commits/be69bd031f597c06f2b75f975c75f4e5dbbe276a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426232#pullrequestreview-3031604085
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lock/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/lo/lock/package.nix b/pkgs/by-name/lo/lock/package.nix
-index 7a127bed79a2..31a853a85ce8 100644
---- a/pkgs/by-name/lo/lock/package.nix
-+++ b/pkgs/by-name/lo/lock/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lock";
--  version = "1.6.5";
-+  version = "1.6.6";
- 
-   src = fetchFromGitHub {
-     owner = "konstantintutsch";
-     repo = "Lock";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SomQYgc3F7w5DB0+j4peYTLSdHsrg9fw3h15gU3DTKU=";
-+    hash = "sha256-JAtQxmcLFNj6epk3ipVaa/u7fQ4E2maHZN+7jk+ktmE=";
-   };
- 
-   strictDeps = true;
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426232`
+Commit: `affce0bfd044c044e9af3b07302d80d4b611d91f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
