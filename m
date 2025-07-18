@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sopel: 8.0.2 -> 8.0.3
-Date: Fri, 18 Jul 2025 17:23:41 +0000
-Message-ID: <426446.patch.ac24d526f7b9@nixpkgs.nixlore.dev>
-In-Reply-To: <426446@nixpkgs.nixlore.dev>
-References: <426446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.54 -> 1.0.55
+Date: Fri, 18 Jul 2025 17:24:16 +0000
+Message-ID: <426295.c3090158244@nixpkgs.nixlore.dev>
+In-Reply-To: <426295@nixpkgs.nixlore.dev>
+References: <426295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426446/commits/ac24d526f7b9f54a78e491c6597968f20ba26df1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426295#issuecomment-3090158244
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sopel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sopel/default.nix b/pkgs/development/python-modules/sopel/default.nix
-index 0c6298207e68..02da03091cfd 100644
---- a/pkgs/development/python-modules/sopel/default.nix
-+++ b/pkgs/development/python-modules/sopel/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "sopel";
--  version = "8.0.2";
-+  version = "8.0.3";
-   pyproject = true;
- 
-   disabled = isPyPy || pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-7LNbnSri+yjH2Nw8rBCTO8Lg84VXY6A+xMXscEkUVK8=";
-+    hash = "sha256-lhoEgfYaqaZfrfVgyHSwl/algqjnvAc/pnVPwK8YdCc=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426295`
+Commit: `9cb255465d5699f4130edcf67d73f9a809791e13`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
