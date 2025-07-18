@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Verity-Freedom" <Verity-Freedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ryujinx: remove; ryubing: remove
-Date: Fri, 18 Jul 2025 19:49:03 +0000
-Message-ID: <425950.c3090554871@nixpkgs.nixlore.dev>
-In-Reply-To: <425950@nixpkgs.nixlore.dev>
-References: <425950@nixpkgs.nixlore.dev>
+Subject: Re: Portable dependencies?
+Date: Fri, 18 Jul 2025 19:59:57 +0000
+Message-ID: <425977.c3090579704@nixpkgs.nixlore.dev>
+In-Reply-To: <425977@nixpkgs.nixlore.dev>
+References: <425977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425950#issuecomment-3090554871
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425977#issuecomment-3090579704
+X-GitHub-Login: Verity-Freedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting this PR as draft till a consensus/agreement is reached. I've updated it to remove both Ryujinx and Ryubing.
+https://github.com/user-attachments/assets/ecbbd524-916f-4b37-8893-978f3a5bbb7e
