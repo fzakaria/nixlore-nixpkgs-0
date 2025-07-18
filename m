@@ -1,31 +1,91 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clarify our stance on `nixpkgs-review`
-Date: Fri, 18 Jul 2025 18:02:28 +0000
-Message-ID: <426408.c3090254876@nixpkgs.nixlore.dev>
-In-Reply-To: <426408@nixpkgs.nixlore.dev>
-References: <426408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: 14.5.1 -> 14.5.2
+Date: Fri, 18 Jul 2025 18:04:51 +0000
+Message-ID: <426450.c3090260241@nixpkgs.nixlore.dev>
+In-Reply-To: <426450@nixpkgs.nixlore.dev>
+References: <426450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426408#issuecomment-3090254876
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426450#issuecomment-3090260241
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Some people simply can't run nixpkgs-review on their local machine due to memory limitations
->
-> I don't understand why that's still being said. It's just wrong, imho. `nixpkgs-review` defaults to taking eval results from GitHub Actions and doesn't need much memory for that. Am I missing anything?
+## `nixpkgs-review` result
 
-This is the case for `nixpkgs-review pr`, but the docs say to use `nixpkgs-review rev HEAD` which requires a local evaluation. Amending the docs to reccomend publishing PRs as a draft first, then running nixpkgs-review against it to leverage the GHA evaluations may be a good idea. :+1:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> > 3. Most PRs are for leaf packages, where dependencies aren't a concern
->
-> Those with rebuilds linux=1 & darwin=1 are indeed fully tested by ofborg. With a bit of waiting, the ofborg results will be enough.
+Command: `nixpkgs-review pr 426450`
 
-(Assuming the commit titles name the affected package correctly)
+Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/16377132500
 
-The `.dist` thing is only counted by nixpkgs-review, not the GHA eval AFAIK. So a `rebuilds: 1` label may result in 2 successes by nixpkgs-review.
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-426450-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/bfgvj2acr4w7ag2jp2g4fzrd37fp1z5a-cypress-14.5.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-426450-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/jycmp8r9ilzc4xxsxy30xj6q4cqpihfw-cypress-14.5.2
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-426450-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/prhiswm8qi2mlwm9jn6cx5dqbjxx9nmx-cypress-14.5.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-426450-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/a8nwng6akx92yzjn7w3gb7ad6v4qmhkc-cypress-14.5.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cypress
 
 ---
+### `aarch64-linux`
 
-I think endorsing nixpkgs-review-gha is a good idea, but we should in the same breath explain that it will consume their [action limits](https://docs.github.com/en/actions/reference/actions-limits) :+1:
+  :white_check_mark: 1 package built:
+
+- cypress
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cypress
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cypress
