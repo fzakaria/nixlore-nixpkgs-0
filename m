@@ -1,18 +1,15 @@
-From: "botnk" <botnk@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zed-editor: 0.195.3 -> 0.195.5
-Date: Fri, 18 Jul 2025 03:47:28 +0000
-Message-ID: <426257.c3086610948@nixpkgs.nixlore.dev>
-In-Reply-To: <426257@nixpkgs.nixlore.dev>
-References: <426257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdr10plus_tool: 1.7.0 -> 1.7.1
+Date: Fri, 18 Jul 2025 03:53:04 +0000
+Message-ID: <426181.c3086626274@nixpkgs.nixlore.dev>
+In-Reply-To: <426181@nixpkgs.nixlore.dev>
+References: <426181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426257#issuecomment-3086610948
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426181#issuecomment-3086626274
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-nix-build was successful! Marking this PR as ready for review.
-
-[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/16360213034)
+Humm hdr10plus failed. Need to investigate.
