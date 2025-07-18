@@ -1,36 +1,25 @@
-From: "eilvelia" <eilvelia@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opam: 2.3.0 -> 2.4.1
-Date: Fri, 18 Jul 2025 15:04:15 +0000
-Message-ID: <426371.c3089790255@nixpkgs.nixlore.dev>
-In-Reply-To: <426371@nixpkgs.nixlore.dev>
-References: <426371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: shorten inline comments
+Date: Fri, 18 Jul 2025 15:04:18 +0000
+Message-ID: <426309.rc2216291063@nixpkgs.nixlore.dev>
+In-Reply-To: <426309.rc2215266490@nixpkgs.nixlore.dev>
+References: <426309@nixpkgs.nixlore.dev> <426309.rc2215266490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426371#issuecomment-3089790255
-X-GitHub-Login: eilvelia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426309#discussion_r2216291063
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -1,21 +1,18 @@
+> 
+>  ## Things done
+> 
+> -
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> However, isn't that indication that we should wait on changing this comment?
 
-Command: `nixpkgs-review pr 426371`
-Commit: `a20b05a58dc532bac0d58e4019fd4f5caed6475e`
-
----
-### `x86_64-linux`
-
-  :x: 5 packages failed to build:
-
-- dune-release
-- opam-installer
-- opam-publish
-- opam2json
-- satyrographos
-
-  :white_check_mark: 2 packages built:
-
-- opam
-- opam.installer
+Sure, there is no need to rush this. We can easily wait until #425516 is done. Maybe this part is already resolved after the split, we will see.
