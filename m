@@ -1,21 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clarify our stance on `nixpkgs-review`
-Date: Fri, 18 Jul 2025 15:12:31 +0000
-Message-ID: <426408.c3089812074@nixpkgs.nixlore.dev>
-In-Reply-To: <426408@nixpkgs.nixlore.dev>
-References: <426408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lixPackageSets.lix_2_9{1,2}: drop
+Date: Fri, 18 Jul 2025 15:15:52 +0000
+Message-ID: <426260.c3089820956@nixpkgs.nixlore.dev>
+In-Reply-To: <426260@nixpkgs.nixlore.dev>
+References: <426260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426408#issuecomment-3089812074
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260#issuecomment-3089820956
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 3\. Most PRs are for leaf packages, where dependencies aren't a concern
-
-Those with rebuilds linux=1 & darwin=1 are indeed fully tested by ofborg. With a bit of waiting, the ofborg results will be enough.
-
-Unfortunately, the rebuild labels are not always 100% reflecting that. Some packages list multiple outputs (for example python packages always list the `.dist` thing, IIRC), so they end up with rebuilds 1-10, instead of 1. But ofborg actually is enough for these.
-
-That being said, even for leaf packages a nixpkgs-review-gha run often has the benefit of testing for more platforms. Especially for contributors early after putting up a PR, it is **not** feasible to wait for ofborg to get an idea whether things build on darwin. If you care about not breaking darwin, you **need** to build on that platform early.
+There are quite a few conditionals for older versions in [common-lix.nix](https://github.com/NixOS/nixpkgs/blob/c4ea7e484bd1de914d3b75481d6457bb06c6144e/pkgs/tools/package-management/lix/common-lix.nix) which could be removed along with the old versions. Similar for the nix-eval-jobs source which can always be assumed to be the same as lix if you end up dropping everything below 2.93.
