@@ -1,55 +1,69 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyqt6: add optional serial port support
-Date: Fri, 18 Jul 2025 10:32:43 +0000
-Message-ID: <426334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyqt6: add optional serial port support
+Date: Fri, 18 Jul 2025 10:32:44 +0000
+Message-ID: <426334.patch.3360828adbdc@nixpkgs.nixlore.dev>
+In-Reply-To: <426334@nixpkgs.nixlore.dev>
+References: <426334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426334/commits/3360828adbdc2e5cab74850343eda5637a695f69
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Re-add optional serial port support which was present in PyQt5 package. It is needed for upcoming [QGIS](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/gis/qgis/unwrapped.nix) Qt6 package update.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Re-add optional serial port support which was present in PyQt5 package.
 ---
+ pkgs/development/python-modules/pyqt/6.x.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426334
-base-commit: bc8036146d631ad528ca5e9a4dfae96a344d461d
+diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
+index 39151a7ff25a..be45d1fdff6e 100644
+--- a/pkgs/development/python-modules/pyqt/6.x.nix
++++ b/pkgs/development/python-modules/pyqt/6.x.nix
+@@ -19,6 +19,7 @@
+   # Not currently part of PyQt6
+   #, withConnectivity ? true
+   withPrintSupport ? true,
++  withSerialPort ? false,
+   cups,
+ }:
+ 
+@@ -103,7 +104,8 @@ buildPythonPackage rec {
+     # ++ lib.optional withConnectivity qtconnectivity
+     ++ lib.optional withMultimedia qtmultimedia
+     ++ lib.optional withWebSockets qtwebsockets
+-    ++ lib.optional withLocation qtlocation;
++    ++ lib.optional withLocation qtlocation
++    ++ lib.optional withSerialPort qtserialport;
+ 
+   buildInputs =
+     with qt6Packages;
+@@ -117,7 +119,8 @@ buildPythonPackage rec {
+     ]
+     # ++ lib.optional withConnectivity qtconnectivity
+     ++ lib.optional withWebSockets qtwebsockets
+-    ++ lib.optional withLocation qtlocation;
++    ++ lib.optional withLocation qtlocation
++    ++ lib.optional withSerialPort qtserialport;
+ 
+   propagatedBuildInputs =
+     # ld: library not found for -lcups
+@@ -127,6 +130,7 @@ buildPythonPackage rec {
+     inherit sip pyqt6-sip;
+     multimediaEnabled = withMultimedia;
+     WebSocketsEnabled = withWebSockets;
++    serialPortEnabled = withSerialPort;
+   };
+ 
+   dontConfigure = true;
+@@ -145,7 +149,8 @@ buildPythonPackage rec {
+     ++ lib.optional withWebSockets "PyQt6.QtWebSockets"
+     ++ lib.optional withMultimedia "PyQt6.QtMultimedia"
+     # ++ lib.optional withConnectivity "PyQt6.QtConnectivity"
+-    ++ lib.optional withLocation "PyQt6.QtPositioning";
++    ++ lib.optional withLocation "PyQt6.QtPositioning"
++    ++ lib.optional withSerialPort "PyQt6.QtSerialPort";
+ 
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-Wno-address-of-temporary";
+ 
