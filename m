@@ -1,104 +1,121 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lixPackageSets.lix_2_91: drop
-Date: Fri, 18 Jul 2025 02:17:39 +0000
-Message-ID: <426260.patch.debb9e3a45c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lixPackageSets.lix_2_92: drop
+Date: Fri, 18 Jul 2025 02:17:40 +0000
+Message-ID: <426260.patch.5d4210ba4e9e@nixpkgs.nixlore.dev>
 In-Reply-To: <426260@nixpkgs.nixlore.dev>
 References: <426260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260/commits/debb9e3a45c0d5dac25af8ae368333fa228b5184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260/commits/5d4210ba4e9e0a5b100c3b84c7e5c8b6e17f5aa0
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lix 2.91 has been one of our historical LTS releases given that the Lix
-2.92 series suffered from an unfortunate curl upstream bug and it took a
-lot of time to fix it, in addition of other papercuts with SSH
-connections.
+After discussing with the nixpkgs developers and Lix developers, we came
+to the conclusion that we could also drop directly 2.92 as this is not a
+much used version and 2.93 has no known regression over 2.92 (only
+advantages).
 
-Lix 2.91 is the last release not containing the asyncification work we
-started.
+To reduce the maintenance churn on the Lix team, we drop this version
+for 25.11 and will maintain only for the lifetime of 25.05.
 
-Lix 2.92 latest minors sorted out these issues and possess bits of
-asyncification, it's a much easier target for HEAD cherry-picks because
-it also renamed the directory `src/nix` to `lix/`.
-
-Plans are the following:
-
-* Lix 2.92 is skipped.
-* Lix 2.93 is the new stable.
-* Lix 2.94 is the next stable.
-
-Once NixOS 25.11 releases, Lix 2.92 will be dropped, therefore: it's
-dropped from the HEAD as of now.
-
-Lix 2.92 suffers from slight performance issues that are made up in Lix
-2.93, your mileage may vary.
-
-Change-Id: I83d0d1764edfc4009e4373f6b22d728390419e30
+Change-Id: I4ee310df31d36b92e394ff2dfebd589d10b12228
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/tools/package-management/lix/default.nix | 42 -------------------
- 1 file changed, 42 deletions(-)
+ pkgs/tools/package-management/lix/default.nix | 82 ++++---------------
+ 1 file changed, 18 insertions(+), 64 deletions(-)
 
 diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index 57d697f7ea56..22534b5336e9 100644
+index 22534b5336e9..2cfab091c302 100644
 --- a/pkgs/tools/package-management/lix/default.nix
 +++ b/pkgs/tools/package-management/lix/default.nix
-@@ -131,47 +131,6 @@ in
- lib.makeExtensible (self: {
-   inherit makeLixScope;
- 
--  lix_2_91 = self.makeLixScope {
--    attrName = "lix_2_91";
+@@ -128,70 +128,24 @@ let
+         };
+     };
+ in
+-lib.makeExtensible (self: {
+-  inherit makeLixScope;
+-
+-  lix_2_92 = self.makeLixScope {
+-    attrName = "lix_2_92";
 -
 -    lix-args = rec {
--      version = "2.91.3";
+-      version = "2.92.3";
 -
 -      src = fetchFromGitHub {
 -        owner = "lix-project";
 -        repo = "lix";
 -        rev = version;
--        hash = "sha256-b5d+HnPcyHz0ZJW1+LZl4qm4LGTB/TiaDFQVlVL2xpE=";
+-        hash = "sha256-iP2iUDxA99RcgQyZROs7bQw8pqxa1vFudRqjAIHg9Iw=";
 -      };
 -
 -      patches = [
 -        # Support for lowdown >= 1.4, https://gerrit.lix.systems/c/lix/+/3731
 -        (fetchpatch2 {
--          name = "lix-2.91-lowdown-1.4.0.patch";
--          url = "https://git.lix.systems/lix-project/lix/commit/ecff59d77371b21fef229c33ebb629bc49a8fad5.patch";
--          sha256 = "sha256-2M5oId5kObwzpw67rddAPI2RbWPEVlGBrMUXZWqqmEo=";
+-          name = "lix-lowdown-1.4.0.patch";
+-          url = "https://git.lix.systems/lix-project/lix/commit/858de5f47a1bfd33835ec97794ece339a88490f1.patch";
+-          hash = "sha256-FfLO2dFSWV1qwcupIg8dYEhCHir2XX6/Hs89eLwd+SY=";
 -        })
 -      ];
 -
--      docCargoDeps = rustPlatform.fetchCargoVendor {
--        name = "lix-doc-${version}";
+-      cargoDeps = rustPlatform.fetchCargoVendor {
+-        name = "lix-${version}";
 -        inherit src;
--        sourceRoot = "${src.name or src}/lix-doc";
--        hash = "sha256-U820gvcbQIBaFr2OWPidfFIDXycDFGgXX1NpWDDqENs=";
+-        hash = "sha256-YMyNOXdlx0I30SkcmdW/6DU0BYc3ZOa2FMJSKMkr7I8=";
 -      };
 -    };
 -
--    nix-eval-jobs-args = {
--      version = "2.91.0";
+-    nix-eval-jobs-args = rec {
+-      version = "2.92.0";
 -      src = fetchgit {
 -        url = "https://git.lix.systems/lix-project/nix-eval-jobs.git";
--        # https://git.lix.systems/lix-project/nix-eval-jobs/commits/branch/release-2.91
--        rev = "1f98b0c016a6285f29ad278fa5cd82b8f470d66a";
--        hash = "sha256-ZJKOC/iLuO8qjPi9/ql69Vgh3NIu0tU6CSI0vbiCrKA=";
+-        rev = version;
+-        hash = "sha256-tPr61X9v/OMVt7VXOs1RRStciwN8gDGxEKx+h0/Fg48=";
 -      };
 -    };
 -  };
 -
-   lix_2_92 = self.makeLixScope {
-     attrName = "lix_2_92";
+-  lix_2_93 = self.makeLixScope {
+-    attrName = "lix_2_93";
+-
+-    lix-args = rec {
+-      version = "2.93.3";
+-
+-      src = fetchFromGitea {
+-        domain = "git.lix.systems";
+-        owner = "lix-project";
+-        repo = "lix";
+-        rev = version;
+-        hash = "sha256-Oqw04eboDM8rrUgAXiT7w5F2uGrQdt8sGX+Mk6mVXZQ=";
+-      };
+-
+-      patches = [
+-        # Support for lowdown >= 1.4, https://gerrit.lix.systems/c/lix/+/3731
+-        (fetchpatch2 {
+-          name = "lix-lowdown-1.4.0.patch";
+-          url = "https://git.lix.systems/lix-project/lix/commit/858de5f47a1bfd33835ec97794ece339a88490f1.patch";
+-          hash = "sha256-FfLO2dFSWV1qwcupIg8dYEhCHir2XX6/Hs89eLwd+SY=";
+-        })
+-      ];
++lib.makeExtensible (
++  self:
++  {
++    inherit makeLixScope;
++
++    lix_2_93 = self.makeLixScope {
++      attrName = "lix_2_93";
++
++      lix-args = rec {
++        version = "2.93.3";
++
++        src = fetchFromGitea {
++          domain = "git.lix.systems";
++          owner = "lix-project";
++          repo = "lix";
++          rev = version;
++          hash = "sha256-Oqw04eboDM8rrUgAXiT7w5F2uGrQdt8sGX+Mk6mVXZQ=";
++        };
  
-@@ -279,7 +238,6 @@ lib.makeExtensible (self: {
-           self.${version}.lix;
-     in
-     lib.dontRecurseIntoAttrs {
--      lix_2_91 = mkAlias "lix_2_91";
-       # NOTE: Do not add new versions of Lix here.
-       stable = mkAlias "stable";
-       latest = mkAlias "latest";
+       cargoDeps = rustPlatform.fetchCargoVendor {
+         name = "lix-${version}";
