@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xllvrr" <xllvrr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fnott: 1.7.1 -> 1.8.0
-Date: Fri, 18 Jul 2025 07:01:39 +0000
-Message-ID: <426300.patch.ba72a7e3d9cf@nixpkgs.nixlore.dev>
-In-Reply-To: <426300@nixpkgs.nixlore.dev>
-References: <426300@nixpkgs.nixlore.dev>
+Subject: error: pnpm.fetchDeps: `fetcherVersion` is not set, see https://nixos.org/manual/nixpkgs/stable/#javascript-pnpm-fetcherVersion.
+Date: Fri, 18 Jul 2025 07:06:04 +0000
+Message-ID: <426301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426300/commits/ba72a7e3d9cfd62237ebfca9dafb81e43294604f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426301
+X-GitHub-Login: xllvrr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fn/fnott/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I was trying to update my NixOS setup and hadn't changed anything since the last successful rebuild (last week) but encountered this issue. I'm not sure what would have caused it since there have been no changes. My setup is here: https://github.com/xllvrr/nixconf
 
-diff --git a/pkgs/by-name/fn/fnott/package.nix b/pkgs/by-name/fn/fnott/package.nix
-index 77d998ea5929..ca8176bbc6c9 100644
---- a/pkgs/by-name/fn/fnott/package.nix
-+++ b/pkgs/by-name/fn/fnott/package.nix
-@@ -21,14 +21,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fnott";
--  version = "1.7.1";
-+  version = "1.8.0";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "dnkl";
-     repo = "fnott";
-     rev = finalAttrs.version;
--    hash = "sha256-C0GvpjOrcelk/KNNDQ7/02Ai7xy8FVzmLcuC2je5wYA=";
-+    hash = "sha256-II8fij64ufwXg71VoSayVpSFim9+2w3j4gdTRDBrYQE=";
-   };
- 
-   PKG_CONFIG_DBUS_1_SESSION_BUS_SERVICES_DIR = "${placeholder "out"}/share/dbus-1/services";
+```
+┏━ 1 Errors: 
+┃ error:
+┃        … while calling the 'head' builtin
+┃          at /nix/store/3abvz230bn897gbja4y653jx152m9fqw-source/lib/attrsets.nix:1534:13:
+┃          1533|           if length values == 1 || pred here (elemAt values 1) (head values) then
+┃          1534|             head values
+┃              |             ^
+┃          1535|           else
+┃ 
+┃        … while evaluating the attribute 'value'
+┃          at /nix/store/3abvz230bn897gbja4y653jx152m9fqw-source/lib/modules.nix:1086:7:
+┃          1085|     // {
+┃          1086|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+┃              |       ^
+┃          1087|       inherit (res.defsFinal') highestPrio;
+┃ 
+┃        … while evaluating the option `system.build.toplevel':
+┃ 
+┃        … while evaluating definitions from `/nix/store/3abvz230bn897gbja4y653jx152m9fqw-source/nixos/modules/system/activation/top-level.nix':
+┃ 
+┃        (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+┃ 
+┃        error: pnpm.fetchDeps: `fetcherVersion` is not set, see https://nixos.org/manual/nixpkgs/stable/#javascript-pnpm-fetcherVersion.
+┣━━━                                                            
+┗━ ∑ ⚠ Exited with 1 errors reported by nix at 14:58:52 after 3s
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/426301
