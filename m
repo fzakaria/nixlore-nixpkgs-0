@@ -1,17 +1,29 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "jaschutte" <jaschutte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azure-pipelines-agent: init at v4.272.0
-Date: Fri, 18 Jul 2025 09:22:12 +0000
-Message-ID: <426308.r3032787691@nixpkgs.nixlore.dev>
-In-Reply-To: <426308@nixpkgs.nixlore.dev>
-References: <426308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mphidflash: init at version 1.8
+Date: Fri, 18 Jul 2025 09:22:49 +0000
+Message-ID: <426213.rc2215555410@nixpkgs.nixlore.dev>
+In-Reply-To: <426213.rc2214530830@nixpkgs.nixlore.dev>
+References: <426213@nixpkgs.nixlore.dev> <426213.rc2214530830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426308#pullrequestreview-3032787691
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426213#discussion_r2215555410
+X-GitHub-Login: jaschutte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/mp/mphidflash/package.nix b/pkgs/by-name/mp/mphidflash/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  buildPhase = ''
+> +    make mphidflash64
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp binaries/mphidflash-1.8-linux-64 $out/bin/mphidflash
 
-Hi there, hello and welcome to Nixpkgs. General notes: please, read the docs linked in the end of the checklist. There you'll find the commit conventions as well (hint: here only 2 should remain, new maintainer entry and new package)
+That would require bringing in `installShellFiles` as a dependency, it also doesn't make the derivation any clearer as the the project's makefile doesn't work for Nix (it tries copying files to /usr/bin/...). So it'd need to be overwritten anyways and the installed command should be renamed `mphidflash`.
+
+I did make it run `runHook {pre,post}Install` though
