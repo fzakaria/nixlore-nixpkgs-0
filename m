@@ -1,22 +1,35 @@
-From: "langsjo" <langsjo@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv: assert that `env` is an attrset
-Date: Fri, 18 Jul 2025 10:14:38 +0000
-Message-ID: <426211.rc2215668165@nixpkgs.nixlore.dev>
-In-Reply-To: <426211.rc2215576609@nixpkgs.nixlore.dev>
-References: <426211@nixpkgs.nixlore.dev> <426211.rc2215576609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.7.21 -> 0.8.0
+Date: Fri, 18 Jul 2025 10:14:57 +0000
+Message-ID: <426319.c3088922652@nixpkgs.nixlore.dev>
+In-Reply-To: <426319@nixpkgs.nixlore.dev>
+References: <426319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426211#discussion_r2215668165
-X-GitHub-Login: langsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426319#issuecomment-3088922652
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-> @@ -26,6 +26,8 @@
->  
->  - `gnome-keyring` no longer ships with an SSH agent anymore because it has been deprecated upstream. You should use `gcr_4` instead, which provides the same features. More information on why this was done can be found on [the relevant GCR upstream PR](https://gitlab.gnome.org/GNOME/gcr/-/merge_requests/67).
->  
-> +- `stdenv.mkDerivation` and other derivation builders that use it no longer allow the value of `env` to be anything but an attribute set.
+## `nixpkgs-review` result
 
-Added, thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426319 --package python313Packages.uv --package python313Packages.uv-build --package python312Packages.uv --package uv --package python312Packages.uv-build`
+Commit: `25cbeca1edd28c9f359b326eaf9de02ab4203238`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- python312Packages.uv
+- python312Packages.uv-build
+- python312Packages.uv-build.dist (python312Packages.uv-build.dist.dist)
+- python312Packages.uv.dist (python312Packages.uv.dist.dist)
+- python313Packages.uv
+- python313Packages.uv-build
+- python313Packages.uv-build.dist (python313Packages.uv-build.dist.dist)
+- python313Packages.uv.dist (python313Packages.uv.dist.dist)
+- uv
