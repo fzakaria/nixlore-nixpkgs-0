@@ -1,17 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: 11.0.3 -> 12.0.0
-Date: Thu, 17 Jul 2025 23:59:58 +0000
-Message-ID: <426131.rc2214526639@nixpkgs.nixlore.dev>
-In-Reply-To: <426131.rc2214469383@nixpkgs.nixlore.dev>
-References: <426131@nixpkgs.nixlore.dev> <426131.rc2214469383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mphidflash: init at version 1.8
+Date: Fri, 18 Jul 2025 00:00:44 +0000
+Message-ID: <426213.rc2214528631@nixpkgs.nixlore.dev>
+In-Reply-To: <426213.patch.132e136917c3@nixpkgs.nixlore.dev>
+References: <426213@nixpkgs.nixlore.dev> <426213.patch.132e136917c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426131#discussion_r2214526639
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426213#discussion_r2214528631
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -11415,6 +11415,12 @@
+> [...]
+>      githubId = 49511278;
+>    };
+> +  jaschutte = {
+> +    email = "snore-prize-landed@duck.com";
+> +    github = "jaschutte";
+> +    githubId = 34577095;
+> +    name = "James Schutte";
+> +  };
 
-I don’t have a strong opinion on this but can move it if you do. ;)
+this needs to be a separate commit
