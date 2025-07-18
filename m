@@ -1,33 +1,33 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] erlang_27: 27.3.4.1 -> 27.3.4.2
-Date: Fri, 18 Jul 2025 12:21:17 +0000
-Message-ID: <426357.patch.495ea165881f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] erlang_28: 28.0.1 -> 28.0.2
+Date: Fri, 18 Jul 2025 12:21:18 +0000
+Message-ID: <426357.patch.125dc064c2ee@nixpkgs.nixlore.dev>
 In-Reply-To: <426357@nixpkgs.nixlore.dev>
 References: <426357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426357/commits/495ea165881fb891ec6d4a2d00b90ab1bec278d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426357/commits/125dc064c2ee0321a81f34ba9e86468b3fff8a48
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/erlang/otp/releases/tag/OTP-27.3.4.2
-(cherry picked from commit 0c1905e5776fe568f1339fff6b7d41b39d9f54af)
+https://github.com/erlang/otp/releases/tag/OTP-28.0.2
+(cherry picked from commit f276e9ba3dee7379f948c6f4dd325abd41a5b6a4)
 ---
- pkgs/development/interpreters/erlang/27.nix | 4 ++--
+ pkgs/development/interpreters/erlang/28.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/27.nix b/pkgs/development/interpreters/erlang/27.nix
-index 599cebd342bc..bc6b0507aac8 100644
---- a/pkgs/development/interpreters/erlang/27.nix
-+++ b/pkgs/development/interpreters/erlang/27.nix
+diff --git a/pkgs/development/interpreters/erlang/28.nix b/pkgs/development/interpreters/erlang/28.nix
+index 8c6e4ee19148..e9594b18621f 100644
+--- a/pkgs/development/interpreters/erlang/28.nix
++++ b/pkgs/development/interpreters/erlang/28.nix
 @@ -1,6 +1,6 @@
  { mkDerivation }:
  
  mkDerivation {
--  version = "27.3.4.1";
--  sha256 = "sha256-L9VgcdO1TyLNm+vke90w6Xuq/T3uKzmU4d0uYEfyQlc=";
-+  version = "27.3.4.2";
-+  sha256 = "sha256-wbaRSTwTrNADbShNHoWorWyD+2ul6NZbRs6isP3g+OI=";
+-  version = "28.0.1";
+-  sha256 = "sha256-eWDDreijr7RRmr6sVNuGpQ0qmynN4FTsiBXB8DOWKr4=";
++  version = "28.0.2";
++  sha256 = "sha256-4+Jv7MUX4KAwasNyU7AiV9+Qd9NginYXTN0fDteTFEM=";
  }
