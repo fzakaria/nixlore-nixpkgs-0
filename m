@@ -1,38 +1,41 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] lomiri.lomiri-indicator-network: Change C++ standard to C++17 & fix compat with it
-Date: Fri, 18 Jul 2025 22:17:58 +0000
-Message-ID: <426506.patch.d00d0d9339f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] mir_2_15: Apply patch to fix compat with newer GTest
+Date: Fri, 18 Jul 2025 22:17:59 +0000
+Message-ID: <426506.patch.17016c0ca0d7@nixpkgs.nixlore.dev>
 In-Reply-To: <426506@nixpkgs.nixlore.dev>
 References: <426506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426506/commits/d00d0d9339f95cc15e52cece877cb907fc9e85a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426506/commits/17016c0ca0d7d82636d200b0e967f08f61a5f76c
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GTest 1.17.0 demands it.
 ---
- .../lomiri/services/lomiri-indicator-network/default.nix  | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/servers/mir/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix b/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix
-index 46acb122cf4c..2b8e5d556e81 100644
---- a/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix
-+++ b/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix
-@@ -49,6 +49,14 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postPatch = ''
-+    # GTest needs C++17
-+    # std::multimap in C++17 is not happy with this not being const
-+    # Remove when https://gitlab.com/ubports/development/core/lomiri-indicator-network/-/merge_requests/134 merged & in release
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'CMAKE_CXX_STANDARD 14' 'CMAKE_CXX_STANDARD 17'
-+    substituteInPlace src/indicator/nmofono/wwan/wwan-link.h \
-+      --replace-fail 'bool operator()(int lhs, int rhs)' 'bool operator()(int lhs, int rhs) const'
+diff --git a/pkgs/servers/mir/default.nix b/pkgs/servers/mir/default.nix
+index 36064f9aa178..70da32a40b53 100644
+--- a/pkgs/servers/mir/default.nix
++++ b/pkgs/servers/mir/default.nix
+@@ -79,6 +79,18 @@ in
+         ];
+         hash = "sha256-jVhVR7wZZZGRS40z+HPNoGBLHulvE1nHRKgYhQ6/g9M=";
+       })
 +
-     # Override original prefixes
-     substituteInPlace data/CMakeLists.txt \
-       --replace-fail 'pkg_get_variable(DBUS_SESSION_BUS_SERVICES_DIR dbus-1 session_bus_services_dir)' 'pkg_get_variable(DBUS_SESSION_BUS_SERVICES_DIR dbus-1 session_bus_services_dir DEFINE_VARIABLES datadir=''${CMAKE_INSTALL_FULL_SYSCONFDIR})' \
++      # Fix compat with newer GTest
++      # Remove when version > 2.21.1
++      (fetchpatch {
++        name = "0201-Fix-gtest-nodiscard-error.patch";
++        url = "https://github.com/canonical/mir/commit/60dab2b197deb159087e44865e7314ad2865b79d.patch";
++        includes = [
++          "tests/integration-tests/input/test_single_seat_setup.cpp"
++          "tests/unit-tests/input/test_default_input_device_hub.cpp"
++        ];
++        hash = "sha256-gzLVQW9Z6y+s2D7pKtp0ondQrjkzZ5iUYhGDPqFXD5M=";
++      })
+     ];
+   };
+ }
