@@ -1,15 +1,15 @@
-From: "cilki" <cilki@users.noreply.github.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v-analyzer: init at 0.0.6-unstable-2025-12-26
-Date: Fri, 18 Jul 2025 21:44:05 +0000
-Message-ID: <425973.c3090787359@nixpkgs.nixlore.dev>
-In-Reply-To: <425973@nixpkgs.nixlore.dev>
-References: <425973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebrowser: 2.36.0 -> 2.40.1
+Date: Fri, 18 Jul 2025 22:45:31 +0000
+Message-ID: <425949.c3091133139@nixpkgs.nixlore.dev>
+In-Reply-To: <425949@nixpkgs.nixlore.dev>
+References: <425949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425973#issuecomment-3090787359
-X-GitHub-Login: cilki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425949#issuecomment-3091133139
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed those, PTAL.
+https://github.com/NixOS/nixpkgs/pull/426512 backport PR. @pbsds can you merge this also.
