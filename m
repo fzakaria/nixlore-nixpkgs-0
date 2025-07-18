@@ -1,247 +1,46 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extension-update: fix some ruff warning
-Date: Fri, 18 Jul 2025 03:07:59 +0000
-Message-ID: <426267.patch.86a0cbb90ee4@nixpkgs.nixlore.dev>
-In-Reply-To: <426267@nixpkgs.nixlore.dev>
-References: <426267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] secretspec: init at 0.2.0
+Date: Fri, 18 Jul 2025 03:14:53 +0000
+Message-ID: <426268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426267/commits/86a0cbb90ee4832554a43766cc7778ef86f1c86c
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426268
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode_extension_update.py                | 137 ++++++++----------
- 1 file changed, 59 insertions(+), 78 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/vs/vscode-extension-update/vscode_extension_update.py b/pkgs/by-name/vs/vscode-extension-update/vscode_extension_update.py
-index 979e44a3bcee..d1e179e23e2a 100755
---- a/pkgs/by-name/vs/vscode-extension-update/vscode_extension_update.py
-+++ b/pkgs/by-name/vs/vscode-extension-update/vscode_extension_update.py
-@@ -7,6 +7,8 @@ import os
- import re
- import subprocess
- import sys
-+from pathlib import Path
-+from typing import Optional
- 
- from loguru import logger
- 
-@@ -69,7 +71,7 @@ class VSCodeExtensionUpdater:
-         logger.info(f"Extension Current Version: {self.current_version}")
- 
-     def execute_command(
--        self, commandline: list[str], env: dict[str, str] = None
-+        self, commandline: list[str], env: Optional[dict[str, str]] = None
-     ) -> str:
-         """
-         Executes a shell command and returns its output.
-@@ -116,33 +118,27 @@ class VSCodeExtensionUpdater:
-         return "targetPlatform=" in source_url
- 
-     def _get_nix_vscode_extension_src_hash(self, system: str) -> str:
--        url = self.execute_command(
--            [
--                "nix",
--                "eval",
--                "--raw",
--                "-f",
--                ".",
--                f"{self.attribute_path}.src.url",
--                "--system",
--                system,
--            ]
--        )
--        if "warning" not in url:
--            sha256 = self.execute_command(["nix-prefetch-url", url])
--            hash = self.execute_command(
--                [
--                    "nix",
--                    "hash",
--                    "convert",
--                    "--to",
--                    "sri",
--                    "--hash-algo",
--                    "sha256",
--                    sha256,
--                ]
--            )
--            return hash
-+        url = self.execute_command([
-+            "nix",
-+            "eval",
-+            "--raw",
-+            "-f",
-+            ".",
-+            f"{self.attribute_path}.src.url",
-+            "--system",
-+            system,
-+        ])
-+        sha256 = self.execute_command(["nix-prefetch-url", url])
-+        return self.execute_command([
-+            "nix",
-+            "hash",
-+            "convert",
-+            "--to",
-+            "sri",
-+            "--hash-algo",
-+            "sha256",
-+            sha256,
-+        ])
- 
-     def get_target_platform(self, nix_system: str) -> str:
-         """
-@@ -185,16 +181,14 @@ class VSCodeExtensionUpdater:
-         """
-         try:
-             return json.loads(
--                self.execute_command(
--                    [
--                        "nix",
--                        "eval",
--                        "--json",
--                        "-f",
--                        ".",
--                        f"{self.attribute_path}.meta.platforms",
--                    ]
--                )
-+                self.execute_command([
-+                    "nix",
-+                    "eval",
-+                    "--json",
-+                    "-f",
-+                    ".",
-+                    f"{self.attribute_path}.meta.platforms",
-+                ])
-             )
-         except subprocess.CalledProcessError:
-             return []
-@@ -261,14 +255,12 @@ class VSCodeExtensionUpdater:
-                     engine_version_constraint
-                 )
-                 try:
--                    self.execute_command(
--                        [
--                            "semver",
--                            self.target_vscode_version,
--                            "-r",
--                            engine_version_constraint,
--                        ]
--                    )
-+                    self.execute_command([
-+                        "semver",
-+                        self.target_vscode_version,
-+                        "-r",
-+                        engine_version_constraint,
-+                    ])
-                     logger.info(f"Compatible version found: {candidate_version}")
-                     return candidate_version
-                 except (ValueError, subprocess.CalledProcessError):
-@@ -277,13 +269,11 @@ class VSCodeExtensionUpdater:
-                     )
-                 continue
-             return candidate_version
--        else:
--            logger.error("Error: not found compatible version.")
--            sys.exit(1)
-+        logger.error("Error: not found compatible version.")
-+        sys.exit(1)
- 
-     def replace_version_symbol(self, version: str) -> str:
--        version = re.sub(r"^\^", ">=", version)
--        return version
-+        return re.sub(r"^\^", ">=", version)
- 
-     def update_version_for_default_nix(self, content: str, new_version: str):
-         target_name = self.attribute_path.removeprefix("vscode-extensions.")
-@@ -326,12 +316,7 @@ class VSCodeExtensionUpdater:
-         updated_content = (
-             content[:brace_start] + new_block_text + content[block_end + 1 :]
-         )
--        with open(
--            self.override_filename,
--            "w",
--            encoding="utf-8",
--        ) as f:
--            f.write(updated_content)
-+        Path(self.override_filename).write_text(updated_content, encoding="utf-8")
- 
-     def run_nix_update(self, new_version: str, system: str) -> None:
-         """
-@@ -353,9 +338,9 @@ class VSCodeExtensionUpdater:
-             if (
-                 "pkgs/applications/editors/vscode/extensions/vscode-utils.nix"
-                 in self.override_filename
--            ) and os.path.exists(
-+            ) and Path(
-                 "pkgs/applications/editors/vscode/extensions/default.nix"
--            ):
-+            ).exists():
-                 self.override_filename = (
-                     "pkgs/applications/editors/vscode/extensions/default.nix"
-                 )
-@@ -365,22 +350,17 @@ class VSCodeExtensionUpdater:
-             in self.override_filename
-         ):
-             with logger.catch(exception=(IOError, ValueError)):
--                with open(
--                    self.override_filename,
--                    "r",
--                    encoding="utf-8",
--                ) as f:
--                    content = f.read()
-+                content = Path(self.override_filename).read_text(encoding="utf-8")
-                 if content.count(self.current_version) > 1:
-                     self.update_version_for_default_nix(content, new_version)
-                     new_version = "skip"
-         if system not in self.supported_nix_systems:
--            hash = self._get_nix_vscode_extension_src_hash(system)
-+            src_hash = self._get_nix_vscode_extension_src_hash(system)
-             update_command = [
-                 "update-source-version",
-                 self.attribute_path,
-                 self.new_version,
--                hash,
-+                src_hash,
-                 f"--system={system}",
-                 "--ignore-same-version",
-                 "--ignore-same-hash",
-@@ -412,9 +392,12 @@ class VSCodeExtensionUpdater:
-             self.get_target_platform(self.nix_vscode_extension_platforms[0]),
-         )
-         try:
--            self.execute_command(
--                ["semver", self.current_version, "-r", f"<{self.new_version}"]
--            )
-+            self.execute_command([
-+                "semver",
-+                self.current_version,
-+                "-r",
-+                f"<{self.new_version}",
-+            ])
-         except subprocess.CalledProcessError:
-             logger.info("Already up to date or new version is older!")
-             sys.exit(0)
-@@ -423,14 +406,12 @@ class VSCodeExtensionUpdater:
-             self.run_nix_update(version, system)
-         if self.commit:
-             self.execute_command(["git", "add", self.override_filename])
--            self.execute_command(
--                [
--                    "git",
--                    "commit",
--                    "-m",
--                    f"{self.attribute_path}: {self.current_version} -> {self.new_version}",
--                ]
--            )
-+            self.execute_command([
-+                "git",
-+                "commit",
-+                "-m",
-+                f"{self.attribute_path}: {self.current_version} -> {self.new_version}",
-+            ])
- 
- 
- if __name__ == "__main__":
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426268
+base-commit: 377eac7199811199a92368392b45cb478eee973a
