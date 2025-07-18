@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.units: 0.1.6 -> 0.1.7, unbreak
-Date: Fri, 18 Jul 2025 20:29:56 +0000
-Message-ID: <425571.merged.1752870596@nixpkgs.nixlore.dev>
-In-Reply-To: <425571@nixpkgs.nixlore.dev>
-References: <425571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codefresh: 0.88.5 -> 0.89.2
+Date: Fri, 18 Jul 2025 20:32:30 +0000
+Message-ID: <425830.merged.1752870750@nixpkgs.nixlore.dev>
+In-Reply-To: <425830@nixpkgs.nixlore.dev>
+References: <425830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425830
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9473bec48f8bc762a8f8d110cec3a50d9df88b60.
+Merged into master as 0a53ddb5e6d812df2300443dfea2a8999683cb1c.
