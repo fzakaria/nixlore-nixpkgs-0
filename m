@@ -1,15 +1,18 @@
-From: "kit-ty-kate" <kit-ty-kate@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opam: 2.3.0 -> 2.4.1
-Date: Fri, 18 Jul 2025 15:30:39 +0000
-Message-ID: <426371.c3089859591@nixpkgs.nixlore.dev>
-In-Reply-To: <426371@nixpkgs.nixlore.dev>
-References: <426371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: update pnpm.fetchDeps hash
+Date: Fri, 18 Jul 2025 15:31:43 +0000
+Message-ID: <426407.c3089862812@nixpkgs.nixlore.dev>
+In-Reply-To: <426407@nixpkgs.nixlore.dev>
+References: <426407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426371#issuecomment-3089859591
-X-GitHub-Login: kit-ty-kate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426407#issuecomment-3089862812
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that should fix it i think
+I now consistently get this error:
+
+```
+ ERR_PNPM_NO_OFFLINE_TARBALL  A package is missing from the store but cannot download it in offline mode. The missing package may be downloaded from https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-4.4.1.tgz.
