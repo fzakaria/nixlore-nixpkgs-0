@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wakatime-cli: 1.115.6 -> 1.118.0
-Date: Fri, 18 Jul 2025 21:07:27 +0000
-Message-ID: <426492.patch.d662c763df53@nixpkgs.nixlore.dev>
-In-Reply-To: <426492@nixpkgs.nixlore.dev>
-References: <426492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.54 -> 1.0.55
+Date: Fri, 18 Jul 2025 21:10:09 +0000
+Message-ID: <426295.merged.1752873009@nixpkgs.nixlore.dev>
+In-Reply-To: <426295@nixpkgs.nixlore.dev>
+References: <426295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426492/commits/d662c763df53f8d22eae334e3bd05323e2c1b5da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426295
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wakatime-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/wa/wakatime-cli/package.nix b/pkgs/by-name/wa/wakatime-cli/package.nix
-index 6bb1e23f026d..d8d8ce3a40f2 100644
---- a/pkgs/by-name/wa/wakatime-cli/package.nix
-+++ b/pkgs/by-name/wa/wakatime-cli/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "wakatime-cli";
--  version = "1.115.6";
-+  version = "1.118.0";
- 
-   src = fetchFromGitHub {
-     owner = "wakatime";
-     repo = "wakatime-cli";
-     tag = "v${version}";
--    hash = "sha256-kLvYU+mu9vXD0mfgrvpMFeeLTJcp4NxY4Z3n0ks5RC4=";
-+    hash = "sha256-f17dSfS+6jF1wsLEP5UdzYbqK6DVD5nflMpz8oQzZ+Q=";
-   };
- 
-   vendorHash = "sha256-jyFUauK+CAuSv+dKUyVtuoTizeGkKnNquZLA96oq1BM=";
+Merged into master as 6bacb6b4831a22c06c81f0b771a237e9a7718679.
