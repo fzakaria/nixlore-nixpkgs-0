@@ -1,15 +1,26 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fnott: 1.7.1 -> 1.8.0
-Date: Fri, 18 Jul 2025 12:03:02 +0000
-Message-ID: <426300.c3089256756@nixpkgs.nixlore.dev>
-In-Reply-To: <426300@nixpkgs.nixlore.dev>
-References: <426300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lixPackageSets.lix_2_9{1,2}: drop
+Date: Fri, 18 Jul 2025 12:05:09 +0000
+Message-ID: <426260.rc2215885579@nixpkgs.nixlore.dev>
+In-Reply-To: <426260.rc2215085278@nixpkgs.nixlore.dev>
+References: <426260@nixpkgs.nixlore.dev> <426260.rc2215085278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426300#issuecomment-3089256756
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260#discussion_r2215885579
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
+> @@ -262,10 +194,7 @@ lib.makeExtensible (self: {
+>    };
+>  
+>    latest = self.lix_2_93;
+> -
+> -  # Note: This is not yet 2.92 because of a non-deterministic `curl` error.
+> -  # See: https://git.lix.systems/lix-project/lix/issues/662
+> -  stable = self.lix_2_91;
+> +  stable = self.lix_2_92;
+
+Fine by me, in that case, we should probably consider pruning 2.92 as well.
