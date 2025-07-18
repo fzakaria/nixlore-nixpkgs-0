@@ -1,43 +1,19 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chessx: migrate to by-name
-Date: Fri, 18 Jul 2025 14:07:28 +0000
-Message-ID: <426392.c3089595736@nixpkgs.nixlore.dev>
-In-Reply-To: <426392@nixpkgs.nixlore.dev>
-References: <426392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connman-gtk: 1.1.1 -> 1.1.1-unstable-2018-06-26
+Date: Fri, 18 Jul 2025 14:08:32 +0000
+Message-ID: <426239.r3033681334@nixpkgs.nixlore.dev>
+In-Reply-To: <426239@nixpkgs.nixlore.dev>
+References: <426239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426392#issuecomment-3089595736
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426239#pullrequestreview-3033681334
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+LGTM
 
-Command: `nixpkgs-review pr 426392`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16372374409
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chessx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chessx
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Reviewed-by: romildo <romildo@users.noreply.github.com>
