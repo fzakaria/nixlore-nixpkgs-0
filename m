@@ -1,27 +1,21 @@
-From: "RAVENz46" <RAVENz46@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] high-tide: fix stream error
-Date: Fri, 18 Jul 2025 15:10:50 +0000
-Message-ID: <426412.c3089807587@nixpkgs.nixlore.dev>
-In-Reply-To: <426412@nixpkgs.nixlore.dev>
-References: <426412@nixpkgs.nixlore.dev>
+Subject: Re: Clarify our stance on `nixpkgs-review`
+Date: Fri, 18 Jul 2025 15:12:31 +0000
+Message-ID: <426408.c3089812074@nixpkgs.nixlore.dev>
+In-Reply-To: <426408@nixpkgs.nixlore.dev>
+References: <426408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426412#issuecomment-3089807587
-X-GitHub-Login: RAVENz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426408#issuecomment-3089812074
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> 3\. Most PRs are for leaf packages, where dependencies aren't a concern
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Those with rebuilds linux=1 & darwin=1 are indeed fully tested by ofborg. With a bit of waiting, the ofborg results will be enough.
 
-Command: `nixpkgs-review pr 426412`
-Commit: `ecc3380cec40c1d7e118251bfc72adaf647c6e17`
+Unfortunately, the rebuild labels are not always 100% reflecting that. Some packages list multiple outputs (for example python packages always list the `.dist` thing, IIRC), so they end up with rebuilds 1-10, instead of 1. But ofborg actually is enough for these.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- high-tide
+That being said, even for leaf packages a nixpkgs-review-gha run often has the benefit of testing for more platforms. Especially for contributors early after putting up a PR, it is **not** feasible to wait for ofborg to get an idea whether things build on darwin. If you care about not breaking darwin, you **need** to build on that platform early.
