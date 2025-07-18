@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/44] python312Packages.mypy-boto3-dynamodbstreams: 1.39.0 -> 1.39.5
-Date: Fri, 18 Jul 2025 18:56:42 +0000
-Message-ID: <426460.patch.ec6b44efe69c@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/44] python312Packages.mypy-boto3-ec2: 1.39.4 -> 1.39.8
+Date: Fri, 18 Jul 2025 18:56:43 +0000
+Message-ID: <426460.patch.72814dd6bd79@nixpkgs.nixlore.dev>
 In-Reply-To: <426460@nixpkgs.nixlore.dev>
 References: <426460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426460/commits/ec6b44efe69c70ef225e792d7fed132131a8acc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426460/commits/72814dd6bd79209e45de44b3b9263f11d2b26dee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 56b9ac8a6331..ee7d115ff584 100644
+index ee7d115ff584..9ee0d7cff052 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -438,7 +438,7 @@ rec {
-       "sha256-w7r8e0+NWbrJp0NsfM+2/jKZG8f8iMYiZOqtBq5j+Kg=";
+@@ -446,7 +446,7 @@ rec {
+       "sha256-uYeekAsfyETYQYWR3L8S+uzlp6EQpvYEWsqiX+60b/Y=";
  
-   mypy-boto3-dynamodbstreams =
--    buildMypyBoto3Package "dynamodbstreams" "1.39.0"
-+    buildMypyBoto3Package "dynamodbstreams" "1.39.5"
-       "sha256-RK4z41eX9JKT4EMOvI31+Z9YnPUiFVVcULI3AlE7/jQ=";
+   mypy-boto3-ec2 =
+-    buildMypyBoto3Package "ec2" "1.39.4"
++    buildMypyBoto3Package "ec2" "1.39.8"
+       "sha256-jdFnyTA5Po3XaVWVCwEtY10JeyiIC453jw8cTZ6xjFs=";
  
-   mypy-boto3-ebs =
+   mypy-boto3-ec2-instance-connect =
