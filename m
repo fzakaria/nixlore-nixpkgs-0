@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.05] {amazon,sd,disk-image,openstack}-image: Fix image.filePath, image.extensions
-Date: Fri, 18 Jul 2025 18:35:46 +0000
-Message-ID: <426456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] amazon-image: fix image.extension value for vpc/vhd files
+Date: Fri, 18 Jul 2025 18:35:47 +0000
+Message-ID: <426456.patch.f39940f5687d@nixpkgs.nixlore.dev>
+In-Reply-To: <426456@nixpkgs.nixlore.dev>
+References: <426456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426456/commits/f39940f5687d417f8c610f2e43691d10b307e835
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #409571.
+vpc files use the extension "vhd". `make-disk-image-nix` contains a
+lookup table, but does not expose that. vpc is the only format
+supported by the amazon image which is affected. Format and extension
+are the same for raw and qcow2.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8cbc6d6da6d94c53ea87c2aeb14a4f7b7c43258b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/426456
-base-commit: d1fb78acc163b7d89100acf3ef4809862270786f
+ nixos/maintainers/scripts/ec2/amazon-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+index a192b91196de..e0bb2b6d50ef 100644
+--- a/nixos/maintainers/scripts/ec2/amazon-image.nix
++++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
+@@ -88,7 +88,7 @@ in
+ 
+   config.system.nixos.tags = [ "amazon" ];
+   config.system.build.image = config.system.build.amazonImage;
+-  config.image.extension = cfg.format;
++  config.image.extension = if cfg.format == "vpc" then "vhd" else cfg.format;
+ 
+   config.system.build.amazonImage =
+     let
