@@ -1,27 +1,20 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: shorten inline comments
-Date: Fri, 18 Jul 2025 14:57:10 +0000
-Message-ID: <426309.rc2216276841@nixpkgs.nixlore.dev>
-In-Reply-To: <426309.rc2215268201@nixpkgs.nixlore.dev>
-References: <426309@nixpkgs.nixlore.dev> <426309.rc2215268201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stdenv: assert that `env` is an attrset
+Date: Fri, 18 Jul 2025 14:57:53 +0000
+Message-ID: <426211.r3033890105@nixpkgs.nixlore.dev>
+In-Reply-To: <426211@nixpkgs.nixlore.dev>
+References: <426211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426309#discussion_r2216276841
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426211#pullrequestreview-3033890105
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -1,21 +1,18 @@
-> [...]
-> 
->  - Built on platform:
->    - [ ] x86_64-linux
->    - [ ] aarch64-linux
->    - [ ] x86_64-darwin
->    - [ ] aarch64-darwin
-> -- Tested, as applicable:
-> +- Tested:
+Approved.
 
-That's a fair point. I think the split will do a better job at clarifying this. However, I don't think removing the clarification entirely is a good idea for the short term.
+Looks good overall, although I'm banking on the other reviews a bit for the details.
+Nice to get rid of the unnecessary environment variable, thanks!
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
