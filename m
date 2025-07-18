@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ossapi: 5.2.1 -> 5.3.0
-Date: Fri, 18 Jul 2025 19:44:35 +0000
-Message-ID: <426238.merged.1752867875@nixpkgs.nixlore.dev>
-In-Reply-To: <426238@nixpkgs.nixlore.dev>
-References: <426238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.17.5 -> 0.17.6
+Date: Fri, 18 Jul 2025 19:45:00 +0000
+Message-ID: <426223.r3034676772@nixpkgs.nixlore.dev>
+In-Reply-To: <426223@nixpkgs.nixlore.dev>
+References: <426223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426223#pullrequestreview-3034676772
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35224db525525fff90649c18f5e14b7ced94b76e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
