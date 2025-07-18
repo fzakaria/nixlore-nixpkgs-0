@@ -1,60 +1,142 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] {python3Packages.,}monosat: modernize
-Date: Fri, 18 Jul 2025 19:47:01 +0000
-Message-ID: <426471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {python3Packages.,}monosat: modernize
+Date: Fri, 18 Jul 2025 19:47:02 +0000
+Message-ID: <426471.patch.b974faef7c98@nixpkgs.nixlore.dev>
+In-Reply-To: <426471@nixpkgs.nixlore.dev>
+References: <426471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426471/commits/b974faef7c9870adc62fce714c0d93dcd1e4bc47
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed `--replace` to `--replace-fail`
-Used `lib.cmakeBool` instead of the custom helper function.
-Used `env.` for env vars.
-Added `pythonImportsCheck`
-Used `pyproject = true` instead of the legacy `format = "setuptools"`
-I did not convert `sha256` to `hash`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mo/monosat/package.nix | 40 ++++++++++++++++-------------
+ pkgs/top-level/python-packages.nix  |  5 +---
+ 2 files changed, 23 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426471
-base-commit: 22df4146f83941c5cf9413233576d49696ee9841
+diff --git a/pkgs/by-name/mo/monosat/package.nix b/pkgs/by-name/mo/monosat/package.nix
+index e45a9925f300..7744afd0eb1c 100644
+--- a/pkgs/by-name/mo/monosat/package.nix
++++ b/pkgs/by-name/mo/monosat/package.nix
+@@ -14,18 +14,14 @@
+ }:
+ 
+ let
+-  boolToCmake = x: if x then "ON" else "OFF";
+-
+-  rev = "1.8.0";
+-  sha256 = "0q3a8x3iih25xkp2bm842sm2hxlb8hxlls4qmvj7vzwrh4lvsl7b";
+-
+   pname = "monosat";
+-  version = rev;
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sambayless";
+     repo = "monosat";
+-    inherit rev sha256;
++    tag = version;
++    sha256 = "0q3a8x3iih25xkp2bm842sm2hxlb8hxlls4qmvj7vzwrh4lvsl7b";
+   };
+ 
+   patches = [
+@@ -41,7 +37,7 @@ let
+   # https://github.com/sambayless/monosat/issues/33
+   commonPostPatch = lib.optionalString (!stdenv.hostPlatform.isx86) ''
+     substituteInPlace src/monosat/Main.cc \
+-      --replace 'defined(__linux__)' '0'
++      --replace-fail 'defined(__linux__)' '0'
+   '';
+ 
+   core = stdenv.mkDerivation {
+@@ -63,12 +59,11 @@ let
+     ];
+ 
+     cmakeFlags = [
+-      "-DBUILD_STATIC=OFF"
+-      "-DJAVA=${boolToCmake includeJava}"
+-      "-DGPL=${boolToCmake includeGplCode}"
+-
++      (lib.cmakeBool "BUILD_STATIC" false)
++      (lib.cmakeBool "JAVA" includeJava)
++      (lib.cmakeBool "GPL" includeGplCode)
+       # file RPATH_CHANGE could not write new RPATH
+-      "-DCMAKE_SKIP_BUILD_RPATH=ON"
++      (lib.cmakeBool "CMAKE_SKIP_BUILD_RPATH" true)
+     ];
+ 
+     postInstall = lib.optionalString includeJava ''
+@@ -91,11 +86,13 @@ let
+   python =
+     {
+       buildPythonPackage,
++      setuptools,
+       cython,
+       pytestCheckHook,
+     }:
+     buildPythonPackage {
+-      format = "setuptools";
++      pyproject = true;
++
+       inherit
+         pname
+         version
+@@ -103,13 +100,15 @@ let
+         patches
+         ;
+ 
+-      propagatedBuildInputs = [
+-        core
++      build-system = [
++        setuptools
+         cython
+       ];
+ 
++      buildInputs = [ core ];
++
+       # This tells setup.py to use cython, which should produce faster bindings
+-      MONOSAT_CYTHON = true;
++      env.MONOSAT_CYTHON = true;
+ 
+       # After patching src, move to where the actually relevant source is. This could just be made
+       # the sourceRoot if it weren't for the patch.
+@@ -124,7 +123,7 @@ let
+           # shared lib? The current setup.py copies the .dylib/.so...
+           ''
+             substituteInPlace setup.py \
+-              --replace 'library_dir = "../../../../"' 'library_dir = "${core}/lib/"'
++              --replace-fail 'library_dir = "../../../../"' 'library_dir = "${core}/lib/"'
+           '';
+ 
+       nativeCheckInputs = [ pytestCheckHook ];
+@@ -133,6 +132,11 @@ let
+         "test_assertAtMostOne"
+         "test_assertEqual"
+       ];
++
++      pythonImportsCheck = [
++        "monosat"
++        "monosat.monosat_p"
++      ];
+     };
+ in
+ core
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cc6849e4cf16..89139edb4bad 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9967,10 +9967,7 @@ self: super: with self; {
+ 
+   monkeytype = callPackage ../development/python-modules/monkeytype { };
+ 
+-  monosat = pkgs.monosat.python {
+-    inherit buildPythonPackage;
+-    inherit (self) cython pytestCheckHook;
+-  };
++  monosat = callPackage pkgs.monosat.python { };
+ 
+   monotonic = callPackage ../development/python-modules/monotonic { };
+ 
