@@ -1,70 +1,220 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "Friedrich Altheide" <friedrich.altheide@w34you.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] depmod: add override option
-Date: Fri, 18 Jul 2025 05:44:39 +0000
-Message-ID: <426290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] depmod: add override option
+Date: Fri, 18 Jul 2025 05:44:40 +0000
+Message-ID: <426290.patch.faad99d91c9d@nixpkgs.nixlore.dev>
+In-Reply-To: <426290@nixpkgs.nixlore.dev>
+References: <426290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426290/commits/faad99d91c9d48a451cc2284feff4a8a4945e367
 X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Description**
-This PR allows to override a kernel module using depmod e.g., to prefer an out-of-tree kernel module over one shipped with the kernel
-
-**Changes**
-- Add `boot.depmod.overrides` option
-- depmod no longer reads config from `$out/etc/depmod.d` (which seems to never have been documented). `$out/etc/depmod.d` has been introduced in https://github.com/NixOS/nixpkgs/commit/a0e4ee31116bc235cdb5430f9c253231403f0596.
-
-**What this PR does**
-- This PR allows to create a depmod configuration that is then used by depmod. Currently only overrides are implemented allowing to prefer e.g., an out-of-tree kernel module.
-- This PR checks if the package containing the preferred module is part of the kernel closure. If not, an error message is shown that the package should be added to `boot.extraModulePackages`.
-- This PR checks if the relative path to the preferred module exist. Otherwise an error message is shown.
-- Additionally the generated depmod configuration is added to the merged kernel module store path, allowing depmod debugging.
-
-**This PR is required for**
-- https://github.com/NixOS/nixpkgs/pull/421925
-
-**Related Issues**
-- https://github.com/NixOS/nixpkgs/issues/213658
-
-If you would like to see how the new option is used, let me know.
-
-**TODOs**
-- [ ] Check if both `nixos/lib/make-single-disk-zfs-image.nix` and  `nixos/lib/make-multi-disk-zfs-image.nix`still work
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/lib/make-multi-disk-zfs-image.nix    | 11 ++---
+ nixos/lib/make-single-disk-zfs-image.nix   | 11 ++---
+ nixos/modules/system/boot/kernel.nix       | 44 +++++++++++++++++++-
+ pkgs/os-specific/linux/kmod/aggregator.nix | 48 +++++++++++++++++++++-
+ pkgs/top-level/all-packages.nix            |  4 +-
+ 5 files changed, 100 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426290
-base-commit: c37de9b4fdcfc9190c6ba3217f25d80dbfcf8cda
+diff --git a/nixos/lib/make-multi-disk-zfs-image.nix b/nixos/lib/make-multi-disk-zfs-image.nix
+index cbb2fdf7b6c5..8c5b93014a50 100644
+--- a/nixos/lib/make-multi-disk-zfs-image.nix
++++ b/nixos/lib/make-multi-disk-zfs-image.nix
+@@ -122,13 +122,10 @@ let
+     rootPaths = [ config.system.build.toplevel ] ++ (lib.optional includeChannel channelSources);
+   };
+ 
+-  modulesTree = pkgs.aggregateModules (
+-    with config.boot;
+-    [
+-      kernelPackages.kernel
+-      kernelPackages.${pkgs.zfs.kernelModuleAttribute}
+-    ]
+-  );
++  modulesTree = pkgs.aggregateModules (with config.boot; [
++    kernelPackages.kernel
++    kernelPackages.${pkgs.zfs.kernelModuleAttribute}
++  ]) config.boot.kernelPackages.kernel.version null;
+ 
+   tools = lib.makeBinPath (
+     with pkgs;
+diff --git a/nixos/lib/make-single-disk-zfs-image.nix b/nixos/lib/make-single-disk-zfs-image.nix
+index 74cbaaa7edfe..d7c8c718a4bf 100644
+--- a/nixos/lib/make-single-disk-zfs-image.nix
++++ b/nixos/lib/make-single-disk-zfs-image.nix
+@@ -110,13 +110,10 @@ let
+     rootPaths = [ config.system.build.toplevel ] ++ (lib.optional includeChannel channelSources);
+   };
+ 
+-  modulesTree = pkgs.aggregateModules (
+-    with config.boot;
+-    [
+-      kernelPackages.kernel
+-      kernelPackages.${pkgs.zfs.kernelModuleAttribute}
+-    ]
+-  );
++  modulesTree = pkgs.aggregateModules (with config.boot; [
++    kernelPackages.kernel
++    kernelPackages.${pkgs.zfs.kernelModuleAttribute}
++  ]) config.boot.kernelPackages.kernel.version null;
+ 
+   tools = lib.makeBinPath (
+     with pkgs;
+diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+index 9a3138ff37eb..25559fd1a7c1 100644
+--- a/nixos/modules/system/boot/kernel.nix
++++ b/nixos/modules/system/boot/kernel.nix
+@@ -282,6 +282,45 @@ in
+       '';
+     };
+ 
++    boot.depmod.overrides =
++      let
++        overrides = types.submodule {
++          options = {
++            moduleName = mkOption {
++              type = types.strMatching "[A-Za-z0-9_-]+";
++              example = "vboxguest";
++              description = ''
++                Name of the kernel module that should be overriden
++              '';
++            };
++
++            modulePackage = mkOption {
++              type = types.package;
++              example = lib.literalExpression "\${config.boot.kernelPackages.virtualboxGuestAdditions.kernelModules}";
++              description = ''
++                Package containing the desired kernel module.
++                Note, the package has to be added to `boot.extraModulePackages` as well.
++              '';
++            };
++
++            modulePath = mkOption {
++              type = types.str;
++              example = lib.literalExpression "misc";
++              description = ''
++                Relative path to the desired folder containing the target module. The Path is relative to `<modulePackage>/lib/modules/<kernelVersion>/`.
++              '';
++            };
++          };
++        };
++      in
++      mkOption {
++        type = types.listOf overrides;
++        default = [ ];
++        description = ''
++          List of kernel modules that should be overridden.
++        '';
++      };
++
+     system.modulesTree = mkOption {
+       type = types.listOf types.path;
+       internal = true;
+@@ -296,7 +335,10 @@ in
+         let
+           kernel-name = config.boot.kernelPackages.kernel.name or "kernel";
+         in
+-        modules: (pkgs.aggregateModules modules).override { name = kernel-name + "-modules"; };
++        modules:
++        (pkgs.aggregateModules modules config.boot.kernelPackages.kernel.version config.boot.depmod)
++        .override
++          { name = kernel-name + "-modules"; };
+     };
+ 
+     system.requiredKernelConfig = mkOption {
+diff --git a/pkgs/os-specific/linux/kmod/aggregator.nix b/pkgs/os-specific/linux/kmod/aggregator.nix
+index 153eda3a7eef..6b7ed6d2eca6 100644
+--- a/pkgs/os-specific/linux/kmod/aggregator.nix
++++ b/pkgs/os-specific/linux/kmod/aggregator.nix
+@@ -1,11 +1,55 @@
+ {
+   stdenvNoCC,
++  lib,
+   kmod,
+   modules,
+   buildEnv,
++  writeTextFile,
++  kernelVersion,
+   name ? "kernel-modules",
++  depmodConfig ? null,
+ }:
++let
++  getRelativeOverridePath =
++    entry:
++    let
++      # check if the modulePath is inside the aggregator environmnet. If not, throw an error
++      checkModuleExists =
++        x:
++        lib.throwIf
++          (
++            (lib.lists.findFirst (
++              a:
++              lib.path.hasPrefix (/. + builtins.unsafeDiscardStringContext a.outPath) (
++                /. + builtins.unsafeDiscardStringContext x.modulePackage
++              )
++            ) null modules) == null
++          )
++          "The modulePath for your ${x.moduleName} depmod override is not available. Add ${x.modulePackage} to `boot.extraModulePackages`."
++          (checkModuleRelativePathIsInStore x);
+ 
++      checkModuleRelativePathIsInStore =
++        x:
++        let
++          moduleStorePath = "${x.modulePackage}" + "/lib/modules/${kernelVersion}" + "/${x.modulePath}";
++        in
++        lib.throwIfNot (builtins.pathExists moduleStorePath) "${moduleStorePath} does not exist in store" x;
++    in
++    (checkModuleExists entry).modulePath;
++
++  genDepmodConfOverridesList = builtins.map (
++    x: "override ${x.moduleName} * ${getRelativeOverridePath x}"
++  ) depmodConfig.overrides;
++
++  depmodConfFile = writeTextFile {
++    name = "depmod.conf";
++    text = lib.optionalString (!(builtins.isNull depmodConfig)) (
++      builtins.concatStringsSep "\n" genDepmodConfOverridesList
++    );
++
++    preferLocalBuild = true;
++  };
++in
+ buildEnv {
+   inherit name;
+ 
+@@ -30,11 +74,13 @@ buildEnv {
+ 
+     shopt -s extglob
+ 
++    cp ${depmodConfFile} $out/lib/modules/$kernelVersion/depmod.conf
++
+     # Regenerate the depmod map files.  Be sure to pass an explicit
+     # kernel version number, otherwise depmod will use `uname -r'.
+     if test -w $out/lib/modules/$kernelVersion; then
+         rm -f $out/lib/modules/$kernelVersion/modules.!(builtin*|order*)
+-        ${kmod}/bin/depmod -b $out -C $out/etc/depmod.d -a $kernelVersion
++        ${kmod}/bin/depmod --config ${depmodConfFile} -b $out -a $kernelVersion
+     fi
+   '';
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8773f0c6547c..59be45413d76 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10644,10 +10644,10 @@ with pkgs;
+       };
+ 
+   aggregateModules =
+-    modules:
++    modules: kernelVersion: depmodConfig:
+     callPackage ../os-specific/linux/kmod/aggregator.nix {
+       inherit (buildPackages) kmod;
+-      inherit modules;
++      inherit modules kernelVersion depmodConfig;
+     };
+ 
+   nushell = callPackage ../shells/nushell { };
