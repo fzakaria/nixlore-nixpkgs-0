@@ -1,49 +1,22 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitify: 6.4.1 -> 6.5.0
-Date: Fri, 18 Jul 2025 16:58:10 +0000
-Message-ID: <426359.c3090083361@nixpkgs.nixlore.dev>
-In-Reply-To: <426359@nixpkgs.nixlore.dev>
-References: <426359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey_91: mark as broken on darwin
+Date: Fri, 18 Jul 2025 17:00:40 +0000
+Message-ID: <426430.rc2216512767@nixpkgs.nixlore.dev>
+In-Reply-To: <426430.rc2216432524@nixpkgs.nixlore.dev>
+References: <426430@nixpkgs.nixlore.dev> <426430.rc2216432524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426359#issuecomment-3090083361
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426430#discussion_r2216512767
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#426359](https://github.com/NixOS/nixpkgs/pull/426359)
+> diff --git a/pkgs/servers/http/couchdb/3.nix b/pkgs/servers/http/couchdb/3.nix
+> @@ -68,6 +68,7 @@ stdenv.mkDerivation rec {
+>      homepage = "https://couchdb.apache.org";
+>      license = licenses.asl20;
+>      platforms = platforms.all;
+> +    broken = stdenv.hostPlatform.isDarwin; # spidermonkey is broken on darwin
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 426359`
-
-Logs: https://github.com/pineapplehunter/nixpkgs-review-gha/actions/runs/16375879950
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gitify
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gitify
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- gitify
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- gitify
+I think we can safely say that couchdb3 on Darwin serves nobody, given it's not successfully built for all of 2025.
