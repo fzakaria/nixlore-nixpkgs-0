@@ -1,57 +1,55 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "Jon Hermansen" <jon@jh86.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cypress: 14.5.1 -> 14.5.2
-Date: Fri, 18 Jul 2025 17:55:30 +0000
-Message-ID: <426450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cypress: 14.5.1 -> 14.5.2
+Date: Fri, 18 Jul 2025 17:55:31 +0000
+Message-ID: <426450.patch.f4627d32a10c@nixpkgs.nixlore.dev>
+In-Reply-To: <426450@nixpkgs.nixlore.dev>
+References: <426450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426450/commits/f4627d32a10c9279076d353cbf13b38cf3a20c9c
 X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.cypress.io/app/references/changelog#14-5-2
-
-https://github.com/cypress-io/cypress/compare/v14.5.1...v14.5.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cy/cypress/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426450
-base-commit: 78790dabd953efc38649aab92ed8da1d2616f652
+diff --git a/pkgs/by-name/cy/cypress/package.nix b/pkgs/by-name/cy/cypress/package.nix
+index 2e9daf67078a..f3e38c316bb3 100644
+--- a/pkgs/by-name/cy/cypress/package.nix
++++ b/pkgs/by-name/cy/cypress/package.nix
+@@ -19,19 +19,19 @@ let
+   availableBinaries = {
+     x86_64-linux = {
+       platform = "linux-x64";
+-      hash = "sha256-VkKC4ifUEB+2SJWwUrff7t5Yh6j1d7O7o2T8WJtK4rc=";
++      hash = "sha256-LcpIiPQWH4ny31abrjL7fYZ4coWphRVCGJlJibt5iqQ=";
+     };
+     aarch64-linux = {
+       platform = "linux-arm64";
+-      hash = "sha256-zOM3mKwWzt42LP1c5pS/GIQOj35fTORYEwrLmsf46jw=";
++      hash = "sha256-4eGIklTtF08WLdYanjQPvWX+vEUalhMV1WwiJpVayfc=";
+     };
+     aarch64-darwin = {
+       platform = "darwin-arm64";
+-      hash = "sha256-z/HtHiOv/gAq+L4TpI3ibSTpDUGT6UV5uT1mMlbeFuA=";
++      hash = "sha256-C8TknPDv0NwHzDJzIHHBfpMB0mSsXTnXkUxO3l5v5zY=";
+     };
+     x86_64-darwin = {
+       platform = "darwin-x64";
+-      hash = "sha256-g28b9fRsv+nsZ8TMFmp8b0K9kXnYpj+1s+vhaUHqG5E=";
++      hash = "sha256-fvZT7bBV331iVuzvwosIvh8C/XMHLvCvQpQyeM3bt2E=";
+     };
+   };
+   inherit (stdenv.hostPlatform) system;
+@@ -41,7 +41,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "cypress";
+-  version = "14.5.1";
++  version = "14.5.2";
+ 
+   src = fetchzip {
+     url = "https://cdn.cypress.io/desktop/${version}/${platform}/cypress.zip";
