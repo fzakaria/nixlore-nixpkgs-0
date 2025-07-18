@@ -1,66 +1,155 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.willow: 1.9.0 -> 1.11.0, with lib refactor, adopt, remove invalid test skips
-Date: Fri, 18 Jul 2025 14:01:59 +0000
-Message-ID: <426297.c3089579941@nixpkgs.nixlore.dev>
-In-Reply-To: <426297@nixpkgs.nixlore.dev>
-References: <426297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mergiraf: 0.11.0 -> 0.12.1
+Date: Fri, 18 Jul 2025 14:02:46 +0000
+Message-ID: <426390.c3089582156@nixpkgs.nixlore.dev>
+In-Reply-To: <426390@nixpkgs.nixlore.dev>
+References: <426390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426297#issuecomment-3089579941
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426390#issuecomment-3089582156
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 426297`
-Commit: `cc547ab0ade14ece07d16a6d2225f313f06c2d5d`
+Command: `nixpkgs-review pr 426390`
+Commit: [`befa0f9fa8dccb8f9497cd9766d07d97805d6b52`](https://github.com/NixOS/nixpkgs/commit/befa0f9fa8dccb8f9497cd9766d07d97805d6b52) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/befa0f9fa8dccb8f9497cd9766d07d97805d6b52..pull/426390/head))
+Merge: [`00c18241d2b2ef208a9d7193977cbfbfa6d21d7f`](https://github.com/NixOS/nixpkgs/commit/00c18241d2b2ef208a9d7193977cbfbfa6d21d7f)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16372309281
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 20 packages failed to build:
+  :x: 1 package failed to build:
 
-- python312Packages.wagtail
-- python312Packages.wagtail-factories
-- python312Packages.wagtail-factories.dist
-- python312Packages.wagtail-localize
-- python312Packages.wagtail-localize.dist
-- python312Packages.wagtail-modeladmin
-- python312Packages.wagtail-modeladmin.dist
-- python312Packages.wagtail.dist
-- python312Packages.willow
-- python312Packages.willow.dist
-- python313Packages.wagtail
-- python313Packages.wagtail-factories
-- python313Packages.wagtail-factories.dist
-- python313Packages.wagtail-localize
-- python313Packages.wagtail-localize.dist
-- python313Packages.wagtail-modeladmin
-- python313Packages.wagtail-modeladmin.dist
-- python313Packages.wagtail.dist
-- python313Packages.willow
-- python313Packages.willow.dist
+- mergiraf
 
-Seems like a test for dependency `wand` is failing on darwin. Can we maybe disable it there?
-```
-       > =================================== FAILURES ===================================
-       > ______________________________ test_sparse_color _______________________________
-       >
-       >     def test_sparse_color():
-       >         with Image(width=10, height=10, background=Color('WHITE')) as img:
-       >             colors = {'#F00': (0, 0), '#00F': (9, 9)}
-       >             img.sparse_color('barycentric', colors)
-       > >           assert img[0, 0] == Color('#F00')
-       > E           AssertionError: assert wand.color.Color('srgb(255,0,1.41553e-14)') == wand.color.Color('srgb(255,0,0)')
-       > E            +  where wand.color.Color('srgb(255,0,0)') = Color('#F00')
-       >
-       > tests/image_methods_test.py:2096: AssertionError
-       > =========================== short test summary info ============================
-       > FAILED tests/image_methods_test.py::test_sparse_color - AssertionError: assert wand.color.Color('srgb(255,0,1.41553e-14)') == wand....
-       > ============ 1 failed, 560 passed, 6 skipped, 3 deselected in 7.43s ============
-```
-Opened a PR: #426397
+---
+
+Error logs: `x86_64-linux`
+
+mergiraf
+<pre>error[E0658]: `let` expressions in this position are unstable
+   --> src/tree_builder.rs:537:12
+    |
+537 |         if let Some(commutative_parent) = node.commutative_parent_definition()
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> src/tree_builder.rs:538:16
+    |
+538 |               && let Ok(commutative_merge) =
+    |  ________________^
+539 | |                 self.commutatively_merge_children(node, commutative_parent, visiting_state)
+    | |___________________________________________________________________________________________^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `mergiraf` (lib) due to 12 previous errors</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- mergiraf
+
+---
+
+Error logs: `aarch64-linux`
+
+mergiraf
+<pre>error[E0658]: `let` expressions in this position are unstable
+   --> src/tree_builder.rs:537:12
+    |
+537 |         if let Some(commutative_parent) = node.commutative_parent_definition()
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> src/tree_builder.rs:538:16
+    |
+538 |               && let Ok(commutative_merge) =
+    |  ________________^
+539 | |                 self.commutatively_merge_children(node, commutative_parent, visiting_state)
+    | |___________________________________________________________________________________________^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `mergiraf` (lib) due to 12 previous errors</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- mergiraf
+
+---
+
+Error logs: `x86_64-darwin`
+
+mergiraf
+<pre>error[E0658]: `let` expressions in this position are unstable
+   --> src/tree_builder.rs:537:12
+    |
+537 |         if let Some(commutative_parent) = node.commutative_parent_definition()
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> src/tree_builder.rs:538:16
+    |
+538 |               && let Ok(commutative_merge) =
+    |  ________________^
+539 | |                 self.commutatively_merge_children(node, commutative_parent, visiting_state)
+    | |___________________________________________________________________________________________^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `mergiraf` (lib) due to 12 previous errors</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- mergiraf
+
+---
+
+Error logs: `aarch64-darwin`
+
+mergiraf
+<pre>error[E0658]: `let` expressions in this position are unstable
+   --> src/tree_builder.rs:537:12
+    |
+537 |         if let Some(commutative_parent) = node.commutative_parent_definition()
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> src/tree_builder.rs:538:16
+    |
+538 |               && let Ok(commutative_merge) =
+    |  ________________^
+539 | |                 self.commutatively_merge_children(node, commutative_parent, visiting_state)
+    | |___________________________________________________________________________________________^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `mergiraf` (lib) due to 12 previous errors</pre>
