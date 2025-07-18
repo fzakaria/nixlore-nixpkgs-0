@@ -1,34 +1,17 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ario: fix build with gettext 0.25
-Date: Fri, 18 Jul 2025 14:48:38 +0000
-Message-ID: <426400.c3089744237@nixpkgs.nixlore.dev>
-In-Reply-To: <426400@nixpkgs.nixlore.dev>
-References: <426400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-language-server: remove deletion of nonexistent file
+Date: Fri, 18 Jul 2025 14:49:59 +0000
+Message-ID: <426372.c3089748732@nixpkgs.nixlore.dev>
+In-Reply-To: <426372@nixpkgs.nixlore.dev>
+References: <426372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426400#issuecomment-3089744237
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426372#issuecomment-3089748732
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> [4ff4f8b](https://github.com/NixOS/nixpkgs/commit/4ff4f8b97c13345a1815c78d541bf5caa1b3ed0a) is the first bad commit
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 426400`
-Commit: `d7109b695821744ccfa215701a13e71b245e8de9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ario
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ario
+Yeah I actually wanted to reference that PR instead since it was the latest change to pnpm.
