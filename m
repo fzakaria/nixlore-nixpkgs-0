@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] filebrowser: 2.36.0 -> 2.40.1
-Date: Fri, 18 Jul 2025 22:45:10 +0000
-Message-ID: <426512.reopened.1752878710@nixpkgs.nixlore.dev>
-In-Reply-To: <426512@nixpkgs.nixlore.dev>
-References: <426512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oelint-adv: 8.1.2 -> 8.1.4
+Date: Fri, 18 Jul 2025 22:46:33 +0000
+Message-ID: <426509.r3034950587@nixpkgs.nixlore.dev>
+In-Reply-To: <426509@nixpkgs.nixlore.dev>
+References: <426509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426512
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426509#pullrequestreview-3034950587
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>
