@@ -1,50 +1,98 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/jellystat: init
-Date: Fri, 18 Jul 2025 03:33:51 +0000
-Message-ID: <426270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jellystat: init at 1.1.6
+Date: Fri, 18 Jul 2025 03:33:52 +0000
+Message-ID: <426270.patch.a76772272ebd@nixpkgs.nixlore.dev>
+In-Reply-To: <426270@nixpkgs.nixlore.dev>
+References: <426270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426270/commits/a76772272ebd1cd3c48dfa07769437be1ebcf53d
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/CyferShepard/Jellystat
-
-Jellystat is an open sourced Jellyfin statistics monitoring service
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/je/jellystat/js-port.patch | 13 +++++++
+ pkgs/by-name/je/jellystat/package.nix   | 51 +++++++++++++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellystat/js-port.patch
+ create mode 100644 pkgs/by-name/je/jellystat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426270
-base-commit: e4a3e8ad6612947efae9782c494030e3dc9774a2
+diff --git a/pkgs/by-name/je/jellystat/js-port.patch b/pkgs/by-name/je/jellystat/js-port.patch
+new file mode 100644
+index 000000000000..1239cf23eb99
+--- /dev/null
++++ b/pkgs/by-name/je/jellystat/js-port.patch
+@@ -0,0 +1,13 @@
++diff --git a/backend/server.js b/backend/server.js
++index 8d4b82a..72bb5db 100644
++--- a/backend/server.js
+++++ b/backend/server.js
++@@ -52,7 +52,7 @@ const ensureSlashes = (url) => {
++   return url;
++ };
++ 
++-const PORT = 3000;
+++const PORT = process.env.JS_PORT || 3000;
++ const LISTEN_IP = process.env.JS_LISTEN_IP || "0.0.0.0";
++ const JWT_SECRET = process.env.JWT_SECRET;
++ const BASE_NAME = process.env.JS_BASE_URL ? ensureSlashes(process.env.JS_BASE_URL) : "";
+\ No newline at end of file
+diff --git a/pkgs/by-name/je/jellystat/package.nix b/pkgs/by-name/je/jellystat/package.nix
+new file mode 100644
+index 000000000000..d0a88302fb64
+--- /dev/null
++++ b/pkgs/by-name/je/jellystat/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "jellystat";
++  version = "1.1.6";
++
++  src = fetchFromGitHub {
++    owner = "CyferShepard";
++    repo = "jellystat";
++    tag = finalAttrs.version;
++    hash = "sha256-a6lJfVAqswpyNhBxIsWpDyd3j3vk25pipRi9e1a07wI=";
++  };
++
++  npmDepsHash = "sha256-kUg0zGnajvol4nIjp28vMWAFuVPkR5E2x9uThvB7bmg=";
++
++  # If https://github.com/CyferShepard/Jellystat/pull/346 is ever merged, this can be removed
++  patches = [ ./js-port.patch ];
++
++  preInstall = ''
++    mkdir $out
++    mkdir $out/backend
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    cp -R ./dist $out/dist
++    cp -R ./node_modules $out
++    cp -R $src/backend/ $out
++
++    # $out/backend/server.js requires ../../package.json
++    cp package.json $out
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Free and open source Statistics App for Jellyfin";
++    homepage = "https://github.com/CyferShepard/Jellystat";
++    changelog = "https://github.com/CyferShepard/Jellystat/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.kashw2 ];
++  };
++})
