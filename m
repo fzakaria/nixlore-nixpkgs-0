@@ -1,32 +1,38 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] sd-image: Fix image.filePath directory prefix
-Date: Fri, 18 Jul 2025 18:35:48 +0000
-Message-ID: <426456.patch.3b593dd7557d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] openstack-image-zfs: drop ".root" suffix in generated image name
+Date: Fri, 18 Jul 2025 18:35:49 +0000
+Message-ID: <426456.patch.43e97212f60e@nixpkgs.nixlore.dev>
 In-Reply-To: <426456@nixpkgs.nixlore.dev>
 References: <426456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426456/commits/3b593dd7557d4bbf540ebc478f9cf1b8173fabbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426456/commits/43e97212f60ee48faee347e847ed555a6d4083f2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 037a064feb3a53f2a81094fc701e6cb59fc063a7)
+hydra-build-products is automatically updated with the right name, as
+is image-info.json.
+
+This breaks hardcoded uses of the filename, but ensures that all the
+other outputs are consistent and image.filePath is correct
+
+(cherry picked from commit 5aba7c7131db6cff6c4dd4f7e0bf3a0d5fc08b6d)
 ---
- nixos/modules/installer/sd-card/sd-image.nix | 2 +-
+ nixos/maintainers/scripts/openstack/openstack-image-zfs.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
-index d96216c4ae17..ff690bac5c7c 100644
---- a/nixos/modules/installer/sd-card/sd-image.nix
-+++ b/nixos/modules/installer/sd-card/sd-image.nix
-@@ -206,7 +206,7 @@ in
-     sdImage.storePaths = [ config.system.build.toplevel ];
+diff --git a/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix b/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
+index 869d5a3c1fc3..2e7cd481584a 100644
+--- a/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
++++ b/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
+@@ -113,7 +113,7 @@ in
+       postVM = ''
+          extension=''${rootDiskImage##*.}
+          friendlyName=$out/${config.image.baseName}
+-         rootDisk="$friendlyName.root.$extension"
++         rootDisk="$friendlyName.$extension"
+          mv "$rootDiskImage" "$rootDisk"
  
-     image.extension = if config.sdImage.compressImage then "img.zst" else "img";
--    image.filePath = "sd-card/${config.image.fileName}";
-+    image.filePath = "sd-image/${config.image.fileName}";
-     system.nixos.tags = [ "sd-card" ];
-     system.build.image = config.system.build.sdImage;
-     system.build.sdImage = pkgs.callPackage (
+          mkdir -p $out/nix-support
