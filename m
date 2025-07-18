@@ -1,15 +1,15 @@
-From: "adamdicarlo0" <adamdicarlo0@users.noreply.github.com>
+From: "eilvelia" <eilvelia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gimp3: Crashes when choosing Legacy Icons in Preferences
-Date: Fri, 18 Jul 2025 17:45:52 +0000
-Message-ID: <426184.closed.1752860752@nixpkgs.nixlore.dev>
-In-Reply-To: <426184@nixpkgs.nixlore.dev>
-References: <426184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opam: 2.3.0 -> 2.4.1
+Date: Fri, 18 Jul 2025 17:45:54 +0000
+Message-ID: <426371.c3090214355@nixpkgs.nixlore.dev>
+In-Reply-To: <426371@nixpkgs.nixlore.dev>
+References: <426371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426184
-X-GitHub-Login: adamdicarlo0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426371#issuecomment-3090214355
+X-GitHub-Login: eilvelia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+I think fixing raylib-ocaml can be done later (but I'm not a committer).
