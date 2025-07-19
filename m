@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] models-dev: init at 0-unstable-2025-07-14
-Date: Sat, 19 Jul 2025 16:09:36 +0000
-Message-ID: <426698.c3092431525@nixpkgs.nixlore.dev>
-In-Reply-To: <426698@nixpkgs.nixlore.dev>
-References: <426698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydroxide: 0.2.29 -> 0.2.30
+Date: Sat, 19 Jul 2025 16:09:52 +0000
+Message-ID: <426672.c3092431679@nixpkgs.nixlore.dev>
+In-Reply-To: <426672@nixpkgs.nixlore.dev>
+References: <426672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426698#issuecomment-3092431525
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426672#issuecomment-3092431679
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,128 +16,76 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 426698 `
+Command: `nixpkgs-review pr 426672`
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16390410537
+Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/16390406660
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-426672-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/b7iifxvr8wlbg43w4c9p2rbwp440qpdn-hydroxide-0.2.30
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-426672-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/pxy36vl3ayqx44nr29zkkj1dfpshvh96-hydroxide-0.2.30
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-426672-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/3y11rns788c1js2vxcxrwj34gcv0cn36-hydroxide-0.2.30
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-426672-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/ia793gl4ky95hwsqlyd5byxhxmg1jrl8-hydroxide-0.2.30
+```
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- models-dev
-
----
-
-Error logs: `x86_64-linux`
-
-models-dev
-<pre>Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-patching script interpreter paths in packages/web/script/build.ts
-packages/web/script/build.ts: interpreter directive changed from "#!/usr/bin/env bun" to "/nix/store/i3qa9zw9wvjnprfgflcwyv3rflkiw9j7-bun-1.2.13/bin/bun"
-$ ./script/build.ts
-ENOENT: no such file or directory, open './dist/index.html'
-    path: "./dist/index.html",
- syscall: "open",
-   errno: -2,
-    code: "ENOENT"
-
-Bun v1.2.13 (Linux x64)
-error: script "build" exited with code 1</pre>
+- hydroxide
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- models-dev
-
----
-
-Error logs: `aarch64-linux`
-
-models-dev
-<pre>Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-patching script interpreter paths in packages/web/script/build.ts
-packages/web/script/build.ts: interpreter directive changed from "#!/usr/bin/env bun" to "/nix/store/6jbg0irk6k8j62g8di7jdcq6q3n7r6mf-bun-1.2.13/bin/bun"
-$ ./script/build.ts
-ENOENT: no such file or directory, open './dist/index.html'
-    path: "./dist/index.html",
- syscall: "open",
-   errno: -2,
-    code: "ENOENT"
-
-Bun v1.2.13 (Linux arm64)
-error: script "build" exited with code 1</pre>
+- hydroxide
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- models-dev
-
----
-
-Error logs: `x86_64-darwin`
-
-models-dev
-<pre>Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/d3nc42xvgh3mqvs2d1wbj8h0xjnaxrgx-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-patching script interpreter paths in packages/web/script/build.ts
-packages/web/script/build.ts: interpreter directive changed from "#!/usr/bin/env bun" to "/nix/store/2m8p9l4rf4f9wlfg08p1ml203wgjjcdz-bun-1.2.13/bin/bun"
-/nix/store/xgddd6sbl880k2r2na0c3vzybhnbjv3n-stdenv-darwin/setup: line 1773: 20895 Illegal instruction: 4  bun run build</pre>
+- hydroxide
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- models-dev
-
----
-
-Error logs: `aarch64-darwin`
-
-models-dev
-<pre>Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-patching script interpreter paths in packages/web/script/build.ts
-packages/web/script/build.ts: interpreter directive changed from "#!/usr/bin/env bun" to "/nix/store/4wdqbx287z7kzx5f3g2y619g1m620qwy-bun-1.2.13/bin/bun"
-$ ./script/build.ts
-ENOENT: no such file or directory, open './dist/index.html'
-    path: "./dist/index.html",
- syscall: "open",
-   errno: -2,
-    code: "ENOENT"
-
-Bun v1.2.13 (macOS arm64)
-error: script "build" exited with code 1</pre>
+- hydroxide
