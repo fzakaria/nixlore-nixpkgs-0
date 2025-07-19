@@ -1,45 +1,58 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] budgie-desktop-with-plugins: Populate GI_TYPELIB_PATH from plugins
-Date: Sat, 19 Jul 2025 04:25:01 +0000
-Message-ID: <426575.patch.0556b764e845@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] budgie-media-player-applet: 1.1.1 -> 1.2.0
+Date: Sat, 19 Jul 2025 04:25:02 +0000
+Message-ID: <426575.patch.c53fc01441b5@nixpkgs.nixlore.dev>
 In-Reply-To: <426575@nixpkgs.nixlore.dev>
 References: <426575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426575/commits/0556b764e8453e4b4d2d488b265799b94d5c82eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426575/commits/c53fc01441b50679f1f555de9ffe98d130cce447
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Things happen to work because budgie-desktop depends on libpeas,
-which propagates gobject-introspection, and so far we only package
-one Python budgie plugin (budgie-media-player-applet) and that
-plugin does not require deps that are not available in budgie-desktop.
-
-Let's actually handle GI_TYPELIB_PATH in -with-plugins wrapper so
-the paths actually come from plugins's buildInputs.
+https://github.com/zalesyc/budgie-media-player-applet/compare/v1.1.1...v1.2.0
 ---
- pkgs/by-name/bu/budgie-desktop-with-plugins/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../bu/budgie-media-player-applet/package.nix        | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bu/budgie-desktop-with-plugins/package.nix b/pkgs/by-name/bu/budgie-desktop-with-plugins/package.nix
-index e83ab613bfa3..05e1e2eebf26 100644
---- a/pkgs/by-name/bu/budgie-desktop-with-plugins/package.nix
-+++ b/pkgs/by-name/bu/budgie-desktop-with-plugins/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   glib,
-+  gobject-introspection,
-   xorg,
-   wrapGAppsHook3,
-   budgie-desktop,
-@@ -20,6 +21,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/by-name/bu/budgie-media-player-applet/package.nix b/pkgs/by-name/bu/budgie-media-player-applet/package.nix
+index 4f8c0a67a321..b0228b8c9ae4 100644
+--- a/pkgs/by-name/bu/budgie-media-player-applet/package.nix
++++ b/pkgs/by-name/bu/budgie-media-player-applet/package.nix
+@@ -8,17 +8,18 @@
+   ninja,
+   nix-update-script,
+   python3Packages,
++  xfce,
+ }:
  
-   nativeBuildInputs = [
-     glib
-+    gobject-introspection.setupHook
-     wrapGAppsHook3
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "budgie-media-player-applet";
+-  version = "1.1.1";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zalesyc";
+     repo = "budgie-media-player-applet";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wmtO4Djs1xXBjimAEV6pvPo7zxDM+XQIOi/WOPRieQ8=";
++    hash = "sha256-FTc/cl4qjVYx45SuZPizOGC09JERIuifCo86+Tqu5hk=";
+   };
+ 
+   strictDeps = true;
+@@ -31,6 +32,13 @@ stdenv.mkDerivation (finalAttrs: {
+     python3Packages.wrapPython
    ];
  
++  # To be passed to budgie-desktop-with-plugins.
++  buildInputs = [
++    glib
++    gtk3
++    xfce.libxfce4windowing
++  ];
++
+   pythonPath = with python3Packages; [
+     requests
+   ];
