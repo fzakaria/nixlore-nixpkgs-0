@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2025.7.1 -> 2025.7.2
-Date: Sat, 19 Jul 2025 00:15:28 +0000
-Message-ID: <426529.merged.1752884128@nixpkgs.nixlore.dev>
-In-Reply-To: <426529@nixpkgs.nixlore.dev>
-References: <426529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/open-webui: fix env configuration url
+Date: Sat, 19 Jul 2025 00:26:25 +0000
+Message-ID: <426351.r3035018254@nixpkgs.nixlore.dev>
+In-Reply-To: <426351@nixpkgs.nixlore.dev>
+References: <426351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426529
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426351#pullrequestreview-3035018254
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cda03d762aa4d6930f41c2a60b946e0f8a743630.
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
