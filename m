@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haunt: adopt unmaintained package
-Date: Sat, 19 Jul 2025 17:36:42 +0000
-Message-ID: <426709.c3092473655@nixpkgs.nixlore.dev>
-In-Reply-To: <426709@nixpkgs.nixlore.dev>
-References: <426709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0-nightly-2025-07-10 -> 0-nightly-2025-07-19
+Date: Sat, 19 Jul 2025 17:37:49 +0000
+Message-ID: <426579.r3035456198@nixpkgs.nixlore.dev>
+In-Reply-To: <426579@nixpkgs.nixlore.dev>
+References: <426579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426709#issuecomment-3092473655
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426579#pullrequestreview-3035456198
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot to include this. I also tested the `updateScript` mechanism:
+Approved.
 
-`nix-shell maintainers/scripts/update.nix --argstr skip-prompt true --argstr package haunt`
+Reviewed-by: jchv <jchv@users.noreply.github.com>
