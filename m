@@ -1,26 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] nix-tree: 0.6.1 -> 0.6.3
-Date: Sat, 19 Jul 2025 10:42:37 +0000
-Message-ID: <426475.c3092270063@nixpkgs.nixlore.dev>
-In-Reply-To: <426475@nixpkgs.nixlore.dev>
-References: <426475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.genie-partner-sdk: 1.0.5 -> 1.0.6
+Date: Sat, 19 Jul 2025 10:45:06 +0000
+Message-ID: <426457.merged.1752921906@nixpkgs.nixlore.dev>
+In-Reply-To: <426457@nixpkgs.nixlore.dev>
+References: <426457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426475#issuecomment-3092270063
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426457
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 426475`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nix-tree
+Merged into master as 87927b482f4736c5655c6a87265907722aec54a4.
