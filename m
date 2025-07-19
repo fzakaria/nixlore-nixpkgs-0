@@ -1,17 +1,22 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ERR_PNPM_NO_OFFLINE_TARBALL for various PNPM packages
-Date: Sat, 19 Jul 2025 11:03:33 +0000
-Message-ID: <426636.c3092281108@nixpkgs.nixlore.dev>
-In-Reply-To: <426636@nixpkgs.nixlore.dev>
-References: <426636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] treewide: remove `disabled = pythonOlder` where it's matching only removed Python
+Date: Sat, 19 Jul 2025 11:04:53 +0000
+Message-ID: <426616.rc2217286189@nixpkgs.nixlore.dev>
+In-Reply-To: <426616.rc2217282018@nixpkgs.nixlore.dev>
+References: <426616@nixpkgs.nixlore.dev> <426616.rc2217282018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426636#issuecomment-3092281108
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426616#discussion_r2217286189
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bug is not reproducible on my main machine, but it is on a VM (with similar, stripped down and older configuration) using the command `nom build nixpkgs/4e08a348d4fb9a9583506fccdafa7a54c1b72ea8#renovate`
+> diff --git a/pkgs/development/python-modules/abjad/default.nix b/pkgs/development/python-modules/abjad/default.nix
+> @@ -19,7 +19,6 @@ buildPythonPackage rec {
+>  
+>    # see issue upstream indicating Python 3.12 support will come
+>    # with version 3.20: https://github.com/Abjad/abjad/issues/1574
+> -  disabled = pythonOlder "3.10" || pythonAtLeast "3.12";
 
-The bug is likely introduced in staging, unrelated to `pnpm` updates and changes, [bad commit](https://github.com/NixOS/nixpkgs/commit/fa271535bb2d6e413c96df1335950aae5ee933d0), [good commit](https://github.com/NixOS/nixpkgs/commit/829f8bb29dad98a6af914cd3182bcd6dd4e1f1cd) with the `typespec` package
+Dang, I need to add `;` to the filter
