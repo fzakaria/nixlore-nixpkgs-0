@@ -1,19 +1,15 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat-unwrapped: 4.6.3 -> 4.7.0
-Date: Sat, 19 Jul 2025 12:53:51 +0000
-Message-ID: <426626.r3035366970@nixpkgs.nixlore.dev>
-In-Reply-To: <426626@nixpkgs.nixlore.dev>
-References: <426626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytestCheckHook: reduce parentheses for -m and -k options
+Date: Sat, 19 Jul 2025 12:59:47 +0000
+Message-ID: <426649.c3092339100@nixpkgs.nixlore.dev>
+In-Reply-To: <426649@nixpkgs.nixlore.dev>
+References: <426649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426626#pullrequestreview-3035366970
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426649#issuecomment-3092339100
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: wahjava <wahjava@users.noreply.github.com>
+To keep supporting things like `[ "foo and bar" ]`, we should decide whether to add parenthesis based on whether the element contains space characters.
