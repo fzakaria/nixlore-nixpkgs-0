@@ -1,44 +1,55 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] comma: 2.1.0 -> 2.2.0
-Date: Sat, 19 Jul 2025 12:05:19 +0000
-Message-ID: <426652.patch.5bd538caf106@nixpkgs.nixlore.dev>
-In-Reply-To: <426652@nixpkgs.nixlore.dev>
-References: <426652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/netdata: fix module when `withSystemdJournal = false`
+Date: Sat, 19 Jul 2025 12:07:32 +0000
+Message-ID: <426653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426652/commits/5bd538caf1063829431df122b4053d817a758348
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426653
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://www.github.com/nix-community/comma/compare/v2.1.0...v2.2.0
----
- pkgs/by-name/co/comma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Modul fails to find `"${cfg.package}/libexec/netdata/plugins.d/systemd-journal.plugin.org"` if you set `withSystemdJournal = false`.
 
-diff --git a/pkgs/by-name/co/comma/package.nix b/pkgs/by-name/co/comma/package.nix
-index 8111f49b7816..f21a8d33e72f 100644
---- a/pkgs/by-name/co/comma/package.nix
-+++ b/pkgs/by-name/co/comma/package.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "comma";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "comma";
-     rev = "v${version}";
--    hash = "sha256-Q9s3z/FqkEqCQyvYhH07qlITGGlA8quZcYsK3lO8M8g=";
-+    hash = "sha256-mhSX2yx+/xDwCtLVb+aSFFxP2TOJek/ZX/28khvetwE=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-yNx0Sc2JnEfndBBPxaeNMWsdWpB9fAUqXUPVNR+NOrM=";
-+  cargoHash = "sha256-6BsRgxcUtVuN1gp3VVXkNQzqb9hD5rWWctieJvFdyrQ=";
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426653
+base-commit: 94e0f173a77ffc77f56fe690f842af085007b574
