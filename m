@@ -1,20 +1,121 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pau Kailfer" <pau@kaifler.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] typespec: 0.64.0 -> 1.1.0
-Date: Sat, 19 Jul 2025 10:21:44 +0000
-Message-ID: <426624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typespec: 0.64.0 -> 1.1.0
+Date: Sat, 19 Jul 2025 10:21:45 +0000
+Message-ID: <426624.patch.fb8214ca5b03@nixpkgs.nixlore.dev>
+In-Reply-To: <426624@nixpkgs.nixlore.dev>
+References: <426624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426624/commits/fb8214ca5b0394620b317efd36cd37ba1e26ebc7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #416124.
+Also fixes #388160.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 860a34a63d99eb9b7f7c3c50b37940a9e87e173d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/426624
-base-commit: cccca5d65f5b36874a2c5480487bb55f5579d131
+ pkgs/by-name/ty/typespec/package.nix | 36 ++++++++++++++++++----------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/ty/typespec/package.nix b/pkgs/by-name/ty/typespec/package.nix
+index 6ab5ac96ddd7..97adcd8bb595 100644
+--- a/pkgs/by-name/ty/typespec/package.nix
++++ b/pkgs/by-name/ty/typespec/package.nix
+@@ -5,42 +5,47 @@
+   makeWrapper,
+   nix-update-script,
+   nodejs,
+-  pnpm_9,
++  pnpm,
+   testers,
+ }:
+ 
+ let
+-  workspace = "compiler...";
++  workspace = "@typespec/compiler...";
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "typespec";
+-  version = "0.64.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "typespec";
+-    tag = "typespec@${finalAttrs.version}";
+-    hash = "sha256-zZTZdnmRTjhnoz/5JHnn4h/YlMpXF/I7o1mDeiRVPUA=";
++    tag = "typespec-stable@${finalAttrs.version}";
++    hash = "sha256-fUrBoDDv0UW5dqudD/bpzaT8SdIc5snI8Q/Fe5jWCvw=";
+   };
+ 
+   nativeBuildInputs = [
+     makeWrapper
+     nodejs
+-    pnpm_9.configHook
++    pnpm.configHook
+   ];
+ 
+   pnpmWorkspaces = [ workspace ];
+-  pnpmDeps = pnpm_9.fetchDeps {
++  pnpmDeps = pnpm.fetchDeps {
+     inherit (finalAttrs)
+       pname
+       version
+       src
+       pnpmWorkspaces
++      postPatch
+       ;
+-    hash = "sha256-W8m6ibiy9Okga0qWpZWDYklXAwpHwk85Q6UTaFJhDrU=";
++    hash = "sha256-9RQZ2ycu78W3Ie6MLpo6x7Sa/iYsUdq5bYed56mOPxs=";
+   };
+ 
+   postPatch = ''
++    # The `packageManager` attribute matches the version _exactly_, which makes
++    # the build fail if it doesn't match exactly.
++    substituteInPlace package.json \
++      --replace-fail '"packageManager": "pnpm@10.11.0"' '"packageManager": "pnpm"'
+     # `fetchFromGitHub` doesn't clone via git and thus installing would otherwise fail.
+     substituteInPlace packages/compiler/scripts/generate-manifest.js \
+       --replace-fail 'execSync("git rev-parse HEAD").toString().trim()' '"${finalAttrs.src.rev}"'
+@@ -54,12 +59,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
+ 
++  preInstall = ''
++    # Remove unnecessary files.
++    find -name node_modules -type d -exec rm -rf {} \; || true
++    pnpm config set hoist=false
++    pnpm install --offline --ignore-scripts --frozen-lockfile --filter="@typespec/compiler" --prod --no-optional
++  '';
++
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p "$out/bin" "$out/lib/typespec/packages/compiler"
++    mkdir -p "$out/bin" "$out/lib/typespec"
+     cp -r --parents \
+-      node_modules \
++      node_modules/ \
+       package.json \
+       packages/compiler/cmd \
+       packages/compiler/dist \
+@@ -83,7 +95,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   };
+ 
+   passthru.updateScript = nix-update-script {
+-    extraArgs = [ ''--version-regex=typespec@(\d+\.\d+\.\d+)'' ];
++    extraArgs = [ ''--version-regex=typespec-stable@(\d+\.\d+\.\d+)'' ];
+   };
+ 
+   meta = {
+@@ -97,7 +109,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       All this while keeping your TypeSpec definition as a single source of truth.
+     '';
+     homepage = "https://typespec.io/";
+-    changelog = "https://github.com/microsoft/typespec/releases/tag/typespec@${finalAttrs.version}";
++    changelog = "https://github.com/microsoft/typespec/releases/tag/typespec-stable@${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ paukaifler ];
+     mainProgram = "tsp";
