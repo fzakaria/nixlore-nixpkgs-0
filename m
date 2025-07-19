@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.7.21 -> 0.7.22
-Date: Sat, 19 Jul 2025 14:49:39 +0000
-Message-ID: <426276.merged.1752936579@nixpkgs.nixlore.dev>
-In-Reply-To: <426276@nixpkgs.nixlore.dev>
-References: <426276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry: remove libgpod dependency/feature
+Date: Sat, 19 Jul 2025 14:52:20 +0000
+Message-ID: <426403.c3092391983@nixpkgs.nixlore.dev>
+In-Reply-To: <426403@nixpkgs.nixlore.dev>
+References: <426403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426276
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426403#issuecomment-3092391983
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 44bfb8f4f40b51bd78863bc17e5d3109e1881392.
+If we are already in the process of cleaning up, might as well do what else needs doing. If you don't have time, that's of course fine.
