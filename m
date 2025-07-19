@@ -1,58 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-25.05] anubis: 1.19.1 -> 1.21.0
-Date: Sat, 19 Jul 2025 13:19:16 +0000
-Message-ID: <426666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] anubis: format
+Date: Sat, 19 Jul 2025 13:19:17 +0000
+Message-ID: <426666.patch.725ed5fff396@nixpkgs.nixlore.dev>
+In-Reply-To: <426666@nixpkgs.nixlore.dev>
+References: <426666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426666/commits/725ed5fff3962e1d38d614cda56430515fb4bddf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports all anubis changes from master, so we have a recent version on 25.05, which is required to keep up with ever changing abuse.
-
-#420596
-#426136
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit fb698741a91cab6e39567c384024aa5a21a077c2)
 ---
+ pkgs/by-name/an/anubis/package.nix | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426666
-base-commit: c0e5cc5d7c64c832bd24650b4a3e78ed5ef20467
+diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
+index ef79b6d9a8ee..9e87ef250247 100644
+--- a/pkgs/by-name/an/anubis/package.nix
++++ b/pkgs/by-name/an/anubis/package.nix
+@@ -31,19 +31,13 @@ buildGoModule (finalAttrs: {
+     zstd
+   ];
+ 
+-  subPackages = [
+-    "cmd/anubis"
+-  ];
++  subPackages = [ "cmd/anubis" ];
+ 
+-  ldflags =
+-    [
+-      "-s"
+-      "-w"
+-      "-X=github.com/TecharoHQ/anubis.Version=v${finalAttrs.version}"
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [
+-      "-extldflags=-static"
+-    ];
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/TecharoHQ/anubis.Version=v${finalAttrs.version}"
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [ "-extldflags=-static" ];
+ 
+   postPatch = ''
+     patchShebangs ./web/build.sh
