@@ -1,35 +1,35 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] element-web-unwrapped: 1.11.105 -> 1.11.106
-Date: Sat, 19 Jul 2025 07:37:13 +0000
-Message-ID: <426596.patch.8e5ebb558ce3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] element-desktop: 1.11.105 -> 1.11.106
+Date: Sat, 19 Jul 2025 07:37:14 +0000
+Message-ID: <426596.patch.b4706ccf5e75@nixpkgs.nixlore.dev>
 In-Reply-To: <426596@nixpkgs.nixlore.dev>
 References: <426596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426596/commits/8e5ebb558ce3797baf04edf56fafcbc864550484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426596/commits/b4706ccf5e755dd63c37eb1f4bd50318715bd95f
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/element-hq/element-web/releases/tag/v1.11.106
-Full changelog: https://github.com/element-hq/element-web/compare/v1.11.105...v1.11.106
+Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.11.106
+Full changelog: https://github.com/element-hq/element-desktop/compare/v1.11.105...v1.11.106
 ---
- pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix | 6 +++---
+ pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-index b2d9c2ba0ce0..56fdb361db20 100644
---- a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-+++ b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
+diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
+index f3884f8c617f..754871a92f37 100644
+--- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
++++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
 @@ -1,7 +1,7 @@
  {
 -  "version" = "1.11.105";
 +  "version" = "1.11.106";
    "hashes" = {
--    "webSrcHash" = "sha256-IGpSpv1dfOnT6AQGzRYWE/eGW262i7mYGC4DmUnMwlk=";
--    "webYarnHash" = "sha256-cigiAKAJaOSCVaPThGhGi0HZYMZY8i3nnBT5PS7QVNg=";
-+    "webSrcHash" = "sha256-1l7A+cpXAsTmNbRZgFevPh7Tr/uMHDJkOCNHoc5lGX8=";
-+    "webYarnHash" = "sha256-N+aVIKLqTc9lwATYtoIHl7KGiREtWJdMa8bxEv60LQo=";
+-    "desktopSrcHash" = "sha256-9btwbHHl1tiUBTMBltNdy8K/PHJOf3HKPWEPyAYz6+s=";
+-    "desktopYarnHash" = "sha256-VumuYbbJlJCtmENeR/qHGl9jhF1xgIUib5CW7kGdToo=";
++    "desktopSrcHash" = "sha256-uQUd84MtwMTGhhw83pQk9jI79pNKBVTWJLz8dyT/SE4=";
++    "desktopYarnHash" = "sha256-WZYRPU3ZswAtUAZDJnlELLU1JImO3uFaYHQl+kJOeqk=";
    };
  }
