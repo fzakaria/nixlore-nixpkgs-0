@@ -1,41 +1,253 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] various: move throws to aliases
-Date: Sat, 19 Jul 2025 11:03:26 +0000
-Message-ID: <426639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] magma_2_{6,7}_2: drop
+Date: Sat, 19 Jul 2025 11:03:27 +0000
+Message-ID: <426639.patch.71b8d8ee989c@nixpkgs.nixlore.dev>
+In-Reply-To: <426639@nixpkgs.nixlore.dev>
+References: <426639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426639/commits/71b8d8ee989c1712452074affcf9855b329010fc
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In some cases we throw for already removed packages. These should only be there with aliases enabled. This helps when generating all attrpaths for evaluation in CI.
+These throw this error on eval right now:
 
-Part of #426629, ultimately targeting #397184.
+```
+the required ROCm 5.7 version for magma 2.6.2 has been removed
+```
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+They'd technically be usable with CUDA, but are not used in-tree.
 ---
+ .../libraries/science/math/magma/generic.nix  | 60 +++++++-----------
+ .../libraries/science/math/magma/releases.nix | 62 -------------------
+ pkgs/top-level/aliases.nix                    |  2 +
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 24 insertions(+), 102 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426639
-base-commit: 55f4f513638b2cb668b997ef2148e27d789d058e
+diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+index 394e249abc7e..3ce4d9a7bf66 100644
+--- a/pkgs/development/libraries/science/math/magma/generic.nix
++++ b/pkgs/development/libraries/science/math/magma/generic.nix
+@@ -42,20 +42,7 @@ let
+     ;
+   inherit (magmaRelease) version hash supportedGpuTargets;
+ 
+-  # Per https://icl.utk.edu/magma/downloads, support for CUDA 12 wasn't added until 2.7.1.
+-  # If we're building a version prior to that, use the latest release of the 11.x series.
+-  effectiveCudaPackages =
+-    if strings.versionOlder version "2.7.1" then cudaPackages_11 else cudaPackages;
+-
+-  inherit (effectiveCudaPackages) cudaAtLeast flags cudaOlder;
+-
+-  effectiveRocmPackages =
+-    if strings.versionOlder version "2.8.0" then
+-      throw ''
+-        the required ROCm 5.7 version for magma ${version} has been removed
+-      ''
+-    else
+-      rocmPackages;
++  inherit (cudaPackages) cudaAtLeast flags cudaOlder;
+ 
+   # NOTE: The lists.subtractLists function is perhaps a bit unintuitive. It subtracts the elements
+   #   of the first list *from* the second list. That means:
+@@ -65,7 +52,7 @@ let
+   # NOTE: The hip.gpuTargets are prefixed with "gfx" instead of "sm" like flags.realArches.
+   #   For some reason, Magma's CMakeLists.txt file does not handle the "gfx" prefix, so we must
+   #   remove it.
+-  rocmArches = lists.map (x: strings.removePrefix "gfx" x) effectiveRocmPackages.clr.gpuTargets;
++  rocmArches = lists.map (x: strings.removePrefix "gfx" x) rocmPackages.clr.gpuTargets;
+   supportedRocmArches = lists.intersectLists rocmArches supportedGpuTargets;
+   unsupportedRocmArches = lists.subtractLists supportedRocmArches rocmArches;
+ 
+@@ -123,19 +110,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "test"
+   ];
+ 
+-  postPatch =
+-    ''
+-      # For rocm version script invoked by cmake
+-      patchShebangs tools/
+-      # Fixup for the python test runners
+-      patchShebangs ./testing/run_{tests,summarize}.py
+-    ''
+-    + lib.optionalString (strings.versionOlder version "2.9.0") ''
+-      substituteInPlace ./testing/run_tests.py \
+-        --replace-fail \
+-          "print >>sys.stderr, cmdp, \"doesn't exist (original name: \" + cmd + \", precision: \" + precision + \")\"" \
+-          "print(f\"{cmdp} doesn't exist (original name: {cmd}, precision: {precision})\", file=sys.stderr)"
+-    '';
++  postPatch = ''
++    # For rocm version script invoked by cmake
++    patchShebangs tools/
++    # Fixup for the python test runners
++    patchShebangs ./testing/run_{tests,summarize}.py
++  '';
+ 
+   nativeBuildInputs =
+     [
+@@ -145,7 +125,7 @@ stdenv.mkDerivation (finalAttrs: {
+       gfortran
+     ]
+     ++ lists.optionals cudaSupport [
+-      effectiveCudaPackages.cuda_nvcc
++      cudaPackages.cuda_nvcc
+     ];
+ 
+   buildInputs =
+@@ -157,7 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
+       (getLib gfortran.cc) # libgfortran.so
+     ]
+     ++ lists.optionals cudaSupport (
+-      with effectiveCudaPackages;
++      with cudaPackages;
+       [
+         cuda_cccl # <nv/target> and <cuda/std/type_traits>
+         cuda_cudart # cuda_runtime.h
+@@ -172,7 +152,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ]
+     )
+     ++ lists.optionals rocmSupport (
+-      with effectiveRocmPackages;
++      with rocmPackages;
+       [
+         clr
+         hipblas
+@@ -203,9 +183,9 @@ stdenv.mkDerivation (finalAttrs: {
+       # Can be removed once https://github.com/icl-utk-edu/magma/pull/27 is merged
+       # Can't easily apply the PR as a patch because we rely on the tarball with pregenerated
+       # hipified files ∴ fetchpatch of the PR will apply cleanly but fail to build
+-      (strings.cmakeFeature "ROCM_CORE" "${effectiveRocmPackages.clr}")
+-      (strings.cmakeFeature "CMAKE_C_COMPILER" "${effectiveRocmPackages.clr}/bin/hipcc")
+-      (strings.cmakeFeature "CMAKE_CXX_COMPILER" "${effectiveRocmPackages.clr}/bin/hipcc")
++      (strings.cmakeFeature "ROCM_CORE" "${rocmPackages.clr}")
++      (strings.cmakeFeature "CMAKE_C_COMPILER" "${rocmPackages.clr}/bin/hipcc")
++      (strings.cmakeFeature "CMAKE_CXX_COMPILER" "${rocmPackages.clr}/bin/hipcc")
+     ];
+ 
+   # Magma doesn't have a test suite we can easily run, just loose executables, all of which require a GPU.
+@@ -241,8 +221,12 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+ 
+   passthru = {
+-    inherit cudaSupport rocmSupport gpuTargets;
+-    cudaPackages = effectiveCudaPackages;
++    inherit
++      cudaPackages
++      cudaSupport
++      rocmSupport
++      gpuTargets
++      ;
+     testers = {
+       all =
+         let
+@@ -395,8 +379,6 @@ stdenv.mkDerivation (finalAttrs: {
+       # dynamic CUDA support is broken https://github.com/NixOS/nixpkgs/issues/239237
+       (cudaSupport && !static)
+       || !(cudaSupport || rocmSupport) # At least one back-end enabled
+-      || (cudaSupport && rocmSupport) # Mutually exclusive
+-      || (cudaSupport && strings.versionOlder version "2.7.1" && cudaPackages_11 == null)
+-      || (rocmSupport && strings.versionOlder version "2.8.0");
++      || (cudaSupport && rocmSupport); # Mutually exclusive
+   };
+ })
+diff --git a/pkgs/development/libraries/science/math/magma/releases.nix b/pkgs/development/libraries/science/math/magma/releases.nix
+index beb1559e3762..2d0566300330 100644
+--- a/pkgs/development/libraries/science/math/magma/releases.nix
++++ b/pkgs/development/libraries/science/math/magma/releases.nix
+@@ -4,68 +4,6 @@
+ #   HIP is here: https://github.com/icl-utk-edu/magma/blob/v2.9.0/CMakeLists.txt#L290
+ #   CUDA works around magma's wrappers and uses FindCUDAToolkit directly
+ [
+-  {
+-    version = "2.6.2";
+-    hash = "sha256-dbVU2rAJA+LRC5cskT5Q5/iMvGLzrkMrWghsfk7aCnE=";
+-    supportedGpuTargets = [
+-      "700"
+-      "701"
+-      "702"
+-      "703"
+-      "704"
+-      "705"
+-      "801"
+-      "802"
+-      "803"
+-      "805"
+-      "810"
+-      "900"
+-      "902"
+-      "904"
+-      "906"
+-      "908"
+-      "909"
+-      "90c"
+-      "1010"
+-      "1011"
+-      "1012"
+-      "1030"
+-      "1031"
+-      "1032"
+-      "1033"
+-    ];
+-  }
+-  {
+-    version = "2.7.2";
+-    hash = "sha256-cpvBpw5RinQi/no6VFN6R0EDWne+M0n2bqxcNiV21WA=";
+-    supportedGpuTargets = [
+-      "700"
+-      "701"
+-      "702"
+-      "703"
+-      "704"
+-      "705"
+-      "801"
+-      "802"
+-      "803"
+-      "805"
+-      "810"
+-      "900"
+-      "902"
+-      "904"
+-      "906"
+-      "908"
+-      "909"
+-      "90c"
+-      "1010"
+-      "1011"
+-      "1012"
+-      "1030"
+-      "1031"
+-      "1032"
+-      "1033"
+-    ];
+-  }
+   {
+     version = "2.9.0";
+     hash = "sha256-/3f9Nyaz3+w7+1V5CwZICqXMOEOWwts1xW/a5KgsZBw=";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5d6eae648868..fde3a902ad04 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1214,6 +1214,8 @@ mapAliases {
+   ma1sd = throw "ma1sd was dropped as it is unmaintained"; # Added 2024-07-10
+   mac = monkeysAudio; # Added 2024-11-30
+   MACS2 = macs2; # Added 2023-06-12
++  magma_2_6_2 = throw "'magma_2_6_2' has been removed, use the latest 'magma' package instead."; # Added 2025-07-20
++  magma_2_7_2 = throw "'magma_2_7_2' has been removed, use the latest 'magma' package instead."; # Added 2025-07-20
+   mailcore2 = throw "'mailcore2' has been removed due to lack of upstream maintenance."; # Added 2025-06-09
+   mailctl = throw "mailctl has been renamed to oama"; # Added 2024-08-19
+   mailman-rss = throw "The mailman-rss package was dropped since it was unmaintained."; # Added 2024-06-21
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ada05947688f..177d2a4f447e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15312,7 +15312,7 @@ with pkgs;
+   # standard BLAS and LAPACK.
+   openblasCompat = openblas.override { blas64 = false; };
+ 
+-  inherit (callPackage ../development/libraries/science/math/magma { }) magma magma_2_7_2 magma_2_6_2;
++  inherit (callPackage ../development/libraries/science/math/magma { }) magma;
+ 
+   magma-cuda = magma.override {
+     cudaSupport = true;
