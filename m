@@ -1,56 +1,85 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.lacrosse-view: init at 1.1.1
-Date: Sat, 19 Jul 2025 03:12:15 +0000
-Message-ID: <426559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.lacrosse-view: init at 1.1.1
+Date: Sat, 19 Jul 2025 03:12:16 +0000
+Message-ID: <426559.patch.b4fd6df395c1@nixpkgs.nixlore.dev>
+In-Reply-To: <426559@nixpkgs.nixlore.dev>
+References: <426559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426559/commits/b4fd6df395c13f86f0050632f6e118431ed399e9
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/lacrosse-view/
-- https://github.com/IceBotYT/lacrosse_view
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/lacrosse-view/default.nix  | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lacrosse-view/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426559
-base-commit: aefb22b9899c394fe6da70b42c24c5850e954b96
+diff --git a/pkgs/development/python-modules/lacrosse-view/default.nix b/pkgs/development/python-modules/lacrosse-view/default.nix
+new file mode 100644
+index 000000000000..a85ec9be666e
+--- /dev/null
++++ b/pkgs/development/python-modules/lacrosse-view/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  aiohttp,
++  aiozoneinfo,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pydantic,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "lacrosse-view";
++  version = "1.1.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "IceBotYT";
++    repo = "lacrosse_view";
++    tag = "v${version}";
++    hash = "sha256-fIeVRqGEL79pOl/zAk3nrrgOgfvlujjK3sFfPVWfUxM=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    aiohttp
++    aiozoneinfo
++    pydantic
++  ];
++
++  # No tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "lacrosse_view" ];
++
++  meta = {
++    description = "Client for retrieving data from the La Crosse View cloud";
++    homepage = "https://github.com/IceBotYT/lacrosse_view";
++    changelog = "https://github.com/IceBotYT/lacrosse_view/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d231cd21957d..8a30902e46a3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7781,6 +7781,8 @@ self: super: with self; {
+ 
+   laces = callPackage ../development/python-modules/laces { };
+ 
++  lacrosse-view = callPackage ../development/python-modules/lacrosse-view { };
++
+   lacuscore = callPackage ../development/python-modules/lacuscore { };
+ 
+   lakeside = callPackage ../development/python-modules/lakeside { };
