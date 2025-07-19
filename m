@@ -1,15 +1,34 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python3Packages.fonttools: 4.56.0 -> 4.59.0
-Date: Sat, 19 Jul 2025 21:54:06 +0000
-Message-ID: <426770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liquibase: disable analytics/telemetry which is on by default since `v4.30` (since NixOS 25.05)
+Date: Sat, 19 Jul 2025 21:54:42 +0000
+Message-ID: <426771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426770
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426771
+X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+liquibase introduced analytics activated on by default.
+
+- https://www.liquibase.com/blog/product-update-liquibase-now-collects-anonymous-usage-analytics
+- https://github.com/liquibase/liquibase/issues/6503
+
+As per the discussion of https://discourse.nixos.org/t/update-on-telemetry/60777 and others there should either be a meta tag added or it disabled by default. I don't think it's collecting "sensitive" information, but I do think it's not good practice for a low-level component sending analytics. This may introduce issues running liquibase in (Nix) sandboxes etc otherwise.
+
+Users who may continue contributing can set `export LIQUIBASE_ANALYTICS_ENABLED=true` (as outlined by the blog).
+
+ ```bash
+$ export LIQUIBASE_ANALYTICS_ENABLED=true; bash -x ./result/bin/liquibase --help |& grep -i LIQUIBASE_ANALYTICS
++ export LIQUIBASE_ANALYTICS_ENABLED=true
++ LIQUIBASE_ANALYTICS_ENABLED=true
+                               'LIQUIBASE_ANALYTICS_ENABLED')
+$ export LIQUIBASE_ANALYTICS_ENABLED=; bash -x ./result/bin/liquibase --help |& grep -i LIQUIBASE_ANALYTICS
++ export LIQUIBASE_ANALYTICS_ENABLED=false
++ LIQUIBASE_ANALYTICS_ENABLED=false
+                               'LIQUIBASE_ANALYTICS_ENABLED')
+```
 ## Things done
 
 - Built on platform:
@@ -48,6 +67,8 @@ Add a :+1: [reaction] to [pull requests you find important].
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
+cc @jsoo1
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/426770
-base-commit: 18db15258af12d91f5cb6a94ec0305d81c024bbe
+GitHub: https://github.com/NixOS/nixpkgs/pull/426771
+base-commit: da1943d3cacdfd3a33bca4d309f32f96848c50a1
