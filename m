@@ -1,44 +1,177 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gams: move assert behind meta.license check
-Date: Sat, 19 Jul 2025 11:14:29 +0000
-Message-ID: <426642.patch.136dcc5f9393@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sc2-headless: move throw behind meta.license check
+Date: Sat, 19 Jul 2025 11:14:30 +0000
+Message-ID: <426642.patch.ccd127bc7ce5@nixpkgs.nixlore.dev>
 In-Reply-To: <426642@nixpkgs.nixlore.dev>
 References: <426642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426642/commits/136dcc5f93936a795854bd9ddcbdb5e55f3708e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426642/commits/ccd127bc7ce5f5691d395b050d271b72e4b891d3
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This now errors with the "allow unfree" error first - and only when
-that's passed it asserts the specific `licenseFile` option.
-
-This ensures that CI will not produce an eval warning for the assert
-once we turn that on.
+Same reasoning as commit before.
 ---
- pkgs/tools/misc/gams/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../machine-learning/sc2-headless/default.nix | 111 +++++++++---------
+ .../machine-learning/sc2-headless/maps.nix    |  17 ++-
+ 2 files changed, 69 insertions(+), 59 deletions(-)
 
-diff --git a/pkgs/tools/misc/gams/default.nix b/pkgs/tools/misc/gams/default.nix
-index c69f98a9ca23..d27d3ddacd9d 100644
---- a/pkgs/tools/misc/gams/default.nix
-+++ b/pkgs/tools/misc/gams/default.nix
-@@ -8,8 +8,6 @@
-   optgamsFile ? null,
+diff --git a/pkgs/applications/science/machine-learning/sc2-headless/default.nix b/pkgs/applications/science/machine-learning/sc2-headless/default.nix
+index 0700580b9598..cd067cec8e26 100644
+--- a/pkgs/applications/science/machine-learning/sc2-headless/default.nix
++++ b/pkgs/applications/science/machine-learning/sc2-headless/default.nix
+@@ -8,66 +8,67 @@
+   licenseAccepted ? config.sc2-headless.accept_license or false,
  }:
  
--assert licenseFile != null;
--
- stdenv.mkDerivation rec {
-   version = "25.0.2";
-   pname = "gams";
-@@ -23,6 +21,7 @@ stdenv.mkDerivation rec {
-   dontBuild = true;
+-if !licenseAccepted then
+-  throw ''
+-    You must accept the Blizzard® Starcraft® II AI and Machine Learning License at
+-    https://blzdistsc2-a.akamaihd.net/AI_AND_MACHINE_LEARNING_LICENSE.html
+-    by setting nixpkgs config option 'sc2-headless.accept_license = true;'
+-  ''
+-else
+-  assert licenseAccepted;
+-  let
+-    maps = callPackage ./maps.nix { };
+-  in
+-  stdenv.mkDerivation rec {
+-    version = "4.7.1";
+-    pname = "sc2-headless";
++let
++  maps = callPackage ./maps.nix { inherit licenseAccepted; };
++in
++stdenv.mkDerivation rec {
++  version = "4.7.1";
++  pname = "sc2-headless";
  
-   installPhase =
-+    assert licenseFile != null;
-     ''
-       mkdir -p "$out/bin" "$out/share/gams"
-       cp -a * "$out/share/gams"
+-    src = fetchurl {
+-      url = "https://blzdistsc2-a.akamaihd.net/Linux/SC2.${version}.zip";
+-      sha256 = "0q1ry9bd3dm8y4hvh57yfq7s05hl2k2sxi2wsl6h0r3w690v1kdd";
+-    };
++  src = fetchurl {
++    url = "https://blzdistsc2-a.akamaihd.net/Linux/SC2.${version}.zip";
++    sha256 = "0q1ry9bd3dm8y4hvh57yfq7s05hl2k2sxi2wsl6h0r3w690v1kdd";
++  };
+ 
+-    unpackCmd = ''
+-      unzip -P 'iagreetotheeula' $curSrc
+-    '';
++  unpackCmd =
++    if !licenseAccepted then
++      throw ''
++        You must accept the Blizzard® Starcraft® II AI and Machine Learning License at
++        https://blzdistsc2-a.akamaihd.net/AI_AND_MACHINE_LEARNING_LICENSE.html
++        by setting nixpkgs config option 'sc2-headless.accept_license = true;'
++      ''
++    else
++      assert licenseAccepted;
++      ''
++        unzip -P 'iagreetotheeula' $curSrc
++      '';
+ 
+-    nativeBuildInputs = [ unzip ];
++  nativeBuildInputs = [ unzip ];
+ 
+-    installPhase = ''
+-      mkdir -p $out
+-      cp -r . "$out"
+-      rm -r $out/Libs
++  installPhase = ''
++    mkdir -p $out
++    cp -r . "$out"
++    rm -r $out/Libs
+ 
+-      cp -ur "${maps.minigames}"/* "${maps.melee}"/* "${maps.ladder2017season1}"/* "${maps.ladder2017season2}"/* "${maps.ladder2017season3}"/* \
+-        "${maps.ladder2017season4}"/* "${maps.ladder2018season1}"/* "${maps.ladder2018season2}"/* \
+-        "${maps.ladder2018season3}"/*  "${maps.ladder2018season4}"/* "${maps.ladder2019season1}"/* "$out"/Maps/
+-    '';
++    cp -ur "${maps.minigames}"/* "${maps.melee}"/* "${maps.ladder2017season1}"/* "${maps.ladder2017season2}"/* "${maps.ladder2017season3}"/* \
++      "${maps.ladder2017season4}"/* "${maps.ladder2018season1}"/* "${maps.ladder2018season2}"/* \
++      "${maps.ladder2018season3}"/*  "${maps.ladder2018season4}"/* "${maps.ladder2019season1}"/* "$out"/Maps/
++  '';
+ 
+-    preFixup = ''
+-      find $out -type f -print0 | while IFS=''' read -d ''' -r file; do
+-        isELF "$file" || continue
+-        patchelf \
+-          --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-          --set-rpath ${
+-            lib.makeLibraryPath [
+-              stdenv.cc.cc
+-              stdenv.cc.libc
+-            ]
+-          } \
+-          "$file"
+-      done
+-    '';
++  preFixup = ''
++    find $out -type f -print0 | while IFS=''' read -d ''' -r file; do
++      isELF "$file" || continue
++      patchelf \
++        --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++        --set-rpath ${
++          lib.makeLibraryPath [
++            stdenv.cc.cc
++            stdenv.cc.libc
++          ]
++        } \
++        "$file"
++    done
++  '';
+ 
+-    meta = {
+-      platforms = lib.platforms.linux;
+-      description = "Starcraft II headless linux client for machine learning research";
+-      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-      license = {
+-        fullName = "BLIZZARD® STARCRAFT® II AI AND MACHINE LEARNING LICENSE";
+-        url = "https://blzdistsc2-a.akamaihd.net/AI_AND_MACHINE_LEARNING_LICENSE.html";
+-        free = false;
+-      };
+-      maintainers = [ ];
++  meta = {
++    platforms = lib.platforms.linux;
++    description = "Starcraft II headless linux client for machine learning research";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = {
++      fullName = "BLIZZARD® STARCRAFT® II AI AND MACHINE LEARNING LICENSE";
++      url = "https://blzdistsc2-a.akamaihd.net/AI_AND_MACHINE_LEARNING_LICENSE.html";
++      free = false;
+     };
+-  }
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/applications/science/machine-learning/sc2-headless/maps.nix b/pkgs/applications/science/machine-learning/sc2-headless/maps.nix
+index 19019408a18d..2552397c5fdd 100644
+--- a/pkgs/applications/science/machine-learning/sc2-headless/maps.nix
++++ b/pkgs/applications/science/machine-learning/sc2-headless/maps.nix
+@@ -1,12 +1,21 @@
+ {
+   fetchzip,
++  licenseAccepted,
+ }:
+ let
+   fetchzip' =
+-    args:
+-    (fetchzip args).overrideAttrs (old: {
+-      UNZIP = "-j -P iagreetotheeula";
+-    });
++    if !licenseAccepted then
++      throw ''
++        You must accept the Blizzard® Starcraft® II AI and Machine Learning License at
++        https://blzdistsc2-a.akamaihd.net/AI_AND_MACHINE_LEARNING_LICENSE.html
++        by setting nixpkgs config option 'sc2-headless.accept_license = true;'
++      ''
++    else
++      assert licenseAccepted;
++      args:
++      (fetchzip args).overrideAttrs (old: {
++        UNZIP = "-j -P iagreetotheeula";
++      });
+ in
+ {
+   minigames = fetchzip {
