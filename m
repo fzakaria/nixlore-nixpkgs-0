@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio-client: 2025-05-21T01-59-54Z -> 2025-07-16T15-35-03Z
-Date: Sat, 19 Jul 2025 22:16:24 +0000
-Message-ID: <426775.patch.1242c199e0c4@nixpkgs.nixlore.dev>
-In-Reply-To: <426775@nixpkgs.nixlore.dev>
-References: <426775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-nix: 0.0.2 -> 0.3.0
+Date: Sat, 19 Jul 2025 22:20:53 +0000
+Message-ID: <426750.r3035598280@nixpkgs.nixlore.dev>
+In-Reply-To: <426750@nixpkgs.nixlore.dev>
+References: <426750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426775/commits/1242c199e0c421952c364a2e33018857bd5dd1c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426750#pullrequestreview-3035598280
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minio-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mi/minio-client/package.nix b/pkgs/by-name/mi/minio-client/package.nix
-index fa5ae7a74d9d..14ae2563da76 100644
---- a/pkgs/by-name/mi/minio-client/package.nix
-+++ b/pkgs/by-name/mi/minio-client/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "minio-client";
--  version = "2025-05-21T01-59-54Z";
-+  version = "2025-07-16T15-35-03Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "mc";
-     rev = "RELEASE.${version}";
--    sha256 = "sha256-ss/GqOJz9FNrQzYABb8ePCMcmNVTYVji/Id1WOuu24M=";
-+    sha256 = "sha256-U5bKSew/qqbBs/VR0mSserH/0jdzZsztDJiJ02BHFIY=";
-   };
- 
-   vendorHash = "sha256-MpLQZFrf2sBAweXtYeFi5j6p6GaXuN99x+r4UK8D9xM=";
+By the way, you should probably propose to make the same swap in [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter/blob/42fc28ba918343ebfd5565147a42a26580579482/lua/nvim-treesitter/parsers.lua#L1538). If you post a PR there it will end up in nixpkgs eventually through CI and an update script.
+
+Thanks for releasing this a new version of `tree-sitter-nix` before merging [this PR](https://github.com/nix-community/tree-sitter-nix/pull/145#issue-3242563666). When I updated the grammars it broke 700 staging-next builds (and kinda pissed off the folks at textual) because it didn't work with the tree-sitter python bindings in nixpkgs. This one is just 6 builds and only a single grammar, but still just a heads-up: at time of writing this comment, the [pypi package](https://pypi.org/project/tree-sitter/) for treesitter is still 0.24.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426750`
+Commit: `bf0d97b5bf3d6ed63b7fab4ae1e699cd324bcee2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- diffsitter
+- python312Packages.tree-sitter-grammars.tree-sitter-nix
+- python312Packages.tree-sitter-grammars.tree-sitter-nix.dist
+- python313Packages.tree-sitter-grammars.tree-sitter-nix
+- python313Packages.tree-sitter-grammars.tree-sitter-nix.dist
+- tree-sitter-grammars.tree-sitter-nix
+
+Reviewed-by: dtomvan <dtomvan@users.noreply.github.com>
