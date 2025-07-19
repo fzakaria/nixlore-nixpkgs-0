@@ -1,60 +1,47 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] nixos/systemd: remove boot.initrd.systemd.extraConfig
-Date: Sat, 19 Jul 2025 15:33:51 +0000
-Message-ID: <426692.patch.071ce0b44a70@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] nixos/systemd: make boot.initrd.systemd.managerEnvironment affect boot.initrd.systemd.settings.Manager
+Date: Sat, 19 Jul 2025 15:33:52 +0000
+Message-ID: <426692.patch.5bc2d42ba9c8@nixpkgs.nixlore.dev>
 In-Reply-To: <426692@nixpkgs.nixlore.dev>
 References: <426692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426692/commits/071ce0b44a70fdaab1b28bed8e06f44d3dc1430b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426692/commits/5bc2d42ba9c84e805bcd388d9973f9f69da54925
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/systemd/initrd.nix | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+ nixos/modules/system/boot/systemd/initrd.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index 49ee4edec2f2..905232b66864 100644
+index 905232b66864..c2b1b1ab005c 100644
 --- a/nixos/modules/system/boot/systemd/initrd.nix
 +++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -141,6 +141,12 @@ in
-       It only saved ~1MiB of initramfs size, but caused a few issues
-       like unloadable kernel modules.
-     '')
-+    (lib.mkRemovedOptionModule [
-+      "boot"
-+      "initrd"
-+      "systemd"
-+      "extraConfig"
-+    ] "Use boot.initrd.systemd.settings.Manager instead.")
-   ];
+@@ -475,6 +475,10 @@ in
+       };
  
-   options.boot.initrd.systemd = {
-@@ -163,16 +169,6 @@ in
-       '';
-     };
+       managerEnvironment.PATH = "/bin:/sbin";
++      settings.Manager.ManagerEnvironment = lib.concatStringsSep " " (
++        lib.mapAttrsToList (n: v: "${n}=${lib.escapeShellArg v}") cfg.managerEnvironment
++      );
++      settings.Manager.DefaultEnvironment = "PATH=/bin:/sbin";
  
--    extraConfig = mkOption {
--      default = "";
--      type = types.lines;
--      example = "DefaultLimitCORE=infinity";
--      description = ''
--        Extra config options for systemd. See {manpage}`systemd-system.conf(5)` man page
--        for available options.
--      '';
--    };
--
-     settings.Manager = mkOption {
-       default = { };
-       defaultText = lib.literalExpression ''
-@@ -488,7 +484,6 @@ in
+       contents = {
+         "/tmp/.keep".text = "systemd requires the /tmp mount point in the initrd cpio archive";
+@@ -483,13 +487,7 @@ in
+ 
          "/etc/systemd/system.conf".text = ''
            [Manager]
-           DefaultEnvironment=PATH=/bin:/sbin
--          ${cfg.extraConfig}
+-          DefaultEnvironment=PATH=/bin:/sbin
            ${attrsToSection cfg.settings.Manager}
-           ManagerEnvironment=${
-             lib.concatStringsSep " " (
+-          ManagerEnvironment=${
+-            lib.concatStringsSep " " (
+-              lib.mapAttrsToList (n: v: "${n}=${lib.escapeShellArg v}") cfg.managerEnvironment
+-            )
+-          }
+         '';
+ 
+         "/lib".source = "${config.system.build.modulesClosure}/lib";
