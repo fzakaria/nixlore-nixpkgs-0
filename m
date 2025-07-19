@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_python3Packages.willow_1.9.0_=E2=86=92_1.11?= =?utf-8?q?.0?=
-Date: Sat, 19 Jul 2025 04:41:35 +0000
-Message-ID: <426126.closed.1752900095@nixpkgs.nixlore.dev>
-In-Reply-To: <426126@nixpkgs.nixlore.dev>
-References: <426126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry: remove libgpod dependency/feature
+Date: Sat, 19 Jul 2025 04:56:54 +0000
+Message-ID: <426403.r3035145927@nixpkgs.nixlore.dev>
+In-Reply-To: <426403@nixpkgs.nixlore.dev>
+References: <426403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426126
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426403#pullrequestreview-3035145927
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: peterhoeg <peterhoeg@users.noreply.github.com>
