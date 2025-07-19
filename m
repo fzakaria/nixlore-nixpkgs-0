@@ -1,34 +1,42 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/21] nixos/systemd: add settings.Manager option
-Date: Sat, 19 Jul 2025 15:33:44 +0000
-Message-ID: <426692.patch.ebaf7a33ecd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/21] nixos/systemd: add boot.initrd.systemd.settings.Manager option
+Date: Sat, 19 Jul 2025 15:33:45 +0000
+Message-ID: <426692.patch.f0b71eebdc0b@nixpkgs.nixlore.dev>
 In-Reply-To: <426692@nixpkgs.nixlore.dev>
 References: <426692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426692/commits/ebaf7a33ecd7f43988fc5be1b1ecc6d72da2cb6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426692/commits/f0b71eebdc0b099904f046e30be33eab93e292ab
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/systemd.nix | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ nixos/modules/system/boot/systemd/initrd.nix | 30 ++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 536174daa08d..74badf346922 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -24,6 +24,7 @@ let
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index b76682e4d6f0..49ee4edec2f2 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -11,6 +11,7 @@ with lib;
+ 
+ let
+   inherit (utils) systemdUtils escapeSystemdPath;
++  inherit (systemdUtils.unitOptions) unitOption;
+   inherit (systemdUtils.lib)
+     generateUnits
+     pathToUnit
+@@ -21,6 +22,7 @@ let
+     timerToUnit
      mountToUnit
      automountToUnit
-     sliceToUnit
 +    attrsToSection
      ;
  
-   upstreamSystemUnits = [
-@@ -423,6 +424,29 @@ in
+   cfg = config.boot.initrd.systemd;
+@@ -171,6 +173,28 @@ in
        '';
      };
  
@@ -36,8 +44,7 @@ index 536174daa08d..74badf346922 100644
 +      default = { };
 +      defaultText = lib.literalExpression ''
 +        {
-+          DefaultIOAccounting = true;
-+          DefaultIPAccounting = true;
++          DefaultEnvironment = "PATH=/bin:/sbin";
 +        }
 +      '';
 +      type = lib.types.submodule {
@@ -50,19 +57,31 @@ index 536174daa08d..74badf346922 100644
 +        KExecWatchdogSec = "5min";
 +      };
 +      description = ''
-+        Options for the global systemd service manager. See {manpage}`systemd-system.conf(5)` man page
++        Options for the global systemd service manager used in initrd. See {manpage}`systemd-system.conf(5)` man page
 +        for available options.
 +      '';
 +    };
 +
-     sleep.extraConfig = mkOption {
-       default = "";
-       type = types.lines;
-@@ -664,6 +688,7 @@ in
-           ''}
- 
+     managerEnvironment = mkOption {
+       type =
+         with types;
+@@ -182,6 +206,11 @@ in
+           ])
+         );
+       default = { };
++      defaultText = ''
++        {
++          PATH = "/bin:/sbin";
++        }
++      '';
+       example = {
+         SYSTEMD_LOG_LEVEL = "debug";
+       };
+@@ -460,6 +489,7 @@ in
+           [Manager]
+           DefaultEnvironment=PATH=/bin:/sbin
            ${cfg.extraConfig}
 +          ${attrsToSection cfg.settings.Manager}
-         '';
- 
-         "systemd/sleep.conf".text = ''
+           ManagerEnvironment=${
+             lib.concatStringsSep " " (
+               lib.mapAttrsToList (n: v: "${n}=${lib.escapeShellArg v}") cfg.managerEnvironment
