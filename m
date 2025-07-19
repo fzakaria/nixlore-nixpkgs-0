@@ -1,19 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 2.5.3 -> 2.6.2
-Date: Sat, 19 Jul 2025 23:25:44 +0000
-Message-ID: <426186.r3035614252@nixpkgs.nixlore.dev>
-In-Reply-To: <426186@nixpkgs.nixlore.dev>
-References: <426186@nixpkgs.nixlore.dev>
+Subject: Re: Clarify our stance on `nixpkgs-review`
+Date: Sat, 19 Jul 2025 23:31:22 +0000
+Message-ID: <426408.c3092628971@nixpkgs.nixlore.dev>
+In-Reply-To: <426408@nixpkgs.nixlore.dev>
+References: <426408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426186#pullrequestreview-3035614252
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426408#issuecomment-3092628971
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works on `x86_64-linux` and `aarch64-linux`
-
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+In regard to the PR template I'd vote to remove it, it's nice to have 50 ways to show the same info but the CI output should suffice.
