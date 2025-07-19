@@ -1,41 +1,35 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iscc: Fix running windows installers
-Date: Sat, 19 Jul 2025 11:58:06 +0000
-Message-ID: <426651.patch.904d77a90b20@nixpkgs.nixlore.dev>
-In-Reply-To: <426651@nixpkgs.nixlore.dev>
-References: <426651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pybind11-protobuf: unbreak
+Date: Sat, 19 Jul 2025 11:59:07 +0000
+Message-ID: <426630.c3092312356@nixpkgs.nixlore.dev>
+In-Reply-To: <426630@nixpkgs.nixlore.dev>
+References: <426630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426651/commits/904d77a90b207c22d3fac7fe1fadb0b4cb3a2aa9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426630#issuecomment-3092312356
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix found by AleXoundOS
+This does fix what it should, but what's a bit weird is that I depend on pybind11-protobuf through or-tools, but or-tools already has [fixes](https://github.com/NixOS/nixpkgs/blob/8e7393b58ef287f71065f087b37afa21ddee18f6/pkgs/by-name/or/or-tools/package.nix#L28-L31) that are pretty much for exactly this. @andersk, maybe that needs a bit of touch-up?
 
-> I figured out what caused the problem! By default, mkDerivation uses strip operations for all binaries in $out/bin,
-> what caused $out/bin/Setup.e32 file to become stripped and lose some crucial parts which must be copied to resulting installer executable.
-> Adding dontStrip = 1 fixes the problem.
-
-Co-authored-by: Alexander Tomokhov <alexoundos@gmail.com>
-(cherry picked from commit fb0ddcb05df223b7e4f7c126e5a6d4d151f64cde)
 ---
- pkgs/by-name/is/iscc/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/is/iscc/package.nix b/pkgs/by-name/is/iscc/package.nix
-index cc402d9cbd46..d64e2e159e58 100644
---- a/pkgs/by-name/is/iscc/package.nix
-+++ b/pkgs/by-name/is/iscc/package.nix
-@@ -53,6 +53,10 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  # Stripping causes `$out/bin/Setup.e32` to lose something important and causes the built windows installers to not run on windows "This app can't run on your PC".
-+  # They worked in wine but not on real windows.
-+  dontStrip = 1;
-+
-   meta = with lib; {
-     description = "Compiler for Inno Setup, a tool for creating Windows installers";
-     homepage = "https://jrsoftware.org/isinfo.php";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426630`
+Commit: `1910563bb3c0a76aae035d578a8c094c5646baa7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- openroad
+- or-tools
+- or-tools.python (python313Packages.ortools, python313Packages.ortools.python)
+- python312Packages.ortools (python312Packages.ortools.python)
+- python312Packages.pybind11-protobuf
+- python313Packages.pybind11-protobuf
