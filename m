@@ -1,60 +1,39 @@
-From: "jmmaloney4" <jmmaloney4@users.noreply.github.com>
+From: "Jack Maloney" <jmmaloney4@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.gcsfs: 2025.3.2 -> 2025.7.0
-Date: Sat, 19 Jul 2025 02:48:39 +0000
-Message-ID: <426554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.ffspec: 2025.3.2 -> 2025.7.0
+Date: Sat, 19 Jul 2025 02:48:40 +0000
+Message-ID: <426554.patch.762ee83ad1be@nixpkgs.nixlore.dev>
+In-Reply-To: <426554@nixpkgs.nixlore.dev>
+References: <426554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426554/commits/762ee83ad1be239df0ee512bad92f0d4905d8344
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update gcsfs to the latest version.
-
-In particular, this removes annoying deprecation message:
-```
-DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC)
-```Changelog: https://github.com/fsspec/gcsfs/blob/main/docs/source/changelog.rst
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/fsspec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426554
-base-commit: 5990693e7610c05f31b25fc5d3470fd84d276cb6
+diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
+index 9143470c44b0..ce46c0588455 100644
+--- a/pkgs/development/python-modules/fsspec/default.nix
++++ b/pkgs/development/python-modules/fsspec/default.nix
+@@ -38,14 +38,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "fsspec";
+-  version = "2025.3.2";
++  version = "2025.7.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "fsspec";
+     repo = "filesystem_spec";
+     tag = version;
+-    hash = "sha256-FsgDILnnr+WApoTv/y1zVFSeBNysvkizdKtMeRegbfI=";
++    hash = "sha256-/l4A1JH4YxVGSPzQBZpDKoHzuyq2AysD4tYfh4nZ++Q=";
+   };
+ 
+   build-system = [
