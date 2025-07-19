@@ -1,49 +1,111 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] anubis: format
-Date: Sat, 19 Jul 2025 13:19:17 +0000
-Message-ID: <426666.patch.725ed5fff396@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] anubis-xess: move into anubis package
+Date: Sat, 19 Jul 2025 13:19:18 +0000
+Message-ID: <426666.patch.0e63d8196543@nixpkgs.nixlore.dev>
 In-Reply-To: <426666@nixpkgs.nixlore.dev>
 References: <426666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426666/commits/725ed5fff3962e1d38d614cda56430515fb4bddf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426666/commits/0e63d81965430e57c900c46524d007379c8a7948
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fb698741a91cab6e39567c384024aa5a21a077c2)
+(cherry picked from commit dfedad0bb5d1b467a9ab61bc44e90ef022de7ab6)
 ---
- pkgs/by-name/an/anubis/package.nix | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+ pkgs/by-name/an/anubis-xess/package.nix | 35 -------------------------
+ pkgs/by-name/an/anubis/package.nix      | 24 ++++++++++++++---
+ 2 files changed, 21 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/by-name/an/anubis-xess/package.nix
 
+diff --git a/pkgs/by-name/an/anubis-xess/package.nix b/pkgs/by-name/an/anubis-xess/package.nix
+deleted file mode 100644
+index 8165cf1e0c37..000000000000
+--- a/pkgs/by-name/an/anubis-xess/package.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ buildNpmPackage, anubis }:
+-
+-buildNpmPackage {
+-  pname = "${anubis.pname}-xess";
+-  inherit (anubis) version src;
+-
+-  npmDepsHash = "sha256-wI8XCUGq3aI20B++RAT3lc/nBrDMEmE9+810lewzXa0=";
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    npx postcss ./xess/xess.css -o xess.min.css
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm644 xess.min.css $out/xess.min.css
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = anubis.meta // {
+-    description = "Xess files for Anubis";
+-    longDescription = ''
+-      This package is consumed by the main `anubis` package to render the final
+-      styling for the bot check page.
+-
+-      **It is not supposed to be used as a standalone package**, and it exists to
+-      ensure Anubis' styling is override-able by downstreams.
+-    '';
+-  };
+-}
 diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
-index ef79b6d9a8ee..9e87ef250247 100644
+index 9e87ef250247..b5a4aa2ed4fd 100644
 --- a/pkgs/by-name/an/anubis/package.nix
 +++ b/pkgs/by-name/an/anubis/package.nix
-@@ -31,19 +31,13 @@ buildGoModule (finalAttrs: {
+@@ -4,8 +4,7 @@
+   fetchFromGitHub,
+   nixosTests,
+   stdenv,
+-
+-  anubis-xess,
++  buildNpmPackage,
+ 
+   esbuild,
+   brotli,
+@@ -31,6 +30,25 @@ buildGoModule (finalAttrs: {
      zstd
    ];
  
--  subPackages = [
--    "cmd/anubis"
--  ];
-+  subPackages = [ "cmd/anubis" ];
++  xess = buildNpmPackage {
++    pname = "anubis-xess";
++    inherit (finalAttrs) version src;
++
++    npmDepsHash = "sha256-wI8XCUGq3aI20B++RAT3lc/nBrDMEmE9+810lewzXa0=";
++
++    buildPhase = ''
++      runHook preBuild
++      npx postcss ./xess/xess.css -o xess.min.css
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      install -Dm644 xess.min.css $out/xess.min.css
++      runHook postInstall
++    '';
++  };
++
+   subPackages = [ "cmd/anubis" ];
  
--  ldflags =
--    [
--      "-s"
--      "-w"
--      "-X=github.com/TecharoHQ/anubis.Version=v${finalAttrs.version}"
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      "-extldflags=-static"
--    ];
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=github.com/TecharoHQ/anubis.Version=v${finalAttrs.version}"
-+  ] ++ lib.optionals stdenv.hostPlatform.isLinux [ "-extldflags=-static" ];
+   ldflags = [
+@@ -44,7 +62,7 @@ buildGoModule (finalAttrs: {
+   '';
  
-   postPatch = ''
-     patchShebangs ./web/build.sh
+   preBuild = ''
+-    go generate ./... && ./web/build.sh && cp -r ${anubis-xess}/xess.min.css ./xess
++    go generate ./... && ./web/build.sh && cp -r ${finalAttrs.xess}/xess.min.css ./xess
+   '';
+ 
+   preCheck = ''
