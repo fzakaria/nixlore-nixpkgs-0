@@ -1,56 +1,45 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] volumeicon: fix missing gettext ac macros after gettext 0.25
-Date: Sat, 19 Jul 2025 10:25:19 +0000
-Message-ID: <426625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] volumeicon: fix missing gettext ac macros after gettext 0.25
+Date: Sat, 19 Jul 2025 10:25:20 +0000
+Message-ID: <426625.patch.60613e783df1@nixpkgs.nixlore.dev>
+In-Reply-To: <426625@nixpkgs.nixlore.dev>
+References: <426625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426625/commits/60613e783df1d3316f46412b632c55d53296c43a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This change is modeled after
-<https://github.com/NixOS/nixpkgs/pull/425784>. It looks like there are many approaches to fixing this sort of issue at the moment. I'm not sure what the best/proper way to do it should be.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+<https://github.com/NixOS/nixpkgs/pull/425784>. It looks like there are
+many approaches to fixing this sort of issue at the moment. I'm not sure
+what the best/proper way to do it should be.
 ---
+ pkgs/by-name/vo/volumeicon/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426625
-base-commit: ab8897625aa037442f1b312763ca7165e514cdca
+diff --git a/pkgs/by-name/vo/volumeicon/package.nix b/pkgs/by-name/vo/volumeicon/package.nix
+index c8925b4ce9a4..6e8302d58f59 100644
+--- a/pkgs/by-name/vo/volumeicon/package.nix
++++ b/pkgs/by-name/vo/volumeicon/package.nix
+@@ -7,6 +7,7 @@
+   pkg-config,
+   gtk3,
+   alsa-lib,
++  gettext,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -31,6 +32,10 @@ stdenv.mkDerivation rec {
+     alsa-lib
+   ];
+ 
++  # Work around regressions introduced by bad interaction between
++  # gettext >= 0.25 and autoconf (2.72 at the time of writing).
++  env.ACLOCAL = "aclocal -I ${gettext}/share/gettext/m4";
++
+   meta = with lib; {
+     description = "Lightweight volume control that sits in your systray";
+     homepage = "https://nullwise.com/pages/volumeicon/volumeicon.html";
