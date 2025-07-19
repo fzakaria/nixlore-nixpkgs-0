@@ -1,56 +1,68 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] nixos/systemd: convert extraConfig to rfc 42
-Date: Sat, 19 Jul 2025 15:33:43 +0000
-Message-ID: <426692@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] nixos/systemd: add settings.Manager option
+Date: Sat, 19 Jul 2025 15:33:44 +0000
+Message-ID: <426692.patch.ebaf7a33ecd7@nixpkgs.nixlore.dev>
+In-Reply-To: <426692@nixpkgs.nixlore.dev>
+References: <426692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426692/commits/ebaf7a33ecd7f43988fc5be1b1ecc6d72da2cb6b
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converted `systemd.extraConfig`and `boot.initrd.systemd.extraConfig` to rfc-42-style `systemd.settings`.
-Moved explicit definitions for `system.conf` to set settings instead.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/system/boot/systemd.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426692
-base-commit: dc9637876d0dcc8c9e5e22986b857632effeb727
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 536174daa08d..74badf346922 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -24,6 +24,7 @@ let
+     mountToUnit
+     automountToUnit
+     sliceToUnit
++    attrsToSection
+     ;
+ 
+   upstreamSystemUnits = [
+@@ -423,6 +424,29 @@ in
+       '';
+     };
+ 
++    settings.Manager = mkOption {
++      default = { };
++      defaultText = lib.literalExpression ''
++        {
++          DefaultIOAccounting = true;
++          DefaultIPAccounting = true;
++        }
++      '';
++      type = lib.types.submodule {
++        freeformType = types.attrsOf unitOption;
++      };
++      example = {
++        WatchdogDevice = "/dev/watchdog";
++        RuntimeWatchdogSec = "30s";
++        RebootWatchdogSec = "10min";
++        KExecWatchdogSec = "5min";
++      };
++      description = ''
++        Options for the global systemd service manager. See {manpage}`systemd-system.conf(5)` man page
++        for available options.
++      '';
++    };
++
+     sleep.extraConfig = mkOption {
+       default = "";
+       type = types.lines;
+@@ -664,6 +688,7 @@ in
+           ''}
+ 
+           ${cfg.extraConfig}
++          ${attrsToSection cfg.settings.Manager}
+         '';
+ 
+         "systemd/sleep.conf".text = ''
