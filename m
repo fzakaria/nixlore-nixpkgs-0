@@ -1,53 +1,59 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcl,tk: 8.6.15 -> 8.6.16
-Date: Sat, 19 Jul 2025 13:55:20 +0000
-Message-ID: <426670.patch.4efe076b221b@nixpkgs.nixlore.dev>
-In-Reply-To: <426670@nixpkgs.nixlore.dev>
-References: <426670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helix: 25.07 -> 25.07.1
+Date: Sat, 19 Jul 2025 13:57:23 +0000
+Message-ID: <426671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426670/commits/4efe076b221be05a0ed5e35f108139ba6dc3e4e7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426671
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b8ea17dbd3c12fbe1110f89a162e84796436ec0f)
----
- pkgs/development/interpreters/tcl/8.6.nix | 4 ++--
- pkgs/development/libraries/tk/8.6.nix     | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/tcl/8.6.nix b/pkgs/development/interpreters/tcl/8.6.nix
-index 1c6217e79d52..2c3a57df6b81 100644
---- a/pkgs/development/interpreters/tcl/8.6.nix
-+++ b/pkgs/development/interpreters/tcl/8.6.nix
-@@ -4,13 +4,13 @@ callPackage ./generic.nix (
-   args
-   // rec {
-     release = "8.6";
--    version = "${release}.15";
-+    version = "${release}.16";
- 
-     # Note: when updating, the hash in pkgs/development/libraries/tk/8.6.nix must also be updated!
- 
-     src = fetchurl {
-       url = "mirror://sourceforge/tcl/tcl${version}-src.tar.gz";
--      sha256 = "sha256-hh4Vl1Py4vvW7BSEEDcVsL5WvjNXUiuFjTy7X4k//vE=";
-+      hash = "sha256-kcuPphdxxjwmLvtVMFm3x61nV6+lhXr2Jl5LC9wqFKU=";
-     };
-   }
- )
-diff --git a/pkgs/development/libraries/tk/8.6.nix b/pkgs/development/libraries/tk/8.6.nix
-index bb5f3e97da64..ca655c01ae44 100644
---- a/pkgs/development/libraries/tk/8.6.nix
-+++ b/pkgs/development/libraries/tk/8.6.nix
-@@ -11,7 +11,7 @@ callPackage ./generic.nix (
- 
-     src = fetchurl {
-       url = "mirror://sourceforge/tcl/tk${tcl.version}-src.tar.gz";
--      sha256 = "sha256-VQlp81N5+VKzAg86t7ndW/0Rwe98m3xqdfXEmsp5P+w=";
-+      hash = "sha256-vp+U01ddSzCZ2EvDwQ3omU3y16pAUggXPHCcxASn5f4=";
-     };
- 
-     patches = [
+## Things done
+
+Diff: https://github.com/helix-editor/helix/compare/25.07...25.07.1
+Changelog: https://github.com/helix-editor/helix/blob/25.07.1/CHANGELOG.md
+
+cc @danth @yusdacra @zowoq
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426671
+base-commit: 13dc8d57c307a22a152282438935f5a6ef0b619a
