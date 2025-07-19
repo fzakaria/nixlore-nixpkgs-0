@@ -1,27 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akkoma: Use magick command from ImageMagick
-Date: Sat, 19 Jul 2025 14:47:54 +0000
-Message-ID: <426664.c3092389524@nixpkgs.nixlore.dev>
-In-Reply-To: <426664@nixpkgs.nixlore.dev>
-References: <426664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytestCheckHook: reduce parentheses for -m and -k options
+Date: Sat, 19 Jul 2025 14:48:55 +0000
+Message-ID: <426649.c3092390107@nixpkgs.nixlore.dev>
+In-Reply-To: <426649@nixpkgs.nixlore.dev>
+References: <426649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426664#issuecomment-3092389524
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426649#issuecomment-3092390107
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 426664`
-Commit: `27749738bc9f09e1f02b173e158b570ef66dceda`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- akkoma
+I think this is sloppy coding on the part of the imageio module. When I took a look at it yesterday, I found that there were a lot of string comparisons trying to make sense of something that needs to be parsed not string compared.
