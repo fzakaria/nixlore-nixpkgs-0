@@ -1,43 +1,35 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] jitsi-meet: remove with lib
-Date: Sat, 19 Jul 2025 01:00:05 +0000
-Message-ID: <426541.patch.5fa5ca491f65@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] element-web-unwrapped: unbreak
+Date: Sat, 19 Jul 2025 01:00:06 +0000
+Message-ID: <426541.patch.f05f1abb5e0c@nixpkgs.nixlore.dev>
 In-Reply-To: <426541@nixpkgs.nixlore.dev>
 References: <426541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426541/commits/5fa5ca491f6557a3df3a569dbe65498c8f8e298b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426541/commits/f05f1abb5e0c2d3216011992a2ec0c72eefc95f2
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This indirectly marks element-desktop as insecure. This might not be
+desirable. I don't see a comment in jitsi-meet as to why it is
+vulnerable in the same way libolm is, so I don't have a way to verify
+if jitsi-meet actually is vulerable or not...
 ---
- pkgs/by-name/ji/jitsi-meet/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/el/element-web-unwrapped/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ji/jitsi-meet/package.nix b/pkgs/by-name/ji/jitsi-meet/package.nix
-index 623e554f0370..50425b233027 100644
---- a/pkgs/by-name/ji/jitsi-meet/package.nix
-+++ b/pkgs/by-name/ji/jitsi-meet/package.nix
-@@ -55,16 +55,16 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/el/element-web-unwrapped/package.nix b/pkgs/by-name/el/element-web-unwrapped/package.nix
+index 1c842d2fe8ec..b8d6f9a5e80e 100644
+--- a/pkgs/by-name/el/element-web-unwrapped/package.nix
++++ b/pkgs/by-name/el/element-web-unwrapped/package.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation (
+       runHook preInstall
  
-   passthru.updateScript = ./update.sh;
+       cp -R webapp $out
+-      tar --extract --to-stdout --file ${jitsi-meet.src} jitsi-meet/libs/external_api.min.js > $out/jitsi_external_api.min.js
++      cp ${jitsi-meet}/libs/external_api.min.js $out/jitsi_external_api.min.js
+       echo "${finalAttrs.version}" > "$out/version"
+       jq -s '.[0] * $conf' "config.sample.json" --argjson "conf" '${builtins.toJSON noPhoningHome}' > "$out/config.json"
  
--  meta = with lib; {
-+  meta = {
-     description = "Secure, Simple and Scalable Video Conferences";
-     longDescription = ''
-       Jitsi Meet is an open-source (Apache) WebRTC JavaScript application that uses Jitsi Videobridge
-       to provide high quality, secure and scalable video conferences.
-     '';
-     homepage = "https://github.com/jitsi/jitsi-meet";
--    license = licenses.asl20;
--    teams = [ teams.jitsi ];
--    platforms = platforms.all;
-+    license = lib.licenses.asl20;
-+    teams = [ lib.teams.jitsi ];
-+    inherit (nodejs.meta) platforms;
-     inherit (olm.meta) knownVulnerabilities;
-   };
- })
