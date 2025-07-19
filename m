@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio: 2025-06-13T11-33-47Z -> 2025-07-18T21-56-31Z
-Date: Sat, 19 Jul 2025 01:35:04 +0000
-Message-ID: <426547.patch.990deda2a5ba@nixpkgs.nixlore.dev>
-In-Reply-To: <426547@nixpkgs.nixlore.dev>
-References: <426547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.formulaic: 1.1.1 -> 1.2.0
+Date: Sat, 19 Jul 2025 01:38:20 +0000
+Message-ID: <426255.r3035052778@nixpkgs.nixlore.dev>
+In-Reply-To: <426255@nixpkgs.nixlore.dev>
+References: <426255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426547/commits/990deda2a5bac4bd0998e0389caa46627db40845
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426255#pullrequestreview-3035052778
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/minio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 5bed1a79d65a..0296130ba6a3 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -30,16 +30,16 @@ let
- in
- buildGoModule rec {
-   pname = "minio";
--  version = "2025-06-13T11-33-47Z";
-+  version = "2025-07-18T21-56-31Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    hash = "sha256-pck/K/BJZC0OdjgeCr+3ErkOyqmVTCdZv61jG24tp2E=";
-+    hash = "sha256-kQxCrL1hzyEttpqCtJiK6so8L1bKvKaVU5wGWfb24fM=";
-   };
- 
--  vendorHash = "sha256-0UoEIlxbAveYlCbGZ2z1q+RAksJrVjdE+ymc6ozDGcE=";
-+  vendorHash = "sha256-XxvSTdHC8l3EwRP8odtcyGv9dlCTCl9dho8BOg6J8zY=";
- 
-   doCheck = false;
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
