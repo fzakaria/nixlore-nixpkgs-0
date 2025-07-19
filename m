@@ -1,47 +1,25 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helix: 25.07 -> 25.07.1
-Date: Sat, 19 Jul 2025 13:57:24 +0000
-Message-ID: <426671.patch.839f8681812b@nixpkgs.nixlore.dev>
-In-Reply-To: <426671@nixpkgs.nixlore.dev>
-References: <426671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: move throws to aliases
+Date: Sat, 19 Jul 2025 14:00:25 +0000
+Message-ID: <426639.rc2217326814@nixpkgs.nixlore.dev>
+In-Reply-To: <426639.rc2217324948@nixpkgs.nixlore.dev>
+References: <426639@nixpkgs.nixlore.dev> <426639.rc2217324948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426671/commits/839f8681812ba4b905ca12959779bc85fe2d3b43
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426639#discussion_r2217326814
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/helix-editor/helix/compare/25.07...25.07.1
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+> @@ -108,7 +112,11 @@ self: super: {
+>  
+>    doctest = dontCheck super.doctest;
+>  
+> -  haskell-language-server = throw "haskell-language-server has dropped support for ghc 9.0 in version 2.4.0.0, please use a newer ghc version or an older nixpkgs version";
+> +  haskell-language-server =
 
-Changelog: https://github.com/helix-editor/helix/blob/25.07.1/CHANGELOG.md
----
- pkgs/by-name/he/helix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Would you like me to switch this to `markBroken`? It would lose the error message - but that might not be a problem.
 
-diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
-index 09f89cd3a8f0..b26a4d913e47 100644
---- a/pkgs/by-name/he/helix/package.nix
-+++ b/pkgs/by-name/he/helix/package.nix
-@@ -10,18 +10,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "helix";
--  version = "25.07";
-+  version = "25.07.1";
- 
-   # This release tarball includes source code for the tree-sitter grammars,
-   # which is not ordinarily part of the repository.
-   src = fetchzip {
-     url = "https://github.com/helix-editor/helix/releases/download/${version}/helix-${version}-source.tar.xz";
--    hash = "sha256-UbvIbrDNUmcAvqVM98CPlBhjAc5BAyIUpp9+BXGmdfA=";
-+    hash = "sha256-Pj/lfcQXRWqBOTTWt6+Gk61F9F1UmeCYr+26hGdG974=";
-     stripRoot = false;
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-++zslB4s5/TOjxqeOFZAsYUu7acPxQw/xMnlYgTf5GU=";
-+  cargoHash = "sha256-Mf0nrgMk1MlZkSyUN6mlM5lmTcrOHn3xBNzmVGtApEU=";
- 
-   nativeBuildInputs = [
-     git
+I figured it doesn't matter much, because I'm hoping that GHC 9.0 and GHC 9.2 will go away sooner than later.
