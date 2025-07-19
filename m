@@ -1,23 +1,34 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: move throws to aliases
-Date: Sat, 19 Jul 2025 20:38:56 +0000
-Message-ID: <426639.c3092560239@nixpkgs.nixlore.dev>
-In-Reply-To: <426639@nixpkgs.nixlore.dev>
-References: <426639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.100.3 -> 1.101.1
+Date: Sat, 19 Jul 2025 20:39:51 +0000
+Message-ID: <426753.c3092560644@nixpkgs.nixlore.dev>
+In-Reply-To: <426753@nixpkgs.nixlore.dev>
+References: <426753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426639#issuecomment-3092560239
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426753#issuecomment-3092560644
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the commit message says: When I try to eval them, I get this error:
+## `nixpkgs-review` result
 
-```
-the required ROCm 5.7 version for magma 2.6.2 has been removed
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thus, my understanding is that they are already dead effectively, since ROCm 5.7 was removed. Thus, I just turn them into aliases - they already throw anyway.
+Command: `nixpkgs-review pr 426753`
+Commit: `e01c81337534f7221512c68e3b0aac6eaf7cdcd4`
 
-Is my understanding wrong? Can these still be sensibly used?
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- raycast
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- raycast
