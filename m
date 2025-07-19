@@ -1,17 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bash-language-server
-Date: Sat, 19 Jul 2025 08:43:30 +0000
-Message-ID: <426603.c3092170655@nixpkgs.nixlore.dev>
-In-Reply-To: <426603@nixpkgs.nixlore.dev>
-References: <426603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flood: 4.9.3 -> 4.9.5
+Date: Sat, 19 Jul 2025 08:44:04 +0000
+Message-ID: <426604.r3035293861@nixpkgs.nixlore.dev>
+In-Reply-To: <426604@nixpkgs.nixlore.dev>
+References: <426604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426603#issuecomment-3092170655
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426604#pullrequestreview-3035293861
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by https://github.com/NixOS/nixpkgs/pull/426372
+Approved.
 
-Track the PR here: https://nixpk.gs/pr-tracker.html?pr=426372
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
