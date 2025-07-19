@@ -1,35 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apache-jena: 5.4.0 -> 5.5.0
-Date: Sat, 19 Jul 2025 12:42:19 +0000
-Message-ID: <426660.patch.7579273ff4c0@nixpkgs.nixlore.dev>
-In-Reply-To: <426660@nixpkgs.nixlore.dev>
-References: <426660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pyw215: init at 0.8.0
+Date: Sat, 19 Jul 2025 12:45:18 +0000
+Message-ID: <426561.r3035365247@nixpkgs.nixlore.dev>
+In-Reply-To: <426561@nixpkgs.nixlore.dev>
+References: <426561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426660/commits/7579273ff4c0cdb0085808ed355e20126f661433
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426561#pullrequestreview-3035365247
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/apache-jena/binary.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/nosql/apache-jena/binary.nix b/pkgs/servers/nosql/apache-jena/binary.nix
-index a46081d3c7d5..43aa42f24dc9 100644
---- a/pkgs/servers/nosql/apache-jena/binary.nix
-+++ b/pkgs/servers/nosql/apache-jena/binary.nix
-@@ -8,10 +8,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "apache-jena";
--  version = "5.4.0";
-+  version = "5.5.0";
-   src = fetchurl {
-     url = "mirror://apache/jena/binaries/apache-jena-${version}.tar.gz";
--    hash = "sha256-KQoBKPAetKI3ySWvsRn5yrtf5T5ldWiqKGrRDK8O/4Q=";
-+    hash = "sha256-atRcW9U3PjX/E3QhTa6dBfvb19Rb3n6ROpLeGinGD1U=";
-   };
-   nativeBuildInputs = [
-     makeWrapper
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
