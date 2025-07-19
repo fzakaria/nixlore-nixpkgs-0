@@ -1,21 +1,21 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-xai: disable failing test on aarch64-linux
-Date: Sat, 19 Jul 2025 20:53:19 +0000
-Message-ID: <426142.rc2217455171@nixpkgs.nixlore.dev>
-In-Reply-To: <426142.rc2217419043@nixpkgs.nixlore.dev>
-References: <426142@nixpkgs.nixlore.dev> <426142.rc2217419043@nixpkgs.nixlore.dev>
+Subject: Re: fw-fanctrl: Fails to start
+Date: Sat, 19 Jul 2025 20:57:23 +0000
+Message-ID: <426282.c3092567873@nixpkgs.nixlore.dev>
+In-Reply-To: <426282@nixpkgs.nixlore.dev>
+References: <426282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426142#discussion_r2217455171
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426282#issuecomment-3092567873
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langchain-xai/default.nix b/pkgs/development/python-modules/langchain-xai/default.nix
-> @@ -1,5 +1,6 @@
->  {
->    lib,
-> +  stdenv,
-
-There's always something to learn :)
+You can also provide an empty strategy (!=null), which is the minimal config, to get it to work:
+```nix
+  hardware.fw-fanctrl = {
+    enable = true;
+    config.strategies = { };
+  };
+```
