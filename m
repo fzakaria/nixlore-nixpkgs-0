@@ -1,49 +1,60 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: avoid throwing for invalid platforms combinations in CI
-Date: Sat, 19 Jul 2025 13:48:17 +0000
-Message-ID: <426645.c3092361031@nixpkgs.nixlore.dev>
-In-Reply-To: <426645@nixpkgs.nixlore.dev>
-References: <426645@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_mindustry_146_=E2=86=92_149?=
+Date: Sat, 19 Jul 2025 13:48:49 +0000
+Message-ID: <426669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426645#issuecomment-3092361031
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426669
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm curious about what the message will look like and how it'll guide contributors to fix the problem, but not directly relevant to this PR.
+### Nixpkgs version
 
-When I revert the `beamPackages.lfe` change in https://github.com/NixOS/nixpkgs/pull/426629 and run the first step of CI, this fails with this:
-```
-[...]
-       … while evaluating package set attribute path 'beam28Packages.lfe'
-[...]
-       … from call site
-         at /nix/store/d6hhbzw8dp90l99j17knk1mk6kzy88qx-source/pkgs/development/beam-modules/default.nix:95:17:
-           94|       lfe = lfe_2_1;
-           95|       lfe_2_1 = lib'.callLFE ../interpreters/lfe/2.1.nix { inherit erlang buildRebar3 buildHex; };
-             |                 ^
-           96|
-[...]
-       … in the condition of the assert statement
-         at /nix/store/d6hhbzw8dp90l99j17knk1mk6kzy88qx-source/pkgs/development/interpreters/lfe/generic-builder.nix:48:1:
-           47| in
-           48| assert (assertMsg (versionAtLeast maximumOTPVersion mainVersion)) ''
-             | ^
-           49|   LFE ${version} is supported on OTP <=${maximumOTPVersion}, not ${mainVersion}.
-[...]
-       … while calling the 'throw' builtin
-         at /nix/store/d6hhbzw8dp90l99j17knk1mk6kzy88qx-source/lib/asserts.nix:50:34:
-           49|   # TODO(Profpatsch): add tests that check stderr
-           50|   assertMsg = pred: msg: pred || builtins.throw msg;
-             |                                  ^
-           51|
+- Unstable (25.11)
 
-       error: LFE 2.1.4 is supported on OTP <=27, not 28.
-```
-So if you reintroduce such a throw, eval will... show you exactly that throw. Which is exactly what we want.
+### Package name
 
-There's not much more that we can do on top, because the error messages can't be caught and rethrown :/
+mindustry
 
-(Edit: added more of the stacktrace)
+### Upstream version
+
+149
+
+### Nixpkgs version
+
+146
+
+### Changelog
+
+https://github.com/Anuken/Mindustry/releases
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@chkno @fgaz @TheKostins
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/426669
