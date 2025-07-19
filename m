@@ -1,15 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchrl: 0.9.1 -> 0.9.2
-Date: Sat, 19 Jul 2025 21:59:13 +0000
-Message-ID: <426683.merged.1752962353@nixpkgs.nixlore.dev>
-In-Reply-To: <426683@nixpkgs.nixlore.dev>
-References: <426683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: avoid throwing for invalid platforms combinations in CI
+Date: Sat, 19 Jul 2025 21:59:31 +0000
+Message-ID: <426645.rc2217478061@nixpkgs.nixlore.dev>
+In-Reply-To: <426645.rc2217328386@nixpkgs.nixlore.dev>
+References: <426645@nixpkgs.nixlore.dev> <426645.rc2217328386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426683
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426645#discussion_r2217478061
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2f1f802b959a30799b8b015e92f54649d077b0d.
+> diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
+> @@ -70,82 +73,84 @@ let
+> [...]
+> -      cp -R "$d/lib" "$out/lib/elixir/$d"
+> -    done
+> -  '';
+> +if !config.allowAliases && !bothAssert then
+> +  # Don't throw without aliases to not break CI.
+> +  null
+> +else
+> +  assert assertMsg bothAssert compatibilityMsg;
+
+they are not the same! that's my point! why are they different?
+
+your other PR today makes more sense, since you moved the assertion so they will be run lazily, but the changes here feels wrong!
