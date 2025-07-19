@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/users-groups: users added to extraGroups even when enabled = false
-Date: Sat, 19 Jul 2025 21:32:58 +0000
-Message-ID: <426469.closed.1752960778@nixpkgs.nixlore.dev>
-In-Reply-To: <426469@nixpkgs.nixlore.dev>
-References: <426469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 2.5.3 -> 2.6.2
+Date: Sat, 19 Jul 2025 21:44:21 +0000
+Message-ID: <426186.c3092587698@nixpkgs.nixlore.dev>
+In-Reply-To: <426186@nixpkgs.nixlore.dev>
+References: <426186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426469
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426186#issuecomment-3092587698
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you very much for the fix !
