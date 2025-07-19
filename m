@@ -1,43 +1,33 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.AuthenSASL: apply patch for CVE-2025-40918
-Date: Sat, 19 Jul 2025 15:37:33 +0000
-Message-ID: <426693.patch.5c7f82132fc7@nixpkgs.nixlore.dev>
-In-Reply-To: <426693@nixpkgs.nixlore.dev>
-References: <426693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: remove default enabling of LightDM and instead warn users
+Date: Sat, 19 Jul 2025 15:38:08 +0000
+Message-ID: <426678.rc2217350853@nixpkgs.nixlore.dev>
+In-Reply-To: <426678.patch.17a2a4da4b72@nixpkgs.nixlore.dev>
+References: <426678@nixpkgs.nixlore.dev> <426678.patch.17a2a4da4b72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426693/commits/5c7f82132fc7c5c2ea902340533c0e4f84bad9e1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426678#discussion_r2217350853
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2025/07/16/5
-(cherry picked from commit ff1f353e6772a42e63ae4e8bd36a4a8c337a44c1)
----
- pkgs/top-level/perl-packages.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+> @@ -769,9 +767,22 @@ in
+> [...]
+> +          || config.services.desktopManager.cosmic.enable
+> +          || config.services.xserver.desktopManager.xfce.enable
+> +        );
+>        in
+> -      mkIf (default) (mkDefault true);
+> +      lib.mkIf (noDisplayManager && hasDesktopEnvironment) (
+> +        lib.warn ''
+> +          Xserver and a desktop environment is configured but no diplay manager (aka login manager) is enabled.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e0c0a4177fb4..7053f87ddab5 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -2062,7 +2062,17 @@ with self;
-       url = "mirror://cpan/authors/id/E/EH/EHUELS/Authen-SASL-2.1700.tar.gz";
-       hash = "sha256-uG1aV2uNOHruJPOfR6VK/RS7ZrCQA9tQZQAfHeA6js4=";
-     };
--    propagatedBuildInputs = [ DigestHMAC ];
-+    patches = [
-+      (fetchurl {
-+        name = "CVE-2025-40918.patch";
-+        url = "https://security.metacpan.org/patches/A/Authen-SASL/2.1800/CVE-2025-40918-r1.patch";
-+        hash = "sha256-2Mk6RoD7tI8V6YFV8gs08LLs0QeMJqwGz/eZ6zXBBpw=";
-+      })
-+    ];
-+    propagatedBuildInputs = [
-+      DigestHMAC
-+      CryptURandom
-+    ];
-     meta = {
-       description = "SASL Authentication framework";
-       license = with lib.licenses; [
+This should use module system level `warnings` probably. Also, there should be a way to opt out of the warning, as that's a setup some users actually want.
+
+Also, wording nits: 
+- "X server", but generally I'd just say "graphical session", as Wayland sessions are also covered
+- "diSplay" manager
+- "this system", otherwise the reference is unclear
+- "all desktop sessions" (all lower case), though I'd also say "graphical session" here
