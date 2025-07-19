@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.05] unbound-full: 1.23.0 -> 1.23.1
-Date: Sat, 19 Jul 2025 22:25:05 +0000
-Message-ID: <426776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unbound-full: 1.23.0 -> 1.23.1
+Date: Sat, 19 Jul 2025 22:25:06 +0000
+Message-ID: <426776.patch.77c2a17594f6@nixpkgs.nixlore.dev>
+In-Reply-To: <426776@nixpkgs.nixlore.dev>
+References: <426776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426776/commits/77c2a17594f6b683b2228d258b3f5ddef842558e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.05`, triggered by a label in #425790.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 850180f1a01c5c15e590f12f9c6ca1d0cf4767f0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/426776
-base-commit: 2fa1e76ecad199086c2bebe5facd2296c39affb7
+ pkgs/by-name/un/unbound/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
+index 2a4fca39cae1..b4da71a189fe 100644
+--- a/pkgs/by-name/un/unbound/package.nix
++++ b/pkgs/by-name/un/unbound/package.nix
+@@ -56,13 +56,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unbound";
+-  version = "1.23.0";
++  version = "1.23.1";
+ 
+   src = fetchFromGitHub {
+     owner = "NLnetLabs";
+     repo = "unbound";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-a9WNUVDy7ORB40VFUhkUxEaBho+HVNJ105AqdGDr+tI=";
++    hash = "sha256-65bv/AYQ3Dxwuwv49dU2UuA2imZFbUWnQEJESJvqC6w=";
+   };
+ 
+   outputs = [
