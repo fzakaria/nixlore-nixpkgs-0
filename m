@@ -1,17 +1,15 @@
-From: "Bohreromir" <Bohreromir@users.noreply.github.com>
+From: "bohanubis" <bohanubis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artisan: 3.1.4 -> 3.2.0
-Date: Sat, 19 Jul 2025 12:32:56 +0000
-Message-ID: <426051.r3035362892@nixpkgs.nixlore.dev>
-In-Reply-To: <426051@nixpkgs.nixlore.dev>
-References: <426051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mopidy-listenbrainz: init 0.3.0
+Date: Sat, 19 Jul 2025 12:42:50 +0000
+Message-ID: <425939.c3092331871@nixpkgs.nixlore.dev>
+In-Reply-To: <425939@nixpkgs.nixlore.dev>
+References: <425939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426051#pullrequestreview-3035362892
-X-GitHub-Login: Bohreromir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425939#issuecomment-3092331871
+X-GitHub-Login: bohanubis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Bohreromir <Bohreromir@users.noreply.github.com>
+@acid-bong can you merge this
