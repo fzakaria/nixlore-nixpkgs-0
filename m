@@ -1,17 +1,27 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-q-cli: 1.12.4 -> 1.12.6
-Date: Sat, 19 Jul 2025 15:01:11 +0000
-Message-ID: <426667.r3035395783@nixpkgs.nixlore.dev>
-In-Reply-To: <426667@nixpkgs.nixlore.dev>
-References: <426667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages: remove top-level aliases
+Date: Sat, 19 Jul 2025 15:03:05 +0000
+Message-ID: <426659.rc2217342513@nixpkgs.nixlore.dev>
+In-Reply-To: <426659.rc2217336539@nixpkgs.nixlore.dev>
+References: <426659@nixpkgs.nixlore.dev> <426659.rc2217336539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426667#pullrequestreview-3035395783
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426659#discussion_r2217342513
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1590,22 +1590,22 @@ mapAliases {
+> [...]
+> +  plv8 = throw "'cstore_fdw' has been removed. Use 'postgresqlPackages.plv8' instead."; # Added 2025-07-19
+>    postcss-cli = throw "postcss-cli has been removed because it was broken"; # added 2025-03-24
+> -  postgis = postgresqlPackages.postgis;
+> +  postgis = throw "'cstore_fdw' has been removed. Use 'postgresqlPackages.postgis' instead."; # Added 2025-07-19
+>    tex-match = throw "'tex-match' has been removed due to lack of maintenance upstream. Consider using 'hieroglyphic' instead"; # Added 2024-09-24
+>    texinfo5 = throw "'texinfo5' has been removed from nixpkgs"; # Added 2024-09-10
+> -  timescaledb = postgresqlPackages.timescaledb;
+> +  timescaledb = throw "'cstore_fdw' has been removed. Use 'postgresqlPackages.timescaledb' instead."; # Added 2025-07-19
 
-Reviewed-by: jamesward <jamesward@users.noreply.github.com>
+hrhr, thanks, will fix in a minute.
