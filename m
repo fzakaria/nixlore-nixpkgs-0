@@ -1,33 +1,39 @@
-From: "sanana" <umutinanerdogan@pm.me>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] libc: remove outdated comment
-Date: Sat, 19 Jul 2025 22:01:57 +0000
-Message-ID: <426772.patch.a0c6cf26f640@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] libseccomp: fix build on mlibc
+Date: Sat, 19 Jul 2025 22:01:58 +0000
+Message-ID: <426772.patch.7f14c225fe39@nixpkgs.nixlore.dev>
 In-Reply-To: <426772@nixpkgs.nixlore.dev>
 References: <426772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426772/commits/a0c6cf26f640df2ac52ccd90aa52311cd6cab60b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426772/commits/7f14c225fe39b6f9934463e8528c566857f40d43
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hack was removed recently. The comment doesn't describe anything
-useful now.
 ---
- pkgs/top-level/all-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/li/libseccomp/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0ee13494bd4d..28fb9279daa7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8122,8 +8122,6 @@ with pkgs;
-   libc =
-     let
-       inherit (stdenv.hostPlatform) libc;
--      # libc is hackily often used from the previous stage. This `or`
--      # hack fixes the hack, *sigh*.
-     in
-     if libc == null then
-       null
+diff --git a/pkgs/by-name/li/libseccomp/package.nix b/pkgs/by-name/li/libseccomp/package.nix
+index f3721858b2da..de0d9cea2000 100644
+--- a/pkgs/by-name/li/libseccomp/package.nix
++++ b/pkgs/by-name/li/libseccomp/package.nix
+@@ -38,11 +38,15 @@ stdenv.mkDerivation rec {
+     patchShebangs .
+   '';
+ 
++  env = lib.optionalAttrs (stdenv.hostPlatform.libc == "mlibc") {
++    NIX_CFLAGS_COMPILE = "-D_GNU_SOURCE";
++  };
++
+   nativeCheckInputs = [
+     util-linuxMinimal
+     which
+   ];
+-  doCheck = !(stdenv.targetPlatform.useLLVM or false);
++  doCheck = !(stdenv.targetPlatform.useLLVM or false) && stdenv.hostPlatform.libc != "mlibc";
+ 
+   # Hack to ensure that patchelf --shrink-rpath get rids of a $TMPDIR reference.
+   preFixup = "rm -rfv src";
