@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_18: 18beta1 -> 18beta2
-Date: Sat, 19 Jul 2025 11:45:15 +0000
-Message-ID: <426118.c3092306109@nixpkgs.nixlore.dev>
-In-Reply-To: <426118@nixpkgs.nixlore.dev>
-References: <426118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 2.5.3 -> 2.6.2
+Date: Sat, 19 Jul 2025 12:12:18 +0000
+Message-ID: <426186.c3092318928@nixpkgs.nixlore.dev>
+In-Reply-To: <426186@nixpkgs.nixlore.dev>
+References: <426186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426118#issuecomment-3092306109
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426186#issuecomment-3092318928
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone following this thread: https://www.postgresql.org/message-id/18991-34c8f8afcd92c38b%40postgresql.org
+Just noticed, build fails if you have this override:
+
+```nix
+netdata.override {
+   withCups = true;
+   withSystemdJournal = false;
+};
+```
