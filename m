@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "M0ustach3" <M0ustach3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.github.vscode-pull-request-github: 0.112.0 -> 0.114.2
-Date: Sat, 19 Jul 2025 17:10:26 +0000
-Message-ID: <426711.patch.875b4eba724b@nixpkgs.nixlore.dev>
-In-Reply-To: <426711@nixpkgs.nixlore.dev>
-References: <426711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.162.0 -> 3.185.0
+Date: Sat, 19 Jul 2025 17:10:47 +0000
+Message-ID: <426707.c3092461004@nixpkgs.nixlore.dev>
+In-Reply-To: <426707@nixpkgs.nixlore.dev>
+References: <426707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426711/commits/875b4eba724b095a5b76c356d5ca2a9913c8879c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426707#issuecomment-3092461004
+X-GitHub-Login: M0ustach3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 37d213f6d611..dbf4659bae6f 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2123,8 +2123,8 @@ let
-         mktplcRef = {
-           publisher = "github";
-           name = "vscode-pull-request-github";
--          version = "0.112.0";
--          hash = "sha256-L1xXgjhYmBEO+M7wZ7vkM5ktOflB9xrouAcWx9KKKT4=";
-+          version = "0.114.2";
-+          hash = "sha256-TLsvewvmqwKEBPsuzrlMhlsjdi3jbA7E1xz9B8aU1LA=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426707 --package pulumi`
+Commit: `0c99ebdff1378eb94362ceb0b04853de23f40abd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pulumi
