@@ -1,109 +1,34 @@
-From: "silmaril" <github@silmaril.de>
+From: "silmaril42" <31900904+silmaril42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] jalbum: init at 37.7
-Date: Sat, 19 Jul 2025 18:15:55 +0000
-Message-ID: <426724.patch.8078e4b9e81e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] update hash for JAlbum 37.7.3
+Date: Sat, 19 Jul 2025 18:15:56 +0000
+Message-ID: <426724.patch.e7340c96936f@nixpkgs.nixlore.dev>
 In-Reply-To: <426724@nixpkgs.nixlore.dev>
 References: <426724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426724/commits/8078e4b9e81e86bbd39d0a01ce6b88b05521e798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426724/commits/e7340c96936fe47ae15d6ffc8cb303984602994c
 X-GitHub-Login: silmaril42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This might be a problem: Under the same download URL for version 37.7 new versions with a change in the third digit are provided. I can see no way to determine this version number while downloading.
+
+Co-authored-by: thtrf <82712122+thtrf@users.noreply.github.com>
 ---
- pkgs/by-name/ja/jalbum/package.nix | 84 ++++++++++++++++++++++++++++++
- 1 file changed, 84 insertions(+)
- create mode 100644 pkgs/by-name/ja/jalbum/package.nix
+ pkgs/by-name/ja/jalbum/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ja/jalbum/package.nix b/pkgs/by-name/ja/jalbum/package.nix
-new file mode 100644
-index 000000000000..47bb77794a71
---- /dev/null
+index 47bb77794a71..ff8df972774c 100644
+--- a/pkgs/by-name/ja/jalbum/package.nix
 +++ b/pkgs/by-name/ja/jalbum/package.nix
-@@ -0,0 +1,84 @@
-+{
-+  lib,
-+  fetchzip,
-+  makeWrapper,
-+  openjdk23,
-+  stdenv,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  writeShellApplication,
-+  common-updater-scripts,
-+  curl,
-+  gnused,
-+}:
-+let
-+  openjdk = openjdk23.override { enableJavaFX = true; };
-+in
-+stdenv.mkDerivation rec {
-+  pname = "jalbum";
-+  version = "37.7";
-+
-+  src = fetchzip {
-+    url = "https://download.jalbum.net/download/${version}/jAlbum.zip";
-+    sha256 = "QGy8agZ88Q0npcodnP6S/BF4lQEGbUMlQa8v7T2kNWU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    makeWrapper
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "jalbum";
-+      exec = "jalbum";
-+      icon = "jalbum";
-+      comment = meta.description;
-+      genericName = "jalbum";
-+      desktopName = "JAlbum";
-+      categories = [ "Graphics" ];
-+    })
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share/jalbum
-+    cp -r ./* $out/share/jalbum
-+
-+    mkdir -p $out/share/icons/hicolor/48x48/apps
-+    ln -s $out/share/jalbum/icons/JalbumApp48.png \
-+      $out/share/icons/hicolor/48x48/apps/jalbum.png
-+
-+    makeWrapper ${openjdk}/bin/java $out/bin/jalbum \
-+      --add-flags "-Xmx8000m \
-+      --add-exports=java.desktop/sun.awt.shell=ALL-UNNAMED \
-+      -XX:+UseParallelGC \
-+      -DmaxSubsampling=2 \
-+      -DuseDesktop=true \
-+      -jar $out/share/jalbum/JAlbum.jar"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Free Photo Gallery Software for Any Website";
-+    homepage = "https://jalbum.net";
-+    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ silmaril ];
-+  };
-+
-+  passthru.updateScript = lib.getExe (writeShellApplication {
-+    name = "update-jalbum";
-+    runtimeInputs = [
-+      curl
-+      common-updater-scripts
-+      gnused
-+    ];
-+    text = ''
-+      LATEST_VERSION=$(curl -Lsf https://jalbum.net/en/downloadmirror | sed -n 's!^.*<h1>Download jAlbum \(.*\)</h1>!\1!p')
-+      update-source-version jalbum "$LATEST_VERSION"
-+    '';
-+  });
-+}
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchzip {
+     url = "https://download.jalbum.net/download/${version}/jAlbum.zip";
+-    sha256 = "QGy8agZ88Q0npcodnP6S/BF4lQEGbUMlQa8v7T2kNWU=";
++    hash = "sha256-kQTBd7WkR6cgUl4Gke9ZcHBtizNS4uYCFaqexpRjLZE=";
+   };
+ 
+   nativeBuildInputs = [
