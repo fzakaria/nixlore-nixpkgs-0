@@ -1,41 +1,41 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {ocamlformat_0_26_2,elixir_1_{14_15_16}}: fix build
-Date: Sat, 19 Jul 2025 11:18:24 +0000
-Message-ID: <426643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlformat_0_26_2: build with OCaml 5.2
+Date: Sat, 19 Jul 2025 11:18:25 +0000
+Message-ID: <426643.patch.46a4c640f05e@nixpkgs.nixlore.dev>
+In-Reply-To: <426643@nixpkgs.nixlore.dev>
+References: <426643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426643/commits/46a4c640f05eb5f26e7951e11e5e7d9d425dfde1
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These attributes are extracted from bigger package sets, of which the major component's version has advanced beyond the one supported for this attribute. Extracting them from the correctly versioned package set fixes these top-level attributes.
+Fixes eval, which previously failed with:
 
-Part of https://github.com/NixOS/nixpkgs/pull/426629, ultimately targeting https://github.com/NixOS/nixpkgs/issues/397184.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+```
+ocamlformat 0.26.2 is not available for OCaml 5.3.0
+```
 ---
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426643
-base-commit: cc39562d61c237e2b4421275074194e1fb5f75c5
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ada05947688f..dae4bb1f1067 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5894,9 +5894,12 @@ with pkgs;
+     ocamlformat_0_26_1
+     ;
+ 
++  inherit (ocaml-ng.ocamlPackages_5_2)
++    ocamlformat_0_26_2
++    ;
++
+   inherit (ocamlPackages)
+     ocamlformat # latest version
+-    ocamlformat_0_26_2
+     ocamlformat_0_27_0
+     ;
+ 
