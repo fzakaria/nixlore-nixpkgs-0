@@ -1,43 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopls: 0.19.1 -> 0.20.0-pre.1
-Date: Sat, 19 Jul 2025 00:35:19 +0000
-Message-ID: <426533.patch.38472207bad8@nixpkgs.nixlore.dev>
-In-Reply-To: <426533@nixpkgs.nixlore.dev>
-References: <426533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nominal: 1.65.0 -> 1.66.0
+Date: Sat, 19 Jul 2025 00:36:11 +0000
+Message-ID: <426234.c3091311705@nixpkgs.nixlore.dev>
+In-Reply-To: <426234@nixpkgs.nixlore.dev>
+References: <426234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426533/commits/38472207bad887b9d5183c9a65e69251e092d99d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426234#issuecomment-3091311705
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gopls/package.nix b/pkgs/by-name/go/gopls/package.nix
-index bf31ed9b5e94..3fa97c5de94d 100644
---- a/pkgs/by-name/go/gopls/package.nix
-+++ b/pkgs/by-name/go/gopls/package.nix
-@@ -11,17 +11,17 @@
- 
- buildGoLatestModule (finalAttrs: {
-   pname = "gopls";
--  version = "0.19.1";
-+  version = "0.20.0-pre.1";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "tools";
-     tag = "gopls/v${finalAttrs.version}";
--    hash = "sha256-QJnLJNgFtc/MmJ5WWooKcavnPPTYuM4XhUHcbwlvMLY=";
-+    hash = "sha256-3ZXJOSDdOf7mJxcBsu6uEvif/m3F2h+S+xukXdDNPVc=";
-   };
- 
-   modRoot = "gopls";
--  vendorHash = "sha256-P5wUGXmVvaRUpzmv/SPX8OpCXOCOg6nBI544puNOWCE=";
-+  vendorHash = "sha256-gi+IK2GIUWGsqzCo+kAcqWkEJgR3uMKmNG+TLJU+Zts=";
- 
-   # https://github.com/golang/tools/blob/9ed98faa/gopls/main.go#L27-L30
-   ldflags = [ "-X main.version=v${finalAttrs.version}" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 426234 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16382870273
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nominal
+- python312Packages.nominal.dist
+- python313Packages.nominal
+- python313Packages.nominal.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nominal
+- python312Packages.nominal.dist
+- python313Packages.nominal
+- python313Packages.nominal.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nominal
+- python312Packages.nominal.dist
+- python313Packages.nominal
+- python313Packages.nominal.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nominal
+- python312Packages.nominal.dist
+- python313Packages.nominal
+- python313Packages.nominal.dist
