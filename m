@@ -1,27 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: remove outdated conditional logic
-Date: Sat, 19 Jul 2025 22:19:40 +0000
-Message-ID: <426524.rc2217485281@nixpkgs.nixlore.dev>
-In-Reply-To: <426524.rc2217038865@nixpkgs.nixlore.dev>
-References: <426524@nixpkgs.nixlore.dev> <426524.rc2217038865@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tests.fetchgit.dumb-http-signed-tag
+Date: Sat, 19 Jul 2025 22:20:20 +0000
+Message-ID: <426056.c3092602522@nixpkgs.nixlore.dev>
+In-Reply-To: <426056@nixpkgs.nixlore.dev>
+References: <426056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426524#discussion_r2217485281
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426056#issuecomment-3092602522
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -812,18 +807,10 @@ let
-> [...]
-> -        else
-> -          {
-> -            use_qt = false;
-> -          }
-> -      )
-> +      // {
-> +        use_qt5 = false;
-> +        use_qt6 = false;
-
-Merge it with the previous one.
+I think making an issue at [NixOS/org](https://github.com/NixOS/org) is the next step to do that. That's where the org owners can create and delegate commit rights to a new repository.
