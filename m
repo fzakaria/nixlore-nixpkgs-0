@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg-gvm: 22.6.9 -> 22.6.10
-Date: Sat, 19 Jul 2025 06:15:31 +0000
-Message-ID: <426587.patch.f1bc9b03bf60@nixpkgs.nixlore.dev>
-In-Reply-To: <426587@nixpkgs.nixlore.dev>
-References: <426587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] prometheus: disable failing test on aarch64
+Date: Sat, 19 Jul 2025 06:23:55 +0000
+Message-ID: <426588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426587/commits/f1bc9b03bf604ed55dfeb869b0aceb48c996f555
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426588
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg-gvm.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #426484.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg-gvm.nix b/pkgs/servers/sql/postgresql/ext/pg-gvm.nix
-index e08982715966..a6a16d8e43e0 100644
---- a/pkgs/servers/sql/postgresql/ext/pg-gvm.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg-gvm.nix
-@@ -14,13 +14,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pg-gvm";
--  version = "22.6.9";
-+  version = "22.6.10";
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "pg-gvm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-T1U7t6ORHtmWeg77PR4gUH4nn3ywVC3MnvqoEIpJ4aw=";
-+    hash = "sha256-NyArAvGkKaMKUuZs76+bmQwUBu3AXCXNCYZ9UB1V7rA=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426588
+base-commit: 4e7849a5dbd1b1becd5be9a4b8a4ee9d38a10186
