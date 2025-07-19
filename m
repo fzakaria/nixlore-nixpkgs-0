@@ -1,42 +1,32 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/21] nixos/systemd: remove obsolete DefaultCPUAccounting option
-Date: Sat, 19 Jul 2025 15:34:01 +0000
-Message-ID: <426692.patch.231c14276631@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/21] nixos/netdata: remove cgroup accounting enable
+Date: Sat, 19 Jul 2025 15:34:02 +0000
+Message-ID: <426692.patch.84cbe9dce4ba@nixpkgs.nixlore.dev>
 In-Reply-To: <426692@nixpkgs.nixlore.dev>
 References: <426692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426692/commits/231c14276631a2f9530c9af93f27616abd3bfb69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426692/commits/84cbe9dce4bab8d3172fef22c496cfd9d6aa5815
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option is made uncondiotional in systemd 258 [1].
-Earlier, it defaulted to true on kernels newer than 4.15,
-which applies to all supported nixos kernels.
-This means removing the option does not change behavior.
-
-[1] https://github.com/systemd/systemd/commit/29da53dde32a0097134f6c3ba5fb5220dd6e5423
+cgroup accounting is enabled by default, and the option is scheduled for removal.
 ---
- nixos/modules/system/boot/systemd.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ nixos/modules/services/monitoring/netdata.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index c1eb904134cf..c158f1bab429 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -425,13 +425,6 @@ in
-       type = lib.types.submodule {
-         freeformType = types.attrsOf unitOption;
-         options = {
--          DefaultCPUAccounting = mkOption {
--            type = types.bool;
--            default = cfg.enableCgroupAccounting;
--            defaultText = lib.literalExpression "config.systemd.enableCgroupAccounting";
--            description = "Turn on CPU usage accounting";
--          };
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+index b7c8f4b42ba9..24abc3d9ac12 100644
+--- a/nixos/modules/services/monitoring/netdata.nix
++++ b/nixos/modules/services/monitoring/netdata.nix
+@@ -412,8 +412,6 @@ in
+       });
+     };
+ 
+-    systemd.enableCgroupAccounting = true;
 -
-           DefaultIOAccounting = mkOption {
-             type = types.bool;
-             default = cfg.enableCgroupAccounting;
+     security.wrappers = {
+       "apps.plugin" = {
+         source = "${cfg.package}/libexec/netdata/plugins.d/apps.plugin.org";
