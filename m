@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qq: 6.9.75-2025.6.26 -> 6.9.75-2025-07-10 (darwin); qq: 3.2.18-2025.6.26 -> 3.2.18-2025-07-10 (linux)
-Date: Sat, 19 Jul 2025 07:18:07 +0000
-Message-ID: <426250.c3091977103@nixpkgs.nixlore.dev>
-In-Reply-To: <426250@nixpkgs.nixlore.dev>
-References: <426250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/top-level/stage.nix: fix allowVariants with variants set
+Date: Sat, 19 Jul 2025 07:18:36 +0000
+Message-ID: <426490.r3035214686@nixpkgs.nixlore.dev>
+In-Reply-To: <426490@nixpkgs.nixlore.dev>
+References: <426490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426250#issuecomment-3091977103
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426490#pullrequestreview-3035214686
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5689
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
