@@ -1,45 +1,199 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] various: avoid throwing for invalid platforms combinations in CI
-Date: Sat, 19 Jul 2025 11:26:56 +0000
-Message-ID: <426645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] beamPackages.elixir: avoid throwing for incompatibility in CI
+Date: Sat, 19 Jul 2025 11:26:57 +0000
+Message-ID: <426645.patch.093e7390f139@nixpkgs.nixlore.dev>
+In-Reply-To: <426645@nixpkgs.nixlore.dev>
+References: <426645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426645/commits/093e7390f1399c01f82645c1cd4320b22cb52228
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some attributes are not available on all platforms. In most cases, these are just marked via `meta.platforms` and then become "unsupported on this system". In these cases, explicit asserts/throws were added, though.
-
-When they throw, they are similar to aliases - but when they don't, they should be available regularly, ofc. By returning null, these will be ignored by CI if unsupported, without the currently hacky solution of ignoring *all asserts/throws*.
-
-There are probably a lot more cases for non-x86_64-linux systems - this PR only fixes these for that platform. I'm open for discussion about whether any common helper functions could be extracted for this pattern, but wasn't sure how. `lib` doesn't have `config.allowAliases` access, so we wouldn't really save much. Maybe in `pkgs-lib`? Not sure.
-
-Part of https://github.com/NixOS/nixpkgs/pull/426629, ultimately targeting https://github.com/NixOS/nixpkgs/issues/397184.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+These asserts should only trigger when a user tries to use that
+combination. In CI, they should just not create an attrpath to evaluate.
 ---
+ .../interpreters/elixir/generic-builder.nix   | 155 +++++++++---------
+ 1 file changed, 80 insertions(+), 75 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426645
-base-commit: fba6f87e2635373ac77608841d9a239ea35a410d
+diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
+index f8aff7f01c19..aab69c1db2dc 100644
+--- a/pkgs/development/interpreters/elixir/generic-builder.nix
++++ b/pkgs/development/interpreters/elixir/generic-builder.nix
+@@ -1,4 +1,5 @@
+ {
++  config,
+   lib,
+   stdenv,
+   fetchFromGitHub,
+@@ -57,6 +58,8 @@ let
+       true
+     else
+       versionOlder (versions.major (getVersion erlang)) maxShiftMajor;
++  minAssert = versionAtLeast (getVersion erlang) minimumOTPVersion;
++  bothAssert = minAssert && maxAssert;
+ 
+   elixirShebang =
+     if stdenv.hostPlatform.isDarwin then
+@@ -70,82 +73,84 @@ let
+ 
+   erlc_opts = [ "deterministic" ] ++ optionals debugInfo [ "debug_info" ];
+ in
+-assert assertMsg (versionAtLeast (getVersion erlang) minimumOTPVersion) compatibilityMsg;
+-assert assertMsg maxAssert compatibilityMsg;
+-
+-stdenv.mkDerivation {
+-  pname = "${baseName}";
+-
+-  inherit src version debugInfo;
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ erlang ];
+-
+-  env = {
+-    LANG = "C.UTF-8";
+-    LC_TYPE = "C.UTF-8";
+-    DESTDIR = placeholder "out";
+-    PREFIX = "/";
+-    ERL_COMPILER_OPTIONS = "[${concatStringsSep "," erlc_opts}]";
+-  };
+-
+-  preBuild = ''
+-    patchShebangs ${escriptPath} || true
+-  '';
+-
+-  # copy stdlib source files for LSP access
+-  postInstall = ''
+-    for d in lib/*; do
+-      cp -R "$d/lib" "$out/lib/elixir/$d"
+-    done
+-  '';
++if !config.allowAliases && !bothAssert then
++  # Don't throw without aliases to not break CI.
++  null
++else
++  assert assertMsg bothAssert compatibilityMsg;
++  stdenv.mkDerivation {
++    pname = "${baseName}";
++
++    inherit src version debugInfo;
++
++    nativeBuildInputs = [ makeWrapper ];
++    buildInputs = [ erlang ];
++
++    env = {
++      LANG = "C.UTF-8";
++      LC_TYPE = "C.UTF-8";
++      DESTDIR = placeholder "out";
++      PREFIX = "/";
++      ERL_COMPILER_OPTIONS = "[${concatStringsSep "," erlc_opts}]";
++    };
++
++    preBuild = ''
++      patchShebangs ${escriptPath} || true
++    '';
+ 
+-  postFixup = ''
+-    # Elixir binaries are shell scripts which run erl. Add some stuff
+-    # to PATH so the scripts can run without problems.
+-
+-    for f in $out/bin/*; do
+-      b=$(basename $f)
+-      if [ "$b" = mix ]; then continue; fi
+-      wrapProgram $f \
+-        --prefix PATH ":" "${
+-          lib.makeBinPath [
+-            erlang
+-            coreutils
+-            curl
+-            bash
+-          ]
+-        }"
+-    done
+-
+-    substituteInPlace $out/bin/mix \
+-      --replace "/usr/bin/env elixir" "${elixirShebang}"
+-  '';
++    # copy stdlib source files for LSP access
++    postInstall = ''
++      for d in lib/*; do
++        cp -R "$d/lib" "$out/lib/elixir/$d"
++      done
++    '';
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "v(${lib.versions.major version}\\.${lib.versions.minor version}\\.[0-9\\-rc.]+)"
+-      "--override-filename"
+-      "pkgs/development/interpreters/elixir/${lib.versions.major version}.${lib.versions.minor version}.nix"
+-    ];
+-  };
+-
+-  pos = builtins.unsafeGetAttrPos "sha256" args;
+-  meta = with lib; {
+-    homepage = "https://elixir-lang.org/";
+-    description = "Functional, meta-programming aware language built on top of the Erlang VM";
+-
+-    longDescription = ''
+-      Elixir is a functional, meta-programming aware language built on
+-      top of the Erlang VM. It is a dynamic language with flexible
+-      syntax and macro support that leverages Erlang's abilities to
+-      build concurrent, distributed and fault-tolerant applications
+-      with hot code upgrades.
++    postFixup = ''
++      # Elixir binaries are shell scripts which run erl. Add some stuff
++      # to PATH so the scripts can run without problems.
++
++      for f in $out/bin/*; do
++        b=$(basename $f)
++        if [ "$b" = mix ]; then continue; fi
++        wrapProgram $f \
++          --prefix PATH ":" "${
++            lib.makeBinPath [
++              erlang
++              coreutils
++              curl
++              bash
++            ]
++          }"
++      done
++
++      substituteInPlace $out/bin/mix \
++        --replace "/usr/bin/env elixir" "${elixirShebang}"
+     '';
+ 
+-    license = licenses.asl20;
+-    platforms = platforms.unix;
+-    teams = [ teams.beam ];
+-  };
+-}
++    passthru.updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "v(${lib.versions.major version}\\.${lib.versions.minor version}\\.[0-9\\-rc.]+)"
++        "--override-filename"
++        "pkgs/development/interpreters/elixir/${lib.versions.major version}.${lib.versions.minor version}.nix"
++      ];
++    };
++
++    pos = builtins.unsafeGetAttrPos "sha256" args;
++    meta = with lib; {
++      homepage = "https://elixir-lang.org/";
++      description = "Functional, meta-programming aware language built on top of the Erlang VM";
++
++      longDescription = ''
++        Elixir is a functional, meta-programming aware language built on
++        top of the Erlang VM. It is a dynamic language with flexible
++        syntax and macro support that leverages Erlang's abilities to
++        build concurrent, distributed and fault-tolerant applications
++        with hot code upgrades.
++      '';
++
++      license = licenses.asl20;
++      platforms = platforms.unix;
++      teams = [ teams.beam ];
++    };
++  }
