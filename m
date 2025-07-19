@@ -1,72 +1,40 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.pyw215: init at 0.8.0
-Date: Sat, 19 Jul 2025 03:25:05 +0000
-Message-ID: <426561.patch.08c5b11d444d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component packages
+Date: Sat, 19 Jul 2025 03:25:06 +0000
+Message-ID: <426561.patch.04f9dec8cbd1@nixpkgs.nixlore.dev>
 In-Reply-To: <426561@nixpkgs.nixlore.dev>
 References: <426561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426561/commits/08c5b11d444d8b144edd440d272138e72157f4f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426561/commits/04f9dec8cbd1f0450ce3759c03e4a4ea3146b146
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyw215/default.nix         | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyw215/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyw215/default.nix b/pkgs/development/python-modules/pyw215/default.nix
-new file mode 100644
-index 000000000000..44c3bfbe873f
---- /dev/null
-+++ b/pkgs/development/python-modules/pyw215/default.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  pythonOlder,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyw215";
-+  version = "0.8.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-AQRGXpuduHRMozEZQMNLX5f5GtJa3T/5rHIGqGvWUP4=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pyW215" ];
-+
-+  meta = {
-+    description = "Python library for interfacing with D-Link W215 Smart Plugs";
-+    homepage = "https://github.com/linuxchristian/pyW215";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d231cd21957d..96cffb81e2ad 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14995,6 +14995,8 @@ self: super: with self; {
- 
-   pyvows = callPackage ../development/python-modules/pyvows { };
- 
-+  pyw215 = callPackage ../development/python-modules/pyw215 { };
-+
-   pywal = callPackage ../development/python-modules/pywal { };
- 
-   pywatchman = callPackage ../development/python-modules/pywatchman { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index b3fe8ceb38c1..34f5eb942d17 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -1221,7 +1221,8 @@
+       ];
+     "dlink" =
+       ps: with ps; [
+-      ]; # missing inputs: pyW215
++        pyw215
++      ];
+     "dlna_dmr" =
+       ps: with ps; [
+         async-upnp-client
+@@ -6962,6 +6963,7 @@
+     "discovergy"
+     "dlib_face_detect"
+     "dlib_face_identify"
++    "dlink"
+     "dlna_dmr"
+     "dlna_dms"
+     "dnsip"
