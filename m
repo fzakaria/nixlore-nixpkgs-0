@@ -1,79 +1,112 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] dotnetCorePackages.sdk_9_0-bin: 9.0.302 -> 9.0.303
-Date: Sat, 19 Jul 2025 23:49:48 +0000
-Message-ID: <426786.patch.c6b47b3748ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] dotnetCorePackages.dotnet_{8..10}.vmr: expose fetch derivation in passthru.fetch-drv
+Date: Sat, 19 Jul 2025 23:49:49 +0000
+Message-ID: <426786.patch.a251ec0679cc@nixpkgs.nixlore.dev>
 In-Reply-To: <426786@nixpkgs.nixlore.dev>
 References: <426786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426786/commits/c6b47b3748ce89c5a77e3a40f8334b8ff0e4bb3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426786/commits/a251ec0679cca00116609c8088b1495ba0fdd240
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/dotnet/versions/9.0.nix         | 34 +++++++++----------
- 1 file changed, 17 insertions(+), 17 deletions(-)
+ pkgs/development/compilers/dotnet/stage0.nix | 54 +++++++++++---------
+ pkgs/development/compilers/dotnet/stage1.nix |  2 +-
+ 2 files changed, 30 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/compilers/dotnet/versions/9.0.nix b/pkgs/development/compilers/dotnet/versions/9.0.nix
-index 9d1f25650577..b410bbd84b46 100644
---- a/pkgs/development/compilers/dotnet/versions/9.0.nix
-+++ b/pkgs/development/compilers/dotnet/versions/9.0.nix
-@@ -482,39 +482,39 @@ rec {
-   };
+diff --git a/pkgs/development/compilers/dotnet/stage0.nix b/pkgs/development/compilers/dotnet/stage0.nix
+index 443454b517bc..701475f82f09 100644
+--- a/pkgs/development/compilers/dotnet/stage0.nix
++++ b/pkgs/development/compilers/dotnet/stage0.nix
+@@ -90,8 +90,9 @@ let
+             xargs -0 patchelf --add-needed libssl.so --add-rpath "${lib.makeLibraryPath [ openssl ]}"
+         '';
  
-   sdk_9_0_3xx = buildNetSdk {
--    version = "9.0.302";
-+    version = "9.0.303";
-     srcs = {
-       linux-arm = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.302/dotnet-sdk-9.0.302-linux-arm.tar.gz";
--        hash = "sha512-iAUAF2q8Jjuf5Nn9Wz93uXU3C8x2rxRTtbd22DUymlqfPgKQPO0+40Ga5vfg6Zy5ZLWFu0MNp11mI9wpZcRggQ==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.303/dotnet-sdk-9.0.303-linux-arm.tar.gz";
-+        hash = "sha512-bSXP+PZ+aK+YODUi+2IoW44Pg1qodLkdYdW8NbkEy08b1mut9U2y4RvS9y+32VQbkA4kOFimljfhcuFUfVzWaw==";
-       };
-       linux-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.302/dotnet-sdk-9.0.302-linux-arm64.tar.gz";
--        hash = "sha512-3e1DfINrIBIZ74yxmT5Qw+lqnQnNJUH/4sCBBTDnN9+0StuN12bKovAt7w0LwqycVjoYnxyxympk2fcSUalBQQ==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.303/dotnet-sdk-9.0.303-linux-arm64.tar.gz";
-+        hash = "sha512-glczgoLlrZ7IUw5rG3Cl4jXZxKubm+bQVI9hzbClXnFanXZrVSA+4BA24grpvU50q6v6GnyU1F6JsvMU6Q6Zmw==";
-       };
-       linux-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.302/dotnet-sdk-9.0.302-linux-x64.tar.gz";
--        hash = "sha512-/kapbnlDiLNFEF5HiW5OkQmf/ZB6cSf/LK33ats6e+C0PwzY0sN2rkVSg9CPR1H37xGJD9JpcwTvEURHriCciA==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.303/dotnet-sdk-9.0.303-linux-x64.tar.gz";
-+        hash = "sha512-4RUYwYSrT4C11kEey8o+B+JEoZDpSeUe9z02xSFCDwYQeYeUetqSRhikS5FCyqCXvQNlnZcySfRjql5YQX6/3A==";
-       };
-       linux-musl-arm = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.302/dotnet-sdk-9.0.302-linux-musl-arm.tar.gz";
--        hash = "sha512-9CCSrnlxmzrBNun2NLuBJR11tzVR4NhmHovotd7LI2M/CHf/Hh/GCxZQlIPiC0naycekzGCThI0enaD3xqk8Nw==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.303/dotnet-sdk-9.0.303-linux-musl-arm.tar.gz";
-+        hash = "sha512-Gn3x2Y+NaGNpvhaJPAK39eF7ZHhcS7PVVy8jBH2cfCUrp8GmcSAT/+J0459gcHobDi6gDwdpGXbSecgJkji9vw==";
-       };
-       linux-musl-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.302/dotnet-sdk-9.0.302-linux-musl-arm64.tar.gz";
--        hash = "sha512-yEsbQZqvLXeLCA4Bnwk3iX3Ipk0GEqPCIDrNy7H/WYhHqHo+w8aI89A6zLIYB1KzybEAQ6YEeDRxUbqzZV3tHw==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.303/dotnet-sdk-9.0.303-linux-musl-arm64.tar.gz";
-+        hash = "sha512-P0uR41oG2VxzfABnPf8pZYTXsz7pEc4zRBNiSMZfhBWBvjkif9Q6AOPANt3zpVPPAfM7Lpc64q9XibxuUEVY8Q==";
-       };
-       linux-musl-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.302/dotnet-sdk-9.0.302-linux-musl-x64.tar.gz";
--        hash = "sha512-AaATj8XmsF9r939RsiXLtzYGVS8SH3yUfkqcXbRXddQDHXmkrh/G5rO11jiOzSsNUD5UR7Lokv7ZU5oHKOYk3Q==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.303/dotnet-sdk-9.0.303-linux-musl-x64.tar.gz";
-+        hash = "sha512-320qBD5LMb54ykNgcnoebHEkPUDK/Pg8vEVOtJBMuDiHGtzr4hgXiFQK42seCineuiljh2F90jxKvZOvy3AMDQ==";
-       };
-       osx-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.302/dotnet-sdk-9.0.302-osx-arm64.tar.gz";
--        hash = "sha512-B+gXhllDfXgjAWk6T4Vy5DZt3Wbukyswmo1vAuohNMwVvcKg8dGSS6dW3ORUPXToGI2cUt4KF9Y5qcOTtPTxlA==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.303/dotnet-sdk-9.0.303-osx-arm64.tar.gz";
-+        hash = "sha512-QQmZkH1gksUhVa/FnDvKwUmBGFHbcxj2/iFeN7N3rBsxbLtZW7IctSZ5HzltpM1Dnkstt21FqCW1fML0cpouLg==";
-       };
-       osx-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.302/dotnet-sdk-9.0.302-osx-x64.tar.gz";
--        hash = "sha512-EKhj7wgCBRBiWVhHHM5Ni0cN7TjF/JvMcilcYGa8ClqtmtIsW0ta0BXo1dw9syjftoLpB2YwDNlQLBcbXZMCRw==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.303/dotnet-sdk-9.0.303-osx-x64.tar.gz";
-+        hash = "sha512-Awl5B4eA87sII2M/DdoyT71Rm84VP95tQbZvLsU/szgyilAc2eOgQl5eczxDCisZffT99uThQWbyS6sLXDfQsA==";
-       };
-     };
-     inherit commonPackages hostPackages targetPackages;
+-        passthru = old.passthru or { } // {
+-          fetch-deps =
++        passthru =
++          old.passthru or { }
++          // (
+             let
+               inherit (vmr) targetRid updateScript;
+               otherRids = lib.remove targetRid (
+@@ -138,37 +139,40 @@ let
+ 
+               drv = builtins.unsafeDiscardOutputDependency pkg.drvPath;
+             in
+-            writeShellScript "fetch-dotnet-sdk-deps" ''
+-              ${nix}/bin/nix-shell --pure --run 'source /dev/stdin' "${drv}" << 'EOF'
+-              set -e
++            {
++              fetch-drv = drv;
++              fetch-deps = writeShellScript "fetch-dotnet-sdk-deps" ''
++                ${nix}/bin/nix-shell --pure --run 'source /dev/stdin' "${drv}" << 'EOF'
++                set -e
+ 
+-              tmp=$(mktemp -d)
+-              trap 'rm -fr "$tmp"' EXIT
++                tmp=$(mktemp -d)
++                trap 'rm -fr "$tmp"' EXIT
+ 
+-              HOME=$tmp/.home
+-              cd "$tmp"
++                HOME=$tmp/.home
++                cd "$tmp"
+ 
+-              phases="''${prePhases[*]:-} unpackPhase patchPhase ''${preConfigurePhases[*]:-} \
+-                configurePhase ''${preBuildPhases[*]:-} buildPhase checkPhase" \
+-                genericBuild
++                phases="''${prePhases[*]:-} unpackPhase patchPhase ''${preConfigurePhases[*]:-} \
++                  configurePhase ''${preBuildPhases[*]:-} buildPhase checkPhase" \
++                  genericBuild
+ 
+-              # intentionally after calling stdenv
+-              set -Eeuo pipefail
+-              shopt -s nullglob
++                # intentionally after calling stdenv
++                set -Eeuo pipefail
++                shopt -s nullglob
+ 
+-              depsFiles=(./src/*/deps.json)
++                depsFiles=(./src/*/deps.json)
+ 
+-              combined=$(nix-build ${toString ./combine-deps.nix} \
+-                --arg list "[ ''${depsFiles[*]} ]" \
+-                --argstr baseRid ${targetRid} \
+-                --arg otherRids '${lib.generators.toPretty { multiline = false; } otherRids}')
++                combined=$(nix-build ${toString ./combine-deps.nix} \
++                  --arg list "[ ''${depsFiles[*]} ]" \
++                  --argstr baseRid ${targetRid} \
++                  --arg otherRids '${lib.generators.toPretty { multiline = false; } otherRids}')
+ 
+-              jq . "$combined" > deps.json
++                jq . "$combined" > deps.json
+ 
+-              mv deps.json "${toString prebuiltPackages.sourceFile}"
+-              EOF
+-            '';
+-        };
++                mv deps.json "${toString prebuiltPackages.sourceFile}"
++                EOF
++              '';
++            }
++          );
+       });
+ in
+ mkPackages { inherit baseName vmr; }
+diff --git a/pkgs/development/compilers/dotnet/stage1.nix b/pkgs/development/compilers/dotnet/stage1.nix
+index 6954fc6ca8c1..056159ff4c4e 100644
+--- a/pkgs/development/compilers/dotnet/stage1.nix
++++ b/pkgs/development/compilers/dotnet/stage1.nix
+@@ -28,7 +28,7 @@ let
+     }).overrideAttrs
+       (old: {
+         passthru = old.passthru or { } // {
+-          inherit (stage0.vmr) fetch-deps;
++          inherit (stage0.vmr) fetch-drv fetch-deps;
+         };
+       });
+ 
