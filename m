@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.optuna-dashboard: temporarily disable tests on Darwin
-Date: Sat, 19 Jul 2025 22:02:02 +0000
-Message-ID: <426193.merged.1752962522@nixpkgs.nixlore.dev>
-In-Reply-To: <426193@nixpkgs.nixlore.dev>
-References: <426193@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tests.fetchgit.dumb-http-signed-tag
+Date: Sat, 19 Jul 2025 22:10:59 +0000
+Message-ID: <426056.c3092598943@nixpkgs.nixlore.dev>
+In-Reply-To: <426056@nixpkgs.nixlore.dev>
+References: <426056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426193
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426056#issuecomment-3092598943
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0af37d3071676a38f548610ef5c786cf73a77413.
+This test is now passing again, and https://git.scottworley.com/pub/git/pinch resolves. Nonetheless it may be worth setting up this test to be dependent on a domain that's either under the NixOS project's control, or at least move onto GitHub where, if GitHub goes down, this one test failing will be a relatively minor problem.
