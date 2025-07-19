@@ -1,316 +1,57 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] androidndkPkgs: avoid throwing for incompatibility in CI
-Date: Sat, 19 Jul 2025 11:26:59 +0000
-Message-ID: <426645.patch.f115f69d4778@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gccWithoutTargetLibc: move assert to meta.badPlatforms
+Date: Sat, 19 Jul 2025 11:27:00 +0000
+Message-ID: <426645.patch.6de5573eb944@nixpkgs.nixlore.dev>
 In-Reply-To: <426645@nixpkgs.nixlore.dev>
 References: <426645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426645/commits/f115f69d4778ada8576b9a165d4a3c058daf0dc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426645/commits/6de5573eb944e5ed9af5c484d2244ba66907e3f9
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same reasoning as in the commit before.
----
- .../androidndk-pkgs/androidndk-pkgs.nix       | 239 +++++++++---------
- pkgs/development/androidndk-pkgs/default.nix  |   2 +-
- 2 files changed, 125 insertions(+), 116 deletions(-)
+An assert can't be caught by CI for generation of attrpaths during Eval.
+An error reported via meta.badPlatforms can be.
 
-diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-index 513ca78f0a97..d66ce006fdb9 100644
---- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-+++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-@@ -1,4 +1,5 @@
- {
-+  config,
-   lib,
-   stdenv,
-   makeWrapper,
-@@ -21,7 +22,7 @@ let
-   # some builds need that clarity.
-   #
-   ndkBuildInfoFun =
--    { config, ... }:
-+    fallback:
-     {
-       x86_64-apple-darwin = {
-         double = "darwin-x86_64";
-@@ -30,10 +31,10 @@ let
-         double = "linux-x86_64";
-       };
-     }
--    .${config} or (throw "Android NDK doesn't support building on ${config}, as far as we know");
-+    .${stdenv.buildPlatform.config} or fallback;
- 
-   ndkTargetInfoFun =
--    { config, ... }:
-+    fallback:
-     {
-       i686-unknown-linux-android = {
-         triple = "i686-linux-android";
-@@ -52,10 +53,14 @@ let
-         triple = "aarch64-linux-android";
-       };
-     }
--    .${config} or (throw "Android NDK doesn't support targetting ${config}, as far as we know");
-+    .${stdenv.targetPlatform.config} or fallback;
- 
--  buildInfo = ndkBuildInfoFun stdenv.buildPlatform;
--  targetInfo = ndkTargetInfoFun stdenv.targetPlatform;
-+  buildInfo = ndkBuildInfoFun (
-+    throw "Android NDK doesn't support building on ${stdenv.buildPlatform.config}, as far as we know"
-+  );
-+  targetInfo = ndkTargetInfoFun (
-+    throw "Android NDK doesn't support targetting ${stdenv.targetPlatform.config}, as far as we know"
-+  );
- 
-   androidSdkVersion =
-     if
-@@ -74,119 +79,123 @@ let
-   );
- in
- 
--lib.recurseIntoAttrs rec {
--  # Misc tools
--  binaries = stdenv.mkDerivation {
--    pname = "${targetPrefix}ndk-toolchain";
--    inherit (androidndk) version;
--    nativeBuildInputs = [
--      makeWrapper
--      autoPatchelfHook
--    ];
--    propagatedBuildInputs = [ androidndk ];
--    passthru = {
--      inherit targetPrefix;
--      isClang = true; # clang based cc, but bintools ld
--      inherit (llvmPackages.clang.cc) hardeningUnsupportedFlagsByTargetPlatform;
-+if !config.allowAliases && (ndkBuildInfoFun null == null || ndkTargetInfoFun null == null) then
-+  # Don't throw without aliases to not break CI.
-+  null
-+else
-+  lib.recurseIntoAttrs rec {
-+    # Misc tools
-+    binaries = stdenv.mkDerivation {
-+      pname = "${targetPrefix}ndk-toolchain";
-+      inherit (androidndk) version;
-+      nativeBuildInputs = [
-+        makeWrapper
-+        autoPatchelfHook
-+      ];
-+      propagatedBuildInputs = [ androidndk ];
-+      passthru = {
-+        inherit targetPrefix;
-+        isClang = true; # clang based cc, but bintools ld
-+        inherit (llvmPackages.clang.cc) hardeningUnsupportedFlagsByTargetPlatform;
-+      };
-+      dontUnpack = true;
-+      dontBuild = true;
-+      dontStrip = true;
-+      dontConfigure = true;
-+      dontPatch = true;
-+      autoPatchelfIgnoreMissingDeps = true;
-+      installPhase = ''
-+        # https://developer.android.com/ndk/guides/other_build_systems
-+        mkdir -p $out
-+        cp -r ${androidndk}/libexec/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/${buildInfo.double} $out/toolchain
-+        find $out/toolchain -type d -exec chmod 777 {} \;
-+
-+        if [ ! -d $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/${androidSdkVersion} ]; then
-+          echo "NDK does not contain libraries for SDK version ${androidSdkVersion}";
-+          exit 1
-+        fi
-+
-+        ln -vfs $out/toolchain/sysroot/usr/lib $out/lib
-+        ln -s $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/*.so $out/lib/
-+        ln -s $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/*.a $out/lib/
-+        chmod +w $out/lib/*
-+        ln -s $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/${androidSdkVersion}/*.so $out/lib/
-+        ln -s $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/${androidSdkVersion}/*.o $out/lib/
-+
-+        echo "INPUT(-lc++_static)" > $out/lib/libc++.a
-+
-+        ln -s $out/toolchain/bin $out/bin
-+        ln -s $out/toolchain/${targetInfo.triple}/bin/* $out/bin/
-+        for f in $out/bin/${targetInfo.triple}-*; do
-+          ln -s $f ''${f/${targetInfo.triple}-/${targetPrefix}}
-+        done
-+        for f in $(find $out/toolchain -type d -name ${targetInfo.triple}); do
-+          ln -s $f ''${f/${targetInfo.triple}/${targetPrefix}}
-+        done
-+
-+        rm -f $out/bin/${targetPrefix}ld
-+        ln -s $out/bin/lld $out/bin/${targetPrefix}ld
-+
-+        (cd $out/bin;
-+          for tool in llvm-*; do
-+            ln -sf $tool ${targetPrefix}$(echo $tool | sed 's/llvm-//')
-+            ln -sf $tool $(echo $tool | sed 's/llvm-//')
-+          done)
-+
-+        ln -sf $out/bin/yasm $out/bin/${targetPrefix}as
-+        ln -sf $out/bin/yasm $out/bin/as
-+
-+        patchShebangs $out/bin
-+      '';
-+      meta = {
-+        description = "The Android NDK toolchain, tuned for other platforms";
-+        license = with lib.licenses; [ unfree ];
-+        teams = [ lib.teams.android ];
-+      };
-     };
--    dontUnpack = true;
--    dontBuild = true;
--    dontStrip = true;
--    dontConfigure = true;
--    dontPatch = true;
--    autoPatchelfIgnoreMissingDeps = true;
--    installPhase = ''
--      # https://developer.android.com/ndk/guides/other_build_systems
--      mkdir -p $out
--      cp -r ${androidndk}/libexec/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/${buildInfo.double} $out/toolchain
--      find $out/toolchain -type d -exec chmod 777 {} \;
--
--      if [ ! -d $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/${androidSdkVersion} ]; then
--        echo "NDK does not contain libraries for SDK version ${androidSdkVersion}";
--        exit 1
--      fi
--
--      ln -vfs $out/toolchain/sysroot/usr/lib $out/lib
--      ln -s $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/*.so $out/lib/
--      ln -s $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/*.a $out/lib/
--      chmod +w $out/lib/*
--      ln -s $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/${androidSdkVersion}/*.so $out/lib/
--      ln -s $out/toolchain/sysroot/usr/lib/${targetInfo.triple}/${androidSdkVersion}/*.o $out/lib/
--
--      echo "INPUT(-lc++_static)" > $out/lib/libc++.a
--
--      ln -s $out/toolchain/bin $out/bin
--      ln -s $out/toolchain/${targetInfo.triple}/bin/* $out/bin/
--      for f in $out/bin/${targetInfo.triple}-*; do
--        ln -s $f ''${f/${targetInfo.triple}-/${targetPrefix}}
--      done
--      for f in $(find $out/toolchain -type d -name ${targetInfo.triple}); do
--        ln -s $f ''${f/${targetInfo.triple}/${targetPrefix}}
--      done
--
--      rm -f $out/bin/${targetPrefix}ld
--      ln -s $out/bin/lld $out/bin/${targetPrefix}ld
- 
--      (cd $out/bin;
--        for tool in llvm-*; do
--          ln -sf $tool ${targetPrefix}$(echo $tool | sed 's/llvm-//')
--          ln -sf $tool $(echo $tool | sed 's/llvm-//')
--        done)
--
--      ln -sf $out/bin/yasm $out/bin/${targetPrefix}as
--      ln -sf $out/bin/yasm $out/bin/as
--
--      patchShebangs $out/bin
--    '';
--    meta = {
--      description = "The Android NDK toolchain, tuned for other platforms";
--      license = with lib.licenses; [ unfree ];
--      teams = [ lib.teams.android ];
-+    binutils = wrapBintoolsWith {
-+      bintools = binaries;
-+      libc = targetAndroidndkPkgs.libraries;
-     };
--  };
- 
--  binutils = wrapBintoolsWith {
--    bintools = binaries;
--    libc = targetAndroidndkPkgs.libraries;
--  };
--
--  clang = wrapCCWith {
--    cc = binaries // {
--      # for packages expecting libcompiler-rt, etc. to come from here (stdenv.cc.cc.lib)
--      lib = targetAndroidndkPkgs.libraries;
-+    clang = wrapCCWith {
-+      cc = binaries // {
-+        # for packages expecting libcompiler-rt, etc. to come from here (stdenv.cc.cc.lib)
-+        lib = targetAndroidndkPkgs.libraries;
-+      };
-+      bintools = binutils;
-+      libc = targetAndroidndkPkgs.libraries;
-+      extraBuildCommands = ''
-+        echo "-D__ANDROID_API__=${stdenv.targetPlatform.androidSdkVersion}" >> $out/nix-support/cc-cflags
-+        # Android needs executables linked with -pie since version 5.0
-+        # Use -fPIC for compilation, and link with -pie if no -shared flag used in ldflags
-+        echo "-target ${targetInfo.triple} -fPIC" >> $out/nix-support/cc-cflags
-+        echo "-z,noexecstack -z,relro -z,now -z,muldefs" >> $out/nix-support/cc-ldflags
-+        echo 'expandResponseParams "$@"' >> $out/nix-support/add-flags.sh
-+        echo 'if [[ ! (" ''${params[@]} " =~ " -shared ") && ! (" ''${params[@]} " =~ " -no-pie ") ]]; then NIX_LDFLAGS_${suffixSalt}+=" -pie"; fi' >> $out/nix-support/add-flags.sh
-+        echo "-Xclang -mnoexecstack" >> $out/nix-support/cc-cxxflags
-+        if [ ${targetInfo.triple} == arm-linux-androideabi ]; then
-+          # https://android.googlesource.com/platform/external/android-cmake/+/refs/heads/cmake-master-dev/android.toolchain.cmake
-+          echo "--fix-cortex-a8" >> $out/nix-support/cc-ldflags
-+        fi
-+      '';
-     };
--    bintools = binutils;
--    libc = targetAndroidndkPkgs.libraries;
--    extraBuildCommands = ''
--      echo "-D__ANDROID_API__=${stdenv.targetPlatform.androidSdkVersion}" >> $out/nix-support/cc-cflags
--      # Android needs executables linked with -pie since version 5.0
--      # Use -fPIC for compilation, and link with -pie if no -shared flag used in ldflags
--      echo "-target ${targetInfo.triple} -fPIC" >> $out/nix-support/cc-cflags
--      echo "-z,noexecstack -z,relro -z,now -z,muldefs" >> $out/nix-support/cc-ldflags
--      echo 'expandResponseParams "$@"' >> $out/nix-support/add-flags.sh
--      echo 'if [[ ! (" ''${params[@]} " =~ " -shared ") && ! (" ''${params[@]} " =~ " -no-pie ") ]]; then NIX_LDFLAGS_${suffixSalt}+=" -pie"; fi' >> $out/nix-support/add-flags.sh
--      echo "-Xclang -mnoexecstack" >> $out/nix-support/cc-cxxflags
--      if [ ${targetInfo.triple} == arm-linux-androideabi ]; then
--        # https://android.googlesource.com/platform/external/android-cmake/+/refs/heads/cmake-master-dev/android.toolchain.cmake
--        echo "--fix-cortex-a8" >> $out/nix-support/cc-ldflags
-+
-+    # Bionic lib C and other libraries.
-+    #
-+    # We use androidndk from the previous stage, else we waste time or get cycles
-+    # cross-compiling packages to wrap incorrectly wrap binaries we don't include
-+    # anyways.
-+    libraries = runCommand "bionic-prebuilt" { } ''
-+      lpath=${buildAndroidndk}/libexec/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/${buildInfo.double}/sysroot/usr/lib/${targetInfo.triple}/${androidSdkVersion}
-+      if [ ! -d $lpath ]; then
-+        echo "NDK does not contain libraries for SDK version ${androidSdkVersion} <$lpath>"
-+        exit 1
-       fi
-+      mkdir -p $out/lib
-+      cp $lpath/*.so $lpath/*.a $out/lib
-+      chmod +w $out/lib/*
-+      cp $lpath/* $out/lib
-     '';
--  };
--
--  # Bionic lib C and other libraries.
--  #
--  # We use androidndk from the previous stage, else we waste time or get cycles
--  # cross-compiling packages to wrap incorrectly wrap binaries we don't include
--  # anyways.
--  libraries = runCommand "bionic-prebuilt" { } ''
--    lpath=${buildAndroidndk}/libexec/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/${buildInfo.double}/sysroot/usr/lib/${targetInfo.triple}/${androidSdkVersion}
--    if [ ! -d $lpath ]; then
--      echo "NDK does not contain libraries for SDK version ${androidSdkVersion} <$lpath>"
--      exit 1
--    fi
--    mkdir -p $out/lib
--    cp $lpath/*.so $lpath/*.a $out/lib
--    chmod +w $out/lib/*
--    cp $lpath/* $out/lib
--  '';
--}
-+  }
-diff --git a/pkgs/development/androidndk-pkgs/default.nix b/pkgs/development/androidndk-pkgs/default.nix
-index d87facb14e00..24771887f008 100644
---- a/pkgs/development/androidndk-pkgs/default.nix
-+++ b/pkgs/development/androidndk-pkgs/default.nix
-@@ -24,7 +24,7 @@ let
-       majorVersion = lib.versions.major ndkVersion;
+The alternative of returning null in the CI case, similar to the commits
+before, is not helpful, because it only causes failed builds or eval
+downstream - when this dependency is passed on and used as `null`.
+---
+ pkgs/top-level/all-packages.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ada05947688f..eef806d93839 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5108,11 +5108,10 @@ with pkgs;
+   # The GCC used to build libc for the target platform. Normal gccs will be
+   # built with, and use, that cross-compiled libc.
+   gccWithoutTargetLibc =
+-    assert stdenv.targetPlatform != stdenv.hostPlatform;
+     let
+       libc1 = binutilsNoLibc.libc;
      in
-     import ./androidndk-pkgs.nix {
--      inherit lib;
-+      inherit config lib;
-       inherit (buildPackages)
-         makeWrapper
-         autoPatchelfHook
+-    wrapCCWith {
++    (wrapCCWith {
+       cc = gccFun {
+         # copy-pasted
+         inherit noSysDirs;
+@@ -5138,7 +5137,14 @@ with pkgs;
+       bintools = binutilsNoLibc;
+       libc = libc1;
+       extraPackages = [ ];
+-    };
++    }).overrideAttrs
++      (prevAttrs: {
++        meta = prevAttrs.meta // {
++          badPlatforms =
++            (prevAttrs.meta.badPlatforms or [ ])
++            ++ lib.optionals (stdenv.targetPlatform == stdenv.hostPlatform) [ stdenv.hostPlatform.system ];
++        };
++      });
+ 
+   inherit (callPackage ../development/compilers/gcc/all.nix { inherit noSysDirs; })
+     gcc9
