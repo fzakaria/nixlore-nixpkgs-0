@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.14 -> 0.0.1-alpha.15
-Date: Sat, 19 Jul 2025 14:05:29 +0000
-Message-ID: <426573.merged.1752933929@nixpkgs.nixlore.dev>
-In-Reply-To: <426573@nixpkgs.nixlore.dev>
-References: <426573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytestCheckHook: reduce parentheses for -m and -k options
+Date: Sat, 19 Jul 2025 14:05:34 +0000
+Message-ID: <426649.c3092369339@nixpkgs.nixlore.dev>
+In-Reply-To: <426649@nixpkgs.nixlore.dev>
+References: <426649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426573
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426649#issuecomment-3092369339
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee5766dcb59c7df24221a03a816d51c15a091159.
+> Sounds like an excellent workaround (if it works).
+
+It did not work, no.
