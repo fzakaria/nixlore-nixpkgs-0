@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pyw215: init at 0.8.0
-Date: Sat, 19 Jul 2025 12:45:25 +0000
-Message-ID: <426561.merged.1752929125@nixpkgs.nixlore.dev>
-In-Reply-To: <426561@nixpkgs.nixlore.dev>
-References: <426561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.55 -> 1.0.56
+Date: Sat, 19 Jul 2025 12:46:00 +0000
+Message-ID: <426658.r3035365363@nixpkgs.nixlore.dev>
+In-Reply-To: <426658@nixpkgs.nixlore.dev>
+References: <426658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426561
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426658#pullrequestreview-3035365363
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98606482cb3f89e8bd18cbc78e5e9e3198579f9c.
+Approved.
+
+Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>
