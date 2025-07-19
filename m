@@ -1,17 +1,29 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmm: 8.3.0 -> 8.3.1
-Date: Sat, 19 Jul 2025 06:52:25 +0000
-Message-ID: <426549.r3035200269@nixpkgs.nixlore.dev>
-In-Reply-To: <426549@nixpkgs.nixlore.dev>
-References: <426549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phira{,-unwrapped,-free}: init at 0.6.7
+Date: Sat, 19 Jul 2025 06:55:22 +0000
+Message-ID: <426525.rc2217177966@nixpkgs.nixlore.dev>
+In-Reply-To: <426525.patch.9d4bbcda3a04@nixpkgs.nixlore.dev>
+References: <426525@nixpkgs.nixlore.dev> <426525.patch.9d4bbcda3a04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426549#pullrequestreview-3035200269
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426525#discussion_r2217177966
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ph/phira/package.nix b/pkgs/by-name/ph/phira/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +        fi
+> +      '
+> +  '';
+> +
+> +  meta = {
+> +    description = "Rhythm game with custom charts and multiplayer";
+> +    homepage = "https://github.com/TeamFlos/phira";
+> +    license = lib.licenses.gpl3;
 
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Is it still free with bin-src?
+
+https://github.com/TeamFlos/phira/issues/578
