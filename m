@@ -1,15 +1,49 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-25.05] anubis: 1.19.1 -> 1.21.0
-Date: Sat, 19 Jul 2025 13:30:03 +0000
-Message-ID: <426666.c3092353312@nixpkgs.nixlore.dev>
-In-Reply-To: <426666@nixpkgs.nixlore.dev>
-References: <426666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.14 -> 0.0.1-alpha.15
+Date: Sat, 19 Jul 2025 13:31:13 +0000
+Message-ID: <426573.c3092353820@nixpkgs.nixlore.dev>
+In-Reply-To: <426573@nixpkgs.nixlore.dev>
+References: <426573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426666#issuecomment-3092353312
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426573#issuecomment-3092353820
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0e63d81965430e57c900c46524d007379c8a7948 is technically a breaking change since the old way of overriding `anubis-xess` won't work anymore. However since the lack of this commit on 25.05 is the main reason why automatic backports are currently broken and most users are probably unaffected by this anyway, I think it's fine.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 426573`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16389040204
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ty
