@@ -1,199 +1,199 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] beamPackages.elixir: avoid throwing for incompatibility in CI
-Date: Sat, 19 Jul 2025 11:26:57 +0000
-Message-ID: <426645.patch.093e7390f139@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] beamPackages.lfe: avoid throwing for incompatibility in CI
+Date: Sat, 19 Jul 2025 11:26:58 +0000
+Message-ID: <426645.patch.e26ecf5c7283@nixpkgs.nixlore.dev>
 In-Reply-To: <426645@nixpkgs.nixlore.dev>
 References: <426645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426645/commits/093e7390f1399c01f82645c1cd4320b22cb52228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426645/commits/e26ecf5c72838aa45ce42c13a7cb89e518e04fc3
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These asserts should only trigger when a user tries to use that
-combination. In CI, they should just not create an attrpath to evaluate.
+Same reasoning as commit before.
 ---
- .../interpreters/elixir/generic-builder.nix   | 155 +++++++++---------
- 1 file changed, 80 insertions(+), 75 deletions(-)
+ .../interpreters/lfe/generic-builder.nix      | 156 +++++++++---------
+ 1 file changed, 81 insertions(+), 75 deletions(-)
 
-diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
-index f8aff7f01c19..aab69c1db2dc 100644
---- a/pkgs/development/interpreters/elixir/generic-builder.nix
-+++ b/pkgs/development/interpreters/elixir/generic-builder.nix
+diff --git a/pkgs/development/interpreters/lfe/generic-builder.nix b/pkgs/development/interpreters/lfe/generic-builder.nix
+index 27d1c6d6c85d..9501d712785d 100644
+--- a/pkgs/development/interpreters/lfe/generic-builder.nix
++++ b/pkgs/development/interpreters/lfe/generic-builder.nix
 @@ -1,4 +1,5 @@
  {
 +  config,
    lib,
-   stdenv,
    fetchFromGitHub,
-@@ -57,6 +58,8 @@ let
-       true
-     else
-       versionOlder (versions.major (getVersion erlang)) maxShiftMajor;
-+  minAssert = versionAtLeast (getVersion erlang) minimumOTPVersion;
-+  bothAssert = minAssert && maxAssert;
+   erlang,
+@@ -37,6 +38,8 @@ let
  
-   elixirShebang =
-     if stdenv.hostPlatform.isDarwin then
-@@ -70,82 +73,84 @@ let
+   mainVersion = versions.major (getVersion erlang);
  
-   erlc_opts = [ "deterministic" ] ++ optionals debugInfo [ "debug_info" ];
++  maxAssert = versionAtLeast maximumOTPVersion mainVersion;
++
+   proper = buildHex {
+     name = "proper";
+     version = "1.4.0";
+@@ -45,82 +48,85 @@ let
+   };
+ 
  in
--assert assertMsg (versionAtLeast (getVersion erlang) minimumOTPVersion) compatibilityMsg;
--assert assertMsg maxAssert compatibilityMsg;
+-assert (assertMsg (versionAtLeast maximumOTPVersion mainVersion)) ''
+-  LFE ${version} is supported on OTP <=${maximumOTPVersion}, not ${mainVersion}.
+-'';
 -
--stdenv.mkDerivation {
--  pname = "${baseName}";
+-buildRebar3 {
+-  name = baseName;
 -
--  inherit src version debugInfo;
+-  inherit src version;
 -
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ erlang ];
+-  nativeBuildInputs = [
+-    makeWrapper
+-    erlang
+-  ];
+-  beamDeps = [ proper ];
+-  patches = [
+-    ./fix-rebar-config.patch
+-    ./dedup-ebins.patch
+-  ] ++ patches;
+-  doCheck = true;
+-  checkTarget = "travis";
 -
--  env = {
--    LANG = "C.UTF-8";
--    LC_TYPE = "C.UTF-8";
--    DESTDIR = placeholder "out";
--    PREFIX = "/";
--    ERL_COMPILER_OPTIONS = "[${concatStringsSep "," erlc_opts}]";
--  };
+-  makeFlags = [
+-    "-e"
+-    "MANDB=''"
+-    "PREFIX=$$out"
+-  ];
 -
--  preBuild = ''
--    patchShebangs ${escriptPath} || true
+-  # These installPhase tricks are based on Elixir's Makefile.
+-  # TODO: Make, upload, and apply a patch.
+-  installPhase = optionalString (versionOlder version "1.3") ''
+-    local libdir=$out/lib/lfe
+-    local ebindir=$libdir/ebin
+-    local bindir=$libdir/bin
+-
+-    rm -Rf $ebindir
+-    install -m755 -d $ebindir
+-    install -m644 _build/default/lib/lfe/ebin/* $ebindir
+-
+-    install -m755 -d $bindir
+-
+-    for bin in bin/lfe{,c,doc,script}; do install -m755 $bin $bindir; done
+-
+-    install -m755 -d $out/bin
+-    for file in $bindir/*; do ln -sf $file $out/bin/; done
 -  '';
 -
--  # copy stdlib source files for LSP access
--  postInstall = ''
--    for d in lib/*; do
--      cp -R "$d/lib" "$out/lib/elixir/$d"
+-  # Thanks again, Elixir.
+-  postFixup = ''
+-    # LFE binaries are shell scripts which run erl and lfe.
+-    # Add some stuff to PATH so the scripts can run without problems.
+-    for f in $out/bin/*; do
+-      wrapProgram $f \
+-        --prefix PATH ":" "${
+-          makeBinPath [
+-            erlang
+-            coreutils
+-            bash
+-          ]
+-        }:$out/bin"
+-      substituteInPlace $f --replace "/usr/bin/env" "${coreutils}/bin/env"
 -    done
--  '';
-+if !config.allowAliases && !bothAssert then
++if !config.allowAliases && !maxAssert then
 +  # Don't throw without aliases to not break CI.
 +  null
 +else
-+  assert assertMsg bothAssert compatibilityMsg;
-+  stdenv.mkDerivation {
-+    pname = "${baseName}";
-+
-+    inherit src version debugInfo;
-+
-+    nativeBuildInputs = [ makeWrapper ];
-+    buildInputs = [ erlang ];
-+
-+    env = {
-+      LANG = "C.UTF-8";
-+      LC_TYPE = "C.UTF-8";
-+      DESTDIR = placeholder "out";
-+      PREFIX = "/";
-+      ERL_COMPILER_OPTIONS = "[${concatStringsSep "," erlc_opts}]";
-+    };
-+
-+    preBuild = ''
-+      patchShebangs ${escriptPath} || true
-+    '';
- 
--  postFixup = ''
--    # Elixir binaries are shell scripts which run erl. Add some stuff
--    # to PATH so the scripts can run without problems.
++  assert assertMsg maxAssert ''
++    LFE ${version} is supported on OTP <=${maximumOTPVersion}, not ${mainVersion}.
+   '';
 -
--    for f in $out/bin/*; do
--      b=$(basename $f)
--      if [ "$b" = mix ]; then continue; fi
--      wrapProgram $f \
--        --prefix PATH ":" "${
--          lib.makeBinPath [
--            erlang
--            coreutils
--            curl
--            bash
--          ]
--        }"
--    done
--
--    substituteInPlace $out/bin/mix \
--      --replace "/usr/bin/env elixir" "${elixirShebang}"
--  '';
-+    # copy stdlib source files for LSP access
-+    postInstall = ''
-+      for d in lib/*; do
-+        cp -R "$d/lib" "$out/lib/elixir/$d"
-+      done
-+    '';
- 
--  passthru.updateScript = nix-update-script {
--    extraArgs = [
--      "--version-regex"
--      "v(${lib.versions.major version}\\.${lib.versions.minor version}\\.[0-9\\-rc.]+)"
--      "--override-filename"
--      "pkgs/development/interpreters/elixir/${lib.versions.major version}.${lib.versions.minor version}.nix"
--    ];
--  };
--
--  pos = builtins.unsafeGetAttrPos "sha256" args;
 -  meta = with lib; {
--    homepage = "https://elixir-lang.org/";
--    description = "Functional, meta-programming aware language built on top of the Erlang VM";
--
+-    description = "Best of Erlang and of Lisp; at the same time!";
 -    longDescription = ''
--      Elixir is a functional, meta-programming aware language built on
--      top of the Erlang VM. It is a dynamic language with flexible
--      syntax and macro support that leverages Erlang's abilities to
--      build concurrent, distributed and fault-tolerant applications
--      with hot code upgrades.
-+    postFixup = ''
-+      # Elixir binaries are shell scripts which run erl. Add some stuff
-+      # to PATH so the scripts can run without problems.
+-      LFE, Lisp Flavoured Erlang, is a lisp syntax front-end to the Erlang
+-      compiler. Code produced with it is compatible with "normal" Erlang
+-      code. An LFE evaluator and shell is also included.
++  buildRebar3 {
++    name = baseName;
 +
-+      for f in $out/bin/*; do
-+        b=$(basename $f)
-+        if [ "$b" = mix ]; then continue; fi
-+        wrapProgram $f \
-+          --prefix PATH ":" "${
-+            lib.makeBinPath [
-+              erlang
-+              coreutils
-+              curl
-+              bash
-+            ]
-+          }"
-+      done
++    inherit src version;
 +
-+      substituteInPlace $out/bin/mix \
-+        --replace "/usr/bin/env elixir" "${elixirShebang}"
++    nativeBuildInputs = [
++      makeWrapper
++      erlang
++    ];
++    beamDeps = [ proper ];
++    patches = [
++      ./fix-rebar-config.patch
++      ./dedup-ebins.patch
++    ] ++ patches;
++    doCheck = true;
++    checkTarget = "travis";
++
++    makeFlags = [
++      "-e"
++      "MANDB=''"
++      "PREFIX=$$out"
++    ];
++
++    # These installPhase tricks are based on Elixir's Makefile.
++    # TODO: Make, upload, and apply a patch.
++    installPhase = optionalString (versionOlder version "1.3") ''
++      local libdir=$out/lib/lfe
++      local ebindir=$libdir/ebin
++      local bindir=$libdir/bin
++
++      rm -Rf $ebindir
++      install -m755 -d $ebindir
++      install -m644 _build/default/lib/lfe/ebin/* $ebindir
++
++      install -m755 -d $bindir
++
++      for bin in bin/lfe{,c,doc,script}; do install -m755 $bin $bindir; done
++
++      install -m755 -d $out/bin
++      for file in $bindir/*; do ln -sf $file $out/bin/; done
      '';
  
+-    homepage = "https://lfe.io";
+-    downloadPage = "https://github.com/rvirding/lfe/releases";
++    # Thanks again, Elixir.
++    postFixup = ''
++      # LFE binaries are shell scripts which run erl and lfe.
++      # Add some stuff to PATH so the scripts can run without problems.
++      for f in $out/bin/*; do
++        wrapProgram $f \
++          --prefix PATH ":" "${
++            makeBinPath [
++              erlang
++              coreutils
++              bash
++            ]
++          }:$out/bin"
++        substituteInPlace $f --replace "/usr/bin/env" "${coreutils}/bin/env"
++      done
++    '';
+ 
 -    license = licenses.asl20;
--    platforms = platforms.unix;
 -    teams = [ teams.beam ];
+-    platforms = platforms.unix;
 -  };
 -}
-+    passthru.updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "v(${lib.versions.major version}\\.${lib.versions.minor version}\\.[0-9\\-rc.]+)"
-+        "--override-filename"
-+        "pkgs/development/interpreters/elixir/${lib.versions.major version}.${lib.versions.minor version}.nix"
-+      ];
-+    };
-+
-+    pos = builtins.unsafeGetAttrPos "sha256" args;
 +    meta = with lib; {
-+      homepage = "https://elixir-lang.org/";
-+      description = "Functional, meta-programming aware language built on top of the Erlang VM";
-+
++      description = "Best of Erlang and of Lisp; at the same time!";
 +      longDescription = ''
-+        Elixir is a functional, meta-programming aware language built on
-+        top of the Erlang VM. It is a dynamic language with flexible
-+        syntax and macro support that leverages Erlang's abilities to
-+        build concurrent, distributed and fault-tolerant applications
-+        with hot code upgrades.
++        LFE, Lisp Flavoured Erlang, is a lisp syntax front-end to the Erlang
++        compiler. Code produced with it is compatible with "normal" Erlang
++        code. An LFE evaluator and shell is also included.
 +      '';
 +
++      homepage = "https://lfe.io";
++      downloadPage = "https://github.com/rvirding/lfe/releases";
++
 +      license = licenses.asl20;
-+      platforms = platforms.unix;
 +      teams = [ teams.beam ];
++      platforms = platforms.unix;
 +    };
 +  }
