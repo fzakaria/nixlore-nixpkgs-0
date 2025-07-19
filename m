@@ -1,53 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] burpsuite: 2025.6.2 -> 2025.7
-Date: Sat, 19 Jul 2025 20:25:36 +0000
-Message-ID: <426751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-nix: 0.0.2 -> 0.3.0
+Date: Sat, 19 Jul 2025 20:25:37 +0000
+Message-ID: <426750.patch.bf0d97b5bf3d@nixpkgs.nixlore.dev>
+In-Reply-To: <426750@nixpkgs.nixlore.dev>
+References: <426750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426751
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426750/commits/bf0d97b5bf3d6ed63b7fab4ae1e699cd324bcee2
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../tree-sitter/grammars/tree-sitter-nix.json        | 12 ++++++------
+ .../development/tools/parsing/tree-sitter/update.nix |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426751
-base-commit: 4fca1a32a04af0d8870fd4c2a4478c883dae7e08
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nix.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nix.json
+index 8fb244417e92..3db68fc6a0a6 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nix.json
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nix.json
+@@ -1,10 +1,10 @@
+ {
+-  "url": "https://github.com/cstrahan/tree-sitter-nix",
+-  "rev": "cfc53fd287d23ab7281440a8526c73542984669b",
+-  "date": "2025-03-10T21:49:48Z",
+-  "path": "/nix/store/aqzm346ck43x74b409jiikbbxqchgyr1-tree-sitter-nix",
+-  "sha256": "0bmalpgvfcz1zd72wq43r5qvhj3dqqp7zn9kfb6bs0valrxagaks",
+-  "hash": "sha256-eqqneqZqA73McjPZfy7GbUi4ccmDYC5O++Ezt9+lqi4=",
++  "url": "https://github.com/nix-community/tree-sitter-nix",
++  "rev": "ea1d87f7996be1329ef6555dcacfa63a69bd55c6",
++  "date": "2025-07-18T19:46:47+02:00",
++  "path": "/nix/store/mvq8m0v2cr2xns4807cby54h3wc7xjxr-tree-sitter-nix",
++  "sha256": "1aaq5yv1s8qq3abm0jm884hi4k6n2w0nzd1j3wizv1x1xk6qzlsl",
++  "hash": "sha256-VNOPzeyhh/0jHzK0bwEX1kwSIUGoSlCXGhgjHbYvWKk=",
+   "fetchLFS": false,
+   "fetchSubmodules": false,
+   "deepClone": false,
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index ac8b80ccaef7..cf9502ed575e 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -144,7 +144,7 @@ let
+       repo = "tree-sitter-just";
+     };
+     "tree-sitter-nix" = {
+-      orga = "cstrahan";
++      orga = "nix-community";
+       repo = "tree-sitter-nix";
+     };
+     "tree-sitter-latex" = {
