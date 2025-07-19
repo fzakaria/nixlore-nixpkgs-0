@@ -1,55 +1,32 @@
-From: "hgl" <hgl@users.noreply.github.com>
+From: "Glen Huang" <me@glenhuang.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/resolveconf: not resetting package
-Date: Sat, 19 Jul 2025 03:01:09 +0000
-Message-ID: <426557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/resolveconf: not resetting package
+Date: Sat, 19 Jul 2025 03:01:10 +0000
+Message-ID: <426557.patch.7454288c9186@nixpkgs.nixlore.dev>
+In-Reply-To: <426557@nixpkgs.nixlore.dev>
+References: <426557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426557/commits/7454288c9186ba712980c4c25cd43779e23b84c3
 X-GitHub-Login: hgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 package already has a default value, there is no need to reset it
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/config/resolvconf.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426557
-base-commit: aa030ff8678c65967b09472893bab8f35c643d15
+diff --git a/nixos/modules/config/resolvconf.nix b/nixos/modules/config/resolvconf.nix
+index f9c9d04b3fbe..c8e7abf2f860 100644
+--- a/nixos/modules/config/resolvconf.nix
++++ b/nixos/modules/config/resolvconf.nix
+@@ -175,8 +175,6 @@ in
+ 
+       networking.resolvconf.subscriberFiles = [ "/etc/resolv.conf" ];
+ 
+-      networking.resolvconf.package = pkgs.openresolv;
+-
+       environment.systemPackages = [ cfg.package ];
+ 
+       systemd.services.resolvconf = {
