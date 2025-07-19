@@ -1,80 +1,109 @@
 From: "silmaril" <github@silmaril.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] maintainers: add silmaril
-Date: Sat, 19 Jul 2025 18:15:54 +0000
-Message-ID: <426724.patch.3dc61865392f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] jalbum: init at 37.7
+Date: Sat, 19 Jul 2025 18:15:55 +0000
+Message-ID: <426724.patch.8078e4b9e81e@nixpkgs.nixlore.dev>
 In-Reply-To: <426724@nixpkgs.nixlore.dev>
 References: <426724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426724/commits/3dc61865392f9b7ba2399a006613f2159ce24847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426724/commits/8078e4b9e81e86bbd39d0a01ce6b88b05521e798
 X-GitHub-Login: silmaril42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 28 +++++++++++++++++-----------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+ pkgs/by-name/ja/jalbum/package.nix | 84 ++++++++++++++++++++++++++++++
+ 1 file changed, 84 insertions(+)
+ create mode 100644 pkgs/by-name/ja/jalbum/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 50888cbe5111..b14a8bb01898 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2,18 +2,18 @@
-   List of NixOS maintainers.
-    ```nix
-    handle = {
--     # Required
--     name = "Your name";
-+   # Required
-+   name = "Your name";
- 
--     # Optional, but at least one of email, matrix or githubId must be given
--     email = "address@example.org";
--     matrix = "@user:example.org";
--     github = "GithubUsername";
--     githubId = your-github-id;
-+   # Optional, but at least one of email, matrix or githubId must be given
-+   email = "address@example.org";
-+   matrix = "@user:example.org";
-+   github = "GithubUsername";
-+   githubId = your-github-id;
- 
--     keys = [{
-+   keys = [{
-        fingerprint = "AAAA BBBB CCCC DDDD EEEE  FFFF 0000 1111 2222 3333";
--     }];
-+   }];
-    };
-    ```
- 
-@@ -30,14 +30,14 @@
-    Specifying a GitHub account ensures that you automatically:
-    - get invited to the @NixOS/nixpkgs-maintainers team ;
-    - once you are part of the @NixOS org, OfBorg will request you review
--     pull requests that modify a package for which you are a maintainer.
-+   pull requests that modify a package for which you are a maintainer.
- 
-    `handle == github` is strongly preferred whenever `github` is an acceptable attribute name and is short and convenient.
- 
-    If `github` begins with a numeral, `handle` should be prefixed with an underscore.
-    ```nix
-    _1example = {
--     github = "1example";
-+   github = "1example";
-    };
-    ```
- 
-@@ -23311,6 +23311,12 @@
-     github = "silky";
-     githubId = 129525;
-   };
-+  silmaril = {
-+    name = "silmaril";
-+    email = "nix@silmaril.de";
-+    github = "silmaril42";
-+    githubId = 31900904;
+diff --git a/pkgs/by-name/ja/jalbum/package.nix b/pkgs/by-name/ja/jalbum/package.nix
+new file mode 100644
+index 000000000000..47bb77794a71
+--- /dev/null
++++ b/pkgs/by-name/ja/jalbum/package.nix
+@@ -0,0 +1,84 @@
++{
++  lib,
++  fetchzip,
++  makeWrapper,
++  openjdk23,
++  stdenv,
++  copyDesktopItems,
++  makeDesktopItem,
++  writeShellApplication,
++  common-updater-scripts,
++  curl,
++  gnused,
++}:
++let
++  openjdk = openjdk23.override { enableJavaFX = true; };
++in
++stdenv.mkDerivation rec {
++  pname = "jalbum";
++  version = "37.7";
++
++  src = fetchzip {
++    url = "https://download.jalbum.net/download/${version}/jAlbum.zip";
++    sha256 = "QGy8agZ88Q0npcodnP6S/BF4lQEGbUMlQa8v7T2kNWU=";
 +  };
-   sils = {
-     name = "Silas Schöffel";
-     email = "sils@sils.li";
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    makeWrapper
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "jalbum";
++      exec = "jalbum";
++      icon = "jalbum";
++      comment = meta.description;
++      genericName = "jalbum";
++      desktopName = "JAlbum";
++      categories = [ "Graphics" ];
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/jalbum
++    cp -r ./* $out/share/jalbum
++
++    mkdir -p $out/share/icons/hicolor/48x48/apps
++    ln -s $out/share/jalbum/icons/JalbumApp48.png \
++      $out/share/icons/hicolor/48x48/apps/jalbum.png
++
++    makeWrapper ${openjdk}/bin/java $out/bin/jalbum \
++      --add-flags "-Xmx8000m \
++      --add-exports=java.desktop/sun.awt.shell=ALL-UNNAMED \
++      -XX:+UseParallelGC \
++      -DmaxSubsampling=2 \
++      -DuseDesktop=true \
++      -jar $out/share/jalbum/JAlbum.jar"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Free Photo Gallery Software for Any Website";
++    homepage = "https://jalbum.net";
++    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ silmaril ];
++  };
++
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    name = "update-jalbum";
++    runtimeInputs = [
++      curl
++      common-updater-scripts
++      gnused
++    ];
++    text = ''
++      LATEST_VERSION=$(curl -Lsf https://jalbum.net/en/downloadmirror | sed -n 's!^.*<h1>Download jAlbum \(.*\)</h1>!\1!p')
++      update-source-version jalbum "$LATEST_VERSION"
++    '';
++  });
++}
