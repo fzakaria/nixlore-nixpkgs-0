@@ -1,58 +1,63 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nsncd: Skip some tests on big-endian
-Date: Sat, 19 Jul 2025 20:05:14 +0000
-Message-ID: <426747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nsncd: Skip some tests on big-endian
+Date: Sat, 19 Jul 2025 20:05:15 +0000
+Message-ID: <426747.patch.bb28c3b512ca@nixpkgs.nixlore.dev>
+In-Reply-To: <426747@nixpkgs.nixlore.dev>
+References: <426747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426747/commits/bb28c3b512ca11a6a9f596aec25c01b7e28ede21
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/twosigma/nsncd/issues/160
-
-Only causes rebuilds on big-endian, so automation won't see any rebuilds and won't auto-ping maintainers. Hence, CC @flokli @picnoir
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] powerpc64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ns/nsncd/package.nix | 34 +++++++++++++++++++------------
+ 1 file changed, 21 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426747
-base-commit: e346c2394102702f07dfa452e3d682efb05bdbe1
+diff --git a/pkgs/by-name/ns/nsncd/package.nix b/pkgs/by-name/ns/nsncd/package.nix
+index a39f21e3d9ec..7618db6a9df4 100644
+--- a/pkgs/by-name/ns/nsncd/package.nix
++++ b/pkgs/by-name/ns/nsncd/package.nix
+@@ -25,19 +25,27 @@ rustPlatform.buildRustPackage {
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-9M8Y0WwXFlrpRleSQPYDpnjNnxKGvrtO6Istl9qM30M=";
+ 
+-  checkFlags = [
+-    # Relies on the test environment to be able to resolve "localhost"
+-    # on IPv4. That's not the case in the Nix sandbox somehow. Works
+-    # when running cargo test impurely on a (NixOS|Debian) machine.
+-    "--skip=ffi::test_gethostbyname2_r"
+-
+-    # Relies on /etc/services to be present?
+-    "--skip=handlers::test::test_handle_getservbyname_name"
+-    "--skip=handlers::test::test_handle_getservbyname_name_proto"
+-    "--skip=handlers::test::test_handle_getservbyport_port"
+-    "--skip=handlers::test::test_handle_getservbyport_port_proto"
+-    "--skip=handlers::test::test_handle_getservbyport_port_proto_aliases"
+-  ];
++  checkFlags =
++    [
++      # Relies on the test environment to be able to resolve "localhost"
++      # on IPv4. That's not the case in the Nix sandbox somehow. Works
++      # when running cargo test impurely on a (NixOS|Debian) machine.
++      "--skip=ffi::test_gethostbyname2_r"
++
++      # Relies on /etc/services to be present?
++      "--skip=handlers::test::test_handle_getservbyname_name"
++      "--skip=handlers::test::test_handle_getservbyname_name_proto"
++      "--skip=handlers::test::test_handle_getservbyport_port"
++      "--skip=handlers::test::test_handle_getservbyport_port_proto"
++      "--skip=handlers::test::test_handle_getservbyport_port_proto_aliases"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isBigEndian [
++      # Expected serialisation output in tests doesn't account for endianness differences
++      # https://github.com/twosigma/nsncd/issues/160
++      "--skip=handlers::test::test_hostent_serialization"
++      "--skip=handlers::test::test_innetgroup_serialization_in_group"
++      "--skip=handlers::test::test_netgroup_serialization"
++    ];
+ 
+   meta = with lib; {
+     description = "Name service non-caching daemon";
