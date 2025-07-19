@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meerk40t: 0.9.7051 -> 0.9.7930
-Date: Sat, 19 Jul 2025 21:22:55 +0000
-Message-ID: <426762.patch.2e4dec027d4c@nixpkgs.nixlore.dev>
-In-Reply-To: <426762@nixpkgs.nixlore.dev>
-References: <426762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor: add tor.proxyHook
+Date: Sat, 19 Jul 2025 21:23:46 +0000
+Message-ID: <426763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426762/commits/2e4dec027d4c94d1fb97ff8e9739bace69cba1ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426763
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/meerk40t/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+tor.proxyHook is a setup hook intended for use with HTTP-based fetchers, enabling them to download from .onion addresses using Tor as a proxy.
 
-diff --git a/pkgs/applications/misc/meerk40t/default.nix b/pkgs/applications/misc/meerk40t/default.nix
-index 1795dd5c9480..bed8f000916a 100644
---- a/pkgs/applications/misc/meerk40t/default.nix
-+++ b/pkgs/applications/misc/meerk40t/default.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "MeerK40t";
--  version = "0.9.7051";
-+  version = "0.9.7930";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "meerk40t";
-     repo = pname;
-     tag = version;
--    hash = "sha256-v3lwFl4Qls+NzR2rYwNF8PyFTH0nNcLlF/uwc0h3Pc0=";
-+    hash = "sha256-7igY6qEHDUAyyKK+T0WFNfGPYy8VnMLYaWHyBE8EMSs=";
-   };
- 
-   nativeBuildInputs =
+Motivated by @philiptaron's suggestion in #414912.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426763
+base-commit: 1cc578e8dbf3e9a9ed5584c234cf5b8298a9c820
