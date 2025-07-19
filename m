@@ -1,45 +1,17 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raycast: 1.100.3 -> 1.101.1
-Date: Sat, 19 Jul 2025 20:32:40 +0000
-Message-ID: <426753.patch.e01c81337534@nixpkgs.nixlore.dev>
-In-Reply-To: <426753@nixpkgs.nixlore.dev>
-References: <426753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] treewide: remove `disabled = pythonOlder` where it's matching only removed Python
+Date: Sat, 19 Jul 2025 20:37:19 +0000
+Message-ID: <426616.c3092559606@nixpkgs.nixlore.dev>
+In-Reply-To: <426616@nixpkgs.nixlore.dev>
+References: <426616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426753/commits/e01c81337534f7221512c68e3b0aac6eaf7cdcd4
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426616#issuecomment-3092559606
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/raycast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I'm also worried that the cleanup commit (the latest one) introduced rebuilds. How can I detect them without `nixpkgs-review`?
 
-diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
-index 819680f7f89c..8381b175c6ba 100644
---- a/pkgs/by-name/ra/raycast/package.nix
-+++ b/pkgs/by-name/ra/raycast/package.nix
-@@ -12,19 +12,19 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "raycast";
--  version = "1.100.3";
-+  version = "1.101.1";
- 
-   src =
-     {
-       aarch64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=arm";
--        hash = "sha256-2X+vv1OMXKmoXH+WGzHF49HWTCMA9a77BTJqKfkMg0E=";
-+        hash = "sha256-/G9cYTecssfmWWnl6fSnIuJgiHNu5ggvyE3xeFfNx2o=";
-       };
-       x86_64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=x86_64";
--        hash = "sha256-Ug9starsQ759+9WvGbIvxMf+Hvs+1lj3pViEvcfrc6k=";
-+        hash = "sha256-xkUvCig24kGlw9/LQhY7aId7tuccdw8CFSJ9c2lvrsE=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "raycast: ${stdenvNoCC.system} is unsupported.");
+See the check list at the bottom of the PR. It has a "Eval Summary" entry. Click the 3 dots and you will go to https://github.com/NixOS/nixpkgs/actions/runs/16392316045?pr=426616. See the changed packages in the summary result.
