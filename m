@@ -1,49 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.logassert: 8.4 -> 8.5
-Date: Sat, 19 Jul 2025 04:04:41 +0000
-Message-ID: <426569.patch.3613281ca03f@nixpkgs.nixlore.dev>
-In-Reply-To: <426569@nixpkgs.nixlore.dev>
-References: <426569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docs/factor: fixup Factor docs referencing correct vocab root name
+Date: Sat, 19 Jul 2025 04:04:48 +0000
+Message-ID: <426570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426569/commits/3613281ca03f67ee0434a7f5af58d64cc81d15ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426570
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/logassert/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/logassert/default.nix b/pkgs/development/python-modules/logassert/default.nix
-index c062caac6583..b19bb6ff8ce8 100644
---- a/pkgs/development/python-modules/logassert/default.nix
-+++ b/pkgs/development/python-modules/logassert/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "logassert";
--  version = "8.4";
-+  version = "8.5";
- 
-   pyproject = true;
- 
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "facundobatista";
-     repo = "logassert";
-     tag = version;
--    hash = "sha256-GKGNvOZde8Q6X5h+QC5936qTDWpcXYHuLXpsGuxw1Mw=";
-+    hash = "sha256-77oP7NE1fK1pA6baTHoSbfR7kR4URSmSpZSCgFO5Pb4=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "A simple Log Assertion mechanism for Python unittests";
-     homepage = "https://github.com/facundobatista/logassert";
--    changelog = "https://github.com/facundobatista/logassert/releases/tag/${version}";
-+    changelog = "https://github.com/facundobatista/logassert/releases/tag/${src.tag}";
-     license = lib.licenses.lgpl3Only;
-     maintainers = with lib.maintainers; [ jnsgruk ];
-     platforms = lib.platforms.linux;
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426570
+base-commit: 25bb5e528342df8288d6df0ef6f4e953489931b2
