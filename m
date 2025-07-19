@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopls: 0.19.1 -> 0.20.0-pre.1
-Date: Sat, 19 Jul 2025 09:14:23 +0000
-Message-ID: <426533.closed.1752916463@nixpkgs.nixlore.dev>
-In-Reply-To: <426533@nixpkgs.nixlore.dev>
-References: <426533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame: 0-unstable-2025-07-03 -> 0-unstable-2025-07-12
+Date: Sat, 19 Jul 2025 09:22:35 +0000
+Message-ID: <426473.r3035305681@nixpkgs.nixlore.dev>
+In-Reply-To: <426473@nixpkgs.nixlore.dev>
+References: <426473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426533
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426473#pullrequestreview-3035305681
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
