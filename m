@@ -1,30 +1,15 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flood: fix build failure
-Date: Sat, 19 Jul 2025 10:49:43 +0000
-Message-ID: <426633.patch.b21791994deb@nixpkgs.nixlore.dev>
-In-Reply-To: <426633@nixpkgs.nixlore.dev>
-References: <426633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] models-dev: init at 0-unstable-2025-07-14
+Date: Sat, 19 Jul 2025 10:50:29 +0000
+Message-ID: <426628.c3092274608@nixpkgs.nixlore.dev>
+In-Reply-To: <426628@nixpkgs.nixlore.dev>
+References: <426628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426633/commits/b21791994debd066e520ca58a6e77cc4c9c61a48
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426628#issuecomment-3092274608
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flood/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/fl/flood/package.nix b/pkgs/by-name/fl/flood/package.nix
-index fd2cab7635d1..62da2fd3c343 100644
---- a/pkgs/by-name/fl/flood/package.nix
-+++ b/pkgs/by-name/fl/flood/package.nix
-@@ -20,6 +20,7 @@ buildNpmPackage rec {
- 
-   npmConfigHook = pnpm_9.configHook;
-   npmDeps = pnpmDeps;
-+  dontNpmPrune = true;
-   pnpmDeps = pnpm_9.fetchDeps {
-     inherit pname version src;
-     fetcherVersion = 1;
+Tests are failing because in `release-25.05` I'm not in the maintainers list. My suggestion would be to merge #424150 and then to backport #424373, #425045, and #426050.
