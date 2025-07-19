@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: avoid throwing for invalid platforms combinations in CI
-Date: Sat, 19 Jul 2025 13:40:19 +0000
-Message-ID: <426645.c3092357560@nixpkgs.nixlore.dev>
-In-Reply-To: <426645@nixpkgs.nixlore.dev>
-References: <426645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.55 -> 1.0.56
+Date: Sat, 19 Jul 2025 13:43:46 +0000
+Message-ID: <426658.c3092358972@nixpkgs.nixlore.dev>
+In-Reply-To: <426658@nixpkgs.nixlore.dev>
+References: <426658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426645#issuecomment-3092357560
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426658#issuecomment-3092358972
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a bit awkward, and I'm concerned it's a bit fragile of a solution. Nothing is to stop future contributions to reintroduce similar problems and I'm not sure how we can expect people to know about this concern.
+## `nixpkgs-review` result
 
-Once https://github.com/NixOS/nixpkgs/pull/426629 is merged, CI would tell you that there is a problem if you introduced such a pattern again.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426658`
+Commit: `d7899f1e038d1308b53b7d612a956bdfe24081f5`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
