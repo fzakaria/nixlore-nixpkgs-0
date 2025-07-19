@@ -1,10 +1,12 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql_18: turn off NUMA support in 18beta2 as well
-Date: Sat, 19 Jul 2025 09:28:22 +0000
-Message-ID: <426617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql_18: turn off NUMA support in 18beta2 as well
+Date: Sat, 19 Jul 2025 09:28:23 +0000
+Message-ID: <426617.patch.cf0661c6f3ce@nixpkgs.nixlore.dev>
+In-Reply-To: <426617@nixpkgs.nixlore.dev>
+References: <426617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426617/commits/cf0661c6f3ce5310e77413a9d5725a95621e761b
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,47 +23,31 @@ Still produces a broken test:
      -- switch to superuser
      \c -
      SELECT COUNT(*) >= 0 AS ok FROM pg_shmem_allocations_numa;
-    - ok -----
-    - t -(1 row) - +ERROR:  invalid NUMA node id outside of allowed range [0, 0]: 1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+    - ok
+    -----
+    - t
+    -(1 row)
+    -
+    +ERROR:  invalid NUMA node id outside of allowed range [0, 0]: 1
 ---
+ pkgs/servers/sql/postgresql/generic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426617
-base-commit: bc12c67a2c5fe12d939da0151f82f416626f52fe
+diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+index 127a346dbf14..3f8c4f893f24 100644
+--- a/pkgs/servers/sql/postgresql/generic.nix
++++ b/pkgs/servers/sql/postgresql/generic.nix
+@@ -102,11 +102,11 @@ let
+       numaSupport ?
+         lib.versionAtLeast version "18"
+         && lib.meta.availableOn stdenv.hostPlatform numactl
+-        # NUMA can fail in 18beta1 on some hardware with:
++        # NUMA can fail in 18beta2 on some hardware with:
+         # ERROR:  invalid NUMA node id outside of allowed range [0, 0]: 1
+         # https://github.com/NixOS/nixpkgs/pull/411958#issuecomment-3031680123
+         # https://www.postgresql.org/message-id/flat/E1u1tr8-003BbN-2E%40gemulon.postgresql.org
+-        && version != "18beta1",
++        && version != "18beta2",
+       numactl,
+ 
+       # PAM
