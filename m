@@ -1,11 +1,11 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter-grammars.tree-sitter-nix: 0.0.2 -> 0.3.0
+Subject: [PATCH 0/1] burpsuite: 2025.6.2 -> 2025.7
 Date: Sat, 19 Jul 2025 20:25:36 +0000
-Message-ID: <426750@nixpkgs.nixlore.dev>
+Message-ID: <426751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426750
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426751
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -49,5 +49,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/426750
-base-commit: f101cc2c243f0f3869f9a214d71b736c66b5317a
+GitHub: https://github.com/NixOS/nixpkgs/pull/426751
+base-commit: 4fca1a32a04af0d8870fd4c2a4478c883dae7e08
