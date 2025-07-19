@@ -1,15 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: remove `disabled = pythonOlder` where it's matching only removed Python
-Date: Sat, 19 Jul 2025 21:39:44 +0000
-Message-ID: <426616.c3092585895@nixpkgs.nixlore.dev>
-In-Reply-To: <426616@nixpkgs.nixlore.dev>
-References: <426616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchrl: 0.9.1 -> 0.9.2
+Date: Sat, 19 Jul 2025 21:39:55 +0000
+Message-ID: <426683.r3035577448@nixpkgs.nixlore.dev>
+In-Reply-To: <426683@nixpkgs.nixlore.dev>
+References: <426683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426616#issuecomment-3092585895
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426683#pullrequestreview-3035577448
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ight, found the potential culprit: `python-modules/llm`. Will edit tomorrow
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
