@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nak: 0.15.1 -> 0.15.2
-Date: Sat, 19 Jul 2025 04:12:14 +0000
-Message-ID: <426572.patch.6d49dfcdd26f@nixpkgs.nixlore.dev>
-In-Reply-To: <426572@nixpkgs.nixlore.dev>
-References: <426572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.iperf3: init at 0.1.11
+Date: Sat, 19 Jul 2025 04:17:43 +0000
+Message-ID: <426571.c3091513675@nixpkgs.nixlore.dev>
+In-Reply-To: <426571@nixpkgs.nixlore.dev>
+References: <426571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426572/commits/6d49dfcdd26fec475000603d675a8586871c4e7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426571#issuecomment-3091513675
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nak/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/na/nak/package.nix b/pkgs/by-name/na/nak/package.nix
-index 6b1928f580a3..9d5af4fe435f 100644
---- a/pkgs/by-name/na/nak/package.nix
-+++ b/pkgs/by-name/na/nak/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nak";
--  version = "0.15.1";
-+  version = "0.15.2";
- 
-   src = fetchFromGitHub {
-     owner = "fiatjaf";
-     repo = "nak";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0x9fMcB8voV9MFX+XxkXgrb2WdnQONPyLQgG1bJwu2Q=";
-+    hash = "sha256-pYSD6pVp4WRbRzv/voiHpgPKbC9J+PLJGGx6hH813FQ=";
-   };
- 
--  vendorHash = "sha256-5W7uqHT9iP5NbE3EFiFBSdjsINIWv5lIkz3K6yMcgrM=";
-+  vendorHash = "sha256-Xoi0sepupJK3pT0egbXRYQkPgwc0G2Xgwiz71Tqj8T4=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426571`
+Commit: `f596e9044ce124e6678059c3c144a64b7dbfdaab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.iperf3
+- python312Packages.iperf3.dist
+- python313Packages.iperf3
+- python313Packages.iperf3.dist
