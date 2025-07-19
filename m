@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evysgarden" <evysgarden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upscaler: 1.5.2 -> 1.6.0
-Date: Sat, 19 Jul 2025 05:17:33 +0000
-Message-ID: <426580.patch.4ee5f6fed639@nixpkgs.nixlore.dev>
-In-Reply-To: <426580@nixpkgs.nixlore.dev>
-References: <426580@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sdl3-image
+Date: Sat, 19 Jul 2025 05:19:37 +0000
+Message-ID: <426562.c3091878744@nixpkgs.nixlore.dev>
+In-Reply-To: <426562@nixpkgs.nixlore.dev>
+References: <426562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426580/commits/4ee5f6fed639afd8f80ec5aea298cf00af95ce23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426562#issuecomment-3091878744
+X-GitHub-Login: evysgarden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/upscaler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+the problem seems to stem from libavif's `libavif-config.cmake`:
 
-diff --git a/pkgs/by-name/up/upscaler/package.nix b/pkgs/by-name/up/upscaler/package.nix
-index 9d25e57aef0a..4a7d059b1aeb 100644
---- a/pkgs/by-name/up/upscaler/package.nix
-+++ b/pkgs/by-name/up/upscaler/package.nix
-@@ -18,7 +18,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "upscaler";
--  version = "1.5.2";
-+  version = "1.6.0";
- 
-   pyproject = false; # meson instead of pyproject
- 
-@@ -27,7 +27,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "World";
-     repo = "Upscaler";
-     rev = version;
--    hash = "sha256-QpKeu4k31BKcpPFLvb4iuFMdE3IwQARCDXTqWhWhBM0=";
-+    hash = "sha256-OsycWrMR/SEZTlNQFd0wKF4CQNXKV/mBHaqiliMFw00=";
-   };
- 
-   passthru.updateScript = gitUpdater { };
+this points to libavif.out which doesn't have the includes
+```
+set(_IMPORT_PREFIX "/nix/store/haaq8xdpnm7sir968pfsfdzq9qxhhy1d-libavif-1.3.0")
+```
+
+the `_IMPORT_PREFIX` is then used here
+```
+# Create imported target avif
+add_library(avif SHARED IMPORTED)
+
+set_target_properties(avif PROPERTIES
+  INTERFACE_COMPILE_DEFINITIONS "AVIF_DLL"
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
+)
+```
