@@ -1,57 +1,31 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cvxpy: 1.6.6 -> 1.7.1
-Date: Sat, 19 Jul 2025 14:27:18 +0000
-Message-ID: <426679.patch.3234dd29bb0c@nixpkgs.nixlore.dev>
-In-Reply-To: <426679@nixpkgs.nixlore.dev>
-References: <426679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: avoid throwing for invalid platforms combinations in CI
+Date: Sat, 19 Jul 2025 14:27:54 +0000
+Message-ID: <426645.rc2217333005@nixpkgs.nixlore.dev>
+In-Reply-To: <426645.rc2217328386@nixpkgs.nixlore.dev>
+References: <426645@nixpkgs.nixlore.dev> <426645.rc2217328386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426679/commits/3234dd29bb0c35d886e06277b8d03ba7395844c7
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426645#discussion_r2217333005
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cvxpy/cvxpy/compare/refs/tags/v1.6.6...refs/tags/v1.7.1
+> diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
+> @@ -70,82 +73,84 @@ let
+> [...]
+> -      cp -R "$d/lib" "$out/lib/elixir/$d"
+> -    done
+> -  '';
+> +if !config.allowAliases && !bothAssert then
+> +  # Don't throw without aliases to not break CI.
+> +  null
+> +else
+> +  assert assertMsg bothAssert compatibilityMsg;
 
-Changelog: https://github.com/cvxpy/cvxpy/releases/tag/v1.7.1
----
- .../python-modules/cvxpy/default.nix            | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+> So, can we define an `assert` function that can switch between the fail-fast and fail-safe to make sure the condition of `if` is exactly the same as the condition of assertion?
 
-diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
-index aea8d568d7b7..96fc42273e21 100644
---- a/pkgs/development/python-modules/cvxpy/default.nix
-+++ b/pkgs/development/python-modules/cvxpy/default.nix
-@@ -25,21 +25,24 @@
- 
- buildPythonPackage rec {
-   pname = "cvxpy";
--  version = "1.6.6";
-+  version = "1.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cvxpy";
-     repo = "cvxpy";
-     tag = "v${version}";
--    hash = "sha256-dn29rAm0f0cgUFtnHSykBE2p/U/EPorozjuuLWuH/Tw=";
-+    hash = "sha256-gJL9j2hA+PvNhN1twv31dxb5Gz+q8uoIzwhXB12aIr4=";
-   };
- 
--  # we need to patch out numpy version caps from upstream
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "numpy >= 2.0.0" "numpy"
--  '';
-+  postPatch =
-+    # too tight tolerance in tests (AssertionError)
-+    ''
-+      substituteInPlace cvxpy/tests/test_constant_atoms.py \
-+        --replace-fail \
-+          "CLARABEL: 1e-7," \
-+          "CLARABEL: 1e-6,"
-+    '';
- 
-   build-system = [
-     numpy
+If you look closer, these patterns are not the same in every case. The `assert` is not always the first thing in `else` directly. Sometimes it's much deeper down. So the helper can't extract the assert itself.
+
+The only thing that's similar is `if !config.allowAliases && !condition then null else`. But I can't use `config.allowAliases` in `lib/`.. and now the benefit of writing up a helper in `lib/`diminishes a lot..
