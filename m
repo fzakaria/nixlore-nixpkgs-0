@@ -1,31 +1,48 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: avoid throwing for invalid platforms combinations in CI
-Date: Sat, 19 Jul 2025 14:27:54 +0000
-Message-ID: <426645.rc2217333005@nixpkgs.nixlore.dev>
-In-Reply-To: <426645.rc2217328386@nixpkgs.nixlore.dev>
-References: <426645@nixpkgs.nixlore.dev> <426645.rc2217328386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libavif: fix cmake include path
+Date: Sat, 19 Jul 2025 14:29:46 +0000
+Message-ID: <426650.c3092380621@nixpkgs.nixlore.dev>
+In-Reply-To: <426650@nixpkgs.nixlore.dev>
+References: <426650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426645#discussion_r2217333005
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426650#issuecomment-3092380621
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
-> @@ -70,82 +73,84 @@ let
-> [...]
-> -      cp -R "$d/lib" "$out/lib/elixir/$d"
-> -    done
-> -  '';
-> +if !config.allowAliases && !bothAssert then
-> +  # Don't throw without aliases to not break CI.
-> +  null
-> +else
-> +  assert assertMsg bothAssert compatibilityMsg;
+> This should also fix #425306.
 
-> So, can we define an `assert` function that can switch between the fail-fast and fail-safe to make sure the condition of `if` is exactly the same as the condition of assertion?
+While it does allow `configurePhase` to run successfully, the undefined callback errors remain for darktable:
 
-If you look closer, these patterns are not the same in every case. The `assert` is not always the first thing in `else` directly. Sometimes it's much deeper down. So the helper can't extract the assert itself.
-
-The only thing that's similar is `if !config.allowAliases && !condition then null else`. But I can't use `config.allowAliases` in `lib/`.. and now the benefit of writing up a helper in `lib/`diminishes a lot..
+```
+In file included from /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/glib-2.0/gobject/gobject.h:30,
+                 from /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/glib-2.0/gobject/gbinding.h:31,
+                 from /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/glib-2.0/glib-object.h:24,
+                 from /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/glib-2.0/gio/gioenums.h:30,
+                 from /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/glib-2.0/gio/giotypes.h:30,
+                 from /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/glib-2.0/gio/gio.h:28,
+                 from /nix/store/l0qkjddy24jalygaj1yxd33gk6vn0yyp-gtk+3-3.24.49-dev/include/gtk-3.0/gdk/gdkapplaunchcontext.h:28,
+                 from /nix/store/l0qkjddy24jalygaj1yxd33gk6vn0yyp-gtk+3-3.24.49-dev/include/gtk-3.0/gdk/gdk.h:32,
+                 from /nix/store/l0qkjddy24jalygaj1yxd33gk6vn0yyp-gtk+3-3.24.49-dev/include/gtk-3.0/gtk/gtk.h:30,
+                 from /build/darktable-5.2.0/src/common/utility.h:21,
+                 from /build/darktable-5.2.0/src/common/darktable.h:46,
+                 from /build/darktable-5.2.0/src/common/colorlabels.h:21,
+                 from /build/darktable-5.2.0/src/bauhaus/bauhaus.h:23,
+                 from /build/darktable-5.2.0/src/gui/preferences.c:22:
+/build/darktable-5.2.0/build/nix/store/adp62hfvsi1cxb8lwfynzc81ka3wv2bl-darktable-5.2.0/bin/preferences_gen.h: In function 'init_tab_generated':
+/build/darktable-5.2.0/build/nix/store/adp62hfvsi1cxb8lwfynzc81ka3wv2bl-darktable-5.2.0/bin/preferences_gen.h:4365:62: error: 'preferences_changed_callback_id325' undeclared (first use in this function); did you mean 'preferences_changed_callback_id324'?
+ 4365 |     g_signal_connect(G_OBJECT(widget), "changed", G_CALLBACK(preferences_changed_callback_id325), labdef);
+      |                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/build/darktable-5.2.0/build/nix/store/adp62hfvsi1cxb8lwfynzc81ka3wv2bl-darktable-5.2.0/bin/preferences_gen.h:4365:62: note: each undeclared identifier is reported only once for each function it appears in
+/build/darktable-5.2.0/build/nix/store/adp62hfvsi1cxb8lwfynzc81ka3wv2bl-darktable-5.2.0/bin/preferences_gen.h:4366:63: error: 'preferences_response_callback_id326' undeclared (first use in this function); did you mean 'preferences_response_callback_id126'?
+ 4366 |     g_signal_connect(G_OBJECT(dialog), "response", G_CALLBACK(preferences_response_callback_id326), widget);
+      |                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/build/darktable-5.2.0/build/nix/store/adp62hfvsi1cxb8lwfynzc81ka3wv2bl-darktable-5.2.0/bin/preferences_gen.h:4376:74: error: 'reset_widget_id327' undeclared (first use in this function); did you mean 'reset_widget_id37'?
+ 4376 |     g_signal_connect(G_OBJECT(labelev), "button-press-event", G_CALLBACK(reset_widget_id327), (gpointer)widget);
+      |                                                                          ^~~~~~~~~~~~~~~~~~
+/build/darktable-5.2.0/build/nix/store/adp62hfvsi1cxb8lwfynzc81ka3wv2bl-darktable-5.2.0/bin/preferences_gen.h:4404:62: error: 'preferences_changed_callback_id328' undeclared (first use in this function); did you mean 'preferences_changed_callback_id324'?
+ 4404 |     g_signal_connect(G_OBJECT(widget), "changed", G_CALLBACK(preferences_changed_callback_id328), labdef);
+      |                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
