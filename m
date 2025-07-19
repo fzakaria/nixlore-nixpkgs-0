@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-container: 2.57.0 -> 2.58.0
-Date: Sat, 19 Jul 2025 18:34:37 +0000
-Message-ID: <426726.patch.969e55f04605@nixpkgs.nixlore.dev>
-In-Reply-To: <426726@nixpkgs.nixlore.dev>
-References: <426726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strawberry: move to pkgs/by-name
+Date: Sat, 19 Jul 2025 18:42:11 +0000
+Message-ID: <426686.rc2217412222@nixpkgs.nixlore.dev>
+In-Reply-To: <426686.patch.f90b013049e5@nixpkgs.nixlore.dev>
+References: <426686@nixpkgs.nixlore.dev> <426686.patch.f90b013049e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426726/commits/969e55f04605a1eac69afb58029dd296254cd832
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426686#discussion_r2217412222
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-container/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2820,10 +2820,6 @@ with pkgs;
+>  
+>    sonobuoy = callPackage ../applications/networking/cluster/sonobuoy { };
+>  
+> -  strawberry-qt6 = qt6Packages.callPackage ../applications/audio/strawberry { };
 
-diff --git a/pkgs/development/python-modules/google-cloud-container/default.nix b/pkgs/development/python-modules/google-cloud-container/default.nix
-index 9370066bdc27..4c29575443c1 100644
---- a/pkgs/development/python-modules/google-cloud-container/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-container/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-container";
--  version = "2.57.0";
-+  version = "2.58.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_container";
-     inherit version;
--    hash = "sha256-+n5vWT9YNIuYvW3Vk0TJpgOOn7psC5hY4j2dJ4NG8Sk=";
-+    hash = "sha256-dA7lsWf3BmxIXXnPejksi21A7N9V0Ka27MeET8TNmts=";
-   };
- 
-   build-system = [ setuptools ];
+Looks like `strawberry-qt6` is gone without an alias being added in pkgs/top-level/aliases.nix?
