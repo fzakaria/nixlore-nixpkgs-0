@@ -1,62 +1,31 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cctools: adjust version string to official build
-Date: Sat, 19 Jul 2025 06:13:58 +0000
-Message-ID: <426586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cctools: adjust version string to upstream build
+Date: Sat, 19 Jul 2025 06:13:59 +0000
+Message-ID: <426586.patch.af09e3de7dbb@nixpkgs.nixlore.dev>
+In-Reply-To: <426586@nixpkgs.nixlore.dev>
+References: <426586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426586/commits/af09e3de7dbba1a3c3b33bebfe0af52b010b2d14
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/apple-oss-distributions/cctools/blob/cctools-1010.6/xcode/cctools.xcconfig#L11-L33 for reference.
-
-This changes the output of `libtool -V` to more closely match `/usr/bin/libtool`:
-```
-> /usr/bin/libtool -V
-Apple Inc. version cctools-1022.2
-> libtool -V
-Apple Inc. version cctools-1010.6
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cc/cctools/meson.build | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426586
-base-commit: f514d174ebbdcc5648a770552104d6b5460b893b
+diff --git a/pkgs/by-name/cc/cctools/meson.build b/pkgs/by-name/cc/cctools/meson.build
+index bfb4f06285d7..dfe412800ff4 100644
+--- a/pkgs/by-name/cc/cctools/meson.build
++++ b/pkgs/by-name/cc/cctools/meson.build
+@@ -12,7 +12,7 @@ project(
+             '-DCCTB_PROJECT=cctools',
+             '-DCCTB_PROJVERS=cctools-@version@',
+             '-DCCTB_VERSION=@version@',
+-            '-DCURRENT_PROJECT_VERSION="@version@"',
++            '-DCURRENT_PROJECT_VERSION=cctools-@version@',
+             '-DCODEDIRECTORY_SUPPORT',
+             '-DLTO_SUPPORT',
+         ],
