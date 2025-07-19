@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcontrolcenter: 0.5.0 -> 0.5.1
-Date: Sat, 19 Jul 2025 01:41:24 +0000
-Message-ID: <426548.patch.2319e923eaee@nixpkgs.nixlore.dev>
-In-Reply-To: <426548@nixpkgs.nixlore.dev>
-References: <426548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] high-tide: add missing glib-networking dependency
+Date: Sat, 19 Jul 2025 01:41:37 +0000
+Message-ID: <426459.c3091365551@nixpkgs.nixlore.dev>
+In-Reply-To: <426459@nixpkgs.nixlore.dev>
+References: <426459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426548/commits/2319e923eaee4234864621f768c96c40d15a7e6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426459#issuecomment-3091365551
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcontrolcenter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mc/mcontrolcenter/package.nix b/pkgs/by-name/mc/mcontrolcenter/package.nix
-index 13fa0a150ea9..bccafd9ed5aa 100644
---- a/pkgs/by-name/mc/mcontrolcenter/package.nix
-+++ b/pkgs/by-name/mc/mcontrolcenter/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mcontrolcenter";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "dmitry-s93";
-     repo = "MControlCenter";
-     rev = finalAttrs.version;
--    hash = "sha256-Gl+YnbUbwtwF2WHT39bIKh48qSIMe3fpzxgdvifR4DQ=";
-+    hash = "sha256-uWxEWLb2QOZlJ1d3LbORCc81kILB9N+0bzr+xzHAa7Y=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426459 --checkout commit`
+Commit: `626d3e6e6893a048be434b76bfad0b20f7acc738`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- high-tide
