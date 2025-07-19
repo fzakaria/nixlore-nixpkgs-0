@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitolite: 3.6.13 -> 3.6.14
-Date: Sat, 19 Jul 2025 00:37:43 +0000
-Message-ID: <426534.patch.74b3c0e35013@nixpkgs.nixlore.dev>
-In-Reply-To: <426534@nixpkgs.nixlore.dev>
-References: <426534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] forgejo: 11.0.3 -> 12.0.0
+Date: Sat, 19 Jul 2025 00:37:53 +0000
+Message-ID: <426530.c3091312980@nixpkgs.nixlore.dev>
+In-Reply-To: <426530@nixpkgs.nixlore.dev>
+References: <426530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426534/commits/74b3c0e35013fda4063f6c134b3076e61283c18b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426530#issuecomment-3091312980
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitolite/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#426530](https://github.com/NixOS/nixpkgs/pull/426530)
 
-diff --git a/pkgs/by-name/gi/gitolite/package.nix b/pkgs/by-name/gi/gitolite/package.nix
-index 79b5169df336..1b6f70024d9a 100644
---- a/pkgs/by-name/gi/gitolite/package.nix
-+++ b/pkgs/by-name/gi/gitolite/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gitolite";
--  version = "3.6.13";
-+  version = "3.6.14";
- 
-   src = fetchFromGitHub {
-     owner = "sitaramc";
-     repo = "gitolite";
-     rev = "v${version}";
--    hash = "sha256-/VBu+aepIrxWc2padPa/WoXbIdKfIwqmA/M8d1GE5FI=";
-+    hash = "sha256-BwpqvjpHzoypV91W/QReAgiNrmpxZ0IE3W/bpCVO1GE=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 426530 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16382772130
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- forgejo
+- forgejo.data
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- forgejo
+- forgejo.data
