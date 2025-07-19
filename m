@@ -1,15 +1,20 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] prometheus: disable failing test on aarch64
-Date: Sat, 19 Jul 2025 06:31:18 +0000
-Message-ID: <426588.merged.1752906678@nixpkgs.nixlore.dev>
-In-Reply-To: <426588@nixpkgs.nixlore.dev>
-References: <426588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] sudo-rs: fix manpages install
+Date: Sat, 19 Jul 2025 06:35:09 +0000
+Message-ID: <426590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426588
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426590
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 3fa80f6f1d3ab1152367b7c0163184fc29ea866d.
+Bot-based backport to `release-25.05`, triggered by a label in #423278.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426590
+base-commit: 3fa80f6f1d3ab1152367b7c0163184fc29ea866d
