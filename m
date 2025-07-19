@@ -1,15 +1,15 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lakectl: 1.61.0 -> 1.63.0
-Date: Sat, 19 Jul 2025 03:43:29 +0000
-Message-ID: <426299.c3091472514@nixpkgs.nixlore.dev>
+Date: Sat, 19 Jul 2025 03:43:37 +0000
+Message-ID: <426299.merged.1752896617@nixpkgs.nixlore.dev>
 In-Reply-To: <426299@nixpkgs.nixlore.dev>
 References: <426299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426299#issuecomment-3091472514
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426299
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 25bb5e528342df8288d6df0ef6f4e953489931b2.
