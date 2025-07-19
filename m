@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytestCheckHook: reduce parentheses for -m and -k options
-Date: Sat, 19 Jul 2025 11:45:42 +0000
-Message-ID: <426649.c3092306333@nixpkgs.nixlore.dev>
-In-Reply-To: <426649@nixpkgs.nixlore.dev>
-References: <426649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: move throws to aliases
+Date: Sat, 19 Jul 2025 11:48:45 +0000
+Message-ID: <426639.r3035354136@nixpkgs.nixlore.dev>
+In-Reply-To: <426639@nixpkgs.nixlore.dev>
+References: <426639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426649#issuecomment-3092306333
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426639#pullrequestreview-3035354136
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The only case left is when both enabled and disabled items are joined.
+Approved.
 
-Just noticed the implementation doesn't match that example, yet. It's the minimum required, but we still do `(a or b) and (not c and not d)` right now.
-
-Edit: Fixed in the force push.
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>
