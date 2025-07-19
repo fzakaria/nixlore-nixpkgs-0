@@ -1,17 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.8.0 -> 1.9.0
-Date: Sat, 19 Jul 2025 09:32:41 +0000
-Message-ID: <426436.r3035308825@nixpkgs.nixlore.dev>
-In-Reply-To: <426436@nixpkgs.nixlore.dev>
-References: <426436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/top-level/stage.nix: fix allowVariants with variants set
+Date: Sat, 19 Jul 2025 09:41:39 +0000
+Message-ID: <426490.merged.1752918099@nixpkgs.nixlore.dev>
+In-Reply-To: <426490@nixpkgs.nixlore.dev>
+References: <426490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426436#pullrequestreview-3035308825
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426490
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Merged into master as 9255558c372e4792681443555fd03ac838c6d4c6.
