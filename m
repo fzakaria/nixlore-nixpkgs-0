@@ -1,25 +1,53 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: move throws to aliases
-Date: Sat, 19 Jul 2025 14:29:59 +0000
-Message-ID: <426639.rc2217333441@nixpkgs.nixlore.dev>
-In-Reply-To: <426639.rc2217324948@nixpkgs.nixlore.dev>
-References: <426639@nixpkgs.nixlore.dev> <426639.rc2217324948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: 25.07 -> 25.07.1
+Date: Sat, 19 Jul 2025 14:30:51 +0000
+Message-ID: <426671.c3092381136@nixpkgs.nixlore.dev>
+In-Reply-To: <426671@nixpkgs.nixlore.dev>
+References: <426671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426639#discussion_r2217333441
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426671#issuecomment-3092381136
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-> @@ -108,7 +112,11 @@ self: super: {
->  
->    doctest = dontCheck super.doctest;
->  
-> -  haskell-language-server = throw "haskell-language-server has dropped support for ghc 9.0 in version 2.4.0.0, please use a newer ghc version or an older nixpkgs version";
-> +  haskell-language-server =
+## `nixpkgs-review` result
 
-I would still need to mark it broken as well in the `preBuild` case, otherwise eval in CI would fail in the later step. But once it's broken, the user will not make it to that throw.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Will do the throw/broken depending on the alias config.
+Command: `nixpkgs-review pr 426671`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16389386596
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- evil-helix
+- helix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- evil-helix
+- helix
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- evil-helix
+- helix
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- evil-helix
+- helix
