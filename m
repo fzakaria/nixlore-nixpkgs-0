@@ -1,19 +1,21 @@
-From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.18.6 -> 2.18.7
-Date: Sat, 19 Jul 2025 13:45:56 +0000
-Message-ID: <426366.r3035377170@nixpkgs.nixlore.dev>
-In-Reply-To: <426366@nixpkgs.nixlore.dev>
-References: <426366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.compiler: (make built) add libnuma paths to pkg db
+Date: Sat, 19 Jul 2025 13:49:32 +0000
+Message-ID: <426196.c3092361601@nixpkgs.nixlore.dev>
+In-Reply-To: <426196@nixpkgs.nixlore.dev>
+References: <426196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426366#pullrequestreview-3035377170
-X-GitHub-Login: HarisDotParis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426196#issuecomment-3092361601
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm pretty confident about the patch since it just does what GHC does for libdw (which is very similar: an optional dependency of rts):
 
-Tested and works without issue.
+- [mk/config.mk.in](https://gitlab.haskell.org/ghc/ghc/-/blob/ghc-9.4.8-release/mk/config.mk.in?ref_type=tags#L319-321)
+- [rts/ghc.mk](https://gitlab.haskell.org/ghc/ghc/-/blob/ghc-9.4.8-release/rts/ghc.mk?ref_type=tags#L568-574)
+- [rts/rts.cabal](https://gitlab.haskell.org/ghc/ghc/-/blob/ghc-9.4.8-release/rts/package.conf.in) (just search for libdw)
 
-Reviewed-by: HarisDotParis <HarisDotParis@users.noreply.github.com>
+We could possibly also duplicate the logic in [the rts cabal file](https://gitlab.haskell.org/ghc/ghc/-/blob/ghc-9.4.8-release/rts/package.conf.in), though that probably just matters for compiling rts which hasn't given us trouble so far.
