@@ -1,15 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] mautrix-signal: 0.8.4 -> 0.8.5
-Date: Sat, 19 Jul 2025 11:16:19 +0000
-Message-ID: <426631.merged.1752923779@nixpkgs.nixlore.dev>
-In-Reply-To: <426631@nixpkgs.nixlore.dev>
-References: <426631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] meshcentral: 1.1.46 -> 1.1.47
+Date: Sat, 19 Jul 2025 11:16:26 +0000
+Message-ID: <426632.merged.1752923786@nixpkgs.nixlore.dev>
+In-Reply-To: <426632@nixpkgs.nixlore.dev>
+References: <426632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426632
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 24b17d71847f9a08aa0e091e10bcc4b0c471ac11.
+Merged into release-25.05 as 4d42c87bcbfa788494013891ae6a9dc4c7255ca0.
