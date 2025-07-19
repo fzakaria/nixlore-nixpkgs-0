@@ -1,40 +1,31 @@
-From: "Julius Michaelis" <gitter@liftm.de>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pybind11-protobuf: downgrade abseil-cpp to fix build
-Date: Sat, 19 Jul 2025 10:43:22 +0000
-Message-ID: <426630.patch.1910563bb3c0@nixpkgs.nixlore.dev>
-In-Reply-To: <426630@nixpkgs.nixlore.dev>
-References: <426630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] typespec: 0.64.0 -> 1.1.0
+Date: Sat, 19 Jul 2025 10:43:54 +0000
+Message-ID: <426624.r3035337401@nixpkgs.nixlore.dev>
+In-Reply-To: <426624@nixpkgs.nixlore.dev>
+References: <426624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426630/commits/1910563bb3c0a76aae035d578a8c094c5646baa7
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426624#pullrequestreview-3035337401
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pybind11-protobuf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pybind11-protobuf/default.nix b/pkgs/development/python-modules/pybind11-protobuf/default.nix
-index 99dcb8e5bc45..c38601de9b72 100644
---- a/pkgs/development/python-modules/pybind11-protobuf/default.nix
-+++ b/pkgs/development/python-modules/pybind11-protobuf/default.nix
-@@ -4,7 +4,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   cmake,
--  abseil-cpp,
-+  abseil-cpp_202407, # downgrade, same reason as toplevel protobuf_29
-   protobuf_29,
-   pybind11,
-   zlib,
-@@ -31,7 +31,7 @@ buildPythonPackage {
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [
--    abseil-cpp
-+    abseil-cpp_202407
-     protobuf_29
-     pybind11
-     zlib
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426624`
+Commit: `fb8214ca5b0394620b317efd36cd37ba1e26ebc7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typespec
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
