@@ -1,45 +1,72 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] hyprlandPlugins.hyprscroller: make throw an alias
-Date: Sat, 19 Jul 2025 11:03:29 +0000
-Message-ID: <426639.patch.62dbe1ca37a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haskell.packages.ghc{90,92}.haskell-language-server: make throw an alias
+Date: Sat, 19 Jul 2025 11:03:30 +0000
+Message-ID: <426639.patch.1d4e0690fbc0@nixpkgs.nixlore.dev>
 In-Reply-To: <426639@nixpkgs.nixlore.dev>
 References: <426639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426639/commits/62dbe1ca37a764bf08ff69666307fbe0e49f44e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426639/commits/1d4e0690fbc07f77286fd910c09564caf4921b62
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required to make CI work properly.
+Same reasoning as commits before.
 ---
- .../window-managers/hyprwm/hyprland-plugins/default.nix    | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../haskell-modules/configuration-ghc-9.0.x.nix       | 11 +++++++++--
+ .../haskell-modules/configuration-ghc-9.2.x.nix       | 11 +++++++++--
+ 2 files changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-index da2b2cbd51af..8cd3353bfcd1 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-@@ -1,4 +1,5 @@
- {
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+index 7c6439d1746e..a476886358b1 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+@@ -1,4 +1,8 @@
+-{ pkgs, haskellLib }:
++{
 +  config,
-   lib,
-   callPackage,
-   pkg-config,
-@@ -28,12 +29,12 @@ let
-     { hypr-dynamic-cursors = import ./hypr-dynamic-cursors.nix; }
-     { hyprfocus = import ./hyprfocus.nix; }
-     { hyprgrass = import ./hyprgrass.nix; }
--    {
--      hyprscroller = throw "hyprlandPlugins.hyprscroller has been removed as the upstream project is deprecated. Consider using `hyprlandPlugins.hyprscrolling`.";
--    } # Added 2025-05-09
-     { hyprspace = import ./hyprspace.nix; }
-     { hyprsplit = import ./hyprsplit.nix; }
-     (import ./hyprland-plugins.nix)
-+    (lib.optionalAttrs config.allowAliases {
-+      hyprscroller = throw "hyprlandPlugins.hyprscroller has been removed as the upstream project is deprecated. Consider using `hyprlandPlugins.hyprscrolling`."; # Added 2025-05-09
-+    })
-   ];
- in
- (lib.mapAttrs (name: plugin: callPackage plugin { inherit mkHyprlandPlugin; }) plugins)
++  pkgs,
++  haskellLib,
++}:
+ 
+ with haskellLib;
+ 
+@@ -108,7 +112,10 @@ self: super: {
+ 
+   doctest = dontCheck super.doctest;
+ 
+-  haskell-language-server = throw "haskell-language-server has dropped support for ghc 9.0 in version 2.4.0.0, please use a newer ghc version or an older nixpkgs version";
++  haskell-language-server =
++    lib.throwIf config.allowAliases
++      "haskell-language-server has dropped support for ghc 9.0 in version 2.4.0.0, please use a newer ghc version or an older nixpkgs version"
++      (markBroken super.haskell-language-server);
+ 
+   # Needs to use ghc-lib due to incompatible GHC
+   ghc-tags = doDistribute self.ghc-tags_1_5;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index 6d85d85a8617..cd67a884e853 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -1,4 +1,8 @@
+-{ pkgs, haskellLib }:
++{
++  config,
++  pkgs,
++  haskellLib,
++}:
+ 
+ with haskellLib;
+ 
+@@ -74,7 +78,10 @@ self: super: {
+     }
+   );
+ 
+-  haskell-language-server = throw "haskell-language-server has dropped support for ghc 9.2 in version 2.10.0.0, please use a newer ghc version or an older nixpkgs version";
++  haskell-language-server =
++    lib.throwIf config.allowAliases
++      "haskell-language-server has dropped support for ghc 9.2 in version 2.10.0.0, please use a newer ghc version or an older nixpkgs version"
++      (markBroken super.haskell-language-server);
+ 
+   # For GHC < 9.4, some packages need data-array-byte as an extra dependency
+   hashable = addBuildDepends [ self.data-array-byte ] super.hashable;
