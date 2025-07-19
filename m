@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Sylonin" <Sylonin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opendrop: migrate to by-name
-Date: Sat, 19 Jul 2025 17:29:30 +0000
-Message-ID: <426699.r3035449982@nixpkgs.nixlore.dev>
-In-Reply-To: <426699@nixpkgs.nixlore.dev>
-References: <426699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tldx: 1.2.4 -> 1.3.0
+Date: Sat, 19 Jul 2025 17:29:45 +0000
+Message-ID: <426703.r3035450038@nixpkgs.nixlore.dev>
+In-Reply-To: <426703@nixpkgs.nixlore.dev>
+References: <426703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426699#pullrequestreview-3035449982
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426703#pullrequestreview-3035450038
+X-GitHub-Login: Sylonin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Reviewed-by: Sylonin <Sylonin@users.noreply.github.com>
