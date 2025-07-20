@@ -1,116 +1,33 @@
-From: "Joshua Peek" <josh@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages312.mcp: 1.9.4 -> 1.12.0
-Date: Sun, 20 Jul 2025 20:45:40 +0000
-Message-ID: <427011.patch.b0ba84bbc105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages312.mcp: 1.9.4 -> 1.12.0
+Date: Sun, 20 Jul 2025 20:45:52 +0000
+Message-ID: <427011.r3036175160@nixpkgs.nixlore.dev>
 In-Reply-To: <427011@nixpkgs.nixlore.dev>
 References: <427011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427011/commits/b0ba84bbc1052faf31fc213b47928684e9a27921
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427011#pullrequestreview-3036175160
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mcp/default.nix            | 39 ++++++-------------
- 1 file changed, 12 insertions(+), 27 deletions(-)
+## Pull Request Overview
 
-diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
-index b3564681af90..41ab3a65b4cb 100644
---- a/pkgs/development/python-modules/mcp/default.nix
-+++ b/pkgs/development/python-modules/mcp/default.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -11,6 +10,7 @@
-   anyio,
-   httpx,
-   httpx-sse,
-+  jsonschema,
-   pydantic,
-   pydantic-settings,
-   python-multipart,
-@@ -28,6 +28,7 @@
-   websockets,
- 
-   # tests
-+  dirty-equals,
-   inline-snapshot,
-   pytest-asyncio,
-   pytest-examples,
-@@ -38,14 +39,14 @@
- 
- buildPythonPackage rec {
-   pname = "mcp";
--  version = "1.9.4";
-+  version = "1.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "modelcontextprotocol";
-     repo = "python-sdk";
-     tag = "v${version}";
--    hash = "sha256-VXbu/wHbXGS+cISJVUgCVEpTmZc0VfckNRoMj3GDi/A=";
-+    hash = "sha256-Ta7QoGtocQUPjKsUUgXKfZC7meahdbKgVkEoYGeit+U=";
-   };
- 
-   postPatch = ''
-@@ -64,6 +65,7 @@ buildPythonPackage rec {
-     anyio
-     httpx
-     httpx-sse
-+    jsonschema
-     pydantic
-     pydantic-settings
-     python-multipart
-@@ -88,6 +90,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "mcp" ];
- 
-   nativeCheckInputs = [
-+    dirty-equals
-     inline-snapshot
-     pytest-asyncio
-     pytest-examples
-@@ -96,31 +99,13 @@ buildPythonPackage rec {
-     requests
-   ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 
--  pytestFlags = [
--    "-Wignore::pydantic.warnings.PydanticDeprecatedSince211"
--  ];
--
--  disabledTests =
--    [
--      # attempts to run the package manager uv
--      "test_command_execution"
--
--      # performance-dependent test
--      "test_messages_are_executed_concurrently"
--
--      # ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
--      "test_client_session_version_negotiation_failure"
-+  disabledTests = [
-+    # attempts to run the package manager uv
-+    "test_command_execution"
- 
--      # AttributeError: 'coroutine' object has no attribute 'client_metadata'
--      "TestOAuthClientProvider"
--
--      # inline_snapshot._exceptions.UsageError: snapshot value should not change. Use Is(...) for dynamic snapshot parts
--      "test_build_metadata"
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      # Flaky: ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
--      "test_notification_validation_error"
--    ];
-+    # ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
-+    "test_lifespan_cleanup_executed"
-+  ];
- 
-   __darwinAllowLocalNetworking = true;
- 
+This PR updates the Python package `mcp` (Model Context Protocol) from version 1.9.4 to 1.12.0, incorporating new dependencies and simplifying test configuration.
+
+- Updates version from 1.9.4 to 1.12.0 with corresponding hash update
+- Adds new dependencies: `jsonschema` and `dirty-equals` for runtime and testing respectively
+- Simplifies test configuration by removing pytest flags and consolidating disabled tests
+
+Comments suppressed due to low confidence (2)
+**pkgs/development/python-modules/mcp/default.nix:3**
+* The removal of `stdenv` import should be verified against its usage in the Darwin-specific disabled tests that were also removed. Ensure `stdenv.hostPlatform.isDarwin` is not referenced elsewhere in the file.
+```
+  buildPythonPackage,
+```
+**pkgs/development/python-modules/mcp/default.nix:107**
+* The new disabled test `test_lifespan_cleanup_executed` suggests potential issues with cleanup functionality. Consider investigating if this represents a regression or environment-specific issue that should be addressed rather than permanently disabled.
+```
+    "test_lifespan_cleanup_executed"
+```
