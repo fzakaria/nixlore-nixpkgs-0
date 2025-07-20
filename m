@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skops: Ignore new DeprecationWarning that breaks testing
-Date: Sun, 20 Jul 2025 05:07:46 +0000
-Message-ID: <426189.merged.1752988066@nixpkgs.nixlore.dev>
-In-Reply-To: <426189@nixpkgs.nixlore.dev>
-References: <426189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.50.7 -> 0.50.9
+Date: Sun, 20 Jul 2025 05:53:05 +0000
+Message-ID: <426146.r3035730877@nixpkgs.nixlore.dev>
+In-Reply-To: <426146@nixpkgs.nixlore.dev>
+References: <426146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426189
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426146#pullrequestreview-3035730877
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 890b559edbc57372c51175c195c4ca12c78f2139.
+Approved.
+
+Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>
