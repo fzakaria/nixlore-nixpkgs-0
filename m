@@ -1,53 +1,57 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresql.pg_config: make overrideable
-Date: Sun, 20 Jul 2025 09:49:28 +0000
-Message-ID: <426704.c3094402704@nixpkgs.nixlore.dev>
-In-Reply-To: <426704@nixpkgs.nixlore.dev>
-References: <426704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] ciscoPacketTracer{7,8}: use libxml2_13 that has patches for CVEs, fix desktop icons, refactor
+Date: Sun, 20 Jul 2025 09:49:34 +0000
+Message-ID: <426866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426704#issuecomment-3094402704
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426866
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- [x] Depends on/follow up for: https://github.com/NixOS/nixpkgs/pull/421740 (this has hit staging-next)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This fixes the security warning, as `libxml2_13` includes CVE patches. I also made some other refactoring changes and smaller fixes.
 
-Command: `nixpkgs-review pr 426704 --checkout commit --package postgresql_18.pg_config --package postgresql_13.pg_config --package libpq.pg_config --package postgresql.pg_config --package postgresql_jit.pg_config`
-Commit: `a7ff1c9901fdcad97247401301c0d550be0bb970`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- libpq.pg_config
-- postgresql.pg_config
-- postgresql_13.pg_config
-- postgresql_18.pg_config
-- postgresql_jit.pg_config
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- libpq.pg_config
-- postgresql.pg_config
-- postgresql_13.pg_config
-- postgresql_18.pg_config
-- postgresql_jit.pg_config
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- libpq.pg_config
-- postgresql.pg_config
-- postgresql_13.pg_config
-- postgresql_18.pg_config
-- postgresql_jit.pg_config
+GitHub: https://github.com/NixOS/nixpkgs/pull/426866
+base-commit: 7033b847e8ef1e0cf7b49b6f26b99abb04d823cb
