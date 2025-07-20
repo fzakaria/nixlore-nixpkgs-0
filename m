@@ -1,17 +1,19 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsncd: Skip some tests on big-endian
-Date: Sun, 20 Jul 2025 07:18:42 +0000
-Message-ID: <426747.r3035864016@nixpkgs.nixlore.dev>
-In-Reply-To: <426747@nixpkgs.nixlore.dev>
-References: <426747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] formats.kdl: init (usage ergonomics)
+Date: Sun, 20 Jul 2025 07:21:56 +0000
+Message-ID: <426828.c3093830444@nixpkgs.nixlore.dev>
+In-Reply-To: <426828@nixpkgs.nixlore.dev>
+References: <426828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426747#pullrequestreview-3035864016
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-3093830444
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+nice work! these are angles i definitely had not taken into account at #412029.
 
-Reviewed-by: picnoir <picnoir@users.noreply.github.com>
+it maybe does feel unfortunate aspects like extent of laziness aren't as easy to test.
+
+on others having worked on kdl from nix and might be able to provide feedback, i can mostly find home-manager's `toKDL` function @h7x4 wrote for its zellij module - a function further worked on by @GaetanLepage and @quentinmit.
