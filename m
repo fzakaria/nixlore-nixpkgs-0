@@ -1,57 +1,38 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sigil: 2.5.2 -> 2.6.0 and wrap qt app
-Date: Sun, 20 Jul 2025 07:18:16 +0000
-Message-ID: <426845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sigil: 2.5.2 -> 2.6.0
+Date: Sun, 20 Jul 2025 07:18:17 +0000
+Message-ID: <426845.patch.3f9ae4be8ec6@nixpkgs.nixlore.dev>
+In-Reply-To: <426845@nixpkgs.nixlore.dev>
+References: <426845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426845/commits/3f9ae4be8ec6a8b18c49bb48487e617bf0d24460
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-$out/bin/sigil is a shell script, not an ELF file, so it will not be wrapped automatically.
-
-Reference: https://nixos.org/manual/nixpkgs/unstable/#qt-runtime-dependencies
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/si/sigil/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426845
-base-commit: bea2d4fc6c0c05598f0fd854410adcda6650536b
+diff --git a/pkgs/by-name/si/sigil/package.nix b/pkgs/by-name/si/sigil/package.nix
+index c59b70df0f08..5f011ef0c114 100644
+--- a/pkgs/by-name/si/sigil/package.nix
++++ b/pkgs/by-name/si/sigil/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sigil";
+-  version = "2.5.2";
++  version = "2.6.0";
+ 
+   src = fetchFromGitHub {
+     repo = "Sigil";
+     owner = "Sigil-Ebook";
+     tag = version;
+-    hash = "sha256-nMPBkAAah4qbatvtfkCJqdo6BVL0NuxFZEHhSiB4uXY=";
++    hash = "sha256-orOuY+gCh7X24jfnGgCbqRWDbtQqrlopYx9sWN2VawA=";
+   };
+ 
+   pythonPath = with python3Packages; [ lxml ];
