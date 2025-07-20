@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rookeur" <Rookeur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weaviate: 1.31.4 -> 1.31.6
-Date: Sun, 20 Jul 2025 12:01:22 +0000
-Message-ID: <426904.patch.3ff29ef45803@nixpkgs.nixlore.dev>
-In-Reply-To: <426904@nixpkgs.nixlore.dev>
-References: <426904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solhint: init at 6.0.0
+Date: Sun, 20 Jul 2025 12:04:18 +0000
+Message-ID: <426905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426904/commits/3ff29ef45803c1fa20f48911478d3c2e7040b031
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426905
+X-GitHub-Login: Rookeur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/weaviate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/we/weaviate/package.nix b/pkgs/by-name/we/weaviate/package.nix
-index b8933e50499b..e5f9df2c338c 100644
---- a/pkgs/by-name/we/weaviate/package.nix
-+++ b/pkgs/by-name/we/weaviate/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "weaviate";
--  version = "1.31.4";
-+  version = "1.31.6";
- 
-   src = fetchFromGitHub {
-     owner = "weaviate";
-     repo = "weaviate";
-     rev = "v${version}";
--    hash = "sha256-DarJN5fbeuhAc1hFAGJR+aqgSWjMblqcj+rMyOdjMKQ=";
-+    hash = "sha256-UuvIMmN4gyAzXB9ZXmPATOyFt7hNVh2r+c+Ho1Tn/WA=";
-   };
- 
-   vendorHash = "sha256-xAP9jrkpQFoGovTL5nymG2CYxwseJ3Be3NoVVrWXDYs=";
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426905
+base-commit: 6967509bb46fbe154706776c9c3ba36db8c9be8c
