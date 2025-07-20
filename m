@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: include git by default
-Date: Sun, 20 Jul 2025 16:20:11 +0000
-Message-ID: <426916.closed.1753028411@nixpkgs.nixlore.dev>
-In-Reply-To: <426916@nixpkgs.nixlore.dev>
-References: <426916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] odamex: 0.9.5 -> 11.0.0
+Date: Sun, 20 Jul 2025 16:20:17 +0000
+Message-ID: <426898.c3094629929@nixpkgs.nixlore.dev>
+In-Reply-To: <426898@nixpkgs.nixlore.dev>
+References: <426898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426916
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426898#issuecomment-3094629929
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@yuria256 merge not permitted (#305350): 
+CommitterPR: pr author is not committer
+R-Ryantm Maintainer merge: pr author is not r-ryantm
