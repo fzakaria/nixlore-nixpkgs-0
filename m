@@ -1,55 +1,71 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poetry: skip sandbox-violating test on darwin
-Date: Sun, 20 Jul 2025 18:45:39 +0000
-Message-ID: <426987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poetry: skip sandbox-violating test on darwin
+Date: Sun, 20 Jul 2025 18:45:40 +0000
+Message-ID: <426987.patch.d66e41d50fb4@nixpkgs.nixlore.dev>
+In-Reply-To: <426987@nixpkgs.nixlore.dev>
+References: <426987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426987/commits/d66e41d50fb495134955b4a227a9f209c032ffcb
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test tries to access the system Python at `/Library/Frameworks/Python.framework`
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/po/poetry/unwrapped.nix | 42 ++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426987
-base-commit: f16862ebd2506264a7ccff022e8664ab084d97de
+diff --git a/pkgs/by-name/po/poetry/unwrapped.nix b/pkgs/by-name/po/poetry/unwrapped.nix
+index 6c70694ff3f6..7dd662686313 100644
+--- a/pkgs/by-name/po/poetry/unwrapped.nix
++++ b/pkgs/by-name/po/poetry/unwrapped.nix
+@@ -128,24 +128,30 @@ buildPythonPackage rec {
+     unset no_proxy
+   '';
+ 
+-  disabledTests = [
+-    "test_builder_should_execute_build_scripts"
+-    "test_env_system_packages_are_relative_to_lib"
+-    "test_install_warning_corrupt_root"
+-    "test_no_additional_output_in_verbose_mode"
+-    "test_project_plugins_are_installed_in_project_folder"
+-    "test_application_command_not_found_messages"
+-    # PermissionError: [Errno 13] Permission denied: '/build/pytest-of-nixbld/pytest-0/popen-gw3/test_find_poetry_managed_pytho1/.local/share/pypoetry/python/pypy@3.10.8/bin/python'
+-    "test_list_poetry_managed"
+-    "test_list_poetry_managed"
+-    "test_find_all_with_poetry_managed"
+-    "test_find_poetry_managed_pythons"
+-    # Flaky
+-    "test_threading_property_types"
+-    "test_threading_single_thread_safe"
+-    "test_threading_property_caching"
+-    "test_threading_atomic_cached_property_different_instances"
+-  ];
++  disabledTests =
++    [
++      "test_builder_should_execute_build_scripts"
++      "test_env_system_packages_are_relative_to_lib"
++      "test_install_warning_corrupt_root"
++      "test_no_additional_output_in_verbose_mode"
++      "test_project_plugins_are_installed_in_project_folder"
++      "test_application_command_not_found_messages"
++      # PermissionError: [Errno 13] Permission denied: '/build/pytest-of-nixbld/pytest-0/popen-gw3/test_find_poetry_managed_pytho1/.local/share/pypoetry/python/pypy@3.10.8/bin/python'
++      "test_list_poetry_managed"
++      "test_list_poetry_managed"
++      "test_find_all_with_poetry_managed"
++      "test_find_poetry_managed_pythons"
++      # Flaky
++      "test_threading_property_types"
++      "test_threading_single_thread_safe"
++      "test_threading_property_caching"
++      "test_threading_atomic_cached_property_different_instances"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # Sandbox violation:
++      # PermissionError: [Errno 1] Operation not permitted: '/Library/Frameworks/Python.framework/Versions'
++      "test_find_all"
++    ];
+ 
+   pytestFlagsArray = [
+     "-m 'not network'"
