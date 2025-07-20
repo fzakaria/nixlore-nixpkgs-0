@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brewtarget: 4.1.2 -> 4.1.3
-Date: Sun, 20 Jul 2025 20:47:21 +0000
-Message-ID: <427012.patch.6d8bc6e0f6ef@nixpkgs.nixlore.dev>
-In-Reply-To: <427012@nixpkgs.nixlore.dev>
-References: <427012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp3: introduce patch to fix crashing issue
+Date: Sun, 20 Jul 2025 20:50:54 +0000
+Message-ID: <427003.r3036177397@nixpkgs.nixlore.dev>
+In-Reply-To: <427003@nixpkgs.nixlore.dev>
+References: <427003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427012/commits/6d8bc6e0f6ef359e34c227762db15abff87635fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427003#pullrequestreview-3036177397
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brewtarget/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/br/brewtarget/package.nix b/pkgs/by-name/br/brewtarget/package.nix
-index 2839145ea063..6ccbf7403907 100644
---- a/pkgs/by-name/br/brewtarget/package.nix
-+++ b/pkgs/by-name/br/brewtarget/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "brewtarget";
--  version = "4.1.2";
-+  version = "4.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "Brewtarget";
-     repo = "brewtarget";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-a22XXxCuJuaGyRPj15JlLErA7ANrCgzy1vqy+IHzxDk=";
-+    hash = "sha256-VVdihVdNIAtPlugqGWDWvxMdOFGLnRmewPt6BgvbxBk=";
-     fetchSubmodules = true;
-   };
- 
+I tested locally on x86_64-linux, and can confirm the patch does fix the crash.
+
+Looks to be the same patch here: https://gitlab.gnome.org/GNOME/gimp/-/commit/1685c86af5d6253151d0056a9677ba469ea10164.diff
+
+Reviewed-by: jonhermansen <jonhermansen@users.noreply.github.com>
