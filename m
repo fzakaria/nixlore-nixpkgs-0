@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.plopp: 25.07.0 -> 25.07.1
-Date: Sun, 20 Jul 2025 16:40:04 +0000
-Message-ID: <426862.merged.1753029604@nixpkgs.nixlore.dev>
-In-Reply-To: <426862@nixpkgs.nixlore.dev>
-References: <426862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: fix build with arrow 20
+Date: Sun, 20 Jul 2025 16:49:31 +0000
+Message-ID: <426609.c3094644583@nixpkgs.nixlore.dev>
+In-Reply-To: <426609@nixpkgs.nixlore.dev>
+References: <426609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426862
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426609#issuecomment-3094644583
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fce1eecaf7cd423167a635aea480b8eb730d0468.
+I reproduced the test failure and I have no idea why. I really need help.
