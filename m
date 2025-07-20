@@ -1,29 +1,19 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] icecream-sundae: init at v1.1.0
-Date: Sun, 20 Jul 2025 16:12:21 +0000
-Message-ID: <426953.rc2217874669@nixpkgs.nixlore.dev>
-In-Reply-To: <426953.rc2217863268@nixpkgs.nixlore.dev>
-References: <426953@nixpkgs.nixlore.dev> <426953.rc2217863268@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jul 2025 16:13:26 +0000
+Message-ID: <426953.r3036086786@nixpkgs.nixlore.dev>
+In-Reply-To: <426953@nixpkgs.nixlore.dev>
+References: <426953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426953#discussion_r2217874669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426953#pullrequestreview-3036086786
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ic/icecream-sundae/package.nix b/pkgs/by-name/ic/icecream-sundae/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    zstd
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    meson
-> +    ninja
-> +    pkg-config
-> +    cmake
+Approved.
 
-> Same with the meson
+Looks good, compiles good. Ah, and you have a typo in the PR title :stuck_out_tongue_winking_eye:
 
-well, it only has `meson.build` inside, no traces of cmake
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
