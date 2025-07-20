@@ -1,61 +1,40 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] ciscoPacketTracer7: use libxml2_13
-Date: Sun, 20 Jul 2025 09:49:37 +0000
-Message-ID: <426866.patch.9eaf74287700@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] ciscoPacketTracer7: remove `with lib;`, reorder `meta` attrs
+Date: Sun, 20 Jul 2025 09:49:38 +0000
+Message-ID: <426866.patch.ddaee446ef07@nixpkgs.nixlore.dev>
 In-Reply-To: <426866@nixpkgs.nixlore.dev>
 References: <426866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426866/commits/9eaf74287700b0172863194d0e25e0dcd5022706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426866/commits/ddaee446ef0796527477abd9457fa4d9e5ed5db7
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ci/ciscoPacketTracer7/package.nix | 18 ++----------------
- 1 file changed, 2 insertions(+), 16 deletions(-)
+ pkgs/by-name/ci/ciscoPacketTracer7/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ci/ciscoPacketTracer7/package.nix b/pkgs/by-name/ci/ciscoPacketTracer7/package.nix
-index bbdead8e26a8..bb86979e75e9 100644
+index bb86979e75e9..ffe374d3fee4 100644
 --- a/pkgs/by-name/ci/ciscoPacketTracer7/package.nix
 +++ b/pkgs/by-name/ci/ciscoPacketTracer7/package.nix
-@@ -4,8 +4,7 @@
-   buildFHSEnv,
-   copyDesktopItems,
-   dpkg,
--  fetchurl,
--  libxml2,
-+  libxml2_13,
-   lndir,
-   makeDesktopItem,
-   makeWrapper,
-@@ -50,19 +49,6 @@ let
-     ];
-   };
+@@ -91,12 +91,13 @@ stdenv.mkDerivation {
  
--  libxml2' = libxml2.overrideAttrs (oldAttrs: rec {
--    version = "2.13.8";
--    src = fetchurl {
--      url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor version}/libxml2-${version}.tar.xz";
--      hash = "sha256-J3KUyzMRmrcbK8gfL0Rem8lDW4k60VuyzSsOhZoO6Eo=";
--    };
--    meta = oldAttrs.meta // {
--      knownVulnerabilities = oldAttrs.meta.knownVulnerabilities or [ ] ++ [
--        "CVE-2025-6021"
--      ];
--    };
--  });
--
-   fhs = buildFHSEnv {
-     pname = "packettracer7";
-     inherit version;
-@@ -79,7 +65,7 @@ let
-         libpulseaudio
-         libudev0-shim
-         libxkbcommon
--        libxml2'
-+        libxml2_13
-         libxslt
-         nspr
-         nss
+   nativeBuildInputs = [ copyDesktopItems ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Network simulation tool from Cisco";
+     homepage = "https://www.netacad.com/courses/packet-tracer";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [
++    ];
+     platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
+ }
