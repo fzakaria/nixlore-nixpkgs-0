@@ -1,19 +1,19 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "silmaril42" <silmaril42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsncd: Skip some tests on big-endian
-Date: Sun, 20 Jul 2025 08:59:48 +0000
-Message-ID: <426747.c3094371061@nixpkgs.nixlore.dev>
-In-Reply-To: <426747@nixpkgs.nixlore.dev>
-References: <426747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] add jalbum 37.7
+Date: Sun, 20 Jul 2025 09:01:59 +0000
+Message-ID: <426724.c3094372746@nixpkgs.nixlore.dev>
+In-Reply-To: <426724@nixpkgs.nixlore.dev>
+References: <426724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426747#issuecomment-3094371061
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426724#issuecomment-3094372746
+X-GitHub-Login: silmaril42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is the wire protocol different depending on the endianness of the system, or is the serialization endianess-specific, even though it shouldn't?
+> Don't create a separate PR to add yourself as a maintainer. You can simply do this in the first commit of this PR: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer
 
-Yes, most of the sizes used in the wire protocol are 32 bits native endian integers. So, depending on the CPU arch and system, it'll be big or little endian.
+I misread the documentation and created a separate PR instead of a separate commit.
 
-Edit: see https://github.com/twosigma/nsncd/blob/b66ca27ce50f8cb8ba11ea0cca18da412b0e30e0/src/handlers.rs#L1012
+Of course, it makes more sense to have everything in one PR.
