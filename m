@@ -1,64 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchFromSavannah: update url
-Date: Sun, 20 Jul 2025 22:07:31 +0000
-Message-ID: <427024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchFromSavannah: update url
+Date: Sun, 20 Jul 2025 22:07:32 +0000
+Message-ID: <427024.patch.7c2f6d5d41e5@nixpkgs.nixlore.dev>
+In-Reply-To: <427024@nixpkgs.nixlore.dev>
+References: <427024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427024/commits/7c2f6d5d41e5c65ad985412a9352fdc2c90e5be7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Savannah now uses mirror servers, so the link has to be updated accordingly on our end.
+Savannah now uses mirror servers, so the link has to be updated
+accordingly
 
-1. https://savannah.gnu.org/news/?id=10777
-2. https://lists.gnu.org/archive/html/savannah-users/2025-05/msg00002.html
-
-### To test:
-
-Invalidate the hash of packages that call `fetchFromSavannah` which include but may not be limited to "emacs" "ruby" "grub2" "gnucap" "c-intro-and-ref" "nmh" and "mescc-tools" using `lib.fakeHash`
-
-Build the package and check if the download completes and the hashes are equal.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://lists.gnu.org/archive/html/savannah-users/2025-05/msg00002.html
 ---
+ pkgs/build-support/fetchsavannah/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427024
-base-commit: 728cf36ba13356f600ed0dd57cfec21dc9db9c40
+diff --git a/pkgs/build-support/fetchsavannah/default.nix b/pkgs/build-support/fetchsavannah/default.nix
+index a9d172382b8a..475f2bdb4fd1 100644
+--- a/pkgs/build-support/fetchsavannah/default.nix
++++ b/pkgs/build-support/fetchsavannah/default.nix
+@@ -19,9 +19,9 @@ lib.makeOverridable (
+         let
+           repo' = lib.last (lib.strings.splitString "/" repo); # support repo like emacs/elpa
+         in
+-        "https://git.savannah.gnu.org/cgit/${repo}.git/snapshot/${repo'}-${rev}.tar.gz";
+-      meta.homepage = "https://git.savannah.gnu.org/cgit/${repo}.git/";
+-      passthru.gitRepoUrl = "https://git.savannah.gnu.org/git/${repo}.git";
++        "https://cgit.git.savannah.gnu.org/cgit/${repo}.git/snapshot/${repo'}-${rev}.tar.gz";
++      meta.homepage = "https://cgit.git.savannah.gnu.org/cgit/${repo}.git/";
++      passthru.gitRepoUrl = "https://cgit.git.savannah.gnu.org/git/${repo}.git";
+     }
+     // removeAttrs args [
+       "repo"
