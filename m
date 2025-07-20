@@ -1,17 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-papirus-folders: 0-unstable-2023-08-02 -> 0-unstable-2024-08-06
-Date: Sun, 20 Jul 2025 19:17:45 +0000
-Message-ID: <426978.r3036124054@nixpkgs.nixlore.dev>
-In-Reply-To: <426978@nixpkgs.nixlore.dev>
-References: <426978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.15.55 -> 3.16.4
+Date: Sun, 20 Jul 2025 19:19:58 +0000
+Message-ID: <426942.r3036136835@nixpkgs.nixlore.dev>
+In-Reply-To: <426942@nixpkgs.nixlore.dev>
+References: <426942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426978#pullrequestreview-3036124054
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426942#pullrequestreview-3036136835
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Congratulations on your first nixpkgs PR! Looks good overall.
+Approved.
 
-I'll try to find time to investigate the issue you pointed out with the fixup phase.
+Reviewed-by: Frontear <Frontear@users.noreply.github.com>
