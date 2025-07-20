@@ -1,15 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "valentinegb" <valentinegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 5.2.10 -> 5.2.11
-Date: Sun, 20 Jul 2025 16:18:24 +0000
-Message-ID: <425865.c3094628967@nixpkgs.nixlore.dev>
-In-Reply-To: <425865@nixpkgs.nixlore.dev>
-References: <425865@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_modrinth-app-unwrapped_(modrinth-app)_0.9.5?= =?utf-8?q?_=E2=86=92_0.10.3?=
+Date: Sun, 20 Jul 2025 18:58:33 +0000
+Message-ID: <425751.c3094707312@nixpkgs.nixlore.dev>
+In-Reply-To: <425751@nixpkgs.nixlore.dev>
+References: <425751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425865#issuecomment-3094628967
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425751#issuecomment-3094707312
+X-GitHub-Login: valentinegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need to merge https://github.com/NixOS/nixpkgs/pull/425099 first before backporting this one
+I've created an issue which may be relevant to updating the Nix package: https://github.com/modrinth/code/issues/4031
