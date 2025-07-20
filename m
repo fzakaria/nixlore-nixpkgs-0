@@ -1,383 +1,249 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "sodiboo" <git@sodi.boo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] formats.kdl: init
-Date: Sun, 20 Jul 2025 05:21:59 +0000
-Message-ID: <426828.patch.1f0e5fc548c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] locked-down kdl: avoid misusing merging capabilities, make it *just* a typecheck
+Date: Sun, 20 Jul 2025 05:22:00 +0000
+Message-ID: <426828.patch.60ae15c622bb@nixpkgs.nixlore.dev>
 In-Reply-To: <426828@nixpkgs.nixlore.dev>
 References: <426828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828/commits/1f0e5fc548c0ef2a5adef1e34b2eedff9fc5e9ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828/commits/60ae15c622bba73ee57eaf7ea094fce00c9e6b29
 X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/pkgs-lib/formats.nix
-
-Co-authored-by: sodiboo <37938646+sodiboo@users.noreply.github.com>
-
-Update nixos/doc/manual/development/settings-options.section.md
-
-Co-authored-by: sodiboo <37938646+sodiboo@users.noreply.github.com>
-
-use submoduleWith
-
-assert version
 ---
- .../development/settings-options.section.md   |  63 +++++++
- pkgs/pkgs-lib/formats.nix                     | 169 ++++++++++++++++++
- pkgs/pkgs-lib/tests/formats.nix               |  80 +++++++++
- 3 files changed, 312 insertions(+)
+ pkgs/pkgs-lib/formats.nix | 214 ++++++++++++++++++++++++--------------
+ 1 file changed, 136 insertions(+), 78 deletions(-)
 
-diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
-index 35973153b249..43bcc36a4b43 100644
---- a/nixos/doc/manual/development/settings-options.section.md
-+++ b/nixos/doc/manual/development/settings-options.section.md
-@@ -364,6 +364,69 @@ have a predefined type and string generator already declared under
-     and returning a set with [CDN](https://github.com/dzikoysk/cdn)-specific
-     attributes `type` and `generate` as specified [below](#pkgs-formats-result).
- 
-+`pkgs.formats.kdl` { `version` }
-+
-+:   A function taking a KDL version (`version == 1 || version == 2`)
-+    and returning a set with [KDL](https://kdl.dev/)-specific attributes `type`,
-+    `lib` and `generate` as specified [below](#pkgs-formats-result).
-+
-+    `generate` produces a KDL file given a list of KDL `node`s.
-+
-+    `lib` is a set containing the functions `node` and `typed`, which are helper
-+    functions intended to facilitate generating the required structure for pkgs.formats.kdl
-+    in an ergonomic way.
-+
-+    Their signatures are as follows:
-+
-+    `node`:
-+
-+    ```nix
-+    name: type: arguments: properties: children: { inherit name type arguments properties children; };
-+    ```
-+
-+    `typed`:
-+
-+    ```nix
-+    type: value: { inherit type value; };
-+    ```
-+
-+    This allows writing the KDL node
-+
-+    ```kdl
-+    name "arg1" (special-type)"arg2" prop=1 {
-+      child
-+    }
-+    ```
-+
-+    as
-+
-+    ```nix
-+    (node "name" null [ "arg1" (typed "special-type" "arg2") ] { prop = 1; } [
-+      (node "child" null [ ] { } [ ])
-+    ])
-+    ```
-+
-+    instead of
-+
-+    ```nix
-+    {
-+      name = "name";
-+      arguments = [
-+        "arg1"
-+        {
-+          type = "special-type";
-+          value = "arg2";
-+        }
-+      ];
-+      properties = { prop = 1; };
-+      children = [
-+        {
-+          name = "child";
-+        }
-+      ];
-+    }
-+    ```
-+
- `pkgs.formats.elixirConf { elixir ? pkgs.elixir }`
- 
- :   A function taking an attribute set with values
 diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 0836519c203d..95515769e9cb 100644
+index 95515769e9cb..5d828e300854 100644
 --- a/pkgs/pkgs-lib/formats.nix
 +++ b/pkgs/pkgs-lib/formats.nix
-@@ -44,10 +44,12 @@ let
-     mkOptionType
-     nonEmptyListOf
-     nullOr
-+    number
-     oneOf
-     path
-     str
-     submodule
-+    submoduleWith
-     ;
- 
-   # Attributes added accidentally in https://github.com/NixOS/nixpkgs/pull/335232 (2024-08-18)
-@@ -988,4 +990,171 @@ optionalAttrs allowAliases aliases
-     else
-       throw "pkgs.formats.xml: Unknown format: ${format}";
- 
-+  # The KDL document language (https://kdl.dev/)
-+  kdl =
-+    {
-+      version,
-+    }:
-+    assert version == 1 || version == 2;
-+    {
-+      type = (
-+        let
-+          # https://github.com/kdl-org/kdl/blob/main/SPEC.md#value
-+          untypedKdlValue =
-+            (nullOr (oneOf [
-+              str
-+              bool
-+              number
-+              path
-+            ]))
-+            // {
-+              description = "KDL value";
-+            };
-+          kdlValue = coercedTo untypedKdlValue (value: { inherit value; }) (submoduleWith {
-+            description = "submodule: { type = /* type annotation */; value = /* KDL value */; }";
-+            modules = lib.toList {
-+              options = {
-+                type = lib.mkOption {
-+                  type = nullOr str;
-+                  default = null;
-+                  description = ''
-+                    [Type Annotation](https://github.com/kdl-org/kdl/blob/main/SPEC.md#type-annotation) of the value.
-+                    Set to `null` to prevent generating a type annotation.
-+                  '';
-+                };
-+                value = lib.mkOption {
-+                  type = untypedKdlValue;
-+                  description = ''
-+                    The actual KDL value.
-+                  '';
-+                };
-+              };
-+            };
-+          });
-+          node = submoduleWith {
-+            modules = lib.toList {
-+              options = {
-+                name = lib.mkOption {
-+                  type = str;
-+                  description = ''
-+                    Name of [KDL node](https://github.com/kdl-org/kdl/blob/main/SPEC.md#node).
-+                  '';
-+                };
-+                type = lib.mkOption {
-+                  type = nullOr str;
-+                  default = null;
-+                  description = ''
-+                    [Type Annotation](https://github.com/kdl-org/kdl/blob/main/SPEC.md#type-annotation) of [KDL node](https://github.com/kdl-org/kdl/blob/main/SPEC.md#node).
-+                    Set to `null` to prevent generating a type annotation.
-+                  '';
-+                };
-+                arguments = lib.mkOption {
-+                  type = listOf kdlValue;
-+                  default = [ ];
-+                  description = ''
-+                    [Arguments](https://github.com/kdl-org/kdl/blob/main/SPEC.md#argument) of [KDL node](https://github.com/kdl-org/kdl/blob/main/SPEC.md#node).
-+                  '';
-+                };
-+                properties = lib.mkOption {
-+                  type = attrsOf kdlValue;
-+                  default = { };
-+                  description = ''
-+                    [Properties](https://github.com/kdl-org/kdl/blob/main/SPEC.md#property) of [KDL node](https://github.com/kdl-org/kdl/blob/main/SPEC.md#node).
-+                  '';
-+                };
-+                children = lib.mkOption {
-+                  type = listOf (
-+                    node
-+                    // {
-+                      # Prevent Nix from trying to recurse into suboptions or submodules, as this leads to a stack overflow
-+                      getSubOptions = prefix: { };
-+                      getSubModules = null;
-+                    }
-+                  );
-+                  default = [ ];
-+                  description = ''
-+                    [Children](https://github.com/kdl-org/kdl/blob/main/SPEC.md#children-block) of [KDL node](https://github.com/kdl-org/kdl/blob/main/SPEC.md#node).
-+                  '';
-+                };
-+              };
-+            };
-+            description = "KDL node";
+@@ -999,90 +999,148 @@ optionalAttrs allowAliases aliases
+     {
+       type = (
+         let
+-          # https://github.com/kdl-org/kdl/blob/main/SPEC.md#value
+-          untypedKdlValue =
+-            (nullOr (oneOf [
+-              str
+-              bool
+-              number
+-              path
+-            ]))
+-            // {
+-              description = "KDL value";
++          mergeUniq =
++            mergeOne:
++            lib.mergeUniqueOption {
++              message = "";
++              merge =
++                loc: defs:
++                let
++                  inherit (lib.head defs) file value;
++                in
++                mergeOne loc file value;
+             };
+-          kdlValue = coercedTo untypedKdlValue (value: { inherit value; }) (submoduleWith {
+-            description = "submodule: { type = /* type annotation */; value = /* KDL value */; }";
+-            modules = lib.toList {
+-              options = {
+-                type = lib.mkOption {
+-                  type = nullOr str;
+-                  default = null;
+-                  description = ''
+-                    [Type Annotation](https://github.com/kdl-org/kdl/blob/main/SPEC.md#type-annotation) of the value.
+-                    Set to `null` to prevent generating a type annotation.
+-                  '';
+-                };
+-                value = lib.mkOption {
+-                  type = untypedKdlValue;
+-                  description = ''
+-                    The actual KDL value.
+-                  '';
+-                };
+-              };
++
++          mergeFlat =
++            elemType: loc: file: value:
++            if value ? _type then
++              throw "${lib.showOption loc} has wrong type: expected '${elemType.description}', got `${value._type}`"
++            else
++              elemType.merge loc [ { inherit file value; } ];
++
++          uniqFlatListOf =
++            elemType:
++            lib.mkOptionType {
++              name = "uniqFlatListOf";
++              inherit (listOf elemType) description descriptionClass;
++              check = isList;
++              merge = mergeUniq (
++                loc: file: lib.imap1 (i: mergeFlat elemType (loc ++ [ "[entry ${toString i}]" ]) file)
++              );
+             };
+-          });
+-          node = submoduleWith {
+-            modules = lib.toList {
+-              options = {
+-                name = lib.mkOption {
+-                  type = str;
+-                  description = ''
+-                    Name of [KDL node](https://github.com/kdl-org/kdl/blob/main/SPEC.md#node).
+-                  '';
+-                };
+-                type = lib.mkOption {
+-                  type = nullOr str;
+-                  default = null;
+-                  description = ''
+-                    [Type Annotation](https://github.com/kdl-org/kdl/blob/main/SPEC.md#type-annotation) of [KDL node](https://github.com/kdl-org/kdl/blob/main/SPEC.md#node).
+-                    Set to `null` to prevent generating a type annotation.
+-                  '';
+-                };
+-                arguments = lib.mkOption {
+-                  type = listOf kdlValue;
+-                  default = [ ];
+-                  description = ''
+-                    [Arguments](https://github.com/kdl-org/kdl/blob/main/SPEC.md#argument) of [KDL node](https://github.com/kdl-org/kdl/blob/main/SPEC.md#node).
+-                  '';
+-                };
+-                properties = lib.mkOption {
+-                  type = attrsOf kdlValue;
+-                  default = { };
+-                  description = ''
+-                    [Properties](https://github.com/kdl-org/kdl/blob/main/SPEC.md#property) of [KDL node](https://github.com/kdl-org/kdl/blob/main/SPEC.md#node).
+-                  '';
+-                };
+-                children = lib.mkOption {
+-                  type = listOf (
+-                    node
+-                    // {
+-                      # Prevent Nix from trying to recurse into suboptions or submodules, as this leads to a stack overflow
+-                      getSubOptions = prefix: { };
+-                      getSubModules = null;
+-                    }
+-                  );
+-                  default = [ ];
+-                  description = ''
+-                    [Children](https://github.com/kdl-org/kdl/blob/main/SPEC.md#children-block) of [KDL node](https://github.com/kdl-org/kdl/blob/main/SPEC.md#node).
+-                  '';
+-                };
+-              };
++
++          uniqFlatAttrsOf =
++            elemType:
++            lib.mkOptionType {
++              name = "uniqFlatAttrsOf";
++              inherit (attrsOf elemType) description descriptionClass;
++              check = isAttrs;
++              merge = mergeUniq (loc: file: lib.mapAttrs (name: mergeFlat elemType (loc ++ [ name ]) file));
+             };
++
++          kdlUntypedValue = lib.mkOptionType {
++            name = "kdlUntypedValue";
++            description = "KDL value without type annotation";
++            descriptionClass = "noun";
++
++            inherit
++              (nullOr (oneOf [
++                str
++                bool
++                number
++                path
++              ]))
++              check
++              merge
++              ;
 +          };
-+          valueType = listOf node;
-+        in
-+        valueType
-+      );
 +
-+      lib = {
-+        /**
-+          Helper function for generating attrsets expected by pkgs.formats.kdl
++          kdlTypedValue = lib.mkOptionType {
++            name = "kdlTypedValue";
++            description = "KDL value with type annotation";
++            descriptionClass = "noun";
 +
-+          # Example
++            check = isAttrs;
++            merge =
++              (submodule {
++                options = {
++                  type = lib.mkOption {
++                    type = nullOr str;
++                    default = null;
++                    description = ''
++                      [Type annotation](https://kdl.dev/spec/#name-type-annotation) of a [KDL value](https://kdl.dev/spec/#name-value).
++                    '';
++                  };
++                  value = lib.mkOption {
++                    type = kdlUntypedValue;
++                    description = ''
++                      Scalar part of a [KDL value](https://kdl.dev/spec/#name-value)
++                    '';
++                  };
++                };
++              }).merge;
++          };
 +
-+          ```nix
-+          let
-+            settingsFormat = pkgs.formats.kdl { };
-+            inherit (settingsFormat.lib) node;
-+          in
-+          settingsFormat.generate "sample.kdl" [
-+            (node "foo" null [ ] { } [
-+              (node "bar" null [ "baz" ] { a = 1; } [ ])
-+            ])
-+          ]
-+          ```
++          # https://kdl.dev/spec/#name-value
++          kdlValue = lib.mkOptionType {
++            name = "kdlValue";
++            description = "KDL value";
++            descriptionClass = "noun";
 +
-+          # Arguments
++            inherit (coercedTo kdlUntypedValue (value: { inherit value; }) kdlTypedValue) check merge;
++          };
 +
-+          name
-+          : The name of the node, represented by a string
++          # https://kdl.dev/spec/#name-node
++          kdlNode = lib.mkOptionType {
++            name = "kdlNode";
+             description = "KDL node";
++            descriptionClass = "noun";
 +
-+          type
-+          : The type annotation of the node, represented by a string, or null to avoid generating a type annotation
++            check = isAttrs;
++            merge =
++              (submodule {
++                options = {
++                  type = lib.mkOption {
++                    type = nullOr str;
++                    default = null;
++                    description = ''
++                      [Type annotation](https://kdl.dev/spec/#name-type-annotation) of a KDL node.
++                    '';
++                  };
++                  name = lib.mkOption {
++                    type = str;
++                    description = ''
++                      Name of a [KDL node](https://kdl.dev/spec/#name-node).
++                    '';
++                  };
++                  arguments = lib.mkOption {
++                    type = uniqFlatListOf kdlValue;
++                    default = [ ];
++                    description = ''
++                      [Arguments](https://kdl.dev/spec/#name-argument) of a KDL node.
++                    '';
++                  };
++                  properties = lib.mkOption {
++                    type = uniqFlatAttrsOf kdlValue;
++                    default = { };
++                    description = ''
++                      [Properties](https://kdl.dev/spec/#name-property) of a KDL node.
++                    '';
++                  };
++                  children = lib.mkOption {
++                    type = kdlDocument;
++                    default = [ ];
++                    description = ''
++                      [Children](https://kdl.dev/spec/#children-block) of a KDL node.
++                    '';
++                  };
++                };
++              }).merge;
+           };
+-          valueType = listOf node;
 +
-+          arguments
-+          : The arguments of the node, represented as a list of KDL values
-+
-+          properties
-+          : The properties of the node, represented as an attrset of KDL values
-+
-+          children
-+          : The children of the node, represented as a list of nodes
-+        */
-+        node = name: type: arguments: properties: children: {
-+          inherit
-+            name
-+            type
-+            arguments
-+            properties
-+            children
-+            ;
-+        };
-+
-+        /**
-+          Helper function for generating the format of a typed value as expected by pkgs.formats.kdl
-+
-+          type
-+          : The type of the value, represented by a string
-+
-+          value
-+          : The value itself
-+        */
-+        typed = type: value: { inherit type value; };
-+      };
-+
-+      generate =
-+        name: value:
-+        pkgs.callPackage (
-+          { runCommand, jsonkdl }:
-+          runCommand name
-+            {
-+              nativeBuildInputs = [ jsonkdl ];
-+              value = builtins.toJSON value;
-+              passAsFile = [ "value" ];
-+            }
-+            ''
-+              jsonkdl --kdl-v${builtins.toString version} "$valuePath" "$out"
-+            ''
-+        ) { };
-+    };
- }
-diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
-index badde2d7b025..8594851da835 100644
---- a/pkgs/pkgs-lib/tests/formats.nix
-+++ b/pkgs/pkgs-lib/tests/formats.nix
-@@ -923,4 +923,84 @@ runBuildTests {
-       </root>
-     '';
-   };
-+
-+  kdlAtomsV1 = shouldPass {
-+    format = formats.kdl {
-+      version = 1;
-+    };
-+    input = [
-+      {
-+        name = "foo";
-+        type = "bar";
-+        arguments = [
-+          null
-+          false
-+          true
-+          123
-+          3.141
-+          "foo"
-+        ];
-+        properties = {
-+          null = null;
-+          false = false;
-+          true = true;
-+          int = 10;
-+          float = 3.141;
-+          path = ./testfile;
-+          str = "foo";
-+        };
-+        children = [
-+          {
-+            name = "nested";
-+          }
-+        ];
-+      }
-+    ];
-+    expected = ''
-+      (bar)foo null false true 123 3.141 "foo" false=false float=3.141 int=10 null=null path="${./testfile}" str="foo" true=true {
-+          nested {
-+          }
-+      }
-+    '';
-+  };
-+
-+  kdlAtomsV2 = shouldPass {
-+    format = formats.kdl {
-+      version = 2;
-+    };
-+    input = [
-+      {
-+        name = "foo";
-+        type = "bar";
-+        arguments = [
-+          null
-+          false
-+          true
-+          123
-+          3.141
-+          "foo"
-+        ];
-+        properties = {
-+          null = null;
-+          false = false;
-+          true = true;
-+          int = 10;
-+          float = 3.141;
-+          path = ./testfile;
-+          str = "foo";
-+        };
-+        children = [
-+          {
-+            name = "nested";
-+          }
-+        ];
-+      }
-+    ];
-+    expected = ''
-+      (bar)foo #null #false #true 123 3.141 foo false=#false float=3.141 int=10 null=#null path="${./testfile}" str=foo true=#true {
-+          nested {
-+          }
-+      }
-+    '';
-+  };
- }
++          kdlDocument = uniqFlatListOf kdlNode;
+         in
+-        valueType
++        kdlDocument
+       );
+ 
+       lib = {
