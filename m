@@ -1,60 +1,56 @@
-From: "Lan Tian" <xuyh0120@outlook.com>
+From: "ArcticNimbat" <ArcticNimbat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open5gs: 2.7.2 -> 2.7.6
-Date: Sun, 20 Jul 2025 07:51:31 +0000
-Message-ID: <426849.patch.f66adc76c1ad@nixpkgs.nixlore.dev>
-In-Reply-To: <426849@nixpkgs.nixlore.dev>
-References: <426849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] Fixed Odamex & update to 11.0.0
+Date: Sun, 20 Jul 2025 07:59:27 +0000
+Message-ID: <426850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426849/commits/f66adc76c1ad6cd711af7267eea214e09e9515ee
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426850
+X-GitHub-Login: ArcticNimbat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open5gs/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/op/open5gs/package.nix b/pkgs/by-name/op/open5gs/package.nix
-index a7ea2bf68f40..a632a445d2f0 100644
---- a/pkgs/by-name/op/open5gs/package.nix
-+++ b/pkgs/by-name/op/open5gs/package.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open5gs";
--  version = "2.7.2";
-+  version = "2.7.6";
- 
-   diameter = fetchFromGitHub {
-     owner = "open5gs";
-     repo = "freeDiameter";
--    rev = "20196a265aecb7b1573ceb526bb619e092c1fd3f"; # r1.5.0
--    hash = "sha256-0sxzQtKBx313+x3TRsmeswAq90Vk5jNA//rOJcEZJTQ=";
-+    rev = "13f5a5996b5fa1a46ed780635c7fc6fcd09b4290"; # r1.5.0
-+    hash = "sha256-S8jL+9rW9RDwQc7NU8MOzMe9/iRbshWa2QLqXoiV85Q=";
-   };
- 
-   libtins = fetchFromGitHub {
-@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "open5gs";
-     repo = "open5gs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XSDjVW+5l2trrilKMcSfX6QIfh/ijWxjoJg33Bn1DBU=";
-+    hash = "sha256-2k+S+OXfdskJPtDUFSxb/+2UZcUiOZzRSSGgsEJWolc=";
-   };
- 
-   webui = buildNpmPackage {
-@@ -129,7 +129,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "4G/5G core network components";
-     license = lib.licenses.agpl3Only;
-     platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ bot-wxt1221 ];
-+    maintainers = with lib.maintainers; [
-+      bot-wxt1221
-+      xddxdd
-+    ];
-     changelog = "https://github.com/open5gs/open5gs/releases/tag/v${finalAttrs.version}";
-   };
- })
+added dependencies needed to build
+updated version to stable
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426850
+base-commit: 6264be28a1bf517a5adf0dd5b3c1b263a090bfb1
