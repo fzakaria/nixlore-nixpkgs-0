@@ -1,34 +1,15 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pytr: run pytest tests
-Date: Sun, 20 Jul 2025 12:53:33 +0000
-Message-ID: <426918.patch.1c6b10d4a583@nixpkgs.nixlore.dev>
-In-Reply-To: <426918@nixpkgs.nixlore.dev>
-References: <426918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimble: 0.20.0 -> 0.20.1
+Date: Sun, 20 Jul 2025 12:54:25 +0000
+Message-ID: <426894.c3094502679@nixpkgs.nixlore.dev>
+In-Reply-To: <426894@nixpkgs.nixlore.dev>
+References: <426894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426918/commits/1c6b10d4a58335a35fe1f4338cbb9b47aba15628
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426894#issuecomment-3094502679
+X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pytr/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/py/pytr/package.nix b/pkgs/by-name/py/pytr/package.nix
-index d75918a0a005..5395c2c883c7 100644
---- a/pkgs/by-name/py/pytr/package.nix
-+++ b/pkgs/by-name/py/pytr/package.nix
-@@ -44,7 +44,10 @@ python3Packages.buildPythonApplication rec {
-       --zsh <($out/bin/pytr completion zsh)
-   '';
- 
--  nativeCheckInputs = [ versionCheckHook ];
-+  nativeCheckInputs = [
-+    versionCheckHook
-+    python3Packages.pytestCheckHook
-+  ];
- 
-   versionCheckProgramArg = "--version";
- 
+@NixOS/nixpkgs-merge-bot merge
