@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sarasa-gothic: 1.0.31 -> 1.0.32
-Date: Sun, 20 Jul 2025 03:30:06 +0000
-Message-ID: <426810.merged.1752982206@nixpkgs.nixlore.dev>
-In-Reply-To: <426810@nixpkgs.nixlore.dev>
-References: <426810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update tabby.nix - add chat-model
+Date: Sun, 20 Jul 2025 03:32:07 +0000
+Message-ID: <426684.c3092991011@nixpkgs.nixlore.dev>
+In-Reply-To: <426684@nixpkgs.nixlore.dev>
+References: <426684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426810
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426684#issuecomment-3092991011
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 378f0fa6e0cb347082749e54c4a23fef6734d709.
+@ghthor: FYI, you cannot be added as a reviewer because you haven't accepted your invitation to the NixOS org and/or the nixpkgs maintainers team. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for instructions on how to request a new invitation.
