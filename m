@@ -1,15 +1,15 @@
-From: "RJGhugo" <RJGhugo@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.element-desktop
-Date: Sun, 20 Jul 2025 07:29:47 +0000
-Message-ID: <426027.c3093891071@nixpkgs.nixlore.dev>
-In-Reply-To: <426027@nixpkgs.nixlore.dev>
-References: <426027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 2.39.1 -> 2.41.3
+Date: Sun, 20 Jul 2025 09:03:20 +0000
+Message-ID: <425987.merged.1753002200@nixpkgs.nixlore.dev>
+In-Reply-To: <425987@nixpkgs.nixlore.dev>
+References: <425987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426027#issuecomment-3093891071
-X-GitHub-Login: RJGhugo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425987
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/deb513b2-d9f7-4ae4-b2ff-a298b54c28d6
+Merged into master as bfca01c398ecfd2a531013c405f68bf63f49629b.
