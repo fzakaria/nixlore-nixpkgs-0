@@ -1,41 +1,38 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubootLibreTechCC: use meta.broken instead of assert
-Date: Sun, 20 Jul 2025 10:57:22 +0000
-Message-ID: <426888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubootLibreTechCC: use meta.broken instead of assert
+Date: Sun, 20 Jul 2025 10:57:23 +0000
+Message-ID: <426888.patch.c9c857ecc92e@nixpkgs.nixlore.dev>
+In-Reply-To: <426888@nixpkgs.nixlore.dev>
+References: <426888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426888/commits/c9c857ecc92ec9959c55d627a5f8d64cd925b042
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This allows filtering the attrpath in CI properly for Eval.
-
-Related: #426629
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/misc/uboot/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426888
-base-commit: c26ebd7b372062034a96846219b25cea95173981
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 8142ede3407d..bf3d628da1d6 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -310,10 +310,12 @@ in
+         meta.license = lib.licenses.unfreeRedistributableFirmware;
+       };
+     in
+-    assert stdenv.buildPlatform.system == "x86_64-linux"; # aml_encrypt_gxl is a x86_64 binary
+     buildUBoot {
+       defconfig = "libretech-cc_defconfig";
+-      extraMeta.platforms = [ "aarch64-linux" ];
++      extraMeta = {
++        broken = stdenv.buildPlatform.system != "x86_64-linux"; # aml_encrypt_gxl is a x86_64 binary
++        platforms = [ "aarch64-linux" ];
++      };
+       filesToInstall = [ "u-boot.bin" ];
+       postBuild = ''
+         # Copy binary files & tools from LibreELEC/amlogic-boot-fip, and u-boot build to working dir
