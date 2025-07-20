@@ -1,15 +1,19 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_deno_2.4.0_=E2=86=92_2.4.2?=
-Date: Sun, 20 Jul 2025 16:08:28 +0000
-Message-ID: <426805.closed.1753027708@nixpkgs.nixlore.dev>
-In-Reply-To: <426805@nixpkgs.nixlore.dev>
-References: <426805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] opensnitch: 1.7.0.0 -> 1.7.1
+Date: Sun, 20 Jul 2025 16:18:40 +0000
+Message-ID: <426741.r3036087951@nixpkgs.nixlore.dev>
+In-Reply-To: <426741@nixpkgs.nixlore.dev>
+References: <426741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426805
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426741#pullrequestreview-3036087951
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+The aarch64 test failure looks like a pre-existing issue, judging from previous PRs.
+
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>
