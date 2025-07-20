@@ -1,30 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "generic-internet-user" <generic-internet-user@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blowfish-tools: init at 1.10.0
-Date: Sun, 20 Jul 2025 15:01:05 +0000
-Message-ID: <426247.rc2217853888@nixpkgs.nixlore.dev>
-In-Reply-To: <426247.patch.f5095e0707b9@nixpkgs.nixlore.dev>
-References: <426247@nixpkgs.nixlore.dev> <426247.patch.f5095e0707b9@nixpkgs.nixlore.dev>
+Subject: Re: linux: bluetooth headphones do not play audio
+Date: Sun, 20 Jul 2025 15:05:36 +0000
+Message-ID: <426467.c3094589823@nixpkgs.nixlore.dev>
+In-Reply-To: <426467@nixpkgs.nixlore.dev>
+References: <426467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426247#discussion_r2217853888
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426467#issuecomment-3094589823
+X-GitHub-Login: generic-internet-user
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blowfish-tools/package.nix b/pkgs/by-name/bl/blowfish-tools/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  dontNpmBuild = true;
-> +
-> +  npmDepsHash = "sha256-P6XHXR4QcVCRz5ju36OzCTNxXtW9RYxkfhbp7kJVfoY=";
-> +
-> +  meta = {
-> +    description = "CLI to initialize and configure a Blowfish project";
-> +    homepage = "https://blowfish.page";
-> +    changelog = "https://github.com/nunocoracao/blowfish-tools/releases/tag/v${finalAttrs.src.tag}";
+I'm reasonably sure it's a kernel issue; I have decided to [import the last `nixos-unstable` commit which shipped `linux-zen` 6.15.4 and pull the kernel (and the kernel only) from that](https://gitlab.com/generic-internet-user/nixos-config/-/commit/c779e7065ed7277efcc9951249d62edadfbc16e9), with the entire rest of the system coming from current `nixos-unstable`, and it works just fine.
 
-```suggestion
-    changelog = "https://github.com/nunocoracao/blowfish-tools/releases/tag/${finalAttrs.src.tag}";
-```
-The tag already includes `v`
+(and also unrelatedly found out that `mpv` for some reason pegs one cpu thread to 100% when playing audio, even with `--ao=null` so probably a decoding thing, yes it happens on previous generations, will probably look into that further and report wherever necessary)
