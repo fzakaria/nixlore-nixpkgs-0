@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svtplay-dl: 4.127 -> 4.131
-Date: Sun, 20 Jul 2025 19:30:06 +0000
-Message-ID: <426827.merged.1753039806@nixpkgs.nixlore.dev>
-In-Reply-To: <426827@nixpkgs.nixlore.dev>
-References: <426827@nixpkgs.nixlore.dev>
+Subject: Re: "GIMP crashed with a fatal error: fatal error: Segmentation fault" when trying to pick a text outline color
+Date: Sun, 20 Jul 2025 19:44:40 +0000
+Message-ID: <426793.c3094731120@nixpkgs.nixlore.dev>
+In-Reply-To: <426793@nixpkgs.nixlore.dev>
+References: <426793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426827
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426793#issuecomment-3094731120
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a88d3bb4b9826afe856de4bc4a5da9848af35c0.
+The patched build works for me in testing. I could push a PR for this and get the maintainer's opinion on it there.
