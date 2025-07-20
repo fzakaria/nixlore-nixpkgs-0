@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monkeysAudio: 11.20 -> 11.21
-Date: Sun, 20 Jul 2025 22:39:27 +0000
-Message-ID: <427030.patch.26d805698192@nixpkgs.nixlore.dev>
-In-Reply-To: <427030@nixpkgs.nixlore.dev>
-References: <427030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extension-update: Fix usage of experimental Nix features
+Date: Sun, 20 Jul 2025 22:41:24 +0000
+Message-ID: <427027.c3094837517@nixpkgs.nixlore.dev>
+In-Reply-To: <427027@nixpkgs.nixlore.dev>
+References: <427027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427030/commits/26d805698192c83e747de35226c821989fc3642a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427027#issuecomment-3094837517
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monkeysAudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Could you clarify please? Do we not want to support users who haven't blanket opted-in to this feature in their Nix setup?
 
-diff --git a/pkgs/by-name/mo/monkeysAudio/package.nix b/pkgs/by-name/mo/monkeysAudio/package.nix
-index e6467727e4e8..b4c00396a67a 100644
---- a/pkgs/by-name/mo/monkeysAudio/package.nix
-+++ b/pkgs/by-name/mo/monkeysAudio/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "11.20";
-+  version = "11.21";
-   pname = "monkeys-audio";
- 
-   src = fetchzip {
-     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
--    hash = "sha256-grZji+s1nffeSMdvsJBsmY0tW4yul2a7gYnenOtGa8g=";
-+    hash = "sha256-nMxGrOjgjxJAHWJdJMGJl+QEwOZtuYsJlkzlpM0hnd0=";
-     stripRoot = false;
-   };
- 
+FWIW *one* of the calls in the file is already passing this flag, so I figured applying this to the other calls wouldn't be an issue…
+
+https://github.com/NixOS/nixpkgs/blob/d997e4de6e613f82c824d5fd0d29f3e1d5b20a81/pkgs/by-name/vs/vscode-extension-update/vscode_extension_update.py#L328-L331
