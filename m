@@ -1,61 +1,53 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/labels: limit cutoff to max 1 day
-Date: Sun, 20 Jul 2025 14:29:15 +0000
-Message-ID: <426946.patch.7f9f7a20b043@nixpkgs.nixlore.dev>
-In-Reply-To: <426946@nixpkgs.nixlore.dev>
-References: <426946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wayland-proxy-virtwl: 0-unstable-2025-01-07 -> 0-unstable-2025-06-22
+Date: Sun, 20 Jul 2025 14:32:35 +0000
+Message-ID: <426947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426946/commits/7f9f7a20b0434f9acb96b05e5f121a9ef29f53d6
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426947
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has only happened once, but the GitHub API suddenly returned a
-workflow run from a few weeks back. This lead to quickly hitting the
-rate limit for search requests.
+## Things done
 
-Prevent this from happening by going back a day max for the "recently
-updated" case. After roughly a day, every PR will have been touched by
-the regular batch processing anyway.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Also save a few API requests, by taking bigger chunks of the search
-result.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- ci/github-script/labels.js | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/ci/github-script/labels.js b/ci/github-script/labels.js
-index 7bbe1497d906..d7dbc2b2375c 100644
---- a/ci/github-script/labels.js
-+++ b/ci/github-script/labels.js
-@@ -292,11 +292,16 @@ module.exports = async function ({ github, context, core, dry }) {
-         })
-       ).data.workflow_runs[0]
- 
--      // Go back as far as the last successful run of this workflow to make sure
--      // we are not leaving anyone behind on GHA failures.
--      // Defaults to go back 1 hour on the first run.
-       const cutoff = new Date(
--        lastRun?.created_at ?? new Date().getTime() - 1 * 60 * 60 * 1000,
-+        Math.max(
-+          // Go back as far as the last successful run of this workflow to make sure
-+          // we are not leaving anyone behind on GHA failures.
-+          // Defaults to go back 1 hour on the first run.
-+          new Date(lastRun?.created_at ?? new Date().getTime() - 1 * 60 * 60 * 1000).getTime(),
-+          // Go back max. 1 day to prevent hitting all API rate limits immediately,
-+          // when GH API returns a wrong workflow by accident.
-+          new Date().getTime() - 24 * 60 * 60 * 1000,
-+        ),
-       )
-       core.info('cutoff timestamp: ' + cutoff.toISOString())
- 
-@@ -308,6 +313,7 @@ module.exports = async function ({ github, context, core, dry }) {
-             'is:open',
-             `updated:>=${cutoff.toISOString()}`,
-           ].join(' AND '),
-+          per_page: 100,
-           // TODO: Remove in 2025-10, when it becomes the default.
-           advanced_search: true,
-         },
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426947
+base-commit: f7c34b081d912b0fde9000f35dc71539d12422fd
