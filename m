@@ -1,48 +1,91 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
-Date: Sun, 20 Jul 2025 21:02:18 +0000
-Message-ID: <425607.c3094792928@nixpkgs.nixlore.dev>
-In-Reply-To: <425607@nixpkgs.nixlore.dev>
-References: <425607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethersync: init at 0.6.0
+Date: Sun, 20 Jul 2025 23:25:24 +0000
+Message-ID: <425651.c3094857517@nixpkgs.nixlore.dev>
+In-Reply-To: <425651@nixpkgs.nixlore.dev>
+References: <425651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#issuecomment-3094792928
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425651#issuecomment-3094857517
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed it's the newer build:
-Version: 0.1.15
-VSCode Version: 1.94.0
-Commit: 3bc33dd4c5eafbd5052855ecbf5c622c75d33ab8
-Date: 2025-07-18T01:48:26.344Z
-Electron: 30.5.1
-ElectronBuildId: undefined
-Chromium: 124.0.6367.243
-Node.js: 20.16.0
-V8: 12.4.254.20-electron.0
-OS: Linux x64 6.12.35
+## `nixpkgs-review` result
 
-Here's the patch to your branch @Vuks69 
-```patch
-diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
-index 50adaaa71..c9f20a6ce 100644
---- a/pkgs/by-name/ki/kiro/package.nix
-+++ b/pkgs/by-name/ki/kiro/package.nix
-@@ -10,11 +10,11 @@
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
- let
-   inherit (stdenv) hostPlatform;
--  version = "0.1.0";
-+  version = "0.1.15";
-   sources = {
-     x86_64-linux = fetchurl {
--      url = "https://prod.download.desktop.kiro.dev/releases/202507140012--distro-linux-x64-tar-gz/202507140012-distro-linux-x64.tar.gz";
--      hash = "sha256-6bbc/HndiN/HUoZyYo9r6Olih2n4/NMyRpxD59z9SH0=";
-+      url = "https://prod.download.desktop.kiro.dev/releases/202507180237--distro-linux-x64-tar-gz/202507180237-distro-linux-x64.tar.gz";
-+      hash = "sha256-cXDG0WBKEZR3e7hrTqVKRy3diTvwicy5RPi+qTkPbwc=";
-     };
-   };
-   src = sources.${hostPlatform.system} or (throw "Unsupported platform for Kiro");
+Command: `nixpkgs-review pr 425651`
+
+Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/16405255104
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-425651-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/5bfqvwgfh5wf3pbwbs6s19hnrpv74nza-ethersync-0.6.0
 ```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-425651-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/w9vxgz59v4zj5gr3a2x9sga7f5g2c98z-ethersync-0.6.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-425651-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/f4saxlb9dwwhiq5bpdrfadznpc9b68dv-ethersync-0.6.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-425651-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/9pqmgd1i9z3ny5s7qas4i9s7381nk6rn-ethersync-0.6.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ethersync
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ethersync
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ethersync
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ethersync
