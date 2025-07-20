@@ -1,30 +1,22 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vyper: 0.4.1 -> 0.4.3
-Date: Sun, 20 Jul 2025 09:50:51 +0000
-Message-ID: <426865.c3094403922@nixpkgs.nixlore.dev>
-In-Reply-To: <426865@nixpkgs.nixlore.dev>
-References: <426865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] treewide: remove `disabled = pythonOlder` where it's matching only removed Python
+Date: Sun, 20 Jul 2025 09:51:00 +0000
+Message-ID: <426616.rc2217732219@nixpkgs.nixlore.dev>
+In-Reply-To: <426616.patch.34ba803ef29b@nixpkgs.nixlore.dev>
+References: <426616@nixpkgs.nixlore.dev> <426616.patch.34ba803ef29b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426865#issuecomment-3094403922
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426616#discussion_r2217732219
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix b/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix
+> @@ -14,7 +14,6 @@ buildPythonPackage rec {
+>  
+>    # pkgutil namespaces are broken in nixpkgs (because they can't scan multiple
+>    # directories). But python2 is EOL, so not supporting it, should be ok.
+> -  disabled = pythonOlder "3";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 426865`
-Commit: `fc397c9cb332fc4c4734baf152b5ab19e8891c8a`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.vyper
-- python312Packages.vyper.dist
-- vyper (python313Packages.vyper)
-- vyper.dist (python313Packages.vyper.dist)
+This approach will leave comments like these around. It's impossible to go through all changes to find all of them.
