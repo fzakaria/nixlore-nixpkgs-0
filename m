@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/44] python312Packages.mypy-boto3-*: updates
-Date: Sun, 20 Jul 2025 10:03:18 +0000
-Message-ID: <426460.closed.1753005798@nixpkgs.nixlore.dev>
-In-Reply-To: <426460@nixpkgs.nixlore.dev>
-References: <426460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] routersploit: remove with lib; remove rec
+Date: Sun, 20 Jul 2025 10:51:12 +0000
+Message-ID: <426444.merged.1753008672@nixpkgs.nixlore.dev>
+In-Reply-To: <426444@nixpkgs.nixlore.dev>
+References: <426444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426460
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426444
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c26ebd7b372062034a96846219b25cea95173981.
