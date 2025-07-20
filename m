@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gflanguages: 0.7.5 -> 0.7.6
-Date: Sun, 20 Jul 2025 19:13:24 +0000
-Message-ID: <426690.merged.1753038804@nixpkgs.nixlore.dev>
-In-Reply-To: <426690@nixpkgs.nixlore.dev>
-References: <426690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.tfe: 0.67.1 -> 0.68.0
+Date: Sun, 20 Jul 2025 19:14:18 +0000
+Message-ID: <426757.r3036134086@nixpkgs.nixlore.dev>
+In-Reply-To: <426757@nixpkgs.nixlore.dev>
+References: <426757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426757#pullrequestreview-3036134086
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1d964422fe3ed4f34a8a27cc625e7acd3999f38.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
