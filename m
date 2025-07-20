@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bmake: 20250528 -> 20250707
-Date: Sun, 20 Jul 2025 02:23:02 +0000
-Message-ID: <426807.closed.1752978182@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jul 2025 02:23:03 +0000
+Message-ID: <426807.reopened.1752978183@nixpkgs.nixlore.dev>
 In-Reply-To: <426807@nixpkgs.nixlore.dev>
 References: <426807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
