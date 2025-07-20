@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "hashcube-dev" <hashcube-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyorthanc: 1.21.0 -> 1.22.1
-Date: Sun, 20 Jul 2025 19:11:46 +0000
-Message-ID: <426718.merged.1753038706@nixpkgs.nixlore.dev>
-In-Reply-To: <426718@nixpkgs.nixlore.dev>
-References: <426718@nixpkgs.nixlore.dev>
+Subject: Re: "GIMP crashed with a fatal error: fatal error: Segmentation fault" when trying to pick a text outline color
+Date: Sun, 20 Jul 2025 19:11:56 +0000
+Message-ID: <426793.c3094715178@nixpkgs.nixlore.dev>
+In-Reply-To: <426793@nixpkgs.nixlore.dev>
+References: <426793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426718
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426793#issuecomment-3094715178
+X-GitHub-Login: hashcube-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0d6cf4be11a42605f3792226a74fb324b8f20c3.
+It is the issue I'm having. Should I mark this as closed?
