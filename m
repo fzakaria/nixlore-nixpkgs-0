@@ -1,133 +1,152 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "TienIC" <TienIC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: fix build with arrow 20
-Date: Sun, 20 Jul 2025 14:27:37 +0000
-Message-ID: <426609.c3094569101@nixpkgs.nixlore.dev>
-In-Reply-To: <426609@nixpkgs.nixlore.dev>
-References: <426609@nixpkgs.nixlore.dev>
+Subject: Re: pycharm-professional: BOOT_JDK: unbound variable
+Date: Sun, 20 Jul 2025 14:27:38 +0000
+Message-ID: <426815.c3094569105@nixpkgs.nixlore.dev>
+In-Reply-To: <426815@nixpkgs.nixlore.dev>
+References: <426815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426609#issuecomment-3094569101
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426815#issuecomment-3094569105
+X-GitHub-Login: TienIC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> ### Nixpkgs version
+> * Unstable (25.11)
+> 
+> ### Describe the bug
+> I cannot intall pycharm or any of the other IDEs from Jetbrains. When I add it to packages it just fails to install with the error:
+> 
+> ```
+> building the system configuration...
+> error: builder for '/nix/store/7b3m34yw2l59gq2vb9daqmqsac440vq9-jetbrains-jdk-jcef-21.0.6-b895.109.drv' failed with exit code 1;
+>        last 25 log lines:
+>        >   --with-hotspot-build-time=2024-09-14
+>        >   --with-copyright-year=2024
+>        >   --disable-absolute-paths-in-output
+>        >   --with-build-user=builduser'
+>        > + JCEF_PATH=./jcef_linux_x64
+>        > + WITH_DEBUG_LEVEL=--with-debug-level=release
+>        > + RELEASE_NAME=linux-x86_64-server-release
+>        > + jbr_name_postfix=
+>        > + case "$bundle_type" in
+>        > + do_reset_changes=1
+>        > + jbr_name_postfix=_jcef
+>        > + do_maketest=1
+>        > + '[' -z '' ']'
+>        > + do_configure
+>        > + is_musl
+>        > ++ grep musl
+>        > ++ ldd /bin/ls
+>        > ++ cut -d ' ' -f1
+>        > ++ head -1
+>        > ldd: /bin/ls: $No such file or directory
+>        > + libc=
+>        > + '[' -z ']'
+>        > + return 1
+>        > + LINUX_TARGET='      --build=x86_64-unknown-linux-gnu       --openjdk-target=x86_64-unknown-linux-gnu'
+>        > ./jb/project/tools/linux/scripts/mkimages_x64.sh: line 35: BOOT_JDK: unbound variable
+>        For full logs, run:
+>          nix log /nix/store/7b3m34yw2l59gq2vb9daqmqsac440vq9-jetbrains-jdk-jcef-21.0.6-b895.109.drv
+> error: 1 dependencies of derivation '/nix/store/f1m55sb0drnkd3ha20a21h9qfki9yaz8-pycharm-professional-2025.1.2.drv' failed to build
+> ```
+> 
+> ### Steps to reproduce
+> I just added jetbrains.pycharm-professional to my pakage list in configuration.nix and it fails. If I remove that it builds fine.
+> 
+> ### Expected behaviour
+> It should install.
+> 
+> ### Screenshots
+> _No response_
+> 
+> ### Relevant log output
+> ...
+> ++ VENDOR_NAME='JetBrains s.r.o.'
+> ++ VENDOR_VERSION_STRING=JBR-21.0.6+7-895.109
+> ++ '[' -z jcef ']'
+> ++ VENDOR_VERSION_STRING=JBR-21.0.6+7-895.109-jcef
+> ++ do_reset_changes=0
+> ++ do_reset_dcevm=0
+> ++ HEAD_REVISION=0
+> ++ STATIC_CONF_ARGS=
+> ++ common_conf_props_file=jb/project/tools/common/static_conf_args.txt
+> ++ [[ -f jb/project/tools/common/static_conf_args.txt ]]
+> ++ STATIC_CONF_ARGS=--with-vendor-vm-bug-url=https://youtrack.jetbrains.com/issues/JBR
+> +++ uname -s
+> ++ OS_NAME=Linux
+> ++ TZ=UTC
+> ++ export TZ
+> ++ COPYRIGHT_YEAR=
+> ++ BUILD_TIME=
+> ++ TOUCH_TIME=
+> ++ REPRODUCIBLE_TAR_OPTS=
+> ++ case "$OS_NAME" in
+> +++ date --utc --date=@1726275531 +%Y
+> ++ COPYRIGHT_YEAR=2024
+> +++ date --utc --date=@1726275531 +%F
+> ++ BUILD_TIME=2024-09-14
+> ++ REPRODUCIBLE_TAR_OPTS='--mtime=@1726275531 --owner=0 --group=0 --numeric-owner --pax-option=exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime'
+> ++ WITH_ZIPPED_NATIVE_DEBUG_SYMBOLS=--with-native-debug-symbols=zipped
+> ++ '[' jcef == nomodft ']'
+> ++ WITH_BUNDLED_FREETYPE=
+> ++ '[' jcef == vk ']'
+> ++ WITH_VULKAN=
+> ++ REPRODUCIBLE_BUILD_OPTS='--with-source-date=1726275531
+>   --with-hotspot-build-time=2024-09-14
+>   --with-copyright-year=2024
+>   --disable-absolute-paths-in-output
+>   --with-build-user=builduser'
+> + JCEF_PATH=./jcef_linux_x64
+> + WITH_DEBUG_LEVEL=--with-debug-level=release
+> + RELEASE_NAME=linux-x86_64-server-release
+> + jbr_name_postfix=
+> + case "$bundle_type" in
+> + do_reset_changes=1
+> + jbr_name_postfix=_jcef
+> + do_maketest=1
+> + '[' -z '' ']'
+> + do_configure
+> + is_musl
+> ++ grep musl
+> ++ ldd /bin/ls
+> ++ cut -d ' ' -f1
+> ++ head -1
+> ldd: /bin/ls: $No such file or directory
+> + libc=
+> + '[' -z ']'
+> + return 1
+> + LINUX_TARGET='      --build=x86_64-unknown-linux-gnu       --openjdk-target=x86_64-unknown-linux-gnu'
+> ./jb/project/tools/linux/scripts/mkimages_x64.sh: line 35: BOOT_JDK: unbound variable
+> ### Additional context
+> _No response_
+> 
+> ### System metadata
+> * system: `"x86_64-linux"`
+> * host os: `Linux 6.15.6, NixOS, 25.11 (Xantusia), 25.11.20250716.6e98748`
+> * multi-user?: `yes`
+> * sandbox: `yes`
+> * version: `nix-env (Nix) 2.28.4`
+> * channels(root): `"nixos"`
+> * nixpkgs: `/nix/store/3abvz230bn897gbja4y653jx152m9fqw-source`
+> 
+> ### Notify maintainers
+> [@GenericNerdyUsername](https://github.com/GenericNerdyUsername) [@tymscar](https://github.com/tymscar) [@edwtjo](https://github.com/edwtjo) [@leona-ya](https://github.com/leona-ya) [@theCapypara](https://github.com/theCapypara) [@thiagokokada](https://github.com/thiagokokada)
+> 
+> **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+> 
+> ### I assert that this issue is relevant for Nixpkgs
+> * [x]  I assert that this is a bug and not a support request.[x]  I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).[x]  I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+> 
+> ### Is this issue important to you?
+> Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [issues you find important](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I use Rider and have the same error as you. You can use this temporarily.
 
-Command: `nixpkgs-review pr 426609`
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/16399372226
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- ceph.passthru.tests.ceph-multi-node
-- ceph.passthru.tests.ceph-single-node
-- ceph.passthru.tests.ceph-single-node-bluestore
-- ceph.passthru.tests.ceph-single-node-bluestore-dmcrypt
-
----
-
-Error logs: `x86_64-linux`
-
-ceph.passthru.tests.ceph-multi-node
-<pre>osd2 # [  936.546267] systemd[1]: Finished Cleanup of Temporary Directories.
-osd1 # [  941.236740] systemd[1]: Starting Cleanup of Temporary Directories...
-osd1 # [  941.545262] systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
-osd1 # [  941.551772] systemd[1]: Finished Cleanup of Temporary Directories.
-!!! Traceback (most recent call last):
-!!!   File "<string>", line 82, in <module>
-!!!     monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
-!!!
-!!! RequestedAssertionFailed: action timed out after 900 tries with one-second pause in-between
-cleanup
-kill machine (pid 9)
-qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/djck7mx6jad1w0yy6zings96dyxanls6-python3-3.13.5/bin/python3.13)
-kill machine (pid 35)
-qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/djck7mx6jad1w0yy6zings96dyxanls6-python3-3.13.5/bin/python3.13)
-kill machine (pid 60)
-qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/djck7mx6jad1w0yy6zings96dyxanls6-python3-3.13.5/bin/python3.13)
-kill machine (pid 92)
-qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/djck7mx6jad1w0yy6zings96dyxanls6-python3-3.13.5/bin/python3.13)
-kill vlan (pid 7)
-(finished: cleanup, in 0.05 seconds)</pre>
-
-ceph.passthru.tests.ceph-single-node
-<pre>monA # [  200.062364] ceph-osd[4683]: 2025-07-20T13:51:28.162+0000 7f6c624f76c0 -1 osd.0 0 waiting for initial osdmap
-monA # [  200.092419] ceph-osd[4730]: 2025-07-20T13:51:28.191+0000 7fc3e10e86c0 -1 osd.2 6 set_numa_affinity unable to identify public interface '' numa node: (2) No such file or directory
-monA # [  200.288763] ceph-osd[4683]: 2025-07-20T13:51:28.383+0000 7f6c5e2e86c0 -1 osd.0 6 set_numa_affinity unable to identify public interface '' numa node: (2) No such file or directory
-monA: (finished: waiting for success: ceph osd stat | grep -e '3 osds: 3 up[^,]*, 3 in', in 33.76 seconds)
-monA: waiting for success: ceph -s | grep 'mgr: a(active,'
-monA: (finished: waiting for success: ceph -s | grep 'mgr: a(active,', in 1.85 seconds)
-monA: waiting for success: ceph -s | grep 'HEALTH_OK'
-monA # [  921.373771] systemd[1]: Starting Cleanup of Temporary Directories...
-monA # [  921.910249] systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
-monA # [  921.920742] systemd[1]: Finished Cleanup of Temporary Directories.
-!!! Traceback (most recent call last):
-!!!   File "<string>", line 63, in <module>
-!!!     monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
-!!!
-!!! RequestedAssertionFailed: action timed out after 900 tries with one-second pause in-between
-cleanup
-kill machine (pid 9)
-qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/djck7mx6jad1w0yy6zings96dyxanls6-python3-3.13.5/bin/python3.13)
-kill vlan (pid 7)
-(finished: cleanup, in 0.00 seconds)</pre>
-
-ceph.passthru.tests.ceph-single-node-bluestore
-<pre>monA # [  203.697350] ceph-osd[4708]: 2025-07-20T13:51:30.642+0000 7f27ffee86c0 -1 osd.2 6 set_numa_affinity unable to identify public interface '' numa node: (2) No such file or directory
-monA # [  203.800904] ceph-osd[4661]: 2025-07-20T13:51:30.750+0000 7f3a9e8e86c0 -1 osd.0 6 set_numa_affinity unable to identify public interface '' numa node: (2) No such file or directory
-monA # [  203.817135] ceph-osd[4684]: 2025-07-20T13:51:30.766+0000 7f35b83f06c0 -1 osd.1 6 set_numa_affinity unable to identify public interface '' numa node: (2) No such file or directory
-monA: (finished: waiting for success: ceph osd stat | grep -e '3 osds: 3 up[^,]*, 3 in', in 34.02 seconds)
-monA: waiting for success: ceph -s | grep 'mgr: a(active,'
-monA: (finished: waiting for success: ceph -s | grep 'mgr: a(active,', in 1.98 seconds)
-monA: waiting for success: ceph -s | grep 'HEALTH_OK'
-monA # [  903.105937] systemd[1]: Starting Cleanup of Temporary Directories...
-monA # [  903.824273] systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
-monA # [  903.836326] systemd[1]: Finished Cleanup of Temporary Directories.
-!!! Traceback (most recent call last):
-!!!   File "<string>", line 63, in <module>
-!!!     monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
-!!!
-!!! RequestedAssertionFailed: action timed out after 900 tries with one-second pause in-between
-cleanup
-kill machine (pid 9)
-qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/djck7mx6jad1w0yy6zings96dyxanls6-python3-3.13.5/bin/python3.13)
-kill vlan (pid 7)
-(finished: cleanup, in 0.01 seconds)</pre>
-
-ceph.passthru.tests.ceph-single-node-bluestore-dmcrypt
-<pre>ceph # [  258.424253] ceph-mgr[5776]: Improvements in the case of bugs are welcome, but is not on the NumPy roadmap, and full support may require significant effort to achieve.
-ceph # [  258.430655] ceph-mgr[5776]:   import numpy as np
-ceph: (finished: waiting for success: ceph -s | grep 'mgr: ceph(active,', in 82.58 seconds)
-ceph: waiting for success: ceph osd stat | grep -e '3 osds: 3 up[^,]*, 3 in'
-ceph # [  263.149738] ceph-mgr[5776]: 2025-07-20T13:52:30.365+0000 7f222d1fd6c0 -1 mgr.server handle_report got status from non-daemon mon.0
-ceph: (finished: waiting for success: ceph osd stat | grep -e '3 osds: 3 up[^,]*, 3 in', in 1.34 seconds)
-ceph: waiting for success: ceph -s | grep 'HEALTH_OK'
-ceph # [  939.396890] systemd[1]: Starting Cleanup of Temporary Directories...
-ceph # [  940.057828] systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
-ceph # [  940.065266] systemd[1]: Finished Cleanup of Temporary Directories.
-!!! Traceback (most recent call last):
-!!!   File "<string>", line 71, in <module>
-!!!     ceph.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
-!!!
-!!! RequestedAssertionFailed: action timed out after 900 tries with one-second pause in-between
-cleanup
-kill machine (pid 9)
-qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/djck7mx6jad1w0yy6zings96dyxanls6-python3-3.13.5/bin/python3.13)
-kill vlan (pid 7)
-(finished: cleanup, in 0.01 seconds)</pre>
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- ceph.passthru.tests.ceph-multi-node
-- ceph.passthru.tests.ceph-single-node
-- ceph.passthru.tests.ceph-single-node-bluestore
-- ceph.passthru.tests.ceph-single-node-bluestore-dmcrypt
+     # Rider
+      dotnet-sdk
+      (jetbrains.rider.override {
+         jdk = pkgs.openjdk21;
+      })
+      # Rider
