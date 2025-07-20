@@ -1,76 +1,66 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuatara: init at 1631040452-unstable-2025-04-29
-Date: Sun, 20 Jul 2025 13:00:43 +0000
-Message-ID: <426920.patch.aee83dd48915@nixpkgs.nixlore.dev>
-In-Reply-To: <426920@nixpkgs.nixlore.dev>
-References: <426920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rustworkx: properly add numpy as a dependency
+Date: Sun, 20 Jul 2025 13:06:41 +0000
+Message-ID: <426921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426920/commits/aee83dd489158ad8754b7509fd2eba0bb9be4df6
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426921
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tuatara/package.nix | 51 +++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/tu/tuatara/package.nix
+So that you can actually use functions that use numpy stuff.
 
-diff --git a/pkgs/by-name/tu/tuatara/package.nix b/pkgs/by-name/tu/tuatara/package.nix
-new file mode 100644
-index 000000000000..56fd5d90cf67
---- /dev/null
-+++ b/pkgs/by-name/tu/tuatara/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  zig_0_13,
-+  nix-update-script,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "tuatara";
-+  version = "1631040452-unstable-2025-04-29";
-+
-+  src = fetchFromGitHub {
-+    owner = "q60";
-+    repo = "tuatara";
-+    rev = "bc093e5fe1cb8dec667806f1b41c8e4e913368e8";
-+    hash = "sha256-GLOb2vqDlcCQ3bPXC50t1j+DJFhl8JK117t7uRLrBbk=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ zig_0_13.hook ];
-+
-+  preBuild = ''
-+    export ZIG_LOCAL_CACHE_DIR=$TMPDIR/zig-cache
-+    export ZIG_GLOBAL_CACHE_DIR=$TMPDIR/zig-global-cache
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Ziggidy *nix system info fetcher";
-+    longDescription = ''
-+      tuatara is a ziggidy *nix system info fetcher. WIP. It is
-+      descendant of disfetch. Although sharing some common concepts
-+      and principles, they are different.
-+
-+      The main difference of tuatara from disfetch is that tuatara
-+      will be highly customizable, while disfetch won't, because it
-+      covers minimalism and simplicity. Though, they will share some
-+      other principles regarding showing only needed information,
-+      being fast and reliable and sharing the same handmade logos with
-+      the principle of not-more-or-less-than 8 rows.
-+    '';
-+    homepage = "https://github.com/q60/tuatara";
-+    license = lib.licenses.unlicense;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "tuatara";
-+    platforms = lib.platforms.all;
-+  };
-+})
+Putting python dependencies into `buildInputs` will only make them available during build-time: it will not be propagated.
+
+e.g this now properly outputs a numpy array without having to manually install numpy:
+```
+from rustworkx import *
+graph_adjacency_matrix(PyGraph())
+```
+---
+
+Also: I removed the `libiconv` dependency, since it is propagated by the darwin SDK.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426921
+base-commit: fba6f87e2635373ac77608841d9a239ea35a410d
