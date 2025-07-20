@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthingtray-minimal: 1.7.9 -> 1.7.10
+Subject: [PATCH 1/1] syncthingtray: 1.7.9 -> 1.7.10
 Date: Sun, 20 Jul 2025 21:04:52 +0000
-Message-ID: <427015.patch.24026f0d3be4@nixpkgs.nixlore.dev>
-In-Reply-To: <427015@nixpkgs.nixlore.dev>
-References: <427015@nixpkgs.nixlore.dev>
+Message-ID: <427016.patch.848825701807@nixpkgs.nixlore.dev>
+In-Reply-To: <427016@nixpkgs.nixlore.dev>
+References: <427016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427015/commits/24026f0d3be45c90260fa7c9f46985f148b78772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427016/commits/8488257018071cc2f4e4c8476b96dae50fdeb284
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
