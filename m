@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.petl: 1.7.16 -> 1.7.17
-Date: Sun, 20 Jul 2025 11:02:34 +0000
-Message-ID: <425769.merged.1753009354@nixpkgs.nixlore.dev>
-In-Reply-To: <425769@nixpkgs.nixlore.dev>
-References: <425769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gerbonara: 1.4.0 -> 1.5.0
+Date: Sun, 20 Jul 2025 11:02:46 +0000
+Message-ID: <425770.merged.1753009366@nixpkgs.nixlore.dev>
+In-Reply-To: <425770@nixpkgs.nixlore.dev>
+References: <425770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425770
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f58bfa9d651426a021d3ebaad85b217c08c4151.
+Merged into master as 852917e78ba547fe3c80f9faa8753107dbf3f272.
