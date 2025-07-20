@@ -1,27 +1,27 @@
-From: "amadaluzia" <amadaluzia@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
-Date: Sun, 20 Jul 2025 09:00:04 +0000
-Message-ID: <425607.rc2217708339@nixpkgs.nixlore.dev>
-In-Reply-To: <425607.rc2213970663@nixpkgs.nixlore.dev>
-References: <425607@nixpkgs.nixlore.dev> <425607.rc2213970663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapidraw: init at 1.2.12
+Date: Sun, 20 Jul 2025 09:53:34 +0000
+Message-ID: <425819.rc2217733604@nixpkgs.nixlore.dev>
+In-Reply-To: <425819.patch.d63cfc8af389@nixpkgs.nixlore.dev>
+References: <425819@nixpkgs.nixlore.dev> <425819.patch.d63cfc8af389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#discussion_r2217708339
-X-GitHub-Login: amadaluzia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819#discussion_r2217733604
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+> @@ -0,0 +1,137 @@
 > [...]
 > +
-> +  meta = {
-> +    description = "The AI IDE for prototype to production built on VSCode";
-> +    homepage = "https://kiro.dev";
-> +    license = lib.licenses.unfree;
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    maintainers = with lib.maintainers; [ ];
-> +    platforms = [ "x86_64-linux" ];
+> +  # Post-installation steps to install icons and set up the environment
+> +  postInstall = ''
+> +    # Copy    # Wrap binary with environment variables to let onyx load
+> +    wrapProgram $out/bin/rapidraw \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs} \
+> +      --set ORT_STRATEGY "system" \
+> +      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}" \
 
-Happy to mark as resolved?
+I think this should be in `wrapGAppsHook4` already
