@@ -1,57 +1,80 @@
-From: "okvik" <okvik@users.noreply.github.com>
+From: =?utf-8?q?Viktor_Poceduli=C4=87?= <kvik@a-b.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pylucidio: init at 2.4.0
-Date: Sun, 20 Jul 2025 15:26:02 +0000
-Message-ID: <426961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pylucidio: init at 2.4.0
+Date: Sun, 20 Jul 2025 15:26:03 +0000
+Message-ID: <426961.patch.04a4f35d70f4@nixpkgs.nixlore.dev>
+In-Reply-To: <426961@nixpkgs.nixlore.dev>
+References: <426961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426961/commits/04a4f35d70f460b73a5946ef5ae77c05b0576164
 X-GitHub-Login: okvik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This module provides a high level interface to the LucidControl USB IO Modules for Python 2.7 and Python 3.x.
-
-WWW: https://www.lucid-control.com
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/pylucidio/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pylucidio/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426961
-base-commit: a6f9c18cbe613ef87e4c31db3852a26dbc1705a8
+diff --git a/pkgs/development/python-modules/pylucidio/default.nix b/pkgs/development/python-modules/pylucidio/default.nix
+new file mode 100644
+index 000000000000..8a0d0e8d02eb
+--- /dev/null
++++ b/pkgs/development/python-modules/pylucidio/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchzip,
++  pdm-backend,
++  pyserial,
++}:
++
++buildPythonPackage rec {
++  pname = "pylucidio";
++  version = "2.4";
++  pyproject = true;
++
++  src = fetchzip {
++    url = "https://www.lucid-control.com/wp-content/uploads/Software/LucidControlAPI/PyLucidIo/${version}/pyLucidIo-${version}.zip";
++    hash = "sha256-uIG5f26oXPSpWkqZSq5Voq7hZwUkQ1oQQutpxDYW834=";
++    stripRoot = false;
++  };
++
++  unpackPhase = ''
++    runHook preUnpack
++
++    tar xf $src/pylucidio-${version}*.tar.gz
++    sourceRoot=$(echo pylucidio-${version}*)
++
++    runHook postUnpack
++  '';
++
++  build-system = [ pdm-backend ];
++
++  dependencies = [ pyserial ];
++
++  pythonImportsCheck = [ "lucidIo" ];
++
++  meta = {
++    description = "LucidControl USB IO Module Package";
++    homepage = "https://www.lucid-control.com";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kvik ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f6d116bda71e..c0c4264546a4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13137,6 +13137,8 @@ self: super: with self; {
+ 
+   pylsqpack = callPackage ../development/python-modules/pylsqpack { };
+ 
++  pylucidio = callPackage ../development/python-modules/pylucidio { };
++
+   pylutron = callPackage ../development/python-modules/pylutron { };
+ 
+   pylutron-caseta = callPackage ../development/python-modules/pylutron-caseta { };
