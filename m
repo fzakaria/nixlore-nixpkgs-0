@@ -1,27 +1,27 @@
-From: "x-zvf" <x-zvf@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] icecream-sundae: init at v1.1.0
-Date: Sun, 20 Jul 2025 16:48:53 +0000
-Message-ID: <426953.rc2217884550@nixpkgs.nixlore.dev>
-In-Reply-To: <426953.rc2217863268@nixpkgs.nixlore.dev>
-References: <426953@nixpkgs.nixlore.dev> <426953.rc2217863268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord: Add update script which updates all variants
+Date: Sun, 20 Jul 2025 16:49:42 +0000
+Message-ID: <426948.rc2217884879@nixpkgs.nixlore.dev>
+In-Reply-To: <426948.rc2217852417@nixpkgs.nixlore.dev>
+References: <426948@nixpkgs.nixlore.dev> <426948.rc2217852417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426953#discussion_r2217884550
-X-GitHub-Login: x-zvf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426948#discussion_r2217884879
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ic/icecream-sundae/package.nix b/pkgs/by-name/ic/icecream-sundae/package.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+> @@ -87,14 +88,57 @@ let
 > [...]
-> +    zstd
-> +  ];
 > +
-> +  nativeBuildInputs = [
-> +    meson
-> +    ninja
-> +    pkg-config
-> +    cmake
+> +    for d in "''${packages[@]}"; do
+> +        nix-shell maintainers/scripts/update.nix \
+> +            --argstr commit true \
+> +            --argstr skip-prompt true \
+> +            --arg get-script 'pkg: pkg.actualUpdateScript or null' \
+> +            --argstr package "$d"
+> +    done
 
-I meant the `mesonFlags`, which I believe I used to try to get 1.0.0 to build, then simply left empty :/
+I adapted to use `_experimental-update-script-combinators` but I don't think it improves it
