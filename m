@@ -1,17 +1,19 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "rharish101" <rharish101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.15.55 -> 3.16.4
-Date: Sun, 20 Jul 2025 19:19:58 +0000
-Message-ID: <426942.r3036136835@nixpkgs.nixlore.dev>
-In-Reply-To: <426942@nixpkgs.nixlore.dev>
-References: <426942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec: init module
+Date: Sun, 20 Jul 2025 19:22:17 +0000
+Message-ID: <426875.c3094720597@nixpkgs.nixlore.dev>
+In-Reply-To: <426875@nixpkgs.nixlore.dev>
+References: <426875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426942#pullrequestreview-3036136835
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875#issuecomment-3094720597
+X-GitHub-Login: rharish101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @rharish101 Perhaps off-topic(?), but [systemd credentials](https://dee.underscore.world/blog/systemd-credentials-nixos-containers/) can be used to pass secrets into services.
 
-Reviewed-by: Frontear <Frontear@users.noreply.github.com>
+*(off-topic)* Wow, yet another reason why systemd rocks. Thanks a lot!
+
+With this, my second point about the `~@privileged` syscall filter is now moot.
