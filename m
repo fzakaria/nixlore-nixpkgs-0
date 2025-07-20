@@ -1,59 +1,50 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] python3Packages.eth-abi: 5.1.0 -> 5.2.0
-Date: Sun, 20 Jul 2025 09:38:52 +0000
-Message-ID: <426863.patch.938a88c36ecb@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] python3Packages.eth-tester: 0.12.0-beta.2 -> 0.13.0-beta.1
+Date: Sun, 20 Jul 2025 09:38:53 +0000
+Message-ID: <426863.patch.e0f15338b7db@nixpkgs.nixlore.dev>
 In-Reply-To: <426863@nixpkgs.nixlore.dev>
 References: <426863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426863/commits/938a88c36ecb8b18423de58b855c2e86afe634a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426863/commits/e0f15338b7db405cc9b18afd407a24a03647e2d8
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/eth-abi/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/eth-tester/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eth-abi/default.nix b/pkgs/development/python-modules/eth-abi/default.nix
-index 4d5027687310..13875854934e 100644
---- a/pkgs/development/python-modules/eth-abi/default.nix
-+++ b/pkgs/development/python-modules/eth-abi/default.nix
-@@ -12,18 +12,19 @@
-   pytestCheckHook,
-   pytest-xdist,
-   eth-hash,
-+  pydantic,
- }:
+diff --git a/pkgs/development/python-modules/eth-tester/default.nix b/pkgs/development/python-modules/eth-tester/default.nix
+index 7d2210c5450b..f83a8f3e5253 100644
+--- a/pkgs/development/python-modules/eth-tester/default.nix
++++ b/pkgs/development/python-modules/eth-tester/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-   pname = "eth-abi";
--  version = "5.1.0";
-+  version = "5.2.0";
+   pname = "eth-tester";
+-  version = "0.12.0-beta.2";
++  version = "0.13.0-beta.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "ethereum";
-     repo = "eth-abi";
+     repo = "eth-tester";
      tag = "v${version}";
--    hash = "sha256-D3aGMx2oZFttwQ90ouwQbbRelCb2bvyQgvamKweX9Nw=";
-+    hash = "sha256-/tyGm/lH72oZEKfTd25t+k0y3TuAZQg+hUABT4YCP2g=";
+-    hash = "sha256-ox7adsqD0MPZFcxBhino8cgwYYEWrBnD+ugPQOuOO2U=";
++    hash = "sha256-ssPtsEQAyaJde/empEpGU1bf3s4yxwlEXqpacN5GWDw=";
    };
  
    build-system = [ setuptools ];
-@@ -38,12 +39,14 @@ buildPythonPackage rec {
-     hypothesis
-     pytestCheckHook
-     pytest-xdist
-+    pydantic
-   ]
-   ++ eth-hash.optional-dependencies.pycryptodome;
+@@ -49,6 +49,10 @@ buildPythonPackage rec {
  
-   disabledTests = [
-     # boolean list representation changed
-     "test_get_abi_strategy_returns_certain_strategies_for_known_type_strings"
+   pythonImportsCheck = [ "eth_tester" ];
+ 
++  disabledTests = [
 +    "test_install_local_wheel"
-   ];
- 
-   pythonImportsCheck = [ "eth_abi" ];
++  ];
++
+   meta = {
+     description = "Tool suite for testing ethereum applications";
+     homepage = "https://github.com/ethereum/eth-tester";
