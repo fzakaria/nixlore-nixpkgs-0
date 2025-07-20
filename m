@@ -1,61 +1,61 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "zimward" <zimward@zimward.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nixos-containers: actually eliminate costs if no containers are used
-Date: Sun, 20 Jul 2025 19:47:57 +0000
-Message-ID: <427001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nixos-containers: actually eliminate costs if no containers are used
+Date: Sun, 20 Jul 2025 19:47:58 +0000
+Message-ID: <427001.patch.29be71ca4946@nixpkgs.nixlore.dev>
+In-Reply-To: <427001@nixpkgs.nixlore.dev>
+References: <427001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427001/commits/29be71ca4946732d442320cff2c8f2450d837a84
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently the man page  reads like this:
-```
-boot.enableContainers
-           Whether to enable support for NixOS containers. Defaults to true (at no cost if containers are
-           not actually used).
-```
-but the `nixos-container` package still gets added to the packages if they are actually not used, adding at least 64MiB of space used when one tries to not have perl in the system closure.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ doc/release-notes/rl-2511.section.md              | 3 +++
+ nixos/modules/virtualisation/nixos-containers.nix | 9 +++++----
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427001
-base-commit: ea26e8f23ffe674172ab68c46337b5543c7ccbbb
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index 3871e9ad9a57..29d96c28d80f 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -85,6 +85,9 @@
+   and called `setup.py` from the source tree, which is deprecated.
+   The modern alternative is to configure `pyproject = true` with `build-system = [ setuptools ]`.
+ 
++- `boot.enableContainers` is only turned on when a declarative NixOS container is defined in `containers`.
++  If you use the `nixos-container` tool for imperative container management, set `boot.enableContainers = true;` explicitly.
++
+ ### Deprecations {#sec-nixpkgs-release-25.11-lib-deprecations}
+ 
+ - Create the first release note entry in this section!
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index d692da48e30b..c86cd36ca0a3 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -518,10 +518,10 @@ in
+ 
+     boot.enableContainers = mkOption {
+       type = types.bool;
+-      default = true;
++      default = config.containers != { };
++      defaultText = lib.literalExpression "config.containers != { }";
+       description = ''
+-        Whether to enable support for NixOS containers. Defaults to true
+-        (at no cost if containers are not actually used).
++        Whether to enable support for NixOS containers.
+       '';
+     };
+ 
+@@ -861,7 +861,8 @@ in
+ 
+               # Removed option. See `checkAssertion` below for the accompanying error message.
+               pkgs = mkOption { visible = false; };
+-            } // networkOptions;
++            }
++            // networkOptions;
+ 
+             config =
+               let
