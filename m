@@ -1,40 +1,54 @@
-From: "Rookeur" <Rookeur@users.noreply.github.com>
+From: "Adrien Langou" <adrien.langou@epita.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solhint: init at 6.0.0
-Date: Sun, 20 Jul 2025 12:04:18 +0000
-Message-ID: <426905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solhint: init at 6.0.0
+Date: Sun, 20 Jul 2025 12:04:19 +0000
+Message-ID: <426905.patch.7486ea0da1f1@nixpkgs.nixlore.dev>
+In-Reply-To: <426905@nixpkgs.nixlore.dev>
+References: <426905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426905/commits/7486ea0da1f1c8f205631fcaed080f7fa15fab4c
 X-GitHub-Login: Rookeur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/so/solhint/package.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/so/solhint/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426905
-base-commit: 6967509bb46fbe154706776c9c3ba36db8c9be8c
+diff --git a/pkgs/by-name/so/solhint/package.nix b/pkgs/by-name/so/solhint/package.nix
+new file mode 100644
+index 000000000000..d394c694e779
+--- /dev/null
++++ b/pkgs/by-name/so/solhint/package.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "solhint";
++  version = "6.0.0";
++
++  src = fetchFromGitHub {
++    owner = "protofire";
++    repo = "solhint";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-4AtEBmioWVJBPq/6KLUYYV0vaMOIVRUiFUkhkqTwF1o=";
++  };
++
++  npmDepsHash = "sha256-kLqZNxV4JP3zSpiF5S9TVOKPC1TWSGZPrJcwriY/Th0=";
++
++  npmBuildScript = "prepublishOnly";
++
++  meta = {
++    description = "Linter for solidity code";
++    homepage = "https://github.com/protofire/solhint";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ rookeur ];
++    mainProgram = "solhint";
++  };
++})
