@@ -1,28 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] booklore: init at 1.18.5, nixos/booklore: init module, nixos/tests/booklore: init tests
-Date: Sun, 20 Jul 2025 13:21:47 +0000
-Message-ID: <425872.rc2217807305@nixpkgs.nixlore.dev>
-In-Reply-To: <425872.patch.013ffe8fb457@nixpkgs.nixlore.dev>
-References: <425872@nixpkgs.nixlore.dev> <425872.patch.013ffe8fb457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.100 -> 0.0.102
+Date: Sun, 20 Jul 2025 13:26:47 +0000
+Message-ID: <425605.closed.1753018007@nixpkgs.nixlore.dev>
+In-Reply-To: <425605@nixpkgs.nixlore.dev>
+References: <425605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425872#discussion_r2217807305
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425605
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/booklore.nix b/nixos/modules/services/web-apps/booklore.nix
-> @@ -0,0 +1,310 @@
-> [...]
-> +    services.booklore.environment = {
-> +      BOOKLORE_DATA_DIR = cfg.dataDir;
-> +      BOOKLORE_BOOK_DIR = cfg.bookDir;
-> +      DATABASE_HOST = if cfg.database.host != null then cfg.database.host else "127.0.0.1";
-> +      DATABASE_PORT = if cfg.database.port != null then toString cfg.database.port else "3306";
-> +      DATABASE_USERNAME = cfg.database.user;
-> +      SERVER_PORT = toString cfg.api.port;
-> +    };
-
-whats the interaction between line 182: `environment = cfg.environment;` and this? Also, should 
-`services.booklore.environment` be `updated` with `cfg.environment`?
+Closed without merging.
