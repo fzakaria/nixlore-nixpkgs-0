@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: use generic installation script on loongarch64
-Date: Sun, 20 Jul 2025 07:14:50 +0000
-Message-ID: <426834.rc2217668627@nixpkgs.nixlore.dev>
-In-Reply-To: <426834@nixpkgs.nixlore.dev>
-References: <426834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] deviceTree.applyOverlays: Copy through other files
+Date: Sun, 20 Jul 2025 07:15:27 +0000
+Message-ID: <426809.merged.1752995727@nixpkgs.nixlore.dev>
+In-Reply-To: <426809@nixpkgs.nixlore.dev>
+References: <426809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426834#discussion_r2217668627
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426809
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -246,6 +246,23 @@ lib.makeOverridable (
-> [...]
-> +                && stdenv.hostPlatform.isLoongArch64
-> +              )
-> +              (
-> +                (fetchpatch {
-> +                  url = "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/patch/?id=75cffd392bfabc30ee88836887ea5439ec3b8089";
-> +                  hash = "sha256-CtalygmqI9yk4JnXdSTqUBjA//7vTgKTHQ/64Ylb1RQ=";
-> +                })
-> +              )
-
-Could we get upstream to backport it to the stable kernels?
+Merged into release-25.05 as a14f718bc528ad298bd95a18a9ac9a7d7c0ef8e5.
