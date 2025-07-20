@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] krita: 5.2.10 -> 5.2.11
-Date: Sun, 20 Jul 2025 16:17:49 +0000
-Message-ID: <425865.c3094628647@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jul 2025 16:18:24 +0000
+Message-ID: <425865.c3094628967@nixpkgs.nixlore.dev>
 In-Reply-To: <425865@nixpkgs.nixlore.dev>
 References: <425865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425865#issuecomment-3094628647
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425865#issuecomment-3094628967
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-425865-to-release-25.05 origin/release-25.05
-cd .worktree/backport-425865-to-release-25.05
-git switch --create backport-425865-to-release-25.05
-git cherry-pick -x 8560495c32b5327c0ba637967e6fe042487f2ab9
-```
+Need to merge https://github.com/NixOS/nixpkgs/pull/425099 first before backporting this one
