@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] espanso-wayland: fix eval on darwin
-Date: Sun, 20 Jul 2025 15:05:29 +0000
-Message-ID: <426955.c3094589737@nixpkgs.nixlore.dev>
-In-Reply-To: <426955@nixpkgs.nixlore.dev>
-References: <426955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/github-script/commits: fix formatting of diffs
+Date: Sun, 20 Jul 2025 15:07:57 +0000
+Message-ID: <426941.r3036070429@nixpkgs.nixlore.dev>
+In-Reply-To: <426941@nixpkgs.nixlore.dev>
+References: <426941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426955#issuecomment-3094589737
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426941#pullrequestreview-3036070429
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kimat it seems like you haven't accepted the invite to the NixOS org, when you became maintainer (or have meanwhile left the org). Thus, you can't be requested for review by CI. Please consider joining the nixos org by re-requesting the invite again, see: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#tools-for-maintainers
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
