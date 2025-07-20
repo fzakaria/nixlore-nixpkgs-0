@@ -1,15 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skl2onnx: 0.18.0 -> 0.19.1
-Date: Sun, 20 Jul 2025 06:23:46 +0000
-Message-ID: <425685.merged.1752992626@nixpkgs.nixlore.dev>
-In-Reply-To: <425685@nixpkgs.nixlore.dev>
-References: <425685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
+Date: Sun, 20 Jul 2025 08:56:13 +0000
+Message-ID: <425607.rc2217706851@nixpkgs.nixlore.dev>
+In-Reply-To: <425607.rc2213968758@nixpkgs.nixlore.dev>
+References: <425607@nixpkgs.nixlore.dev> <425607.rc2213968758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425685
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#discussion_r2217706851
+X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5e211af48233e33e19edb8c8098da2247f2b02a.
+> diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  fetchurl,
+> +  extraCommandLineArgs ? "",
+> +  useVSCodeRipgrep ? stdenv.hostPlatform.isDarwin,
+> +}:
+> +
+> +let
+> +  build = "202507140012";
+> +  sources = {
+
+Happy to mark this as resolved?
