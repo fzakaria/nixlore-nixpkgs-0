@@ -1,29 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: avoid throwing for invalid platforms combinations in CI
-Date: Sun, 20 Jul 2025 13:36:32 +0000
-Message-ID: <426645.rc2217812194@nixpkgs.nixlore.dev>
-In-Reply-To: <426645.rc2217792875@nixpkgs.nixlore.dev>
-References: <426645@nixpkgs.nixlore.dev> <426645.rc2217792875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayback-x11: init at 0-unstable-2025-07-20
+Date: Sun, 20 Jul 2025 13:37:40 +0000
+Message-ID: <426859.rc2217812561@nixpkgs.nixlore.dev>
+In-Reply-To: <426859.rc2217803095@nixpkgs.nixlore.dev>
+References: <426859@nixpkgs.nixlore.dev> <426859.rc2217803095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426645#discussion_r2217812194
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426859#discussion_r2217812561
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5108,37 +5108,41 @@ with pkgs;
+> diff --git a/pkgs/by-name/wa/wayback-x11/package.nix b/pkgs/by-name/wa/wayback-x11/package.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> -          # temporarily disabled due to breakage;
-> -          # see https://github.com/NixOS/nixpkgs/pull/243249
-> -          && !stdenv.targetPlatform.isWindows
-> -          && !(stdenv.targetPlatform.useLLVM or false);
-> +    if !config.allowAliases && stdenv.targetPlatform == stdenv.hostPlatform then
-> +      # Don't throw without aliases to not break CI.
-> +      null
-> +    else
+> +  ];
+> +
+> +  buildInputs = [
+> +    libxkbcommon
+> +    pixman
+> +    wayland
+> +    wayland-protocols
+> +    wayland-scanner
 
-I changed this case to start overriding `meta.badPlatforms` for `gccWithoutTargetLibc`. This is not super-nice, because we're losing the better stack-trace of the assert, but I don't see a better way. `meta.problems` would help here, too, being able to provide a better message about it...
-
-I also tried to just do the same `null` handling for `gccCrossLibcStdenv` - but this just makes the problem worse, because then *this* is passed around as `null` and causes further eval and build failures.
+Nice catch, LGTM - I'll fix it
