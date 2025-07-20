@@ -1,41 +1,51 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop bartsch
-Date: Sun, 20 Jul 2025 11:01:25 +0000
-Message-ID: <426890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop bartsch
+Date: Sun, 20 Jul 2025 11:01:26 +0000
+Message-ID: <426890.patch.f5f8a380898c@nixpkgs.nixlore.dev>
+In-Reply-To: <426890@nixpkgs.nixlore.dev>
+References: <426890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426890/commits/f5f8a380898c48c50477452e03c8e739f45659db
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Became maintainer of uboot in 2022, never joined the NixOS org, never reacted to any maintainer pings since. No other PRs, reviews or comments.
-
-In accordance with https://github.com/NixOS/nixpkgs/tree/master/maintainers#how-to-lose-maintainer-status, I will wait a week before merging. @bartsch if you'd like to stay a maintainer, please speak up.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Became maintainer of uboot in 2022, never joined the NixOS org, never
+reacted to any maintainer pings since. No other PRs, reviews or
+comments.
 ---
+ maintainers/maintainer-list.nix | 6 ------
+ pkgs/misc/uboot/default.nix     | 1 -
+ 2 files changed, 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426890
-base-commit: 3c91c9e76e31a45e0352bc80d0e89f1af059613c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2ca9edb79453..e38292ecee46 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2852,12 +2852,6 @@
+     githubId = 75235;
+     name = "Michael Walker";
+   };
+-  bartsch = {
+-    email = "consume.noise@gmail.com";
+-    github = "bartsch";
+-    githubId = 3390885;
+-    name = "Daniel Martin";
+-  };
+   bartuka = {
+     email = "wand@hey.com";
+     github = "wandersoncferreira";
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 8142ede3407d..9e7b04946fb3 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -146,7 +146,6 @@ let
+             description = "Boot loader for embedded systems";
+             license = licenses.gpl2Plus;
+             maintainers = with maintainers; [
+-              bartsch
+               dezgeg
+               lopsided98
+             ];
