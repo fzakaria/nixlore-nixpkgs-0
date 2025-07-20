@@ -1,19 +1,32 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] proksi: 0.6.0 -> 0.6.1
-Date: Sun, 20 Jul 2025 08:50:25 +0000
-Message-ID: <426853.r3035903902@nixpkgs.nixlore.dev>
-In-Reply-To: <426853@nixpkgs.nixlore.dev>
-References: <426853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Fixed Odamex & update to 11.0.0
+Date: Sun, 20 Jul 2025 08:51:40 +0000
+Message-ID: <426850.rc2217705310@nixpkgs.nixlore.dev>
+In-Reply-To: <426850.r3035904228@nixpkgs.nixlore.dev>
+References: <426850@nixpkgs.nixlore.dev> <426850.r3035904228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426853#pullrequestreview-3035903902
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426850#discussion_r2217705310
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/od/odamex/package.nix b/pkgs/by-name/od/odamex/package.nix
+> @@ -5,32 +5,52 @@
+> [...]
+> -  version = "0.9.5";
+> +  version = "11.0.0";
+>  
+>    src = fetchurl {
+> -    url = "mirror://sourceforge/${pname}/${pname}-src-${version}.tar.bz2";
+> -    sha256 = "sha256-WBqO5fWzemw1kYlY192v0nnZkbIEVuWmjWYMy+1ODPQ=";
+> +    url = "mirror://sourceforge/${pname}/${pname}-src-${version}.tar.gz";
+> +    sha256 = "7e4e83ac08546b778ea9e08d5a34a82a0f57f3505bde3ad4aba265a13c1f1387";
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+```suggestion
+    hash = "";
+```
+Now that you're changing this line, consider
+1. changing the attr to `hash` and
+2. regenerate the hash itself with Nix (before submitting!) (try to build the package (preferably with `nix-build -A odamex`) and get the correct hash from the error) -- such format is not acceptable in Nixpkgs
