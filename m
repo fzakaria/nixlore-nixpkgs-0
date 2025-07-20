@@ -1,70 +1,28 @@
-From: "Matt Moriarity" <matt@mattmoriarity.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] igir: 2.11.0 -> 4.1.1
-Date: Sun, 20 Jul 2025 15:41:47 +0000
-Message-ID: <426964.patch.d8fd3576e9c7@nixpkgs.nixlore.dev>
-In-Reply-To: <426964@nixpkgs.nixlore.dev>
-References: <426964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octoprint: modernize, update OctoPrint-FirmwareCheck version
+Date: Sun, 20 Jul 2025 15:42:42 +0000
+Message-ID: <426962.rc2217866287@nixpkgs.nixlore.dev>
+In-Reply-To: <426962.patch.6a204cf0e717@nixpkgs.nixlore.dev>
+References: <426962@nixpkgs.nixlore.dev> <426962.patch.6a204cf0e717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426964/commits/d8fd3576e9c7c315228b712a2f89ad006e87d609
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426962#discussion_r2217866287
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/igir/package.nix | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/oc/octoprint/plugins.nix b/pkgs/by-name/oc/octoprint/plugins.nix
+> @@ -393,15 +428,18 @@ in
+> [...]
+>      ];
+>  
+>      preConfigure = ''
+>        # PrintTimeGenius ships with marlin-calc binaries for multiple architectures
+>        rm */analyzers/marlin-calc*
+> -      sed 's@"{}.{}".format(binary_base_name, machine)@"${marlin-calc}/bin/marlin-calc"@' -i */analyzers/analyze_progress.py
+> +      substituteInPlace */analyzers/analyze_progress.py \
+> +        --replace-fail '"{}.{}".format(binary_base_name, machine)' '"${marlin-calc}/bin/marlin-calc"'
 
-diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
-index 5e089d33b562..5c8a2ad74767 100644
---- a/pkgs/by-name/ig/igir/package.nix
-+++ b/pkgs/by-name/ig/igir/package.nix
-@@ -7,20 +7,27 @@
-   # at lib/node_modules/igir/node_modules/7zip-bin/linux/x64/7za
-   autoPatchelfHook,
-   stdenv,
-+
-+  libusb1,
-+  libuv,
-+  libz,
-+  lz4,
-+  sdl2-compat,
-+  systemd,
- }:
- 
- buildNpmPackage rec {
-   pname = "igir";
--  version = "2.11.0";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "emmercm";
-     repo = "igir";
-     rev = "v${version}";
--    hash = "sha256-NG0ZP8LOm7fZVecErTuLOfbp1yvXwHnwPkWTBzUJXWE=";
-+    hash = "sha256-f/3XIBFMxSPwJpfZTBhuznU/psChfnQEwZASOoH4Ij0=";
-   };
- 
--  npmDepsHash = "sha256-ADIEzr6PkGaJz27GKSVyTsrbz5zbud7BUb+OXPtP1Vo=";
-+  npmDepsHash = "sha256-qPyS2F5jt1C5SZxvRuyPX4+TkYZKTffcekanWtH82EY=";
- 
-   # I have no clue why I have to do this
-   postPatch = ''
-@@ -29,7 +36,15 @@ buildNpmPackage rec {
- 
-   nativeBuildInputs = [ autoPatchelfHook ];
- 
--  buildInputs = [ (lib.getLib stdenv.cc.cc) ];
-+  buildInputs = [
-+    (lib.getLib stdenv.cc.cc)
-+    libusb1
-+    libuv
-+    libz
-+    lz4
-+    sdl2-compat
-+    systemd
-+  ];
- 
-   # from lib/node_modules/igir/node_modules/@node-rs/crc32-linux-x64-musl/crc32.linux-x64-musl.node
-   # Irrelevant to our use
+A bit more readable.
+Also this will fail if this patch no longer applies.
