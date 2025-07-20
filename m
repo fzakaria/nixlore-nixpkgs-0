@@ -1,35 +1,31 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE.md: fix typo
-Date: Sun, 20 Jul 2025 13:27:14 +0000
-Message-ID: <426930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/PULL_REQUEST_TEMPLATE.md: fix typo
+Date: Sun, 20 Jul 2025 13:27:15 +0000
+Message-ID: <426930.patch.5731a33c0700@nixpkgs.nixlore.dev>
+In-Reply-To: <426930@nixpkgs.nixlore.dev>
+References: <426930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426930/commits/5731a33c0700b39fa7f9da7be7022ddca8aa5227
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others [_sic_] READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .github/PULL_REQUEST_TEMPLATE.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426930
-base-commit: fba6f87e2635373ac77608841d9a239ea35a410d
+diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+index 6f2f01e5d33e..85561029c86a 100644
+--- a/.github/PULL_REQUEST_TEMPLATE.md
++++ b/.github/PULL_REQUEST_TEMPLATE.md
+@@ -26,7 +26,7 @@ For new packages please briefly describe the package or provide a link to its ho
+ - NixOS Release Notes
+   - [ ] Module addition: when adding a new NixOS module.
+   - [ ] Module update: when the change is significant.
+-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
++- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+ 
+ [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+ [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
