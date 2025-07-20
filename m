@@ -1,13 +1,13 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcanberra: use availability check for systemd
-Date: Sun, 20 Jul 2025 08:04:31 +0000
-Message-ID: <426101.rc2217691458@nixpkgs.nixlore.dev>
-In-Reply-To: <426101.patch.a8e3abe07f23@nixpkgs.nixlore.dev>
-References: <426101@nixpkgs.nixlore.dev> <426101.patch.a8e3abe07f23@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jul 2025 08:36:38 +0000
+Message-ID: <426101.rc2217700309@nixpkgs.nixlore.dev>
+In-Reply-To: <426101.rc2217691458@nixpkgs.nixlore.dev>
+References: <426101@nixpkgs.nixlore.dev> <426101.rc2217691458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426101#discussion_r2217691458
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426101#discussion_r2217700309
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >    libcap,
 > +  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
 
-I wonder why you chose to expose this to `.override`? Have you considered adding a "systemd" output for the units and the `canberra-boot` utility?
+Because that's idiomatic in Nixpkgs.  Many other packages follow exactly the same pattern.
+
+An output would not do anything to solve the problem of the dependency sometimes being unavailable.  It doesn't matter what outputs are available when the package doesn't build.
