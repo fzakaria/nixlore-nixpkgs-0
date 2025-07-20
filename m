@@ -1,19 +1,189 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owi: 0.2-unstable-2025-07-08 -> 0.2-unstable-2025-07-11
-Date: Sun, 20 Jul 2025 23:52:24 +0000
-Message-ID: <426065.c3094871451@nixpkgs.nixlore.dev>
-In-Reply-To: <426065@nixpkgs.nixlore.dev>
-References: <426065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.sphinx-version-warning: Fix build with sphinx-prompt=1.10.0
+Date: Sun, 20 Jul 2025 23:54:12 +0000
+Message-ID: <426455.c3094872339@nixpkgs.nixlore.dev>
+In-Reply-To: <426455@nixpkgs.nixlore.dev>
+References: <426455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426065#issuecomment-3094871451
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426455#issuecomment-3094872339
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@ethancedwards8 merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 426455`
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/16405465341
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 40 packages built:
+
+- calibre-web
+- calibre-web.dist
+- incus
+- incus-lts
+- incus-lts.agent_loader
+- incus-lts.doc
+- incus.agent_loader
+- incus.doc
+- python312Packages.flask-dance
+- python312Packages.flask-dance.dist
+- python312Packages.pallets-sphinx-themes
+- python312Packages.pallets-sphinx-themes.dist
+- python312Packages.sphinx-hoverxref
+- python312Packages.sphinx-hoverxref.dist
+- python312Packages.sphinx-hoverxref.doc
+- python312Packages.sphinx-notfound-page
+- python312Packages.sphinx-notfound-page.dist
+- python312Packages.sphinx-notfound-page.doc
+- python312Packages.sphinx-prompt
+- python312Packages.sphinx-prompt.dist
+- python312Packages.sphinx-version-warning
+- python312Packages.sphinx-version-warning.dist
+- python312Packages.sphinx-version-warning.doc
+- python313Packages.flask-dance
+- python313Packages.flask-dance.dist
+- python313Packages.pallets-sphinx-themes
+- python313Packages.pallets-sphinx-themes.dist
+- python313Packages.sphinx-hoverxref
+- python313Packages.sphinx-hoverxref.dist
+- python313Packages.sphinx-hoverxref.doc
+- python313Packages.sphinx-notfound-page
+- python313Packages.sphinx-notfound-page.dist
+- python313Packages.sphinx-notfound-page.doc
+- python313Packages.sphinx-prompt
+- python313Packages.sphinx-prompt.dist
+- python313Packages.sphinx-version-warning
+- python313Packages.sphinx-version-warning.dist
+- python313Packages.sphinx-version-warning.doc
+- rocmPackages.rocm-docs-core (rocmPackages_6.rocm-docs-core)
+- rocmPackages.rocm-docs-core.dist (rocmPackages_6.rocm-docs-core.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 40 packages built:
+
+- calibre-web
+- calibre-web.dist
+- incus
+- incus-lts
+- incus-lts.agent_loader
+- incus-lts.doc
+- incus.agent_loader
+- incus.doc
+- python312Packages.flask-dance
+- python312Packages.flask-dance.dist
+- python312Packages.pallets-sphinx-themes
+- python312Packages.pallets-sphinx-themes.dist
+- python312Packages.sphinx-hoverxref
+- python312Packages.sphinx-hoverxref.dist
+- python312Packages.sphinx-hoverxref.doc
+- python312Packages.sphinx-notfound-page
+- python312Packages.sphinx-notfound-page.dist
+- python312Packages.sphinx-notfound-page.doc
+- python312Packages.sphinx-prompt
+- python312Packages.sphinx-prompt.dist
+- python312Packages.sphinx-version-warning
+- python312Packages.sphinx-version-warning.dist
+- python312Packages.sphinx-version-warning.doc
+- python313Packages.flask-dance
+- python313Packages.flask-dance.dist
+- python313Packages.pallets-sphinx-themes
+- python313Packages.pallets-sphinx-themes.dist
+- python313Packages.sphinx-hoverxref
+- python313Packages.sphinx-hoverxref.dist
+- python313Packages.sphinx-hoverxref.doc
+- python313Packages.sphinx-notfound-page
+- python313Packages.sphinx-notfound-page.dist
+- python313Packages.sphinx-notfound-page.doc
+- python313Packages.sphinx-prompt
+- python313Packages.sphinx-prompt.dist
+- python313Packages.sphinx-version-warning
+- python313Packages.sphinx-version-warning.dist
+- python313Packages.sphinx-version-warning.doc
+- rocmPackages.rocm-docs-core (rocmPackages_6.rocm-docs-core)
+- rocmPackages.rocm-docs-core.dist (rocmPackages_6.rocm-docs-core.dist)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 32 packages built:
+
+- calibre-web
+- calibre-web.dist
+- python312Packages.flask-dance
+- python312Packages.flask-dance.dist
+- python312Packages.pallets-sphinx-themes
+- python312Packages.pallets-sphinx-themes.dist
+- python312Packages.sphinx-hoverxref
+- python312Packages.sphinx-hoverxref.dist
+- python312Packages.sphinx-hoverxref.doc
+- python312Packages.sphinx-notfound-page
+- python312Packages.sphinx-notfound-page.dist
+- python312Packages.sphinx-notfound-page.doc
+- python312Packages.sphinx-prompt
+- python312Packages.sphinx-prompt.dist
+- python312Packages.sphinx-version-warning
+- python312Packages.sphinx-version-warning.dist
+- python312Packages.sphinx-version-warning.doc
+- python313Packages.flask-dance
+- python313Packages.flask-dance.dist
+- python313Packages.pallets-sphinx-themes
+- python313Packages.pallets-sphinx-themes.dist
+- python313Packages.sphinx-hoverxref
+- python313Packages.sphinx-hoverxref.dist
+- python313Packages.sphinx-hoverxref.doc
+- python313Packages.sphinx-notfound-page
+- python313Packages.sphinx-notfound-page.dist
+- python313Packages.sphinx-notfound-page.doc
+- python313Packages.sphinx-prompt
+- python313Packages.sphinx-prompt.dist
+- python313Packages.sphinx-version-warning
+- python313Packages.sphinx-version-warning.dist
+- python313Packages.sphinx-version-warning.doc
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 32 packages built:
+
+- calibre-web
+- calibre-web.dist
+- python312Packages.flask-dance
+- python312Packages.flask-dance.dist
+- python312Packages.pallets-sphinx-themes
+- python312Packages.pallets-sphinx-themes.dist
+- python312Packages.sphinx-hoverxref
+- python312Packages.sphinx-hoverxref.dist
+- python312Packages.sphinx-hoverxref.doc
+- python312Packages.sphinx-notfound-page
+- python312Packages.sphinx-notfound-page.dist
+- python312Packages.sphinx-notfound-page.doc
+- python312Packages.sphinx-prompt
+- python312Packages.sphinx-prompt.dist
+- python312Packages.sphinx-version-warning
+- python312Packages.sphinx-version-warning.dist
+- python312Packages.sphinx-version-warning.doc
+- python313Packages.flask-dance
+- python313Packages.flask-dance.dist
+- python313Packages.pallets-sphinx-themes
+- python313Packages.pallets-sphinx-themes.dist
+- python313Packages.sphinx-hoverxref
+- python313Packages.sphinx-hoverxref.dist
+- python313Packages.sphinx-hoverxref.doc
+- python313Packages.sphinx-notfound-page
+- python313Packages.sphinx-notfound-page.dist
+- python313Packages.sphinx-notfound-page.doc
+- python313Packages.sphinx-prompt
+- python313Packages.sphinx-prompt.dist
+- python313Packages.sphinx-version-warning
+- python313Packages.sphinx-version-warning.dist
+- python313Packages.sphinx-version-warning.doc
