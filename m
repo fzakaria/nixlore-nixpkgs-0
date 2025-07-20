@@ -1,19 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: 11.0.3 -> 12.0.0
-Date: Sun, 20 Jul 2025 17:15:01 +0000
-Message-ID: <426131.rc2217891593@nixpkgs.nixlore.dev>
-In-Reply-To: <426131.rc2214469383@nixpkgs.nixlore.dev>
-References: <426131@nixpkgs.nixlore.dev> <426131.rc2214469383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factoriolab: 3.15.0 -> 3.16.3
+Date: Sun, 20 Jul 2025 17:26:58 +0000
+Message-ID: <426243.c3094663312@nixpkgs.nixlore.dev>
+In-Reply-To: <426243@nixpkgs.nixlore.dev>
+References: <426243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426131#discussion_r2217891593
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426243#issuecomment-3094663312
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+## `nixpkgs-review` result
 
-There is at least one person that uses this package on non-NixOS for some reason, don't ask me why: #299802
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Either way, I am fine with this as is. I suppose this is something the release editors for 25.11 can decide on in a few months, assuming they even notice it in the first place.
+Command: `nixpkgs-review pr 426243`
+Commit: `c6c9fd376c6e057296a7717d9cfb94fd63c2358e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- factoriolab
