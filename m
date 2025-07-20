@@ -1,37 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.lmfit: no with lib; in meta
-Date: Sun, 20 Jul 2025 10:01:16 +0000
-Message-ID: <426868.patch.2bc23a428196@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python313Packages.lmfit: change maintainers
+Date: Sun, 20 Jul 2025 10:01:17 +0000
+Message-ID: <426868.patch.6506f0789728@nixpkgs.nixlore.dev>
 In-Reply-To: <426868@nixpkgs.nixlore.dev>
 References: <426868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426868/commits/2bc23a4281965c8598358f676b92cb061de9f572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426868/commits/6506f07897287e6b0e1fbb457c36ece02ff76bbe
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Per https://github.com/NixOS/nixpkgs/pull/426868#discussion_r2232923302
 ---
- pkgs/development/python-modules/lmfit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/lmfit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/lmfit/default.nix b/pkgs/development/python-modules/lmfit/default.nix
-index 697d120dd744..9825021c6e2e 100644
+index 9825021c6e2e..42fd29d3c2b6 100644
 --- a/pkgs/development/python-modules/lmfit/default.nix
 +++ b/pkgs/development/python-modules/lmfit/default.nix
-@@ -58,11 +58,11 @@ buildPythonPackage rec {
- 
-   disabledTests = [ "test_check_ast_errors" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Least-Squares Minimization with Bounds and Constraints";
+@@ -63,6 +63,6 @@ buildPythonPackage rec {
      homepage = "https://lmfit.github.io/lmfit-py/";
      changelog = "https://github.com/lmfit/lmfit-py/releases/tag/${version}";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ nomeata ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ nomeata ];
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ nomeata ];
++    maintainers = with lib.maintainers; [ doronbehar ];
    };
  }
