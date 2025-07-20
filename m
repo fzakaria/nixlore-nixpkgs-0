@@ -1,36 +1,17 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ci/github-script/commits: harden code block rendering
-Date: Sun, 20 Jul 2025 14:09:12 +0000
-Message-ID: <426941.patch.524a47b2b4e8@nixpkgs.nixlore.dev>
-In-Reply-To: <426941@nixpkgs.nixlore.dev>
-References: <426941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feat(kde): introduce Plasma6 styling plugin `Klassy`
+Date: Sun, 20 Jul 2025 14:12:52 +0000
+Message-ID: <426928.c3094560913@nixpkgs.nixlore.dev>
+In-Reply-To: <426928@nixpkgs.nixlore.dev>
+References: <426928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426941/commits/524a47b2b4e82ca0086c997de303b404f7cba51e
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426928#issuecomment-3094560913
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To avoid rendering issues when diffing a markdown file with these
-markers in context, just increase the markers length.
----
- ci/github-script/commits.js | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> software testing
 
-diff --git a/ci/github-script/commits.js b/ci/github-script/commits.js
-index 52bc4bdb4b8c..e5553c59ce7f 100644
---- a/ci/github-script/commits.js
-+++ b/ci/github-script/commits.js
-@@ -220,9 +220,9 @@ module.exports = async function ({ github, context, core, dry }) {
-         }
- 
-         core.summary.addRaw('<details><summary>Show diff</summary>')
--        core.summary.addRaw('\n\n```diff', true)
-+        core.summary.addRaw('\n\n``````````diff', true)
-         core.summary.addRaw(truncated.join('\n'), true)
--        core.summary.addRaw('```', true)
-+        core.summary.addRaw('``````````', true)
-         core.summary.addRaw('</details>')
-       }
- 
+here a mere `EXECUTABLE --version` would be enough
