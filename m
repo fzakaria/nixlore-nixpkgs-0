@@ -1,61 +1,57 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] python3Packages.eth-keys: 0.6.0 -> 0.7.0
-Date: Sun, 20 Jul 2025 09:38:49 +0000
-Message-ID: <426863.patch.64a7489c3f4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] python3Packages.hexbytes: 1.2.0 -> 1.3.1
+Date: Sun, 20 Jul 2025 09:38:50 +0000
+Message-ID: <426863.patch.c5dd7d749d5d@nixpkgs.nixlore.dev>
 In-Reply-To: <426863@nixpkgs.nixlore.dev>
 References: <426863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426863/commits/64a7489c3f4cf4507cc3f038e52de69bdf4c7cef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426863/commits/c5dd7d749d5d260fa445fd41ce69876954b78677
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/eth-keys/default.nix | 8 ++++++--
+ pkgs/development/python-modules/hexbytes/default.nix | 8 ++++++--
  1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eth-keys/default.nix b/pkgs/development/python-modules/eth-keys/default.nix
-index e09926107189..7377ae5f925b 100644
---- a/pkgs/development/python-modules/eth-keys/default.nix
-+++ b/pkgs/development/python-modules/eth-keys/default.nix
-@@ -15,18 +15,19 @@
-   coincurve,
-   eth-hash,
-   isPyPy,
+diff --git a/pkgs/development/python-modules/hexbytes/default.nix b/pkgs/development/python-modules/hexbytes/default.nix
+index 0e36d028b6fa..ea1e5692a54d 100644
+--- a/pkgs/development/python-modules/hexbytes/default.nix
++++ b/pkgs/development/python-modules/hexbytes/default.nix
+@@ -7,11 +7,12 @@
+   hypothesis,
+   pytestCheckHook,
+   pythonOlder,
 +  pydantic,
  }:
  
  buildPythonPackage rec {
-   pname = "eth-keys";
--  version = "0.6.0";
-+  version = "0.7.0";
+   pname = "hexbytes";
+-  version = "1.2.0";
++  version = "1.3.1";
    pyproject = true;
+   disabled = pythonOlder "3.8";
  
-   src = fetchFromGitHub {
+@@ -19,7 +20,7 @@ buildPythonPackage rec {
      owner = "ethereum";
-     repo = "eth-keys";
+     repo = "hexbytes";
      tag = "v${version}";
--    hash = "sha256-HyOfuzwldtqjjowW7HGdZ8RNMXNK3y2NrXUoeMlWJjs=";
-+    hash = "sha256-H/s/D4f4tqP/WTil9uLmFw2Do9sEjMWwEreQEooeszQ=";
+-    hash = "sha256-8st1nQiGApt+aNl8/cftYk0ZzA+MxbLyGi53UWUlAjM=";
++    hash = "sha256-xYXxlyVGdsksxZJtSpz1V3pj4NL7IzX0gaQeCoiHr8g=";
    };
  
    build-system = [ setuptools ];
-@@ -42,6 +43,7 @@ buildPythonPackage rec {
+@@ -28,8 +29,11 @@ buildPythonPackage rec {
+     eth-utils
      hypothesis
-     pyasn1
      pytestCheckHook
 +    pydantic
-   ]
-   ++ optional-dependencies.coincurve
-   ++ lib.optional (!isPyPy) eth-hash.optional-dependencies.pysha3
-@@ -49,6 +51,8 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "eth_keys" ];
+   ];
  
 +  disabledTests = [ "test_install_local_wheel" ];
 +
-   optional-dependencies = {
-     coincurve = [ coincurve ];
-   };
+   pythonImportsCheck = [ "hexbytes" ];
+ 
+   meta = with lib; {
