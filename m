@@ -1,53 +1,137 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] beebeep: migrate to by-name
-Date: Sun, 20 Jul 2025 15:32:12 +0000
-Message-ID: <426963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] beebeep: migrate to by-name
+Date: Sun, 20 Jul 2025 15:32:13 +0000
+Message-ID: <426963.patch.9ba5223b7172@nixpkgs.nixlore.dev>
+In-Reply-To: <426963@nixpkgs.nixlore.dev>
+References: <426963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426963/commits/9ba5223b7172a7358f498e7640c62634bcba32ea
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/office/beebeep/default.nix | 45 --------------------
+ pkgs/by-name/be/beebeep/package.nix          | 45 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 45 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/applications/office/beebeep/default.nix
+ create mode 100644 pkgs/by-name/be/beebeep/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426963
-base-commit: a6f9c18cbe613ef87e4c31db3852a26dbc1705a8
+diff --git a/pkgs/applications/office/beebeep/default.nix b/pkgs/applications/office/beebeep/default.nix
+deleted file mode 100644
+index 970680b8251a..000000000000
+--- a/pkgs/applications/office/beebeep/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{
+-  lib,
+-  mkDerivation,
+-  fetchzip,
+-  wrapQtAppsHook,
+-  autoPatchelfHook,
+-  qtbase,
+-  qtmultimedia,
+-  qtx11extras,
+-}:
+-
+-mkDerivation rec {
+-  pname = "beebeep";
+-  version = "5.8.6";
+-
+-  src = fetchzip {
+-    url = "https://netix.dl.sourceforge.net/project/beebeep/Linux/beebeep-${version}-qt5-amd64.tar.gz";
+-    sha256 = "sha256-YDgFRXFBM1tjLP99mHYJadgccHJYYPAZ1kqR+FngLKU=";
+-  };
+-
+-  nativeBuildInputs = [
+-    wrapQtAppsHook
+-    autoPatchelfHook
+-  ];
+-
+-  buildInputs = [
+-    qtbase
+-    qtmultimedia
+-    qtx11extras
+-  ];
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp * $out/bin
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://www.beebeep.net/";
+-    description = "BeeBEEP is the free office messenger that is indispensable in all those places where privacy and security are an essential requirement";
+-    mainProgram = "beebeep";
+-    platforms = platforms.linux;
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ mglolenstine ];
+-  };
+-}
+diff --git a/pkgs/by-name/be/beebeep/package.nix b/pkgs/by-name/be/beebeep/package.nix
+new file mode 100644
+index 000000000000..970680b8251a
+--- /dev/null
++++ b/pkgs/by-name/be/beebeep/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  mkDerivation,
++  fetchzip,
++  wrapQtAppsHook,
++  autoPatchelfHook,
++  qtbase,
++  qtmultimedia,
++  qtx11extras,
++}:
++
++mkDerivation rec {
++  pname = "beebeep";
++  version = "5.8.6";
++
++  src = fetchzip {
++    url = "https://netix.dl.sourceforge.net/project/beebeep/Linux/beebeep-${version}-qt5-amd64.tar.gz";
++    sha256 = "sha256-YDgFRXFBM1tjLP99mHYJadgccHJYYPAZ1kqR+FngLKU=";
++  };
++
++  nativeBuildInputs = [
++    wrapQtAppsHook
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    qtbase
++    qtmultimedia
++    qtx11extras
++  ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp * $out/bin
++  '';
++
++  meta = with lib; {
++    homepage = "https://www.beebeep.net/";
++    description = "BeeBEEP is the free office messenger that is indispensable in all those places where privacy and security are an essential requirement";
++    mainProgram = "beebeep";
++    platforms = platforms.linux;
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ mglolenstine ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dbac4f528229..ee934fd9d95d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -296,8 +296,6 @@ with pkgs;
+     opencv = opencv.override { enableGtk3 = true; };
+   };
+ 
+-  beebeep = libsForQt5.callPackage ../applications/office/beebeep { };
+-
+   bloodhound-py = with python3Packages; toPythonApplication bloodhound-py;
+ 
+   # Zip file format only allows times after year 1980, which makes e.g. Python
