@@ -1,49 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sfml: 3.0.0 -> 3.0.1, build shared, fix audio
-Date: Sun, 20 Jul 2025 11:23:56 +0000
-Message-ID: <426742.c3094456229@nixpkgs.nixlore.dev>
-In-Reply-To: <426742@nixpkgs.nixlore.dev>
-References: <426742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open5gs: 2.7.2 -> 2.7.6
+Date: Sun, 20 Jul 2025 11:27:30 +0000
+Message-ID: <426849.r3035984253@nixpkgs.nixlore.dev>
+In-Reply-To: <426849@nixpkgs.nixlore.dev>
+References: <426849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426742#issuecomment-3094456229
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426849#pullrequestreview-3035984253
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 426742`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16398321676
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- dolphin-emu
-- dolphin-emu-primehack
-- empty-epsilon
-- libretro.dolphin
-- lutris
-- lutris-free
-- retroarch-free
-- retroarch-full
-- sfml
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- dolphin-emu
-- dolphin-emu-primehack
-- empty-epsilon
-- libretro.dolphin
-- retroarch-free
-- retroarch-full
-- sfml
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
