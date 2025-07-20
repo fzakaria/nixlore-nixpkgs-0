@@ -1,31 +1,48 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunatask: 2.1.2 -> 2.1.3
-Date: Sun, 20 Jul 2025 10:49:06 +0000
-Message-ID: <426722.r3035972679@nixpkgs.nixlore.dev>
-In-Reply-To: <426722@nixpkgs.nixlore.dev>
-References: <426722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sfml: 3.0.0 -> 3.0.1, build shared, fix audio
+Date: Sun, 20 Jul 2025 10:49:23 +0000
+Message-ID: <426742.c3094437095@nixpkgs.nixlore.dev>
+In-Reply-To: <426742@nixpkgs.nixlore.dev>
+References: <426742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426722#pullrequestreview-3035972679
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426742#issuecomment-3094437095
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 426722`
-Commit: `25c68589093b46eea64bae6671d641a0728ae99d`
+Command: `nixpkgs-review pr 426742`
+Commit: `50e30b4b6902ef861480f8f50383d3244909ae73`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 9 packages built:
 
-- lunatask
+- dolphin-emu
+- dolphin-emu-primehack
+- empty-epsilon
+- libretro.dolphin
+- lutris
+- lutris-free
+- retroarch-free
+- retroarch-full
+- sfml
 
-Reviewed-by: zi3m5f <zi3m5f@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- dolphin-emu
+- dolphin-emu-primehack
+- empty-epsilon
+- libretro.dolphin
+- retroarch-free
+- retroarch-full
+- sfml
