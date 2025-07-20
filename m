@@ -1,31 +1,55 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python313Packages.lmfit: change maintainers
-Date: Sun, 20 Jul 2025 10:01:17 +0000
-Message-ID: <426868.patch.6506f0789728@nixpkgs.nixlore.dev>
-In-Reply-To: <426868@nixpkgs.nixlore.dev>
-References: <426868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprland: 0.50.0 -> 0.50.1
+Date: Sun, 20 Jul 2025 10:09:24 +0000
+Message-ID: <426871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426868/commits/6506f07897287e6b0e1fbb457c36ece02ff76bbe
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426871
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per https://github.com/NixOS/nixpkgs/pull/426868#discussion_r2232923302
----
- pkgs/development/python-modules/lmfit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[CHANGELOG](https://github.com/hyprwm/Hyprland/releases/tag/v0.50.1)
 
-diff --git a/pkgs/development/python-modules/lmfit/default.nix b/pkgs/development/python-modules/lmfit/default.nix
-index 9825021c6e2e..42fd29d3c2b6 100644
---- a/pkgs/development/python-modules/lmfit/default.nix
-+++ b/pkgs/development/python-modules/lmfit/default.nix
-@@ -63,6 +63,6 @@ buildPythonPackage rec {
-     homepage = "https://lmfit.github.io/lmfit-py/";
-     changelog = "https://github.com/lmfit/lmfit-py/releases/tag/${version}";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ nomeata ];
-+    maintainers = with lib.maintainers; [ doronbehar ];
-   };
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426871
+base-commit: 55f4f513638b2cb668b997ef2148e27d789d058e
