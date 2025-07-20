@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_helix_25.01.1_=E2=86=92_25.7.0?=
-Date: Sat, 19 Jul 2025 23:00:09 +0000
-Message-ID: <425991.closed.1752966009@nixpkgs.nixlore.dev>
-In-Reply-To: <425991@nixpkgs.nixlore.dev>
-References: <425991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm-sequoia: 1.8.0 -> 1.9.0
+Date: Sun, 20 Jul 2025 00:22:11 +0000
+Message-ID: <426006.r3035624981@nixpkgs.nixlore.dev>
+In-Reply-To: <426006@nixpkgs.nixlore.dev>
+References: <426006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425991
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426006#pullrequestreview-3035624981
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: baloo <baloo@users.noreply.github.com>
