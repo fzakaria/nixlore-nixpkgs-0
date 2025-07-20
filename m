@@ -1,43 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hexpatch: 1.12.2 -> 1.12.3
-Date: Sun, 20 Jul 2025 15:21:08 +0000
-Message-ID: <426958.patch.e592ee37d5d8@nixpkgs.nixlore.dev>
-In-Reply-To: <426958@nixpkgs.nixlore.dev>
-References: <426958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcl: remove asserts
+Date: Sun, 20 Jul 2025 15:21:25 +0000
+Message-ID: <426959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426958/commits/e592ee37d5d8f3a868f0c6ca6a284b82a05db18b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426959
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hexpatch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+These asserts throw on darwin, before `meta.platforms` is checked. This, among many others, makes CI require ugly workarounds.
 
-diff --git a/pkgs/by-name/he/hexpatch/package.nix b/pkgs/by-name/he/hexpatch/package.nix
-index 924b34786ff5..9a99ecf8cd35 100644
---- a/pkgs/by-name/he/hexpatch/package.nix
-+++ b/pkgs/by-name/he/hexpatch/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hexpatch";
--  version = "1.12.2";
-+  version = "1.12.3";
- 
-   src = fetchFromGitHub {
-     owner = "Etto48";
-     repo = "HexPatch";
-     tag = "v${version}";
--    hash = "sha256-vuxVaREquHaLG/9J8v64NSudHU4IYSjKDDKLkXURiC4=";
-+    hash = "sha256-Q9OrI48CbC7fVbngKYtQq9IKa6HbdAcT3JcJlmNvH+I=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-xq3UmXBR/53rfIrFccF0bXYRfg2NZ0tGunv309g5eM8=";
-+  cargoHash = "sha256-LGWIzbzP4+uY+4QL1tdNMLHtvrVGpFtbmVUbmdn8oAI=";
- 
-   nativeBuildInputs = [
-     cmake
+Upstream says its build requirements are "gcc/clang, ..." - so it seems like these asserts are not required in principle. Also, they are 10 years old.
+
+Wanted to test whether it maybe even builds on darwin, but the packge is marked as broken entirely. Tried updating to latest 2.7.1, but the build didn't succeed for linux either.
+
+Related: #426629
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426959
+base-commit: a6f9c18cbe613ef87e4c31db3852a26dbc1705a8
