@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sgt-puzzles: 20250627.8314b03 -> 20250714.880288c
-Date: Sun, 20 Jul 2025 05:47:36 +0000
-Message-ID: <426833.patch.72f6898ae497@nixpkgs.nixlore.dev>
-In-Reply-To: <426833@nixpkgs.nixlore.dev>
-References: <426833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add silmaril
+Date: Sun, 20 Jul 2025 05:48:00 +0000
+Message-ID: <426712.c3093225187@nixpkgs.nixlore.dev>
+In-Reply-To: <426712@nixpkgs.nixlore.dev>
+References: <426712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426833/commits/72f6898ae497ae32aef5a47b3f071f7052544788
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426712#issuecomment-3093225187
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/sgt-puzzles/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hello,
 
-diff --git a/pkgs/games/sgt-puzzles/default.nix b/pkgs/games/sgt-puzzles/default.nix
-index b44853fff88e..d9d433a31016 100644
---- a/pkgs/games/sgt-puzzles/default.nix
-+++ b/pkgs/games/sgt-puzzles/default.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sgt-puzzles";
--  version = "20250627.8314b03";
-+  version = "20250714.880288c";
- 
-   src = fetchurl {
-     url = "http://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-${version}.tar.gz";
--    hash = "sha256-av7ub9GnI+VwkTGafSB1J9YfCpjZOs2UMKVycMvzXwI=";
-+    hash = "sha256-Ml25epg2ir0NqgPCQWpJnfqZU3w0p4pZCHC2esul1Cw=";
-   };
- 
-   sgt-puzzles-menu = fetchurl {
+There's no need to create a PR for adding yourself, simply because there's no context with your request, making things harder to understand.
+
+Please, add this commit in the PR where we can both see why you want to be a maintainer.
+
+Thanks, I'll close this now.
