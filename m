@@ -1,70 +1,61 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python3Packages.eth-keyfile: 0.8.1 -> 0.9.1
-Date: Sun, 20 Jul 2025 09:38:48 +0000
-Message-ID: <426863.patch.b48f0d7d3275@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python3Packages.eth-keys: 0.6.0 -> 0.7.0
+Date: Sun, 20 Jul 2025 09:38:49 +0000
+Message-ID: <426863.patch.64a7489c3f4c@nixpkgs.nixlore.dev>
 In-Reply-To: <426863@nixpkgs.nixlore.dev>
 References: <426863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426863/commits/b48f0d7d32752dc4f2176c0a4e98f1fc62f0c5dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426863/commits/64a7489c3f4cf4507cc3f038e52de69bdf4c7cef
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eth-keyfile/default.nix       | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/eth-keys/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eth-keyfile/default.nix b/pkgs/development/python-modules/eth-keyfile/default.nix
-index 0d16bc1ff21a..62be7f6e7307 100644
---- a/pkgs/development/python-modules/eth-keyfile/default.nix
-+++ b/pkgs/development/python-modules/eth-keyfile/default.nix
-@@ -7,13 +7,15 @@
-   eth-keys,
-   eth-utils,
-   pycryptodome,
-+  py-ecc,
-   # nativeCheckInputs
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/eth-keys/default.nix b/pkgs/development/python-modules/eth-keys/default.nix
+index e09926107189..7377ae5f925b 100644
+--- a/pkgs/development/python-modules/eth-keys/default.nix
++++ b/pkgs/development/python-modules/eth-keys/default.nix
+@@ -15,18 +15,19 @@
+   coincurve,
+   eth-hash,
+   isPyPy,
 +  pydantic,
  }:
  
  buildPythonPackage rec {
-   pname = "eth-keyfile";
--  version = "0.8.1";
-+  version = "0.9.1";
+   pname = "eth-keys";
+-  version = "0.6.0";
++  version = "0.7.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-@@ -21,7 +23,7 @@ buildPythonPackage rec {
-     repo = "eth-keyfile";
+     owner = "ethereum";
+     repo = "eth-keys";
      tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-HufsN3aXdQErcQmnG2PZnEm5joqpy4f8IWNm3VrzJSY=";
-+    hash = "sha256-DR17EupRDnviN6OXF+B+RlCVdG8cfcvnIgIEKxrXFKs=";
+-    hash = "sha256-HyOfuzwldtqjjowW7HGdZ8RNMXNK3y2NrXUoeMlWJjs=";
++    hash = "sha256-H/s/D4f4tqP/WTil9uLmFw2Do9sEjMWwEreQEooeszQ=";
    };
  
    build-system = [ setuptools ];
-@@ -30,12 +32,20 @@ buildPythonPackage rec {
-     eth-keys
-     eth-utils
-     pycryptodome
-+    py-ecc
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
+@@ -42,6 +43,7 @@ buildPythonPackage rec {
+     hypothesis
+     pyasn1
+     pytestCheckHook
 +    pydantic
-+  ];
+   ]
+   ++ optional-dependencies.coincurve
+   ++ lib.optional (!isPyPy) eth-hash.optional-dependencies.pysha3
+@@ -49,6 +51,8 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "eth_keyfile" ];
+   pythonImportsCheck = [ "eth_keys" ];
  
-+  disabledTests = [
-+    "test_install_local_wheel"
-+  ];
++  disabledTests = [ "test_install_local_wheel" ];
 +
-   meta = {
-     description = "Tools for handling the encrypted keyfile format used to store private keys";
-     homepage = "https://github.com/ethereum/eth-keyfile";
+   optional-dependencies = {
+     coincurve = [ coincurve ];
+   };
