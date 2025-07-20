@@ -1,15 +1,30 @@
-From: "yechielw" <yechielw@users.noreply.github.com>
+From: "thtrf" <thtrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2025.6.2 -> 2025.7
-Date: Sun, 20 Jul 2025 12:06:48 +0000
-Message-ID: <426751.c3094478210@nixpkgs.nixlore.dev>
-In-Reply-To: <426751@nixpkgs.nixlore.dev>
-References: <426751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] add jalbum 37.7
+Date: Sun, 20 Jul 2025 12:10:17 +0000
+Message-ID: <426724.rc2217784974@nixpkgs.nixlore.dev>
+In-Reply-To: <426724.patch.dfbb69571204@nixpkgs.nixlore.dev>
+References: <426724@nixpkgs.nixlore.dev> <426724.patch.dfbb69571204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426751#issuecomment-3094478210
-X-GitHub-Login: yechielw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426724#discussion_r2217784974
+X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine for me
+> diff --git a/pkgs/by-name/ja/jalbum/package.nix b/pkgs/by-name/ja/jalbum/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  stdenv,
+> +  copyDesktopItems,
+> +  makeDesktopItem,
+> +  writeShellApplication,
+> +  common-updater-scripts,
+> +  curl,
+> +  gnused,
+> +}:
+
+```suggestion
+}:
+
+```
