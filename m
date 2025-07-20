@@ -1,16 +1,20 @@
-From: "tanshihaj" <tanshihaj@users.noreply.github.com>
+From: "Kamil Zaripov" <kamil@zaripov.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: Fix cross-compilation for the targets with dot in name
-Date: Sun, 20 Jul 2025 14:07:22 +0000
-Message-ID: <426940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: Fix cross-compilation for the targets with dot in name
+Date: Sun, 20 Jul 2025 14:07:23 +0000
+Message-ID: <426940.patch.c666dbb7d88a@nixpkgs.nixlore.dev>
+In-Reply-To: <426940@nixpkgs.nixlore.dev>
+References: <426940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426940/commits/c666dbb7d88a54fe8b709a0ed7459007822f3e63
 X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When you are trying to cross-compile rustc to the target platform with the dot in name, e.g. "thumb8vm.main-none-eabi", rustc compilation fails with this error during configuration:
+When you are trying to cross-compile rustc to the target platform with
+the dot in name, e.g. "thumb8vm.main-none-eabi", rustc compilation fails
+with this error during configuration:
 
     armv8m-unknown-none-eabi-rustc> Running phase: configurePhase
     armv8m-unknown-none-eabi-rustc> patching script interpreter paths in ./configure
@@ -66,54 +70,30 @@ When you are trying to cross-compile rustc to the target platform with the dot i
     armv8m-unknown-none-eabi-rustc> RuntimeError: failed to find config line for main-none-eabi
 
 This is probably related to
-https://github.com/rust-lang/rust/issues/130602 and thus target string should be double-quotted so bootstrap/configure.py can parse it correctly.
+https://github.com/rust-lang/rust/issues/130602 and thus target string
+should be double-quotted so bootstrap/configure.py can parse it
+correctly.
 
-Changes tested on x86_64-linux build machine with rustc built for "thumb8vm.main-none-eabi" target.
-
-I did not run nixpkgs-review since it requires a lot of rebuilds:
-
-    [kamil@laptop:~/code/nixpkgs]$ nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
-    ...
-    [0/93365 built, 14/630/67964 copied (6868.9/913105.5 MiB), 2214.5/414493.9 MiB DL] fetching Breitbandmessung-3.9.1-linux.deb from https://cache.nixos.org$ git worktree remove -f /home/kamil/.cache/nixpkgs-review/rev-c666dbb7d88a54fe8b709a0ed7459007822f3e63-1/nixpkgs
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changes tested on x86_64-linux build machine with rustc built for
+"thumb8vm.main-none-eabi" target.
 ---
+ pkgs/development/compilers/rust/rustc.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426940
-base-commit: 549bcf5bbc17a0b8df72efab353e72619dc1a388
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 18a889fe9349..a52f36ea1aa8 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -118,9 +118,9 @@ stdenv.mkDerivation (finalAttrs: {
+         stdenv: "${prefixForStdenv stdenv}${if (stdenv.cc.isClang or false) then "clang" else "cc"}";
+       cxxPrefixForStdenv =
+         stdenv: "${prefixForStdenv stdenv}${if (stdenv.cc.isClang or false) then "clang++" else "c++"}";
+-      setBuild = "--set=target.${stdenv.buildPlatform.rust.rustcTarget}";
+-      setHost = "--set=target.${stdenv.hostPlatform.rust.rustcTarget}";
+-      setTarget = "--set=target.${stdenv.targetPlatform.rust.rustcTarget}";
++      setBuild = "--set=target.\"${stdenv.buildPlatform.rust.rustcTarget}\"";
++      setHost = "--set=target.\"${stdenv.hostPlatform.rust.rustcTarget}\"";
++      setTarget = "--set=target.\"${stdenv.targetPlatform.rust.rustcTarget}\"";
+       ccForBuild = ccPrefixForStdenv pkgsBuildBuild.targetPackages.stdenv;
+       cxxForBuild = cxxPrefixForStdenv pkgsBuildBuild.targetPackages.stdenv;
+       ccForHost = ccPrefixForStdenv pkgsBuildHost.targetPackages.stdenv;
