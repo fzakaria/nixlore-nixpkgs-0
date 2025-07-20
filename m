@@ -1,39 +1,39 @@
 From: "Mihai Fufezan" <mihai@fufexan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2025-05-23 -> 0-unstable-2025-07-19
-Date: Sun, 20 Jul 2025 11:32:31 +0000
-Message-ID: <426893.patch.6e292ae07267@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] hyprlandPlugins.hyprspace: 0-unstable-2025-05-09 -> 0-unstable-2025-07-16
+Date: Sun, 20 Jul 2025 11:32:32 +0000
+Message-ID: <426893.patch.1488dfdef798@nixpkgs.nixlore.dev>
 In-Reply-To: <426893@nixpkgs.nixlore.dev>
 References: <426893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426893/commits/6e292ae0726751385127bc3d148241a0eb343451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426893/commits/1488dfdef798a8687198e4e6ff6ac6f9b31588ee
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix        | 6 +++---
+ .../window-managers/hyprwm/hyprland-plugins/hyprspace.nix   | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
-index a25a2c419ec7..75f9805ec204 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
+index 51aa0db52b88..a8bd1bcae619 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
 @@ -8,13 +8,13 @@
  
  mkHyprlandPlugin hyprland {
-   pluginName = "hypr-dynamic-cursors";
--  version = "0-unstable-2025-05-23";
-+  version = "0-unstable-2025-07-19";
+   pluginName = "hyprspace";
+-  version = "0-unstable-2025-05-09";
++  version = "0-unstable-2025-07-16";
  
    src = fetchFromGitHub {
-     owner = "VirtCode";
-     repo = "hypr-dynamic-cursors";
--    rev = "761acf0e602e0f6549e5e6c0289a0402e6073489";
--    hash = "sha256-7L2MRMB2ONEh7wlgQzraEoA+0o88EOV87KNqZg7vpHA=";
-+    rev = "d6eb0b798c9b07f7f866647c8eb1d75a930501be";
-+    hash = "sha256-Yd5oSg1gS/mwobd5YFrLC3I4bar/cSGNGuIvxF3UeHE=";
+     owner = "KZDKM";
+     repo = "hyprspace";
+-    rev = "82bdb6720ef6163f0b10b49ba49702f0bde815d8";
+-    hash = "sha256-qs8I5gBib+RLNGYa9om36VivHVrrisJDlZ4EnXNA6OQ=";
++    rev = "0a82e3724f929de8ad8fb04d2b7fa128493f24f7";
++    hash = "sha256-rTItuAWpzICMREF8Ww8cK4hYgNMRXJ4wjkN0akLlaWE=";
    };
  
    dontUseCmakeConfigure = true;
