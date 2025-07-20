@@ -1,27 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuatara: init at 1631040452-unstable-2025-04-29
-Date: Sun, 20 Jul 2025 13:53:15 +0000
-Message-ID: <426920.rc2217817371@nixpkgs.nixlore.dev>
-In-Reply-To: <426920.patch.aee83dd48915@nixpkgs.nixlore.dev>
-References: <426920@nixpkgs.nixlore.dev> <426920.patch.aee83dd48915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python3Packages.pipdeptree: add mdaniels5757 as maintainer
+Date: Sun, 20 Jul 2025 13:53:43 +0000
+Message-ID: <426937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426920#discussion_r2217817371
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426937
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuatara/package.nix b/pkgs/by-name/tu/tuatara/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Ziggidy *nix system info fetcher. WIP";
-> +    homepage = "https://github.com/q60/tuatara";
-> +    license = lib.licenses.unlicense;
-> +    maintainers = with lib.maintainers; [ yiyu ];
-> +    mainProgram = "tuatara";
-> +    inherit (zig_0_13.meta) platforms;
+Bot-based backport to `release-25.05`, triggered by a label in #426691.
 
-The program is not interpreted by Zig, it's compiled, so its platform availability doesn't always match that of Zig itself
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426937
+base-commit: 8156f5c72f19ee38a92f930630a85c05569249a5
