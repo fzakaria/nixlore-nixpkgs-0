@@ -1,22 +1,24 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "moonsn" <moonsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
-Date: Sun, 20 Jul 2025 14:25:28 +0000
-Message-ID: <425607.c3094567915@nixpkgs.nixlore.dev>
-In-Reply-To: <425607@nixpkgs.nixlore.dev>
-References: <425607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tailscale-derper: add enableNginx option to make nginx optional
+Date: Sun, 20 Jul 2025 15:28:42 +0000
+Message-ID: <425734.rc2217862291@nixpkgs.nixlore.dev>
+In-Reply-To: <425734.rc2217252863@nixpkgs.nixlore.dev>
+References: <425734@nixpkgs.nixlore.dev> <425734.rc2217252863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#issuecomment-3094567915
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425734#discussion_r2217862291
+X-GitHub-Login: moonsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a site that has a list of links to the releases...
+> diff --git a/nixos/modules/services/networking/tailscale-derper.nix b/nixos/modules/services/networking/tailscale-derper.nix
+> @@ -20,6 +20,15 @@ in
+>          description = "Domain name under which the derper server is reachable.";
+>        };
+>  
+> +      enableNginx = lib.mkOption {
 
-https://kirohistory.dev/
+nice, search "Nginx" in search.nixos.org and get lot of "configureXXX", so "configureNginx" is beter in our PR.
 
-It includes this which is supposed  to be 0.1.15:
-https://prod.download.desktop.kiro.dev/releases/202507180237--distro-linux-x64-tar-gz/202507180237-distro-linux-x64.tar.gz
-
-(I'm on my phone so can't test it)
+i renamed it. thanks!
