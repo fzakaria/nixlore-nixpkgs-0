@@ -1,88 +1,91 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.httpx-aiohttp: init at 0.1.8
-Date: Sun, 20 Jul 2025 18:12:06 +0000
-Message-ID: <426983.patch.53042a3cf6a9@nixpkgs.nixlore.dev>
-In-Reply-To: <426983@nixpkgs.nixlore.dev>
-References: <426983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitleaks: 8.27.2 -> 8.28.0
+Date: Sun, 20 Jul 2025 18:12:21 +0000
+Message-ID: <426977.c3094685776@nixpkgs.nixlore.dev>
+In-Reply-To: <426977@nixpkgs.nixlore.dev>
+References: <426977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426983/commits/53042a3cf6a9241e2db761c327c7e4ae45ab3639
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426977#issuecomment-3094685776
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/httpx-aiohttp/default.nix  | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/httpx-aiohttp/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/httpx-aiohttp/default.nix b/pkgs/development/python-modules/httpx-aiohttp/default.nix
-new file mode 100644
-index 000000000000..aee6166157f6
---- /dev/null
-+++ b/pkgs/development/python-modules/httpx-aiohttp/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  aiohttp,
-+  httpx,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "httpx-aiohttp";
-+  version = "0.1.8";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "karpetrosyan";
-+    repo = "httpx-aiohttp";
-+    tag = version;
-+    hash = "sha256-Fdu8aKsXWggRkc/512OBEiEwWNAajrhjfG/+v4+cows=";
-+    fetchSubmodules = true;
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "requires = [\"hatchling\", \"hatch-fancy-pypi-readme\"]" \
-+      "requires = [\"hatchling\"]"
-+  '';
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    aiohttp
-+    httpx
-+  ];
-+
-+  pythonImportsCheck = [
-+    "httpx_aiohttp"
-+  ];
-+
-+  meta = {
-+    description = "Transports for httpx to work atop aiohttp";
-+    homepage = "https://github.com/karpetrosyan/httpx-aiohttp/";
-+    changelog = "https://github.com/karpetrosyan/httpx-aiohttp/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ sarahec ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f6d116bda71e..ed756aec93ff 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6701,6 +6701,8 @@ self: super: with self; {
- 
-   httpx = callPackage ../development/python-modules/httpx { };
- 
-+  httpx-aiohttp = callPackage ../development/python-modules/httpx-aiohttp { };
-+
-   httpx-auth = callPackage ../development/python-modules/httpx-auth { };
- 
-   httpx-ntlm = callPackage ../development/python-modules/httpx-ntlm { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 426977`
+
+Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/16402742416
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-426977-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/zqc2zzkxmx70f3syf84flg212b8yrrw1-gitleaks-8.28.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-426977-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/kxgcbrr8sjxwy7m35irqq3mkl1zz0j9c-gitleaks-8.28.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-426977-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/vqhd8miy536hlg0xnpz2xkbmcg7mllnv-gitleaks-8.28.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-426977-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/rjaqzp0jdwaa0f110ff2fxhwxavi7260-gitleaks-8.28.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitleaks
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitleaks
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gitleaks
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gitleaks
