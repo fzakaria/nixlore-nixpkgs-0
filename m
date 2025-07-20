@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pilipalax: remove
-Date: Sun, 20 Jul 2025 22:22:34 +0000
-Message-ID: <426235.closed.1753050154@nixpkgs.nixlore.dev>
-In-Reply-To: <426235@nixpkgs.nixlore.dev>
-References: <426235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.sphinx-version-warning: Fix build with sphinx-prompt=1.10.0
+Date: Sun, 20 Jul 2025 23:35:17 +0000
+Message-ID: <426455.r3036223771@nixpkgs.nixlore.dev>
+In-Reply-To: <426455@nixpkgs.nixlore.dev>
+References: <426455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426235
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426455#pullrequestreview-3036223771
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
