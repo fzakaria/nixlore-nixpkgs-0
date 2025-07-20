@@ -1,35 +1,31 @@
 From: "Pascal Jungblut" <mail@pascalj.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] distcc: Add aarch64-darwin as a platform
-Date: Sun, 20 Jul 2025 15:17:18 +0000
-Message-ID: <426957.patch.5b621c249e32@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] distcc: Update license from string to gpl2Only
+Date: Sun, 20 Jul 2025 15:17:19 +0000
+Message-ID: <426957.patch.dae43f1d7860@nixpkgs.nixlore.dev>
 In-Reply-To: <426957@nixpkgs.nixlore.dev>
 References: <426957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426957/commits/5b621c249e32f4f4bd0aef7e9b7c33a3029f5a43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426957/commits/dae43f1d78609e281caf7c1d75b5e46bdabf339b
 X-GitHub-Login: pascalj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The platform was removed in 431141c, but it builds fine on current
-aarch64-darwin systems.
 ---
- pkgs/development/tools/misc/distcc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/distcc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/misc/distcc/default.nix b/pkgs/development/tools/misc/distcc/default.nix
-index cc5a704dcef0..4e0df97cb35b 100644
+index 4e0df97cb35b..51541298b9bc 100644
 --- a/pkgs/development/tools/misc/distcc/default.nix
 +++ b/pkgs/development/tools/misc/distcc/default.nix
-@@ -102,8 +102,8 @@ let
+@@ -100,7 +100,7 @@ let
+     meta = {
+       description = "Fast, free distributed C/C++ compiler";
        homepage = "http://distcc.org";
-       license = "GPL";
+-      license = "GPL";
++      license = lib.licenses.gpl2Only;
  
--      platforms = lib.platforms.linux;
--      maintainers = with lib.maintainers; [ anderspapitto ];
-+      platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+      maintainers = with lib.maintainers; [ pascalj ];
-     };
-   };
- in
+       platforms = lib.platforms.linux ++ lib.platforms.darwin;
+       maintainers = with lib.maintainers; [ pascalj ];
