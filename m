@@ -1,104 +1,57 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "rageblob" <rageblob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: Update all
-Date: Sun, 20 Jul 2025 13:15:19 +0000
-Message-ID: <426927.patch.7d3994a3dcaf@nixpkgs.nixlore.dev>
-In-Reply-To: <426927@nixpkgs.nixlore.dev>
-References: <426927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] feat(kde): introduce Plasma6 styling plugin `Klassy`
+Date: Sun, 20 Jul 2025 13:26:09 +0000
+Message-ID: <426928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426927/commits/7d3994a3dcaf7cda06f82e74ffd9958923bd37d6
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426928
+X-GitHub-Login: rageblob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-discord: 0.0.101 -> 0.0.102
+Klassy (formerly ClassiK/ClassikStyles) is a highly customizable binary Window Decoration, Application Style and Global Theme plugin for recent versions of the KDE Plasma desktop.
+Version provided: 6.4.breeze6.4.0
+Requires Plasma 6.3+
 
-discord-canary: 0.0.716 -> 0.0.723
+## Things done
 
-discord-development: 0.0.83 -> 0.0.84
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
 
-pkgsCross.aarch64-darwin.discord: 0.0.353 -> 0.0.354
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-pkgsCross.aarch64-darwin.discord-ptb: 0.0.181 -> 0.0.182
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-pkgsCross.aarch64-darwin.discord-canary: 0.0.823 -> 0.0.829
-
-pkgsCross.aarch64-darwin.discord-development: 0.0.96 -> 0.0.97
 ---
- .../instant-messengers/discord/default.nix    | 28 +++++++++----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 514b4f2122c6..c7ef0f2ec94e 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -9,24 +9,24 @@ let
-   versions =
-     if stdenv.hostPlatform.isLinux then
-       {
--        stable = "0.0.101";
-+        stable = "0.0.102";
-         ptb = "0.0.152";
--        canary = "0.0.716";
--        development = "0.0.83";
-+        canary = "0.0.723";
-+        development = "0.0.84";
-       }
-     else
-       {
--        stable = "0.0.353";
--        ptb = "0.0.181";
--        canary = "0.0.823";
--        development = "0.0.96";
-+        stable = "0.0.354";
-+        ptb = "0.0.182";
-+        canary = "0.0.829";
-+        development = "0.0.97";
-       };
-   version = versions.${branch};
-   srcs = rec {
-     x86_64-linux = {
-       stable = fetchurl {
-         url = "https://stable.dl2.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
--        hash = "sha256-FB6GiCM+vGyjZLtF0GjAIq8etK5FYyQVisWX6IzB4Zc=";
-+        hash = "sha256-xnl67Ty9uuAjOV5eWnR7xG+PR5J4M7nYc1hjRBjbaOI=";
-       };
-       ptb = fetchurl {
-         url = "https://ptb.dl2.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
-@@ -34,29 +34,29 @@ let
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        hash = "sha256-W7uPrJRKY4I6nsdj/TNxT8kHh5ssn9KyCArhOhAlaH4=";
-+        hash = "sha256-k1ClTRaYsb5rPV8AFtVg3iEZ44z5gmcBnOJgsQq9O1Y=";
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
--        hash = "sha256-KpZ90VekGf3KNpNpFfZlVXorv86yK1OuY0uqgBuWIQ4=";
-+        hash = "sha256-0SmCBi/fl77m5PzI5O38CpAoIzyQc+eRUKLyKVMQ6Dc=";
-       };
-     };
-     x86_64-darwin = {
-       stable = fetchurl {
-         url = "https://stable.dl2.discordapp.net/apps/osx/${version}/Discord.dmg";
--        hash = "sha256-qHOLhPhHwN0fy1KiJroJvshlYExBDsuna2PddjtNyEI=";
-+        hash = "sha256-JucQ4EPWSMKAKvZhovij8YGWLhZ3IhnXoskce3RG0Do=";
-       };
-       ptb = fetchurl {
-         url = "https://ptb.dl2.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
--        hash = "sha256-Q153X08crRpXZMMgNDYbADHnL7MiBPCakJxQe8Pl0Uo=";
-+        hash = "sha256-yL3NSjY3W1w1gfw7w7zdCgVcov18PtrT8RmcwgQLA6U=";
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-69Q8kTfenlmhjptVSQ9Y0AyeViRw+srMExOA7fAlaGw=";
-+        hash = "sha256-pa7nJMJU6jPNcusIJ93aAH8AFQl93z1FX/sv6+M4WME=";
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
--        hash = "sha256-fe7yE+dxEATIdfITg57evbaQkChCcoaLrzV+8KwEBws=";
-+        hash = "sha256-BVTQPr3Oox/mTNE7LTJfYuKhI8PlkJlznKiOffqpECs=";
-       };
-     };
-     aarch64-darwin = x86_64-darwin;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426928
+base-commit: fba6f87e2635373ac77608841d9a239ea35a410d
