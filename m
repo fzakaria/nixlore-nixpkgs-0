@@ -1,18 +1,28 @@
-From: "Alxandr" <Alxandr@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing configuration profile option for FRR
-Date: Sun, 20 Jul 2025 12:37:06 +0000
-Message-ID: <426912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solhint: init at 6.0.0
+Date: Sun, 20 Jul 2025 12:39:25 +0000
+Message-ID: <426905.rc2217793780@nixpkgs.nixlore.dev>
+In-Reply-To: <426905.patch.7486ea0da1f1@nixpkgs.nixlore.dev>
+References: <426905@nixpkgs.nixlore.dev> <426905.patch.7486ea0da1f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426912
-X-GitHub-Login: Alxandr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426905#discussion_r2217793780
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The FRR daemons file accept a few extra parameters that are currently not settable using `services.frr`. The one I need specifially is `frr_profile` (https://github.com/FRRouting/frr/blob/master/tools/etc/frr/daemons#L82-L85).
+> diff --git a/pkgs/by-name/so/solhint/package.nix b/pkgs/by-name/so/solhint/package.nix
+> @@ -0,0 +1,29 @@
+> +{
+> +  lib,
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildNpmPackage {
 
-Maintainer: @woffs
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/426912
+```suggestion
+buildNpmPackage (finalAttrs: {
+```
+This'll help you reuse some attrs
