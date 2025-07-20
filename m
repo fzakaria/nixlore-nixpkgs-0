@@ -1,43 +1,55 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-hypervisor-firmware: make assert lazy
-Date: Sun, 20 Jul 2025 11:51:43 +0000
-Message-ID: <426900.patch.4fac50873904@nixpkgs.nixlore.dev>
-In-Reply-To: <426900@nixpkgs.nixlore.dev>
-References: <426900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] img4tool: init at 217
+Date: Sun, 20 Jul 2025 11:55:27 +0000
+Message-ID: <426901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426900/commits/4fac5087390484b2b39895cc54b98d68c28475d0
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426901
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The assert should not block `meta.platforms` checks from taking effect.
-Throwing lazily will allow CI to filter out the package on unsupported
-platforms *before* hitting the assert and avoids hacky workarounds.
----
- .../virtualization/rust-hypervisor-firmware/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adding [img4tool](https://github.com/tihmstar/img4tool), „a tool for manipulating IMG4, IM4M and IM4P files “ (iOS firmware files)
 
-diff --git a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
-index 749e6b46ec19..0a8c571f5394 100644
---- a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
-+++ b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
-@@ -12,14 +12,14 @@ let
- 
- in
- 
--assert lib.assertMsg (builtins.pathExists target) "Target spec not found";
--
- let
-   cross = import ../../../.. {
-     system = stdenv.hostPlatform.system;
-     crossSystem = lib.systems.examples."${arch}-embedded" // {
-       rust.rustcTarget = "${arch}-unknown-none";
--      rust.platform = lib.importJSON target;
-+      rust.platform =
-+        assert lib.assertMsg (builtins.pathExists target) "Target spec not found";
-+        lib.importJSON target;
-     };
-   };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426901
+base-commit: 40a510d92b6c4291dc5a17b03742a48cd9c39ad8
