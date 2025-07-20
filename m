@@ -1,19 +1,19 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsncd: Skip some tests on big-endian
-Date: Sun, 20 Jul 2025 10:00:02 +0000
-Message-ID: <426747.c3094410321@nixpkgs.nixlore.dev>
-In-Reply-To: <426747@nixpkgs.nixlore.dev>
-References: <426747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyschlage: 2025.4.0 -> 2025.7.0
+Date: Sun, 20 Jul 2025 10:01:33 +0000
+Message-ID: <426752.r3035948083@nixpkgs.nixlore.dev>
+In-Reply-To: <426752@nixpkgs.nixlore.dev>
+References: <426752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426747#issuecomment-3094410321
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426752#pullrequestreview-3035948083
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we should probably explicitly write it down
+Approved.
 
-Just checked, it's already there: https://github.com/twosigma/nsncd/blob/b66ca27ce50f8cb8ba11ea0cca18da412b0e30e0/src/handlers.rs#L972
+Change looks good to me.
 
-Let's use the upstream issue to discuss this.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
