@@ -1,147 +1,41 @@
-From: "rageblob" <39024407+rageblob@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] move klassy package to pkgs/by-name/kl
-Date: Sun, 20 Jul 2025 13:26:11 +0000
-Message-ID: <426928.patch.65a82a87830f@nixpkgs.nixlore.dev>
-In-Reply-To: <426928@nixpkgs.nixlore.dev>
-References: <426928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop arjix
+Date: Sun, 20 Jul 2025 13:26:13 +0000
+Message-ID: <426929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426928/commits/65a82a87830f6bcb1e8cb213517f576cf5c861b4
-X-GitHub-Login: rageblob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426929
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kl/klassy/package.nix | 57 ++++++++++++++++++++++++++++++
- pkgs/kde/plasma/klassy/package.nix | 57 ------------------------------
- 2 files changed, 57 insertions(+), 57 deletions(-)
- create mode 100644 pkgs/by-name/kl/klassy/package.nix
- delete mode 100644 pkgs/kde/plasma/klassy/package.nix
+Last activity on GitHub was 2021. Not a member of the NixOS org, so can't be requested for reviews.
 
-diff --git a/pkgs/by-name/kl/klassy/package.nix b/pkgs/by-name/kl/klassy/package.nix
-new file mode 100644
-index 000000000000..86626e0203e5
---- /dev/null
-+++ b/pkgs/by-name/kl/klassy/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  kdePackages,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "klassy";
-+  version = "6.4.breeze6.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "paulmcauley";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0hrr8kg988qzpk8mccc8kk9lah9b89wx0h47s1981wvb9bci5dpr";
-+  };
-+
-+  cmakeFlags = [
-+    "-DBUILD_TESTING=OFF"
-+    "-DBUILD_QT5=OFF"
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    kdePackages.extra-cmake-modules
-+    kdePackages.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    kdePackages.kdecoration
-+    kdePackages.kcoreaddons
-+    kdePackages.kguiaddons
-+    kdePackages.kconfigwidgets
-+    kdePackages.kiconthemes
-+    kdePackages.kwayland
-+    kdePackages.kwindowsystem
-+    kdePackages.kirigami
-+    kdePackages.frameworkintegration
-+    kdePackages.kcmutils
-+    kdePackages.qtsvg
-+  ];
-+
-+  meta = {
-+    description = "A highly customizable binary Window Decoration and Application Style plugin for recent versions of the KDE Plasma desktop";
-+    homepage = "https://github.com/paulmcauley/klassy";
-+    license = [
-+      lib.licenses.gpl2Only
-+      lib.licenses.gpl2Plus
-+      lib.licenses.gpl3Only
-+      lib.licenses.bsd3
-+      lib.licenses.mit
-+    ];
-+  };
-+}
-+
-diff --git a/pkgs/kde/plasma/klassy/package.nix b/pkgs/kde/plasma/klassy/package.nix
-deleted file mode 100644
-index 86626e0203e5..000000000000
---- a/pkgs/kde/plasma/klassy/package.nix
-+++ /dev/null
-@@ -1,57 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  kdePackages,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "klassy";
--  version = "6.4.breeze6.4.0";
--
--  src = fetchFromGitHub {
--    owner = "paulmcauley";
--    repo = pname;
--    rev = version;
--    sha256 = "0hrr8kg988qzpk8mccc8kk9lah9b89wx0h47s1981wvb9bci5dpr";
--  };
--
--  cmakeFlags = [
--    "-DBUILD_TESTING=OFF"
--    "-DBUILD_QT5=OFF"
--  ];
--
--  nativeBuildInputs = [
--    cmake
--    kdePackages.extra-cmake-modules
--    kdePackages.wrapQtAppsHook
--  ];
--
--  buildInputs = [
--    kdePackages.kdecoration
--    kdePackages.kcoreaddons
--    kdePackages.kguiaddons
--    kdePackages.kconfigwidgets
--    kdePackages.kiconthemes
--    kdePackages.kwayland
--    kdePackages.kwindowsystem
--    kdePackages.kirigami
--    kdePackages.frameworkintegration
--    kdePackages.kcmutils
--    kdePackages.qtsvg
--  ];
--
--  meta = {
--    description = "A highly customizable binary Window Decoration and Application Style plugin for recent versions of the KDE Plasma desktop";
--    homepage = "https://github.com/paulmcauley/klassy";
--    license = [
--      lib.licenses.gpl2Only
--      lib.licenses.gpl2Plus
--      lib.licenses.gpl3Only
--      lib.licenses.bsd3
--      lib.licenses.mit
--    ];
--  };
--}
--
+Per [maintainers/README.md], this can be merged in one week. @arjix: please speak up if you'd like to remain a maintainer.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426929
+base-commit: fba6f87e2635373ac77608841d9a239ea35a410d
