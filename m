@@ -1,15 +1,17 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "GIMP crashed with a fatal error: fatal error: Segmentation fault" when trying to pick a text outline color
-Date: Sun, 20 Jul 2025 19:09:31 +0000
-Message-ID: <426793.c3094713805@nixpkgs.nixlore.dev>
-In-Reply-To: <426793@nixpkgs.nixlore.dev>
-References: <426793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyorthanc: 1.21.0 -> 1.22.1
+Date: Sun, 20 Jul 2025 19:11:40 +0000
+Message-ID: <426718.r3036131525@nixpkgs.nixlore.dev>
+In-Reply-To: <426718@nixpkgs.nixlore.dev>
+References: <426718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426793#issuecomment-3094713805
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426718#pullrequestreview-3036131525
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've found [an issue](https://gitlab.gnome.org/GNOME/gimp/-/issues/14047) posted on GIMP's GitLab that sounds similar to yours. Can you confirm this?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
