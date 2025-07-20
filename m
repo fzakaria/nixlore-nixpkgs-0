@@ -1,22 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: remove `disabled = pythonOlder` where it's matching only removed Python
-Date: Sun, 20 Jul 2025 09:59:53 +0000
-Message-ID: <426616.rc2217738095@nixpkgs.nixlore.dev>
-In-Reply-To: <426616.rc2217732219@nixpkgs.nixlore.dev>
-References: <426616@nixpkgs.nixlore.dev> <426616.rc2217732219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsncd: Skip some tests on big-endian
+Date: Sun, 20 Jul 2025 10:00:02 +0000
+Message-ID: <426747.c3094410321@nixpkgs.nixlore.dev>
+In-Reply-To: <426747@nixpkgs.nixlore.dev>
+References: <426747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426616#discussion_r2217738095
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426747#issuecomment-3094410321
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix b/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix
-> @@ -14,7 +14,6 @@ buildPythonPackage rec {
->  
->    # pkgutil namespaces are broken in nixpkgs (because they can't scan multiple
->    # directories). But python2 is EOL, so not supporting it, should be ok.
-> -  disabled = pythonOlder "3";
+> we should probably explicitly write it down
 
-Hol up, you're looking at an older diff, I already cleaned that one up
+Just checked, it's already there: https://github.com/twosigma/nsncd/blob/b66ca27ce50f8cb8ba11ea0cca18da412b0e30e0/src/handlers.rs#L972
+
+Let's use the upstream issue to discuss this.
