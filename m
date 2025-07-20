@@ -1,41 +1,18 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beebeep: migrate to by-name
-Date: Sun, 20 Jul 2025 15:38:10 +0000
-Message-ID: <426963.c3094607721@nixpkgs.nixlore.dev>
-In-Reply-To: <426963@nixpkgs.nixlore.dev>
-References: <426963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: include git by default
+Date: Sun, 20 Jul 2025 15:39:05 +0000
+Message-ID: <426916.c3094608197@nixpkgs.nixlore.dev>
+In-Reply-To: <426916@nixpkgs.nixlore.dev>
+References: <426916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426963#issuecomment-3094607721
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426916#issuecomment-3094608197
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+2 things.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 426963`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16401473957
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+1. I do not think it is appropriate to duplicate other people's PRs. It would have been better to ping me on the existing PR (for which I was not a reviewer because I wasn't the ISO maintainer at the time).
+2. We cannot approve additions to the ISO without measuring the impact on the size of the ISO.
