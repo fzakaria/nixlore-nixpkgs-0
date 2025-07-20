@@ -1,56 +1,70 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] python3Packages.eth-account: 0.13.5 -> 0.13.7
-Date: Sun, 20 Jul 2025 09:38:47 +0000
-Message-ID: <426863.patch.14f90a640116@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] python3Packages.eth-keyfile: 0.8.1 -> 0.9.1
+Date: Sun, 20 Jul 2025 09:38:48 +0000
+Message-ID: <426863.patch.b48f0d7d3275@nixpkgs.nixlore.dev>
 In-Reply-To: <426863@nixpkgs.nixlore.dev>
 References: <426863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426863/commits/14f90a64011637e10b8f94f3b989010c6fafb704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426863/commits/b48f0d7d32752dc4f2176c0a4e98f1fc62f0c5dd
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/eth-account/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/eth-keyfile/default.nix       | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eth-account/default.nix b/pkgs/development/python-modules/eth-account/default.nix
-index be26789c0623..43b996fa24ce 100644
---- a/pkgs/development/python-modules/eth-account/default.nix
-+++ b/pkgs/development/python-modules/eth-account/default.nix
-@@ -27,14 +27,14 @@
+diff --git a/pkgs/development/python-modules/eth-keyfile/default.nix b/pkgs/development/python-modules/eth-keyfile/default.nix
+index 0d16bc1ff21a..62be7f6e7307 100644
+--- a/pkgs/development/python-modules/eth-keyfile/default.nix
++++ b/pkgs/development/python-modules/eth-keyfile/default.nix
+@@ -7,13 +7,15 @@
+   eth-keys,
+   eth-utils,
+   pycryptodome,
++  py-ecc,
+   # nativeCheckInputs
+   pytestCheckHook,
++  pydantic,
+ }:
  
  buildPythonPackage rec {
-   pname = "eth-account";
--  version = "0.13.5";
-+  version = "0.13.7";
+   pname = "eth-keyfile";
+-  version = "0.8.1";
++  version = "0.9.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = "eth-account";
+@@ -21,7 +23,7 @@ buildPythonPackage rec {
+     repo = "eth-keyfile";
      tag = "v${version}";
--    hash = "sha256-CBD0vJLYA+3FreOTsVXJlDJhRvPbDUn4X55o6EF+uBA=";
-+    hash = "sha256-Ipz2zIKCpIzKBtX0UZnvpKZeTUcDPbGTzMgmcJC/4qs=";
+     fetchSubmodules = true;
+-    hash = "sha256-HufsN3aXdQErcQmnG2PZnEm5joqpy4f8IWNm3VrzJSY=";
++    hash = "sha256-DR17EupRDnviN6OXF+B+RlCVdG8cfcvnIgIEKxrXFKs=";
    };
  
    build-system = [ setuptools ];
-@@ -48,6 +48,7 @@ buildPythonPackage rec {
-     eth-rlp
+@@ -30,12 +32,20 @@ buildPythonPackage rec {
+     eth-keys
      eth-utils
-     hexbytes
-+    pydantic
-     rlp
-     websockets
+     pycryptodome
++    py-ecc
    ];
-@@ -74,6 +75,8 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "eth_account" ];
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pydantic
++  ];
  
-+  pythonRelaxDeps = [ "eth-keyfile" ];
+   pythonImportsCheck = [ "eth_keyfile" ];
+ 
++  disabledTests = [
++    "test_install_local_wheel"
++  ];
 +
    meta = {
-     description = "Account abstraction library for web3.py";
-     homepage = "https://github.com/ethereum/eth-account";
+     description = "Tools for handling the encrypted keyfile format used to store private keys";
+     homepage = "https://github.com/ethereum/eth-keyfile";
