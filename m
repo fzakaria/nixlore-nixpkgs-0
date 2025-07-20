@@ -1,65 +1,60 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] python3Pacakges.py-ecc: 7.0.0 -> 8.0.0
-Date: Sun, 20 Jul 2025 09:38:43 +0000
-Message-ID: <426863.patch.978e4370d9f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] python3Packages.trie: 3.0.1 -> 3.1.0
+Date: Sun, 20 Jul 2025 09:38:44 +0000
+Message-ID: <426863.patch.1465130c0558@nixpkgs.nixlore.dev>
 In-Reply-To: <426863@nixpkgs.nixlore.dev>
 References: <426863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426863/commits/978e4370d9f040f0a57662def5370d430105a2fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426863/commits/1465130c05585ca75e5d84a003c9f971be25d99c
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py-ecc/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/trie/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-ecc/default.nix b/pkgs/development/python-modules/py-ecc/default.nix
-index 6ee5b0534673..d39204e9dd92 100644
---- a/pkgs/development/python-modules/py-ecc/default.nix
-+++ b/pkgs/development/python-modules/py-ecc/default.nix
-@@ -9,11 +9,12 @@
-   pythonAtLeast,
-   pythonOlder,
-   setuptools,
+diff --git a/pkgs/development/python-modules/trie/default.nix b/pkgs/development/python-modules/trie/default.nix
+index 5e1359151709..4a8baa0082d9 100644
+--- a/pkgs/development/python-modules/trie/default.nix
++++ b/pkgs/development/python-modules/trie/default.nix
+@@ -13,18 +13,19 @@
+   hypothesis,
+   pytestCheckHook,
+   pytest-xdist,
 +  pydantic,
  }:
  
  buildPythonPackage rec {
-   pname = "py-ecc";
--  version = "7.0.0";
-+  version = "8.0.0";
+   pname = "trie";
+-  version = "3.0.1";
++  version = "3.1.0";
    pyproject = true;
-   disabled = pythonOlder "3.8";
  
-@@ -21,7 +22,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "ethereum";
-     repo = "py_ecc";
-     rev = "v${version}";
--    hash = "sha256-DKe+bI1GEzXg4Y4n5OA1/hWYz9L3X1AvaOFPEnCaAfs=";
-+    hash = "sha256-4nmmX4TuErHxIDrBi+Ppr+4vuE7dSeqf8OqOxtqb3sY=";
+     repo = "py-trie";
+     tag = "v${version}";
+-    hash = "sha256-kG/5ijckiEOfB5y1c3Yqudqnb1MDbPD25YZZM+H13Lw=";
++    hash = "sha256-QDywlAyFbQGgkATVifdixlnob4Tmsvr/VZ1rafzWKrU=";
    };
  
-   nativeBuildInputs = [ setuptools ];
-@@ -32,7 +33,10 @@ buildPythonPackage rec {
-     eth-utils
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
+   build-system = [ setuptools ];
+@@ -41,6 +42,7 @@ buildPythonPackage rec {
+     hypothesis
+     pytestCheckHook
+     pytest-xdist
 +    pydantic
-+  ];
+   ]
+   ++ eth-hash.optional-dependencies.pycryptodome;
  
-   disabledTests = lib.optionals (pythonAtLeast "3.12") [
-     # https://github.com/ethereum/py_ecc/issues/133
-@@ -44,6 +48,7 @@ buildPythonPackage rec {
-     "test_pairing_negative_G1"
-     "test_pairing_negative_G2"
-     "test_pairing_output_order"
+@@ -49,6 +51,7 @@ buildPythonPackage rec {
+     "test_fixtures_exist"
+     "test_bin_trie_update_value"
+     "test_branch_updates"
 +    "test_install_local_wheel"
    ];
+   disabledTestPaths = [ "tests/core/test_iter.py" ];
  
-   pythonImportsCheck = [ "py_ecc" ];
