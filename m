@@ -1,57 +1,63 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprland: 0.50.0 -> 0.50.1
-Date: Sun, 20 Jul 2025 10:09:25 +0000
-Message-ID: <426871.patch.a2c9fcc76141@nixpkgs.nixlore.dev>
-In-Reply-To: <426871@nixpkgs.nixlore.dev>
-References: <426871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.nengo: 4.0.0 -> 4.1.0, fix build; nengo-gui: 0.4.9 -> 0.6.0, use pyproject = true
+Date: Sun, 20 Jul 2025 10:11:35 +0000
+Message-ID: <426873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426871/commits/a2c9fcc76141825cc96b177fc3e7b8d1dd230dfd
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426873
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprland/info.json   | 10 +++++-----
- pkgs/by-name/hy/hyprland/package.nix |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+Note: I do not use this software, I'm just doing some cleanup.
 
-diff --git a/pkgs/by-name/hy/hyprland/info.json b/pkgs/by-name/hy/hyprland/info.json
-index a41610b398e6..fb957092746d 100644
---- a/pkgs/by-name/hy/hyprland/info.json
-+++ b/pkgs/by-name/hy/hyprland/info.json
-@@ -1,7 +1,7 @@
- {
--  "branch": "main",
--  "commit_hash": "c4a4c341568944bd4fb9cd503558b2de602c0213",
--  "commit_message": "version: bump to 0.50.0",
--  "date": "2025-07-16",
--  "tag": "v0.50.0"
-+  "branch": "v0.50.1-b",
-+  "commit_hash": "4e242d086e20b32951fdc0ebcbfb4d41b5be8dcc",
-+  "commit_message": "[gha] Nix: update inputs",
-+  "date": "2025-07-19",
-+  "tag": "v0.50.1"
- }
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index 95cf03e4f21e..f8eedc72212f 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -89,14 +89,14 @@ assert assertMsg (
- 
- customStdenv.mkDerivation (finalAttrs: {
-   pname = "hyprland" + optionalString debug "-debug";
--  version = "0.50.0";
-+  version = "0.50.1";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprland";
-     fetchSubmodules = true;
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mXpj4jmQ4vwVPnsqqoQj87ZY2b1C4TFQlSOhYrjXeDI=";
-+    hash = "sha256-ALp/WkfOfXMScwytTmjxpjRNmbezrgFQdEX6n3py7L8=";
-   };
- 
-   postPatch = ''
+The `nengo` python package had a upper version bound set for setuptools, which has already been reached and thus the `python3Packages.nengo` package was actually failing to build.
+
+In the latest version that version bound was removed, so I just updated the package.
+https://github.com/nengo/nengo/blob/main/CHANGES.rst
+
+I also updated the related gui app
+https://github.com/nengo/nengo-gui/blob/master/CHANGES.rst
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426873
+base-commit: 55f4f513638b2cb668b997ef2148e27d789d058e
