@@ -1,17 +1,18 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Alxandr" <Alxandr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {clang,gcc}_multi: remove manual throws
-Date: Sun, 20 Jul 2025 12:33:45 +0000
-Message-ID: <426902.c3094492449@nixpkgs.nixlore.dev>
-In-Reply-To: <426902@nixpkgs.nixlore.dev>
-References: <426902@nixpkgs.nixlore.dev>
+Subject: Missing configuration profile option for FRR
+Date: Sun, 20 Jul 2025 12:37:06 +0000
+Message-ID: <426912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426902#issuecomment-3094492449
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426912
+X-GitHub-Login: Alxandr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, one downside of returning `null` is, that this will be used as buildInput in dependencies. Thus, packages which make use of `clang_multi` or `gcc_multi` now start appearing on other platforms - even though they won't build there (I guess).
+The FRR daemons file accept a few extra parameters that are currently not settable using `services.frr`. The one I need specifially is `frr_profile` (https://github.com/FRRouting/frr/blob/master/tools/etc/frr/daemons#L82-L85).
 
-(drafted until https://github.com/NixOS/nixpkgs/pull/426645 is done)
+Maintainer: @woffs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/426912
