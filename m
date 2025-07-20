@@ -1,54 +1,55 @@
-From: "Jasi" <normalc@posteo.net>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_masterpdfeditor:_5.9.89_=E2=86=92_5.9.90?=
-Date: Sun, 20 Jul 2025 00:19:47 +0000
-Message-ID: <426791.patch.2c79c5d882cb@nixpkgs.nixlore.dev>
-In-Reply-To: <426791@nixpkgs.nixlore.dev>
-References: <426791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] R: drop unused imake
+Date: Sun, 20 Jul 2025 00:31:44 +0000
+Message-ID: <426792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426791/commits/2c79c5d882cb8a0e200eb8b9f0894d3e85e67c0f
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426792
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Wulpey <wulpine@proton.me>
----
- pkgs/by-name/ma/masterpdfeditor/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+imake was replaced by autotools long ago; its removal in this PR doesn't change the output either.
 
-diff --git a/pkgs/by-name/ma/masterpdfeditor/package.nix b/pkgs/by-name/ma/masterpdfeditor/package.nix
-index d3c93e1f14f4..52787ba2736f 100644
---- a/pkgs/by-name/ma/masterpdfeditor/package.nix
-+++ b/pkgs/by-name/ma/masterpdfeditor/package.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "masterpdfeditor";
--  version = "5.9.89";
-+  version = "5.9.90";
- 
-   src =
-     let
-@@ -29,8 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
-         aarch64-linux = "https://code-industry.net/public/master-pdf-editor-${finalAttrs.version}-qt5.arm64.tar.gz";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-HTYFo3tZD1JiYpsx/q9mr1Sp9JIWA6Kp0ThzmDcvxmo=";
--        aarch64-linux = "sha256-uxCp9iv4923Qbyd2IldHm1/a50GU6VISSG6jfVzQqq4=";
-+        x86_64-linux = "sha256-E0bH6Tbq8poQn0kuWcbxup72l/ijBoD1BTUANuEAsM4=";
-+        aarch64-linux = "sha256-nH16N9XjMtDpCy6XQLr76SFHnDLB3bsjHZHtHQj60Rw=";
-       };
-     };
- 
-@@ -76,8 +76,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.updateScript = writeShellScript "update-masterpdfeditor" ''
-     latestVersion=$(curl -s https://code-industry.net/downloads/ | grep -A1 "fa-linux" | grep -oP 'Version\s+\K[\d.]+' | head -n 1)
--    ${lib.getExe nix-update} masterpdfeditor --version $latestVersion --system x86_64-linux
--    ${lib.getExe' common-updater-scripts "update-source-version"} masterpdfeditor $latestVersion --system=aarch64-linux --ignore-same-version
-+    ${lib.getExe nix-update} pkgsCross.gnu64.masterpdfeditor --version $latestVersion
-+    ${lib.getExe' common-updater-scripts "update-source-version"} pkgsCross.aarch64-multiplatform.masterpdfeditor --ignore-same-version
-   '';
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426792
+base-commit: 955cd97f6f3c9fc3068706ffc5a492cc28bc71f5
