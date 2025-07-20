@@ -1,50 +1,53 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nengo-gui: 0.4.9 -> 0.6.0, use pyproject = true
-Date: Sun, 20 Jul 2025 10:11:37 +0000
-Message-ID: <426873.patch.5b064be653ff@nixpkgs.nixlore.dev>
-In-Reply-To: <426873@nixpkgs.nixlore.dev>
-References: <426873@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/25] python312Packages.mypy-boto3-*: updates
+Date: Sun, 20 Jul 2025 10:13:39 +0000
+Message-ID: <426874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426873/commits/5b064be653ff8627c2172854e1b8d5b73b3bab5c
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426874
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nengo-gui/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ne/nengo-gui/package.nix b/pkgs/by-name/ne/nengo-gui/package.nix
-index 21ced9321462..a013b9f01209 100644
---- a/pkgs/by-name/ne/nengo-gui/package.nix
-+++ b/pkgs/by-name/ne/nengo-gui/package.nix
-@@ -6,20 +6,21 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "nengo-gui";
--  version = "0.4.9";
--  format = "setuptools";
-+  version = "0.6.0";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nengo";
-     repo = "nengo-gui";
-     tag = "v${version}";
--    sha256 = "sha256-aBi4roe9pqPmpbW5zrbDoIvyH5mTKgIzL2O5j1+VBMY=";
-+    hash = "sha256-nm5rHXKTzVxrhEJ/ajEFC7yMzYicn+5ubeB2fHhoLys=";
-   };
- 
--  propagatedBuildInputs = with python3Packages; [ nengo ];
-+  build-system = with python3Packages; [ setuptools ];
- 
--  # checks req missing:
--  #   pyimgur
-+  dependencies = with python3Packages; [ nengo ];
-+
-+  # selenium based tests don't seem to be working
-   doCheck = false;
- 
-   meta = with lib; {
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/426874
+base-commit: 35c44f724444a580b7085bbdf35c93a6e6044d03
