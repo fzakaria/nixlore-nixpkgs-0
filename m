@@ -1,41 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astal.source: 0-unstable-2025-07-11 -> 0-unstable-2025-07-13
-Date: Sun, 20 Jul 2025 09:58:44 +0000
-Message-ID: <426867.patch.7d020e7fc984@nixpkgs.nixlore.dev>
-In-Reply-To: <426867@nixpkgs.nixlore.dev>
-References: <426867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] treewide: remove `disabled = pythonOlder` where it's matching only removed Python
+Date: Sun, 20 Jul 2025 09:59:53 +0000
+Message-ID: <426616.rc2217738095@nixpkgs.nixlore.dev>
+In-Reply-To: <426616.rc2217732219@nixpkgs.nixlore.dev>
+References: <426616@nixpkgs.nixlore.dev> <426616.rc2217732219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426867/commits/7d020e7fc98401c92023559eb22cb92ded8a1829
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426616#discussion_r2217738095
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/astal/source.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix b/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix
+> @@ -14,7 +14,6 @@ buildPythonPackage rec {
+>  
+>    # pkgutil namespaces are broken in nixpkgs (because they can't scan multiple
+>    # directories). But python2 is EOL, so not supporting it, should be ok.
+> -  disabled = pythonOlder "3";
 
-diff --git a/pkgs/development/libraries/astal/source.nix b/pkgs/development/libraries/astal/source.nix
-index be6aa94308ab..56636e07bb88 100644
---- a/pkgs/development/libraries/astal/source.nix
-+++ b/pkgs/development/libraries/astal/source.nix
-@@ -7,15 +7,15 @@ let
-   originalDrv = fetchFromGitHub {
-     owner = "Aylur";
-     repo = "astal";
--    rev = "81eb3770965190024803ed6dd0fe35318da64831";
--    hash = "sha256-5Nr80lTZJ8ewuxIzRHc6E8L4LW4rdGZukiZyL7nOVSE=";
-+    rev = "2c5eb54f39e1710c6e2c80915a240978beb3269a";
-+    hash = "sha256-XULTToDUkIshNXEO+YP2mAHdQv8bxWDvKjbamBfOC8E=";
-   };
- in
- originalDrv.overrideAttrs (
-   final: prev: {
-     name = "${final.pname}-${final.version}"; # fetchFromGitHub already defines name
-     pname = "astal-source";
--    version = "0-unstable-2025-07-11";
-+    version = "0-unstable-2025-07-13";
- 
-     meta = prev.meta // {
-       description = "Building blocks for creating custom desktop shells (source)";
+Hol up, you're looking at an older diff, I already cleaned that one up
