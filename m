@@ -1,48 +1,60 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open5gs: 2.7.2 -> 2.7.6
-Date: Sun, 20 Jul 2025 07:51:30 +0000
-Message-ID: <426849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open5gs: 2.7.2 -> 2.7.6
+Date: Sun, 20 Jul 2025 07:51:31 +0000
+Message-ID: <426849.patch.f66adc76c1ad@nixpkgs.nixlore.dev>
+In-Reply-To: <426849@nixpkgs.nixlore.dev>
+References: <426849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426849/commits/f66adc76c1ad6cd711af7267eea214e09e9515ee
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes existing build failure for this package by upgrading its diameter dependency.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/op/open5gs/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426849
-base-commit: 7c688a0875df5a8c28a53fb55ae45e94eae0dddb
+diff --git a/pkgs/by-name/op/open5gs/package.nix b/pkgs/by-name/op/open5gs/package.nix
+index a7ea2bf68f40..a632a445d2f0 100644
+--- a/pkgs/by-name/op/open5gs/package.nix
++++ b/pkgs/by-name/op/open5gs/package.nix
+@@ -27,13 +27,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "open5gs";
+-  version = "2.7.2";
++  version = "2.7.6";
+ 
+   diameter = fetchFromGitHub {
+     owner = "open5gs";
+     repo = "freeDiameter";
+-    rev = "20196a265aecb7b1573ceb526bb619e092c1fd3f"; # r1.5.0
+-    hash = "sha256-0sxzQtKBx313+x3TRsmeswAq90Vk5jNA//rOJcEZJTQ=";
++    rev = "13f5a5996b5fa1a46ed780635c7fc6fcd09b4290"; # r1.5.0
++    hash = "sha256-S8jL+9rW9RDwQc7NU8MOzMe9/iRbshWa2QLqXoiV85Q=";
+   };
+ 
+   libtins = fetchFromGitHub {
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "open5gs";
+     repo = "open5gs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XSDjVW+5l2trrilKMcSfX6QIfh/ijWxjoJg33Bn1DBU=";
++    hash = "sha256-2k+S+OXfdskJPtDUFSxb/+2UZcUiOZzRSSGgsEJWolc=";
+   };
+ 
+   webui = buildNpmPackage {
+@@ -129,7 +129,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "4G/5G core network components";
+     license = lib.licenses.agpl3Only;
+     platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ bot-wxt1221 ];
++    maintainers = with lib.maintainers; [
++      bot-wxt1221
++      xddxdd
++    ];
+     changelog = "https://github.com/open5gs/open5gs/releases/tag/v${finalAttrs.version}";
+   };
+ })
