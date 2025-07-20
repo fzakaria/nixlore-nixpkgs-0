@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ariang: 1.3.10 -> 1.3.11
-Date: Sun, 20 Jul 2025 21:31:54 +0000
-Message-ID: <427008.merged.1753047114@nixpkgs.nixlore.dev>
-In-Reply-To: <427008@nixpkgs.nixlore.dev>
-References: <427008@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nginxui
+Date: Sun, 20 Jul 2025 21:32:26 +0000
+Message-ID: <426969.c3094806243@nixpkgs.nixlore.dev>
+In-Reply-To: <426969@nixpkgs.nixlore.dev>
+References: <426969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427008
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426969#issuecomment-3094806243
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 728cf36ba13356f600ed0dd57cfec21dc9db9c40.
+I'm trying to package this, but I get `go: go.mod requires go >= 1.24.5 (running go 1.24.3; GOTOOLCHAIN=local)`. This is because nixpkgs' version of go is 1.24.4. I think building a separate version of go just for this package is a bit excessive, so I'll talk to upstream about this.
