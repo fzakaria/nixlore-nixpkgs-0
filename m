@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Vulkan Crash Diagnostic Layer
-Date: Sun, 20 Jul 2025 06:12:47 +0000
-Message-ID: <426174.c3093355630@nixpkgs.nixlore.dev>
-In-Reply-To: <426174@nixpkgs.nixlore.dev>
-References: <426174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigil: 2.5.2 -> 2.6.0
+Date: Sun, 20 Jul 2025 06:41:30 +0000
+Message-ID: <426182.c3093609288@nixpkgs.nixlore.dev>
+In-Reply-To: <426182@nixpkgs.nixlore.dev>
+References: <426182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426174#issuecomment-3093355630
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426182#issuecomment-3093609288
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
+Fail to run on x86_64-linux.
