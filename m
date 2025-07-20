@@ -1,69 +1,37 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.lmfit: reorder inputs & arguments
-Date: Sun, 20 Jul 2025 10:01:15 +0000
-Message-ID: <426868.patch.66e5509a89f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.lmfit: no with lib; in meta
+Date: Sun, 20 Jul 2025 10:01:16 +0000
+Message-ID: <426868.patch.2bc23a428196@nixpkgs.nixlore.dev>
 In-Reply-To: <426868@nixpkgs.nixlore.dev>
 References: <426868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426868/commits/66e5509a89f7f978f8a163c7faf148c1dd6c9d1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426868/commits/2bc23a4281965c8598358f676b92cb061de9f572
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lmfit/default.nix          | 26 ++++++++++++-------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/lmfit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/lmfit/default.nix b/pkgs/development/python-modules/lmfit/default.nix
-index 4a8cabbaa2b7..697d120dd744 100644
+index 697d120dd744..9825021c6e2e 100644
 --- a/pkgs/development/python-modules/lmfit/default.nix
 +++ b/pkgs/development/python-modules/lmfit/default.nix
-@@ -1,19 +1,25 @@
- {
-   lib,
-   buildPythonPackage,
-+  fetchPypi,
-+  pythonOlder,
-+
-+  # build-system
-+  setuptools,
-+  setuptools-scm,
-+
-+  # dependencies
-   asteval,
-   dill,
--  fetchPypi,
--  matplotlib,
-   numpy,
--  pandas,
--  pytest-cov-stub,
--  pytestCheckHook,
--  pythonOlder,
-   scipy,
--  setuptools-scm,
--  setuptools,
-   uncertainties,
-+
-+  # tests
-+  pytestCheckHook,
-+  pytest-cov-stub,
-+  matplotlib,
-+  pandas,
- }:
+@@ -58,11 +58,11 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -42,10 +48,10 @@ buildPythonPackage rec {
-   ];
+   disabledTests = [ "test_check_ast_errors" ];
  
-   nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov-stub
-     matplotlib
-     pandas
--    pytest-cov-stub
--    pytestCheckHook
-   ];
- 
-   pythonImportsCheck = [ "lmfit" ];
+-  meta = with lib; {
++  meta = {
+     description = "Least-Squares Minimization with Bounds and Constraints";
+     homepage = "https://lmfit.github.io/lmfit-py/";
+     changelog = "https://github.com/lmfit/lmfit-py/releases/tag/${version}";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ nomeata ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ nomeata ];
+   };
+ }
