@@ -1,55 +1,64 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add `callPackageSplice` to use in place of `callPackage`
-Date: Sun, 20 Jul 2025 18:21:53 +0000
-Message-ID: <426984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add `callPackageSplice` to use in place of `callPackage`
+Date: Sun, 20 Jul 2025 18:21:54 +0000
+Message-ID: <426984.patch.b1fe774f4b73@nixpkgs.nixlore.dev>
+In-Reply-To: <426984@nixpkgs.nixlore.dev>
+References: <426984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426984/commits/b1fe774f4b73b323df4d25165f9ad310417e06c1
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to https://github.com/NixOS/nixpkgs/pull/267792 but does not add attrs to the callPackage result, so this cannot be applied to packages which are `.override`n but only `callPackage` calls
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/top-level/splice.nix | 28 ++++++++++++++++++++++++++--
+ 1 file changed, 26 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426984
-base-commit: 6da746a4ec7e764eaa704137e659ab6b94588107
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index 6d3ad1174107..964b3ceb2a6e 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -159,15 +159,39 @@ let
+ 
+   pkgsForCall = if actuallySplice then splicedPackagesWithXorg else packagesWithXorg;
+ 
++  callPackageSplice =
++    fn: args:
++    let
++      calls = {
++        buildBuild = splicedPackages.pkgsBuildBuild.callPackage;
++        buildHost = splicedPackages.pkgsBuildHost.callPackage;
++        buildTarget = splicedPackages.pkgsBuildTarget.callPackage;
++        hostHost = splicedPackages.pkgsHostHost.callPackage;
++        hostTarget = splicedPackages.pkgsHostTarget.callPackage;
++        targetTarget = pkgs.pkgsTargetTarget.callPackage or { };
++      };
++    in
++    if actuallySplice then
++      (
++        (callPackage fn args)
++        // {
++          __spliced = { } // (lib.mapAttrs (_: v: v fn args) (lib.filterAttrs (_: v: v != { }) calls));
++        }
++      )
++    else
++      callPackage fn args;
++
++  callPackage = pkgs.newScope { };
++
+ in
+ 
+ {
+-  inherit splicePackages;
++  inherit callPackageSplice splicePackages;
+ 
+   # We use `callPackage' to be able to omit function arguments that can be
+   # obtained `pkgs` or `buildPackages` and their `xorg` package sets. Use
+   # `newScope' for sets of packages in `pkgs' (see e.g. `gnome' below).
+-  callPackage = pkgs.newScope { };
++  inherit callPackage;
+ 
+   callPackages = lib.callPackagesWith pkgsForCall;
+ 
