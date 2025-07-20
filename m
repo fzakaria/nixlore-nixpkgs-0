@@ -1,56 +1,60 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Qyriad" <qyriad@qyriad.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/installer: include git by default
-Date: Sun, 20 Jul 2025 12:48:19 +0000
-Message-ID: <426916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/installer: include git in the base profile
+Date: Sun, 20 Jul 2025 12:48:20 +0000
+Message-ID: <426916.patch.be7105cb1c04@nixpkgs.nixlore.dev>
+In-Reply-To: <426916@nixpkgs.nixlore.dev>
+References: <426916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426916/commits/be7105cb1c0445a08c5fb2057b3069d05a0af662
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #314424 and includes feedback from there
-fixes #325924
+This adds the minimal version of Git in the minimal NixOS installation
+CD, and otherwise uses the default value of `programs.git.package`
 
-## Things done
+Effectively, the GUI installer live CDs will now have pkgs.git, and the
+minimal live CDs will now have pkgs.gitMinimal.
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
 ---
+ nixos/modules/installer/cd-dvd/installation-cd-minimal.nix | 4 +++-
+ nixos/modules/profiles/base.nix                            | 3 +++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426916
-base-commit: 24beb3540f431a7eb586eefac50a63dc12a35c54
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix b/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
+index 8f019d3d80ac..01cd507e7a0d 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
+@@ -1,7 +1,7 @@
+ # This module defines a small NixOS installation CD.  It does not
+ # contain any graphical stuff.
+ 
+-{ lib, ... }:
++{ lib, pkgs, ... }:
+ 
+ {
+   imports = [
+@@ -9,6 +9,8 @@
+     ./installation-cd-base.nix
+   ];
+ 
++  programs.git.package = lib.mkOverride 500 pkgs.gitMinimal;
++
+   documentation.man.enable = lib.mkOverride 500 true;
+ 
+   # Although we don't really need HTML documentation in the minimal installer,
+diff --git a/nixos/modules/profiles/base.nix b/nixos/modules/profiles/base.nix
+index ba05c31393c0..44f30f9e6724 100644
+--- a/nixos/modules/profiles/base.nix
++++ b/nixos/modules/profiles/base.nix
+@@ -64,4 +64,7 @@
+ 
+   # Configure host id for ZFS to work
+   networking.hostId = lib.mkDefault "8425e349";
++
++  # Enable git for important commands like nixos-rebuild
++  programs.git.enable = lib.mkDefault true;
+ }
