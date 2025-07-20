@@ -1,55 +1,94 @@
-From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
+From: "MCSeekeri" <mcseekeri@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geph: 0.2.61 -> 0.2.72
-Date: Sun, 20 Jul 2025 13:31:54 +0000
-Message-ID: <426932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geph: 0.2.61 -> 0.2.72
+Date: Sun, 20 Jul 2025 13:31:55 +0000
+Message-ID: <426932.patch.9595124422e9@nixpkgs.nixlore.dev>
+In-Reply-To: <426932@nixpkgs.nixlore.dev>
+References: <426932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426932/commits/9595124422e96444710beb39ca6a4c1ad6017eaf
 X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow upstream updates.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ge/geph/package.nix    | 10 ++++------
+ pkgs/by-name/ge/geph/test-fix.patch | 27 ---------------------------
+ 2 files changed, 4 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/by-name/ge/geph/test-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426932
-base-commit: 7f45f83214127a9c67a7b01ef6848fc9f4b6829a
+diff --git a/pkgs/by-name/ge/geph/package.nix b/pkgs/by-name/ge/geph/package.nix
+index e8b6ba8cdbb2..e68b537313d5 100644
+--- a/pkgs/by-name/ge/geph/package.nix
++++ b/pkgs/by-name/ge/geph/package.nix
+@@ -23,18 +23,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "geph5";
+-  version = "0.2.61";
++  version = "0.2.72";
+ 
+   src = fetchFromGitHub {
+     owner = "geph-official";
+     repo = "geph5";
+     rev = "geph5-client-v${finalAttrs.version}";
+-    hash = "sha256-qy1E5x5Fn+xwS5st6HkMrJu9nksXQQIyJf97FvNOKO4=";
++    hash = "sha256-+/oOQjebkn3iYi5UXFzFoe0ldu+p+nf5uEjGhk5nlNo=";
+   };
+ 
+-  cargoHash = "sha256-r97DsSsqp/KtgqtYQe92nz2qaOBcJF6w9ckfxpk8Cxg=";
+-
+-  patches = [ ./test-fix.patch ];
++  cargoHash = "sha256-OFSsMa/xErNB+1cvEOnGshJJEcG8ZDf9y/uYVnsVwhU=";
+ 
+   postPatch = ''
+     substituteInPlace binaries/geph5-client/src/vpn/*.sh \
+@@ -64,13 +62,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   checkFlags = [
+     # Wrong test
+-    "--skip=traffcount::tests::test_traffic_cleanup"
+     "--skip=traffcount::tests::test_traffic_count_basic"
+     # Requires network
+     "--skip=dns::tests::resolve_google"
+     # Never finish
+     "--skip=tests::test_blind_sign"
+     "--skip=tests::test_generate_secret_key"
++    "--skip=tests::ping_pong"
+   ];
+ 
+   desktopItems = [
+diff --git a/pkgs/by-name/ge/geph/test-fix.patch b/pkgs/by-name/ge/geph/test-fix.patch
+deleted file mode 100644
+index 6df6cd4e589f..000000000000
+--- a/pkgs/by-name/ge/geph/test-fix.patch
++++ /dev/null
+@@ -1,27 +0,0 @@
+-diff --git a/binaries/geph5-client/src/traffcount.rs b/binaries/geph5-client/src/traffcount.rs
+-index 5c91a27..61c0b3b 100644
+---- a/binaries/geph5-client/src/traffcount.rs
+-+++ b/binaries/geph5-client/src/traffcount.rs
+-@@ -28,14 +28,14 @@ impl TraffCount {
+-     }
+- 
+-     // /// Create a new traffic counter with custom history length
+--    // pub fn with_history(max_seconds: usize) -> Self {
+--    //     let now = Instant::now();
+--    //     Self {
+--    //         bins: VecDeque::with_capacity(max_seconds),
+--    //         window_start: now,
+--    //         max_history_seconds: max_seconds,
+--    //     }
+--    // }
+-+    pub fn with_history(max_seconds: usize) -> Self {
+-+        let now = Instant::now();
+-+        Self {
+-+            bins: VecDeque::with_capacity(max_seconds),
+-+            window_start: now,
+-+            max_history_seconds: max_seconds,
+-+        }
+-+    }
+- 
+-     /// Increment the traffic count with the given number of bytes
+-     pub fn incr(&mut self, bytes: f64) {
