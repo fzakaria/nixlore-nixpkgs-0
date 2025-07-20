@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sfml: 3.0.0 -> 3.0.1, build shared, fix audio
-Date: Sun, 20 Jul 2025 11:15:38 +0000
-Message-ID: <426742.merged.1753010138@nixpkgs.nixlore.dev>
-In-Reply-To: <426742@nixpkgs.nixlore.dev>
-References: <426742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add meta attribute set to cups-browsed and libppd
+Date: Sun, 20 Jul 2025 11:23:47 +0000
+Message-ID: <426720.r3035982695@nixpkgs.nixlore.dev>
+In-Reply-To: <426720@nixpkgs.nixlore.dev>
+References: <426720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426742
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426720#pullrequestreview-3035982695
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4453327eff75b1cc43e021353742a4376aa8ef21.
+Approved.
+
+Thank you! This metadata will be really useful for searching packages and getting to more information about them.
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
