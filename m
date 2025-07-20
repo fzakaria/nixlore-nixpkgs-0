@@ -1,43 +1,66 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] espanso-wayland: fix eval on darwin
-Date: Sun, 20 Jul 2025 15:00:00 +0000
-Message-ID: <426955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] espanso: use finalAttrs
+Date: Sun, 20 Jul 2025 15:00:01 +0000
+Message-ID: <426955.patch.c66530e117e6@nixpkgs.nixlore.dev>
+In-Reply-To: <426955@nixpkgs.nixlore.dev>
+References: <426955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426955/commits/c66530e117e612de9b882f93f7f34fb0a85cc50d
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since there is no support for wayland on darwin, just make `espanso-wayland` the same as `espanso` on that platform.
-
-That's better than throwing an assertion error, which breaks CI (or requires ugly workarounds, which we want to get rid of).
-
-Related: #426629
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Avoids requiring to pass the new `espanso` itself when overriding.
 ---
+ pkgs/by-name/es/espanso/package.nix | 7 +++----
+ pkgs/top-level/all-packages.nix     | 1 -
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426955
-base-commit: a6f9c18cbe613ef87e4c31db3852a26dbc1705a8
+diff --git a/pkgs/by-name/es/espanso/package.nix b/pkgs/by-name/es/espanso/package.nix
+index 4f1ee62bf05b..e9217bbf40a0 100644
+--- a/pkgs/by-name/es/espanso/package.nix
++++ b/pkgs/by-name/es/espanso/package.nix
+@@ -23,13 +23,12 @@
+   waylandSupport ? false,
+   x11Support ? stdenv.hostPlatform.isLinux,
+   testers,
+-  espanso,
+ }:
+ # espanso does not support building with both X11 and Wayland support at the same time
+ assert stdenv.hostPlatform.isLinux -> x11Support != waylandSupport;
+ assert stdenv.hostPlatform.isDarwin -> !x11Support;
+ assert stdenv.hostPlatform.isDarwin -> !waylandSupport;
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "espanso";
+   version = "2.2-unstable-2024-05-14";
+ 
+@@ -130,7 +129,7 @@ rustPlatform.buildRustPackage {
+       '';
+ 
+   passthru.tests.version = testers.testVersion {
+-    package = espanso;
++    package = finalAttrs.finalPackage;
+     # remove when updating to a release version
+     version = "2.2.1";
+   };
+@@ -151,4 +150,4 @@ rustPlatform.buildRustPackage {
+       Espanso detects when you type a keyword and replaces it while you're typing.
+     '';
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dbac4f528229..4de8052eb06f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2129,7 +2129,6 @@ with pkgs;
+   espanso-wayland = espanso.override {
+     x11Support = false;
+     waylandSupport = true;
+-    espanso = espanso-wayland;
+   };
+ 
+   f3d_egl = f3d.override { vtk_9 = vtk_9_egl; };
