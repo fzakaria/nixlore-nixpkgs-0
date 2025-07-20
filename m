@@ -1,21 +1,20 @@
-From: "TornaxO7" <tornax@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/crowdsec: init module
-Date: Sun, 20 Jul 2025 10:18:40 +0000
-Message-ID: <426875.patch.f1e8e0fe7ef6@nixpkgs.nixlore.dev>
-In-Reply-To: <426875@nixpkgs.nixlore.dev>
-References: <426875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] util-linuxMinimal: use fetchurlBoot
+Date: Sun, 20 Jul 2025 10:18:56 +0000
+Message-ID: <426876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875/commits/f1e8e0fe7ef663060643a8598b7b5e66b1eb0402
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426876
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: M0ustach3 <37956764+M0ustach3@users.noreply.github.com>
+Bot-based backport to `release-25.05`, triggered by a label in #422014.
 
-Co-authored-by: Summer Tea <79724236+acuteaangle@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
-[nixlore: this commit changes 48938 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/f1e8e0fe7ef663060643a8598b7b5e66b1eb0402.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/426876
+base-commit: 8b08b6e0101c6aff82a326c76cd7ef75678edfc6
