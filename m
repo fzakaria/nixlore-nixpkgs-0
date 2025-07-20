@@ -1,266 +1,79 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] maintainers/scripts/remove-old-aliases: add support for creating warnings
-Date: Sun, 20 Jul 2025 21:08:26 +0000
-Message-ID: <427017.patch.48f92d0ea5ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] aliases: reword to avoid "if " showing up in strings
+Date: Sun, 20 Jul 2025 21:08:27 +0000
+Message-ID: <427017.patch.33ff593758f2@nixpkgs.nixlore.dev>
 In-Reply-To: <427017@nixpkgs.nixlore.dev>
 References: <427017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427017/commits/48f92d0ea5ac55c8942f372f3a80811c9d8f8112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427017/commits/33ff593758f2064956462623095bb8425a73b7e5
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also revert the addition of the "elif '"' in line:" condition:
-lines with quotes are generally OK.
+The script tries to avoid complex aliases, which includes aliases with if expressions. But it is not smart enough to recognize if it is in a string or not!
 
-Co-authored-by: Emily <vcs@emily.moe>
+Fortunately, it's case sensitive.
 ---
- maintainers/scripts/remove-old-aliases.py | 129 ++++++++++++++--------
- 1 file changed, 84 insertions(+), 45 deletions(-)
+ pkgs/top-level/aliases.nix | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/maintainers/scripts/remove-old-aliases.py b/maintainers/scripts/remove-old-aliases.py
-index 78a2fb0ab6ac..c7d1292b3e1e 100755
---- a/maintainers/scripts/remove-old-aliases.py
-+++ b/maintainers/scripts/remove-old-aliases.py
-@@ -1,7 +1,7 @@
- #!/usr/bin/env nix-shell
- #!nix-shell -i python3 -p "python3.withPackages(ps: with ps; [ ])" nix
- """
--A program to remove old aliases or convert old aliases to throws
-+Converts old aliases to warnings, converts old warnings to throws, and removes old throws.
- Example usage:
- ./maintainers/scripts/remove-old-aliases.py --year 2018 --file ./pkgs/top-level/aliases.nix
- 
-@@ -31,21 +31,40 @@ def process_args() -> argparse.Namespace:
-     arg_parser.add_argument(
-         "--only-throws",
-         action="store_true",
--        help="only operate on throws. e.g remove throws older than $date",
-+        help="Deprecated, use --only throws instead",
-+    )
-+    arg_parser.add_argument(
-+        "--only",
-+        choices=["aliases", "warnings", "throws"],
-+        help="Only act on the specified types"
-+        "(i.e. only act on entries that are 'normal' aliases, warnings, or throws)."
-+        "Can be repeated.",
-+        action="append",
-+        dest="operate_on",
-     )
-     arg_parser.add_argument("--file", required=True, type=Path, help="alias file")
-     arg_parser.add_argument(
-         "--dry-run", action="store_true", help="don't modify files, only print results"
-     )
--    return arg_parser.parse_args()
-+
-+    parsed = arg_parser.parse_args()
-+
-+    if parsed.only_throws:
-+        parsed.operate_on.append("throws")
-+
-+    if parsed.operate_on is None:
-+        parsed.operate_on = ["aliases", "warnings", "throws"]
-+
-+    return parsed
- 
- 
- def get_date_lists(
--    txt: list[str], cutoffdate: datetimedate, only_throws: bool
--) -> tuple[list[str], list[str], list[str], list[str]]:
-+    txt: list[str], cutoffdate: datetimedate
-+) -> tuple[list[str], list[str], list[str], list[str], list[str]]:
-     """get a list of lines in which the date is older than $cutoffdate"""
-     date_older_list: list[str] = []
-     date_older_throw_list: list[str] = []
-+    date_older_warning_list: list[str] = []
-     date_sep_line_list: list[str] = []
-     date_too_complex_list: list[str] = []
- 
-@@ -71,8 +90,7 @@ def get_date_lists(
-             continue
- 
-         if line.lstrip().startswith("inherit (") and ";" in line:
--            if not only_throws:
--                date_older_list.append(line)
-+            date_older_list.append(line)
-         elif "=" not in line:
-             date_sep_line_list.append(f"{lineno:>5} {line}")
-         # 'if' lines could be complicated
-@@ -80,13 +98,14 @@ def get_date_lists(
-             date_too_complex_list.append(f"{lineno:>5} {line}")
-         elif "= with " in line:
-             date_too_complex_list.append(f"{lineno:>5} {line}")
--        elif "lib.warnOnInstantiate" in line:
--            date_too_complex_list.append(f"{lineno:>5} {line}")
--        elif '"' in line:
--            date_too_complex_list.append(f"{lineno:>5} {line}")
-+        elif "lib.warnOnInstantiate" in line or "warning" in line:
-+            if 'lib.warnOnInstantiate "' in line:
-+                date_older_warning_list.append(line)
-+            else:
-+                date_too_complex_list.append(f"{lineno:>5} {line}")
-         elif " = throw" in line:
-             date_older_throw_list.append(line)
--        elif not only_throws:
-+        else:
-             date_older_list.append(line)
- 
-     return (
-@@ -94,13 +113,14 @@ def get_date_lists(
-         date_sep_line_list,
-         date_too_complex_list,
-         date_older_throw_list,
-+        date_older_warning_list,
-     )
- 
- 
--def convert_to_throw(date_older_list: list[str]) -> list[tuple[str, str]]:
--    """convert a list of lines to throws"""
--    converted_list = []
--    for line in date_older_list.copy():
-+def convert(lines: list[str], convert_to: str) -> list[tuple[str, str]]:
-+    """convert a list of lines to either "throws" or "warnings"."""
-+    converted_lines = {}
-+    for line in lines.copy():
-         indent: str = " " * (len(line) - len(line.lstrip()))
- 
-         if "=" not in line:
-@@ -117,10 +137,14 @@ def convert_to_throw(date_older_list: list[str]) -> list[tuple[str, str]]:
-             before_equal = ""
-             after_equal = ""
-             try:
--                before_equal, after_equal = (x.strip() for x in line.split("=", maxsplit=2))
-+                before_equal, after_equal = (
-+                    x.strip() for x in line.split("=", maxsplit=2)
-+                )
-+                if after_equal.startswith("lib.warnOnInstantiate"):
-+                    after_equal = after_equal.split("\"", maxsplit=3)[2].strip()
-             except ValueError as err:
-                 print(err, line, "\n")
--                date_older_list.remove(line)
-+                lines.remove(line)
-                 continue
- 
-             alias = before_equal
-@@ -129,32 +153,40 @@ def convert_to_throw(date_older_list: list[str]) -> list[tuple[str, str]]:
-         alias_unquoted = alias.strip('"')
-         replacement = replacement.removeprefix("pkgs.")
- 
--        converted = (
--            f"{indent}{alias} = throw \"'{alias_unquoted}' has been"
--            f" renamed to/replaced by '{replacement}'\";"
--            f" # Converted to throw {datetime.today().strftime('%Y-%m-%d')}"
--        )
--        converted_list.append((line, converted))
-+        if convert_to == "throws":
-+            converted = (
-+                f"{indent}{alias} = throw \"'{alias_unquoted}' has been"
-+                f" renamed to/replaced by '{replacement}'\";"
-+                f" # Converted to throw {datetime.today().strftime('%Y-%m-%d')}"
-+            )
-+            converted_lines[line] = converted
-+        elif convert_to == "warnings":
-+            converted = (
-+                f"{indent}{alias} = lib.warnOnInstantiate \"'{alias_unquoted}' has been"
-+                f" renamed to/replaced by '{replacement}'\" {replacement};"
-+                f" # Converted to warning {datetime.today().strftime('%Y-%m-%d')}"
-+            )
-+            converted_lines[line] = converted
-+        else:
-+            raise ValueError("'convert_to' must be either 'throws' or 'warnings'")
- 
--    return converted_list
-+    return converted_lines
- 
- 
- def generate_text_to_write(
-     txt: list[str],
--    date_older_list: list[str],
--    converted_to_throw: list[tuple[str, str]],
--    date_older_throw_list: list[str],
-+    converted_lines: dict[str, str],
- ) -> list[str]:
-     """generate a list of text to be written to the aliasfile"""
-     text_to_write: list[str] = []
-     for line in txt:
-         text_to_append: str = ""
--        if converted_to_throw:
--            for tupl in converted_to_throw:
--                if line == tupl[0]:
--                    text_to_append = f"{tupl[1]}\n"
--        if line not in date_older_list and line not in date_older_throw_list:
--            text_to_append = f"{line}\n"
-+        try:
-+            new_line = converted_lines[line]
-+            if new_line is not None:
-+                text_to_write.append(f"{new_line}\n")
-+        except KeyError:
-+            text_to_write.append(f"{line}\n")
-         if text_to_append:
-             text_to_write.append(text_to_append)
- 
-@@ -195,15 +227,15 @@ def main() -> None:
-     """main"""
-     args = process_args()
- 
--    only_throws = args.only_throws
-     aliasfile = Path(args.file).absolute()
-     cutoffdate = (datetime.strptime(f"{args.year}-{args.month}-01", "%Y-%m-%d")).date()
- 
-     txt: list[str] = (aliasfile.read_text(encoding="utf-8")).splitlines()
- 
-     date_older_list: list[str] = []
--    date_sep_line_list: list[str] = []
-+    date_older_warning_list: list[str] = []
-     date_older_throw_list: list[str] = []
-+    date_sep_line_list: list[str] = []
-     date_too_complex_list: list[str] = []
- 
-     (
-@@ -211,18 +243,27 @@ def main() -> None:
-         date_sep_line_list,
-         date_too_complex_list,
-         date_older_throw_list,
--    ) = get_date_lists(txt, cutoffdate, only_throws)
-+        date_older_warning_list,
-+    ) = get_date_lists(txt, cutoffdate)
- 
--    converted_to_throw: list[tuple[str, str]] = []
--    if date_older_list:
--        converted_to_throw = convert_to_throw(date_older_list)
--        print(" Will be converted to throws. ".center(100, "-"))
-+    converted_lines: dict[str, str] = {}
-+
-+    if date_older_list and "aliases" in args.operate_on:
-+        converted_lines.update(convert(date_older_list, "warnings"))
-+        print(" Will be converted to warnings. ".center(100, "-"))
-         for l_n in date_older_list:
-             print(l_n)
- 
--    if date_older_throw_list:
-+    if date_older_warning_list and "warnings" in args.operate_on:
-+        converted_lines.update(convert(date_older_warning_list, "throws"))
-+        print(" Will be converted to throws. ".center(100, "-"))
-+        for l_n in date_older_warning_list:
-+            print(l_n)
-+
-+    if date_older_throw_list and "throws" in args.operate_on:
-         print(" Will be removed. ".center(100, "-"))
-         for l_n in date_older_throw_list:
-+            converted_lines[l_n] = None
-             print(l_n)
- 
-     if date_too_complex_list:
-@@ -236,9 +277,7 @@ def main() -> None:
-             print(l_n)
- 
-     if not args.dry_run:
--        text_to_write = generate_text_to_write(
--            txt, date_older_list, converted_to_throw, date_older_throw_list
--        )
-+        text_to_write = generate_text_to_write(txt, converted_lines)
-         write_file(aliasfile, text_to_write)
- 
- 
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 068fa356eae7..2c9609a10107 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -467,7 +467,7 @@ mapAliases {
+   ansible-later = throw "ansible-later has been discontinued. The author recommends switching to ansible-lint"; # Added 2025-08-24
+   ansible_2_14 = throw "Ansible 2.14 goes end of life in 2024/05 and can't be supported throughout the 24.05 release cycle"; # Added 2024-04-11
+   ansible_2_15 = throw "Ansible 2.15 goes end of life in 2024/11 and can't be supported throughout the 24.11 release cycle"; # Added 2024-11-08
+-  antennas = throw "antennas has been removed as it only works with tvheadend, which nobody was willing to maintain and was stuck on an unmaintained version that required FFmpeg 4. Please see https://github.com/NixOS/nixpkgs/pull/332259 if you are interested in maintaining a newer version"; # Added 2024-08-21
++  antennas = throw "antennas has been removed as it only works with tvheadend, which nobody was willing to maintain and was stuck on an unmaintained version that required FFmpeg 4. If you are interested in maintaining a newer version, please see https://github.com/NixOS/nixpkgs/pull/332259"; # Added 2024-08-21
+   antic = throw "'antic' has been removed as it has been merged into 'flint3'"; # Added 2025-03-28
+   antimicroX = throw "'antimicroX' has been renamed to/replaced by 'antimicrox'"; # Converted to throw 2024-10-17
+   antlr4_8 = throw "antlr4_8 has been removed. Consider using a more recent version of antlr4"; # Added 2025-10-20
+@@ -1164,12 +1164,12 @@ mapAliases {
+   grafana_reporter = grafana-reporter; # Added 2024-06-09
+   grapefruit = throw "'grapefruit' was removed due to being blocked by Roblox, rendering the package useless"; # Added 2024-08-23
+   graphite-kde-theme = throw "'graphite-kde-theme' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+-  graylog-3_3 = throw "graylog 3.x is EOL. Please consider downgrading nixpkgs if you need an upgrade from 3.x to latest series."; # Added 2023-10-09
+-  graylog-4_0 = throw "graylog 4.x is EOL. Please consider downgrading nixpkgs if you need an upgrade from 4.x to latest series."; # Added 2023-10-09
+-  graylog-4_3 = throw "graylog 4.x is EOL. Please consider downgrading nixpkgs if you need an upgrade from 4.x to latest series."; # Added 2023-10-09
+-  graylog-5_0 = throw "graylog 5.0.x is EOL. Please consider downgrading nixpkgs if you need an upgrade from 5.0.x to latest series."; # Added 2024-02-15
+-  graylog-5_1 = throw "graylog 5.1.x is EOL. Please consider downgrading nixpkgs if you need an upgrade from 5.1.x to latest series."; # Added 2024-10-16
+-  graylog-5_2 = throw "graylog 5.2 is EOL. Please consider downgrading nixpkgs if you need an upgrade from 5.2 to latest series."; # Added 2025-03-21
++  graylog-3_3 = throw "graylog 3.x is EOL. If you need an upgrade from 3.x to latest series, please consider downgrading nixpkgs."; # Added 2023-10-09
++  graylog-4_0 = throw "graylog 4.x is EOL. If you need an upgrade from 4.x to latest series, please consider downgrading nixpkgs."; # Added 2023-10-09
++  graylog-4_3 = throw "graylog 4.x is EOL. If you need an upgrade from 4.x to latest series, please consider downgrading nixpkgs."; # Added 2023-10-09
++  graylog-5_0 = throw "graylog 5.0.x is EOL. If you need an upgrade from 5.0.x to latest series, please consider downgrading nixpkgs."; # Added 2024-02-15
++  graylog-5_1 = throw "graylog 5.1.x is EOL. If you need an upgrade from 5.1.x to latest series, please consider downgrading nixpkgs."; # Added 2024-10-16
++  graylog-5_2 = throw "graylog 5.2.x is EOL. If you need an upgrade from 5.2.x to latest series, please consider downgrading nixpkgs."; # Added 2025-03-21
+   green-pdfviewer = throw "'green-pdfviewer' has been removed due to lack of maintenance upstream."; # Added 2024-12-04
+   gringo = clingo; # added 2022-11-27
+   grub2_full = grub2; # Added 2022-11-18
+@@ -1898,11 +1898,11 @@ mapAliases {
+   nodejs-slim_18 = nodejs_18; # Added 2025-04-23
+   nodejs_18 = throw "Node.js 18.x has reached End-Of-Life and has been removed"; # Added 2025-04-23
+   nomacs-qt6 = nomacs; # Added 2025-08-30
+-  nomad_1_4 = throw "nomad_1_4 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade"; # Added 2025-02-02
+-  nomad_1_5 = throw "nomad_1_5 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade"; # Added 2025-02-02
+-  nomad_1_6 = throw "nomad_1_6 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade"; # Added 2025-02-02
+-  nomad_1_7 = throw "nomad_1_7 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade"; # Added 2025-03-27
+-  nomad_1_8 = throw "nomad_1_8 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade"; # Added 2025-03-27
++  nomad_1_4 = throw "nomad_1_4 is no longer supported upstream. You can switch to using a newer version of the nomad package. If you cannot upgrade, you can revert to older nixpkgs."; # Added 2025-02-02
++  nomad_1_5 = throw "nomad_1_5 is no longer supported upstream. You can switch to using a newer version of the nomad package. If you cannot upgrade, you can revert to older nixpkgs."; # Added 2025-02-02
++  nomad_1_6 = throw "nomad_1_6 is no longer supported upstream. You can switch to using a newer version of the nomad package. If you cannot upgrade, you can revert to older nixpkgs."; # Added 2025-02-02
++  nomad_1_7 = throw "nomad_1_7 is no longer supported upstream. You can switch to using a newer version of the nomad package. If you cannot upgrade, you can revert to older nixpkgs."; # Added 2025-03-27
++  nomad_1_8 = throw "nomad_1_8 is no longer supported upstream. You can switch to using a newer version of the nomad package. If you cannot upgrade, you can revert to older nixpkgs."; # Added 2025-03-27
+   norouter = throw "norouter has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-29
+   notes-up = throw "'notes-up' has been removed as it was unmaintained and depends on deprecated webkitgtk_4_0"; # Added 2025-10-09
+   notify-sharp = throw "'notify-sharp' has been removed as it was unmaintained and depends on deprecated dbus-sharp versions"; # Added 2025-08-25
+@@ -2604,7 +2604,7 @@ mapAliases {
+   tumpa = throw "tumpa has been removed, as it is broken"; # Added 2024-07-15
+   turbogit = throw "turbogit has been removed as it is unmaintained upstream and depends on an insecure version of libgit2"; # Added 2024-08-25
+   tvbrowser-bin = tvbrowser; # Added 2023-03-02
+-  tvheadend = throw "tvheadend has been removed as it nobody was willing to maintain it and it was stuck on an unmaintained version that required FFmpeg 4. Please see https://github.com/NixOS/nixpkgs/pull/332259 if you are interested in maintaining a newer version"; # Added 2024-08-21
++  tvheadend = throw "tvheadend has been removed as it nobody was willing to maintain it and it was stuck on an unmaintained version that required FFmpeg 4. If you are interested in maintaining a newer version, please see https://github.com/NixOS/nixpkgs/pull/332259."; # Added 2024-08-21
+   typst-fmt = typstfmt; # Added 2023-07-15
+   typst-lsp = throw "'typst-lsp' has been removed due to lack of upstream maintenance, consider using 'tinymist' instead"; # Added 2025-01-25
+   typst-preview = throw "The features of 'typst-preview' have been consolidated to 'tinymist', an all-in-one language server for typst"; # Added 2024-07-07
