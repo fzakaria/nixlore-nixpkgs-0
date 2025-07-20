@@ -1,48 +1,61 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/github-script/labels: limit cutoff to max 1 day
-Date: Sun, 20 Jul 2025 14:29:14 +0000
-Message-ID: <426946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script/labels: limit cutoff to max 1 day
+Date: Sun, 20 Jul 2025 14:29:15 +0000
+Message-ID: <426946.patch.7f9f7a20b043@nixpkgs.nixlore.dev>
+In-Reply-To: <426946@nixpkgs.nixlore.dev>
+References: <426946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426946/commits/7f9f7a20b0434f9acb96b05e5f121a9ef29f53d6
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has [only happened once](https://github.com/NixOS/nixpkgs/actions/runs/16384298624/job/46301294200)\*, but the GitHub API suddenly returned a workflow run from a few weeks back, instead of the latest one. This lead to quickly hitting the rate limit for search requests.
+It has only happened once, but the GitHub API suddenly returned a
+workflow run from a few weeks back. This lead to quickly hitting the
+rate limit for search requests.
 
-Prevent this from happening by going back a day max for the "recently updated" case. After roughly a day, every PR will have been touched by the regular batch processing anyway.
+Prevent this from happening by going back a day max for the "recently
+updated" case. After roughly a day, every PR will have been touched by
+the regular batch processing anyway.
 
-Also save a few API requests, by taking bigger chunks of the search result.
-
-\* note how the log says `cutoff timestamp: 2025-06-24T20:23:11.000Z`, which matches a GHA run of that workflow a long time back.
-
-I opted to *not* adjust the search kind rate limits in `withRateLimit.js`, yet. In this case it actually saved us, because if we had proper rate limiting for that search, then the job would have burned through *a lot* of PRs in that case.
-
-## Things done
-
-- [x] Tested locally.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Also save a few API requests, by taking bigger chunks of the search
+result.
 ---
+ ci/github-script/labels.js | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/426946
-base-commit: a01284b1841493bdf4288966fc8e513a970473d3
+diff --git a/ci/github-script/labels.js b/ci/github-script/labels.js
+index 7bbe1497d906..d7dbc2b2375c 100644
+--- a/ci/github-script/labels.js
++++ b/ci/github-script/labels.js
+@@ -292,11 +292,16 @@ module.exports = async function ({ github, context, core, dry }) {
+         })
+       ).data.workflow_runs[0]
+ 
+-      // Go back as far as the last successful run of this workflow to make sure
+-      // we are not leaving anyone behind on GHA failures.
+-      // Defaults to go back 1 hour on the first run.
+       const cutoff = new Date(
+-        lastRun?.created_at ?? new Date().getTime() - 1 * 60 * 60 * 1000,
++        Math.max(
++          // Go back as far as the last successful run of this workflow to make sure
++          // we are not leaving anyone behind on GHA failures.
++          // Defaults to go back 1 hour on the first run.
++          new Date(lastRun?.created_at ?? new Date().getTime() - 1 * 60 * 60 * 1000).getTime(),
++          // Go back max. 1 day to prevent hitting all API rate limits immediately,
++          // when GH API returns a wrong workflow by accident.
++          new Date().getTime() - 24 * 60 * 60 * 1000,
++        ),
+       )
+       core.info('cutoff timestamp: ' + cutoff.toISOString())
+ 
+@@ -308,6 +313,7 @@ module.exports = async function ({ github, context, core, dry }) {
+             'is:open',
+             `updated:>=${cutoff.toISOString()}`,
+           ].join(' AND '),
++          per_page: 100,
+           // TODO: Remove in 2025-10, when it becomes the default.
+           advanced_search: true,
+         },
