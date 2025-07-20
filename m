@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boofuzz: refactor
-Date: Sun, 20 Jul 2025 10:12:38 +0000
-Message-ID: <426748.merged.1753006358@nixpkgs.nixlore.dev>
-In-Reply-To: <426748@nixpkgs.nixlore.dev>
-References: <426748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/eval: fail on asserts when generating attrpaths
+Date: Sun, 20 Jul 2025 10:15:36 +0000
+Message-ID: <426629.c3094419903@nixpkgs.nixlore.dev>
+In-Reply-To: <426629@nixpkgs.nixlore.dev>
+References: <426629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426748
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426629#issuecomment-3094419903
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35c44f724444a580b7085bbdf35c93a6e6044d03.
+Rebased and removed the pieces that have been moved to other PRs. This will need to wait on those PRs, but the diff here is now small enough to be reviewed in itself as well.
+
+(ofc, Eval will fail for now)
