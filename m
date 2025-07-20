@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Fix various packages to build with mlibc
-Date: Sun, 20 Jul 2025 01:38:59 +0000
-Message-ID: <426772.closed.1752975539@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jul 2025 01:39:00 +0000
+Message-ID: <426772.reopened.1752975540@nixpkgs.nixlore.dev>
 In-Reply-To: <426772@nixpkgs.nixlore.dev>
 References: <426772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
