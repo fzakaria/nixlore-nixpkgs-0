@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svtplay-dl: 4.127 -> 4.131
-Date: Sun, 20 Jul 2025 05:05:55 +0000
-Message-ID: <426827.patch.c967c3d3a6b8@nixpkgs.nixlore.dev>
-In-Reply-To: <426827@nixpkgs.nixlore.dev>
-References: <426827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-mcp-server: 0.7.0 -> 0.8.0
+Date: Sun, 20 Jul 2025 05:08:12 +0000
+Message-ID: <426777.merged.1752988092@nixpkgs.nixlore.dev>
+In-Reply-To: <426777@nixpkgs.nixlore.dev>
+References: <426777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426827/commits/c967c3d3a6b8770436a372eac87274b7568f69cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426777
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svtplay-dl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sv/svtplay-dl/package.nix b/pkgs/by-name/sv/svtplay-dl/package.nix
-index d961bc36b796..dabc7de52d37 100644
---- a/pkgs/by-name/sv/svtplay-dl/package.nix
-+++ b/pkgs/by-name/sv/svtplay-dl/package.nix
-@@ -22,7 +22,7 @@ let
-     requests-mock
-     ;
- 
--  version = "4.127";
-+  version = "4.131";
- 
- in
- 
-@@ -35,7 +35,7 @@ buildPythonApplication {
-     owner = "spaam";
-     repo = "svtplay-dl";
-     rev = version;
--    hash = "sha256-p+Ncd5J0DEuoU+h2ouPNi0s0XQcGpYXb5n7x0nj1NJ8=";
-+    hash = "sha256-ZW30KI0R7bn4iESlhsYz1D2LQ4PDg7HBqW4wP1XO8gs=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as daa60a3949704c9772602f51f452ae8d60345676.
