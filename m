@@ -1,19 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: remove outdated conditional logic
-Date: Mon, 21 Jul 2025 00:47:54 +0000
-Message-ID: <426524.r3036265580@nixpkgs.nixlore.dev>
-In-Reply-To: <426524@nixpkgs.nixlore.dev>
-References: <426524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owi: 0.2-unstable-2025-07-08 -> 0.2-unstable-2025-07-11
+Date: Mon, 21 Jul 2025 01:05:47 +0000
+Message-ID: <426065.merged.1753059947@nixpkgs.nixlore.dev>
+In-Reply-To: <426065@nixpkgs.nixlore.dev>
+References: <426065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426524#pullrequestreview-3036265580
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426065
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Should be fine now, thanks
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Merged into master as 96f5ee0d20f582941cd645e1fb7cde32b33c5bb1.
