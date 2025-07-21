@@ -1,19 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisper-cpp: 1.75 -> 1.76
-Date: Mon, 21 Jul 2025 18:13:19 +0000
-Message-ID: <426773.r3039202243@nixpkgs.nixlore.dev>
-In-Reply-To: <426773@nixpkgs.nixlore.dev>
-References: <426773@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/glance.configFile AND/OR glance.extraConfig
+Date: Mon, 21 Jul 2025 19:24:20 +0000
+Message-ID: <426790.c3098086498@nixpkgs.nixlore.dev>
+In-Reply-To: <426790@nixpkgs.nixlore.dev>
+References: <426790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426773#pullrequestreview-3039202243
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426790#issuecomment-3098086498
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds for me
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+There are too many RFCs, with all different kinds of reasons for ignoring them, or promoting them, for me to be able to evaluate whether RFC 42 should be closing this issue. So, I won't try to, and I'll just say that this seems like it would be a useful thing to have for this module, but I don't have time to implement it at the moment.
