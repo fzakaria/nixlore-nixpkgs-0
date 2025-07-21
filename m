@@ -1,26 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rabbitmq-server
-Date: Mon, 21 Jul 2025 20:30:25 +0000
-Message-ID: <427232.c3098637338@nixpkgs.nixlore.dev>
-In-Reply-To: <427232@nixpkgs.nixlore.dev>
-References: <427232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pike: init at v8.0.2020
+Date: Mon, 21 Jul 2025 20:30:32 +0000
+Message-ID: <427071.rc2220250037@nixpkgs.nixlore.dev>
+In-Reply-To: <427071.patch.3321f37e3252@nixpkgs.nixlore.dev>
+References: <427071@nixpkgs.nixlore.dev> <427071.patch.3321f37e3252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427232#issuecomment-3098637338
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427071#discussion_r2220250037
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it looks like this started failing since the staging merge in b47d4f01d4213715a1f09b999bab96bb6a5b675e.
+> diff --git a/pkgs/by-name/pi/pike/package.nix b/pkgs/by-name/pi/pike/package.nix
+> @@ -0,0 +1,196 @@
+> [...]
+> +    "--with-gl"
+> +  ];
+> +
+> +  makeFlags = [ "INSTALLARGS=--traditional" ];
+> +
+> +  postInstall = ''
+> +    patchShebangs $out/bin
+> +  '';
 
-When I strip the 3-line header, the new rabbitmqctl indeed does not appear to be a valid zipfile:
-
-```
-$ file rabbitmqctl-old-working.zip 
-rabbitmqctl-old-working.zip: Zip archive data, at least v2.0 to extract, compression method=deflate
-$ file rabbitmqctl-new.zip 
-rabbitmqctl-new.zip: Zip archive data, at least v2.0 to extract, compression method=[0x5af5]
-```
-
-(`unzip` cannot unzip the new one, but can unzip the old one)
+This should be done automatically
