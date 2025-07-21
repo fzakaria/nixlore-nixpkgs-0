@@ -1,34 +1,21 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kavita: 0.8.5.11 -> 0.8.7
-Date: Mon, 21 Jul 2025 13:58:24 +0000
-Message-ID: <427104.c3096897984@nixpkgs.nixlore.dev>
-In-Reply-To: <427104@nixpkgs.nixlore.dev>
-References: <427104@nixpkgs.nixlore.dev>
+Subject: Re: Merge haskell-updates into staging-next or master
+Date: Mon, 21 Jul 2025 13:59:20 +0000
+Message-ID: <427145.c3096900968@nixpkgs.nixlore.dev>
+In-Reply-To: <427145@nixpkgs.nixlore.dev>
+References: <427145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427104#issuecomment-3096897984
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427145#issuecomment-3096900968
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think a combination of:
+- merging either merge-base(master/staging-next) or staging-next into haskell-updates, depending on where in the staging cycle we are,
+- and merging haskell-updates *into* staging-next
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+could work.
 
-Command: `nixpkgs-review pr 427104`
-Commit: `b02cf5b31f7eac97b38e5a3d8905643908d592e0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kavita
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kavita
+It would be hard to put into code for the periodic merge, though.
