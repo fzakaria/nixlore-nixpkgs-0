@@ -1,28 +1,15 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailspring: 1.15.1 -> 1.16.0
-Date: Mon, 21 Jul 2025 19:59:40 +0000
-Message-ID: <427233.c3098384234@nixpkgs.nixlore.dev>
-In-Reply-To: <427233@nixpkgs.nixlore.dev>
-References: <427233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] daytona-bin: drop
+Date: Mon, 21 Jul 2025 20:03:35 +0000
+Message-ID: <427192.c3098421753@nixpkgs.nixlore.dev>
+In-Reply-To: <427192@nixpkgs.nixlore.dev>
+References: <427192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427233#issuecomment-3098384234
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427192#issuecomment-3098421753
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427233`
-Commit: `a2fb7b85e83938761415ca419a0d5a83b55cd05a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mailspring
-- unigine-superposition
+This seems to be the only package the maintainer maintains, I'm guessing that means they should also be removed from the maintainer list. Also added them as a reviewer.
