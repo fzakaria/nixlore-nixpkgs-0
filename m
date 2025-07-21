@@ -1,39 +1,20 @@
-From: "Kermina Awad" <kerminaawad@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/plasma6: fix autorotation when IIO module is enabled
-Date: Mon, 21 Jul 2025 18:43:15 +0000
-Message-ID: <427217.patch.b61c9eb6c188@nixpkgs.nixlore.dev>
-In-Reply-To: <427217@nixpkgs.nixlore.dev>
-References: <427217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/iio: add package option
+Date: Mon, 21 Jul 2025 18:43:23 +0000
+Message-ID: <427218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427217/commits/b61c9eb6c188c7da1c85af85ece8d31b511d4d61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427218
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plasma 6 requires the `qtsensors` package to be installed in order
-for autorotation to work correctly. Simply enabling the IIO module
-is not sufficient, although it's also required. Both are required
-for autorotation to work correctly.
+Bot-based backport to `release-25.05`, triggered by a label in #425730.
 
-(cherry picked from commit 864ffcd1e159537d8756ec0434d5be492981a06f)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- nixos/modules/services/desktop-managers/plasma6.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
-index f6be4413fc7d..1835eacbab1f 100644
---- a/nixos/modules/services/desktop-managers/plasma6.nix
-+++ b/nixos/modules/services/desktop-managers/plasma6.nix
-@@ -173,6 +173,10 @@ in
-             krdp
-             xwaylandvideobridge # exposes Wayland windows to X11 screen capture
-           ]
-+          ++ lib.optionals config.hardware.sensor.iio.enable [
-+            # This is required for autorotation in Plasma 6
-+            qtsensors
-+          ]
-           ++ lib.optionals config.services.flatpak.enable [
-             # Since PackageKit Nix support is not there yet,
-             # only install discover if flatpak is enabled.
+GitHub: https://github.com/NixOS/nixpkgs/pull/427218
+base-commit: 4978f362d3ecc18c2b111f46a65467a0e07ef923
