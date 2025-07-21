@@ -1,17 +1,15 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] openrazer: 3.10.1 -> 3.10.3
-Date: Mon, 21 Jul 2025 11:44:45 +0000
-Message-ID: <426784.r3037727196@nixpkgs.nixlore.dev>
-In-Reply-To: <426784@nixpkgs.nixlore.dev>
-References: <426784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayback-x11: init at 0-unstable-2025-07-20
+Date: Mon, 21 Jul 2025 12:21:16 +0000
+Message-ID: <426859.merged.1753100476@nixpkgs.nixlore.dev>
+In-Reply-To: <426859@nixpkgs.nixlore.dev>
+References: <426859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426784#pullrequestreview-3037727196
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426859
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: necrophcodr <necrophcodr@users.noreply.github.com>
+Merged into master as bb65d58d5f5a779df1d018b0e3418969ba530628.
