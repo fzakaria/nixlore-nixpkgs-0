@@ -1,15 +1,49 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.processor: fix darwin build by updating
-Date: Mon, 21 Jul 2025 03:27:57 +0000
-Message-ID: <427038.c3095112998@nixpkgs.nixlore.dev>
-In-Reply-To: <427038@nixpkgs.nixlore.dev>
-References: <427038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monetdb: 11.53.3 -> 11.53.9
+Date: Mon, 21 Jul 2025 03:28:36 +0000
+Message-ID: <426968.c3095113673@nixpkgs.nixlore.dev>
+In-Reply-To: <426968@nixpkgs.nixlore.dev>
+References: <426968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427038#issuecomment-3095112998
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426968#issuecomment-3095113673
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://github.com/NixOS/nixpkgs/pull/427047
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 426968`
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/16407721959
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- monetdb
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- monetdb
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- monetdb
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- monetdb
