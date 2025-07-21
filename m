@@ -1,53 +1,41 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/lib/testing: add separate configuration option for composability
-Date: Mon, 21 Jul 2025 17:30:07 +0000
-Message-ID: <427207.patch.4ab95e56d6e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/stalwart: migrate to new configurations option
+Date: Mon, 21 Jul 2025 17:30:08 +0000
+Message-ID: <427207.patch.3b40a278d132@nixpkgs.nixlore.dev>
 In-Reply-To: <427207@nixpkgs.nixlore.dev>
 References: <427207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427207/commits/4ab95e56d6e4a093cfc0e5a3cf3a99a362224702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427207/commits/3b40a278d1327bda1dc13163dc2edf57bde42b07
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need in NGIpkgs to access configurations.
-
 Can be accessed by:
-    nix-repl> nixosTests.<test>.config.configurations.<node>
+    nix-repl> nixosTests.stalwart-mail.config.configurations.main
 
-Co-authored-by: Luj <julien@malka.sh>
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- nixos/lib/testing/nodes.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ nixos/tests/stalwart/stalwart-mail.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
-index 1f562a5f4f26..44d03c218916 100644
---- a/nixos/lib/testing/nodes.nix
-+++ b/nixos/lib/testing/nodes.nix
-@@ -82,6 +82,14 @@ in
+diff --git a/nixos/tests/stalwart/stalwart-mail.nix b/nixos/tests/stalwart/stalwart-mail.nix
+index f7b733f7f658..3e0d5323dd14 100644
+--- a/nixos/tests/stalwart/stalwart-mail.nix
++++ b/nixos/tests/stalwart/stalwart-mail.nix
+@@ -10,13 +10,10 @@ in
  {
+   name = "stalwart-mail";
  
-   options = {
-+    configurations = mkOption {
-+      # we use types.raw instead of submodules or other because
-+      # we get the path back from it
-+      type = types.lazyAttrsOf types.raw;
-+      description = "Path to a node's test configuration";
-+      default = { };
-+    };
-+
-     sshBackdoor = {
-       enable = mkOption {
-         default = config.enableDebugHook;
-@@ -200,6 +208,8 @@ in
-       }
-     ) config.nodes;
- 
-+    nodes = mapAttrs (_: v: { imports = [ v ]; }) config.configurations;
-+
-     passthru.nodes = config.nodesCompat;
- 
-     extraDriverArgs = mkIf config.sshBackdoor.enable [
++  configurations.main = ./stalwart-mail-config.nix;
+   nodes.main =
+     { pkgs, ... }:
+     {
+-      imports = [
+-        ./stalwart-mail-config.nix
+-      ];
+-
+       environment.systemPackages = [
+         (pkgs.writers.writePython3Bin "test-smtp-submission" { } ''
+           from smtplib import SMTP
