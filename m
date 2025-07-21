@@ -1,27 +1,22 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ropr: init at 0.2.26-unstable-2025-07-20
-Date: Mon, 21 Jul 2025 02:51:22 +0000
-Message-ID: <426551.rc2218096058@nixpkgs.nixlore.dev>
-In-Reply-To: <426551.rc2217850880@nixpkgs.nixlore.dev>
-References: <426551@nixpkgs.nixlore.dev> <426551.rc2217850880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustdress: init at 0.5.2
+Date: Mon, 21 Jul 2025 02:59:53 +0000
+Message-ID: <426511.c3095084365@nixpkgs.nixlore.dev>
+In-Reply-To: <426511@nixpkgs.nixlore.dev>
+References: <426511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426551#discussion_r2218096058
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426511#issuecomment-3095084365
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/ropr/package.nix b/pkgs/by-name/ro/ropr/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-4YEriANTAt1dx9bXhlHFN+kNLde+8BLocuhXdFG24xo=";
-> +
-> +  meta = {
-> +    description = "Multithreaded ROP gadget finder for x86(_64)";
-> +    homepage = "https://github.com/Ben-Lichtman/ropr";
-> +    license = lib.licenses.mit; # dual MIT and asl20
+Welcome!
 
-TIL, thanks for the suggestion.
+Please read the Contributing guides. First of all, you need to add yourself as maintainer.
+
+[Quick Start to Adding a Package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package)
+>Some notes:
+> - Add yourself as the maintainer of the package.
+>   - If this is your first time contributing (welcome!), [add yourself to the maintainers list](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer) in a separate commit.
