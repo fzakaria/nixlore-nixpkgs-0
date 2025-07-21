@@ -1,41 +1,43 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supersonic-wayland: drop darwin as supported platform
-Date: Mon, 21 Jul 2025 16:49:44 +0000
-Message-ID: <427196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supersonic-wayland: drop darwin as supported platform
+Date: Mon, 21 Jul 2025 16:49:45 +0000
+Message-ID: <427196.patch.83e3e2aca326@nixpkgs.nixlore.dev>
+In-Reply-To: <427196@nixpkgs.nixlore.dev>
+References: <427196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427196/commits/83e3e2aca326cc13c2b0aa68320ca8e51ccae718
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wayland support is only possible on Linux. Instead of the assert, which can't be caught by CI properly, do this via the list of supported platforms in `meta.platforms`. This works much better for CI.
-
-Related: #426629
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Wayland support is only possible on Linux. Instead of the assert, which
+can't be caught by CI properly, do this via the list of supported
+platforms in `meta.platforms`. This works much better for CI.
 ---
+ pkgs/by-name/su/supersonic/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427196
-base-commit: 2935230aa7f64b8d4e87d7738ddaa4e0eee171b7
+diff --git a/pkgs/by-name/su/supersonic/package.nix b/pkgs/by-name/su/supersonic/package.nix
+index 9ed08e200f4e..7212e2e7277b 100644
+--- a/pkgs/by-name/su/supersonic/package.nix
++++ b/pkgs/by-name/su/supersonic/package.nix
+@@ -16,8 +16,6 @@
+   waylandSupport ? false,
+ }:
+ 
+-assert waylandSupport -> stdenv.hostPlatform.isLinux;
+-
+ buildGoModule rec {
+   pname = "supersonic" + lib.optionalString waylandSupport "-wayland";
+   version = "0.17.0";
+@@ -97,7 +95,7 @@ buildGoModule rec {
+     mainProgram = "supersonic" + lib.optionalString waylandSupport "-wayland";
+     description = "Lightweight cross-platform desktop client for Subsonic music servers";
+     homepage = "https://github.com/dweymouth/supersonic";
+-    platforms = platforms.linux ++ platforms.darwin;
++    platforms = platforms.linux ++ lib.optionals (!waylandSupport) platforms.darwin;
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [
+       zane
