@@ -1,30 +1,30 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] autoconf213: drop
-Date: Mon, 21 Jul 2025 15:56:06 +0000
-Message-ID: <427182.patch.ada36c8217f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] autoconf264: drop
+Date: Mon, 21 Jul 2025 15:56:07 +0000
+Message-ID: <427182.patch.62136fcdebc0@nixpkgs.nixlore.dev>
 In-Reply-To: <427182@nixpkgs.nixlore.dev>
 References: <427182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427182/commits/ada36c8217f0ebca9ef2a7ddac11756a9acee20f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427182/commits/62136fcdebc0c7f35524a703d3d1542007218832
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/autoconf/2.13.nix | 50 -------------------
+ pkgs/development/tools/misc/autoconf/2.64.nix | 63 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
  pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 1 insertion(+), 51 deletions(-)
- delete mode 100644 pkgs/development/tools/misc/autoconf/2.13.nix
+ 3 files changed, 1 insertion(+), 64 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/autoconf/2.64.nix
 
-diff --git a/pkgs/development/tools/misc/autoconf/2.13.nix b/pkgs/development/tools/misc/autoconf/2.13.nix
+diff --git a/pkgs/development/tools/misc/autoconf/2.64.nix b/pkgs/development/tools/misc/autoconf/2.64.nix
 deleted file mode 100644
-index e829c1cd9684..000000000000
---- a/pkgs/development/tools/misc/autoconf/2.13.nix
+index e0c0f6810c67..000000000000
+--- a/pkgs/development/tools/misc/autoconf/2.64.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
+@@ -1,63 +0,0 @@
 -{
 -  lib,
 -  stdenv,
@@ -35,31 +35,43 @@ index e829c1cd9684..000000000000
 -
 -stdenv.mkDerivation rec {
 -  pname = "autoconf";
--  version = "2.13";
+-  version = "2.64";
 -
 -  src = fetchurl {
--    url = "mirror://gnu/autoconf/autoconf-${version}.tar.gz";
--    sha256 = "07krzl4czczdsgzrrw9fiqx35xcf32naf751khg821g5pqv12qgh";
+-    url = "mirror://gnu/autoconf/autoconf-${version}.tar.xz";
+-    sha256 = "0j3jdjpf5ly39dlp0bg70h72nzqr059k0x8iqxvaxf106chpgn9j";
 -  };
 -
+-  strictDeps = true;
 -  nativeBuildInputs = [
 -    m4
 -    perl
 -  ];
--  strictDeps = true;
+-  buildInputs = [ m4 ];
 -
--  doCheck = true;
+-  # Work around a known issue in Cygwin.  See
+-  # http://thread.gmane.org/gmane.comp.sysutils.autoconf.bugs/6822 for
+-  # details.
+-  # There are many test failures on `i386-pc-solaris2.11'.
+-  #doCheck = ((!stdenv.hostPlatform.isCygwin) && (!stdenv.hostPlatform.isSunOS));
+-  doCheck = false;
 -
 -  # Don't fixup "#! /bin/sh" in Autoconf, otherwise it will use the
 -  # "fixed" path in generated files!
 -  dontPatchShebangs = true;
 -
--  postInstall = ''ln -s autoconf "$out"/bin/autoconf-2.13'';
+-  enableParallelBuilding = true;
+-
+-  # Make the Autotest test suite run in parallel.
+-  preCheck = ''
+-    export TESTSUITEFLAGS="-j$NIX_BUILD_CORES"
+-  '';
+-
+-  doInstallCheck = false; # fails
 -
 -  meta = {
 -    homepage = "https://www.gnu.org/software/autoconf/";
 -    description = "Part of the GNU Build System";
--    branch = "2.13";
 -
 -    longDescription = ''
 -      GNU Autoconf is an extensible package of M4 macros that produce
@@ -72,30 +84,31 @@ index e829c1cd9684..000000000000
 -    '';
 -
 -    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.unix;
+-
+-    platforms = lib.platforms.all;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 88d47f36e789..9a2abad3488c 100644
+index 9a2abad3488c..fb1b05445fdd 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -315,6 +315,7 @@ mapAliases {
-   ats = throw "'ats' has been removed as it is unmaintained for 10 years and broken"; # Added 2025-05-17
+@@ -316,6 +316,7 @@ mapAliases {
    audaciousQt5 = throw "'audaciousQt5' has been removed, since audacious is built with Qt 6 now"; # Added 2024-07-06
    auditBlasHook = throw "'auditBlasHook' has been removed since it never worked"; # Added 2024-04-02
-+  autoconf213 = throw "'autoconf213' has been removed in favor of 'autoconf'"; # Added 2025-07-21
+   autoconf213 = throw "'autoconf213' has been removed in favor of 'autoconf'"; # Added 2025-07-21
++  autoconf264 = throw "'autoconf264' has been removed in favor of 'autoconf'"; # Added 2025-07-21
    automake111x = throw "'automake111x' has been removed in favor of 'automake'"; # Added 2025-07-21
    autoReconfHook = throw "You meant 'autoreconfHook', with a lowercase 'r'."; # preserve
    autoreconfHook264 = throw "'autoreconfHook264' has been removed in favor of 'autoreconfHook'"; # Added 2025-07-21
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b645412d676..56c7ac90f61a 100644
+index 56c7ac90f61a..f20f40794226 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -6861,7 +6861,6 @@ with pkgs;
    electron-chromedriver = electron-chromedriver_35;
  
    autoconf = callPackage ../development/tools/misc/autoconf { };
--  autoconf213 = callPackage ../development/tools/misc/autoconf/2.13.nix { };
-   autoconf264 = callPackage ../development/tools/misc/autoconf/2.64.nix { };
+-  autoconf264 = callPackage ../development/tools/misc/autoconf/2.64.nix { };
    autoconf269 = callPackage ../development/tools/misc/autoconf/2.69.nix { };
    autoconf271 = callPackage ../development/tools/misc/autoconf/2.71.nix { };
+ 
