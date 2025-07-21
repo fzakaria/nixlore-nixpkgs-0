@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monetdb: 11.53.3 -> 11.53.9
-Date: Mon, 21 Jul 2025 03:28:53 +0000
-Message-ID: <426968.merged.1753068533@nixpkgs.nixlore.dev>
-In-Reply-To: <426968@nixpkgs.nixlore.dev>
-References: <426968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.processor: fix darwin build by updating
+Date: Mon, 21 Jul 2025 03:29:23 +0000
+Message-ID: <427038.c3095114460@nixpkgs.nixlore.dev>
+In-Reply-To: <427038@nixpkgs.nixlore.dev>
+References: <427038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426968
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427038#issuecomment-3095114460
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e907370304feb2ac54d246d4eba3a54e6eb28fed.
+Does `ocamlPackages.processor` build on x86_64-darwin on your side?
