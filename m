@@ -1,15 +1,20 @@
-From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add meta attribute set to cups-browsed and libppd
-Date: Mon, 21 Jul 2025 08:58:12 +0000
-Message-ID: <426720.c3095793953@nixpkgs.nixlore.dev>
-In-Reply-To: <426720@nixpkgs.nixlore.dev>
-References: <426720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] formats.kdl: init (usage ergonomics)
+Date: Mon, 21 Jul 2025 09:01:40 +0000
+Message-ID: <426828.r3037139097@nixpkgs.nixlore.dev>
+In-Reply-To: <426828@nixpkgs.nixlore.dev>
+References: <426828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426720#issuecomment-3095793953
-X-GitHub-Login: Andrew15-5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#pullrequestreview-3037139097
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it, thanks. Though I'm not gonna do that PR, just letting you know.
+Approved.
+
+for what it's worked, this has worked for me just as well for the purpose of configuring niri, at least.
+i don't have strong opinions on `formats` vs `writers` (@nezia1?), but i feel inclined to have this supersede #412029.
+
+Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
