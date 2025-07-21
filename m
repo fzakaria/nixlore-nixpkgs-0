@@ -1,74 +1,41 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pack: 0.37.0 -> 0.38.2
-Date: Mon, 21 Jul 2025 16:45:33 +0000
-Message-ID: <427193.patch.3870c96afa37@nixpkgs.nixlore.dev>
-In-Reply-To: <427193@nixpkgs.nixlore.dev>
-References: <427193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcscliteWithPolkit: mark as broken on darwin
+Date: Mon, 21 Jul 2025 16:45:34 +0000
+Message-ID: <427194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427193/commits/3870c96afa37077ae9c50e8c49cce56e3c3e91bf
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427194
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pack/package.nix | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+This enable polkit, which requires dbus, which is not enabled for darwin. This fails eval with the triggered assert and can't be caught without hacks in CI. `meta.broken` can be caught nicely, so using that instead.
 
-diff --git a/pkgs/by-name/pa/pack/package.nix b/pkgs/by-name/pa/pack/package.nix
-index 8aba6bdefce1..1ac1d813cbf5 100644
---- a/pkgs/by-name/pa/pack/package.nix
-+++ b/pkgs/by-name/pa/pack/package.nix
-@@ -3,36 +3,43 @@
-   buildGoModule,
-   fetchFromGitHub,
-   nix-update-script,
--  testers,
--  pack,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "pack";
--  version = "0.37.0";
-+  version = "0.38.2";
- 
-   src = fetchFromGitHub {
-     owner = "buildpacks";
-     repo = "pack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QCN0UvWa5u9XX5LvY3yD8Xz2s1XzZUg/WXnAfWwZnY0=";
-+    hash = "sha256-JDvNG0HMwr/bbWbuSLwuC5y+ZePECW4u+dzMBcKrcNk=";
-   };
- 
--  vendorHash = "sha256-W8FTk2eJYaTE9gCRwrT+mDhda/ZZeCytqQ9vvVZZHSQ=";
-+  subPackages = [ "." ];
- 
--  subPackages = [ "cmd/pack" ];
-+  vendorHash = "sha256-PvGoHJP+MsfidKz72qFx638x+uirhgckIKCBdTUrqB8=";
- 
-   ldflags = [
-     "-s"
-     "-w"
--    "-X github.com/buildpacks/pack.Version=${finalAttrs.version}"
-+    "-X github.com/buildpacks/pack/pkg/client.Version=${finalAttrs.version}"
-   ];
- 
-   passthru = {
-     updateScript = nix-update-script { };
--    tests.version = testers.testVersion { package = pack; };
-   };
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+  versionCheckProgramArg = "--version";
-+  versionCheckKeepEnvironment = [ "HOME" ];
-+
-   meta = {
-     description = "CLI for building apps using Cloud Native Buildpacks";
-     homepage = "https://github.com/buildpacks/pack/";
+Related: #426629
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427194
+base-commit: 2935230aa7f64b8d4e87d7738ddaa4e0eee171b7
