@@ -1,239 +1,66 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pike: init at v8.0.2020
-Date: Mon, 21 Jul 2025 06:53:31 +0000
-Message-ID: <427071.patch.3321f37e3252@nixpkgs.nixlore.dev>
-In-Reply-To: <427071@nixpkgs.nixlore.dev>
-References: <427071@nixpkgs.nixlore.dev>
+Subject: Release builds of Rust packages on x86_64-darwin exhibit incorrect behavior
+Date: Mon, 21 Jul 2025 06:58:22 +0000
+Message-ID: <427072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427071/commits/3321f37e32521475e2adf27eae2f2895d4e6bc17
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427072
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pike/package.nix | 214 +++++++++++++++++++++++++++++++
- 1 file changed, 214 insertions(+)
- create mode 100644 pkgs/by-name/pi/pike/package.nix
+### Quick Links
 
-diff --git a/pkgs/by-name/pi/pike/package.nix b/pkgs/by-name/pi/pike/package.nix
-new file mode 100644
-index 000000000000..421d5f95a840
---- /dev/null
-+++ b/pkgs/by-name/pi/pike/package.nix
-@@ -0,0 +1,214 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchurl,
-+  pkg-config,
-+  autoconf,
-+  automake,
-+  libtool,
-+  bison,
-+  flex,
-+  gmp,
-+  pcre,
-+  nettle,
-+  libjpeg,
-+  libpng,
-+  libtiff,
-+  freetype,
-+  sqlite,
-+  libmysqlclient,
-+  postgresql,
-+  openssl,
-+  zlib,
-+  bzip2,
-+  gdbm,
-+  libffi,
-+  expat,
-+  libxml2,
-+  libxslt,
-+  gtk3,
-+  pango,
-+  cairo,
-+  glib,
-+  SDL2,
-+  libGL,
-+  dpkg,
-+  autoPatchelfHook,
-+  ncurses,
-+  libnsl,
-+  libxcrypt-legacy,
-+  nix-update-script,
-+  makeBinaryWrapper,
-+}:
-+
-+let
-+  # Pre-built Pike binary from Debian for bootstrapping
-+  pike-bootstrap = stdenv.mkDerivation (finalAttrs: {
-+    pname = "pike-bootstrap";
-+    version = "8.0.1956";
-+
-+    src = fetchurl {
-+      # Using Debian's pike8.0-core package
-+      url = "http://deb.debian.org/debian/pool/main/p/pike8.0/pike8.0-core_${finalAttrs.version}-1_amd64.deb";
-+      hash = "sha256-kDaP7GZOW9Wlzg9dSxi+Q8IYduIZneWSsFqRfNh1NFQ=";
-+    };
-+
-+    nativeBuildInputs = [
-+      autoPatchelfHook
-+      dpkg
-+      makeBinaryWrapper
-+    ];
-+
-+    buildInputs = [
-+      gmp
-+      zlib
-+      ncurses
-+      libxcrypt-legacy # for libcrypt.so.1
-+      nettle # for libnettle and libhogweed
-+      libnsl # for libnsl.so
-+    ];
-+
-+    # Ignore missing dependencies since this is just for bootstrapping
-+    autoPatchelfIgnoreMissingDeps = [
-+      "libcrypt.so.1"
-+      "libnsl.so.2"
-+    ];
-+
-+    dontBuild = true;
-+    dontConfigure = true;
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out
-+      cp -r usr/* $out/
-+
-+      # The binary should be in bin/pike8.0
-+      if [ -f $out/bin/pike8.0 ]; then
-+        ln -s pike8.0 $out/bin/pike
-+      fi
-+
-+      # Fix broken symlinks to Debian license files
-+      rm -f $out/lib/pike8.0/modules/Tools.pmod/Legal.pmod/License.pmod/*.txt || true
-+
-+      # Create wrapper to set proper paths
-+      wrapProgram $out/bin/pike8.0 \
-+        --set PIKE_MODULE_PATH "$out/lib/pike8.0/modules" \
-+        --add-flags "-m$out/lib/pike8.0/master.pike"
-+      runHook postInstall
-+    '';
-+    meta = {
-+      description = "Pike programming language bootstrap";
-+      longDescription = ''
-+        Pike is a dynamic programming language with a syntax similar to Java and C.
-+        It is simple to learn, does not require long compilation passes and has
-+        powerful built-in data types allowing simple and really fast data manipulation.
-+      '';
-+      homepage = "https://pike.lysator.liu.se/";
-+      license = with lib.licenses; [
-+        gpl2Only
-+        # or
-+        lgpl2Plus
-+        # or
-+        mpl20
-+      ];
-+      maintainers = with lib.maintainers; [ siraben ];
-+      platforms = with lib.platforms; unix ++ windows;
-+      mainProgram = "pike";
-+    };
-+  });
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "pike";
-+  version = "v8.0.2020";
-+
-+  src = fetchFromGitHub {
-+    owner = "pikelang";
-+    repo = "Pike";
-+    rev = finalAttrs.version;
-+    hash = "sha256-VHfMfICtvCHdFTIjiYw9tR5g9KycR7jqdg3wT+T37mA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    bison
-+    flex
-+    autoconf
-+    automake
-+    libtool
-+    pike-bootstrap # built above
-+  ];
-+
-+  buildInputs = [
-+    gmp
-+    pcre
-+    nettle
-+    libjpeg
-+    libpng
-+    libtiff
-+    freetype
-+    sqlite
-+    libmysqlclient
-+    postgresql
-+    openssl
-+    zlib
-+    bzip2
-+    gdbm
-+    libffi
-+    expat
-+    libxml2
-+    libxslt
-+    gtk3
-+    pango
-+    cairo
-+    glib
-+    SDL2
-+    libGL
-+  ];
-+
-+  # Pike uses a custom build system
-+  preConfigure = ''
-+    patchShebangs .
-+    cd src
-+    ./run_autoconfig
-+  '';
-+
-+  env = {
-+    RUNPIKE = "${pike-bootstrap}/bin/pike";
-+    PIKE = "${pike-bootstrap}/bin/pike";
-+  };
-+
-+  configureFlags = [
-+    "--with-gmp"
-+    "--with-nettle"
-+    "--with-mysql=${libmysqlclient}"
-+    "--with-postgres"
-+    "--with-gtk"
-+    "--with-sdl"
-+    "--with-gl"
-+  ];
-+
-+  makeFlags = [ "INSTALLARGS=--traditional" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Pike programming language";
-+    longDescription = ''
-+      Pike is a dynamic programming language with a syntax similar to Java and C.
-+      It is simple to learn, does not require long compilation passes and has
-+      powerful built-in data types allowing simple and really fast data manipulation.
-+    '';
-+    homepage = "https://pike.lysator.liu.se/";
-+    license = with lib.licenses; [
-+      gpl2Only
-+      # or
-+      lgpl2Plus
-+      # or
-+      mpl20
-+    ];
-+    maintainers = with lib.maintainers; [ siraben ];
-+    platforms = with lib.platforms; unix ++ windows;
-+    mainProgram = "pike";
-+  };
-+})
+> [!NOTE]
+> Please edit this issue to keep it up-to-date!
+
+Upstream issues:
+
+- https://github.com/rust-lang/rust/issues/140686
+  - [Summary and repro](https://github.com/rust-lang/rust/issues/140686#issuecomment-2869525604)
+  - [Regarding Apple response](https://github.com/rust-lang/rust/issues/140686#issuecomment-2878017401)
+  - [Regarding affected setups](https://github.com/rust-lang/rust/issues/140686#issuecomment-2900521315)
+- https://github.com/rust-lang/rust/issues/144163
+
+Manifestations in Nix-related packages:
+
+- https://github.com/nix-community/hydra-check/issues/79
+- https://github.com/zhaofengli/attic/issues/264
+
+Relevant links:
+
+- https://github.com/llvm/llvm-project/pull/146068
+  - LLVM 20 Backport: https://github.com/llvm/llvm-project/pull/146191
+
+---
+
+Opening a nixpkgs issue to track this in a more centralized manner. It affects both the Rust toolchain shipped by nixpkgs ~~as well as nightly toolchains repackaged via rust-overlay and fenix (more below)~~.[^2]
+
+One common manifestation of this issue causes HTTP requests using the `hyper` crate to fail:
+```
+Error: error sending request for url (https://hydra.nixos.org/job/nixpkgs/trunk/hydra-check.x86_64-darwin)
+
+Caused by:
+    0: client error (SendRequest)
+    1: invalid HTTP version parsed
+```
+<small>(for HTTPS requests)</small>
+```
+HTTP 400 Bad Request: 400 Bad Request
+```
+<small>(for HTTP requests)</small>
+
+---
+
+Overlays such as [rust-overlay](https://github.com/oxalica/rust-overlay) and [fenix](https://github.com/nix-community/fenix) repackage binary toolchains from `static.rust-lang.org`. The repackaged toolchains behave almost exactly like their upstream counterparts distributed via `rustup`, with the exception that the C toolchain and linker from nixpkgs are used.
+
+The nixpkgs toolchain uses `ld64` (aka `ld-classic`) instead of the default `ld` (aka `ld-prime`) available in newer Xcode toolchains. The newer `ld` implementation is closed-source and cannot be included in nixpkgs.
+
+The root of the problem is a linker bug in `ld-classic` and older versions of `ld-prime` [^1]. As a quick hack, I have tested that the issue does not appear when using the `rustc` (1.88.0) from nixpkgs (c87b95e25065c028d31a94f06a62927d18763fdf) with `ld` from Xcode beta (17A5241o). [An LLVM patch](https://github.com/llvm/llvm-project/pull/146068) to avoid triggering the bug has been merged upstream.
+
+[^1]: https://github.com/rust-lang/rust/issues/140686#issuecomment-2900521315
+[^2]: Strikethrough: After more careful testing, this turned out to not be true (stable toolchains are affected but not nightlies). My previous testing was confounded by unrelated changes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/427072
