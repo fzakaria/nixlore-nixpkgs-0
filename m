@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.play: 0-unstable-2025-07-09 -> 0-unstable-2025-07-23
-Date: Mon, 21 Jul 2025 09:27:43 +0000
-Message-ID: <427101.patch.636467f8b54c@nixpkgs.nixlore.dev>
-In-Reply-To: <427101@nixpkgs.nixlore.dev>
-References: <427101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: include the `tokenizer` extension
+Date: Mon, 21 Jul 2025 09:34:07 +0000
+Message-ID: <427092.c3095918364@nixpkgs.nixlore.dev>
+In-Reply-To: <427092@nixpkgs.nixlore.dev>
+References: <427092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427101/commits/636467f8b54c9c9430109f27480e316b539f124f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427092#issuecomment-3095918364
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/play.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/play.nix b/pkgs/applications/emulators/libretro/cores/play.nix
-index 199fb453b1ca..cfac4250e3f1 100644
---- a/pkgs/applications/emulators/libretro/cores/play.nix
-+++ b/pkgs/applications/emulators/libretro/cores/play.nix
-@@ -14,13 +14,13 @@
- }:
- mkLibretroCore {
-   core = "play";
--  version = "0-unstable-2025-07-09";
-+  version = "0-unstable-2025-07-23";
- 
-   src = fetchFromGitHub {
-     owner = "jpd002";
-     repo = "Play-";
--    rev = "ae9afb4e45e8de35382fb98c55d13dec9fcf8ed8";
--    hash = "sha256-HWKhgGChPGhRmrXXbjEvBt0coGpQ1JAPUTd8Ze4yKww=";
-+    rev = "78c184bca1063d5482cbfad924af72dd23ebbff1";
-+    hash = "sha256-0n6PQqepc7xKVMf8slN9aOodzBbt7J2c68z7200q07M=";
-     fetchSubmodules = true;
-   };
- 
+On the OP, you wrote:
+
+> Trying to run phpactor currently on unstable channel for more than a simple --version check results in the following error
+
+Therefore, I am asking you to implement `versionCheckHook` now that the issue has been so that we can detect the error in the future.
+
+Why would we need to run `index:build` when a simple `--version` highlight the issue ?!
