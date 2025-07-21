@@ -1,31 +1,26 @@
-From: "Thibaut Smith" <thibaut.smith@mailbox.org>
+From: "jordan-bravo" <jordan-bravo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] havoc: add maintainer videl
-Date: Mon, 21 Jul 2025 15:12:55 +0000
-Message-ID: <427174.patch.160a2973bad8@nixpkgs.nixlore.dev>
-In-Reply-To: <427174@nixpkgs.nixlore.dev>
-References: <427174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add maintainer jordan-bravo
+Date: Mon, 21 Jul 2025 15:13:56 +0000
+Message-ID: <427175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427174/commits/160a2973bad820d2e87f1e2c27cde3561ed13cd4
-X-GitHub-Login: Videl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427175
+X-GitHub-Login: jordan-bravo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/havoc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/ha/havoc/package.nix b/pkgs/by-name/ha/havoc/package.nix
-index 9abe79999b43..67c6b9d187de 100644
---- a/pkgs/by-name/ha/havoc/package.nix
-+++ b/pkgs/by-name/ha/havoc/package.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-       publicDomain
-     ];
-     mainProgram = "havoc";
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [ videl ];
-     inherit (wayland.meta) platforms;
-     broken = stdenv.hostPlatform.isDarwin; # fatal error: 'sys/epoll.h' file not found
-   };
+This PR is to add myself as a maintainer for the package `rustdress` which I am adding in [pull request 426511](https://github.com/NixOS/nixpkgs/pull/426511).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427175
+base-commit: bb9cbcc682a1ac3fa925f4ae6edb36c4f9e51c56
