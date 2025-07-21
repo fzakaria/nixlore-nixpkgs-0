@@ -1,38 +1,74 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "pokedart9001" <pokedart9001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] firefox-esr-128-unwrapped: 128.12.0esr -> 128.13.0esr
-Date: Mon, 21 Jul 2025 23:05:34 +0000
-Message-ID: <427265.patch.68cdc5f8286a@nixpkgs.nixlore.dev>
-In-Reply-To: <427265@nixpkgs.nixlore.dev>
-References: <427265@nixpkgs.nixlore.dev>
+Subject: Build failure: renpy
+Date: Mon, 21 Jul 2025 23:06:23 +0000
+Message-ID: <427266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427265/commits/68cdc5f8286ac45e811a575cbd888ba43d6b5ef8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427266
+X-GitHub-Login: pokedart9001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/128.13.0/releasenotes/
-(cherry picked from commit a21716492cfb35c8cbd890d47ca419d1a7f10192)
----
- .../networking/browsers/firefox/packages/firefox-esr-128.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-index 7fc014e12d82..96719a7734ed 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-@@ -9,11 +9,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "128.12.0esr";
-+  version = "128.13.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "442d0b2b6ce02adcd878975f01e86548ca8fe93840185d77a1acb41ec99440c7abfdc8757e6f30d60593dcf2c7f50563b6ea6ccd4d239beea01305615b73c359";
-+    sha512 = "9e6f3af535e0904219bcac947d458789cc43cbfaf476ac287328323662391eaaadeff57b244599acf3626a2fadc0bc41b70d07e33ca6af4412006ad01ceff034";
-   };
- 
-   meta = {
+- Unstable (25.11)
+
+### Steps to reproduce
+
+```
+nix-shell -p renpy
+```
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+error: future-1.0.0 not supported for interpreter python3.13
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.6-zen1, NixOS, 25.11 (Xantusia), 25.11.20250719.c87b95e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/182c2qj20sfspzxcshd6p051qdx3mx5j-source`
+
+### Notify maintainers
+@fabaff
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/427266
