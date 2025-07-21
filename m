@@ -1,27 +1,27 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprsplit: 0.49.0 -> 0.50.1
-Date: Mon, 21 Jul 2025 20:26:22 +0000
-Message-ID: <427238.c3098613352@nixpkgs.nixlore.dev>
-In-Reply-To: <427238@nixpkgs.nixlore.dev>
-References: <427238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pike: init at v8.0.2020
+Date: Mon, 21 Jul 2025 20:27:04 +0000
+Message-ID: <427071.rc2220241282@nixpkgs.nixlore.dev>
+In-Reply-To: <427071.patch.3321f37e3252@nixpkgs.nixlore.dev>
+References: <427071@nixpkgs.nixlore.dev> <427071.patch.3321f37e3252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427238#issuecomment-3098613352
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427071#discussion_r2220241282
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pi/pike/package.nix b/pkgs/by-name/pi/pike/package.nix
+> @@ -0,0 +1,196 @@
+> [...]
+> +      #!/bin/sh
+> +      export PIKE_MODULE_PATH="$out/lib/pike8.0/modules"
+> +      exec "$out/bin/.pike8.0-wrapped" -m"$out/lib/pike8.0/master.pike" "\$@"
+> +      EOF
+> +      chmod +x $out/bin/pike8.0
+> +    '';
+> +  };
+> +in
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427238`
-Commit: `281fbc0224f4c8cdabfb475c70694e531845f154`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hyprlandPlugins.hyprsplit
+Even though it is just used for bootstraping, you should still put a meta block for licensing, maintainers, platforms, mainProgram, and description.
