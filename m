@@ -1,39 +1,38 @@
-From: "Jon Hermansen" <jon@jh86.org>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vmware-workstation: 17.6.3 -> 17.6.4
-Date: Mon, 21 Jul 2025 20:40:27 +0000
-Message-ID: <427242.patch.dafc39e986e9@nixpkgs.nixlore.dev>
-In-Reply-To: <427242@nixpkgs.nixlore.dev>
-References: <427242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pike: init at v8.0.2020
+Date: Mon, 21 Jul 2025 20:41:25 +0000
+Message-ID: <427071.rc2220276475@nixpkgs.nixlore.dev>
+In-Reply-To: <427071.patch.3321f37e3252@nixpkgs.nixlore.dev>
+References: <427071@nixpkgs.nixlore.dev> <427071.patch.3321f37e3252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427242/commits/dafc39e986e9bcf03ac72bf97dc3aeb3790c08c6
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427071#discussion_r2220276475
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vm/vmware-workstation/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pi/pike/package.nix b/pkgs/by-name/pi/pike/package.nix
+> @@ -0,0 +1,196 @@
+> [...]
+> +    description = "Pike programming language";
+> +    longDescription = ''
+> +      Pike is a dynamic programming language with a syntax similar to Java and C.
+> +      It is simple to learn, does not require long compilation passes and has
+> +      powerful built-in data types allowing simple and really fast data manipulation.
+> +    '';
+> +    homepage = "https://pike.lysator.liu.se/";
+> +    license = with licenses; [ gpl2Only ];
 
-diff --git a/pkgs/by-name/vm/vmware-workstation/package.nix b/pkgs/by-name/vm/vmware-workstation/package.nix
-index 71ee44c92531..7150351ba562 100644
---- a/pkgs/by-name/vm/vmware-workstation/package.nix
-+++ b/pkgs/by-name/vm/vmware-workstation/package.nix
-@@ -35,13 +35,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vmware-workstation";
--  version = "17.6.3";
--  build = "24583834";
-+  version = "17.6.4";
-+  build = "24832109";
- 
-   src = requireFile {
-     name = "VMware-Workstation-Full-${finalAttrs.version}-${finalAttrs.build}.x86_64.bundle";
-     url = "https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&freeDownloads=true";
--    hash = "sha256-eVdZF3KN7UxtC4n0q2qBvpp3PADuto0dEqwNsSVHjuA=";
-+    hash = "sha256-ZPv7rqzEiGVGgRQ2Kiu6rekRDMnoe8O9k4OWun8Zqb0=";
-   };
- 
-   vmware-unpack-env = buildFHSEnv {
+It is licensed under several different licenses:
+https://github.com/pikelang/Pike/blob/fe302e7648cdfe069e45cb1a9b79a654ea257def/COPYING#L1-L3
+
+```suggestion
+    license = with licenses; [ 
+      gpl2Only
+      #or
+      lgpl2Plus
+      # or
+      mpl20
+    ];
+```
