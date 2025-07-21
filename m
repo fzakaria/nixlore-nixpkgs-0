@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyvista: 0.45.2 -> 0.45.3
-Date: Mon, 21 Jul 2025 01:34:43 +0000
-Message-ID: <426822.merged.1753061683@nixpkgs.nixlore.dev>
-In-Reply-To: <426822@nixpkgs.nixlore.dev>
-References: <426822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upscaler: 1.5.2 -> 1.6.0
+Date: Mon, 21 Jul 2025 01:41:44 +0000
+Message-ID: <426580.merged.1753062104@nixpkgs.nixlore.dev>
+In-Reply-To: <426580@nixpkgs.nixlore.dev>
+References: <426580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426822
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426580
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f6b3f95ddccb4353262a20a475f8579efa5481b.
+Merged into master as 517b7c5fbe721486f570ebbcb3be85b4179ffe13.
