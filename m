@@ -1,55 +1,54 @@
-From: "DoctorDalek1963" <DoctorDalek1963@users.noreply.github.com>
+From: "DoctorDalek1963" <dyson.dyson@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprsunset: 0.2.0 -> 0.3.0
-Date: Mon, 21 Jul 2025 19:00:47 +0000
-Message-ID: <427221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprsunset: 0.2.0 -> 0.3.0
+Date: Mon, 21 Jul 2025 19:00:48 +0000
+Message-ID: <427221.patch.3da8585e047f@nixpkgs.nixlore.dev>
+In-Reply-To: <427221@nixpkgs.nixlore.dev>
+References: <427221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427221/commits/3da8585e047fd5edacfc499e753457c5081f5440
 X-GitHub-Login: DoctorDalek1963
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump [hyprsunset](https://github.com/hyprwm/hyprsunset) from 0.2.0 to 0.3.0 and add dependency on hyprlang.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/hy/hyprsunset/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427221
-base-commit: 0382d0a27b151dbef0ef5c2f83d4cb277180fed8
+diff --git a/pkgs/by-name/hy/hyprsunset/package.nix b/pkgs/by-name/hy/hyprsunset/package.nix
+index d106ba418ab1..cff4d6a37a3e 100644
+--- a/pkgs/by-name/hy/hyprsunset/package.nix
++++ b/pkgs/by-name/hy/hyprsunset/package.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   pkg-config,
+   hyprland-protocols,
++  hyprlang,
+   hyprutils,
+   hyprwayland-scanner,
+   wayland,
+@@ -14,13 +15,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hyprsunset";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = "hyprsunset";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EIJka3UtSEtmkDBjYiGeR/hO6s6R4x3K+rbUlc9KPBE=";
++    hash = "sha256-Cp5kHNfWFFyJpA5eRxZh/7fJcHU1uM2tBehQyeyKEUA=";
+   };
+ 
+   postPatch = ''
+@@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     hyprland-protocols
++    hyprlang
+     hyprutils
+     wayland
+     wayland-protocols
