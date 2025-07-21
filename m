@@ -1,26 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haunt: adopt unmaintained package
-Date: Mon, 21 Jul 2025 08:51:20 +0000
-Message-ID: <426709.rc2218557677@nixpkgs.nixlore.dev>
-In-Reply-To: <426709.rc2218070369@nixpkgs.nixlore.dev>
-References: <426709@nixpkgs.nixlore.dev> <426709.rc2218070369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add meta attribute set to cups-browsed and libppd
+Date: Mon, 21 Jul 2025 08:51:31 +0000
+Message-ID: <426720.c3095775243@nixpkgs.nixlore.dev>
+In-Reply-To: <426720@nixpkgs.nixlore.dev>
+References: <426720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426709#discussion_r2218557677
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426720#issuecomment-3095775243
+X-GitHub-Login: Andrew15-5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/haunt/package.nix b/pkgs/by-name/ha/haunt/package.nix
-> @@ -32,8 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
->      guile-reader
->    ];
->  
-> -  # Test suite is non-deterministic in later versions
-> -  doCheck = false;
-> +  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+> feel free to add me as meta.maintainers I suppose
 
-This isn't necessarily required due to that workaround, but I believe it's still recommended to follow this pattern. After all, the TODO specifically says to "remove when no package has `doCheck = true`", implying `doCheck = true` is not ideal behavior at the very least, and this workaround (hopefully) won't be around forever
+This needs to be done in a separate commit, maybe (now definitely) even if this PR only touches `meta` attribute set.
 
-The [cross packaging cookbook](https://nixos.org/manual/nixpkgs/stable/#cross-testsuite-runs-host-code) also specifically mentions to use this pattern when checks run native code - though `doCheck = true` is still used in the manual elsewhere, so I dunno
+https://github.com/NixOS/nixpkgs/blob/c2f37696c4e7520bbb95bd9a30e3a58ccab85526/pkgs/README.md?plain=1#L145
