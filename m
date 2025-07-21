@@ -1,61 +1,65 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "Andrew Benbow" <andrew.benbow@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/drupal: add config for private files directory
-Date: Mon, 21 Jul 2025 21:49:11 +0000
-Message-ID: <427260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/drupal: add config for private files directory
+Date: Mon, 21 Jul 2025 21:49:12 +0000
+Message-ID: <427260.patch.711f3730a975@nixpkgs.nixlore.dev>
+In-Reply-To: <427260@nixpkgs.nixlore.dev>
+References: <427260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427260/commits/711f3730a9758ff0c06382dd39cc38f30eb203b9
 X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a new config option for the private files directory. This creates a line of PHP code in the settings.php file, like the following:
-``` php
-$settings['file_private_path'] = '/path/to/private';
-```
-The default value is located in the state directory at `/var/lib/drupal/<hostname>/private` and is writable by Drupal, but not served via the web.
-
-This will fix the issue: https://github.com/NixOS/nixpkgs/issues/426519
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/web-apps/drupal.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427260
-base-commit: 35ecc48f7ea7260459f0395f0be53f37dfc19586
+diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
+index 38e511cae3a9..8e4751322b24 100644
+--- a/nixos/modules/services/web-apps/drupal.nix
++++ b/nixos/modules/services/web-apps/drupal.nix
+@@ -80,6 +80,13 @@ let
+           '';
+         };
+ 
++        privateFilesDir = mkOption {
++          type = types.path;
++          default = "/var/lib/drupal/${name}/private";
++          defaultText = "/var/lib/drupal/<name>/private";
++          description = "The location of the Drupal private files directory.";
++        };
++
+         stateDir = mkOption {
+           type = types.path;
+           default = "/var/lib/drupal/${name}";
+@@ -299,6 +306,7 @@ in
+           "Z '${cfg.modulesDir}' 0750 ${user} ${webserver.group} - -"
+           "d '${cfg.themesDir}' 0750 ${user} ${webserver.group} - -"
+           "Z '${cfg.themesDir}' 0750 ${user} ${webserver.group} - -"
++          "d '${cfg.privateFilesDir}' 0750 ${user} ${webserver.group} - -"
+         ]) eachSite
+       );
+ 
+@@ -335,13 +343,17 @@ in
+                   chown -R ${user}:${webserver.group} ${cfg.filesDir}
+                 fi
+ 
+-                settings="${cfg.stateDir}/sites/default/settings.php"
++                settings_file="${cfg.stateDir}/sites/default/settings.php"
+                 defaultSettings="${cfg.package}/share/php/drupal/sites/default/default.settings.php"
+ 
+                 if [ ! -f "$settings" ]; then
+                   echo "Preparing settings.php for ${hostName}..."
+-                  cp "$defaultSettings" "$settings"
+-                  chmod 644 "$settings"
++                  cp "$defaultSettings" "$settings_file"
++                  chmod 644 "$settings_file"
++
++                  # Append settings to settings file
++                  printf "\n\n// NixOS Automatically Generated Settings\n" >> $settings_file
++                  printf "\$settings['file_private_path'] = '${cfg.privateFilesDir}';" >> $settings_file
+                 fi
+ 
+                 # Set or reset file permissions so that the web user and webserver owns them.
