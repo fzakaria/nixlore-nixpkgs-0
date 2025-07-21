@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler: (make built) add libnuma paths to pkg db
-Date: Mon, 21 Jul 2025 13:07:52 +0000
-Message-ID: <426196.merged.1753103272@nixpkgs.nixlore.dev>
-In-Reply-To: <426196@nixpkgs.nixlore.dev>
-References: <426196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] depmod: add override option
+Date: Mon, 21 Jul 2025 13:11:00 +0000
+Message-ID: <426290.c3096737634@nixpkgs.nixlore.dev>
+In-Reply-To: <426290@nixpkgs.nixlore.dev>
+References: <426290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426196
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426290#issuecomment-3096737634
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 829469673110b73e1812b791156dca2b796abda1.
+> Can this not be managed with just `hiPrio` and such in the kernel modules env?
+
+Sorry for my ignorance, but I don't understand. Could you explain this further?
