@@ -1,15 +1,27 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams/infisical: remove mahyarmirrashed
-Date: Mon, 21 Jul 2025 21:32:54 +0000
-Message-ID: <427020.c3099193603@nixpkgs.nixlore.dev>
-In-Reply-To: <427020@nixpkgs.nixlore.dev>
-References: <427020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] md-lsp: init at 0.1.1
+Date: Mon, 21 Jul 2025 21:35:27 +0000
+Message-ID: <427033.rc2220404629@nixpkgs.nixlore.dev>
+In-Reply-To: <427033.patch.9c249131f3a8@nixpkgs.nixlore.dev>
+References: <427033@nixpkgs.nixlore.dev> <427033.patch.9c249131f3a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427020#issuecomment-3099193603
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427033#discussion_r2220404629
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol @acid-bong , I reviewed the Git logs, and I think the format of `teams/infisical: remove mahyarmirrashed` seems the most common one.
+> diff --git a/pkgs/by-name/md/md-lsp/package.nix b/pkgs/by-name/md/md-lsp/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "md-lsp";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "matkrin";
+> +    repo = "md-lsp";
+> +    rev = "e73dfb76024b1f544782da232297371874f4f058";
+
+Can't we use a tag here ?
