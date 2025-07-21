@@ -1,41 +1,30 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fenics-dolfinx: remove nativeCheckInputs pytest-xdist
-Date: Mon, 21 Jul 2025 12:43:02 +0000
-Message-ID: <427134.patch.5859e3341c01@nixpkgs.nixlore.dev>
-In-Reply-To: <427134@nixpkgs.nixlore.dev>
-References: <427134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler: elaborate error when cross compiling hadrian ghcs
+Date: Mon, 21 Jul 2025 12:44:46 +0000
+Message-ID: <427133.rc2219104168@nixpkgs.nixlore.dev>
+In-Reply-To: <427133.patch.79c46ceb3467@nixpkgs.nixlore.dev>
+References: <427133@nixpkgs.nixlore.dev> <427133.patch.79c46ceb3467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427134/commits/5859e3341c0138c95ab19a7892d04a01d60071f6
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427133#discussion_r2219104168
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Packages.fenics-dolfinx uses JIT to run programs compiled from C
-sources, which may have name collisions during parallel testing. This
-can lead to failures when using pytest-xdist.
----
- pkgs/development/python-modules/fenics-dolfinx/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -346,7 +346,8 @@ assert !enableNativeBignum -> gmp != null;
+>  assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
+>  
+>  # It is currently impossible to cross-compile GHC with Hadrian.
+> -assert stdenv.buildPlatform == stdenv.hostPlatform;
+> +assert lib.assertMsg (stdenv.buildPlatform == stdenv.hostPlatform)
+> +  "GHC >= 9.6 can't be cross-compiled. If you meant to build a cross-compiling GHC, use `buildPackages`.";
 
-diff --git a/pkgs/development/python-modules/fenics-dolfinx/default.nix b/pkgs/development/python-modules/fenics-dolfinx/default.nix
-index 158cf7dec173..7aa04a253fe5 100644
---- a/pkgs/development/python-modules/fenics-dolfinx/default.nix
-+++ b/pkgs/development/python-modules/fenics-dolfinx/default.nix
-@@ -32,7 +32,6 @@
-   # nativeCheckInputs
-   scipy,
-   matplotlib,
--  pytest-xdist,
-   pytestCheckHook,
-   writableTmpDirAsHomeHook,
-   mpiCheckPhaseHook,
-@@ -108,7 +107,6 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     scipy
-     matplotlib
--    pytest-xdist
-     pytestCheckHook
-     writableTmpDirAsHomeHook
-     mpiCheckPhaseHook
+Maybe something like this to make it a tad clearer what "cross-compiled" and "cross-compiling" means?
+
+```suggestion
+  "GHC >= 9.6 can't be cross-compiled (build != host). If you meant to build a cross-compiling GHC (host != target), use `buildPackages`.";
+```
+
+(might also be *less* clear, not sure)
