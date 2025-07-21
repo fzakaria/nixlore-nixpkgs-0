@@ -1,33 +1,24 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pike: init at v8.0.2020
-Date: Mon, 21 Jul 2025 20:25:56 +0000
-Message-ID: <427071.rc2220238504@nixpkgs.nixlore.dev>
-In-Reply-To: <427071.patch.3321f37e3252@nixpkgs.nixlore.dev>
-References: <427071@nixpkgs.nixlore.dev> <427071.patch.3321f37e3252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/lib/testing: add separate configuration option for composability
+Date: Mon, 21 Jul 2025 20:25:57 +0000
+Message-ID: <427207.rc2220238538@nixpkgs.nixlore.dev>
+In-Reply-To: <427207.patch.3b40a278d132@nixpkgs.nixlore.dev>
+References: <427207@nixpkgs.nixlore.dev> <427207.patch.3b40a278d132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427071#discussion_r2220238504
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427207#discussion_r2220238538
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pike/package.nix b/pkgs/by-name/pi/pike/package.nix
-> @@ -0,0 +1,196 @@
-> [...]
-> +    autoPatchelfIgnoreMissingDeps = [
-> +      "libcrypt.so.1"
-> +      "libnsl.so.2"
-> +    ];
-> +
-> +    unpackPhase = ''
-> +      dpkg-deb -x $src .
-> +    '';
+> diff --git a/nixos/tests/stalwart/stalwart-mail.nix b/nixos/tests/stalwart/stalwart-mail.nix
+> @@ -10,13 +10,10 @@ in
+>  {
+>    name = "stalwart-mail";
+>  
+> +  nodes.main.configuration = import ./stalwart-mail-config.nix;
 
-You shouldn't have to set this explictly since there is a setuphook
-https://github.com/NixOS/nixpkgs/blob/ba9d059a2b06fd6ea9393bdf106a85cded11e0d5/pkgs/by-name/dp/dpkg/setup-hook.sh
-
-And if for some reason you do
 ```suggestion
-    unpackCmd = "dpkg -x $src .";
+  nodes.main.configuration = ./stalwart-mail-config.nix;
 ```
