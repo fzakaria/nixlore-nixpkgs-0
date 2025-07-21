@@ -1,76 +1,27 @@
-From: "bitbloxhub" <45184892+bitbloxhub@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.fyler-nvim: init at 2025-07-21
-Date: Mon, 21 Jul 2025 17:36:33 +0000
-Message-ID: <427209.patch.7baba2131c76@nixpkgs.nixlore.dev>
-In-Reply-To: <427209@nixpkgs.nixlore.dev>
-References: <427209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cortex-tools: init at 0.11.3
+Date: Mon, 21 Jul 2025 17:37:20 +0000
+Message-ID: <427168.rc2219840626@nixpkgs.nixlore.dev>
+In-Reply-To: <427168.patch.822dba5c8721@nixpkgs.nixlore.dev>
+References: <427168@nixpkgs.nixlore.dev> <427168.patch.822dba5c8721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427209/commits/7baba2131c7667d3a0ca9a4d3f4641f8148638b5
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427168#discussion_r2219840626
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix |  9 +++++++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 3 files changed, 23 insertions(+)
+> diff --git a/pkgs/by-name/co/cortex-tools/package.nix b/pkgs/by-name/co/cortex-tools/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +      - benchtool: A powerful YAML driven tool for benchmarking Cortex write and query API.
+> +      - cortextool: Interacts with user-facing Cortex APIs and backend storage components.
+> +      - logtool: Tool which parses Cortex query-frontend logs and formats them for easy analysis.
+> +      - e2ealerting: Tool that helps measure how long an alert takes from scrape of sample to Alertmanager notification delivery.
+> +    '';
+> +    homepage = "https://github.com/grafana/cortex-tools";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ videl ];
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index d1233299fe31..955c598468bc 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5243,6 +5243,19 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  fyler-nvim = buildVimPlugin {
-+    pname = "fyler.nvim";
-+    version = "2025-07-21";
-+    src = fetchFromGitHub {
-+      owner = "A7Lavinraj";
-+      repo = "fyler.nvim";
-+      rev = "6595c9ef272797aeb92aacdc392cf670c994e467";
-+      sha256 = "14fbmhxw7xyg618g3pv7hq64ppcas997qvkbdnl2z0lqrk2nn3zy";
-+    };
-+    meta.homepage = "https://github.com/A7Lavinraj/fyler.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   fzf-checkout-vim = buildVimPlugin {
-     pname = "fzf-checkout.vim";
-     version = "2023-10-05";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 9c35b2dd1eb6..49d81e85cab6 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1245,6 +1245,15 @@ in
-     ];
-   };
- 
-+  fyler-nvim = super.fyler-nvim.overrideAttrs {
-+    nvimSkipModules = [
-+      # Requires setup call
-+      "fyler.views.explorer.init"
-+      "fyler.views.explorer.actions"
-+      "fyler.views.explorer.ui"
-+    ];
-+  };
-+
-   fzf-checkout-vim = super.fzf-checkout-vim.overrideAttrs {
-     # The plugin has a makefile which tries to run tests in a docker container.
-     # This prevents it.
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index af8b68f2611f..330dba5b5178 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -401,6 +401,7 @@ https://github.com/shumphrey/fugitive-gitlab.vim/,,
- https://github.com/BeneCollyridam/futhark-vim/,,
- https://github.com/tzachar/fuzzy.nvim/,HEAD,
- https://github.com/rktjmp/fwatch.nvim/,,
-+https://github.com/A7Lavinraj/fyler.nvim/,stable,
- https://github.com/stsewd/fzf-checkout.vim/,,
- https://github.com/monkoose/fzf-hoogle.vim/,HEAD,
- https://github.com/gfanto/fzf-lsp.nvim/,,
+Should probably add a `platforms` attribute since it is looks like windows, darwin, and linux, while the default go platforms are linux, wasi, darwin, and freebsd.
