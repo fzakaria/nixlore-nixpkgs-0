@@ -1,31 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jdk11: 11.0.27+6 -> 11.0.28+6
-Date: Mon, 21 Jul 2025 21:17:49 +0000
-Message-ID: <427252.patch.f12fc2409b36@nixpkgs.nixlore.dev>
-In-Reply-To: <427252@nixpkgs.nixlore.dev>
-References: <427252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sncli: init at 0.4.4
+Date: Mon, 21 Jul 2025 21:19:29 +0000
+Message-ID: <427228.r3039888725@nixpkgs.nixlore.dev>
+In-Reply-To: <427228@nixpkgs.nixlore.dev>
+References: <427228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427252/commits/f12fc2409b3640503ade14af92634274da2cab64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427228#pullrequestreview-3039888725
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/11/source.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/compilers/openjdk/11/source.json b/pkgs/development/compilers/openjdk/11/source.json
-index 854db3dcf00b..f6a4db45ee48 100644
---- a/pkgs/development/compilers/openjdk/11/source.json
-+++ b/pkgs/development/compilers/openjdk/11/source.json
-@@ -1,6 +1,6 @@
- {
--  "hash": "sha256-2LZJBF8d6TsNFWBhnH7Z8i6ulavzKetPK2A9g0o79Ks=",
-+  "hash": "sha256-yJljuO6jflh6kbe4ipflPiNDbKvKyA4grMAFu4UCM+Y=",
-   "owner": "openjdk",
-   "repo": "jdk11u",
--  "rev": "refs/tags/jdk-11.0.27+6"
-+  "rev": "refs/tags/jdk-11.0.28+6"
- }
+Hello,
+
+Welcome to the Nix community, congratulations for your first PR !
+
+I will kindly invite you to (re)read the contributing guide. In there you'll find how to properly name your PR and the commit messages.
+
+As it is right now it, the CI is not running on your PR because your commits messages and PR title are wrong, so, it is very important to follow the same pattern for every single contribution.
+
+If you're looking for some inspiration, have a look at all the pending PRs in the project, you'll see how they are formatted.
+
+In the meantime, I will set the PR in draft so that other maintainers are not spending time reviewing the PR once again. Feel free to set it back as ready for review when you think it is done.
+
+To summarize, here are the things to do, in order:
+
+1. Add yourself to the maintainer list
+2. Add python package `Simperium3`
+3. Add python application `sncli`
+4. Make sure the PR doesn't have merge commit
+5. In the end, your PR will have only 3 commits, nothing more.
+
+In any case, feel free to reach out for help, we're here to help.
