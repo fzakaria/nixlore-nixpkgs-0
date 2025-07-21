@@ -1,17 +1,74 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/eval: fail on asserts when generating attrpaths
-Date: Mon, 21 Jul 2025 15:14:26 +0000
-Message-ID: <426629.c3097196976@nixpkgs.nixlore.dev>
-In-Reply-To: <426629@nixpkgs.nixlore.dev>
-References: <426629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astal.source: 0-unstable-2025-07-11 -> 0-unstable-2025-07-13
+Date: Mon, 21 Jul 2025 15:26:44 +0000
+Message-ID: <426867.c3097241637@nixpkgs.nixlore.dev>
+In-Reply-To: <426867@nixpkgs.nixlore.dev>
+References: <426867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426629#issuecomment-3097196976
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426867#issuecomment-3097241637
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess if we are going down this route we will want to get rid of `AAAAAASomeThingsFailToEvaluate` at some point?
+## `nixpkgs-review` result
 
-I didn't even think about that, yet, but I guess... yes. One hack less.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426867`
+Commit: `7d020e7fc98401c92023559eb22cb92ded8a1829`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- ags
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.cava
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.river
+- astal.source
+- astal.tray
+- astal.wireplumber
+- hyprpanel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- ags
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.cava
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.river
+- astal.source
+- astal.tray
+- astal.wireplumber
+- hyprpanel
