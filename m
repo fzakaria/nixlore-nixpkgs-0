@@ -1,29 +1,69 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httpx-aiohttp: init at 0.1.8
-Date: Mon, 21 Jul 2025 03:01:15 +0000
-Message-ID: <426983.rc2218102264@nixpkgs.nixlore.dev>
-In-Reply-To: <426983.patch.53042a3cf6a9@nixpkgs.nixlore.dev>
-References: <426983@nixpkgs.nixlore.dev> <426983.patch.53042a3cf6a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] odoo{17,18,}: use pyproject = true, update dependency list
+Date: Mon, 21 Jul 2025 03:03:12 +0000
+Message-ID: <427045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426983#discussion_r2218102264
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427045
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/httpx-aiohttp/default.nix b/pkgs/development/python-modules/httpx-aiohttp/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "httpx_aiohttp"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Transports for httpx to work atop aiohttp.";
+This PR migrates the `odoo` packages to using `pyproject = true` instead of the old `format = "setuptools"` functionality.
 
-```suggestion
-    description = "Transports for httpx to work atop aiohttp";
-```
+I updated the dependency list, mainly using the dependency list inside `setup.py`.
+
+`freezegun` was removed: it's only in `tests_require` and we don't run tests
+`distutils` was moved to `build-system`
+`ebaysdk` was removed: it doesn't seem to be used and it's not listed in `setup.py`
+`mock` was removed: it doesn't seem to be used and it's not listed in `setup.py`
+
+I added a comment for `setuptools` about it being required for `pkg_resources`
+
+---
+
+Please do note that I don't use this software, so I can't really tell if I've broken it:
+I ran the nixos tests, though.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427045
+base-commit: 25958f5b86356f518dee1f37d5eae1a935965ecb
