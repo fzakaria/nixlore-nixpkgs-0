@@ -1,28 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contact: init at 1.3.16
-Date: Mon, 21 Jul 2025 17:50:58 +0000
-Message-ID: <427048.rc2219869745@nixpkgs.nixlore.dev>
-In-Reply-To: <427048.patch.a271356a4a7b@nixpkgs.nixlore.dev>
-References: <427048@nixpkgs.nixlore.dev> <427048.patch.a271356a4a7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {clang,gcc}_multi: remove manual throws
+Date: Mon, 21 Jul 2025 17:53:49 +0000
+Message-ID: <426902.rc2219874620@nixpkgs.nixlore.dev>
+In-Reply-To: <426902.patch.63e69e434e9f@nixpkgs.nixlore.dev>
+References: <426902@nixpkgs.nixlore.dev> <426902.patch.63e69e434e9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427048#discussion_r2219869745
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426902#discussion_r2219874620
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/contact/package.nix b/pkgs/by-name/co/contact/package.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5063,20 +5063,26 @@ with pkgs;
 > [...]
-> +  meta = {
-> +    homepage = "https://github.com/pdxlocations/contact";
-> +    description = "Console UI for Meshtastic";
-> +    mainProgram = "contact";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [
-> +      sarcasticadmin
-> +    ];
+> +      gcc32 = pkgsi686Linux.gcc;
+> +      gcc64 = pkgs.gcc;
+> +    }).overrideAttrs
+> +      (prevAttrs: {
+> +        meta = prevAttrs.meta // {
+> +          platforms = [ "x86_64-linux" ];
+> +        };
+> +      });
 
-Should set the `platforms` attribute. I looks like it really only supports Linux and Darwin.
-https://github.com/pdxlocations/contact/blob/fe9807558291b1e40ecc30f478d2c4265a28741f/contact/message_handlers/rx_handler.py#L36-L67
+Even with this change, the "unsupported system" errors doesn't trigger. It's the assert for `pkgsi686Linux` instead. This leads me to believe... that we didn't need the `throw` in the first place. `clang_multi` would only be available if `pkgsi686Linux.gcc` was available.. and that's only the case on Linux.
