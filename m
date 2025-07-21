@@ -1,29 +1,20 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx-ui: init at 2.1.17
-Date: Mon, 21 Jul 2025 02:23:55 +0000
-Message-ID: <427034.rc2218080759@nixpkgs.nixlore.dev>
-In-Reply-To: <427034.patch.008779d56dd8@nixpkgs.nixlore.dev>
-References: <427034@nixpkgs.nixlore.dev> <427034.patch.008779d56dd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] weechat-unwrapped: 4.6.3 -> 4.7.0
+Date: Mon, 21 Jul 2025 02:24:42 +0000
+Message-ID: <427041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427034#discussion_r2218080759
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427041
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ng/nginx-ui/package.nix b/pkgs/by-name/ng/nginx-ui/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +buildGoModule (finalAttrs: {
-> +  pname = "nginx-ui";
-> +  version = "2.1.13";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "0xJacky";
-> +    repo = "nginx-ui";
-> +    rev = "v${finalAttrs.version}";
+Bot-based backport to `release-25.05`, triggered by a label in #426626.
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427041
+base-commit: 33a2a57b91f0dae1fc62a4fd138aebd1f43dd51f
