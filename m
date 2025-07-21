@@ -1,36 +1,72 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_git: 22.0.0-unstable-2025-07-17 -> 22.0.0-unstable-2025-07-20
-Date: Mon, 21 Jul 2025 07:49:24 +0000
-Message-ID: <427087.patch.eb6543be34fb@nixpkgs.nixlore.dev>
-In-Reply-To: <427087@nixpkgs.nixlore.dev>
-References: <427087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: fix various descriptions to conform to style guide
+Date: Mon, 21 Jul 2025 07:56:37 +0000
+Message-ID: <427088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427087/commits/eb6543be34fbfec75f8fa68bf6426586c07f789b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427088
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6affcbd46929cc01dc415e83252ebf7ac61c355f)
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Articles at beginning of sentence
+- Package names at beginning of sentence
+- Final punctuation
+- Capitalization
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index b4f2d72825c0..9d9bcaa9d1b8 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -34,9 +34,9 @@ let
-     "20.1.6".officialRelease.sha256 = "sha256-PfCzECiCM+k0hHqEUSr1TSpnII5nqIxg+Z8ICjmMj0Y=";
-     "21.1.0-rc1".officialRelease.sha256 = "sha256-EZMG3kNqGTvKSuvslbrtNnyqBCG5C2gN9Y2qHbiuh8Q=";
-     "22.0.0-git".gitRelease = {
--      rev = "f2956173aea4ff0fe0b823be1953d1968f91fb98";
--      rev-version = "22.0.0-unstable-2025-07-17";
--      sha256 = "sha256-qmF67vdfrMB5p9yej1KZeh5Spek67RJXQODpV5w9IQA=";
-+      rev = "f3a3270dbca3649b7d56aaa42cb8481fb34e2d67";
-+      rev-version = "22.0.0-unstable-2025-07-20";
-+      sha256 = "sha256-rMiPa8T2n0IWtOv0SYb+eWWHRfPTBGEb4yCp11gVzRE=";
-     };
-   } // llvmVersions;
- 
+See pkgs/README.md:469:
+```
+* `meta.description` must:
+  * Be short, just one sentence.
+  * Be capitalized.
+  * Not start with the definite or an indefinite article.
+  * Not start with the package name.
+    * More generally, it should not refer to the package name.
+  * Not end with a period (or any punctuation for that matter).
+  * Provide factual information.
+    * Avoid subjective language.
+```
+Note that some of these aren't always possible, like if the package ends with C++ then naively removing + would not be good. I have 700+ changes pending but I will do them in batches to get feedback and see if adjustments are needed. Programmatic scraping and editing is being applied for certain changes, but I always review each hunk.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427088
+base-commit: 530db85404635b8f74c25826e415ca403203e79a
