@@ -1,15 +1,15 @@
-From: "alemonmk" <alemonmk@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing configuration profile option for FRR
-Date: Mon, 21 Jul 2025 03:48:11 +0000
-Message-ID: <426912.c3095133032@nixpkgs.nixlore.dev>
-In-Reply-To: <426912@nixpkgs.nixlore.dev>
-References: <426912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owi: mark badPlatforms on Darwin
+Date: Mon, 21 Jul 2025 03:49:01 +0000
+Message-ID: <427047.merged.1753069741@nixpkgs.nixlore.dev>
+In-Reply-To: <427047@nixpkgs.nixlore.dev>
+References: <427047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426912#issuecomment-3095133032
-X-GitHub-Login: alemonmk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427047
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For `frr_profile` just set [`frr defaults <traditional|datacenter>`](https://docs.frrouting.org/en/latest/basic.html#profiles) in `service.frr.config`. But profiles [does not do much](https://github.com/search?q=repo%3AFRRouting%2Ffrr+FRR_CFG_DEFAULT_&type=code) I would rather see those parameters explicitly set in the config.
+Merged into master as 473bc5c25d9cc7d78c93ea76778a6f51eab648cd.
