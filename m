@@ -1,23 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policy needed for PRs that are seemingly abandoned by their author
-Date: Mon, 21 Jul 2025 19:16:45 +0000
-Message-ID: <427163.c3098059303@nixpkgs.nixlore.dev>
-In-Reply-To: <427163@nixpkgs.nixlore.dev>
-References: <427163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: remove assert on linux
+Date: Mon, 21 Jul 2025 19:18:10 +0000
+Message-ID: <427219.c3098062743@nixpkgs.nixlore.dev>
+In-Reply-To: <427219@nixpkgs.nixlore.dev>
+References: <427219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427163#issuecomment-3098059303
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427219#issuecomment-3098062743
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd propose (these are arbitrary, we can start somewhere though):
+> Hopefully this has zero rebuilds, let's see...
 
-- if the PR hasn't seen activity from the author in >1 month but <6 months and _it's pending the author_ then post a message, wait 2 weeks for a response, if no response then creating the PR is fine
-- if the PR hasn't seen activity from the author in >=6 months and _it's pending the author_ then it's considered abandoned
-- if it's just waiting for review then we don't consider it abandoned irrespective of age
+A bunch of rebuilds on the first try. Added one missing `meta.platforms = linux` for `ply`. The remaining "new" packages are `linuxPackages...stdenv` - which seems to be just an alias to `stdenv`. Looks a bit odd, but shouldn't be a problem:
 
-I don't entirely agree with a bot for it because it's not always clear whether it's waiting on the author or not, and it'd be really annoying as a contributor to wait for a review (which you have little control over) and have to keep fighting the stalebot.
-
-EDIT: Unless the stalebot is only pinging after 6 months, in which case, that's less spammy.
+```
+% nix-build --argstr system aarch64-darwin -A linuxKernel.packages.linux_5_10.stdenv
+/nix/store/8ncahfy2083zkv8rgmzzndpdqj3yxq2a-stdenv-darwin
+```
