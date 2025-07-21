@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/eval: fail on asserts when generating attrpaths
-Date: Mon, 21 Jul 2025 20:52:49 +0000
-Message-ID: <426629.c3098815920@nixpkgs.nixlore.dev>
-In-Reply-To: <426629@nixpkgs.nixlore.dev>
-References: <426629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamtinkerlaunch: 12.12-unstable-2025-06-02 -> 12.12-unstable-2025-07-14
+Date: Mon, 21 Jul 2025 20:56:16 +0000
+Message-ID: <426623.c3098844760@nixpkgs.nixlore.dev>
+In-Reply-To: <426623@nixpkgs.nixlore.dev>
+References: <426623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426629#issuecomment-3098815920
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426623#issuecomment-3098844760
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Except for `opensmalltalk-vm`, and as mentioned earlier all the `pkgsi686Linux` and everything related to the linux kernel in general - all done.
-
-I didn't expect this to be easily possible at this stage, but I found solutions for `pkgsi686Linux` and the linux kernel as well and opened PRs (`opensmalltalk-vm`, too). If I didn't miss anything, **we should be able to enable these asserts on all platforms in CI** after all these PRs are merged.
+@NixOS/nixpkgs-merge-bot merge
