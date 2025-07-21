@@ -1,27 +1,30 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "rageblob" <rageblob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-lsp: init at 0.1.1
-Date: Mon, 21 Jul 2025 21:55:56 +0000
-Message-ID: <427033.rc2220442690@nixpkgs.nixlore.dev>
-In-Reply-To: <427033.rc2220404629@nixpkgs.nixlore.dev>
-References: <427033@nixpkgs.nixlore.dev> <427033.rc2220404629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feat(kde): introduce Plasma6 styling plugin `Klassy`
+Date: Mon, 21 Jul 2025 22:04:11 +0000
+Message-ID: <426928.rc2220453227@nixpkgs.nixlore.dev>
+In-Reply-To: <426928.rc2217809979@nixpkgs.nixlore.dev>
+References: <426928@nixpkgs.nixlore.dev> <426928.rc2217809979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427033#discussion_r2220442690
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426928#discussion_r2220453227
+X-GitHub-Login: rageblob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/md/md-lsp/package.nix b/pkgs/by-name/md/md-lsp/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/kde/plasma/klassy/package.nix b/pkgs/kde/plasma/klassy/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "md-lsp";
-> +  version = "0.1.0";
+> +  pname = "klassy";
+> +  version = "6.4.breeze6.4.0";
 > +
 > +  src = fetchFromGitHub {
-> +    owner = "matkrin";
-> +    repo = "md-lsp";
-> +    rev = "e73dfb76024b1f544782da232297371874f4f058";
+> +    owner = "paulmcauley";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "0hrr8kg988qzpk8mccc8kk9lah9b89wx0h47s1981wvb9bci5dpr";
 
-It was to satisfy the `--version` check. The `Cargo.toml` has the project listed as `0.1.0`.
+I'm not sure it's possible to provide an SRI hash here?
+I got inspired by [this](https://discourse.nixos.org/t/i-want-to-build-a-custom-package-klassy-for-my-nixos-installation-please-help-me-refine-the-default-nix-file/50540/4) post over on the NixOS forum and the original poster there had provided an SRI hash.
+But when I ran their code nix threw an error about the hash being incorrect.
+The value I used here in line 17 is what I got when calling `nix-prefetch-url --type sha256 --unpack https://github.com/paulmcauley/klassy/archive/refs/tags/6.4.breeze6.4.0.tar.gz` and this works flawlessly.
