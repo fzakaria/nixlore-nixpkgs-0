@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pcscliteWithPolkit: mark as broken on darwin
-Date: Mon, 21 Jul 2025 16:58:12 +0000
-Message-ID: <427194.rc2219755587@nixpkgs.nixlore.dev>
-In-Reply-To: <427194.patch.4b4abe2fa59c@nixpkgs.nixlore.dev>
-References: <427194@nixpkgs.nixlore.dev> <427194.patch.4b4abe2fa59c@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jul 2025 17:01:15 +0000
+Message-ID: <427194.rc2219763399@nixpkgs.nixlore.dev>
+In-Reply-To: <427194.rc2219755587@nixpkgs.nixlore.dev>
+References: <427194@nixpkgs.nixlore.dev> <427194.rc2219755587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427194#discussion_r2219755587
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427194#discussion_r2219763399
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,15 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      platforms = lib.platforms.unix;
 > +    broken = (polkitSupport -> !dbusSupport) || (systemdSupport -> !dbusSupport);
 
-Should it be:
-
-
-```suggestion
-    broken = !(polkitSupport -> dbusSupport) || !(systemdSupport -> dbusSupport);
-```
-
-?
-
-(Or equivalent — feels like this logic can be simplified)
-
-Also: the flake checks are failing due to this change
+Ah, that's probably it, yes. I fell in the same trap that I fixed a few PRs earlier.. `polkitSupport = false` means `polkitSupport -> ...` is true, thus everything *without* polkitSupport is marked broken...
