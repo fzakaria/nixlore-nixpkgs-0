@@ -1,21 +1,34 @@
-From: "guilherme-n-l" <acc.guilhermenl@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdcc-cli: init at 0.1.0
-Date: Mon, 21 Jul 2025 01:28:40 +0000
-Message-ID: <427039.patch.98b7ceae7ee8@nixpkgs.nixlore.dev>
-In-Reply-To: <427039@nixpkgs.nixlore.dev>
-References: <427039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fakeroot: add patch to fix crashing on darwin
+Date: Mon, 21 Jul 2025 01:35:21 +0000
+Message-ID: <427036.c3095004112@nixpkgs.nixlore.dev>
+In-Reply-To: <427036@nixpkgs.nixlore.dev>
+References: <427036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427039/commits/98b7ceae7ee831e2526ab49df8b5c15a6174a8f8
-X-GitHub-Login: guilherme-n-l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427036#issuecomment-3095004112
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/by-name/xd/xdcc-cli/package.nix
+## `nixpkgs-review` result
 
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427036`
+Commit: `0228250f6facd75b7281790c60be49e81153307a`
+
 ---
-[nixlore: this commit changes 48803 files, too many to show as a patch.]
+### `x86_64-darwin`
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/98b7ceae7ee831e2526ab49df8b5c15a6174a8f8.patch
+  :white_check_mark: 1 package built:
+
+- fakeroot
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fakeroot
