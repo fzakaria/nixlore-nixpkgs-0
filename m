@@ -1,29 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdcc-cli: Init with 0.1.0
-Date: Mon, 21 Jul 2025 04:25:59 +0000
-Message-ID: <427039.rc2218158484@nixpkgs.nixlore.dev>
-In-Reply-To: <427039.r3036465110@nixpkgs.nixlore.dev>
-References: <427039@nixpkgs.nixlore.dev> <427039.r3036465110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec: init module
+Date: Mon, 21 Jul 2025 04:26:49 +0000
+Message-ID: <426875.rc2218159097@nixpkgs.nixlore.dev>
+In-Reply-To: <426875.r3036398967@nixpkgs.nixlore.dev>
+References: <426875@nixpkgs.nixlore.dev> <426875.r3036398967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427039#discussion_r2218158484
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875#discussion_r2218159097
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xd/xdcc-cli/package.nix b/pkgs/by-name/xd/xdcc-cli/package.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -0,0 +1,924 @@
 > [...]
-> +  src = pkgs.fetchFromGitHub {
-> +    owner = "jreiml";
-> +    repo = "xdcc-cli";
-> +    rev = "v${finalAttrs.version}";
-> +    sha256 = "sha256-rPMerxQLB+/S3FtM4e5lCk0yAOUtWRhA8debwxbqmNI=";
-> +  };
+> +        name = cfg.user;
+> +        description = lib.mkDefault "CrowdSec service user";
+> +        isSystemUser = true;
+> +        group = cfg.group;
+> +        extraGroups = [ "systemd-journal" ];
+> +      };
 > +
-> +  useFetchCargoVendor = true;
+> +      users.groups.${cfg.group} = lib.mapAttrs (name: lib.mkDefault) { };
 
-```suggestion
-```
-Was needed for backports to now-EOLed 24.11, already is a default
+Again, would be nice if we can use `DynamicUser`
