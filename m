@@ -1,22 +1,51 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium-next-{desktop, server}: 0.95.0 -> 0.97.1
-Date: Mon, 21 Jul 2025 13:08:50 +0000
-Message-ID: <427121.c3096731094@nixpkgs.nixlore.dev>
-In-Reply-To: <427121@nixpkgs.nixlore.dev>
-References: <427121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fenics-dolfinx: remove nativeCheckInputs pytest-xdist
+Date: Mon, 21 Jul 2025 13:08:53 +0000
+Message-ID: <427134.c3096731253@nixpkgs.nixlore.dev>
+In-Reply-To: <427134@nixpkgs.nixlore.dev>
+References: <427134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427121#issuecomment-3096731094
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427134#issuecomment-3096731253
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @liberodark , FYI, we will release a new patch version this evening due to an issue with the cache. It would be better to wait until it's done to avoid having to do another PR.
+## `nixpkgs-review` result
 
-Hi,
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-No problem im waiting for this patch.
-After that im update this PR.
+Command: `nixpkgs-review pr 427134`
 
-Best Regards
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/16417311762
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fenics-dolfinx
+- python312Packages.fenics-dolfinx.dist
+- python313Packages.fenics-dolfinx
+- python313Packages.fenics-dolfinx.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fenics-dolfinx
+- python312Packages.fenics-dolfinx.dist
+- python313Packages.fenics-dolfinx
+- python313Packages.fenics-dolfinx.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fenics-dolfinx
+- python312Packages.fenics-dolfinx.dist
+- python313Packages.fenics-dolfinx
+- python313Packages.fenics-dolfinx.dist
