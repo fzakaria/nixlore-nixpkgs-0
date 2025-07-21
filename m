@@ -1,27 +1,15 @@
-From: "Videl" <Videl@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cortex-tools: init at 0.11.3
-Date: Mon, 21 Jul 2025 17:51:53 +0000
-Message-ID: <427168.rc2219871283@nixpkgs.nixlore.dev>
-In-Reply-To: <427168.rc2219833090@nixpkgs.nixlore.dev>
-References: <427168@nixpkgs.nixlore.dev> <427168.rc2219833090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapzap: 6.1 -> 6.1.1-2
+Date: Mon, 21 Jul 2025 17:52:11 +0000
+Message-ID: <427123.c3097835347@nixpkgs.nixlore.dev>
+In-Reply-To: <427123@nixpkgs.nixlore.dev>
+References: <427123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427168#discussion_r2219871283
-X-GitHub-Login: Videl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427123#issuecomment-3097835347
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cortex-tools/package.nix b/pkgs/by-name/co/cortex-tools/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +      Tools used for interacting with Cortex, a horizontally scalable, highly available, multi-tenant, long term Prometheus server:
-> +
-> +      - benchtool: A powerful YAML driven tool for benchmarking Cortex write and query API.
-> +      - cortextool: Interacts with user-facing Cortex APIs and backend storage components.
-> +      - logtool: Tool which parses Cortex query-frontend logs and formats them for easy analysis.
-> +      - e2ealerting: Tool that helps measure how long an alert takes from scrape of sample to Alertmanager notification delivery.
-> +    '';
-> +    homepage = "https://github.com/grafana/cortex-tools";
-
-Thanks for your reviews, indeed I would say `cortextool` is the main one. I'll add this :+1: .
+@NixOS/nixpkgs-merge-bot merge
