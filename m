@@ -1,21 +1,25 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extension-update: Fix usage of experimental Nix features
-Date: Mon, 21 Jul 2025 01:41:10 +0000
-Message-ID: <427027.r3036308227@nixpkgs.nixlore.dev>
-In-Reply-To: <427027@nixpkgs.nixlore.dev>
-References: <427027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp3: introduce patch to fix crashing issue
+Date: Mon, 21 Jul 2025 01:43:05 +0000
+Message-ID: <427003.rc2218057699@nixpkgs.nixlore.dev>
+In-Reply-To: <427003.patch.a0c393fbcd45@nixpkgs.nixlore.dev>
+References: <427003@nixpkgs.nixlore.dev> <427003.patch.a0c393fbcd45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427027#pullrequestreview-3036308227
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427003#discussion_r2218057699
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+> @@ -110,6 +110,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      (replaceVars ./tests-dbus-conf.patch {
+>        session_conf = "${dbus.out}/share/dbus-1/session.conf";
+>      })
+> +
+> +    # Fix a crash that occurs when trying to pick a color for text outline
+> +    # TODO: remove after GIMP 3.2 is released, per https://gitlab.gnome.org/GNOME/gimp/-/issues/14047#note_2491655
+> +    ./fix-text-outline-crash.patch
 
-Given the existing approach, I think that ensuring that that the updateScript actually works for all configurations is desirable.
-
-(Re the "attribute 'system' in selection path 'system' not found": "system" is an alias, do you happen to have those disabled? Definitely agree with the change though.)
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Sounds good to me. Can it be `fetchpatch`'d?
