@@ -1,43 +1,76 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supersonic-wayland: drop darwin as supported platform
-Date: Mon, 21 Jul 2025 16:49:45 +0000
-Message-ID: <427196.patch.83e3e2aca326@nixpkgs.nixlore.dev>
-In-Reply-To: <427196@nixpkgs.nixlore.dev>
-References: <427196@nixpkgs.nixlore.dev>
+Subject: python3Packages.sqlite-vec: version is 0.0.0
+Date: Mon, 21 Jul 2025 16:50:06 +0000
+Message-ID: <427197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427196/commits/83e3e2aca326cc13c2b0aa68320ca8e51ccae718
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427197
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wayland support is only possible on Linux. Instead of the assert, which
-can't be caught by CI properly, do this via the list of supported
-platforms in `meta.platforms`. This works much better for CI.
----
- pkgs/by-name/su/supersonic/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/su/supersonic/package.nix b/pkgs/by-name/su/supersonic/package.nix
-index 9ed08e200f4e..7212e2e7277b 100644
---- a/pkgs/by-name/su/supersonic/package.nix
-+++ b/pkgs/by-name/su/supersonic/package.nix
-@@ -16,8 +16,6 @@
-   waylandSupport ? false,
- }:
- 
--assert waylandSupport -> stdenv.hostPlatform.isLinux;
--
- buildGoModule rec {
-   pname = "supersonic" + lib.optionalString waylandSupport "-wayland";
-   version = "0.17.0";
-@@ -97,7 +95,7 @@ buildGoModule rec {
-     mainProgram = "supersonic" + lib.optionalString waylandSupport "-wayland";
-     description = "Lightweight cross-platform desktop client for Subsonic music servers";
-     homepage = "https://github.com/dweymouth/supersonic";
--    platforms = platforms.linux ++ platforms.darwin;
-+    platforms = platforms.linux ++ lib.optionals (!waylandSupport) platforms.darwin;
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [
-       zane
+- Unstable (25.11)
+
+### Describe the bug
+
+The `python3Packages.sqlite-vec` build isn't picking up the version number.
+
+### Steps to reproduce
+
+n/a
+
+### Expected behaviour
+
+The version number should match latest (currently 0.1.6)
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.5.0, macOS 15.5`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/i7ykaggappvy548qa4m5aw9msj5cz2vf-source`
+
+### Notify maintainers
+
+@sarahec
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/427197
