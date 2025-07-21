@@ -1,31 +1,28 @@
-From: "Sergei Zimmerman" <sergei@zimmerman.foo>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: xokdvium, update email
-Date: Mon, 21 Jul 2025 19:59:30 +0000
-Message-ID: <427234.patch.8f5a1c48c956@nixpkgs.nixlore.dev>
-In-Reply-To: <427234@nixpkgs.nixlore.dev>
-References: <427234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailspring: 1.15.1 -> 1.16.0
+Date: Mon, 21 Jul 2025 19:59:40 +0000
+Message-ID: <427233.c3098384234@nixpkgs.nixlore.dev>
+In-Reply-To: <427233@nixpkgs.nixlore.dev>
+References: <427233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427234/commits/8f5a1c48c9569ba8012270a0b82869bab6fb8f07
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427233#issuecomment-3098384234
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 04a1e3c0b6d3..316409854a79 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -27552,7 +27552,7 @@
-     name = "Guillermo NWDD";
-   };
-   xokdvium = {
--    email = "xokdvium@proton.me";
-+    email = "sergei@zimmerman.foo";
-     github = "xokdvium";
-     githubId = 145775305;
-     name = "Sergei Zimmerman";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427233`
+Commit: `a2fb7b85e83938761415ca419a0d5a83b55cd05a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mailspring
+- unigine-superposition
