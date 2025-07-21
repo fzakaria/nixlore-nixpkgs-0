@@ -1,24 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Policy needed for PRs that are seemingly abandoned by their author
-Date: Mon, 21 Jul 2025 14:35:44 +0000
-Message-ID: <427163@nixpkgs.nixlore.dev>
+Subject: Re: Policy needed for PRs that are seemingly abandoned by their author
+Date: Mon, 21 Jul 2025 14:43:49 +0000
+Message-ID: <427163.c3097079074@nixpkgs.nixlore.dev>
+In-Reply-To: <427163@nixpkgs.nixlore.dev>
+References: <427163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427163
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427163#issuecomment-3097079074
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/pull/426916, it was shown that there are divergent expectations on how to deal with seemingly abandoned PRs; and that there is also no policy for this.
+No thoughts, as long as committers are not assuming their opinions are a policy. But I've been banging that drum for a while now, nothing is forcing that change; currently contributors are bullied into compliance with the individual caprices of whoever happened to reviewthe PR that day.
 
-I have no strongly held feelings towards either approach, but lean towards immediately allowing new superseding PRs with the caveat that commits should include the original author as the primary author and the new PR champion as co-author (unless significant changes are made that warrant reversal of primary/co-authorship). This allows for the changes to become unblocked as quickly as possible, while preserving attribution.
-
-CC @eclairevoyant, @ElvishJerricco; thoughts?
-
----
-
-Add a :+1: [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [pull requests you find important](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/427163
+Obviously credit should always be given to the original at the per-commit level, via `Co-authored-by` if multiple people collaborated.
