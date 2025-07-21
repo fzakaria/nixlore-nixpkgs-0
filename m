@@ -1,38 +1,22 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytr: run pytest tests
-Date: Mon, 21 Jul 2025 14:43:16 +0000
-Message-ID: <426918.c3097076931@nixpkgs.nixlore.dev>
-In-Reply-To: <426918@nixpkgs.nixlore.dev>
-References: <426918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdcc-cli: Init with 0.1.0
+Date: Mon, 21 Jul 2025 14:52:51 +0000
+Message-ID: <427039.rc2219462300@nixpkgs.nixlore.dev>
+In-Reply-To: <427039@nixpkgs.nixlore.dev>
+References: <427039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426918#issuecomment-3097076931
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427039#discussion_r2219462300
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems running pytests now!
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16599,4 +16599,5 @@ with pkgs;
+>    davis = callPackage ../by-name/da/davis/package.nix {
+>      php = php83; # https://github.com/tchapi/davis/issues/195
+>    };
+> +
 
-```
-Check whether the following modules can be imported: pytr
-Running phase: pytestCheckPhase
-@nix { "action": "setPhase", "phase": "pytestCheckPhase" }
-Executing pytestCheckPhase
-pytest flags: -m pytest
-============================= test session starts ==============================
-platform linux -- Python 3.13.5, pytest-8.3.5, pluggy-1.6.0
-rootdir: /build/source
-configfile: pyproject.toml
-collected 4 items
-
-tests/test_event.py .                                                    [ 25%]
-tests/test_event_csv_formatter.py ..                                     [ 75%]
-tests/test_parsing.py .                                                  [100%]
-
-============================== 4 passed in 0.26s ===============================
-Finished executing pytestCheckPhase
-Running phase: pytestcachePhase
-@nix { "action": "setPhase", "phase": "pytestcachePhase" }
-Running phase: pytestRemoveBytecodePhase
-```
+And minus that line too
