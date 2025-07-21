@@ -1,41 +1,19 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hare: fix eval without enableCrossCompilation
-Date: Mon, 21 Jul 2025 15:49:51 +0000
-Message-ID: <427181.patch.bd06437b4d20@nixpkgs.nixlore.dev>
-In-Reply-To: <427181@nixpkgs.nixlore.dev>
-References: <427181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvmPackages.graalvm-ce-musl: remove assert
+Date: Mon, 21 Jul 2025 15:53:07 +0000
+Message-ID: <427179.c3097329574@nixpkgs.nixlore.dev>
+In-Reply-To: <427179@nixpkgs.nixlore.dev>
+References: <427179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427181/commits/bd06437b4d20ae8765a306042a279538a29cff2c
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427179#issuecomment-3097329574
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a `a -> b` construct, when the first condition `a` doesn't apply, the
-overall result will be `true` - but this immediately fired the `throw`
-in these cases. Thus `enableCrossCompilation = false` resulted in
-immediate eval errors.
+> This will fail with an "musl is not supported on this system" anyway
 
-This also fixes eval for CI on darwin, where the assert should not
-trigger, but instead let `meta.badPlatforms` be evaluated. This then
-throws an "unsupported system" error, which can be caught properly by
-CI.
----
- pkgs/by-name/ha/hare/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+It doesn't look like `meta.platforms` is defined in this file, unless it is coming in from `args.meta`.
 
-diff --git a/pkgs/by-name/ha/hare/package.nix b/pkgs/by-name/ha/hare/package.nix
-index 30472742a2a0..b79cd7b8e298 100644
---- a/pkgs/by-name/ha/hare/package.nix
-+++ b/pkgs/by-name/ha/hare/package.nix
-@@ -23,8 +23,7 @@ assert
-     inherit (lib) intersectLists platforms concatStringsSep;
-     workingPlatforms = intersectLists platforms.linux (with platforms; x86_64 ++ aarch64 ++ riscv64);
-   in
--  (enableCrossCompilation -> !(isLinux && is64bit))
--  -> builtins.throw ''
-+  lib.assertMsg (enableCrossCompilation -> isLinux && is64bit) ''
-     The cross-compilation toolchains may only be enabled on the following platforms:
-     ${concatStringsSep "\n" workingPlatforms}
-   '';
+Should this PR be adding a default `meta.platforms` that can optionally be shadowed by `args.meta.platforms`?
