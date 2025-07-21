@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jonas-Sander" <Jonas-Sander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vcg: 2023.12 -> 2025.07
-Date: Mon, 21 Jul 2025 20:09:59 +0000
-Message-ID: <427236.patch.9c0e8ab35d5a@nixpkgs.nixlore.dev>
-In-Reply-To: <427236@nixpkgs.nixlore.dev>
-References: <427236@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_bambu-studio_01.10.02.76_=E2=86=92_02.01.01.52?=
+Date: Mon, 21 Jul 2025 20:15:29 +0000
+Message-ID: <427237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427236/commits/9c0e8ab35d5a5e7db1b71145037e196cbc2fbfeb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427237
+X-GitHub-Login: Jonas-Sander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vc/vcg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/vc/vcg/package.nix b/pkgs/by-name/vc/vcg/package.nix
-index 7fe6f3832f86..8b4753d0f69d 100644
---- a/pkgs/by-name/vc/vcg/package.nix
-+++ b/pkgs/by-name/vc/vcg/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vcg";
--  version = "2023.12";
-+  version = "2025.07";
- 
-   src = fetchFromGitHub {
-     owner = "cnr-isti-vclab";
-     repo = "vcglib";
-     rev = version;
--    sha256 = "sha256-U3pu1k2pCH+G4CtacaDQ9SgkFX5A9/O/qrdpgWvB1+U=";
-+    sha256 = "sha256-OZnqFnHGXC9fS7JCLTiHNCeA//JBAZGLB5SP/rGzaA8=";
-   };
- 
-   propagatedBuildInputs = [ eigen ];
+- Stable (25.05)
+
+### Package name
+
+bambu-studio
+
+### Upstream version
+
+02.01.01.52
+
+### Nixpkgs version
+
+01.10.02.76
+
+### Changelog
+
+https://github.com/bambulab/BambuStudio/releases/tag/v02.01.01.52
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@zhaofengli  @dsluijk 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/427237
