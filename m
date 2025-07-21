@@ -1,30 +1,55 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler: elaborate error when cross compiling hadrian ghcs
-Date: Mon, 21 Jul 2025 12:44:46 +0000
-Message-ID: <427133.rc2219104168@nixpkgs.nixlore.dev>
-In-Reply-To: <427133.patch.79c46ceb3467@nixpkgs.nixlore.dev>
-References: <427133@nixpkgs.nixlore.dev> <427133.patch.79c46ceb3467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dj-stripe: drop
+Date: Mon, 21 Jul 2025 12:45:30 +0000
+Message-ID: <427135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427133#discussion_r2219104168
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427135
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -346,7 +346,8 @@ assert !enableNativeBignum -> gmp != null;
->  assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
->  
->  # It is currently impossible to cross-compile GHC with Hadrian.
-> -assert stdenv.buildPlatform == stdenv.hostPlatform;
-> +assert lib.assertMsg (stdenv.buildPlatform == stdenv.hostPlatform)
-> +  "GHC >= 9.6 can't be cross-compiled. If you meant to build a cross-compiling GHC, use `buildPackages`.";
+Previously added as a dependency for glitchtip, not used anymore, build is failing.
 
-Maybe something like this to make it a tad clearer what "cross-compiled" and "cross-compiling" means?
+## Things done
 
-```suggestion
-  "GHC >= 9.6 can't be cross-compiled (build != host). If you meant to build a cross-compiling GHC (host != target), use `buildPackages`.";
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-(might also be *less* clear, not sure)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427135
+base-commit: 6c6c2229cc86932f732faea2784231ab9645dcaa
