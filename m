@@ -1,21 +1,64 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] formats.kdl: init (usage ergonomics)
-Date: Mon, 21 Jul 2025 21:46:10 +0000
-Message-ID: <426828.c3099306677@nixpkgs.nixlore.dev>
-In-Reply-To: <426828@nixpkgs.nixlore.dev>
-References: <426828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnet: july 2025 releases part 2
+Date: Mon, 21 Jul 2025 21:51:18 +0000
+Message-ID: <426786.c3099350293@nixpkgs.nixlore.dev>
+In-Reply-To: <426786@nixpkgs.nixlore.dev>
+References: <426786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-3099306677
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426786#issuecomment-3099350293
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Pardon, it might be outside of scope but is `fromKDL` a goal too? I would (metaphorically) kill to not be locked into only JSON (or worse, TOML).
+## `nixpkgs-review` result
 
-As in, using the KDL-in-Nix DSL defined here (with "documents", "splats", "nodes", etc) and returning a JSON-shaped configuration?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Something like this is potentially worth doing in the future if we want to support arbitrary KDL queries (with KQL) or validation of "KDL schema"; but it's certainly not in scope for this PR. I also don't quite get *why* you'd want to do this. In the context of Nix configuration in `evalModules`, the KDL configuration is just strictly less flexible than the existing module system, for like, no benefit.
+Command: `nixpkgs-review pr 426786`
+Commit: `aed471da9a42a53cb67a0313065eb3a7b377fdcf`
 
-If you mean, like [JSON-in-KDL](https://github.com/kdl-org/kdl/blob/main/JSON-IN-KDL.md)(-in-Nix), then yes you can totally do that with this PR. just plug the output of `kdl.generator` into another derivation that converts "JSON-in-KDL" to JSON. but Why would you do that?
+---
+### `x86_64-linux`
+
+  :white_check_mark: 38 packages built:
+
+- ArchiSteamFarm
+- autoPatchcilHook (dotnetCorePackages.autoPatchcilHook)
+- csharp-ls
+- depotdownloader
+- discordchatexporter-desktop
+- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10.aspnetcore)
+- dotnet-aspnetcore_10.man (dotnetCorePackages.aspnetcore_10_0.man, dotnetCorePackages.dotnet_10.aspnetcore.man)
+- dotnet-repl
+- dotnet-runtime_10 (dotnetCorePackages.dotnet_10.runtime, dotnetCorePackages.runtime_10_0)
+- dotnet-runtime_10.man (dotnetCorePackages.dotnet_10.runtime.man, dotnetCorePackages.runtime_10_0.man)
+- dotnet-sdk_10 (dotnetCorePackages.dotnet_10.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0-source, dotnetCorePackages.sdk_10_0_1xx)
+- dotnet-sdk_10.man (dotnetCorePackages.dotnet_10.sdk.man, dotnetCorePackages.sdk_10_0-source.man, dotnetCorePackages.sdk_10_0.man, dotnetCorePackages.sdk_10_0_1xx.man)
+- dotnet-sdk_9 (dotnetCorePackages.sdk_9_0, dotnetCorePackages.sdk_9_0_3xx)
+- dotnetCorePackages.aspnetcore_10_0-bin
+- dotnetCorePackages.dotnet_10.vmr
+- dotnetCorePackages.dotnet_10.vmr.man
+- dotnetCorePackages.runtime_10_0-bin
+- dotnetCorePackages.sdk_10_0-bin (dotnetCorePackages.sdk_10_0_1xx-bin)
+- dotnetCorePackages.sdk_9_0-bin (dotnetCorePackages.sdk_9_0_3xx-bin)
+- garnet
+- grayjay
+- kavita
+- libation
+- lumafly
+- n-m3u8dl-re
+- nexusmods-app
+- nexusmods-app-unfree
+- pablodraw
+- patchcil
+- ps3-disc-dumper
+- recyclarr
+- roslyn-ls
+- ryubing
+- rzls
+- sourcegit
+- space-station-14-launcher
+- tkmm
+- windmill
