@@ -1,35 +1,27 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-required-mounts: add driverLink symlink target to NVIDIA defaults
-Date: Mon, 21 Jul 2025 17:16:47 +0000
-Message-ID: <427203.patch.4fd1cfd4c707@nixpkgs.nixlore.dev>
-In-Reply-To: <427203@nixpkgs.nixlore.dev>
-References: <427203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.Slint.slint: init at 1.12.1
+Date: Mon, 21 Jul 2025 17:20:06 +0000
+Message-ID: <427177.rc2219803450@nixpkgs.nixlore.dev>
+In-Reply-To: <427177.rc2219653210@nixpkgs.nixlore.dev>
+References: <427177@nixpkgs.nixlore.dev> <427177.rc2219653210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427203/commits/4fd1cfd4c70736e3b507963c4d173878df68ef87
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427177#discussion_r2219803450
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
-(cherry picked from commit 0b47ed1b35e2a894f4ace1d2280220fca4a9ad2c)
----
- nixos/modules/programs/nix-required-mounts.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/applications/editors/vscode/extensions/slint.slint/default.nix b/pkgs/applications/editors/vscode/extensions/slint.slint/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    downloadPage = "https://marketplace.visualstudio.com/items?itemName=Slint.slint";
+> +    homepage = "https://github.com/slint-ui/slint/tree/master/editors/vscode";
+> +    license = lib.licenses.gpl3Only;
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "x86_64-darwin"
+> +    ];
+> +  };
 
-diff --git a/nixos/modules/programs/nix-required-mounts.nix b/nixos/modules/programs/nix-required-mounts.nix
-index 47019dafab8f..0fb83b2f8946 100644
---- a/nixos/modules/programs/nix-required-mounts.nix
-+++ b/nixos/modules/programs/nix-required-mounts.nix
-@@ -47,7 +47,10 @@ let
-     );
- 
-   driverPaths = [
-+    # opengl:
-+    # NOTE: Since driverLink is just a symlink, we need to include its target as well.
-     pkgs.addDriverRunpath.driverLink
-+    config.systemd.tmpfiles.settings.graphics-driver."/run/opengl-driver"."L+".argument
- 
-     # mesa:
-     config.hardware.graphics.package
+Done
