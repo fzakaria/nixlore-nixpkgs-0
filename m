@@ -1,27 +1,27 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] python312Packages.langgraph-sdk: 0.1.69 -> 0.2.0
-Date: Mon, 21 Jul 2025 17:49:31 +0000
-Message-ID: <427212.patch.51f989574bce@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] python312Packages.langgraph: 0.4.1 -> 0.6.1
+Date: Mon, 21 Jul 2025 17:49:32 +0000
+Message-ID: <427212.patch.3c0ed5287512@nixpkgs.nixlore.dev>
 In-Reply-To: <427212@nixpkgs.nixlore.dev>
 References: <427212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427212/commits/51f989574bce1b34fa83a9bd3faa2e606c376dce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427212/commits/3c0ed5287512b23ab9f30519eae1f051d10e8878
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.2.0
+https://github.com/langchain-ai/langgraph/releases/tag/0.6.1
 ---
- pkgs/development/python-modules/langgraph-sdk/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/langgraph/default.nix      | 25 +++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
-index 8dc6e7c23fc0..0b1ce1827528 100644
---- a/pkgs/development/python-modules/langgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/langgraph-sdk/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
+index 153206ad3c22..fa5efe2b2ba3 100644
+--- a/pkgs/development/python-modules/langgraph/default.nix
++++ b/pkgs/development/python-modules/langgraph/default.nix
+@@ -5,13 +5,14 @@
    fetchFromGitHub,
  
    # build-system
@@ -29,27 +29,81 @@ index 8dc6e7c23fc0..0b1ce1827528 100644
 +  hatchling,
  
    # dependencies
-   httpx,
-@@ -18,19 +18,19 @@
+   langchain-core,
+   langgraph-checkpoint,
+   langgraph-prebuilt,
+   langgraph-sdk,
++  pydantic,
+   xxhash,
  
+   # tests
+@@ -23,7 +24,6 @@
+   langgraph-checkpoint-sqlite,
+   langsmith,
+   psycopg,
+-  pydantic,
+   pytest-asyncio,
+   pytest-mock,
+   pytest-repeat,
+@@ -38,30 +38,33 @@
+ }:
  buildPythonPackage rec {
-   pname = "langgraph-sdk";
--  version = "0.1.69";
-+  version = "0.2.0";
+   pname = "langgraph";
+-  version = "0.4.1";
++  version = "0.6.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langgraph";
-     tag = "sdk==${version}";
--    hash = "sha256-MRs5crbUEak/fr17+lerGFY+xTm7sanUW1lZXbPBAeg=";
-+    hash = "sha256-uhVdtB/fLy0hfZKfzNV2eoO83bvKppGVl4Lm8IEscL0=";
+     tag = version;
+-    hash = "sha256-bTxtfduuuyRITZqhk15aWwxNwiZ7TMTgBOEPat6zVIc=";
++    hash = "sha256-8mubZSV1CDgYzykKaaWqn04yJldAgdGmgZDm54towWc=";
    };
  
-   sourceRoot = "${src.name}/libs/sdk-py";
+   postgresqlTestSetupPost = ''
+-    substituteInPlace tests/conftest.py \
++    substituteInPlace tests/conftest_store.py \
++      --replace-fail "DEFAULT_POSTGRES_URI = \"postgres://postgres:postgres@localhost:5442/\"" "DEFAULT_POSTGRES_URI = \"postgres:///$PGDATABASE\""
++    substituteInPlace tests/conftest_checkpointer.py \
+       --replace-fail "DEFAULT_POSTGRES_URI = \"postgres://postgres:postgres@localhost:5442/\"" "DEFAULT_POSTGRES_URI = \"postgres:///$PGDATABASE\""
+   '';
+ 
+   sourceRoot = "${src.name}/libs/langgraph";
  
 -  build-system = [ poetry-core ];
 +  build-system = [ hatchling ];
  
    dependencies = [
-     httpx
+     langchain-core
+     langgraph-checkpoint
+     langgraph-prebuilt
+     langgraph-sdk
++    pydantic
+     xxhash
+   ];
+ 
+@@ -96,10 +99,6 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
+-    # test is flaky due to pydantic error on the exception
+-    "test_doesnt_warn_valid_schema"
+-    "test_tool_node_inject_store"
+-
+     # Disabling tests that requires to create new random databases
+     "test_cancel_graph_astream"
+     "test_cancel_graph_astream_events_v2"
+@@ -114,9 +113,9 @@ buildPythonPackage rec {
+     "test_pending_writes_resume"
+     "test_remove_message_via_state_update"
+ 
+-    # pydantic.errors.PydanticForbiddenQualifier,
+-    # see https://github.com/langchain-ai/langgraph/issues/4360
+-    "test_state_schema_optional_values"
++    # Requires `langgraph dev` to be running
++    "test_remote_graph_basic_invoke"
++    "test_remote_graph_stream_messages_tuple"
+   ];
+ 
+   disabledTestPaths = [
