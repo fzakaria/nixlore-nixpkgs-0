@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.Slint.slint: init at 1.12.1
-Date: Mon, 21 Jul 2025 17:20:06 +0000
-Message-ID: <427177.rc2219803450@nixpkgs.nixlore.dev>
-In-Reply-To: <427177.rc2219653210@nixpkgs.nixlore.dev>
-References: <427177@nixpkgs.nixlore.dev> <427177.rc2219653210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kavita: 0.8.5.11 -> 0.8.7
+Date: Mon, 21 Jul 2025 17:21:31 +0000
+Message-ID: <427104.r3039034858@nixpkgs.nixlore.dev>
+In-Reply-To: <427104@nixpkgs.nixlore.dev>
+References: <427104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427177#discussion_r2219803450
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427104#pullrequestreview-3039034858
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/slint.slint/default.nix b/pkgs/applications/editors/vscode/extensions/slint.slint/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    downloadPage = "https://marketplace.visualstudio.com/items?itemName=Slint.slint";
-> +    homepage = "https://github.com/slint-ui/slint/tree/master/editors/vscode";
-> +    license = lib.licenses.gpl3Only;
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "x86_64-darwin"
-> +    ];
-> +  };
+Approved.
 
-Done
+Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
