@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-lsp: init at 0.1.1
-Date: Mon, 21 Jul 2025 16:32:12 +0000
-Message-ID: <427033.rc2219694496@nixpkgs.nixlore.dev>
-In-Reply-To: <427033.rc2218096498@nixpkgs.nixlore.dev>
-References: <427033@nixpkgs.nixlore.dev> <427033.rc2218096498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdcc-cli: Init with 0.1.0
+Date: Mon, 21 Jul 2025 16:40:14 +0000
+Message-ID: <427039.r3038893207@nixpkgs.nixlore.dev>
+In-Reply-To: <427039@nixpkgs.nixlore.dev>
+References: <427039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427033#discussion_r2219694496
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427039#pullrequestreview-3038893207
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/md/md-lsp/package.nix b/pkgs/by-name/md/md-lsp/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "md-lsp";
-> +  version = "0.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "mahyarmirrashed"; # "matkrin";
-> +    repo = "md-lsp";
-> +    rev = "69f8f0f0fe3b5cebb6cfb0a3c686529e75540b05"; # modify this
+Changes requested.
 
-Oh fair enough, I'll revisit this later then :)
+Once again: regroup your edits
+- first the new maintainer entry
+- second the new package
