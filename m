@@ -1,49 +1,54 @@
-From: "Kalle Fagerberg" <kalle.fagerberg@riskident.com>
+From: "tuxy" <tuxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-klock: 0.8.1 -> 0.8.2
-Date: Mon, 21 Jul 2025 12:26:06 +0000
-Message-ID: <427131.patch.90c4055f173b@nixpkgs.nixlore.dev>
-In-Reply-To: <427131@nixpkgs.nixlore.dev>
-References: <427131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xenia-canary: 0-unstable-2025-07-07 -> 0-unstable-2025-07-21
+Date: Mon, 21 Jul 2025 12:26:16 +0000
+Message-ID: <427125.c3096533558@nixpkgs.nixlore.dev>
+In-Reply-To: <427125@nixpkgs.nixlore.dev>
+References: <427125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427131/commits/90c4055f173b367fa38d046c349c25ce2e0e4653
-X-GitHub-Login: applejag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427125#issuecomment-3096533558
+X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-klock/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/kubectl-klock/package.nix b/pkgs/by-name/ku/kubectl-klock/package.nix
-index 9564a40b22e4..0374e5f880bd 100644
---- a/pkgs/by-name/ku/kubectl-klock/package.nix
-+++ b/pkgs/by-name/ku/kubectl-klock/package.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule rec {
-   pname = "kubectl-klock";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-@@ -15,7 +15,7 @@ buildGoModule rec {
-     owner = "applejag";
-     repo = "kubectl-klock";
-     rev = "v${version}";
--    hash = "sha256-WKWaQ7VKzlfgYb5B/GmcUKTjxfFRctt+N+zRJcOGukA=";
-+    hash = "sha256-Ajq3/JUnaIcz6FnC2nP9H/+oKJXQSca+mRpPSkG/xY0=";
-   };
- 
-   ldflags = [
-@@ -24,7 +24,7 @@ buildGoModule rec {
-     "-X main.version=${version}"
-   ];
- 
--  vendorHash = "sha256-FWfAn3ZWScIXbdv3zwwZxFyMkpzJHZJuhxe22qvv1ac=";
-+  vendorHash = "sha256-fuq073g1RG4cfFzs5eoMOytE9Ra32HgUFG/yQDYc2JE=";
- 
-   postInstall = ''
-     makeWrapper $out/bin/kubectl-klock $out/bin/kubectl_complete-klock --add-flags __complete
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 427125`
+
+Logs: https://github.com/tuxy/nixpkgs-review-gha/actions/runs/16416726403
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- xenia-canary
+
+---
+
+Error logs: `x86_64-linux`
+
+xenia-canary
+<pre>Generated build/xenia-gpu-vulkan.cmake...
+Generated build/xenia-hid.cmake...
+Generated build/xenia-hid-nop.cmake...
+Generated build/xenia-hid-skylander.cmake...
+Generated build/xenia-kernel.cmake...
+Generated build/xenia-patcher.cmake...
+Generated build/xenia-ui.cmake...
+Generated build/xenia-ui-vulkan.cmake...
+Generated build/xenia-vfs.cmake...
+Generated build/xenia-apu-sdl.cmake...
+Generated build/xenia-helper-sdl.cmake...
+Generated build/xenia-hid-sdl.cmake...
+Done (3893ms).
+
+Success!
+WARNING: Git should be installed and on PATH. Version info will be omitted from all binaries!
+
+usage: xenia-build [-h]
+                   {setup,pull,premake,build,buildshaders,devenv,gentests,test,gputest,clean,nuke,lint,format,style,tidy,stub} ...
+xenia-build: error: unrecognized arguments: -j 4</pre>
