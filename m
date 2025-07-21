@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastui: init at 0.1.0
-Date: Mon, 21 Jul 2025 01:57:27 +0000
-Message-ID: <427028.c3095023434@nixpkgs.nixlore.dev>
-In-Reply-To: <427028@nixpkgs.nixlore.dev>
-References: <427028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: Mark powerpc64-linux as badPlatform
+Date: Mon, 21 Jul 2025 01:57:52 +0000
+Message-ID: <426938.r3036327343@nixpkgs.nixlore.dev>
+In-Reply-To: <426938@nixpkgs.nixlore.dev>
+References: <426938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427028#issuecomment-3095023434
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426938#pullrequestreview-3036327343
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this should be merged at this time either.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
