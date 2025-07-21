@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "itpropro" <itpropro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add manpage for "psql' in postgresql package
-Date: Mon, 21 Jul 2025 14:27:10 +0000
-Message-ID: <425808.c3097016840@nixpkgs.nixlore.dev>
-In-Reply-To: <425808@nixpkgs.nixlore.dev>
-References: <425808@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rich-cli
+Date: Mon, 21 Jul 2025 16:02:44 +0000
+Message-ID: <425800.c3097357581@nixpkgs.nixlore.dev>
+In-Reply-To: <425800@nixpkgs.nixlore.dev>
+References: <425800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425808#issuecomment-3097016840
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425800#issuecomment-3097357581
+X-GitHub-Login: itpropro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do build manpages for postgresql. They are in the `man` output. This also has a manpage for `psql`:
-
-```
-/nix/store/15sqf4g17as61whwvwqcylx4sva9gsw3-postgresql-17.5-man/share/man/man1/psql.1.gz
-```
+`tidal-hifi`, `obsidian` and `discord` are also impacted by the broken python-textual package.
