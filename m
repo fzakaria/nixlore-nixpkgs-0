@@ -1,19 +1,21 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "guilherme-n-l" <guilherme-n-l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.23.4 -> 0.24.0
-Date: Mon, 21 Jul 2025 17:58:14 +0000
-Message-ID: <426899.r3039149886@nixpkgs.nixlore.dev>
-In-Reply-To: <426899@nixpkgs.nixlore.dev>
-References: <426899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdcc-cli: Init with 0.1.0
+Date: Mon, 21 Jul 2025 18:02:57 +0000
+Message-ID: <427039.c3097870635@nixpkgs.nixlore.dev>
+In-Reply-To: <427039@nixpkgs.nixlore.dev>
+References: <427039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426899#pullrequestreview-3039149886
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427039#issuecomment-3097870635
+X-GitHub-Login: guilherme-n-l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Once again: regroup your edits
+> 
+> - first the new maintainer entry
+> 
+> - second the new package
 
-Looks good and built for me.
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Does it have to be in that order? Already grouped into 2 commits, maybe I am missunderstanding what you are saying.
