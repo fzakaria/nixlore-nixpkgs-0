@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.183.0 -> 3.184.0
-Date: Mon, 21 Jul 2025 20:47:29 +0000
-Message-ID: <427103.merged.1753130849@nixpkgs.nixlore.dev>
-In-Reply-To: <427103@nixpkgs.nixlore.dev>
-References: <427103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conduktor-ctl: 0.6.1 -> 0.6.2
+Date: Mon, 21 Jul 2025 20:48:22 +0000
+Message-ID: <427164.merged.1753130902@nixpkgs.nixlore.dev>
+In-Reply-To: <427164@nixpkgs.nixlore.dev>
+References: <427164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427164
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c3ca32fde876d918df21fe2c8d8dea66cc97b3f.
+Merged into master as a30733272c9d4c443baacba3bbd7f77a2a744eff.
