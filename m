@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "silmaril42" <silmaril42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsncd: Skip some tests on big-endian
-Date: Mon, 21 Jul 2025 09:08:56 +0000
-Message-ID: <426747.c3095825081@nixpkgs.nixlore.dev>
-In-Reply-To: <426747@nixpkgs.nixlore.dev>
-References: <426747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] add jalbum 37.7
+Date: Mon, 21 Jul 2025 09:55:46 +0000
+Message-ID: <426724.c3095979967@nixpkgs.nixlore.dev>
+In-Reply-To: <426724@nixpkgs.nixlore.dev>
+References: <426724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426747#issuecomment-3095825081
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426724#issuecomment-3095979967
+X-GitHub-Login: silmaril42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@picnoir I'm using an old PowerMac G5, which is currently building its way up to an installer ISO - submitting PRs like this as I stumble upon issues.
+I am not sure how we can handle this:
+The download version changes without a change in the version number on the website.
+They only tell us it's 37.7, while the content is updated and changes the third digit (currently 37.7.3), which we see in the splash screen of the starting application (I don't know yet, if there are other places with this information).
