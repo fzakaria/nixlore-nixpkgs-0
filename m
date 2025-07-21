@@ -1,27 +1,59 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] POC: automated linting of nixpkgs with rules files
-Date: Mon, 21 Jul 2025 10:23:32 +0000
-Message-ID: <427098.c3096072503@nixpkgs.nixlore.dev>
-In-Reply-To: <427098@nixpkgs.nixlore.dev>
-References: <427098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wolfssl: 5.7.6 -> 5.8.2
+Date: Mon, 21 Jul 2025 10:29:50 +0000
+Message-ID: <427106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427098#issuecomment-3096072503
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427106
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some experiments with ast-grep as well, while refactoring `substituteAll` to `replaceVars`, see https://github.com/technowledgy/refactor-tractor. The rules I used there are also auto-fixing.
+Changelogs:
+- v5.8.0: https://github.com/wolfSSL/wolfssl/releases/tag/v5.8.0-stable
+- v5.8.2: https://github.com/wolfSSL/wolfssl/releases/tag/v5.8.2-stable
 
-You already mentioned that ast-grep can parse other code, too. Most importantly, it's possible to set up language injections, for example for bash code. There is a very limited example for some special cases here: https://github.com/technowledgy/refactor-tractor/commit/200fc187f04ded6a130c9b48cab6eed2eed9f9df. This means, it would be possible to lint the bash code *inside* nix expressions, too.
+Includes security fixes for CVE-2025-7395 (High), CVE-2025-7394 (Med) and CVE-2025-7396 (Low)
 
-> There is prior art such as nixpkgs-vet, nixpkgs-hammer, etc... The difference here is that the rules would live in rule files, sitting in nixpkgs. By having them here, it makes it easy to understand, discuss and evolve them alongside the code.
+## Things done
 
-Having linting rules live in files inside the nixpkgs repo is certainly a big plus, I think. On the flip side, I think this would probably not be able to replace any of the existing tools: Certainly not treefmt / nixfmt. But also not `nixpkgs-vet`, because this implements some rules that are impossible to express in ast-grep: Stuff like where the files are created, where relative paths point (not outside the by-name folder) etc.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Personally, I think ast-grep's biggest value is in the ability to do ad-hoc stuff. To experiment. To codify treewides. To do migrations from one pattern to another.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-That being said, I could still imagine something where we add another ast-grep job to CI. This would allow people to experiment and codify certain rules. Imho, the goal should then be to move those rules to `nixpkgs-vet` once they have been stabilized.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Although I already see one example in this PR of a rule, that I would not like to have in nixpkgs-vet / any *other* repo: Everything that refers to specific attributes in nixpkgs and keeps a list of those, should stay in-tree forever. Otherwise, we're moving into what `cabal2nix` currently does, and that's really annoying to deal with. Ofc, we could also do that with config files for nixpkgs-vet.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427106
+base-commit: 14736ae590e8835272d6ef367210543161ad2ac8
