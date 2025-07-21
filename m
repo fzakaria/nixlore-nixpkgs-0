@@ -1,33 +1,41 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graalvmPackages.graalvm-ce-musl: remove assert
-Date: Mon, 21 Jul 2025 15:30:03 +0000
-Message-ID: <427179.patch.1e97ae17b31a@nixpkgs.nixlore.dev>
-In-Reply-To: <427179@nixpkgs.nixlore.dev>
-References: <427179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grub2_efi: turn asserts into meta.broken
+Date: Mon, 21 Jul 2025 15:37:56 +0000
+Message-ID: <427180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427179/commits/1e97ae17b31adb31b98255d850e2fbdd822ec917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427180
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will fail with an "musl is not supported on this system" anyway.
-The difference is, that this error via `musl`'s `meta.platforms` can be
-caught properly by CI, but the assert can not without ugly workarounds.
----
- .../compilers/graalvm/community-edition/buildGraalvm.nix         | 1 -
- 1 file changed, 1 deletion(-)
+`meta.broken` can be caught properly by CI, but asserts can not. This has the same intended effect of signaling invalid combinations of arguments.
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-index df80f2fcc13e..004dfc4ef37a 100644
---- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-@@ -23,7 +23,6 @@
-   ...
- }@args:
- 
--assert useMusl -> stdenv.hostPlatform.isLinux;
- let
-   extraArgs = builtins.removeAttrs args [
-     "lib"
+Related: #426629
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427180
+base-commit: 469893fa97b03404a77336d0c41fcdb554524448
