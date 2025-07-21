@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.wheel: fix outdated hash
-Date: Mon, 21 Jul 2025 21:15:22 +0000
-Message-ID: <427251.reopened.1753132522@nixpkgs.nixlore.dev>
-In-Reply-To: <427251@nixpkgs.nixlore.dev>
-References: <427251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scid-vs-pc: set mainProgram
+Date: Mon, 21 Jul 2025 21:15:46 +0000
+Message-ID: <427244.merged.1753132546@nixpkgs.nixlore.dev>
+In-Reply-To: <427244@nixpkgs.nixlore.dev>
+References: <427244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427251
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427244
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as bafcdb900c6a1b147789db7a9a95b55b08bfb1ee.
