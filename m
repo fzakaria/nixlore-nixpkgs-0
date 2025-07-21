@@ -1,15 +1,17 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcscliteWithPolkit: mark as broken on darwin
-Date: Mon, 21 Jul 2025 22:50:31 +0000
-Message-ID: <427194.merged.1753138231@nixpkgs.nixlore.dev>
-In-Reply-To: <427194@nixpkgs.nixlore.dev>
-References: <427194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic-wayland: drop darwin as supported platform
+Date: Mon, 21 Jul 2025 22:51:10 +0000
+Message-ID: <427196.r3040111225@nixpkgs.nixlore.dev>
+In-Reply-To: <427196@nixpkgs.nixlore.dev>
+References: <427196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427196#pullrequestreview-3040111225
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f81c7d6bb252505b47da3b11d9f9f1fd16c2611d.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
