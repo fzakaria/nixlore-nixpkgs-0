@@ -1,28 +1,18 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zoom-us: avoid manual throw
-Date: Mon, 21 Jul 2025 14:32:14 +0000
-Message-ID: <426878.rc2219406159@nixpkgs.nixlore.dev>
-In-Reply-To: <426878.rc2219379434@nixpkgs.nixlore.dev>
-References: <426878@nixpkgs.nixlore.dev> <426878.rc2219379434@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jul 2025 14:34:19 +0000
+Message-ID: <426878.c3097043657@nixpkgs.nixlore.dev>
+In-Reply-To: <426878@nixpkgs.nixlore.dev>
+References: <426878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426878#discussion_r2219406159
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426878#issuecomment-3097043657
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-> @@ -83,9 +82,9 @@ let
->  
->    unpacked = stdenv.mkDerivation {
->      pname = "zoom";
-> -    version = versions.${system} or throwSystem;
-> +    version = versions.${system} or "";
->  
-> -    src = srcs.${system} or throwSystem;
-> +    src = srcs.${system};
+@wolfgangwalther :
+> [...] See the maintainer guide for how: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#tools-for-maintainers
 
-We could keep that, yes. I just felt it was kind of pointless, because the user basically already *had* the same error message and opted to ignore it.
-
-Your call, as the maintainers, which way you'd prefer.
+I think I missed the invitation as I didn't have two factor authentication enabled at that time.  Is there a way to request an invitation without a matrix account?
