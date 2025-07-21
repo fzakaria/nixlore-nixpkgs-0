@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tuxy" <tuxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roddhjav-apparmor-rules: 0-unstable-2025-07-12 -> 0-unstable-2025-07-20
-Date: Mon, 21 Jul 2025 12:11:14 +0000
-Message-ID: <427124.patch.339ec2488688@nixpkgs.nixlore.dev>
-In-Reply-To: <427124@nixpkgs.nixlore.dev>
-References: <427124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xenia-canary: 0-unstable-2025-07-07 -> 0-unstable-2025-07-21
+Date: Mon, 21 Jul 2025 12:16:35 +0000
+Message-ID: <427125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427124/commits/339ec24886886c14b209b353789d5ba4b5d5ab77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427125
+X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/xenia-canary/xenia-canary/pull/665
+https://github.com/xenia-canary/xenia-canary/pull/666
+https://github.com/xenia-canary/xenia-canary/pull/668
 
-diff --git a/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix b/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-index fc6f025c68cd..6e356c0b7374 100644
---- a/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-+++ b/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "roddhjav-apparmor-rules";
--  version = "0-unstable-2025-07-12";
-+  version = "0-unstable-2025-07-20";
- 
-   src = fetchFromGitHub {
-     owner = "roddhjav";
-     repo = "apparmor.d";
--    rev = "8fc70859aaef7cc20181ac6d115a6ff8ca5a9162";
--    hash = "sha256-MbbjiLa24PxaD7ZizR2CbTPy6yDFZTAV3QurFyYb3r8=";
-+    rev = "e490a11c1a2ecfadd2cbc0759d77f4706bc2ee61";
-+    hash = "sha256-+UWVKs3xKitt8B/QCugnTuQaxWCgFcetJQ2RQNUDy00=";
-   };
- 
-   dontConfigure = true;
+665 & 666 contain build improvements
+668 contains a range of optimizations
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427125
+base-commit: 331574afcebd01f54520518e576f4bbc9a9b3144
