@@ -1,27 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pike: init at v8.0.2020
-Date: Mon, 21 Jul 2025 18:51:57 +0000
-Message-ID: <427071.c3097994272@nixpkgs.nixlore.dev>
-In-Reply-To: <427071@nixpkgs.nixlore.dev>
-References: <427071@nixpkgs.nixlore.dev>
+Subject: Re: Policy needed for PRs that are seemingly abandoned by their author
+Date: Mon, 21 Jul 2025 18:52:03 +0000
+Message-ID: <427163.c3097994498@nixpkgs.nixlore.dev>
+In-Reply-To: <427163@nixpkgs.nixlore.dev>
+References: <427163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427071#issuecomment-3097994272
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427163#issuecomment-3097994498
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+After over a year of inactivity? Sure if that's the policy we settle on then I guess, but IMO forgetting about a PR is more on the scale of a month or two. And how long to wait after they don't respond yet again?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427071`
-Commit: `e050deb268589d9bdb59697f2fc83272482a55ff`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pike
+I also don't really understand the possessiveness over solving a given issue - of course giving credit is required, but that doesn't mean no one else should ever try to solve the same problem, I don't really consider that it makes sense (nor does it benefit nixpkgs) to have some sort of squatting rights in PRs.
