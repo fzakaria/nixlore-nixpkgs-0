@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2.28.28 -> 2.28.29
-Date: Mon, 21 Jul 2025 05:22:34 +0000
-Message-ID: <426782.c3095246826@nixpkgs.nixlore.dev>
-In-Reply-To: <426782@nixpkgs.nixlore.dev>
-References: <426782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: move throws to aliases
+Date: Mon, 21 Jul 2025 06:09:45 +0000
+Message-ID: <426639.merged.1753078185@nixpkgs.nixlore.dev>
+In-Reply-To: <426639@nixpkgs.nixlore.dev>
+References: <426639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426782#issuecomment-3095246826
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426639
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 174e6bba7ac6d1da0f5c67f0cecccb8667e32ba9.
