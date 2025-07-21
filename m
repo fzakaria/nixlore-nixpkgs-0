@@ -1,15 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/programs/zsh/zsh-syntax-highlighting: not guaranteed to be sourced last in .zshrc
-Date: Mon, 21 Jul 2025 03:57:39 +0000
-Message-ID: <427051.c3095142868@nixpkgs.nixlore.dev>
-In-Reply-To: <427051@nixpkgs.nixlore.dev>
-References: <427051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec: init module
+Date: Mon, 21 Jul 2025 03:59:42 +0000
+Message-ID: <426875.rc2218139657@nixpkgs.nixlore.dev>
+In-Reply-To: <426875.r3036398967@nixpkgs.nixlore.dev>
+References: <426875@nixpkgs.nixlore.dev> <426875.r3036398967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427051#issuecomment-3095142868
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875#discussion_r2218139657
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't say anything, my only submission was an LS_COLORS integration 🤷
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -0,0 +1,924 @@
+> [...]
+> +      default = "crowdsec";
+> +    };
+> +
+> +    group = mkOption {
+> +      type = types.str;
+> +      description = "The group to run crowdsec as";
+> +      default = "crowdsec";
+> +    };
+
+Is it possible to use `dynamicUser` instead? I believe that would be preferable.
