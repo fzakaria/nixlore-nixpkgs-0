@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sncli: init at 0.4.4
-Date: Mon, 21 Jul 2025 21:25:56 +0000
-Message-ID: <427228.rc2220379362@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jul 2025 21:26:07 +0000
+Message-ID: <427228.rc2220379761@nixpkgs.nixlore.dev>
 In-Reply-To: <427228.patch.fd12678744fa@nixpkgs.nixlore.dev>
 References: <427228@nixpkgs.nixlore.dev> <427228.patch.fd12678744fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427228#discussion_r2220379362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427228#discussion_r2220379761
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sn/sncli/package.nix b/pkgs/by-name/sn/sncli/package.nix
 > @@ -0,0 +1,48 @@
 > [...]
-> +  propagatedBuildInputs = with python3Packages; [
-> +    urwid
 > +    requests
 > +    __Simperium3
 > +    setuptools
 > +  ];
 > +
 > +  doCheck = false;
+> +
+> +  meta = with lib; {
 
-Why disabling the checks ?
+Remove `with lib;`.
