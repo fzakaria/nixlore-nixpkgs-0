@@ -1,27 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-lsp: init at 0.1.1
-Date: Mon, 21 Jul 2025 02:51:37 +0000
-Message-ID: <427033.rc2218096498@nixpkgs.nixlore.dev>
-In-Reply-To: <427033.patch.9c249131f3a8@nixpkgs.nixlore.dev>
-References: <427033@nixpkgs.nixlore.dev> <427033.patch.9c249131f3a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.httpx-aiohttp: init at 0.1.8
+Date: Mon, 21 Jul 2025 03:01:15 +0000
+Message-ID: <426983.rc2218102264@nixpkgs.nixlore.dev>
+In-Reply-To: <426983.patch.53042a3cf6a9@nixpkgs.nixlore.dev>
+References: <426983@nixpkgs.nixlore.dev> <426983.patch.53042a3cf6a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427033#discussion_r2218096498
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426983#discussion_r2218102264
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/md/md-lsp/package.nix b/pkgs/by-name/md/md-lsp/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/development/python-modules/httpx-aiohttp/default.nix b/pkgs/development/python-modules/httpx-aiohttp/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "md-lsp";
-> +  version = "0.1.0";
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "mahyarmirrashed"; # "matkrin";
-> +    repo = "md-lsp";
-> +    rev = "69f8f0f0fe3b5cebb6cfb0a3c686529e75540b05"; # modify this
+> +  pythonImportsCheck = [
+> +    "httpx_aiohttp"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Transports for httpx to work atop aiohttp.";
 
-Please remove these comments, they are pointless.
+```suggestion
+    description = "Transports for httpx to work atop aiohttp";
+```
