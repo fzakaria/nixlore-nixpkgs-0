@@ -1,15 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jjramsey" <jjramsey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgt-puzzles: 20250627.8314b03 -> 20250714.880288c
-Date: Mon, 21 Jul 2025 11:31:06 +0000
-Message-ID: <426833.merged.1753097466@nixpkgs.nixlore.dev>
-In-Reply-To: <426833@nixpkgs.nixlore.dev>
-References: <426833@nixpkgs.nixlore.dev>
+Subject: Re: sddm-astronaut: Contains components inconsistent with stated license
+Date: Mon, 21 Jul 2025 11:40:23 +0000
+Message-ID: <426796.c3096365849@nixpkgs.nixlore.dev>
+In-Reply-To: <426796@nixpkgs.nixlore.dev>
+References: <426796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426833
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426796#issuecomment-3096365849
+X-GitHub-Login: jjramsey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3257c711ce4b3ef253fde38527356f0dbdc4b4d2.
+> Would it be fine if we remove those specific wallpapers/fonts? 
+
+Probably, but without the wallpapers, there isn't much of a theme left.
+
+> The fonts aren't packaged at the moment anyways.
+
+Well, they are still included with the theme. IIRC, I saw them in the `/run/current-system/sw/share/sddm/themes/sddm-astronaut-theme/Fonts` folder.
