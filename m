@@ -1,20 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] peertube: remove spawn
-Date: Mon, 21 Jul 2025 16:48:34 +0000
-Message-ID: <427195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] peertube: remove spawn
+Date: Mon, 21 Jul 2025 16:48:35 +0000
+Message-ID: <427195.patch.04f62c8c0a65@nixpkgs.nixlore.dev>
+In-Reply-To: <427195@nixpkgs.nixlore.dev>
+References: <427195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427195/commits/04f62c8c0a65f78097c3ce632473bc86333e0a28
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #427111.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1c1d6a725a93c0e2f311f42043254fe2e9b3247c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/427195
-base-commit: 92c2e04a475523e723c67ef872d8037379073681
+ nixos/modules/services/web-apps/peertube.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+index 7eb61da55bad..c4b0186a77b4 100644
+--- a/nixos/modules/services/web-apps/peertube.nix
++++ b/nixos/modules/services/web-apps/peertube.nix
+@@ -32,7 +32,6 @@ let
+     "@obsolete"
+     "@privileged"
+     "@setuid"
+-    "@spawn"
+   ];
+ 
+   cfgService = {
