@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytest-unmagic: 1.0.0 -> 1.0.1
-Date: Mon, 21 Jul 2025 16:32:28 +0000
-Message-ID: <425845.merged.1753115548@nixpkgs.nixlore.dev>
-In-Reply-To: <425845@nixpkgs.nixlore.dev>
-References: <425845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapidraw: init at 1.2.12
+Date: Mon, 21 Jul 2025 16:53:18 +0000
+Message-ID: <425819.rc2219743294@nixpkgs.nixlore.dev>
+In-Reply-To: <425819.rc2217733604@nixpkgs.nixlore.dev>
+References: <425819@nixpkgs.nixlore.dev> <425819.rc2217733604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425845
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819#discussion_r2219743294
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ecd39518ba882ec326d4057f4ddd139b67cf6c9.
+> diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +
+> +  # Post-installation steps to install icons and set up the environment
+> +  postInstall = ''
+> +    # Copy    # Wrap binary with environment variables to let onyx load
+> +    wrapProgram $out/bin/rapidraw \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs} \
+> +      --set ORT_STRATEGY "system" \
+> +      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}" \
+
+done!
