@@ -1,62 +1,53 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.pytest-shutil: update dependencies
-Date: Mon, 21 Jul 2025 19:20:13 +0000
-Message-ID: <427223.patch.1b605d262685@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.pytest-fixture-config: run tests
+Date: Mon, 21 Jul 2025 19:20:14 +0000
+Message-ID: <427223.patch.24da9d76be6d@nixpkgs.nixlore.dev>
 In-Reply-To: <427223@nixpkgs.nixlore.dev>
 References: <427223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427223/commits/1b605d262685f86659acbb57fe64dfd34c5fb7b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427223/commits/24da9d76be6d7c1c51b252ebf4b4882234cff676
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-shutil/default.nix          | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ .../python-modules/pytest-fixture-config/default.nix  | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-shutil/default.nix b/pkgs/development/python-modules/pytest-shutil/default.nix
-index 36b88d7ffea3..8636389eb12b 100644
---- a/pkgs/development/python-modules/pytest-shutil/default.nix
-+++ b/pkgs/development/python-modules/pytest-shutil/default.nix
-@@ -6,12 +6,9 @@
- 
-   # build-time
+diff --git a/pkgs/development/python-modules/pytest-fixture-config/default.nix b/pkgs/development/python-modules/pytest-fixture-config/default.nix
+index b00643e7749a..c39764c6cfe2 100644
+--- a/pkgs/development/python-modules/pytest-fixture-config/default.nix
++++ b/pkgs/development/python-modules/pytest-fixture-config/default.nix
+@@ -3,8 +3,9 @@
+   buildPythonPackage,
+   fetchFromGitHub,
    setuptools,
 -  setuptools-git,
- 
-   # runtime
    pytest,
--  mock,
--  path,
-   execnet,
-   termcolor,
-   six,
-@@ -31,14 +28,11 @@ buildPythonPackage {
++  pytestCheckHook,
++  six,
+ }:
  
-   build-system = [
+ buildPythonPackage rec {
+@@ -23,14 +24,16 @@ buildPythonPackage rec {
+     cd pytest-fixture-config
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
      setuptools
 -    setuptools-git
    ];
  
    buildInputs = [ pytest ];
  
-   dependencies = [
--    mock
--    path
-     execnet
-     termcolor
-     six
-@@ -46,10 +40,7 @@ buildPythonPackage {
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++    six
++  ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  disabledTests = [
--    "test_pretty_formatter"
--  ]
--  ++ lib.optionals isPyPy [
-+  disabledTests = lib.optionals isPyPy [
-     "test_run"
-     "test_run_integration"
-   ];
+   meta = with lib; {
+     changelog = "https://github.com/man-group/pytest-plugins/blob/${src.tag}/CHANGES.md";
