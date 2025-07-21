@@ -1,15 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] llvmPackages_{21: init from 21.1.0-rc1,git: 21.0.0-unstable-2025-07-12 -> 22.0.0-unstable-2025-07-17}
-Date: Mon, 21 Jul 2025 07:48:18 +0000
-Message-ID: <427079.merged.1753084098@nixpkgs.nixlore.dev>
-In-Reply-To: <427079@nixpkgs.nixlore.dev>
-References: <427079@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-07-17_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 21 Jul 2025 07:48:41 +0000
+Message-ID: <427059.merged.1753084121@nixpkgs.nixlore.dev>
+In-Reply-To: <427059@nixpkgs.nixlore.dev>
+References: <427059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427059
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b90742951392eda880bb204a3d6682265ce3e505.
+Merged into master as 6affcbd46929cc01dc415e83252ebf7ac61c355f.
