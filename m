@@ -1,15 +1,19 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvscode-server: 1.99.3 -> 1.101.2
-Date: Mon, 21 Jul 2025 14:11:04 +0000
-Message-ID: <427156.closed.1753107064@nixpkgs.nixlore.dev>
-In-Reply-To: <427156@nixpkgs.nixlore.dev>
-References: <427156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] winbox4: 4.0beta21 -> 4.0beta26
+Date: Mon, 21 Jul 2025 14:14:37 +0000
+Message-ID: <427148.r3038332761@nixpkgs.nixlore.dev>
+In-Reply-To: <427148@nixpkgs.nixlore.dev>
+References: <427148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427156
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427148#pullrequestreview-3038332761
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+waiting for nixpkgs review
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
