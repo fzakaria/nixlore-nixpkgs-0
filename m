@@ -1,15 +1,27 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "hensoko" <hensoko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: clarify scope of debugHook feature in the test driver
-Date: Mon, 21 Jul 2025 07:59:37 +0000
-Message-ID: <426935.merged.1753084777@nixpkgs.nixlore.dev>
-In-Reply-To: <426935@nixpkgs.nixlore.dev>
-References: <426935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solidtime-desktop: init at 0.0.42
+Date: Mon, 21 Jul 2025 08:13:37 +0000
+Message-ID: <426985.c3095678712@nixpkgs.nixlore.dev>
+In-Reply-To: <426985@nixpkgs.nixlore.dev>
+References: <426985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426935
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426985#issuecomment-3095678712
+X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10d564cb5c7dccd8dce0cf7dc09ebbe5ae5293f4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426985`
+Commit: `6ee98c3aa3f59317e64500f9678449b8447a20dd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- solidtime-desktop
