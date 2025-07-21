@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvscode-server: 1.99.3 -> 1.101.2
-Date: Mon, 21 Jul 2025 18:02:30 +0000
-Message-ID: <425995.merged.1753120950@nixpkgs.nixlore.dev>
-In-Reply-To: <425995@nixpkgs.nixlore.dev>
-References: <425995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: support vegehub component
+Date: Mon, 21 Jul 2025 19:25:08 +0000
+Message-ID: <425966.merged.1753125908@nixpkgs.nixlore.dev>
+In-Reply-To: <425966@nixpkgs.nixlore.dev>
+References: <425966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425995
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425966
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e2c8a033540d47870ba0a26febfec7ddb397bf4.
+Merged into master as 0eef7654a0ab0e350abc7901e87899fd164634bd.
