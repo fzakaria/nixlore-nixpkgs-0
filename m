@@ -1,21 +1,55 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policy needed for PRs that are seemingly abandoned by their author
-Date: Mon, 21 Jul 2025 19:02:40 +0000
-Message-ID: <427163.c3098022854@nixpkgs.nixlore.dev>
-In-Reply-To: <427163@nixpkgs.nixlore.dev>
-References: <427163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-ng: drop ocaml <=4.08
+Date: Mon, 21 Jul 2025 19:07:00 +0000
+Message-ID: <427222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427163#issuecomment-3098022854
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427222
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After over a year of inactivity?
+Following #222692, this PR drops all versions of OCaml between 4.00.1 (from 2012) and 4.08 (from 2019).
 
-Life happens. This entire community is pretty much comprised of volunteers/hobbyists who can't always have this project on their minds. I don't think it's unreasonable to ask and then wait a day or two before moving forward with a different PR.
+## Things done
 
-> I don't really consider that it makes sense (nor does it benefit nixpkgs) to have some sort of squatting rights in PRs.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-In my opinion it's not about squatting rights, but about communication. I think it's overall beneficial for a project, especially one as large as Nixpkgs, to have some base-level communication between the parties involved so that things don't get complicated and confusing. Imagine if you start making your PR, and within a few days the original author comes back and decides to continue their work. Unlikely scenario sure, but what do we do then? Stuff like that could be avoided with a quick bit of communication, you don't have to wait days, because like you said, a year of inactivity is a pretty clear indicator that priorities have shifted for that person, but some minimum communication would just be beneficial to everyone involved, so there's full clarity on what's going to happen.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427222
+base-commit: 26ff07374d73542a7ac9270398a18a4ac758c86e
