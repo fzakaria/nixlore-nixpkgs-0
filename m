@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pyvista: 0.45.2 -> 0.45.3
-Date: Mon, 21 Jul 2025 01:16:05 +0000
-Message-ID: <426822.c3094986477@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jul 2025 01:32:42 +0000
+Message-ID: <426822.c3095001741@nixpkgs.nixlore.dev>
 In-Reply-To: <426822@nixpkgs.nixlore.dev>
 References: <426822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426822#issuecomment-3094986477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426822#issuecomment-3095001741
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 426822`
 Commit: `e801862a1fd51610d5155d7c123e2a82f586fe94`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 6 packages built:
 
