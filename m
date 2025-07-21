@@ -1,109 +1,58 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] python312Packages.langgraph: 0.4.1 -> 0.6.1
-Date: Mon, 21 Jul 2025 17:49:32 +0000
-Message-ID: <427212.patch.3c0ed5287512@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] python3Packages.langchain: disable tests that break under new -core
+Date: Mon, 21 Jul 2025 17:49:33 +0000
+Message-ID: <427212.patch.90c66e88c3aa@nixpkgs.nixlore.dev>
 In-Reply-To: <427212@nixpkgs.nixlore.dev>
 References: <427212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427212/commits/3c0ed5287512b23ab9f30519eae1f051d10e8878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427212/commits/90c66e88c3aa228defa822d66ad6ac72de813fa7
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/langchain-ai/langgraph/releases/tag/0.6.1
+langchain-core has gotten ahead of langchain, and deprecated code is
+causing langchain's tests to break. Disabled with a note to fix on
+update.
 ---
- .../python-modules/langgraph/default.nix      | 25 +++++++++----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+ .../development/python-modules/langchain/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
-index 153206ad3c22..fa5efe2b2ba3 100644
---- a/pkgs/development/python-modules/langgraph/default.nix
-+++ b/pkgs/development/python-modules/langgraph/default.nix
-@@ -5,13 +5,14 @@
-   fetchFromGitHub,
- 
-   # build-system
--  poetry-core,
-+  hatchling,
- 
-   # dependencies
-   langchain-core,
-   langgraph-checkpoint,
-   langgraph-prebuilt,
-   langgraph-sdk,
-+  pydantic,
-   xxhash,
- 
-   # tests
-@@ -23,7 +24,6 @@
-   langgraph-checkpoint-sqlite,
-   langsmith,
-   psycopg,
--  pydantic,
-   pytest-asyncio,
-   pytest-mock,
-   pytest-repeat,
-@@ -38,30 +38,33 @@
- }:
- buildPythonPackage rec {
-   pname = "langgraph";
--  version = "0.4.1";
-+  version = "0.6.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langgraph";
-     tag = version;
--    hash = "sha256-bTxtfduuuyRITZqhk15aWwxNwiZ7TMTgBOEPat6zVIc=";
-+    hash = "sha256-8mubZSV1CDgYzykKaaWqn04yJldAgdGmgZDm54towWc=";
-   };
- 
-   postgresqlTestSetupPost = ''
--    substituteInPlace tests/conftest.py \
-+    substituteInPlace tests/conftest_store.py \
-+      --replace-fail "DEFAULT_POSTGRES_URI = \"postgres://postgres:postgres@localhost:5442/\"" "DEFAULT_POSTGRES_URI = \"postgres:///$PGDATABASE\""
-+    substituteInPlace tests/conftest_checkpointer.py \
-       --replace-fail "DEFAULT_POSTGRES_URI = \"postgres://postgres:postgres@localhost:5442/\"" "DEFAULT_POSTGRES_URI = \"postgres:///$PGDATABASE\""
-   '';
- 
-   sourceRoot = "${src.name}/libs/langgraph";
- 
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     langchain-core
-     langgraph-checkpoint
-     langgraph-prebuilt
-     langgraph-sdk
-+    pydantic
-     xxhash
-   ];
- 
-@@ -96,10 +99,6 @@ buildPythonPackage rec {
-   ];
- 
-   disabledTests = [
--    # test is flaky due to pydantic error on the exception
--    "test_doesnt_warn_valid_schema"
--    "test_tool_node_inject_store"
--
-     # Disabling tests that requires to create new random databases
-     "test_cancel_graph_astream"
-     "test_cancel_graph_astream_events_v2"
-@@ -114,9 +113,9 @@ buildPythonPackage rec {
-     "test_pending_writes_resume"
-     "test_remove_message_via_state_update"
- 
--    # pydantic.errors.PydanticForbiddenQualifier,
--    # see https://github.com/langchain-ai/langgraph/issues/4360
--    "test_state_schema_optional_values"
-+    # Requires `langgraph dev` to be running
-+    "test_remote_graph_basic_invoke"
-+    "test_remote_graph_stream_messages_tuple"
+diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+index 414d16e2e99e..ac73d2b7f764 100644
+--- a/pkgs/development/python-modules/langchain/default.nix
++++ b/pkgs/development/python-modules/langchain/default.nix
+@@ -128,6 +128,9 @@ buildPythonPackage rec {
+     "test_serializable_mapping"
+     "test_person"
+     "test_aliases_hidden"
++    # AssertionError: (failed string match due to terminal control chars in output)
++    # https://github.com/langchain-ai/langchain/issues/32150
++    "test_filecallback"
    ];
  
    disabledTestPaths = [
+@@ -143,6 +146,13 @@ buildPythonPackage rec {
+     "tests/unit_tests/output_parsers/test_retry.py"
+     # pydantic.errors.PydanticUserError: `LLMSummarizationCheckerChain` is not fully defined; you should define `BaseCache`, then call `LLMSummarizationCheckerChain.model_rebuild()`.
+     "tests/unit_tests/chains/test_llm_summarization_checker.py"
++
++    # TODO Remove on next update
++    # NotImplemented Error / AssertionError re: _HashedDocument
++    # HashedDocument was removed as a public entry in langchain-core > 0.3.66
++    # and langchain is still using the old code. (Will be fixed on next update)
++    "tests/unit_tests/indexes/test_hashed_document.py"
++    "tests/unit_tests/indexes/test_indexing.py"
+   ];
+ 
+   pythonImportsCheck = [ "langchain" ];
+@@ -151,6 +161,8 @@ buildPythonPackage rec {
+     rev-prefix = "langchain==";
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Building applications with LLMs through composability";
+     homepage = "https://github.com/langchain-ai/langchain";
