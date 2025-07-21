@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "massix" <massix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.visualjj.visualjj: 0.15.4 -> 0.16.1
-Date: Mon, 21 Jul 2025 07:09:44 +0000
-Message-ID: <427004.merged.1753081784@nixpkgs.nixlore.dev>
-In-Reply-To: <427004@nixpkgs.nixlore.dev>
-References: <427004@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: boost182.aarch64-darwin
+Date: Mon, 21 Jul 2025 07:11:08 +0000
+Message-ID: <426934.c3095512445@nixpkgs.nixlore.dev>
+In-Reply-To: <426934@nixpkgs.nixlore.dev>
+References: <426934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427004
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426934#issuecomment-3095512445
+X-GitHub-Login: massix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87cbaf57015d0f39d8969c263b5ae146e09293cb.
+Also pinging @emilazy since they are the maintainer of the new hook to sanitize headers' paths :-)
