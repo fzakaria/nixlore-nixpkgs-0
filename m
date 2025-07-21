@@ -1,27 +1,27 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policy needed for PRs that are seemingly abandoned by their author
-Date: Mon, 21 Jul 2025 22:13:54 +0000
-Message-ID: <427163.c3099535460@nixpkgs.nixlore.dev>
-In-Reply-To: <427163@nixpkgs.nixlore.dev>
-References: <427163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pike: init at v8.0.2020
+Date: Mon, 21 Jul 2025 22:25:09 +0000
+Message-ID: <427071.c3099609182@nixpkgs.nixlore.dev>
+In-Reply-To: <427071@nixpkgs.nixlore.dev>
+References: <427071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427163#issuecomment-3099535460
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427071#issuecomment-3099609182
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To clarify my idea on the bot:
+## `nixpkgs-review` result
 
-If the PR has not been touched in over _#_ of months (to be determined), the bot can issue a comment asking the user to confirm that they are still active and available. If no comment occurs within 1-2 weeks, the bot can add a label "orphaned" or such to let others know that this PR is available for adoption.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-There could be some flexibility in it's detection, such as checking if there are "changes requested" that haven't been handled, or if there's "review requested" that it's stuck on, which can help it differentiate what's stuck and what's abandoned. I think it'd be a tad better than the current stale bot.
+Command: `nixpkgs-review pr 427071`
+Commit: `9a6fff292010941acecd7d9c8b5f6f49a64e0c1f`
 
-> if the PR hasn't seen activity from the author in >1 month but <6 months and it's pending the author then post a message, wait 2 weeks for a response, if no response then creating the PR is fine
+---
+### `x86_64-linux`
 
-Agreed with this, we could shorten the 6 months down to 3 imo, but I like the idea.
+  :white_check_mark: 1 package built:
 
-> if the PR hasn't seen activity from the author in >=6 months and it's pending the author then it's considered abandoned
-
-Yeah agreed with this as well. It'd be nice to label the PR so that it's easy to search for them in case a community member feels like picking up abandoned projects.
+- pike
