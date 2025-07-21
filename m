@@ -1,15 +1,20 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policy needed for PRs that are seemingly abandoned by their author
-Date: Mon, 21 Jul 2025 18:42:47 +0000
-Message-ID: <427163.c3097972209@nixpkgs.nixlore.dev>
-In-Reply-To: <427163@nixpkgs.nixlore.dev>
-References: <427163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/plasma6: fix autorotation when IIO module is enabled
+Date: Mon, 21 Jul 2025 18:43:14 +0000
+Message-ID: <427217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427163#issuecomment-3097972209
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427217
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's reasonable to first make a comment on the original PR asking if it's active. Giving the author a chance to reclaim their PR before moving to re-make it. I myself have forgotten about some of my PRs because I got busy, and I appreciated that people stepped forward to remind me of my PRs so that I could take a look at them and even try working through them again.
+Bot-based backport to `release-25.05`, triggered by a label in #421532.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427217
+base-commit: 4978f362d3ecc18c2b111f46a65467a0e07ef923
