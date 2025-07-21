@@ -1,37 +1,29 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foks-server: init at 0.1.5
-Date: Mon, 21 Jul 2025 03:17:20 +0000
-Message-ID: <426432.rc2218112688@nixpkgs.nixlore.dev>
-In-Reply-To: <426432.patch.4dc5df464b87@nixpkgs.nixlore.dev>
-References: <426432@nixpkgs.nixlore.dev> <426432.patch.4dc5df464b87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deniseemu: init at 2.6
+Date: Mon, 21 Jul 2025 03:47:09 +0000
+Message-ID: <426137.rc2218130600@nixpkgs.nixlore.dev>
+In-Reply-To: <426137.patch.24d285e61fad@nixpkgs.nixlore.dev>
+References: <426137@nixpkgs.nixlore.dev> <426137.patch.24d285e61fad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426432#discussion_r2218112688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426137#discussion_r2218130600
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foks-server/package.nix b/pkgs/by-name/fo/foks-server/package.nix
-> @@ -0,0 +1,88 @@
+> diff --git a/pkgs/by-name/de/deniseemu/package.nix b/pkgs/by-name/de/deniseemu/package.nix
+> @@ -0,0 +1,49 @@
 > [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "deniseemu";
+> +  version = "2.6";
 > +
-> +  meta = with lib; {
-> +    homepage = "https://foks.pub";
-> +    description = "Federated key management and distribution system server.";
-> +    mainProgram = "foks-server";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ poptart ];
-> +  };
+> +  src = fetchFromBitbucket {
+> +    owner = "piciji";
+> +    repo = "denise";
+> +    rev = "v${finalAttrs.version}";
 
 ```suggestion
-  meta = {
-    description = "Federated key management and distribution system";
-    homepage = "https://foks.pub";
-    downloadPage = "https://github.com/foks-proj/go-foks";
-    changelog = "https://github.com/foks-proj/go-foks/releases/tag/${src.tag}";
-    license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ poptart ];
-    mainProgram = "foks-server";
-  };
+    tag = "v${finalAttrs.version}";
 ```
