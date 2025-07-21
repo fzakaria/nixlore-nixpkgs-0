@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: Drop gcc-15 compatibility workaround for bash-5.2
-Date: Mon, 21 Jul 2025 13:35:18 +0000
-Message-ID: <427037.merged.1753104918@nixpkgs.nixlore.dev>
-In-Reply-To: <427037@nixpkgs.nixlore.dev>
-References: <427037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx-ui: init at 2.1.17
+Date: Mon, 21 Jul 2025 13:39:05 +0000
+Message-ID: <427034.rc2219246818@nixpkgs.nixlore.dev>
+In-Reply-To: <427034.rc2218080759@nixpkgs.nixlore.dev>
+References: <427034@nixpkgs.nixlore.dev> <427034.rc2218080759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427037
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427034#discussion_r2219246818
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ac893bfb1c4b0cf5b679b12011b3d08eed4f7235.
+> diff --git a/pkgs/by-name/ng/nginx-ui/package.nix b/pkgs/by-name/ng/nginx-ui/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "nginx-ui";
+> +  version = "2.1.13";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "0xJacky";
+> +    repo = "nginx-ui";
+> +    rev = "v${finalAttrs.version}";
+
+Good catch, thanks!
