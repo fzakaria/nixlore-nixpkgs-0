@@ -1,17 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darktable: fix build by using Saxon XSLT processor
-Date: Mon, 21 Jul 2025 12:18:50 +0000
-Message-ID: <427116.c3096508841@nixpkgs.nixlore.dev>
-In-Reply-To: <427116@nixpkgs.nixlore.dev>
-References: <427116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] apache-orc: Fix cross-compilation
+Date: Mon, 21 Jul 2025 12:21:04 +0000
+Message-ID: <427126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427116#issuecomment-3096508841
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427126
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Untested if [Mic92@777db6b](https://github.com/Mic92/nixpkgs/commit/777db6b7a3b80330874411457c7d6bd0dfefff58) is still required.
+Bot-based backport to `release-25.05`, triggered by a label in #425014.
 
-Looks like it is.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427126
+base-commit: f94015fd3af6ea52f22638be2312b121d5258d67
