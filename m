@@ -1,12 +1,12 @@
 From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/crowdsec: init module
-Date: Mon, 21 Jul 2025 04:06:20 +0000
-Message-ID: <426875.rc2218144309@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jul 2025 04:06:33 +0000
+Message-ID: <426875.rc2218144445@nixpkgs.nixlore.dev>
 In-Reply-To: <426875.r3036398967@nixpkgs.nixlore.dev>
 References: <426875@nixpkgs.nixlore.dev> <426875.r3036398967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875#discussion_r2218144309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875#discussion_r2218144445
 X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,14 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +            type = types.listOf types.str;
 > +            default = [ ];
-> +            description = "List of hub scenarios to install";
-> +            example = [ "crowdsecurity/ssh-bf" ];
+> +            description = "List of hub parsers to install";
+> +            example = [ "crowdsecurity/sshd-logs" ];
 > +          };
 > +
-> +          parsers = mkOption {
+> +          postOverflows = mkOption {
 > +            type = types.listOf types.str;
 
 ```suggestion
-          parsers = lib.mkOption {
+          postOverflows = lib.mkOption {
             type = lib.types.listOf types.str;
 ```
