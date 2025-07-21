@@ -1,15 +1,17 @@
-From: "nitnelave" <nitnelave@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lldap: lldap 0.6.1 -> 0.6.2
-Date: Mon, 21 Jul 2025 13:51:26 +0000
-Message-ID: <425918.c3096874679@nixpkgs.nixlore.dev>
-In-Reply-To: <425918@nixpkgs.nixlore.dev>
-References: <425918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvscode-server: 1.99.3 -> 1.101.2
+Date: Mon, 21 Jul 2025 14:11:22 +0000
+Message-ID: <425995.r3038310934@nixpkgs.nixlore.dev>
+In-Reply-To: <425995@nixpkgs.nixlore.dev>
+References: <425995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425918#issuecomment-3096874679
-X-GitHub-Login: nitnelave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425995#pullrequestreview-3038310934
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I can do a minor release. Give me a few days as things are fairly busy
+Approved.
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>
