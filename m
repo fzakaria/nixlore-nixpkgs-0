@@ -1,43 +1,48 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lash: delay assert behind eval of `meta`
-Date: Mon, 21 Jul 2025 16:36:43 +0000
-Message-ID: <427191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lash: delay assert behind eval of `meta`
+Date: Mon, 21 Jul 2025 16:36:44 +0000
+Message-ID: <427191.patch.07c441b8fee2@nixpkgs.nixlore.dev>
+In-Reply-To: <427191@nixpkgs.nixlore.dev>
+References: <427191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427191/commits/07c441b8fee23fde28347554c71df4cb6c3e7342
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows CI to evaluate `meta.platforms` to see that this package is not supported on darwin. Working around the assert before that requires much more hackery.
+This allows CI to evaluate `meta.platforms` to see that this package is
+not supported on darwin. Working around the assert before that requires
+much more hackery.
 
-I'm not 100% sure whether the assert is needed, but it doesn't hurt to keep it in this place.
-
-Related: #426629
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+I'm not 100% sure whether the assert is needed, but it doesn't hurt to
+keep it in this place.
 ---
+ pkgs/by-name/la/lash/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427191
-base-commit: 5ecd39518ba882ec326d4057f4ddd139b67cf6c9
+diff --git a/pkgs/by-name/la/lash/package.nix b/pkgs/by-name/la/lash/package.nix
+index c3ec6476b2a4..b5a69b2208f0 100644
+--- a/pkgs/by-name/la/lash/package.nix
++++ b/pkgs/by-name/la/lash/package.nix
+@@ -12,8 +12,6 @@
+   readline,
+ }:
+ 
+-assert libuuid != null;
+-
+ stdenv.mkDerivation rec {
+   pname = "lash";
+   version = "0.5.4";
+@@ -40,7 +38,9 @@ stdenv.mkDerivation rec {
+     libxml2
+     readline
+   ];
+-  propagatedBuildInputs = [ libuuid ];
++  propagatedBuildInputs =
++    assert libuuid != null;
++    [ libuuid ];
+   NIX_LDFLAGS = "-lm -lpthread -luuid";
+ 
+   postInstall = ''
