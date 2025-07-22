@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-25.05] zoom-us: 6.4.6.* -> 6.5.7.*
-Date: Tue, 22 Jul 2025 18:42:54 +0000
-Message-ID: <427532.c3104298158@nixpkgs.nixlore.dev>
-In-Reply-To: <427532@nixpkgs.nixlore.dev>
-References: <427532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websurfx: 1.24.6 -> 1.24.22
+Date: Tue, 22 Jul 2025 18:43:08 +0000
+Message-ID: <427514.c3104299474@nixpkgs.nixlore.dev>
+In-Reply-To: <427514@nixpkgs.nixlore.dev>
+References: <427514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427532#issuecomment-3104298158
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427514#issuecomment-3104299474
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 427532`
-Commit: `dd3293a6db25663ce3e7bd908db534fa4e76058c`
+Command: `nixpkgs-review pr 427514`
+Commit: `781007718ba9c0dd2d5ae670dcd7efba71a6f435`
 
 ---
-### `x86_64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- zoom-us
+- websurfx
