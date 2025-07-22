@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.testcontainers: 4.10.0 -> 4.12.0
-Date: Tue, 22 Jul 2025 22:12:23 +0000
-Message-ID: <427405.c3104977403@nixpkgs.nixlore.dev>
-In-Reply-To: <427405@nixpkgs.nixlore.dev>
-References: <427405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 138.0.7204.100 -> 138.0.7204.157
+Date: Tue, 22 Jul 2025 22:18:41 +0000
+Message-ID: <427401.c3104990098@nixpkgs.nixlore.dev>
+In-Reply-To: <427401@nixpkgs.nixlore.dev>
+References: <427401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427405#issuecomment-3104977403
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427401#issuecomment-3104990098
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> New optional dep `openfga-sdk`
+To add to that, you two maintainers might want to run your update script very soon, because another stable version was released just a few hours ago, which includes 3 security fixes.
 
-We don't have optional deps declared for this package. Would you prefer adding them all now?
+https://chromereleases.googleblog.com/2025/07/stable-channel-update-for-desktop_22.html
