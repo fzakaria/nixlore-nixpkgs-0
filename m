@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flannel: 0.27.1 -> 0.27.2
-Date: Tue, 22 Jul 2025 14:09:17 +0000
-Message-ID: <427458.patch.a84b337c0160@nixpkgs.nixlore.dev>
-In-Reply-To: <427458@nixpkgs.nixlore.dev>
-References: <427458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hayabusa: unstable-2023-11-29 -> 0.3.6
+Date: Tue, 22 Jul 2025 14:10:13 +0000
+Message-ID: <427407.c3102919217@nixpkgs.nixlore.dev>
+In-Reply-To: <427407@nixpkgs.nixlore.dev>
+References: <427407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427458/commits/a84b337c0160af752d9ca1b6b45ae2108b0c2dcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427407#issuecomment-3102919217
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/flannel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/flannel/default.nix b/pkgs/tools/networking/flannel/default.nix
-index 2bc4f17978ee..227dc6d4053e 100644
---- a/pkgs/tools/networking/flannel/default.nix
-+++ b/pkgs/tools/networking/flannel/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "flannel";
--  version = "0.27.1";
-+  version = "0.27.2";
-   rev = "v${version}";
- 
--  vendorHash = "sha256-FR9jeHVZS87Tlv1jtO4h5ZDqKIRLfa4xGlpCj1IWoXU=";
-+  vendorHash = "sha256-48/BYhVWS/Tp1UKgpGX31/gdMC1xpWr06+Y+WoXPAs4=";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "flannel-io";
-     repo = "flannel";
--    sha256 = "sha256-xmKXemr/qSLsBOwLhJIewF7Iu/ERpZX8kUFgotz4Yyw=";
-+    sha256 = "sha256-d92kv1cWwZr4BzrFaI3t/JBvYERaClqFSRzrAUFkqRc=";
-   };
- 
-   ldflags = [ "-X github.com/flannel-io/flannel/pkg/version.Version=${rev}" ];
+Silently renaming the package is not OK, as mentioned we need an alias.
