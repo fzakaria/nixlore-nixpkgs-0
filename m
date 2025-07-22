@@ -1,27 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phira{,-unwrapped,-free}: init at 0.6.7
-Date: Tue, 22 Jul 2025 12:55:32 +0000
-Message-ID: <426525.rc2222447502@nixpkgs.nixlore.dev>
-In-Reply-To: <426525@nixpkgs.nixlore.dev>
-References: <426525@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jul 2025 12:56:15 +0000
+Message-ID: <426525.rc2222449353@nixpkgs.nixlore.dev>
+In-Reply-To: <426525.patch.9d4bbcda3a04@nixpkgs.nixlore.dev>
+References: <426525@nixpkgs.nixlore.dev> <426525.patch.9d4bbcda3a04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426525#discussion_r2222447502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426525#discussion_r2222449353
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/phira/assets.patch b/pkgs/by-name/ph/phira/assets.patch
-> @@ -0,0 +1,19 @@
+> diff --git a/pkgs/by-name/ph/phira/package.nix b/pkgs/by-name/ph/phira/package.nix
+> @@ -0,0 +1,104 @@
 > [...]
-> +index 7f9d4db..33c44bb 100644
-> +--- a/prpr/src/core.rs
-> ++++ b/prpr/src/core.rs
-> +@@ -68,6 +68,14 @@ thread_local! {
-> + }
-> + 
-> + pub fn init_assets() {
-> ++    if let Ok(root_path) = std::env::var("PHIRA_ROOT") {
+> +      phira_root=$out/share/phira
+> +      mkdir -p $phira_root
+> +      unzip ${bin-src} "assets/*" -d $phira_root
+> +
+> +      makeWrapper $out/bin/phira-main $out/bin/phira \
+> +        ${lib.optionalString stdenv.hostPlatform.isLinux "--suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libGL ]}"} \
+> +        --run '
+> +          export PHIRA_ROOT=''${PHIRA_ROOT-"$HOME/.local/share/phira"}
 
-It would be better to follow XDG specification here: `$XDG_DATA_HOME` -> `$HOME/.local/share` -> `~/.local/share` (https://specifications.freedesktop.org/basedir-spec/latest/)
+Don't think putting the logic here is a good one. And without it we can make use of `makeBinaryWrapper` which should be faster.
