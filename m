@@ -1,17 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-lsp: init at 0.1.1
-Date: Tue, 22 Jul 2025 04:58:11 +0000
-Message-ID: <427033.r3041028448@nixpkgs.nixlore.dev>
-In-Reply-To: <427033@nixpkgs.nixlore.dev>
-References: <427033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcl: remove asserts
+Date: Tue, 22 Jul 2025 06:23:11 +0000
+Message-ID: <426959.c3101243779@nixpkgs.nixlore.dev>
+In-Reply-To: <426959@nixpkgs.nixlore.dev>
+References: <426959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427033#pullrequestreview-3041028448
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426959#issuecomment-3101243779
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Successfully created backport PR for `release-25.05`:
+- #427352
