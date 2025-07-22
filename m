@@ -1,27 +1,17 @@
-From: "Videl" <Videl@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cortex-tools: init at 0.11.3
-Date: Tue, 22 Jul 2025 20:30:01 +0000
-Message-ID: <427168.rc2223764486@nixpkgs.nixlore.dev>
-In-Reply-To: <427168.rc2223606523@nixpkgs.nixlore.dev>
-References: <427168@nixpkgs.nixlore.dev> <427168.rc2223606523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qucsator-rf: 1.0.6 -> 1.0.7
+Date: Tue, 22 Jul 2025 20:30:11 +0000
+Message-ID: <427445.r3044786320@nixpkgs.nixlore.dev>
+In-Reply-To: <427445@nixpkgs.nixlore.dev>
+References: <427445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427168#discussion_r2223764486
-X-GitHub-Login: Videl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427445#pullrequestreview-3044786320
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cortex-tools/package.nix b/pkgs/by-name/co/cortex-tools/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +}:
-> +buildGoModule (finalAttrs: {
-> +  pname = "cortex-tools";
-> +  version = "0.11.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "grafana";
-> +    repo = finalAttrs.pname;
+Approved.
 
-Thanks for the tip, I added this.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
