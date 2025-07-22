@@ -1,19 +1,22 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsdiff: init at 1.85
-Date: Tue, 22 Jul 2025 15:35:06 +0000
-Message-ID: <427461.c3103427983@nixpkgs.nixlore.dev>
-In-Reply-To: <427461@nixpkgs.nixlore.dev>
-References: <427461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kavita: 0.8.5.11 -> 0.8.7
+Date: Tue, 22 Jul 2025 15:35:45 +0000
+Message-ID: <427104.r3043632170@nixpkgs.nixlore.dev>
+In-Reply-To: <427104@nixpkgs.nixlore.dev>
+References: <427104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427461#issuecomment-3103427983
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427104#pullrequestreview-3043632170
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The current consensus is to use `pkgs/by-name`, unless it's a library of some sort. Does Nsdiff have any value as a library? Glancing at the source, it seems to only have three scripts
+Changes requested.
 
-@acid-bong I tried to move it there. I was really unsure how this can be properly combined with the perl setup to offer it under different perl interpreter versions (perl538Packages.nsdiff and perl540Packages.nsdiff). The `buildPerlPackage` function is seemingly not in scope in `all-packages.nix` (and therefore also in pkgs/by-name?), and only in `perl-packages.nix`. I could use/provide a version from a fixed perl version, i.e. `pkgs.perl540Packages.buildPerlPackage` if that's preferred.
+Thanks for the contribution!
 
-And while I only use it as an executable, nsdiff seems to provide a perl package potentially usable as a library, at least `lib/perl5/site_perl/5.40.0/DNS/nsdiff.pm` is in the output.
+wrt the restore-migrations patch, we only need to support NixOS users doing 24.11 -> 25.05 and a potential future 25.05 -> 25.11 upgrade.
+Given that the last available Kavita version on 24.11 was v0.8.3.2 ([here](https://github.com/NixOS/nixpkgs/blob/24.11/pkgs/servers/web-apps/kavita/default.nix#L13)), we should drop the patches.
+
+We should leave a comment mentioning that upstream has a tendency to drop old migrations, though.
