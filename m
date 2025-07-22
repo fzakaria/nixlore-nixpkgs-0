@@ -1,57 +1,67 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iio-sensor-proxy: Fix on cros-ec devices (e.g. Framework 12)
-Date: Tue, 22 Jul 2025 15:30:40 +0000
-Message-ID: <427476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iio-sensor-proxy: Fix on cros-ec devices (e.g. Framework 12)
+Date: Tue, 22 Jul 2025 15:30:41 +0000
+Message-ID: <427476.patch.5959e69ef2a8@nixpkgs.nixlore.dev>
+In-Reply-To: <427476@nixpkgs.nixlore.dev>
+References: <427476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427476/commits/5959e69ef2a806402b50ed774770225664857d13
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/400 has finally been merged and fixed the regression in version 3.7. Since the merging has taken a long time, I don't expect a new release soon and we should include the patches.
+https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/400
+has finally been merged and fixed the regression in version 3.7.
+Since the merging has taken a long time, I don't expect a new release
+soon and we should include the patches.
 
-Also see https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/issues/411 Now monitor-sensor can show the display orientation and GNOME/KDE pick it up.
+Also see https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/issues/411
+Now monitor-sensor can show the display orientation and GNOME/KDE pick
+it up.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Daniel Schaefer <git@danielschaefer.me>
 ---
+ pkgs/by-name/ii/iio-sensor-proxy/package.nix | 21 ++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427476
-base-commit: 4a2e073071181e216c9fa43d6fc024ba3c7ae287
+diff --git a/pkgs/by-name/ii/iio-sensor-proxy/package.nix b/pkgs/by-name/ii/iio-sensor-proxy/package.nix
+index dee2b98620a6..e30fb572ea1b 100644
+--- a/pkgs/by-name/ii/iio-sensor-proxy/package.nix
++++ b/pkgs/by-name/ii/iio-sensor-proxy/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
++  fetchpatch2,
+   glib,
+   cmake,
+   libxml2,
+@@ -26,6 +27,26 @@ stdenv.mkDerivation rec {
+     hash = "sha256-MAfh6bgh39J5J3rlyPjyCkk5KcfWHMZLytZcBRPHaJE=";
+   };
+ 
++  # Fix devices with cros-ec-accel, like Chromebooks and Framework Laptop 12
++  # https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/400
++  patches = [
++    (fetchpatch2 {
++      name = "mr400_1.patch";
++      url = "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/commit/f35d293e65841a3b9c0de778300c7fa58b181fd0.patch";
++      hash = "sha256-Gk8Wpy+KFhHAsR3XklcsL3Eo4fHjQuFT6PCN5hz9KHk=";
++    })
++    (fetchpatch2 {
++      name = "mr400_2.patch";
++      url = "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/commit/7416edf4da98d8e3b75f9eddb7e5c488ac4a4c54.patch";
++      hash = "sha256-5UnYam6P+paBHAI0qKXDAvrFM8JYhRVTUFePRTHCp+U=";
++    })
++    (fetchpatch2 {
++      name = "mr400_3.patch";
++      url = "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/commit/d00109194422a4fe3e9a7bc1235ffc492459c61a.patch";
++      hash = "sha256-58KrXbdpR1eWbPmsr8b0ke67hX5J0o0gtqzrz3dc+ck=";
++    })
++  ];
++
+   postPatch = ''
+     # upstream meson.build currently doesn't have an option to change the default polkit dir
+     substituteInPlace data/meson.build \
