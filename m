@@ -1,30 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oss-rebuild: init at 0-unstable-2025-07-22
-Date: Tue, 22 Jul 2025 07:12:00 +0000
-Message-ID: <427360.rc2221452058@nixpkgs.nixlore.dev>
-In-Reply-To: <427360.patch.c787ce457ac8@nixpkgs.nixlore.dev>
-References: <427360@nixpkgs.nixlore.dev> <427360.patch.c787ce457ac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tests.nixpkgs-check-by-name: remove throw; no need for this
+Date: Tue, 22 Jul 2025 07:12:33 +0000
+Message-ID: <427373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427360#discussion_r2221452058
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427373
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/oss-rebuild/package.nix b/pkgs/by-name/os/oss-rebuild/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +buildGoModule (finalAttrs: {
-> +  pname = "oss-rebuild";
-> +  version = "unstable-2025-07-22";
+Bot-based backport to `release-25.05`, triggered by a label in #409947.
 
-```suggestion
-  version = "0-unstable-2025-07-22";
-```
-if there's no versioning, use zero
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427373
+base-commit: ad11d9a1fdaa979f83ef55a233fd968eb5312f87
