@@ -1,19 +1,20 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dezoomify-rs: fix `checkPhase` with `sandbox=relaxed` on Darwin
-Date: Tue, 22 Jul 2025 10:02:48 +0000
-Message-ID: <427356.r3042213538@nixpkgs.nixlore.dev>
-In-Reply-To: <427356@nixpkgs.nixlore.dev>
-References: <427356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gitlab: 18.1.2 -> 18.2.0
+Date: Tue, 22 Jul 2025 10:03:16 +0000
+Message-ID: <427409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427356#pullrequestreview-3042213538
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427409
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #426420.
 
-LGTM
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427409
+base-commit: 141713f9af3a8670f06a52296edfa6710a208896
