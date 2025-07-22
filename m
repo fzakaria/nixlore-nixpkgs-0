@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-roborock: 2.24.0 -> 2.25.0
-Date: Tue, 22 Jul 2025 20:26:57 +0000
-Message-ID: <427285.c3104732346@nixpkgs.nixlore.dev>
-In-Reply-To: <427285@nixpkgs.nixlore.dev>
-References: <427285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plaid-python: 34.0.0 -> 35.0.0
+Date: Tue, 22 Jul 2025 20:27:29 +0000
+Message-ID: <427331.r3044779603@nixpkgs.nixlore.dev>
+In-Reply-To: <427331@nixpkgs.nixlore.dev>
+References: <427331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427285#issuecomment-3104732346
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427331#pullrequestreview-3044779603
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427285`
-Commit: `e0a6565e0f9cb0b562c553e43be6707d2f6c4d60`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.roborock
-- python312Packages.python-roborock
-- python312Packages.python-roborock.dist
-- python313Packages.python-roborock
-- python313Packages.python-roborock.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
