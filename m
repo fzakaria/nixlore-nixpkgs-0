@@ -1,19 +1,29 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solidtime-desktop: init at 0.0.42
-Date: Tue, 22 Jul 2025 00:58:27 +0000
-Message-ID: <426985.r3040389815@nixpkgs.nixlore.dev>
-In-Reply-To: <426985@nixpkgs.nixlore.dev>
-References: <426985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] contact: init at 1.3.16
+Date: Tue, 22 Jul 2025 01:13:07 +0000
+Message-ID: <427048.rc2220724060@nixpkgs.nixlore.dev>
+In-Reply-To: <427048.patch.a271356a4a7b@nixpkgs.nixlore.dev>
+References: <427048@nixpkgs.nixlore.dev> <427048.patch.a271356a4a7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426985#pullrequestreview-3040389815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427048#discussion_r2220724060
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/contact/package.nix b/pkgs/by-name/co/contact/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  pname = "contact";
+> +  version = "1.3.16";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "pdxlocations";
+> +    repo = "contact";
+> +    rev = version;
 
-lgtm!
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+```suggestion
+    tag = version;
+```
