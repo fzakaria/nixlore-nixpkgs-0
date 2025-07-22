@@ -1,46 +1,56 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tensorflowWithCuda: move assert to meta.broken
+Subject: [PATCH 0/1] jjui: 0.8.12 -> 0.9.0
 Date: Tue, 22 Jul 2025 06:23:51 +0000
-Message-ID: <427354.patch.5e85bd117d65@nixpkgs.nixlore.dev>
-In-Reply-To: <427354@nixpkgs.nixlore.dev>
-References: <427354@nixpkgs.nixlore.dev>
+Message-ID: <427355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427354/commits/5e85bd117d65b9d1d59896a9726061cfa31830e7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427355
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`meta.broken` can be caught nicely by CI when running attrpath
-generation for Eval. `assert` can not and requires ugly workarounds.
+Changelog: https://github.com/idursun/jjui/releases/tag/v0.9.0
+Diff: https://github.com/idursun/jjui/compare/v0.8.12...v0.9.0
 
-They both do the same for the user, though. Thus using the former.
+## Things done
 
-(cherry picked from commit 1c4ffa79948de15f78019a4700ef24632f45a586)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/tensorflow/bin.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-index 4057bfea3be7..797c323cab37 100644
---- a/pkgs/development/python-modules/tensorflow/bin.nix
-+++ b/pkgs/development/python-modules/tensorflow/bin.nix
-@@ -46,9 +46,6 @@
- # - the source build is currently brittle and not easy to maintain
- # - the source build doesn't work on NVIDIA Jetson platforms
- 
--# unsupported combination
--assert !(stdenv.hostPlatform.isDarwin && cudaSupport);
--
- let
-   packages = import ./binary-hashes.nix;
-   inherit (cudaPackages) cudatoolkit cudnn;
-@@ -233,5 +230,7 @@ buildPythonPackage rec {
-       abbradar
-     ];
-     badPlatforms = [ "x86_64-darwin" ];
-+    # unsupported combination
-+    broken = stdenv.hostPlatform.isDarwin && cudaSupport;
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427355
+base-commit: 89ca7002456f0a8f64dc3280689c8c27627659dd
