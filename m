@@ -1,52 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mint-y-icons: 1.8.3 -> 1.8.4
-Date: Tue, 22 Jul 2025 14:29:04 +0000
-Message-ID: <427464.patch.e811c41fa825@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mint-l-icons: 1.7.4 -> 1.7.5
+Date: Tue, 22 Jul 2025 14:29:05 +0000
+Message-ID: <427464.patch.a29d9b0637dd@nixpkgs.nixlore.dev>
 In-Reply-To: <427464@nixpkgs.nixlore.dev>
 References: <427464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427464/commits/e811c41fa825118cb5ff2dda31f664ce5f77ae66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427464/commits/a29d9b0637ddc0022d30f7fcfe8cf1b3cddc5288
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/mint-y-icons/compare/1.8.3...1.8.4
+https://github.com/linuxmint/mint-l-icons/compare/b442277c822c92f7bb68282cb82c7d1a98e3fd37...64ee205dc270b13f3816030330eed108eaa30360
 ---
- pkgs/by-name/mi/mint-y-icons/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/mi/mint-l-icons/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mint-y-icons/package.nix b/pkgs/by-name/mi/mint-y-icons/package.nix
-index a11b03fa8c28..4a49fc1acb75 100644
---- a/pkgs/by-name/mi/mint-y-icons/package.nix
-+++ b/pkgs/by-name/mi/mint-y-icons/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/mi/mint-l-icons/package.nix b/pkgs/by-name/mi/mint-l-icons/package.nix
+index 1641646ffdfc..cda137268dc8 100644
+--- a/pkgs/by-name/mi/mint-l-icons/package.nix
++++ b/pkgs/by-name/mi/mint-l-icons/package.nix
+@@ -10,14 +10,14 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "mint-y-icons";
--  version = "1.8.3";
-+  version = "1.8.4";
+ stdenvNoCC.mkDerivation {
+   pname = "mint-l-icons";
+-  version = "1.7.4";
++  version = "1.7.5";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "mint-y-icons";
-     rev = version;
--    hash = "sha256-xGPihqXUraJy9lDCSVjQlNxrhETEcjBTYhyFsZGJRGo=";
-+    hash = "sha256-ftiV9l7hTmWdtw36Z2GKpJZuRwQQ3MQWYIgb62VBde0=";
+     repo = "mint-l-icons";
+     # They don't really do tags, this is just a named commit.
+-    rev = "b442277c822c92f7bb68282cb82c7d1a98e3fd37";
+-    hash = "sha256-vPDEribE/CZwoAK1C9fjbWQEO/NWMWCKCUO/Xw/SxZ0=";
++    rev = "64ee205dc270b13f3816030330eed108eaa30360";
++    hash = "sha256-4tavRQ1bWzVYcAAJtZ4avRHcBB+oTDhdXp6dlSGO4C8=";
    };
  
    propagatedBuildInputs = [
-@@ -31,6 +31,12 @@ stdenvNoCC.mkDerivation rec {
- 
-   dontDropIconThemeCache = true;
- 
-+  postPatch = ''
-+    # Breaks gtk-update-icon-cache
-+    # https://github.com/linuxmint/mint-y-icons/issues/494
-+    find usr/share/icons/Mint-Y/apps/ -type l -name "1AC2_Battle.net Launcher.0.png" -delete
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
