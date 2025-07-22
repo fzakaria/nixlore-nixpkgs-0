@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Chemaclass" <Chemaclass@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] autoreconfHook264, automake111x, autoconf213, autoconf264: drop
-Date: Tue, 22 Jul 2025 22:05:32 +0000
-Message-ID: <427182.c3104960966@nixpkgs.nixlore.dev>
-In-Reply-To: <427182@nixpkgs.nixlore.dev>
-References: <427182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashunit: 0.19.1 -> 0.22.2
+Date: Tue, 22 Jul 2025 22:09:41 +0000
+Message-ID: <427198.c3104971029@nixpkgs.nixlore.dev>
+In-Reply-To: <427198@nixpkgs.nixlore.dev>
+References: <427198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427182#issuecomment-3104960966
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427198#issuecomment-3104971029
+X-GitHub-Login: Chemaclass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi As you dropped `automake115x ` in #426086, could you review this PR?
+Fixed in `0.22.2` 👉🏼  https://github.com/TypedDevs/bashunit/releases/tag/0.22.2
