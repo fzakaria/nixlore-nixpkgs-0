@@ -1,26 +1,60 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/drupal: add config for private files directory
-Date: Tue, 22 Jul 2025 13:44:23 +0000
-Message-ID: <427260.rc2222589486@nixpkgs.nixlore.dev>
-In-Reply-To: <427260.rc2221120951@nixpkgs.nixlore.dev>
-References: <427260@nixpkgs.nixlore.dev> <427260.rc2221120951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sncli: init at 0.4.4
+Date: Tue, 22 Jul 2025 13:48:26 +0000
+Message-ID: <427228.rc2222602659@nixpkgs.nixlore.dev>
+In-Reply-To: <427228.patch.fd12678744fa@nixpkgs.nixlore.dev>
+References: <427228@nixpkgs.nixlore.dev> <427228.patch.fd12678744fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427260#discussion_r2222589486
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427228#discussion_r2222602659
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
-> @@ -80,6 +80,13 @@ let
->            '';
->          };
->  
-> +        privateFilesDir = mkOption {
-> +          type = types.path;
-> +          default = "/var/lib/drupal/${name}/private";
+> diff --git a/pkgs/by-name/sn/sncli/package.nix b/pkgs/by-name/sn/sncli/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  };
+> +
+> +  dependencies = with python3Packages; [
+> +    urwid
+> +    requests
+> +    simperium3
+> +    setuptools
+> +  ];
 
-Interesting! I can see [this option flag](https://linux-audit.com/systemd/settings/units/privateusers/) you can pass to systemd, like you were saying, which looks like the correct thing. I assume this would go into the `drupal-init-*` service, so as to make the script execute under a private user. 
+I'll be a bit strict here, but since this is your first PR in the Nix project, I’d like to ensure everything is clear from the beginning.
 
-However, this [gist](https://gist.github.com/ageis/f5595e59b1cddb1513d1b425a323db04) makes me think it may not be the right option. Using that option doesn't create any directories on its own, but when added to a unit file, any files, or objects created by that service (run as the root user) will only be accessible by that service and no one else. Since this is a oneshot service, we wouldn't really expect it to re-use it to manage the directory. I may be misunderstanding how to use this, however. Do you have a pattern in mind that would fit better?
+As you may have noticed, `nixpkgs` is a massive codebase, and maintaining something of this scale requires adherence to certain conventions. Some of these are explicitly documented in the guidelines, while others are more implicit—such as the one I’m about to mention.
+
+Attributes within a derivation are typically ordered in a way that reflects a natural reading flow. By "natural", I mean something along the lines of:
+
+1. **Base**
+
+   - `pname`, `version`, `pyproject`
+
+2. **Source**
+
+   - `src`, `patches`
+
+3. **Build system**
+
+   - `build-system`
+
+4. **Dependencies**
+
+   - `dependencies`
+
+5. **Tests**
+
+   - `pythonImportsCheck`
+   - `doCheck`
+
+6. **Meta**
+
+This is the general structure followed by most Python derivations in the repository (with a few additional fields I haven’t listed here).
+
+It would be great if your package could follow this same structure.
+
+Again, if you're ever unsure, feel free to refer to other Python modules in the repo—they’re usually good reference points.
