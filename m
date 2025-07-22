@@ -1,40 +1,28 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] rockcraft: ignore broken test
-Date: Tue, 22 Jul 2025 09:52:57 +0000
-Message-ID: <427404.patch.51df42e9c43d@nixpkgs.nixlore.dev>
-In-Reply-To: <427404@nixpkgs.nixlore.dev>
-References: <427404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icloudpd: 1.28.2 -> 1.29.2
+Date: Tue, 22 Jul 2025 09:53:22 +0000
+Message-ID: <427402.c3101947920@nixpkgs.nixlore.dev>
+In-Reply-To: <427402@nixpkgs.nixlore.dev>
+References: <427402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427404/commits/51df42e9c43d99d8d07845908a4ca3ad19980cde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427402#issuecomment-3101947920
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're using a later version of craft-application
-than expected, so a static assertion in the test
-suite is no longer valid, but doesn't affect
-actual operation.
+## `nixpkgs-review` result
 
-Can be removed in a later version of rockcraft.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427402`
+Commit: `c66d63bdb303e6e6344d0cfac4e625f42979ae45`
+
 ---
- pkgs/by-name/ro/rockcraft/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ro/rockcraft/package.nix b/pkgs/by-name/ro/rockcraft/package.nix
-index 3e88c80b4092..d6b3f1950dff 100644
---- a/pkgs/by-name/ro/rockcraft/package.nix
-+++ b/pkgs/by-name/ro/rockcraft/package.nix
-@@ -60,6 +60,11 @@ python3Packages.buildPythonApplication rec {
-     "test_run_init_django"
-     # Mock is broken for Unix FHS reasons.
-     "test_run_pack_services"
-+    # Later version of craft-application is being used, which adds an
-+    # additional kind of file to be ignored, and invalidates a somewhat
-+    # static assertion. Can be removed in a later version once rockcraft
-+    # catches up with craft-application version.
-+    "test_lifecycle_args"
-   ];
- 
-   versionCheckProgramArg = "--version";
+  :white_check_mark: 2 packages built:
+
+- icloudpd
+- icloudpd.dist
