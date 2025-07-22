@@ -1,15 +1,34 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] opensmalltalk-vm: don't throw without aliases
-Date: Tue, 22 Jul 2025 06:40:47 +0000
-Message-ID: <427343.merged.1753166447@nixpkgs.nixlore.dev>
-In-Reply-To: <427343@nixpkgs.nixlore.dev>
-References: <427343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] tests-stdenv-gcc-stageCompare: delay asserts
+Date: Tue, 22 Jul 2025 06:43:34 +0000
+Message-ID: <427344.c3101296035@nixpkgs.nixlore.dev>
+In-Reply-To: <427344@nixpkgs.nixlore.dev>
+References: <427344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427344#issuecomment-3101296035
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 18d2b3fb585267d8aeae7e9f38fe376c36937e4d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427344`
+Commit: `dcb8466e81a09ad06f392f41017581c5d8b4da6a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tests-stdenv-gcc-stageCompare
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tests-stdenv-gcc-stageCompare
