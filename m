@@ -1,17 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmalltalk-vm: don't throw without aliases
-Date: Tue, 22 Jul 2025 06:19:49 +0000
-Message-ID: <427246.c3101235925@nixpkgs.nixlore.dev>
-In-Reply-To: <427246@nixpkgs.nixlore.dev>
-References: <427246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] opensmalltalk-vm: don't throw without aliases
+Date: Tue, 22 Jul 2025 06:20:31 +0000
+Message-ID: <427343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427246#issuecomment-3101235925
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427343
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it would also make sense to get rid of the error message and return an empty set:
+Bot-based backport to `release-25.05`, triggered by a label in #427246.
 
-That would be considerably simpler, yes. Since this is already merged, if you'd like to put this up as a PR, feel free to ping me for review.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427343
+base-commit: be125bdb1901ce41845e0ed84be28a45fb07593c
