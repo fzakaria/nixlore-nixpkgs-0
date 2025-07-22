@@ -1,36 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iio-sensor-proxy: Fix on cros-ec devices (e.g. Framework 12)
-Date: Tue, 22 Jul 2025 16:00:02 +0000
-Message-ID: <427476.c3103577004@nixpkgs.nixlore.dev>
-In-Reply-To: <427476@nixpkgs.nixlore.dev>
-References: <427476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwbuilder: migrate to by-name
+Date: Tue, 22 Jul 2025 16:06:24 +0000
+Message-ID: <427489.rc2223060785@nixpkgs.nixlore.dev>
+In-Reply-To: <427489.patch.a37099dfd3a6@nixpkgs.nixlore.dev>
+References: <427489@nixpkgs.nixlore.dev> <427489.patch.a37099dfd3a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427476#issuecomment-3103577004
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427489#discussion_r2223060785
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fw/fwbuilder/package.nix b/pkgs/by-name/fw/fwbuilder/package.nix
+> @@ -49,8 +48,8 @@ stdenv.mkDerivation rec {
+> [...]
+>      '';
+>      homepage = "https://github.com/fwbuilder/fwbuilder";
+> -    license = licenses.gpl2Only;
+> -    platforms = platforms.linux;
+> -    maintainers = [ maintainers.elatov ];
+> +    license = lib.licenses.gpl2Only;
+> +    platforms = lib.platforms.linux;
+> +    maintainers = with lib.maintainers; [ maintainers.elatov ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427476`
-Commit: `5959e69ef2a806402b50ed774770225664857d13`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- CuboCore.coretoppings
-- iio-sensor-proxy
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- CuboCore.coretoppings
-- iio-sensor-proxy
+```suggestion
+    maintainers = with lib.maintainers; [ elatov ];
+```
