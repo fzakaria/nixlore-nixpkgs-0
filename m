@@ -1,77 +1,80 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Hugo Herter" <git@hugoherter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/55] haskellPackages.HDBC-postgresql: unbreak
-Date: Tue, 22 Jul 2025 00:26:52 +0000
-Message-ID: <427277.patch.7cccd120c96b@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/55] python3Packages.thinc: 9.1.1 -> 8.3.6
+Date: Tue, 22 Jul 2025 00:26:53 +0000
+Message-ID: <427277.patch.587b90075329@nixpkgs.nixlore.dev>
 In-Reply-To: <427277@nixpkgs.nixlore.dev>
 References: <427277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/7cccd120c96bd895dd9b05b5388cb9c430e6db5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/587b90075329c3617d90ed1e70160ece44de3b5f
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We split pg_config from libpq a while ago, so need to provide it
-manually for those packages that can't use pkgconfig.
----
- .../configuration-hackage2nix/transitive-broken.yaml          | 2 --
- pkgs/development/haskell-modules/configuration-nix.nix        | 4 ++++
- pkgs/development/haskell-modules/hackage-packages.nix         | 2 --
- 3 files changed, 4 insertions(+), 4 deletions(-)
+Package python3Packages.spacy depends on
+`thinc<8.4.0`, but python3Packages.thinc refers to
+ version 9.1.1 and this breaks the `spacy` package.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index 085833464437..aa6c026f54d2 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -3364,7 +3364,6 @@ dont-distribute-packages:
-  - relational-postgresql8
-  - relational-query
-  - relational-query-HDBC
-- - relational-query-postgresql-pure
-  - relational-record
-  - relational-record-examples
-  - relational-schemas
-@@ -4001,7 +4000,6 @@ dont-distribute-packages:
-  - type-structure
-  - type-sub-th
-  - typecheck-plugin-nat-simple_0_1_0_11
-- - typed-admin
-  - typed-encoding-encoding
-  - typed-gui
-  - typed-streams
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index b196a55bd5bd..18674ec91a3b 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1704,6 +1704,10 @@ builtins.intersectAttrs super {
-     librarySystemDepends = [ ];
-   }) super.postgresql-libpq;
+Some dependency issues were fixed since the last
+8.x.x release of thinc in nixpkgs, making this
+a simple version switch.
+
+The package python3Packages.spacy appears to be
+the only dependent on python3Packages.thinc:
+
+```shell
+grep -rl 'thinc' pkgs/
+pkgs/applications/editors/vim/plugins/generated.nix
+pkgs/applications/editors/vim/plugins/vim-plugin-names
+pkgs/development/python-modules/spacy/default.nix
+pkgs/development/python-modules/thinc/default.nix
+pkgs/top-level/python-packages.nix
+```
+
+Related to:
+https://github.com/NixOS/nixpkgs/issues/402089
+---
+ pkgs/development/python-modules/thinc/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
+index 4816698ed0bb..b577d4cbf2b2 100644
+--- a/pkgs/development/python-modules/thinc/default.nix
++++ b/pkgs/development/python-modules/thinc/default.nix
+@@ -6,7 +6,7 @@
+   catalogue,
+   confection,
+   cymem,
+-  cython_0,
++  cython,
+   fetchPypi,
+   hypothesis,
+   mock,
+@@ -22,23 +22,18 @@
  
-+  HDBC-postgresql = overrideCabal (drv: {
-+    libraryToolDepends = (drv.libraryToolDepends or [ ]) ++ [ pkgs.libpq.pg_config ];
-+  }) super.HDBC-postgresql;
-+
-   # Test failure is related to a GHC implementation detail of primitives and doesn't
-   # cause actual problems in dependent packages, see https://github.com/lehins/pvar/issues/4
-   pvar = dontCheck super.pvar;
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index bf0d7b5584af..afa0d90af8f6 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -566564,7 +566564,6 @@ self: {
-       ];
-       description = "The connector of relational-record and postgresql-pure";
-       license = lib.licenses.bsd3;
--      hydraPlatforms = lib.platforms.none;
-     }
-   ) { };
+ buildPythonPackage rec {
+   pname = "thinc";
+-  version = "9.1.1";
++  version = "8.3.6";
+   pyproject = true;
  
-@@ -689086,7 +689085,6 @@ self: {
-       ];
-       description = "Admin console framework";
-       license = lib.licenses.bsd3;
--      hydraPlatforms = lib.platforms.none;
-     }
-   ) { };
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-IfrimG13d6bwULkEbcnqsRhS8cmpl9zJAy8+zCJ4Sko=";
++    hash = "sha256-SZg/m33cQ0OpUyaUqRGN0hbXpgBSCiGEmkO2wmjsbK0=";
+   };
  
+-  postPatch = ''
+-    substituteInPlace pyproject.toml setup.cfg \
+-      --replace-fail "blis>=1.0.0,<1.1.0" blis
+-  '';
+-
+   build-system = [
+     blis
+     cymem
+-    cython_0
++    cython
+     murmurhash
+     numpy
+     preshed
