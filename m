@@ -1,27 +1,30 @@
-From: "sigmonsays" <sigmonsays@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sncli: init at 0.4.4
-Date: Tue, 22 Jul 2025 13:22:13 +0000
-Message-ID: <427228.rc2222521284@nixpkgs.nixlore.dev>
-In-Reply-To: <427228.rc2222417774@nixpkgs.nixlore.dev>
-References: <427228@nixpkgs.nixlore.dev> <427228.rc2222417774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hayabusa-sec: init at 3.3.0-unstable-2025-07-17
+Date: Tue, 22 Jul 2025 13:22:51 +0000
+Message-ID: <427422.rc2222523015@nixpkgs.nixlore.dev>
+In-Reply-To: <427422.patch.a3fbf2c805b3@nixpkgs.nixlore.dev>
+References: <427422@nixpkgs.nixlore.dev> <427422.patch.a3fbf2c805b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427228#discussion_r2222521284
-X-GitHub-Login: sigmonsays
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427422#discussion_r2222523015
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/simperium3/default.nix b/pkgs/development/python-modules/simperium3/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +
-> +  src = python3Packages.fetchPypi {
-> +    inherit pname version;
-> +    hash = "0dyi2h0s3673kngns3rx8x7sv51bxi8dv0syv1gsssc8w5miif3q";
-> +  };
-> +
-> +  dependencies = [
-> +    python3Packages.requests
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  pkg-config,
+> +  openssl,
+> +  perl,
+> +  bash,
+> +  musl,
 
-thanks but that does not reference python3Packages at all, so I do not see an example
+```suggestion
+```
+
+See below
