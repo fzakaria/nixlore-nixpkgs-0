@@ -1,45 +1,109 @@
 From: "John Soo" <john.soo@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/56] nixos/nghttpx: add python, openssl to `path`
-Date: Tue, 22 Jul 2025 00:23:20 +0000
-Message-ID: <427276.patch.00c31879fdef@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/56] nixos/systemd: check that services actually run something
+Date: Tue, 22 Jul 2025 00:23:21 +0000
+Message-ID: <427276.patch.d292bc1da3ef@nixpkgs.nixlore.dev>
 In-Reply-To: <427276@nixpkgs.nixlore.dev>
 References: <427276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/00c31879fdefd4f075c3aab9bbb89acb871807c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/d292bc1da3ef65bc1796afb086ecc60625b3f0c5
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To avoid logs like this:
+To avoid the situation where a service unit file may have a [Unit] but
+no valid [Service].
 
-```
-nghttpx-start[844]: /usr/bin/env: ‘python’: No such file or directory
-nghttpx-start[842]: 2023-01-12T02:01:51.382Z 839 839 91150668 WARN (shrpx_connection_handler.cc:613) ocsp query command for /etc/awake/sslkeys/server.crt failed: error=0, rstatus=0x7f00, status=127
-```
+This warning is explicitly omitted for some services that are generated
+by packages instead of by the systemd module.
 
-Or this:
-```
-nghttpx-start[904]: failed to invoke ['openssl', 'version']:[Errno 2] No such file or directory: 'openssl'
-```
-
-It seems necessary in the ocsp script and would benefit from
-`patchShebangs` in the nghttp2 derivation itself, but I am hesitant to
-add python as a buildInput to such a fundamental package.
+Co-authored-by: Parnell Springmeyer <parnell@arista.com>
+                Mel Zuser <mel.zuser@arista.com>
+                Tomas Drtina <tdrtina-ext@arista.com>
 ---
- nixos/modules/services/networking/nghttpx/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/system/boot/systemd.nix | 43 ++++++++++++++++++++++++++-
+ 1 file changed, 42 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/nghttpx/default.nix b/nixos/modules/services/networking/nghttpx/default.nix
-index cb7d9ea21b26..72648dbc68cd 100644
---- a/nixos/modules/services/networking/nghttpx/default.nix
-+++ b/nixos/modules/services/networking/nghttpx/default.nix
-@@ -121,6 +121,7 @@ in
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 9ff16534cd92..75b77221ae36 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -26,6 +26,10 @@ let
+     sliceToUnit
+     ;
  
-     systemd.services = {
-       nghttpx = {
-+        path = [ pkgs.python3 pkgs.openssl.bin ];
-         wantedBy = [ "multi-user.target" ];
-         after = [ "network.target" ];
-         script = ''
++  enabledUpstreamSystemUnits = filter (n: ! elem n cfg.suppressedSystemUnits) upstreamSystemUnits;
++
++  knownEnabledServices = [ "nix-daemon" ];
++
+   upstreamSystemUnits =
+     [
+       # Targets.
+@@ -214,6 +218,27 @@ let
+     "timers.target.wants"
+   ];
+ 
++  serviceFilesCreatedByPackages =
++    [
++      # pkgs/os-specific/linux/nfs-utils/default.nix
++      "auth-rpcgss-module"
++      "nfs-blkmap"
++      "nfs-idmapd"
++      "rpc-gssd"
++      "rpc-statd"
++      # pkgs/os-specific/linux/zfs/default.nix
++      "zfs-mount"
++      "zfs-share"
++      "zfs-zed"
++      # pkgs/tools/virtualization/google-guest-agent/default.nix
++      "google-guest-agent"
++      "google-shutdown-scripts"
++      "google-startup-scripts"
++      # here :)
++      "systemd-makefs@"
++      "systemd-mkswap@"
++    ];
++
+   proxy_env = config.networking.proxy.envVars;
+ 
+ in
+@@ -512,6 +537,13 @@ in
+             type = service.serviceConfig.Type or "";
+             restart = service.serviceConfig.Restart or "no";
+             hasDeprecated = builtins.hasAttr "StartLimitInterval" service.serviceConfig;
++            hasStartCmd = svc:
++              svc.script != ""
++              || svc.serviceConfig?ExecStart
++              || svc.serviceConfig?ExecStop;
++            templateUnit = builtins.match "^(.*@).*" name;
++            template = builtins.elemAt templateUnit 0;
++
+           in
+           concatLists [
+             (optional (type == "oneshot" && (restart == "always" || restart == "on-success"))
+@@ -521,6 +553,16 @@ in
+             (optional (service.reloadIfChanged && service.reloadTriggers != [ ])
+               "Service '${name}.service' has both 'reloadIfChanged' and 'reloadTriggers' set. This is probably not what you want, because 'reloadTriggers' behave the same whay as 'restartTriggers' if 'reloadIfChanged' is set."
+             )
++            (optional
++              (service.enable
++                && !hasStartCmd service
++                && !(lib.elem name knownEnabledServices)
++                && !(!isNull templateUnit && cfg.services?${template} && hasStartCmd cfg.services.${template})
++                && !(lib.elem "${name}.service" enabledUpstreamSystemUnits)
++                && builtins.all (p: isNull ((builtins.match "^${name}.*") p.name)) cfg.packages
++                && !(lib.elem name serviceFilesCreatedByPackages))
++              "Service `${name}.service' is enabled and missing a `script' or one of ExecStart, ExecStop or SuccessAction."
++            )
+           ]
+         ) cfg.services
+       )
+@@ -600,7 +642,6 @@ in
+               ${concatStrings (mapAttrsToList (exec: target: "ln -s ${target} $out/${exec};\n") links)}
+             '';
+ 
+-        enabledUpstreamSystemUnits = filter (n: !elem n cfg.suppressedSystemUnits) upstreamSystemUnits;
+         enabledUnits = filterAttrs (n: v: !elem n cfg.suppressedSystemUnits) cfg.units;
+ 
+       in
