@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cortex-tools: init at 0.11.3
-Date: Tue, 22 Jul 2025 14:54:45 +0000
-Message-ID: <427168.rc2222816607@nixpkgs.nixlore.dev>
-In-Reply-To: <427168.patch.822dba5c8721@nixpkgs.nixlore.dev>
-References: <427168@nixpkgs.nixlore.dev> <427168.patch.822dba5c8721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: 2.41.0 -> 2.42.0
+Date: Tue, 22 Jul 2025 14:56:52 +0000
+Message-ID: <427446.c3103204041@nixpkgs.nixlore.dev>
+In-Reply-To: <427446@nixpkgs.nixlore.dev>
+References: <427446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427168#discussion_r2222816607
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427446#issuecomment-3103204041
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cortex-tools/package.nix b/pkgs/by-name/co/cortex-tools/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  ];
-> +  versionCheckProgramArg = "version";
-> +  doCheck = true;
-> +
-> +  passthru.updateScript = gitUpdater {
-> +    url = "https://github.com/grafana/cortex-tools.git";
-> +    rev-prefix = "v";
-> +  };
-
-This isn't strictly required, https://github.com/nix-community/nixpkgs-update doesn't require an updateScript, and if you do want to add one, the most common these days is  just `nix-update-script`.
+@NixOS/nixpkgs-merge-bot merge
