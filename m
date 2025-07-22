@@ -1,22 +1,17 @@
-From: "fleaz" <fleaz@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcfflasher: 4.8.0 -> 4.10.0
-Date: Tue, 22 Jul 2025 19:21:11 +0000
-Message-ID: <427239.c3104513401@nixpkgs.nixlore.dev>
-In-Reply-To: <427239@nixpkgs.nixlore.dev>
-References: <427239@nixpkgs.nixlore.dev>
+Subject: Re: Policy needed for PRs that are seemingly abandoned by their author
+Date: Tue, 22 Jul 2025 19:30:55 +0000
+Message-ID: <427163.c3104549761@nixpkgs.nixlore.dev>
+In-Reply-To: <427163@nixpkgs.nixlore.dev>
+References: <427163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427239#issuecomment-3104513401
-X-GitHub-Login: fleaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427163#issuecomment-3104549761
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @cideM 
+> IMO whether or not a PR can be considered abandoned should be a function of the author's responsiveness, not a function of time
 
-thanks for the update and removing the patch. A kind of "changelog" can be build by comparing the two tags: https://github.com/dresden-elektronik/gcfflasher/compare/v4.8.0...v4.10.0
-
-
-But it builds fine and still works with my ConbeeII stick :)
-
-10/10, would ship it.
+I'm in agreement of this. It's a bit difficult to give a good threshold for when someone could consider a PR abandoned purely off of the amount of time. I think if a PR is stagnant for 1 week, and then the author also fails to respond 1 week after that, then it's open for anyone to replace. The initial one week is just a grace period because we need a minimum threshold of inactivity grace.
