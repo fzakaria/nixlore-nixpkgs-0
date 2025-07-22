@@ -1,48 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keycloak: switch to finalAttrs pattern
-Date: Tue, 22 Jul 2025 08:28:59 +0000
-Message-ID: <427220.c3101638669@nixpkgs.nixlore.dev>
-In-Reply-To: <427220@nixpkgs.nixlore.dev>
-References: <427220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oss-rebuild: init at 0-unstable-2025-07-22
+Date: Tue, 22 Jul 2025 08:29:54 +0000
+Message-ID: <427360.rc2221700806@nixpkgs.nixlore.dev>
+In-Reply-To: <427360.rc2221452058@nixpkgs.nixlore.dev>
+References: <427360@nixpkgs.nixlore.dev> <427360.rc2221452058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427220#issuecomment-3101638669
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427360#discussion_r2221700806
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/os/oss-rebuild/package.nix b/pkgs/by-name/os/oss-rebuild/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  pname = "oss-rebuild";
+> +  version = "unstable-2025-07-22";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427220`
-Commit: `5fd5a18fdefb282fc7dd075226383ab262325154`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- keycloak
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- keycloak
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- keycloak
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- keycloak
+Yes, I'm aware of that. Just expected nix-init to comply with it. It's fixed now.
