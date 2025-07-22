@@ -1,30 +1,59 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] audiobookshelf: add tebriel to maintainers
-Date: Tue, 22 Jul 2025 15:49:38 +0000
-Message-ID: <427483.patch.c81dde527162@nixpkgs.nixlore.dev>
-In-Reply-To: <427483@nixpkgs.nixlore.dev>
-References: <427483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lisp-modules: Fetch systems over HTTPS
+Date: Tue, 22 Jul 2025 15:50:08 +0000
+Message-ID: <427484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427483/commits/c81dde5271623180611dbbd07eb4132d9443aa19
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427484
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/audiobookshelf/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+quicklisp [does not support TLS](https://github.com/quicklisp/quicklisp-client/issues/167) and therefore lists release with http in release.txt.
 
-diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
-index 23e328d7a4af..2782e421adc5 100644
---- a/pkgs/by-name/au/audiobookshelf/package.nix
-+++ b/pkgs/by-name/au/audiobookshelf/package.nix
-@@ -86,6 +86,7 @@ buildNpmPackage {
-     maintainers = with lib.maintainers; [
-       jvanbruegge
-       adamcstephens
-+      tebriel
-     ];
-     platforms = lib.platforms.linux;
-     mainProgram = "audiobookshelf";
+Since nixpkgs uses `fetchzip` we can change the source to be fetched over HTTPS.
+
+Compare
+
+```
+# nix eval .#sbcl.pkgs.cacau.src.url
+[...]
+"https://beta.quicklisp.org/archive/cacau/2020-06-10/cacau-20200610-git.tgz"
+```
+
+and
+
+```
+$ nix eval nixpkgs#sbcl.pkgs.cacau.src.url
+"http://beta.quicklisp.org/archive/cacau/2020-06-10/cacau-20200610-git.tgz"
+```
+
+I hope this change makes sense to you @Uthar. 
+
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427484
+base-commit: a506444d89eb2542aab6066aeab64ffe3fbb1ebc
