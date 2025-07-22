@@ -1,57 +1,77 @@
-From: "Tomas Drtina" <tdrtina-ext@arista.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/55] apache-airflow.pythonPackages.pytzdata: bring back removed package
-Date: Tue, 22 Jul 2025 00:26:51 +0000
-Message-ID: <427277.patch.18732316d799@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/55] haskellPackages.HDBC-postgresql: unbreak
+Date: Tue, 22 Jul 2025 00:26:52 +0000
+Message-ID: <427277.patch.7cccd120c96b@nixpkgs.nixlore.dev>
 In-Reply-To: <427277@nixpkgs.nixlore.dev>
 References: <427277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/18732316d799e0f436041b34ff029cda4974309a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/7cccd120c96bd895dd9b05b5388cb9c430e6db5c
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We split pg_config from libpq a while ago, so need to provide it
+manually for those packages that can't use pkgconfig.
 ---
- pkgs/by-name/ap/apache-airflow/package.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ .../configuration-hackage2nix/transitive-broken.yaml          | 2 --
+ pkgs/development/haskell-modules/configuration-nix.nix        | 4 ++++
+ pkgs/development/haskell-modules/hackage-packages.nix         | 2 --
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apache-airflow/package.nix b/pkgs/by-name/ap/apache-airflow/package.nix
-index 61175f2a28b9..e93dec75b6c3 100644
---- a/pkgs/by-name/ap/apache-airflow/package.nix
-+++ b/pkgs/by-name/ap/apache-airflow/package.nix
-@@ -2,6 +2,7 @@
-   fetchFromGitHub,
-   fetchpatch,
-   fetchPypi,
-+  lib,
-   python311,
- }:
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index 085833464437..aa6c026f54d2 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -3364,7 +3364,6 @@ dont-distribute-packages:
+  - relational-postgresql8
+  - relational-query
+  - relational-query-HDBC
+- - relational-query-postgresql-pure
+  - relational-record
+  - relational-record-examples
+  - relational-schemas
+@@ -4001,7 +4000,6 @@ dont-distribute-packages:
+  - type-structure
+  - type-sub-th
+  - typecheck-plugin-nat-simple_0_1_0_11
+- - typed-admin
+  - typed-encoding-encoding
+  - typed-gui
+  - typed-streams
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index b196a55bd5bd..18674ec91a3b 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1704,6 +1704,10 @@ builtins.intersectAttrs super {
+     librarySystemDepends = [ ];
+   }) super.postgresql-libpq;
  
-@@ -144,6 +145,26 @@ let
-         };
-       });
++  HDBC-postgresql = overrideCabal (drv: {
++    libraryToolDepends = (drv.libraryToolDepends or [ ]) ++ [ pkgs.libpq.pg_config ];
++  }) super.HDBC-postgresql;
++
+   # Test failure is related to a GHC implementation detail of primitives and doesn't
+   # cause actual problems in dependent packages, see https://github.com/lehins/pvar/issues/4
+   pvar = dontCheck super.pvar;
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index bf0d7b5584af..afa0d90af8f6 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -566564,7 +566564,6 @@ self: {
+       ];
+       description = "The connector of relational-record and postgresql-pure";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+     }
+   ) { };
  
-+      pytzdata = pySuper.buildPythonPackage rec {
-+        pname = "pytzdata";
-+        version = "2020.1";
-+        format = "setuptools";
-+
-+        src = fetchPypi {
-+          inherit pname version;
-+          sha256 = "3efa13b335a00a8de1d345ae41ec78dd11c9f8807f522d39850f2dd828681540";
-+        };
-+
-+        # No tests
-+        doCheck = false;
-+
-+        meta = with lib; {
-+          description = "Timezone database for Python";
-+          homepage = "https://github.com/sdispater/pytzdata";
-+          license = licenses.mit;
-+        };
-+      };
-+
-       rich-argparse = pySuper.rich-argparse.overridePythonAttrs (o: {
-         disabledTests = (o.disabledTests or []) ++ [ "test_generated_usage" ];
-       });
+@@ -689086,7 +689085,6 @@ self: {
+       ];
+       description = "Admin console framework";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+     }
+   ) { };
+ 
