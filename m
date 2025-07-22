@@ -1,10 +1,12 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] snphost: 0.6.0 -> 0.6.1, add versionCheckHook
-Date: Tue, 22 Jul 2025 11:23:13 +0000
-Message-ID: <427424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] snphost: 0.6.0 -> 0.6.1
+Date: Tue, 22 Jul 2025 11:23:14 +0000
+Message-ID: <427424.patch.eba6abdc9414@nixpkgs.nixlore.dev>
+In-Reply-To: <427424@nixpkgs.nixlore.dev>
+References: <427424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427424/commits/eba6abdc941415e08ec0e2a92b87294290583192
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/virtee/snphost/releases/tag/v0.6.1
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
+ pkgs/by-name/sn/snphost/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427424
-base-commit: 39bb74e8e19ac19f16fbcf99d91418ca886cde90
+diff --git a/pkgs/by-name/sn/snphost/package.nix b/pkgs/by-name/sn/snphost/package.nix
+index 3b1bc4674345..092ca8b83c16 100644
+--- a/pkgs/by-name/sn/snphost/package.nix
++++ b/pkgs/by-name/sn/snphost/package.nix
+@@ -14,17 +14,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "snphost";
+-  version = "0.6.0";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "virtee";
+     repo = "snphost";
+     tag = "v${version}";
+-    hash = "sha256-sBEIQQ0vfwQh5eqsC6x37VDlbXuBUybRh4LNUjfEJ5A=";
++    hash = "sha256-FvHawwoIqCiZ+Jm1itDWspaI+vDN6xDfeI11KoiO/DU=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-aNXv6Av3JvnTqTbxX70FmwEF4jJaQmD6FHjvh7om9iE=";
++  cargoHash = "sha256-ZOXOfFYingTBq5LfJqHRf6ZdvrdY1Zve/ZMnAE25kPM=";
+ 
+   nativeBuildInputs = [
+     asciidoctor
+@@ -39,6 +39,8 @@ rustPlatform.buildRustPackage rec {
+     zlib
+   ];
+ 
++  env.OPENSSL_NO_VENDOR = true;
++
+   # man page is placed in cargo's $OUT_DIR, which is randomized.
+   # Contacted upstream about it, for now use find to locate it.
+   postInstall = ''
