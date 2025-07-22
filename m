@@ -1,53 +1,45 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/56] python3Packages.aiohttp-swagger: remove tests
-Date: Tue, 22 Jul 2025 00:23:51 +0000
-Message-ID: <427276.patch.37fbb239d8dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/56] python3Packages.flask-limiter: fix building with latest rich
+Date: Tue, 22 Jul 2025 00:23:52 +0000
+Message-ID: <427276.patch.c8759554801d@nixpkgs.nixlore.dev>
 In-Reply-To: <427276@nixpkgs.nixlore.dev>
 References: <427276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/37fbb239d8ddee9ca60c18ad572ad4209b89bc60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/c8759554801df7eefaa7b7dc4595b9f0105e2558
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-all the tests are broken
 ---
- .../python-modules/aiohttp-swagger/default.nix        | 11 -----------
- 1 file changed, 11 deletions(-)
+ .../development/python-modules/flask-limiter/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aiohttp-swagger/default.nix b/pkgs/development/python-modules/aiohttp-swagger/default.nix
-index d25729fa2fae..7fd13e12ebbe 100644
---- a/pkgs/development/python-modules/aiohttp-swagger/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-swagger/default.nix
-@@ -6,8 +6,6 @@
-   aiohttp,
-   jinja2,
-   markupsafe,
--  pytest-aiohttp,
--  pytestCheckHook,
-   pythonOlder,
-   pyyaml,
- }:
-@@ -37,20 +35,11 @@ buildPythonPackage rec {
-     pyyaml
-   ];
+diff --git a/pkgs/development/python-modules/flask-limiter/default.nix b/pkgs/development/python-modules/flask-limiter/default.nix
+index 85a977d01eb0..e86cddce2f5d 100644
+--- a/pkgs/development/python-modules/flask-limiter/default.nix
++++ b/pkgs/development/python-modules/flask-limiter/default.nix
+@@ -3,6 +3,7 @@
+   asgiref,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   flask,
+   hiro,
+   limits,
+@@ -33,6 +34,14 @@ buildPythonPackage rec {
+     hash = "sha256-3GFbLQExd4c3Cyr7UDX/zOAfedOluXMwCbBhOgoKfn0=";
+   };
  
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-aiohttp
--  ];
--
-   pythonRelaxDeps = [
-     "markupsafe"
-     "jinja2"
-   ];
- 
--  disabledTestPaths = [
--    "tests/conftest.py"
--  ];
--
-   pythonImportsCheck = [ "aiohttp_swagger" ];
- 
-   meta = {
++  patches = [
++    # permit use of rich < 15 -- remove when updating past 3.12
++    (fetchpatch {
++      url = "https://github.com/alisaifee/flask-limiter/commit/008a5c89f249e18e5375f16d79efc3ac518e9bcc.patch";
++      hash = "sha256-dvTPVnuPs7xCRfUBBA1bgeWGuevFUZ+Kgl9MBHdgfKU=";
++    })
++  ];
++
+   postPatch = ''
+     # flask-restful is unmaintained and breaks regularly, don't depend on it
+     substituteInPlace tests/test_views.py \
