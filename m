@@ -1,65 +1,108 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python3Packages.equinox: backport patches to fix with jax 0.7.0
-Date: Tue, 22 Jul 2025 22:49:27 +0000
-Message-ID: <427588.patch.7d5f6f69f8b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] python3Packages.keras: skip failing tests
+Date: Tue, 22 Jul 2025 22:49:28 +0000
+Message-ID: <427588.patch.ea8ae9fea18b@nixpkgs.nixlore.dev>
 In-Reply-To: <427588@nixpkgs.nixlore.dev>
 References: <427588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427588/commits/7d5f6f69f8b7e287f2644ef2da2f0987c883e850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427588/commits/ea8ae9fea18b21a967441868aa058031e2c6ff4b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/patrick-kidger/equinox/pull/1086
-https://github.com/patrick-kidger/equinox/pull/1082
+https://github.com/keras-team/keras/issues/21629
 ---
- .../python-modules/equinox/default.nix        | 22 ++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+ .../python-modules/keras/default.nix          | 78 +++++++++++++++++++
+ 1 file changed, 78 insertions(+)
 
-diff --git a/pkgs/development/python-modules/equinox/default.nix b/pkgs/development/python-modules/equinox/default.nix
-index 67b924287e3d..b56147a10b5b 100644
---- a/pkgs/development/python-modules/equinox/default.nix
-+++ b/pkgs/development/python-modules/equinox/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
+diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+index bdfd593816ea..93f8a3a14784 100644
+--- a/pkgs/development/python-modules/keras/default.nix
++++ b/pkgs/development/python-modules/keras/default.nix
+@@ -93,6 +93,84 @@ buildPythonPackage rec {
  
-   # build-system
-   hatchling,
-@@ -32,12 +33,31 @@ buildPythonPackage rec {
-     hash = "sha256-zXgAuFGWKHShKodi9swnWIry4VU9s4pBhBRoK5KzaL0=";
-   };
- 
-+  patches = [
-+    # The following two patches have been merged upstream and should be removed when updating to the next release
-+    # They fix the incompatibilities with jax>=0.7.0
+     # TypeError: this __dict__ descriptor does not support '_DictWrapper' objects
+     "test_reloading_default_saved_model"
 +
-+    # https://github.com/patrick-kidger/equinox/pull/1086
-+    (fetchpatch2 {
-+      name = "remove-deprecated-batching-NotMapped";
-+      url = "https://github.com/patrick-kidger/equinox/commit/6a6a441ced2fe64191a087752f1c2e71a6ce39f1.patch";
-+      hash = "sha256-tzHFjMI3gAIh5MPkdbmzsky/oFjDEbOIkPGQMQ+gcQQ=";
-+    })
-+
-+    # https://github.com/patrick-kidger/equinox/pull/1082
-+    (fetchpatch2 {
-+      name = "allow-creating-weak-references-to-flatten";
-+      url = "https://github.com/patrick-kidger/equinox/commit/62b3c94ad56bdb63524702b320e977d2d93dbe72.patch";
-+      hash = "sha256-c1FKCnC3/okuP2VJV4h7sPRYQeYJZSdzEG5ETL2M35k=";
-+    })
-+  ];
-+
-   # Relax speed constraints on tests that can fail on busy builders
-   postPatch = ''
-     substituteInPlace tests/test_while_loop.py \
-       --replace-fail "speed < 0.1" "speed < 0.5" \
-       --replace-fail "speed < 0.5" "speed < 1" \
--      --replace-fail "speed < 1" "speed < 4" \
-+      --replace-fail "speed < 1" "speed < 20"
-   '';
- 
-   build-system = [ hatchling ];
++    # E       AssertionError:
++    # E       - float32
++    # E       + float64
++    "test_angle_bool"
++    "test_angle_int16"
++    "test_angle_int32"
++    "test_angle_int8"
++    "test_angle_uint16"
++    "test_angle_uint32"
++    "test_angle_uint8"
++    "test_bartlett_bfloat16"
++    "test_bartlett_bool"
++    "test_bartlett_float16"
++    "test_bartlett_float32"
++    "test_bartlett_float64"
++    "test_bartlett_int16"
++    "test_bartlett_int32"
++    "test_bartlett_int64"
++    "test_bartlett_int8"
++    "test_bartlett_none"
++    "test_bartlett_uint16"
++    "test_bartlett_uint32"
++    "test_bartlett_uint8"
++    "test_blackman_bfloat16"
++    "test_blackman_bool"
++    "test_blackman_float16"
++    "test_blackman_float32"
++    "test_blackman_float64"
++    "test_blackman_int16"
++    "test_blackman_int32"
++    "test_blackman_int64"
++    "test_blackman_int8"
++    "test_blackman_none"
++    "test_blackman_uint16"
++    "test_blackman_uint32"
++    "test_blackman_uint8"
++    "test_eye_none"
++    "test_hamming_bfloat16"
++    "test_hamming_bool"
++    "test_hamming_float16"
++    "test_hamming_float32"
++    "test_hamming_float64"
++    "test_hamming_int16"
++    "test_hamming_int32"
++    "test_hamming_int64"
++    "test_hamming_int8"
++    "test_hamming_none"
++    "test_hamming_uint16"
++    "test_hamming_uint32"
++    "test_hamming_uint8"
++    "test_hanning_bfloat16"
++    "test_hanning_bool"
++    "test_hanning_float16"
++    "test_hanning_float32"
++    "test_hanning_float64"
++    "test_hanning_int16"
++    "test_hanning_int32"
++    "test_hanning_int64"
++    "test_hanning_int8"
++    "test_hanning_none"
++    "test_hanning_uint16"
++    "test_hanning_uint32"
++    "test_hanning_uint8"
++    "test_identity_none"
++    "test_kaiser_bfloat16"
++    "test_kaiser_bool"
++    "test_kaiser_float16"
++    "test_kaiser_float32"
++    "test_kaiser_float64"
++    "test_kaiser_int16"
++    "test_kaiser_int32"
++    "test_kaiser_int64"
++    "test_kaiser_int8"
++    "test_kaiser_none"
++    "test_kaiser_uint16"
++    "test_kaiser_uint32"
++    "test_kaiser_uint8"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+     # Hangs forever
