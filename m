@@ -1,43 +1,20 @@
-From: "Alex James" <git@alextjam.es>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dezoomify-rs: exclude openssl on Darwin
-Date: Tue, 22 Jul 2025 06:23:55 +0000
-Message-ID: <427356.patch.5f5db01a82cd@nixpkgs.nixlore.dev>
-In-Reply-To: <427356@nixpkgs.nixlore.dev>
-References: <427356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] hyprland: fix eval failure on darwin
+Date: Tue, 22 Jul 2025 06:23:57 +0000
+Message-ID: <427357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427356/commits/5f5db01a82cdc10811af52d415cf0cca4d9d6b2b
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427357
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/dezoomify-rs/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #426908.
 
-diff --git a/pkgs/by-name/de/dezoomify-rs/package.nix b/pkgs/by-name/de/dezoomify-rs/package.nix
-index 5a6c8f74132c..319723998178 100644
---- a/pkgs/by-name/de/dezoomify-rs/package.nix
-+++ b/pkgs/by-name/de/dezoomify-rs/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   rustPlatform,
-   fetchFromGitHub,
-   nix-update-script,
-@@ -18,11 +19,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-gx/h9i+VPU0AtpQEkN/zCLmeyaW5wSUCfdY52hPwm3Q=";
-   };
- 
--  nativeBuildInputs = [
-+  nativeBuildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     pkg-config
-   ];
- 
--  buildInputs = [
-+  buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     openssl
-   ];
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427357
+base-commit: be125bdb1901ce41845e0ed84be28a45fb07593c
