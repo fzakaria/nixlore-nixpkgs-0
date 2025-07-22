@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] python314: 3.14.0b4 -> 3.14.0rc1
-Date: Tue, 22 Jul 2025 22:52:24 +0000
-Message-ID: <427589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314: 3.14.0b4 -> 3.14.0rc1
+Date: Tue, 22 Jul 2025 22:52:25 +0000
+Message-ID: <427585.c3105056557@nixpkgs.nixlore.dev>
+In-Reply-To: <427585@nixpkgs.nixlore.dev>
+References: <427585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427585#issuecomment-3105056557
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #427585.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427589
-base-commit: 1b865b33200f05bf6126a717a817aded4560d425
+Successfully created backport PR for `release-25.05`:
+- #427589
