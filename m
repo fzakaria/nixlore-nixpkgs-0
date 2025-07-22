@@ -1,88 +1,15 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oss-rebuild: init at unstable-2025-07-22
-Date: Tue, 22 Jul 2025 06:25:31 +0000
-Message-ID: <427360.patch.c787ce457ac8@nixpkgs.nixlore.dev>
-In-Reply-To: <427360@nixpkgs.nixlore.dev>
-References: <427360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pike: use tag
+Date: Tue, 22 Jul 2025 06:25:38 +0000
+Message-ID: <427351.c3101249651@nixpkgs.nixlore.dev>
+In-Reply-To: <427351@nixpkgs.nixlore.dev>
+References: <427351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427360/commits/c787ce457ac8b770aeefcc2cdb3cc76878671d6a
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427351#issuecomment-3101249651
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
----
- pkgs/by-name/os/oss-rebuild/package.nix | 62 +++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/os/oss-rebuild/package.nix
-
-diff --git a/pkgs/by-name/os/oss-rebuild/package.nix b/pkgs/by-name/os/oss-rebuild/package.nix
-new file mode 100644
-index 000000000000..63ef014f6182
---- /dev/null
-+++ b/pkgs/by-name/os/oss-rebuild/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "oss-rebuild";
-+  version = "0-unstable-2025-07-22";
-+
-+  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "oss-rebuild";
-+    rev = "6f57c474a8faf3012204792af8ef5d8b6fae2fd1";
-+    hash = "sha256-H8HkhQcRt6C+lxoMVLzRfhv60Mq8TAf83ctOBRbx4p0=";
-+  };
-+
-+  proxyVendor = true;
-+  vendorHash = "sha256-H6ZMop3tXwpzvjoLWAaovP8UHSYLLFxvSz2jhz8tj/g=";
-+
-+  subPackages = [
-+    "cmd/oss-rebuild"
-+    "cmd/proxy"
-+    "cmd/stabilize"
-+    "cmd/timewarp"
-+    # There are other tools in available, but without documentation.
-+  ];
-+
-+  ldflags = [ "-s" ];
-+
-+  env.CGO_ENABLED = 0;
-+
-+  meta = {
-+    description = "Securing open-source package ecosystems by originating, validating, and augmenting build attestations";
-+    longDescription = ''
-+      OSS Rebuild aims to apply reproducible build concepts at low-cost and high-scale for open-source package ecosystems.
-+
-+      Rebuilds are derived by analyzing the published metadata and artifacts and are evaluated against the upstream package
-+      versions. When successful, build attestations are published for the upstream artifacts, verifying the integrity of
-+      the upstream artifact and eliminating many possible sources of compromise.
-+
-+      [`oss-rebuild`](https://github.com/google/oss-rebuild?tab=readme-ov-file#usage) CLI tool provides access to OSS Rebuild
-+      data.
-+
-+      [`proxy`](https://github.com/google/oss-rebuild/blob/main/cmd/proxy/README.md) is a transparent HTTP(S) proxy that
-+      intercepts and records network activity. It's primarily used within OSS Rebuild to monitor network interactions during
-+      the build process, helping to passively enumerate remote dependencies and to identify suspect build behavior.
-+
-+      [`stabilize`](https://github.com/google/oss-rebuild/blob/main/cmd/stabilize/README.md) is a command-line tool that
-+      removes non-deterministic metadata from software packages to facilitate functional comparison of artifacts.
-+
-+      [`timewarp`](https://github.com/google/oss-rebuild/blob/main/cmd/timewarp/README.md) is a registry-fronting HTTP
-+      service that filters returned content by time. This tool allows you to transparently adjust the data returned to
-+      package manager clients to reflect the state of a registry at a given point in time (especially useful for reproducing
-+      prior builds).
-+    '';
-+    homepage = "https://github.com/google/oss-rebuild";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ katexochen ];
-+    mainProgram = "oss-rebuild";
-+  };
-+})
+I'll wait for checks and nixpkgs-review to finish and then merge, thanks for your thorough reviews again!
