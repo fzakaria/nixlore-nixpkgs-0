@@ -1,20 +1,86 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hayabusa: renaming package to "hayabusa-rust"
-Date: Tue, 22 Jul 2025 09:19:41 +0000
-Message-ID: <427399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 2.0.12 -> 2.0.13
+Date: Tue, 22 Jul 2025 09:20:07 +0000
+Message-ID: <427391.c3101828385@nixpkgs.nixlore.dev>
+In-Reply-To: <427391@nixpkgs.nixlore.dev>
+References: <427391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427399
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427391#issuecomment-3101828385
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently I am building a package called hayabusa from https://github.com/Yamato-Security/hayabusa that is used for threat hunting and forensic. This tool does not exist on Nixpkgs.
+## `nixpkgs-review` result
 
-Currently Nixpkgs has a different tool called hayabusa that is a rust fetch program and it is with no maintainers.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Is it possible to rename the current `hayabusa` package name to `hayabusa-rust` so I can create the YamatoSecurity `hayabusa` package without adding any fancy suffix?
+Command: `nixpkgs-review pr 427391`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16439794270
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/427399
+### `x86_64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- gnome-software
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- libsForQt5.kinfocenter (plasma5Packages.kinfocenter)
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- libsForQt5.kinfocenter (plasma5Packages.kinfocenter)
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
