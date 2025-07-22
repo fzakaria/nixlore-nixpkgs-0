@@ -1,29 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pike: init at v8.0.2020
-Date: Tue, 22 Jul 2025 05:34:47 +0000
-Message-ID: <427071.rc2221243297@nixpkgs.nixlore.dev>
-In-Reply-To: <427071.patch.3321f37e3252@nixpkgs.nixlore.dev>
-References: <427071@nixpkgs.nixlore.dev> <427071.patch.3321f37e3252@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jul 2025 05:36:28 +0000
+Message-ID: <427071.r3041162980@nixpkgs.nixlore.dev>
+In-Reply-To: <427071@nixpkgs.nixlore.dev>
+References: <427071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427071#discussion_r2221243297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427071#pullrequestreview-3041162980
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pike/package.nix b/pkgs/by-name/pi/pike/package.nix
-> @@ -0,0 +1,214 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "pike";
-> +  version = "v8.0.2020";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "pikelang";
-> +    repo = "Pike";
-> +    rev = finalAttrs.version;
-
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+My previous review has been dismissed without addressing the feedback. Here's a new review, if you could avoid self merging so quickly next time, it would be great.
