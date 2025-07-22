@@ -1,58 +1,63 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.craft-application: 5.4.0 -> 5.5.0
-Date: Tue, 22 Jul 2025 09:52:55 +0000
-Message-ID: <427404.patch.5e01dd8a97c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] snapcraft: fix broken test from mismatched dep
+Date: Tue, 22 Jul 2025 09:52:56 +0000
+Message-ID: <427404.patch.8efcdcd25dec@nixpkgs.nixlore.dev>
 In-Reply-To: <427404@nixpkgs.nixlore.dev>
 References: <427404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427404/commits/5e01dd8a97c3ae77daebd62a888157821895f94b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427404/commits/8efcdcd25dec873a35496649834ef585951473df
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We're using a later version of `craft-cli` than
+snapcraft is expecting, and thus one of the
+error message strings that is tested for has
+changed slightly - this patch corrects that
+and can be dropped when snapcraft adopts a later
+version of `craft-cli`.
 ---
- .../python-modules/craft-application/default.nix     | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/by-name/sn/snapcraft/esm-test.patch | 14 ++++++++++++++
+ pkgs/by-name/sn/snapcraft/package.nix    |  6 ++++++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/by-name/sn/snapcraft/esm-test.patch
 
-diff --git a/pkgs/development/python-modules/craft-application/default.nix b/pkgs/development/python-modules/craft-application/default.nix
-index d845d0d6dd91..d290894e3b0c 100644
---- a/pkgs/development/python-modules/craft-application/default.nix
-+++ b/pkgs/development/python-modules/craft-application/default.nix
-@@ -31,19 +31,19 @@
- 
- buildPythonPackage rec {
-   pname = "craft-application";
--  version = "5.4.0";
-+  version = "5.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "canonical";
-     repo = "craft-application";
-     tag = version;
--    hash = "sha256-xWGcKJY5ov6SN8CCRK33rVDsDcvKtEnv7Zy9VBLJYYc=";
-+    hash = "sha256-eNca9+CBAGTQe6URMUYRaJR7TXFJA+dWcYIJdKyB3bw=";
+diff --git a/pkgs/by-name/sn/snapcraft/esm-test.patch b/pkgs/by-name/sn/snapcraft/esm-test.patch
+new file mode 100644
+index 000000000000..e2c3e4d32815
+--- /dev/null
++++ b/pkgs/by-name/sn/snapcraft/esm-test.patch
+@@ -0,0 +1,14 @@
++diff --git i/tests/unit/test_application.py w/tests/unit/test_application.py
++index d5da2454c..2a9bcd6f9 100644
++--- i/tests/unit/test_application.py
+++++ w/tests/unit/test_application.py
++@@ -391,7 +391,8 @@ def test_esm_error(snapcraft_yaml, base, monkeypatch, capsys):
++     _, err = capsys.readouterr()
++ 
++     assert re.match(
++-        rf"^Base {base!r} is not supported by this version of Snapcraft.\n"
+++        rf"^Running snapcraft without a command will not be possible in future releases. Use 'snapcraft pack' instead.\n"
+++        rf"Base {base!r} is not supported by this version of Snapcraft.\n"
++         rf"Recommended resolution: Use Snapcraft .* from the '.*' channel of snapcraft where {base!r} was last supported.\n"
++         r"For more information, check out: .*/reference/bases\n",
++         err,
+diff --git a/pkgs/by-name/sn/snapcraft/package.nix b/pkgs/by-name/sn/snapcraft/package.nix
+index 9e5043d159c9..91053416956d 100644
+--- a/pkgs/by-name/sn/snapcraft/package.nix
++++ b/pkgs/by-name/sn/snapcraft/package.nix
+@@ -26,6 +26,12 @@ python312Packages.buildPythonApplication rec {
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools==75.8.0" "setuptools"
-+      --replace-fail "setuptools==75.9.1" "setuptools"
- 
-       substituteInPlace craft_application/git/_utils.py \
-         --replace-fail "/snap/core22/current/etc/ssl/certs" "${cacert}/etc/ssl/certs"
-@@ -98,6 +98,12 @@ buildPythonPackage rec {
-     # derivation. Once charmcraft has moved to craft-application >= 5, `--replace-fail` can be added.
-     substituteInPlace tests/conftest.py \
-       --replace "include_lsb=False, include_uname=False, include_oslevel=False" "include_lsb=False, include_uname=False, include_oslevel=False, os_release_file='$HOME/os-release'"
-+
-+    # The project attempts to write into the user's runtime directory, usually
-+    # '/run/user/<uid>', which fails in the build environment. By setting this
-+    # variable, we redirect the runtime directory lookup to the temp directory
-+    # created by the 'writableTmpDirAsHomeHook'.
-+    export XDG_RUNTIME_DIR="$HOME"
-   '';
- 
-   pythonImportsCheck = [ "craft_application" ];
+   patches = [
++    # We're using a later version of `craft-cli` than expected, which
++    # adds an extra deprecation warning to the CLI output, meaning that
++    # an expected error message looks slightly different. This patch corrects
++    # that by checking for the updated error message and can be dropped in a
++    # later release of snapcraft.
++    ./esm-test.patch
+     # Snapcraft is only officially distributed as a snap, as is LXD. The socket
+     # path for LXD must be adjusted so that it's at the correct location for LXD
+     # on NixOS. This patch will likely never be accepted upstream.
