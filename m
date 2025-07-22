@@ -1,80 +1,179 @@
-From: "John Soo" <john.soo@arista.com>
+From: "Daniel L. Wang" <danielw@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/55] mailsend-go: init at 1.0.10
-Date: Tue, 22 Jul 2025 00:26:23 +0000
-Message-ID: <427277.patch.64b861ffea57@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/55] clickhouse_jdbc: init at 0.6.0, liquibase_clickhouse: init at 0.7.3
+Date: Tue, 22 Jul 2025 00:26:24 +0000
+Message-ID: <427277.patch.a787c34ab7d1@nixpkgs.nixlore.dev>
 In-Reply-To: <427277@nixpkgs.nixlore.dev>
 References: <427277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/64b861ffea57f533d9cdabf68c3f95fd2fae273a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/a787c34ab7d15951559492656ffda8da2fd8e08d
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mailsend-go is a rewrite of mailsend in go.
-
-mailsend is not receiving feature updates as of 2019-02-11.
+Introduces clickhouse-jdbc, liquibase-clickhouse Java modules.
+Uses liquibase-clickhouse local version to avoid use of obsolete clickhouse-jdbc
+Make clickhouse users.xml configurable
+Use `shaded` uberjar for liquibase-clickhouse to avoid managing transitive dependencies.
 ---
- pkgs/tools/networking/mailsend-go/default.nix | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/tools/networking/mailsend-go/default.nix
+ .../modules/services/databases/clickhouse.nix | 14 +++++++--
+ pkgs/by-name/li/liquibase/package.nix         |  6 +++-
+ .../java-modules/clickhouse_jdbc/default.nix  | 28 +++++++++++++++++
+ .../liquibase_clickhouse/default.nix          | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 5 files changed, 79 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/java-modules/clickhouse_jdbc/default.nix
+ create mode 100644 pkgs/development/java-modules/liquibase_clickhouse/default.nix
 
-diff --git a/pkgs/tools/networking/mailsend-go/default.nix b/pkgs/tools/networking/mailsend-go/default.nix
+diff --git a/nixos/modules/services/databases/clickhouse.nix b/nixos/modules/services/databases/clickhouse.nix
+index 18251d2e4d77..ac465a5928ea 100644
+--- a/nixos/modules/services/databases/clickhouse.nix
++++ b/nixos/modules/services/databases/clickhouse.nix
+@@ -19,6 +19,14 @@ in
+ 
+       package = lib.mkPackageOption pkgs "clickhouse" { };
+ 
++      usersXml = lib.mkOption {
++        type = lib.types.path;
++        description = ''
++          ClickHouse server users.xml override for
++          declaring user access permissions and privileges
++        '';
++      };
++
+     };
+ 
+   };
+@@ -27,6 +35,8 @@ in
+ 
+   config = lib.mkIf cfg.enable {
+ 
++    services.clickhouse.usersXml = lib.mkDefault (cfg.package + "/etc/clickhouse-server/users.xml");
++
+     users.users.clickhouse = {
+       name = "clickhouse";
+       uid = config.ids.uids.clickhouse;
+@@ -63,11 +73,11 @@ in
+ 
+     environment.etc = {
+       "clickhouse-server/config.xml" = {
+-        source = "${cfg.package}/etc/clickhouse-server/config.xml";
++        source = cfg.package + "/etc/clickhouse-server/config.xml";
+       };
+ 
+       "clickhouse-server/users.xml" = {
+-        source = "${cfg.package}/etc/clickhouse-server/users.xml";
++        source = cfg.usersXml;
+       };
+     };
+ 
+diff --git a/pkgs/by-name/li/liquibase/package.nix b/pkgs/by-name/li/liquibase/package.nix
+index 27425be07b20..351768bf3f08 100644
+--- a/pkgs/by-name/li/liquibase/package.nix
++++ b/pkgs/by-name/li/liquibase/package.nix
+@@ -12,6 +12,9 @@
+   redshiftSupport ? true,
+   redshift_jdbc,
+   liquibase_redshift_extension,
++  clickhouseSupport ? true,
++  liquibase_clickhouse,
++  clickhouse_jdbc,
+ }:
+ 
+ let
+@@ -21,7 +24,8 @@ let
+     ++ lib.optionals redshiftSupport [
+       redshift_jdbc
+       liquibase_redshift_extension
+-    ];
++    ]
++    ++ lib.optionals clickhouseSupport [liquibase_clickhouse clickhouse_jdbc];
+ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/java-modules/clickhouse_jdbc/default.nix b/pkgs/development/java-modules/clickhouse_jdbc/default.nix
 new file mode 100644
-index 000000000000..ad8f67900658
+index 000000000000..85fceb43d4b1
 --- /dev/null
-+++ b/pkgs/tools/networking/mailsend-go/default.nix
-@@ -0,0 +1,38 @@
-+{ lib, fetchFromGitHub, gitUpdater, buildGoModule }:
-+let
-+  pname = "mailsend-go";
++++ b/pkgs/development/java-modules/clickhouse_jdbc/default.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, fetchMavenArtifact }:
 +
-+  version = "1.0.10";
++stdenv.mkDerivation rec {
++  pname = "clickhouse-jdbc";
++  version = "0.6.0";
 +
-+  owner = "muquit";
-+
-+  rev-prefix = "v";
-+
-+  url = "https://github.com/${owner}/${pname}";
-+in
-+
-+buildGoModule {
-+  inherit pname version;
-+
-+  src = fetchFromGitHub {
-+    inherit owner;
-+    repo = pname;
-+    rev = "${rev-prefix}${version}";
-+    hash = "sha256-0coNy7gUhnC9LFVYUrgecmnwq7yW2UzisWc9iQdnh/Q=";
++  src = fetchMavenArtifact {
++    artifactId = "clickhouse-jdbc";
++    groupId = "com.clickhouse";
++    classifier = "all";
++    sha256 = "sha256-WlNvgX1jwBIMsJOltVkXrvUPHv2hlfg6CaT5gSiFbZw=";
++    inherit version;
 +  };
 +
-+  vendorHash = "sha256-Y6aAeMvQtWrTWHeNPymbUvwFQbEgdHy2DWm6emtZuxg=";
-+
-+  passthru.updateScript = gitUpdater {
-+    inherit url rev-prefix;
-+  };
++  ## Use the `-all` jar to avoid having to fetch clickhouse-client (and perhaps other jars) as transitive dependencies.
++  installPhase = ''
++    runHook preInstall
++    install -m444 -D $src/share/java/clickhouse-jdbc-${version}-all.jar $out/share/java/clickhouse-jdbc-all.jar
++    runHook postInstall
++  '';
 +
 +  meta = with lib; {
-+    description = "Multi-platform command line tool to send mail via SMTP protocol";
-+    homepage = url;
-+    changelog = "https://raw.githubusercontent.com/${owner}/${pname}/${rev-prefix}${version}/ChangeLog.md";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.jsoo1 ];
-+    platforms = platforms.all;
++    homepage = "https://github.com/ClickHouse/clickhouse-java/tree/main/clickhouse-jdbc";
++    description = "JDBC driver for ClickHouse allowing Java programs to connect to a ClickHouse database";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/development/java-modules/liquibase_clickhouse/default.nix b/pkgs/development/java-modules/liquibase_clickhouse/default.nix
+new file mode 100644
+index 000000000000..c4dca63a5218
+--- /dev/null
++++ b/pkgs/development/java-modules/liquibase_clickhouse/default.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, fetchMavenArtifact }:
++
++stdenv.mkDerivation rec {
++  pname = "liquibase-clickhouse";
++  version = "0.7.3-awake1";
++
++  src = fetchMavenArtifact {
++    artifactId = "liquibase-clickhouse";
++    groupId = "com.mediarithmics";
++    sha256 = "sha256-4zZjWmW2fejsX4Av/ZOfcFhDKCwJyRVM7qScvxR58CU=";
++    classifier = "shaded";
++    repos = [
++      "https://artifactory.infra.corp.arista.io/artifactory/awake-ndr-third-party-patched/"
++    ];
++    inherit version;
++  };
++
++  installPhase = ''
++    runHook preInstall
++    install -m444 -D $src/share/java/*liquibase-clickhouse-${version}-shaded.jar $out/share/java/liquibase-clickhouse.jar
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/MEDIARITHMICS/liquibase-clickhouse";
++    description = "ClickHouse driver for Liquibase";
++    license = licenses.asl20;
++    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff9041c61f98..dc70d2393a70 100644
+index dc70d2393a70..fca56a4d2353 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4358,6 +4358,8 @@ with pkgs;
-     libtool = if stdenv.hostPlatform.isDarwin then cctools else libtool;
-   };
+@@ -11952,6 +11952,10 @@ with pkgs;
  
-+  mailsend-go = callPackage ../tools/networking/mailsend-go { };
+   clickhouse-cli = with python3Packages; toPythonApplication clickhouse-cli;
+ 
++  clickhouse_jdbc = callPackage ../development/java-modules/clickhouse_jdbc { };
 +
-   mailutils = callPackage ../tools/networking/mailutils {
-     sasl = gsasl;
-   };
++  liquibase_clickhouse = callPackage ../development/java-modules/liquibase_clickhouse { };
++
+   couchdb3 = callPackage ../servers/http/couchdb/3.nix { };
+ 
+   dcnnt = python3Packages.callPackage ../servers/dcnnt { };
