@@ -1,25 +1,27 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{web-unwrapped,desktop}: 1.11.105 -> 1.11.106
-Date: Tue, 22 Jul 2025 15:57:25 +0000
-Message-ID: <426596.r3043735106@nixpkgs.nixlore.dev>
-In-Reply-To: <426596@nixpkgs.nixlore.dev>
-References: <426596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] formats.kdl: init (usage ergonomics)
+Date: Tue, 22 Jul 2025 16:13:28 +0000
+Message-ID: <426828.c3103619678@nixpkgs.nixlore.dev>
+In-Reply-To: <426828@nixpkgs.nixlore.dev>
+References: <426828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426596#pullrequestreview-3043735106
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-3103619678
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hello, apologies for not having checked this earlier! I'm currently jet lagged and haven't had the capacity to review this fully. However, I feel it's really important that we get the namespacing right, for a few reasons:
 
-I re-tested with latest changes on x86_64-linux.
+> KDL documents are not as easily consumable in this way: list accessing in Nix is awkward, and whether order matters or how an option is structured, is very application dependent.
 
-`element-desktop`: Can login, verify my session, send messages, change preferences.
+This is why I've been stressing that `pkgs.formats` isn't the right place for KDL functions. The goal of [`pkgs.formats`](https://nixos.org/manual/nixos/stable/#sec-settings-options), and [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md#part-1-1) by extension, is to encode purely structural languages like JSON and TOML. [You said yourself](https://github.com/NixOS/nixpkgs/pull/412029#issuecomment-3085258664):
 
-`element-web`: Built and served locally via caddy. Logged into matrix.org homeserver and sent a message + changed preferences
+> The KDL format is really more like extraConfig with types.lines than any "settings" shaped format. We should likewise always use the config terminology to refer to KDL-shaped configuration options.
 
-Looks good to me, thanks!
+But the entire point of `pkgs.formats` is to encode languages that AREN'T like `extraConfig` - languages that are easily mergeable, and have a singular code representation. KDL isn't one of these.
 
-Reviewed-by: jonhermansen <jonhermansen@users.noreply.github.com>
+> i would argue (convergence in) the settings name discussion should not have to be in scope for the purpose of this PR
+
+I understand where you're coming from on this, but I believe it's absolutely in scope. It's difficult to get anything standardized under nixpkgs, mainly because we have to get so many people to agree with it. RFC42 is one of the few standards we have that keeps modules somewhat consistent. Diverging from this format would break a well-established design pattern, and be a big problem for subsequent PRs, as the namespace would no longer have any meaning.
