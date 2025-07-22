@@ -1,36 +1,38 @@
 From: "Tomas Drtina" <tdrtina-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/56] apache-airflow: build with python311
-Date: Tue, 22 Jul 2025 00:23:37 +0000
-Message-ID: <427276.patch.4ce39403584b@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/56] apache-airflow.pythonPackages.flask-login: downgrade to 0.6.3 release
+Date: Tue, 22 Jul 2025 00:23:38 +0000
+Message-ID: <427276.patch.57802373c141@nixpkgs.nixlore.dev>
 In-Reply-To: <427276@nixpkgs.nixlore.dev>
 References: <427276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/4ce39403584b2a5ad455e2694d9e0b62700f9f6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/57802373c141d138c1858d2b424162cbec8ba381
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apache-airflow/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ap/apache-airflow/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/by-name/ap/apache-airflow/package.nix b/pkgs/by-name/ap/apache-airflow/package.nix
-index 970f51901379..c4d06020b00e 100644
+index c4d06020b00e..98f4dad70fe4 100644
 --- a/pkgs/by-name/ap/apache-airflow/package.nix
 +++ b/pkgs/by-name/ap/apache-airflow/package.nix
-@@ -2,11 +2,11 @@
-   fetchFromGitHub,
-   fetchpatch,
-   fetchPypi,
--  python3,
-+  python311,
- }:
- 
- let
--  python = python3.override {
-+  python = python311.override {
-     self = python;
-     packageOverrides = pySelf: pySuper: {
-       connexion = pySuper.connexion.overridePythonAttrs (o: rec {
+@@ -63,6 +63,15 @@ let
+       flask-appbuilder = pySuper.flask-appbuilder.overridePythonAttrs (o: {
+         meta.broken = false;
+       });
++      flask-login = pySuper.flask-login.overridePythonAttrs (o: rec {
++        version = "0.6.3";
++        src = fetchPypi {
++          pname = "Flask-Login";
++          inherit version;
++          hash = "sha256-XiPRSmB+8SgGxplZC4nQ8ODWe67sWZ11lHv5wUczAzM=";
++        };
++        nativeBuildInputs = [ pySelf.setuptools ];
++      });
+       # a knock-on effect from overriding the sqlalchemy version
+       flask-sqlalchemy = pySuper.flask-sqlalchemy.overridePythonAttrs (o: {
+         src = fetchPypi {
