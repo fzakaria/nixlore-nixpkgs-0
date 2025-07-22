@@ -1,49 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] feather-tk: init at 0.3.0
-Date: Tue, 22 Jul 2025 12:06:27 +0000
-Message-ID: <427417.c3102430703@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jul 2025 12:07:28 +0000
+Message-ID: <427417.r3042682540@nixpkgs.nixlore.dev>
 In-Reply-To: <427417@nixpkgs.nixlore.dev>
 References: <427417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427417#issuecomment-3102430703
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427417#pullrequestreview-3042682540
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Diff LGTM
 
-Command: `nixpkgs-review pr 427417`
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16443580150
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- feather-tk
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- feather-tk
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- feather-tk
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- feather-tk
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
