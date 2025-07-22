@@ -1,54 +1,145 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lspx: init at 0.3.1
-Date: Tue, 22 Jul 2025 04:08:10 +0000
-Message-ID: <427318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lspx: init at 0.3.1
+Date: Tue, 22 Jul 2025 04:08:11 +0000
+Message-ID: <427318.patch.5d61fe121e91@nixpkgs.nixlore.dev>
+In-Reply-To: <427318@nixpkgs.nixlore.dev>
+References: <427318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427318/commits/5d61fe121e9182ea970eec9fa81fafcbffb3623c
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[`lspx`](https://github.com/thefrontside/lspx) is a language server multiplexer, supervisor, and interactive shell.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] ~~Package update: when the change is major or breaking.~~
-- NixOS Release Notes
-  - [ ] ~~Module addition: when adding a new NixOS module.~~
-  - [ ] ~~Module update: when the change is significant.~~
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ls/lspx/package.nix | 120 +++++++++++++++++++++++++++++++
+ 1 file changed, 120 insertions(+)
+ create mode 100644 pkgs/by-name/ls/lspx/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427318
-base-commit: f99df79a79b8451eb560e537ecff44ccfa96b95b
+diff --git a/pkgs/by-name/ls/lspx/package.nix b/pkgs/by-name/ls/lspx/package.nix
+new file mode 100644
+index 000000000000..bb6705028236
+--- /dev/null
++++ b/pkgs/by-name/ls/lspx/package.nix
+@@ -0,0 +1,120 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  deno,
++  jq,
++  makeBinaryWrapper,
++  writableTmpDirAsHomeHook,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "lspx";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "thefrontside";
++    repo = "lspx";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-NEwcNE5RxN/rl75bRxUQgANtqp26Y88HV/WKMtytt8k=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [ makeBinaryWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir --parent $out/lib
++    cp --recursive * $out/lib
++    cp --recursive ${finalAttrs.passthru.denoDeps}/{vendor,node_modules} $out/lib
++
++    runHook postInstall
++  '';
++
++  # Deno would fetch npm metadata to upgrade the lockfile, so run from the
++  # vendored dependencies without it.
++  postInstall = ''
++    makeWrapper ${lib.getExe' deno "deno"} $out/bin/lspx \
++      --add-flags "run --allow-all --cached-only --no-lock --vendor --node-modules-dir=manual $out/lib/main.ts" \
++      --set DENO_NO_UPDATE_CHECK "1"
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ writableTmpDirAsHomeHook ];
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/lspx --help
++    runHook postInstallCheck
++  '';
++
++  passthru = {
++    denoDeps = stdenvNoCC.mkDerivation {
++      pname = "${finalAttrs.pname}-deno-deps";
++      inherit (finalAttrs) version src;
++
++      strictDeps = true;
++      __structuredAttrs = true;
++
++      nativeBuildInputs = [
++        deno
++        jq
++      ];
++
++      dontConfigure = true;
++      dontFixup = true;
++
++      buildPhase = ''
++        runHook preBuild
++
++        export DENO_DIR=$(mktemp -d) DENO_NO_UPDATE_CHECK=1
++        deno install --frozen --vendor --node-modules-dir=auto --entrypoint main.ts
++
++        # The package metadata from jsr lists every published version.  Keep
++        # only the vendored versions so that the output stays reproducible.
++        for dir in vendor/jsr.io/*/*; do
++          versions=()
++          for meta in "$dir"/*_meta.json; do
++            meta=''${meta##*/}
++            versions+=("''${meta%_meta.json}")
++          done
++          jq '{ scope, name, versions: ($ARGS.positional | map({ (.): { } }) | add) }' \
++            "$dir/meta.json" --args "''${versions[@]}" > "$dir/meta.json.new"
++          mv "$dir/meta.json.new" "$dir/meta.json"
++        done
++
++        runHook postBuild
++      '';
++
++      installPhase = ''
++        runHook preInstall
++        mkdir $out
++        cp --recursive vendor node_modules $out
++        runHook postInstall
++      '';
++
++      outputHashMode = "recursive";
++      outputHashAlgo = "sha256";
++      outputHash = "sha256-ifuRFIbXQW21qoBLtGIwGJWIkWwgyM9jInZpalVs1cg=";
++    };
++
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "denoDeps"
++      ];
++    };
++  };
++
++  meta = {
++    description = "Language server multiplexer, supervisor, and interactive shell";
++    homepage = "https://github.com/thefrontside/lspx";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "lspx";
++    inherit (deno.meta) platforms;
++  };
++})
