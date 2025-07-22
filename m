@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.05] python313Packages.textfsm: 1.1.3 -> 2.1.0
-Date: Tue, 22 Jul 2025 10:24:12 +0000
-Message-ID: <427379.merged.1753179852@nixpkgs.nixlore.dev>
-In-Reply-To: <427379@nixpkgs.nixlore.dev>
-References: <427379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.25.2 -> 1.25.3
+Date: Tue, 22 Jul 2025 10:25:36 +0000
+Message-ID: <427413.c3102109242@nixpkgs.nixlore.dev>
+In-Reply-To: <427413@nixpkgs.nixlore.dev>
+References: <427413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427379
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427413#issuecomment-3102109242
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as bcc407bfc4ecc5c7e2f8e5b4766266e15700060f.
+### x86_64-linux
+```
+[johnrtitor@build01:~]$ nix build --print-out-paths github:nixos/nixpkgs/refs/pull/427413/merge#nixosTests.bcachefs
+/nix/store/z185w7y4jlyfcrbdynngawqcvdv8kygf-vm-test-run-bcachefs
+```
+### aarch64-linux
+```
+[johnrtitor@build05:~]$ nix build --print-out-paths github:nixos/nixpkgs/refs/pull/427413/merge#nixosTests.bcachefs
+/nix/store/zj5x5kgpvvyhi9f6ipfyfg8xcca1vlf8-vm-test-run-bcachefs
+```
