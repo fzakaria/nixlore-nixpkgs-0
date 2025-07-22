@@ -1,34 +1,34 @@
-From: "Tomas Drtina" <tdrtina-ext@arista.com>
+From: "John Soo" <johh.soo@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/56] apache-airflow.pythonPackages.rich-argparse: fix test
-Date: Tue, 22 Jul 2025 00:23:34 +0000
-Message-ID: <427276.patch.2cde274d574e@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/56] nixos/sssd: assert that nscd is enabled
+Date: Tue, 22 Jul 2025 00:23:35 +0000
+Message-ID: <427276.patch.243cf4a05375@nixpkgs.nixlore.dev>
 In-Reply-To: <427276@nixpkgs.nixlore.dev>
 References: <427276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/2cde274d574e23018ae698009100ea6e365acf0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/243cf4a05375a94d5d4b07dc64337cde150006bf
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since the configuration assumes nscd.conf exists and nss is configured
 ---
- pkgs/by-name/ap/apache-airflow/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/modules/services/misc/sssd.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/ap/apache-airflow/package.nix b/pkgs/by-name/ap/apache-airflow/package.nix
-index 67fd95ca5e84..970f51901379 100644
---- a/pkgs/by-name/ap/apache-airflow/package.nix
-+++ b/pkgs/by-name/ap/apache-airflow/package.nix
-@@ -112,6 +112,11 @@ let
-           hash = "sha256-S4ThQx4H3UlKhunJo35esPClZiEn7gX/Qwo4kE1QMTI=";
-         };
-       });
-+
-+      rich-argparse = pySuper.rich-argparse.overridePythonAttrs (o: {
-+        disabledTests = (o.disabledTests or []) ++ [ "test_generated_usage" ];
-+      });
-+
-       # apache-airflow doesn't work with sqlalchemy 2.x
-       # https://github.com/apache/airflow/issues/28723
-       sqlalchemy = pySuper.sqlalchemy_1_4;
+diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
+index babc76621a0f..7ec753ea791f 100644
+--- a/nixos/modules/services/misc/sssd.nix
++++ b/nixos/modules/services/misc/sssd.nix
+@@ -82,6 +82,10 @@ in
+   };
+   config = lib.mkMerge [
+     (lib.mkIf cfg.enable {
++      assertions = [{
++        assertion = nscd.enable;
++        message = "sssd currently relies on nscd";
++      }];
+       # For `sssctl` to work.
+       environment.etc."sssd/sssd.conf".source = settingsFile;
+       environment.etc."sssd/conf.d".source = "${dataDir}/conf.d";
