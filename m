@@ -1,37 +1,51 @@
 From: "Jaco Malan" <jacomalan.12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] maintainers: add JacoMalan1
-Date: Tue, 22 Jul 2025 06:09:32 +0000
-Message-ID: <427339.patch.84c387bdc761@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] p2pool: 4.8 -> 4.8.1
+Date: Tue, 22 Jul 2025 06:09:33 +0000
+Message-ID: <427339.patch.9928b0b8d2f7@nixpkgs.nixlore.dev>
 In-Reply-To: <427339@nixpkgs.nixlore.dev>
 References: <427339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427339/commits/84c387bdc7613865f20fbffa80f8768ae4bfe4a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427339/commits/9928b0b8d2f7f458980f562decfc6c5ac3a49d83
 X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 999af6fa0d0e5d59b501313a3b55f5fe5c3901d6)
+(cherry picked from commit 84e25a5a990e0674b34ff7851fa6033bd0034c85)
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/p2/p2pool/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1e17a6be626e..023515028f72 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11014,6 +11014,13 @@
-     githubId = 45084216;
-     keys = [ { fingerprint = "1BF9 8D10 E0D0 0B41 5723  5836 4C13 3A84 E646 9228"; } ];
+diff --git a/pkgs/by-name/p2/p2pool/package.nix b/pkgs/by-name/p2/p2pool/package.nix
+index a10acdf65546..f2220f8801d5 100644
+--- a/pkgs/by-name/p2/p2pool/package.nix
++++ b/pkgs/by-name/p2/p2pool/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "p2pool";
+-  version = "4.8";
++  version = "4.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "SChernykh";
+     repo = "p2pool";
+     rev = "v${version}";
+-    hash = "sha256-D1yQMcgRYVZf3/VGCmp6ZGu5YlWUmvlCx3pZqQF7JDM=";
++    hash = "sha256-UnvMR4s6o8n7K+9hig3iSFtbN/BmR6yqjc64X443ctk=";
+     fetchSubmodules = true;
    };
-+  JacoMalan1 = {
-+    name = "Jaco Malan";
-+    email = "jacom@codelog.co.za";
-+    github = "JacoMalan1";
-+    githubId = 10290409;
-+    keys = [ { fingerprint = "339C 9213 7F2D 5D6E 2B6A  6E98 240B B4C4 27BC 327A"; } ];
-+  };
-   jaculabilis = {
-     name = "Tim Van Baak";
-     email = "tim.vanbaak@gmail.com";
+ 
+@@ -58,7 +58,10 @@ stdenv.mkDerivation rec {
+     description = "Decentralized pool for Monero mining";
+     homepage = "https://github.com/SChernykh/p2pool";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ ratsclub ];
++    maintainers = with maintainers; [
++      ratsclub
++      JacoMalan1
++    ];
+     mainProgram = "p2pool";
+     platforms = platforms.all;
+   };
