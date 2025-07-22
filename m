@@ -1,15 +1,41 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flood: fix pnpmDeps checksum
-Date: Tue, 22 Jul 2025 16:18:39 +0000
-Message-ID: <427493.closed.1753201119@nixpkgs.nixlore.dev>
-In-Reply-To: <427493@nixpkgs.nixlore.dev>
-References: <427493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spek: move to by-name
+Date: Tue, 22 Jul 2025 16:19:37 +0000
+Message-ID: <427490.c3103637751@nixpkgs.nixlore.dev>
+In-Reply-To: <427490@nixpkgs.nixlore.dev>
+References: <427490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427493
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427490#issuecomment-3103637751
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 427490`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16449792784
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
