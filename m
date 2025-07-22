@@ -1,27 +1,20 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pike: init at v8.0.2020
-Date: Tue, 22 Jul 2025 06:20:44 +0000
-Message-ID: <427071.rc2221347461@nixpkgs.nixlore.dev>
-In-Reply-To: <427071.rc2221243297@nixpkgs.nixlore.dev>
-References: <427071@nixpkgs.nixlore.dev> <427071.rc2221243297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tests-stdenv-gcc-stageCompare: delay asserts
+Date: Tue, 22 Jul 2025 06:21:49 +0000
+Message-ID: <427344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427071#discussion_r2221347461
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427344
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pike/package.nix b/pkgs/by-name/pi/pike/package.nix
-> @@ -0,0 +1,214 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "pike";
-> +  version = "v8.0.2020";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "pikelang";
-> +    repo = "Pike";
-> +    rev = finalAttrs.version;
+Bot-based backport to `release-25.05`, triggered by a label in #427205.
 
-Why don't we use the tag version in the package version field itself?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427344
+base-commit: be125bdb1901ce41845e0ed84be28a45fb07593c
