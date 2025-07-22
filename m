@@ -1,31 +1,39 @@
-From: "Tomas Drtina" <tdrtina-ext@arista.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/56] apache-airflow.pythonPackages.httpcore: fix deprecation
-Date: Tue, 22 Jul 2025 00:23:47 +0000
-Message-ID: <427276.patch.61a1f8b5fec2@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/56] python3Packages.hyperscan: 0.7.9 -> 0.7.13
+Date: Tue, 22 Jul 2025 00:23:48 +0000
+Message-ID: <427276.patch.3c05009fb279@nixpkgs.nixlore.dev>
 In-Reply-To: <427276@nixpkgs.nixlore.dev>
 References: <427276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/61a1f8b5fec2a4a11e1aa4af7328eccc30925994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/3c05009fb27936e62adb6144c9a7c848cb91aa62
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apache-airflow/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/hyperscan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apache-airflow/package.nix b/pkgs/by-name/ap/apache-airflow/package.nix
-index 32c91e16075e..61175f2a28b9 100644
---- a/pkgs/by-name/ap/apache-airflow/package.nix
-+++ b/pkgs/by-name/ap/apache-airflow/package.nix
-@@ -109,7 +109,7 @@ let
-         # with pytest-httpbin 1.x
-         preCheck = ''
-           substituteInPlace pyproject.toml \
--            --replace '[tool.pytest.ini_options]' '[tool.notpytest.ini_options]'
-+            --replace-fail '[tool.pytest.ini_options]' '[tool.notpytest.ini_options]'
-         '';
-       });
-       pendulum = pySuper.pendulum.overridePythonAttrs (o: rec {
+diff --git a/pkgs/development/python-modules/hyperscan/default.nix b/pkgs/development/python-modules/hyperscan/default.nix
+index b2b16464db70..29b3435df72e 100644
+--- a/pkgs/development/python-modules/hyperscan/default.nix
++++ b/pkgs/development/python-modules/hyperscan/default.nix
+@@ -23,14 +23,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "hyperscan";
+-  version = "0.7.9";
++  version = "0.7.13";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "darvid";
+     repo = "python-hyperscan";
+     tag = "v${version}";
+-    hash = "sha256-tf3dQgY0p+J6GIS8pB3+kvomNVYcbMJ+72T8IVbrnrU=";
++    hash = "sha256-l97UXuM37WK3XRSoIfQzobkM+3WYp6JUtemn/28mMNk=";
+   };
+ 
+   env.CMAKE_ARGS = "-DHS_SRC_ROOT=${pkgs.hyperscan.src} -DHS_BUILD_LIB_ROOT=${lib-deps}/lib";
