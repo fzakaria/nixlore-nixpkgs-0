@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ffmpy: unbreak build with uv-build >=0.8.0
-Date: Tue, 22 Jul 2025 08:32:08 +0000
-Message-ID: <426347.c3101651573@nixpkgs.nixlore.dev>
-In-Reply-To: <426347@nixpkgs.nixlore.dev>
-References: <426347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nanobind: 2.7.0 -> 2.8.0
+Date: Tue, 22 Jul 2025 09:05:48 +0000
+Message-ID: <426328.merged.1753175148@nixpkgs.nixlore.dev>
+In-Reply-To: <426328@nixpkgs.nixlore.dev>
+References: <426328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426347#issuecomment-3101651573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426328
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, this should probably be included in the `uv` PR itself, no?
+Merged into master as 3f614b1821dd73e2df642be5cde74d61a12a925d.
