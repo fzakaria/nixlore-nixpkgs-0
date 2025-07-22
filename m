@@ -1,123 +1,29 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haxor-news: unstable-2020-10-20 -> unstable-2022-04-22
-Date: Tue, 22 Jul 2025 06:15:16 +0000
-Message-ID: <427340.patch.d6966c3ef22e@nixpkgs.nixlore.dev>
-In-Reply-To: <427340@nixpkgs.nixlore.dev>
-References: <427340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-full: fix build when built with GUI support
+Date: Tue, 22 Jul 2025 06:15:43 +0000
+Message-ID: <427338.rc2221339738@nixpkgs.nixlore.dev>
+In-Reply-To: <427338.patch.0d1c07f6bf44@nixpkgs.nixlore.dev>
+References: <427338@nixpkgs.nixlore.dev> <427338.patch.0d1c07f6bf44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427340/commits/d6966c3ef22eb2bfbb4c72600fc85ad74deb7a9a
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427338#discussion_r2221339738
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package was not building with error, I removed the manual package
-overrides and it built fine.
+> diff --git a/pkgs/applications/editors/vim/full.nix b/pkgs/applications/editors/vim/full.nix
+> @@ -192,7 +193,8 @@ stdenv.mkDerivation {
+>      ++ lib.optional pythonSupport python3
+>      ++ lib.optional tclSupport tcl
+>      ++ lib.optional rubySupport ruby
+> -    ++ lib.optional sodiumSupport libsodium;
+> +    ++ lib.optional sodiumSupport libsodium
+> +    ++ lib.optional ((guiSupport == "gtk2" || guiSupport == "gtk3") && !stdenv.hostPlatform.isDarwin) wayland-scanner;
 
-Also updated to the most recent unstable commit afterwards.
-
-From what I tested it seems to work fine.
+Is this line too long for the formatter to accept?
 
 ```
-error: builder for '/nix/store/15l75w52cxc77zwdqv2w41cz0sylky0q-python3.13-prompt-toolkit-1.0.18.drv' failed with exit code 1;
-       last 21 log lines:
-       > Sourcing python-remove-tests-dir-hook
-       > Sourcing python-catch-conflicts-hook.sh
-       > Sourcing python-remove-bin-bytecode-hook.sh
-       > Sourcing pypa-build-hook
-       > Using pypaBuildPhase
-       > Sourcing python-runtime-deps-check-hook
-       > Using pythonRuntimeDepsCheckHook
-       > Sourcing pypa-install-hook
-       > Using pypaInstallPhase
-       > Sourcing python-imports-check-hook.sh
-       > Using pythonImportsCheckPhase
-       > Sourcing python-namespaces-hook
-       > Sourcing python-catch-conflicts-hook.sh
-       > Sourcing pytest-check-hook
-       > Using pytestCheckPhase
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/hxiafm537za17sivpcljvqr6qlsclc8n-prompt_toolkit-1.0.18.tar.gz
-       > source root is prompt_toolkit-1.0.18
-       > setting SOURCE_DATE_EPOCH to timestamp 1570133629 of file "prompt_toolkit-1.0.18/setup.cfg"
-       > Running phase: patchPhase
-       > substitute(): ERROR: file 'src/prompt_toolkit/__init__.py' does not exist
-       For full logs, run:
-         nix log /nix/store/15l75w52cxc77zwdqv2w41cz0sylky0q-python3.13-prompt-toolkit-1.0.18.drv
+$ echo -n '    ++ lib.optional ((guiSupport == "gtk2" || guiSupport == "gtk3") && !stdenv.hostPlatform.isDarwin) wayland-scanner;' | wc -c
+118
 ```
----
- pkgs/by-name/ha/haxor-news/package.nix | 42 +++++---------------------
- 1 file changed, 7 insertions(+), 35 deletions(-)
-
-diff --git a/pkgs/by-name/ha/haxor-news/package.nix b/pkgs/by-name/ha/haxor-news/package.nix
-index c0923839d41b..d57a43d20c95 100644
---- a/pkgs/by-name/ha/haxor-news/package.nix
-+++ b/pkgs/by-name/ha/haxor-news/package.nix
-@@ -2,51 +2,23 @@
-   lib,
-   fetchFromGitHub,
-   fetchPypi,
--  python3,
-+  python3Packages,
- }:
- 
--let
--  py = python3.override {
--    self = py;
--    packageOverrides = self: super: {
--      # not compatible with prompt_toolkit >=2.0
--      prompt-toolkit = super.prompt-toolkit.overridePythonAttrs (oldAttrs: rec {
--        name = "${oldAttrs.pname}-${version}";
--        version = "1.0.18";
--        src = oldAttrs.src.override {
--          inherit version;
--          hash = "sha256-3U/KAsgGlJetkxotCZFMaw0bUBUc6Ha8Fb3kx0cJASY=";
--        };
--      });
--      # Use click 7
--      click = super.click.overridePythonAttrs (old: rec {
--        version = "7.1.2";
--        src = fetchPypi {
--          pname = "click";
--          inherit version;
--          hash = "sha256-0rUlXHxjSbwb0eWeCM0SrLvWPOZJ8liHVXg6qU37axo=";
--        };
--        disabledTests = [ "test_bytes_args" ];
--      });
--    };
--  };
--in
--with py.pkgs;
--
--buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "haxor-news";
--  version = "unstable-2020-10-20";
-+  version = "unstable-2022-04-22";
-   format = "setuptools";
- 
-   # haven't done a stable release in 3+ years, but actively developed
-   src = fetchFromGitHub {
-     owner = "donnemartin";
-     repo = "haxor-news";
--    rev = "811a5804c09406465b2b02eab638c08bf5c4fa7f";
--    hash = "sha256-5v61b49ttwqPOvtoykJBBzwVSi7S8ARlakccMr12bbw=";
-+    rev = "8294e4498858f036a344b06e82f08b834c2a8270";
-+    hash = "sha256-0eVk5zj7F3QDFvV0Kv9aeV1oeKxr/Kza6M3pK6hyYuY=";
-   };
- 
--  propagatedBuildInputs = [
-+  propagatedBuildInputs = with python3Packages; [
-     click
-     colorama
-     requests
-@@ -58,7 +30,7 @@ buildPythonApplication rec {
-   # will fail without pre-seeded config files
-   doCheck = false;
- 
--  nativeCheckInputs = [
-+  nativeCheckInputs = with python3Packages; [
-     unittestCheckHook
-     mock
-   ];
