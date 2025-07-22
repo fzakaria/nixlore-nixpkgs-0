@@ -1,10 +1,12 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haxor-news: unstable-2020-10-20 -> unstable-2022-04-22
-Date: Tue, 22 Jul 2025 06:15:15 +0000
-Message-ID: <427340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haxor-news: unstable-2020-10-20 -> unstable-2022-04-22
+Date: Tue, 22 Jul 2025 06:15:16 +0000
+Message-ID: <427340.patch.d6966c3ef22e@nixpkgs.nixlore.dev>
+In-Reply-To: <427340@nixpkgs.nixlore.dev>
+References: <427340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427340/commits/d6966c3ef22eb2bfbb4c72600fc85ad74deb7a9a
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,6 +18,7 @@ overrides and it built fine.
 Also updated to the most recent unstable commit afterwards.
 
 From what I tested it seems to work fine.
+
 ```
 error: builder for '/nix/store/15l75w52cxc77zwdqv2w41cz0sylky0q-python3.13-prompt-toolkit-1.0.18.drv' failed with exit code 1;
        last 21 log lines:
@@ -43,44 +46,78 @@ error: builder for '/nix/store/15l75w52cxc77zwdqv2w41cz0sylky0q-python3.13-promp
        For full logs, run:
          nix log /nix/store/15l75w52cxc77zwdqv2w41cz0sylky0q-python3.13-prompt-toolkit-1.0.18.drv
 ```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ha/haxor-news/package.nix | 42 +++++---------------------
+ 1 file changed, 7 insertions(+), 35 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427340
-base-commit: 89ca7002456f0a8f64dc3280689c8c27627659dd
+diff --git a/pkgs/by-name/ha/haxor-news/package.nix b/pkgs/by-name/ha/haxor-news/package.nix
+index c0923839d41b..d57a43d20c95 100644
+--- a/pkgs/by-name/ha/haxor-news/package.nix
++++ b/pkgs/by-name/ha/haxor-news/package.nix
+@@ -2,51 +2,23 @@
+   lib,
+   fetchFromGitHub,
+   fetchPypi,
+-  python3,
++  python3Packages,
+ }:
+ 
+-let
+-  py = python3.override {
+-    self = py;
+-    packageOverrides = self: super: {
+-      # not compatible with prompt_toolkit >=2.0
+-      prompt-toolkit = super.prompt-toolkit.overridePythonAttrs (oldAttrs: rec {
+-        name = "${oldAttrs.pname}-${version}";
+-        version = "1.0.18";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          hash = "sha256-3U/KAsgGlJetkxotCZFMaw0bUBUc6Ha8Fb3kx0cJASY=";
+-        };
+-      });
+-      # Use click 7
+-      click = super.click.overridePythonAttrs (old: rec {
+-        version = "7.1.2";
+-        src = fetchPypi {
+-          pname = "click";
+-          inherit version;
+-          hash = "sha256-0rUlXHxjSbwb0eWeCM0SrLvWPOZJ8liHVXg6qU37axo=";
+-        };
+-        disabledTests = [ "test_bytes_args" ];
+-      });
+-    };
+-  };
+-in
+-with py.pkgs;
+-
+-buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "haxor-news";
+-  version = "unstable-2020-10-20";
++  version = "unstable-2022-04-22";
+   format = "setuptools";
+ 
+   # haven't done a stable release in 3+ years, but actively developed
+   src = fetchFromGitHub {
+     owner = "donnemartin";
+     repo = "haxor-news";
+-    rev = "811a5804c09406465b2b02eab638c08bf5c4fa7f";
+-    hash = "sha256-5v61b49ttwqPOvtoykJBBzwVSi7S8ARlakccMr12bbw=";
++    rev = "8294e4498858f036a344b06e82f08b834c2a8270";
++    hash = "sha256-0eVk5zj7F3QDFvV0Kv9aeV1oeKxr/Kza6M3pK6hyYuY=";
+   };
+ 
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3Packages; [
+     click
+     colorama
+     requests
+@@ -58,7 +30,7 @@ buildPythonApplication rec {
+   # will fail without pre-seeded config files
+   doCheck = false;
+ 
+-  nativeCheckInputs = [
++  nativeCheckInputs = with python3Packages; [
+     unittestCheckHook
+     mock
+   ];
