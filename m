@@ -1,45 +1,57 @@
-From: "Morgan Helton" <mhelton@gmail.com>
+From: "Tomas Drtina" <tdrtina-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/56] python3Packages.flask-limiter: fix building with latest rich
-Date: Tue, 22 Jul 2025 00:23:52 +0000
-Message-ID: <427276.patch.c8759554801d@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/56] apache-airflow.pythonPackages.pytzdata: bring back removed package
+Date: Tue, 22 Jul 2025 00:23:53 +0000
+Message-ID: <427276.patch.18732316d799@nixpkgs.nixlore.dev>
 In-Reply-To: <427276@nixpkgs.nixlore.dev>
 References: <427276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/c8759554801df7eefaa7b7dc4595b9f0105e2558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/18732316d799e0f436041b34ff029cda4974309a
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/flask-limiter/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/ap/apache-airflow/package.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/pkgs/development/python-modules/flask-limiter/default.nix b/pkgs/development/python-modules/flask-limiter/default.nix
-index 85a977d01eb0..e86cddce2f5d 100644
---- a/pkgs/development/python-modules/flask-limiter/default.nix
-+++ b/pkgs/development/python-modules/flask-limiter/default.nix
-@@ -3,6 +3,7 @@
-   asgiref,
-   buildPythonPackage,
+diff --git a/pkgs/by-name/ap/apache-airflow/package.nix b/pkgs/by-name/ap/apache-airflow/package.nix
+index 61175f2a28b9..e93dec75b6c3 100644
+--- a/pkgs/by-name/ap/apache-airflow/package.nix
++++ b/pkgs/by-name/ap/apache-airflow/package.nix
+@@ -2,6 +2,7 @@
    fetchFromGitHub,
-+  fetchpatch,
-   flask,
-   hiro,
-   limits,
-@@ -33,6 +34,14 @@ buildPythonPackage rec {
-     hash = "sha256-3GFbLQExd4c3Cyr7UDX/zOAfedOluXMwCbBhOgoKfn0=";
-   };
+   fetchpatch,
+   fetchPypi,
++  lib,
+   python311,
+ }:
  
-+  patches = [
-+    # permit use of rich < 15 -- remove when updating past 3.12
-+    (fetchpatch {
-+      url = "https://github.com/alisaifee/flask-limiter/commit/008a5c89f249e18e5375f16d79efc3ac518e9bcc.patch";
-+      hash = "sha256-dvTPVnuPs7xCRfUBBA1bgeWGuevFUZ+Kgl9MBHdgfKU=";
-+    })
-+  ];
+@@ -144,6 +145,26 @@ let
+         };
+       });
+ 
++      pytzdata = pySuper.buildPythonPackage rec {
++        pname = "pytzdata";
++        version = "2020.1";
++        format = "setuptools";
 +
-   postPatch = ''
-     # flask-restful is unmaintained and breaks regularly, don't depend on it
-     substituteInPlace tests/test_views.py \
++        src = fetchPypi {
++          inherit pname version;
++          sha256 = "3efa13b335a00a8de1d345ae41ec78dd11c9f8807f522d39850f2dd828681540";
++        };
++
++        # No tests
++        doCheck = false;
++
++        meta = with lib; {
++          description = "Timezone database for Python";
++          homepage = "https://github.com/sdispater/pytzdata";
++          license = licenses.mit;
++        };
++      };
++
+       rich-argparse = pySuper.rich-argparse.overridePythonAttrs (o: {
+         disabledTests = (o.disabledTests or []) ++ [ "test_generated_usage" ];
+       });
