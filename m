@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mint-l-icons: 1.7.4 -> 1.7.5
-Date: Tue, 22 Jul 2025 14:29:05 +0000
-Message-ID: <427464.patch.a29d9b0637dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] xreader: 4.2.6 -> 4.2.7
+Date: Tue, 22 Jul 2025 14:29:06 +0000
+Message-ID: <427464.patch.8496c3e43362@nixpkgs.nixlore.dev>
 In-Reply-To: <427464@nixpkgs.nixlore.dev>
 References: <427464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427464/commits/a29d9b0637ddc0022d30f7fcfe8cf1b3cddc5288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427464/commits/8496c3e4336296bb486d0fa8bbf58c01b90025fc
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/mint-l-icons/compare/b442277c822c92f7bb68282cb82c7d1a98e3fd37...64ee205dc270b13f3816030330eed108eaa30360
+https://github.com/linuxmint/xreader/compare/4.2.6...4.2.7
 ---
- pkgs/by-name/mi/mint-l-icons/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/xr/xreader/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mint-l-icons/package.nix b/pkgs/by-name/mi/mint-l-icons/package.nix
-index 1641646ffdfc..cda137268dc8 100644
---- a/pkgs/by-name/mi/mint-l-icons/package.nix
-+++ b/pkgs/by-name/mi/mint-l-icons/package.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/by-name/xr/xreader/package.nix b/pkgs/by-name/xr/xreader/package.nix
+index b0061d28a50c..e41c7789af8a 100644
+--- a/pkgs/by-name/xr/xreader/package.nix
++++ b/pkgs/by-name/xr/xreader/package.nix
+@@ -36,13 +36,13 @@
  
- stdenvNoCC.mkDerivation {
-   pname = "mint-l-icons";
--  version = "1.7.4";
-+  version = "1.7.5";
+ stdenv.mkDerivation rec {
+   pname = "xreader";
+-  version = "4.2.6";
++  version = "4.2.7";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "mint-l-icons";
-     # They don't really do tags, this is just a named commit.
--    rev = "b442277c822c92f7bb68282cb82c7d1a98e3fd37";
--    hash = "sha256-vPDEribE/CZwoAK1C9fjbWQEO/NWMWCKCUO/Xw/SxZ0=";
-+    rev = "64ee205dc270b13f3816030330eed108eaa30360";
-+    hash = "sha256-4tavRQ1bWzVYcAAJtZ4avRHcBB+oTDhdXp6dlSGO4C8=";
+     repo = "xreader";
+     rev = version;
+-    hash = "sha256-ELqO8pYMWgU6DUS5vg+F+xFp3w3H6u0Jzms3xaNlTqE=";
++    hash = "sha256-APBVrrvLS5CFtfi0UlIDtYyg4pfCS8qLc2a4KDOU1Zk=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
