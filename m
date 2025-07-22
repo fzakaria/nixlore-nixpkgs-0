@@ -1,49 +1,16 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shipwright: 9.0.2 -> 9.0.5
-Date: Tue, 22 Jul 2025 10:30:15 +0000
-Message-ID: <427395.c3102132936@nixpkgs.nixlore.dev>
-In-Reply-To: <427395@nixpkgs.nixlore.dev>
-References: <427395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mealie: 2.8.0 -> 3.0.2
+Date: Tue, 22 Jul 2025 10:31:27 +0000
+Message-ID: <427176.c3102138208@nixpkgs.nixlore.dev>
+In-Reply-To: <427176@nixpkgs.nixlore.dev>
+References: <427176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427395#issuecomment-3102132936
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427176#issuecomment-3102138208
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 427395`
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16440929112
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shipwright
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shipwright
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- shipwright
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- shipwright
+Works perfectly well on my server, great update from their end !
+I'm just adding some tiny API tests in the `nixosTests` scripts, nothing fancy, and that'll be it
