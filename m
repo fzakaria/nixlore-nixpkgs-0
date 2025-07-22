@@ -1,80 +1,27 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "sigmonsays" <sigmonsays@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/build: build nixpkgs tarball
-Date: Tue, 22 Jul 2025 12:40:20 +0000
-Message-ID: <427434.patch.bfb20b9feada@nixpkgs.nixlore.dev>
-In-Reply-To: <427434@nixpkgs.nixlore.dev>
-References: <427434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sncli: init at 0.4.4
+Date: Tue, 22 Jul 2025 12:41:16 +0000
+Message-ID: <427228.rc2222403692@nixpkgs.nixlore.dev>
+In-Reply-To: <427228.rc2221067465@nixpkgs.nixlore.dev>
+References: <427228@nixpkgs.nixlore.dev> <427228.rc2221067465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427434/commits/bfb20b9feada22bfc00ade6d079d95ca71732cf7
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427228#discussion_r2222403692
+X-GitHub-Login: sigmonsays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a build job for the tarball, which might help uncover eval
-issues on attributes not normally touched by Eval, aka those added in
-`pkgs/top-level/packages-config.nix`.
----
- .github/workflows/build.yml |  8 ++++++--
- ci/default.nix              | 16 +++++++++++++++-
- 2 files changed, 21 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sn/sncli/package.nix b/pkgs/by-name/sn/sncli/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  version = "0.4.2";
+> +  pyproject = true;
+> +  build-system = [ python3Packages.setuptools ];
+> +
+> +  src = pkgs.fetchFromGitHub {
+> +    owner = "insanum";
+> +    repo = "sncli";
+> +    rev = "befe46abf978e315472ade27e841c0a21fe6b467";
 
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index 2ca140aee4c8..7c4d9ac48a9b 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -27,8 +27,8 @@ jobs:
-         include:
-           - runner: ubuntu-24.04
-             system: x86_64-linux
--            builds: [shell, manual-nixos, lib-tests]
--            desc: shell, docs, lib
-+            builds: [shell, manual-nixos, lib-tests, tarball]
-+            desc: shell, docs, lib, tarball
-           - runner: ubuntu-24.04-arm
-             system: aarch64-linux
-             builds: [shell, manual-nixos, manual-nixpkgs, manual-nixpkgs-tests]
-@@ -85,6 +85,10 @@ jobs:
-         if: contains(matrix.builds, 'lib-tests') && !cancelled()
-         run: nix-build untrusted/ci -A lib-tests
- 
-+      - name: Build tarball
-+        if: contains(matrix.builds, 'tarball') && !cancelled()
-+        run: nix-build untrusted/ci -A tarball
-+
-       - name: Upload NixOS manual
-         if: |
-           contains(matrix.builds, 'manual-nixos') && !cancelled() &&
-diff --git a/ci/default.nix b/ci/default.nix
-index 68fce29901a0..a33b023a6beb 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -89,7 +89,7 @@ let
-     };
- 
- in
--{
-+rec {
-   inherit pkgs fmt;
-   requestReviews = pkgs.callPackage ./request-reviews { };
-   codeownersValidator = pkgs.callPackage ./codeowners-validator { };
-@@ -113,4 +113,18 @@ in
-     minimum = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.minimum; };
-   };
-   shell = import ../shell.nix { inherit nixpkgs system; };
-+  tarball = import ../pkgs/top-level/make-tarball.nix {
-+    # Mirrored from top-level release.nix:
-+    nixpkgs = {
-+      outPath = pkgs.lib.cleanSource ../.;
-+      revCount = 1234;
-+      shortRev = "abcdef";
-+      revision = "0000000000000000000000000000000000000000";
-+    };
-+    officialRelease = false;
-+    inherit pkgs lib-tests;
-+    # 2.28 / 2.29 take 9x longer than 2.30 or Lix.
-+    # TODO: Switch back to nixVersions.latest
-+    nix = pkgs.lix;
-+  };
- }
+done
