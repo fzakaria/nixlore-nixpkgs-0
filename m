@@ -1,57 +1,41 @@
-From: "jakobkukla" <jakobkukla@users.noreply.github.com>
+From: "jakobkukla" <jakob.kukla@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] soapyuhd: 0.4.1 -> 0.4.1-unstable-2025-02-13
-Date: Tue, 22 Jul 2025 23:24:51 +0000
-Message-ID: <427592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soapyuhd: 0.4.1 -> 0.4.1-unstable-2025-02-13
+Date: Tue, 22 Jul 2025 23:24:52 +0000
+Message-ID: <427592.patch.08755e6ae195@nixpkgs.nixlore.dev>
+In-Reply-To: <427592@nixpkgs.nixlore.dev>
+References: <427592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427592/commits/08755e6ae19576c75ad0cd10fdbc6a4f83a71864
 X-GitHub-Login: jakobkukla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch soapyuhd versioning to unstable as there have been no new tags upstream for nearly 5 years. A request for a new tag has remained [unanswered](https://github.com/pothosware/SoapyUHD/issues/63).
-
-This is needed for https://github.com/NixOS/nixpkgs/pull/427479 as it adds UHD 4.8 support.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Upstream hasn't tagged a release since 0.4.1 (2020-09-21), and the request for a new tag (pothosware/SoapyUHD#63) has remained unanswered.
+To unblock UHD 4.8 support (#427479), switch SoapyUHD versioning to "unstable" scheme based on git revisions.
 ---
+ pkgs/by-name/so/soapyuhd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427592
-base-commit: d7b1b4817f7cafe67274ca8cb42f6ce9543c3c7a
+diff --git a/pkgs/by-name/so/soapyuhd/package.nix b/pkgs/by-name/so/soapyuhd/package.nix
+index 722d41bb37cc..c3f57dc02081 100644
+--- a/pkgs/by-name/so/soapyuhd/package.nix
++++ b/pkgs/by-name/so/soapyuhd/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "soapyuhd";
+-  version = "0.4.1";
++  version = "0.4.1-unstable-2025-02-13";
+ 
+   src = fetchFromGitHub {
+     owner = "pothosware";
+     repo = "SoapyUHD";
+-    rev = "soapy-uhd-${version}";
+-    sha256 = "14rk9ap9ayks2ma6mygca08yfds9bgfmip8cvwl87l06hwhnlwhj";
++    rev = "6b521393cc45c66770f3d4bc69eac7dda982174c";
++    sha256 = "qg0mbw3S973cnok6tVx7Y38ijOQcJdHtPLi889uo7tI=";
+   };
+ 
+   nativeBuildInputs = [
