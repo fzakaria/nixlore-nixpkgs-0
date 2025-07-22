@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.05] nspr: 4.36 -> 4.37
-Date: Tue, 22 Jul 2025 23:27:59 +0000
-Message-ID: <426505.merged.1753226879@nixpkgs.nixlore.dev>
-In-Reply-To: <426505@nixpkgs.nixlore.dev>
-References: <426505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cjdns: 21.4 -> 22.1
+Date: Tue, 22 Jul 2025 23:36:37 +0000
+Message-ID: <426168.rc2224015661@nixpkgs.nixlore.dev>
+In-Reply-To: <426168.patch.4b5c5664cc66@nixpkgs.nixlore.dev>
+References: <426168@nixpkgs.nixlore.dev> <426168.patch.4b5c5664cc66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426505
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426168#discussion_r2224015661
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as 768267113760b5fa7cb4cf64b730fdf0206bb462.
+> diff --git a/pkgs/by-name/cj/cjdns/package.nix b/pkgs/by-name/cj/cjdns/package.nix
+> @@ -16,39 +15,44 @@
+> [...]
+>    };
+>  
+>    patches = [
+>      (replaceVars ./system-libsodium.patch {
+>        libsodium_include_dir = "${libsodium.dev}/include";
+>      })
+> +    # Remove mkpasswd since it is failing the build
+> +    (fetchpatch2 {
+
+isn't using `fetchpatch` enough?
