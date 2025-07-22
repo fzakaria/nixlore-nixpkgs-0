@@ -1,27 +1,19 @@
-From: "jordan-bravo" <jordan-bravo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustdress: init at 0.5.2
-Date: Tue, 22 Jul 2025 12:34:38 +0000
-Message-ID: <426511.rc2222380815@nixpkgs.nixlore.dev>
-In-Reply-To: <426511.rc2220714280@nixpkgs.nixlore.dev>
-References: <426511@nixpkgs.nixlore.dev> <426511.rc2220714280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.7.21 -> 0.8.0
+Date: Tue, 22 Jul 2025 12:49:18 +0000
+Message-ID: <426319.r3042856262@nixpkgs.nixlore.dev>
+In-Reply-To: <426319@nixpkgs.nixlore.dev>
+References: <426319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426511#discussion_r2222380815
-X-GitHub-Login: jordan-bravo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426319#pullrequestreview-3042856262
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -12407,6 +12407,13 @@
-> [...]
->    };
-> +  jordan-bravo = {
-> +    name = "Jordan Bravo";
-> +    email = "jordan@bravo.cc";
-> +    github = "jordan-bravo";
-> +    githubId = 62706808;
-> +    keys = [ { fingerprint = "9C7B 45CD CF53 B483 9BB8  000E C6E3 AECE B5E1 0B1E"; } ];
-> +  };
+Approved.
 
-Requested changes applied.
+Thanks!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
