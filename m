@@ -1,55 +1,35 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "bas" <github.plated100@passmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/qbittorrent: add maintainer undefined-landmark
-Date: Tue, 22 Jul 2025 15:46:49 +0000
-Message-ID: <427481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add undefined-landmark
+Date: Tue, 22 Jul 2025 15:46:50 +0000
+Message-ID: <427481.patch.6caef45a8fdf@nixpkgs.nixlore.dev>
+In-Reply-To: <427481@nixpkgs.nixlore.dev>
+References: <427481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427481/commits/6caef45a8fdfcdb6ab8d735dc44e4bf3a2f31877
 X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added myself as a maintainer for the qbittorrent service module. As mentioned in https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-3093185792 the author (@fsnkty) agrees with adding me. Now that the module is merged, this PR adds me as a maintainer.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427481
-base-commit: 38f88b01d8128aa82b7eb698d077422c0cac8893
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ac612e8a3512..12abcd5de19e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26181,6 +26181,12 @@
+     githubId = 799353;
+     keys = [ { fingerprint = "EE59 5E29 BB5B F2B3 5ED2  3F1C D276 FF74 6700 7335"; } ];
+   };
++  undefined-landmark = {
++    name = "bas";
++    email = "github.plated100@passmail.net";
++    github = "undefined-landmark";
++    githubId = 74454337;
++  };
+   undefined-moe = {
+     name = "undefined";
+     email = "i@undefined.moe";
