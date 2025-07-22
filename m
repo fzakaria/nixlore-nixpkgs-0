@@ -1,923 +1,411 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] treewide: fix syntax errors in nix code blocks
-Date: Tue, 22 Jul 2025 12:47:21 +0000
-Message-ID: <427437.patch.6c47e7d5da02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] treewide: run treefmt with mdcr/nixfmt
+Date: Tue, 22 Jul 2025 12:47:22 +0000
+Message-ID: <427437.patch.62fe01651911@nixpkgs.nixlore.dev>
 In-Reply-To: <427437@nixpkgs.nixlore.dev>
 References: <427437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427437/commits/6c47e7d5da028f171def976b0702413eb0ad95a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427437/commits/62fe01651911043bd3db0add920af3d2935d9869
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes all code blocks with "nix" language in markdown files for syntax
-errors to be able to run nixfmt in the next step.
 ---
- .../administration/service-mgmt.chapter.md    |  18 +-
- .../adding-custom-packages.section.md         |   2 +-
- .../configuration/mattermost.chapter.md       |   2 +-
- .../manual/configuration/user-mgmt.chapter.md |   8 +-
- .../testing-hardware-features.section.md      | 193 +++++++++---------
- ...s-via-nixos-rebuild-build-image.chapter.md |   2 +
- .../manual/release-notes/rl-2405.section.md   |   8 +-
- .../manual/release-notes/rl-2411.section.md   |  44 ++--
- .../manual/release-notes/rl-2505.section.md   |  26 ++-
- .../modules/services/databases/postgresql.md  |  62 +++---
+ CONTRIBUTING.md                               |  50 ++++---
+ .../fixed-point-arguments.chapter.md          |   5 +-
+ .../images/appimagetools.section.md           |   8 +-
+ .../images/binarycache.section.md             |   5 +-
+ .../images/dockertools.section.md             |   4 +-
+ doc/build-helpers/images/ocitools.section.md  |   4 +-
+ .../special/checkpoint-build.section.md       |  31 ++--
+ doc/build-helpers/testers.chapter.md          |  12 +-
+ .../trivial-build-helpers.chapter.md          |  13 +-
+ doc/functions/generators.section.md           |   2 +-
+ doc/functions/nix-gitignore.section.md        |  21 ++-
+ doc/hooks/breakpoint.section.md               |   4 +-
+ doc/hooks/memcached-test-hook.section.md      |  14 +-
+ doc/hooks/patch-rc-path-hooks.section.md      |   4 +-
+ doc/hooks/redis-test-hook.section.md          |   8 +-
+ doc/hooks/tauri.section.md                    |  26 ++--
+ doc/hooks/udevCheckHook.section.md            |   4 +-
+ doc/hooks/versionCheckHook.section.md         |   4 +-
+ doc/hooks/zig.section.md                      |   4 +-
+ doc/interoperability/cyclonedx.md             |   4 +-
+ doc/languages-frameworks/agda.section.md      |   4 +-
+ doc/languages-frameworks/android.section.md   |  18 +--
+ doc/languages-frameworks/beam.section.md      |  14 +-
+ doc/languages-frameworks/chicken.section.md   |   4 +-
+ doc/languages-frameworks/coq.section.md       |   8 +-
+ doc/languages-frameworks/cuda.section.md      |   8 +-
+ doc/languages-frameworks/dhall.section.md     |   4 +-
+ doc/languages-frameworks/dotnet.section.md    |   8 +-
+ .../emscripten.section.md                     | 141 +++++++++---------
+ doc/languages-frameworks/factor.section.md    |   5 +-
+ doc/languages-frameworks/gnome.section.md     |   4 +-
+ doc/languages-frameworks/go.section.md        |   8 +-
+ doc/languages-frameworks/haskell.section.md   |  12 +-
+ doc/languages-frameworks/ios.section.md       |  16 +-
+ doc/languages-frameworks/java.section.md      |   6 +-
+ .../javascript.section.md                     |  24 +--
+ doc/languages-frameworks/lisp.section.md      |  10 +-
+ doc/languages-frameworks/neovim.section.md    |   4 +-
+ doc/languages-frameworks/nim.section.md       |   4 +-
+ doc/languages-frameworks/octave.section.md    |   4 +-
+ doc/languages-frameworks/php.section.md       |   8 +-
+ doc/languages-frameworks/python.section.md    | 115 ++++----------
+ doc/languages-frameworks/qt.section.md        |   2 +-
+ doc/languages-frameworks/ruby.section.md      |   8 +-
+ doc/languages-frameworks/rust.section.md      |  16 +-
+ doc/languages-frameworks/scheme.section.md    |   1 -
+ doc/languages-frameworks/swift.section.md     |  14 +-
+ doc/languages-frameworks/texlive.section.md   |  46 +++---
+ doc/languages-frameworks/typst.section.md     |   9 +-
+ doc/packages/cataclysm-dda.section.md         |  16 +-
+ doc/packages/inkscape.section.md              |   4 +-
+ doc/packages/kakoune.section.md               |   4 +-
+ doc/packages/urxvt.section.md                 |   4 +-
+ doc/release-notes/rl-2505.section.md          |   2 +-
+ doc/stdenv/cross-compilation.chapter.md       |  22 +--
+ doc/stdenv/meta.chapter.md                    |   8 +-
+ doc/stdenv/stdenv.chapter.md                  |  22 +--
+ doc/using/configuration.chapter.md            |  30 +---
+ doc/using/overlays.chapter.md                 |  24 +--
+ doc/using/overrides.chapter.md                |  16 +-
+ maintainers/README.md                         |   6 +-
+ .../container-networking.section.md           |   6 +-
+ .../administration/control-groups.chapter.md  |   8 +-
+ .../declarative-containers.section.md         |  13 +-
+ .../administration/service-mgmt.chapter.md    |   4 +-
+ .../configuration/abstractions.section.md     |  88 ++++++-----
+ .../ad-hoc-network-config.section.md          |   7 +-
+ .../adding-custom-packages.section.md         |  24 ++-
+ .../configuration/config-file.section.md      |   9 +-
+ .../customizing-packages.section.md           |  26 ++--
+ .../declarative-packages.section.md           |   4 +-
+ .../configuration/file-systems.chapter.md     |   8 +-
+ .../manual/configuration/firewall.section.md  |  19 ++-
+ .../manual/configuration/gpu-accel.chapter.md |  35 +----
+ .../configuration/ipv4-config.section.md      |  14 +-
+ .../configuration/ipv6-config.section.md      |  18 +--
+ .../configuration/kubernetes.chapter.md       |  13 +-
+ .../configuration/linux-kernel.chapter.md     |  36 +++--
+ .../luks-file-systems.section.md              |  11 +-
+ .../configuration/mattermost.chapter.md       |   8 +-
+ .../configuration/modularity.section.md       |  37 +++--
+ .../configuration/network-manager.section.md  |  12 +-
+ .../manual/configuration/profiles.chapter.md  |   6 +-
+ nixos/doc/manual/configuration/ssh.section.md |   7 +-
+ .../sshfs-file-systems.section.md             |  37 ++---
+ .../configuration/subversion.chapter.md       |  47 +++---
+ .../manual/configuration/user-mgmt.chapter.md |  25 ++--
+ .../manual/configuration/wayland.chapter.md   |   4 +-
+ .../manual/configuration/wireless.section.md  |  15 +-
+ .../manual/configuration/x-windows.chapter.md |  46 ++----
+ .../manual/development/assertions.section.md  |  25 ++--
+ .../manual/development/bootspec.chapter.md    |   3 +-
+ .../manual/development/etc-overlay.section.md |   8 +-
+ .../development/freeform-modules.section.md   |   3 +-
+ .../development/importing-modules.section.md  |  17 ++-
+ .../development/meta-attributes.section.md    |   7 +-
+ .../non-switchable-systems.section.md         |   3 +-
+ .../option-declarations.section.md            |  95 ++++++------
+ .../manual/development/option-def.section.md  |  83 +++++++----
+ .../development/option-types.section.md       |  74 ++++-----
+ .../development/replace-modules.section.md    |  26 +++-
+ ...nning-nixos-tests-interactively.section.md |   4 +-
+ .../development/settings-options.section.md   |  21 ++-
+ .../development/writing-modules.chapter.md    |  99 +++++++-----
+ .../writing-nixos-tests.section.md            |  62 ++++----
+ ...lding-images-via-systemd-repart.chapter.md |  78 +++++-----
+ .../installation/building-nixos.chapter.md    |   5 +-
+ .../installation/changing-config.chapter.md   |   4 +-
+ .../installing-from-other-distro.section.md   |   4 +-
+ .../installation/installing-kexec.section.md  |  11 +-
+ .../installing-virtualbox-guest.section.md    |  15 +-
+ .../manual/installation/upgrading.chapter.md  |   4 +-
+ .../manual/release-notes/rl-1404.section.md   |  12 +-
+ .../manual/release-notes/rl-1412.section.md   |   4 +-
+ .../manual/release-notes/rl-1509.section.md   |  37 +++--
+ .../manual/release-notes/rl-1603.section.md   |  33 ++--
+ .../manual/release-notes/rl-1609.section.md   |   4 +-
+ .../manual/release-notes/rl-1703.section.md   |  18 ++-
+ .../manual/release-notes/rl-1709.section.md   |   3 +-
+ .../manual/release-notes/rl-1803.section.md   |   6 +-
+ .../manual/release-notes/rl-1809.section.md   |  16 +-
+ .../manual/release-notes/rl-1903.section.md   |  59 ++++----
+ .../manual/release-notes/rl-2003.section.md   |  55 ++++---
+ .../manual/release-notes/rl-2009.section.md   |  43 +++---
+ .../manual/release-notes/rl-2105.section.md   |  52 ++++---
+ .../manual/release-notes/rl-2111.section.md   |   2 +-
+ .../manual/release-notes/rl-2205.section.md   |  75 ++++++----
+ .../manual/release-notes/rl-2211.section.md   |  14 +-
+ .../manual/release-notes/rl-2305.section.md   |  28 ++--
+ .../manual/release-notes/rl-2311.section.md   |  12 +-
+ .../manual/release-notes/rl-2405.section.md   |   7 +-
+ .../manual/release-notes/rl-2411.section.md   |  70 +++++----
+ .../manual/release-notes/rl-2505.section.md   |   6 +-
+ nixos/modules/i18n/input-method/default.md    |  17 ++-
+ .../modules/programs/digitalbitbox/default.md |  18 +--
+ nixos/modules/programs/plotinus.md            |   4 +-
+ nixos/modules/programs/zsh/oh-my-zsh.md       |  10 +-
+ nixos/modules/security/acme/default.md        |  56 ++++---
+ nixos/modules/services/backup/borgbackup.md   |  37 +++--
+ .../services/databases/foundationdb.md        |   8 +-
+ .../modules/services/databases/postgresql.md  | 107 ++++++-------
+ .../modules/services/databases/tigerbeetle.md |   4 +-
+ .../services/desktop-managers/gnome.md        |  16 +-
+ nixos/modules/services/desktops/flatpak.md    |   4 +-
+ nixos/modules/services/development/athens.md  |  18 +--
+ .../modules/services/development/blackfire.md |   7 +-
+ .../modules/services/development/livebook.md  |   5 +-
+ nixos/modules/services/editors/emacs.md       |  99 +++++++-----
+ nixos/modules/services/hardware/display.md    |  83 ++++++-----
+ nixos/modules/services/mail/mailman.md        |  20 ++-
+ nixos/modules/services/matrix/maubot.md       |   4 +-
+ nixos/modules/services/matrix/mjolnir.md      |  14 +-
+ nixos/modules/services/matrix/synapse.md      |  39 +++--
+ .../modules/services/misc/anki-sync-server.md |   4 +-
+ nixos/modules/services/misc/dump1090-fa.md    |   4 +-
+ nixos/modules/services/misc/forgejo.md        |   4 +-
+ nixos/modules/services/misc/gitlab.md         |   4 +-
  nixos/modules/services/misc/paisa.md          |   4 +-
- nixos/modules/services/monitoring/glances.md  |   2 +-
- .../modules/services/networking/crab-hole.md  |   2 +-
- .../modules/services/networking/jotta-cli.md  |  12 +-
- .../services/networking/netbird/server.md     |  46 +++--
- .../modules/services/networking/pihole-ftl.md |  21 +-
- .../system/kerberos/kerberos-server.md        |   2 +-
- nixos/modules/services/web-apps/nextcloud.md  |   8 +-
- nixos/modules/services/web-apps/szurubooru.md |   4 +-
- .../k3s/docs/examples/EXTERNAL_CONTAINERD.md  |  32 +--
- pkgs/by-name/README.md                        |  11 +-
- pkgs/by-name/az/azure-cli/README.md           |   6 +-
- .../custom-components/README.md               |   3 +-
- 23 files changed, 284 insertions(+), 234 deletions(-)
+ .../modules/services/monitoring/parsedmarc.md |   4 +-
+ .../monitoring/prometheus/exporters.md        |  50 ++++---
+ .../network-filesystems/litestream/default.md |  34 ++---
+ .../services/network-filesystems/samba.md     |   4 +-
+ nixos/modules/services/networking/anubis.md   |   7 +-
+ nixos/modules/services/networking/atalkd.md   |   2 +-
+ .../modules/services/networking/crab-hole.md  |   4 +-
+ .../modules/services/networking/doh-server.md |   5 +-
+ .../modules/services/networking/jotta-cli.md  |   4 +-
+ .../modules/services/networking/mosquitto.md  |  56 +++----
+ nixos/modules/services/networking/netbird.md  |   4 +-
+ nixos/modules/services/networking/pleroma.md  |  56 +++----
+ nixos/modules/services/networking/prosody.md  |  19 +--
+ .../modules/services/networking/yggdrasil.md  |  78 ++++++----
+ nixos/modules/services/search/meilisearch.md  |   4 +-
+ .../system/kerberos/kerberos-server.md        |  10 +-
+ .../services/system/systemd-lock-handler.md   |  10 +-
+ nixos/modules/services/web-apps/akkoma.md     |  80 +++++-----
+ .../services/web-apps/c2fmzq-server.md        |   4 +-
+ nixos/modules/services/web-apps/castopod.md   |   5 +-
+ nixos/modules/services/web-apps/filesender.md |   7 +-
+ nixos/modules/services/web-apps/gotosocial.md |   5 +-
+ nixos/modules/services/web-apps/jitsi-meet.md |  10 +-
+ nixos/modules/services/web-apps/keycloak.md   |   2 +-
+ nixos/modules/services/web-apps/nextcloud.md  |  30 ++--
+ nixos/modules/services/web-apps/pict-rs.md    |   4 +-
+ nixos/modules/services/web-servers/garage.md  |   2 +-
+ .../services/x11/desktop-managers/pantheon.md |  19 +--
+ nixos/modules/system/boot/clevis.md           |   8 +-
+ .../system/boot/loader/external/external.md   |   3 +-
+ pkgs/README.md                                | 100 ++++++++-----
+ .../applications/emulators/libretro/README.md |  18 ++-
+ pkgs/by-name/README.md                        |  41 ++---
+ pkgs/by-name/az/azure-cli/README.md           |   4 +-
+ .../development/tcl-modules/by-name/README.md |   9 +-
+ .../custom-components/README.md               |  15 +-
+ .../custom-lovelace-modules/README.md         |   4 +-
+ 195 files changed, 1966 insertions(+), 2049 deletions(-)
 
+[nixlore: this patch is 287366 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+diff --git a/doc/build-helpers/fixed-point-arguments.chapter.md b/doc/build-helpers/fixed-point-arguments.chapter.md
+diff --git a/doc/build-helpers/images/appimagetools.section.md b/doc/build-helpers/images/appimagetools.section.md
+diff --git a/doc/build-helpers/images/binarycache.section.md b/doc/build-helpers/images/binarycache.section.md
+diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
+diff --git a/doc/build-helpers/images/ocitools.section.md b/doc/build-helpers/images/ocitools.section.md
+diff --git a/doc/build-helpers/special/checkpoint-build.section.md b/doc/build-helpers/special/checkpoint-build.section.md
+diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+diff --git a/doc/functions/generators.section.md b/doc/functions/generators.section.md
+diff --git a/doc/functions/nix-gitignore.section.md b/doc/functions/nix-gitignore.section.md
+diff --git a/doc/hooks/breakpoint.section.md b/doc/hooks/breakpoint.section.md
+diff --git a/doc/hooks/memcached-test-hook.section.md b/doc/hooks/memcached-test-hook.section.md
+diff --git a/doc/hooks/patch-rc-path-hooks.section.md b/doc/hooks/patch-rc-path-hooks.section.md
+diff --git a/doc/hooks/redis-test-hook.section.md b/doc/hooks/redis-test-hook.section.md
+diff --git a/doc/hooks/tauri.section.md b/doc/hooks/tauri.section.md
+diff --git a/doc/hooks/udevCheckHook.section.md b/doc/hooks/udevCheckHook.section.md
+diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
+diff --git a/doc/hooks/zig.section.md b/doc/hooks/zig.section.md
+diff --git a/doc/interoperability/cyclonedx.md b/doc/interoperability/cyclonedx.md
+diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
+diff --git a/doc/languages-frameworks/android.section.md b/doc/languages-frameworks/android.section.md
+diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
+diff --git a/doc/languages-frameworks/chicken.section.md b/doc/languages-frameworks/chicken.section.md
+diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
+diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
+diff --git a/doc/languages-frameworks/dhall.section.md b/doc/languages-frameworks/dhall.section.md
+diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+diff --git a/doc/languages-frameworks/emscripten.section.md b/doc/languages-frameworks/emscripten.section.md
+diff --git a/doc/languages-frameworks/factor.section.md b/doc/languages-frameworks/factor.section.md
+diff --git a/doc/languages-frameworks/gnome.section.md b/doc/languages-frameworks/gnome.section.md
+diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+diff --git a/doc/languages-frameworks/ios.section.md b/doc/languages-frameworks/ios.section.md
+diff --git a/doc/languages-frameworks/java.section.md b/doc/languages-frameworks/java.section.md
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+diff --git a/doc/languages-frameworks/lisp.section.md b/doc/languages-frameworks/lisp.section.md
+diff --git a/doc/languages-frameworks/neovim.section.md b/doc/languages-frameworks/neovim.section.md
+diff --git a/doc/languages-frameworks/nim.section.md b/doc/languages-frameworks/nim.section.md
+diff --git a/doc/languages-frameworks/octave.section.md b/doc/languages-frameworks/octave.section.md
+diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+diff --git a/doc/languages-frameworks/ruby.section.md b/doc/languages-frameworks/ruby.section.md
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+diff --git a/doc/languages-frameworks/scheme.section.md b/doc/languages-frameworks/scheme.section.md
+diff --git a/doc/languages-frameworks/swift.section.md b/doc/languages-frameworks/swift.section.md
+diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+diff --git a/doc/languages-frameworks/typst.section.md b/doc/languages-frameworks/typst.section.md
+diff --git a/doc/packages/cataclysm-dda.section.md b/doc/packages/cataclysm-dda.section.md
+diff --git a/doc/packages/inkscape.section.md b/doc/packages/inkscape.section.md
+diff --git a/doc/packages/kakoune.section.md b/doc/packages/kakoune.section.md
+diff --git a/doc/packages/urxvt.section.md b/doc/packages/urxvt.section.md
+diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
+diff --git a/doc/using/overlays.chapter.md b/doc/using/overlays.chapter.md
+diff --git a/doc/using/overrides.chapter.md b/doc/using/overrides.chapter.md
+diff --git a/maintainers/README.md b/maintainers/README.md
+diff --git a/nixos/doc/manual/administration/container-networking.section.md b/nixos/doc/manual/administration/container-networking.section.md
+diff --git a/nixos/doc/manual/administration/control-groups.chapter.md b/nixos/doc/manual/administration/control-groups.chapter.md
+diff --git a/nixos/doc/manual/administration/declarative-containers.section.md b/nixos/doc/manual/administration/declarative-containers.section.md
 diff --git a/nixos/doc/manual/administration/service-mgmt.chapter.md b/nixos/doc/manual/administration/service-mgmt.chapter.md
-index 8b64e4823c6e..375e4dc7d504 100644
---- a/nixos/doc/manual/administration/service-mgmt.chapter.md
-+++ b/nixos/doc/manual/administration/service-mgmt.chapter.md
-@@ -126,17 +126,19 @@ in turn will not make the service / timer start on login.
- You can define services by adding them to `systemd.services`:
- 
- ```nix
--systemd.services.myservice = {
--  after = [ "network-online.target" ];
--  requires = [ "network-online.target" ];
-+{
-+  systemd.services.myservice = {
-+    after = [ "network-online.target" ];
-+    requires = [ "network-online.target" ];
- 
--  before = [ "multi-user.target" ];
--  wantedBy = [ "multi-user.target" ];
-+    before = [ "multi-user.target" ];
-+    wantedBy = [ "multi-user.target" ];
- 
--  serviceConfig = {
--    ExecStart = "...";
-+    serviceConfig = {
-+      ExecStart = "...";
-+    };
-   };
--};
-+}
- ```
- 
- If you want to specify a multi-line script for `ExecStart`,
+diff --git a/nixos/doc/manual/configuration/abstractions.section.md b/nixos/doc/manual/configuration/abstractions.section.md
+diff --git a/nixos/doc/manual/configuration/ad-hoc-network-config.section.md b/nixos/doc/manual/configuration/ad-hoc-network-config.section.md
 diff --git a/nixos/doc/manual/configuration/adding-custom-packages.section.md b/nixos/doc/manual/configuration/adding-custom-packages.section.md
-index f2012d9c2462..abb2f9cc31ea 100644
---- a/nixos/doc/manual/configuration/adding-custom-packages.section.md
-+++ b/nixos/doc/manual/configuration/adding-custom-packages.section.md
-@@ -111,7 +111,7 @@ If there are shared libraries missing add them with
-     extraPkgs = pkgs: [
-       # missing libraries here, e.g.: `pkgs.libepoxy`
-     ];
--  }
-+  };
- }
- ```
- 
+diff --git a/nixos/doc/manual/configuration/config-file.section.md b/nixos/doc/manual/configuration/config-file.section.md
+diff --git a/nixos/doc/manual/configuration/customizing-packages.section.md b/nixos/doc/manual/configuration/customizing-packages.section.md
+diff --git a/nixos/doc/manual/configuration/declarative-packages.section.md b/nixos/doc/manual/configuration/declarative-packages.section.md
+diff --git a/nixos/doc/manual/configuration/file-systems.chapter.md b/nixos/doc/manual/configuration/file-systems.chapter.md
+diff --git a/nixos/doc/manual/configuration/firewall.section.md b/nixos/doc/manual/configuration/firewall.section.md
+diff --git a/nixos/doc/manual/configuration/gpu-accel.chapter.md b/nixos/doc/manual/configuration/gpu-accel.chapter.md
+diff --git a/nixos/doc/manual/configuration/ipv4-config.section.md b/nixos/doc/manual/configuration/ipv4-config.section.md
+diff --git a/nixos/doc/manual/configuration/ipv6-config.section.md b/nixos/doc/manual/configuration/ipv6-config.section.md
+diff --git a/nixos/doc/manual/configuration/kubernetes.chapter.md b/nixos/doc/manual/configuration/kubernetes.chapter.md
+diff --git a/nixos/doc/manual/configuration/linux-kernel.chapter.md b/nixos/doc/manual/configuration/linux-kernel.chapter.md
+diff --git a/nixos/doc/manual/configuration/luks-file-systems.section.md b/nixos/doc/manual/configuration/luks-file-systems.section.md
 diff --git a/nixos/doc/manual/configuration/mattermost.chapter.md b/nixos/doc/manual/configuration/mattermost.chapter.md
-index f247134ce49a..801475ce5a15 100644
---- a/nixos/doc/manual/configuration/mattermost.chapter.md
-+++ b/nixos/doc/manual/configuration/mattermost.chapter.md
-@@ -33,7 +33,7 @@ To enable Mattermost using Postgres, use a config like this:
- 
-     # For example, to disable auto-installation of prepackaged plugins.
-     settings.PluginSettings.AutomaticPrepackagedPlugins = false;
--  }
-+  };
- }
- ```
- 
+diff --git a/nixos/doc/manual/configuration/modularity.section.md b/nixos/doc/manual/configuration/modularity.section.md
+diff --git a/nixos/doc/manual/configuration/network-manager.section.md b/nixos/doc/manual/configuration/network-manager.section.md
+diff --git a/nixos/doc/manual/configuration/profiles.chapter.md b/nixos/doc/manual/configuration/profiles.chapter.md
+diff --git a/nixos/doc/manual/configuration/ssh.section.md b/nixos/doc/manual/configuration/ssh.section.md
+diff --git a/nixos/doc/manual/configuration/sshfs-file-systems.section.md b/nixos/doc/manual/configuration/sshfs-file-systems.section.md
+diff --git a/nixos/doc/manual/configuration/subversion.chapter.md b/nixos/doc/manual/configuration/subversion.chapter.md
 diff --git a/nixos/doc/manual/configuration/user-mgmt.chapter.md b/nixos/doc/manual/configuration/user-mgmt.chapter.md
-index 89604941bf11..3f490bb68d26 100644
---- a/nixos/doc/manual/configuration/user-mgmt.chapter.md
-+++ b/nixos/doc/manual/configuration/user-mgmt.chapter.md
-@@ -137,7 +137,9 @@ the Perl script. It aims to eventually replace the Perl script by default.
- You can enable Userborn via:
- 
- ```nix
--services.userborn.enable = true;
-+{
-+  services.userborn.enable = true;
-+}
- ```
- 
- You can configure Userborn to store the password files
-@@ -145,7 +147,9 @@ You can configure Userborn to store the password files
- location to `/etc`:
- 
- ```nix
--services.userborn.passwordFilesLocation = "/persistent/etc";
-+{
-+  services.userborn.passwordFilesLocation = "/persistent/etc";
-+}
- ```
- 
- This is useful when you store `/etc` on a `tmpfs` or if `/etc` is immutable
-diff --git a/nixos/doc/manual/development/testing-hardware-features.section.md b/nixos/doc/manual/development/testing-hardware-features.section.md
-index aaf652d731f7..f90880830a9a 100644
---- a/nixos/doc/manual/development/testing-hardware-features.section.md
-+++ b/nixos/doc/manual/development/testing-hardware-features.section.md
-@@ -22,25 +22,27 @@ You can run `vwifi-ctrl` on this node to control characteristics of the simulate
- physical layer.
- 
- ```nix
--airgap =
--  { config, ... }:
--  {
--    networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
--      {
--        address = "192.168.1.2";
--        prefixLength = 24;
--      }
--    ];
--    services.vwifi = {
--      server = {
--        enable = true;
--        ports.tcp = 8212;
--        # uncomment if you want to enable monitor mode on another node
--        # ports.spy = 8213;
--        openFirewall = true;
-+{
-+  airgap =
-+    { config, ... }:
-+    {
-+      networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
-+        {
-+          address = "192.168.1.2";
-+          prefixLength = 24;
-+        }
-+      ];
-+      services.vwifi = {
-+        server = {
-+          enable = true;
-+          ports.tcp = 8212;
-+          # uncomment if you want to enable monitor mode on another node
-+          # ports.spy = 8213;
-+          openFirewall = true;
-+        };
-       };
-     };
--  };
-+}
- ```
- 
- ### AP {#sec-nixos-test-wifi-ap}
-@@ -48,40 +50,42 @@ airgap =
- A node like this will act as a wireless access point in infrastructure mode.
- 
- ```nix
--ap =
--  { config, ... }:
--  {
--    networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
--      {
--        address = "192.168.1.3";
--        prefixLength = 24;
--      }
--    ];
--    services.hostapd = {
--      enable = true;
--      radios.wlan0 = {
--        channel = 1;
--        networks.wlan0 = {
--          ssid = "NixOS Test Wi-Fi Network";
--          authentication = {
--            mode = "wpa3-sae";
--            saePasswords = [ { password = "supersecret"; } ];
--            enableRecommendedPairwiseCiphers = true;
-+{
-+  ap =
-+    { config, ... }:
-+    {
-+      networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
-+        {
-+          address = "192.168.1.3";
-+          prefixLength = 24;
-+        }
-+      ];
-+      services.hostapd = {
-+        enable = true;
-+        radios.wlan0 = {
-+          channel = 1;
-+          networks.wlan0 = {
-+            ssid = "NixOS Test Wi-Fi Network";
-+            authentication = {
-+              mode = "wpa3-sae";
-+              saePasswords = [ { password = "supersecret"; } ];
-+              enableRecommendedPairwiseCiphers = true;
-+            };
-           };
-         };
-       };
--    };
--    services.vwifi = {
--      module = {
--        enable = true;
--        macPrefix = "74:F8:F6:00:01";
--      };
--      client = {
--        enable = true;
--        serverAddress = "192.168.1.2";
-+      services.vwifi = {
-+        module = {
-+          enable = true;
-+          macPrefix = "74:F8:F6:00:01";
-+        };
-+        client = {
-+          enable = true;
-+          serverAddress = "192.168.1.2";
-+        };
-       };
-     };
--  };
-+}
- ```
- 
- ### Station {#sec-nixos-test-wifi-station}
-@@ -89,37 +93,39 @@ ap =
- A node like this acts as a wireless client.
- 
- ```nix
--station =
--  { config, ... }:
--  {
--    networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
--      {
--        address = "192.168.1.3";
--        prefixLength = 24;
--      }
--    ];
--    networking.wireless = {
--      # No, really, we want it enabled!
--      enable = lib.mkOverride 0 true;
--      interfaces = [ "wlan0" ];
--      networks = {
--        "NixOS Test Wi-Fi Network" = {
--          psk = "supersecret";
--          authProtocols = [ "SAE" ];
-+{
-+  station =
-+    { config, ... }:
-+    {
-+      networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
-+        {
-+          address = "192.168.1.3";
-+          prefixLength = 24;
-+        }
-+      ];
-+      networking.wireless = {
-+        # No, really, we want it enabled!
-+        enable = lib.mkOverride 0 true;
-+        interfaces = [ "wlan0" ];
-+        networks = {
-+          "NixOS Test Wi-Fi Network" = {
-+            psk = "supersecret";
-+            authProtocols = [ "SAE" ];
-+          };
-         };
-       };
--    };
--    services.vwifi = {
--      module = {
--        enable = true;
--        macPrefix = "74:F8:F6:00:02";
--      };
--      client = {
--        enable = true;
--        serverAddress = "192.168.1.2";
-+      services.vwifi = {
-+        module = {
-+          enable = true;
-+          macPrefix = "74:F8:F6:00:02";
-+        };
-+        client = {
-+          enable = true;
-+          serverAddress = "192.168.1.2";
-+        };
-       };
-     };
--  };
-+}
- ```
- 
- ### Monitor {#sec-nixos-test-wifi-monitor}
-@@ -128,25 +134,28 @@ When the monitor mode interface is enabled, this node will receive
- all packets broadcast by all other nodes through the spy interface.
- 
- ```nix
--monitor =
--  { config, ... }:
--  {
--    networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
--      {
--        address = "192.168.1.4";
--        prefixLength = 24;
--      }
--    ];
--
--    services.vwifi = {
--      module = {
--        enable = true;
--        macPrefix = "74:F8:F6:00:03";
--      };
--      client = {
--        enable = true;
--        spy = true;
--        serverAddress = "192.168.1.2";
-+{
-+  monitor =
-+    { config, ... }:
-+    {
-+      networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
-+        {
-+          address = "192.168.1.4";
-+          prefixLength = 24;
-+        }
-+      ];
-+
-+      services.vwifi = {
-+        module = {
-+          enable = true;
-+          macPrefix = "74:F8:F6:00:03";
-+        };
-+        client = {
-+          enable = true;
-+          spy = true;
-+          serverAddress = "192.168.1.2";
-+        };
-       };
-     };
-+}
- ```
-diff --git a/nixos/doc/manual/installation/building-images-via-nixos-rebuild-build-image.chapter.md b/nixos/doc/manual/installation/building-images-via-nixos-rebuild-build-image.chapter.md
-index 075a8fca3bbb..9b18bf895ad1 100644
---- a/nixos/doc/manual/installation/building-images-via-nixos-rebuild-build-image.chapter.md
-+++ b/nixos/doc/manual/installation/building-images-via-nixos-rebuild-build-image.chapter.md
-@@ -25,7 +25,9 @@ The `image.modules` option can be used to set specific options per image variant
- E.g. images for the cloud provider Linode use `grub2` as a bootloader by default. If you are using `systemd-boot` on other platforms and want to disable it for Linode only, you could use the following options:
- 
- ``` nix
-+{
-   image.modules.linode = {
-     boot.loader.systemd-boot.enable = lib.mkForce false;
-   };
-+}
- ```
+diff --git a/nixos/doc/manual/configuration/wayland.chapter.md b/nixos/doc/manual/configuration/wayland.chapter.md
+diff --git a/nixos/doc/manual/configuration/wireless.section.md b/nixos/doc/manual/configuration/wireless.section.md
+diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
+diff --git a/nixos/doc/manual/development/assertions.section.md b/nixos/doc/manual/development/assertions.section.md
+diff --git a/nixos/doc/manual/development/bootspec.chapter.md b/nixos/doc/manual/development/bootspec.chapter.md
+diff --git a/nixos/doc/manual/development/etc-overlay.section.md b/nixos/doc/manual/development/etc-overlay.section.md
+diff --git a/nixos/doc/manual/development/freeform-modules.section.md b/nixos/doc/manual/development/freeform-modules.section.md
+diff --git a/nixos/doc/manual/development/importing-modules.section.md b/nixos/doc/manual/development/importing-modules.section.md
+diff --git a/nixos/doc/manual/development/meta-attributes.section.md b/nixos/doc/manual/development/meta-attributes.section.md
+diff --git a/nixos/doc/manual/development/non-switchable-systems.section.md b/nixos/doc/manual/development/non-switchable-systems.section.md
+diff --git a/nixos/doc/manual/development/option-declarations.section.md b/nixos/doc/manual/development/option-declarations.section.md
+diff --git a/nixos/doc/manual/development/option-def.section.md b/nixos/doc/manual/development/option-def.section.md
+diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+diff --git a/nixos/doc/manual/development/replace-modules.section.md b/nixos/doc/manual/development/replace-modules.section.md
+diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+diff --git a/nixos/doc/manual/development/writing-modules.chapter.md b/nixos/doc/manual/development/writing-modules.chapter.md
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+diff --git a/nixos/doc/manual/installation/building-images-via-systemd-repart.chapter.md b/nixos/doc/manual/installation/building-images-via-systemd-repart.chapter.md
+diff --git a/nixos/doc/manual/installation/building-nixos.chapter.md b/nixos/doc/manual/installation/building-nixos.chapter.md
+diff --git a/nixos/doc/manual/installation/changing-config.chapter.md b/nixos/doc/manual/installation/changing-config.chapter.md
+diff --git a/nixos/doc/manual/installation/installing-from-other-distro.section.md b/nixos/doc/manual/installation/installing-from-other-distro.section.md
+diff --git a/nixos/doc/manual/installation/installing-kexec.section.md b/nixos/doc/manual/installation/installing-kexec.section.md
+diff --git a/nixos/doc/manual/installation/installing-virtualbox-guest.section.md b/nixos/doc/manual/installation/installing-virtualbox-guest.section.md
+diff --git a/nixos/doc/manual/installation/upgrading.chapter.md b/nixos/doc/manual/installation/upgrading.chapter.md
+diff --git a/nixos/doc/manual/release-notes/rl-1404.section.md b/nixos/doc/manual/release-notes/rl-1404.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-1412.section.md b/nixos/doc/manual/release-notes/rl-1412.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-1509.section.md b/nixos/doc/manual/release-notes/rl-1509.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-1603.section.md b/nixos/doc/manual/release-notes/rl-1603.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-1609.section.md b/nixos/doc/manual/release-notes/rl-1609.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-1703.section.md b/nixos/doc/manual/release-notes/rl-1703.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-1709.section.md b/nixos/doc/manual/release-notes/rl-1709.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-1803.section.md b/nixos/doc/manual/release-notes/rl-1803.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-1809.section.md b/nixos/doc/manual/release-notes/rl-1809.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-1903.section.md b/nixos/doc/manual/release-notes/rl-1903.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-2003.section.md b/nixos/doc/manual/release-notes/rl-2003.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-2009.section.md b/nixos/doc/manual/release-notes/rl-2009.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-2105.section.md b/nixos/doc/manual/release-notes/rl-2105.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
 diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index b11f36719035..799d9eb62a74 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -243,9 +243,11 @@ The pre-existing `services.ankisyncd` has been marked deprecated and will be dro
- - `azure-cli` now has extension support. For example, to install the `aks-preview` extension, use
- 
-   ```nix
--  environment.systemPackages = [
--    (azure-cli.withExtensions [ azure-cli.extensions.aks-preview ])
--  ];
-+  {
-+    environment.systemPackages = [
-+      (azure-cli.withExtensions [ azure-cli.extensions.aks-preview ])
-+    ];
-+  }
-   ```
-   To make the `azure-cli` immutable and prevent clashes in case `azure-cli` is also installed via other package managers, some configuration files were moved into the derivation.
-   This can be disabled by overriding `withImmutableConfig = false` when building `azure-cli`.
 diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index fc335a19f4ef..3361b46d5e64 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -615,8 +615,10 @@
-   Then, follow the instructions on the [upstream release notes](https://github.com/majewsky/portunus/releases/tag/v2.0.0) to upgrade all existing user accounts to strong password hashes.
-   If you need to upgrade to 24.11 without having completed the migration, consider the security implications of weak password hashes on your user accounts, and add the following to your configuration:
-   ```nix
--  services.portunus.package      = pkgs.portunus.override { libxcrypt = pkgs.libxcrypt-legacy; };
--  services.portunus.ldap.package = pkgs.openldap.override { libxcrypt = pkgs.libxcrypt-legacy; };
-+  {
-+    services.portunus.package      = pkgs.portunus.override { libxcrypt = pkgs.libxcrypt-legacy; };
-+    services.portunus.ldap.package = pkgs.openldap.override { libxcrypt = pkgs.libxcrypt-legacy; };
-+  }
-   ```
- 
- - The default value of `services.kubernetes.kubelet.hostname` is now lowercased.
-@@ -956,24 +958,26 @@ If you set `sound.mediaKeys` in your configuration:
-   - If you want to maintain the exact behavior of the option, use the following snippet
- 
- ```nix
--services.actkbd = let
--  volumeStep = "1%";
--in {
--  enable = true;
--  bindings = [
--    # "Mute" media key
--    { keys = [ 113 ]; events = [ "key" ];       command = "${alsa-utils}/bin/amixer -q set Master toggle"; }
--
--    # "Lower Volume" media key
--    { keys = [ 114 ]; events = [ "key" "rep" ]; command = "${alsa-utils}/bin/amixer -q set Master ${volumeStep}- unmute"; }
--
--    # "Raise Volume" media key
--    { keys = [ 115 ]; events = [ "key" "rep" ]; command = "${alsa-utils}/bin/amixer -q set Master ${volumeStep}+ unmute"; }
--
--    # "Mic Mute" media key
--    { keys = [ 190 ]; events = [ "key" ];       command = "${alsa-utils}/bin/amixer -q set Capture toggle"; }
--  ];
--};
-+{
-+  services.actkbd = let
-+    volumeStep = "1%";
-+  in {
-+    enable = true;
-+    bindings = [
-+      # "Mute" media key
-+      { keys = [ 113 ]; events = [ "key" ];       command = "${alsa-utils}/bin/amixer -q set Master toggle"; }
-+
-+      # "Lower Volume" media key
-+      { keys = [ 114 ]; events = [ "key" "rep" ]; command = "${alsa-utils}/bin/amixer -q set Master ${volumeStep}- unmute"; }
-+
-+      # "Raise Volume" media key
-+      { keys = [ 115 ]; events = [ "key" "rep" ]; command = "${alsa-utils}/bin/amixer -q set Master ${volumeStep}+ unmute"; }
-+
-+      # "Mic Mute" media key
-+      { keys = [ 190 ]; events = [ "key" ];       command = "${alsa-utils}/bin/amixer -q set Capture toggle"; }
-+    ];
-+  };
-+}
- ```
- 
- ### `hardware.deviceTree.overlays` compatible string matching {#sec-release-24.11-migration-dto-compatible}
 diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 694c8caadb2c..ede104f80212 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -355,10 +355,12 @@ Alongside many enhancements to NixOS modules and general system improvements, th
- - To avoid delaying user logins unnecessarily the `multi-user.target` is no longer ordered after `network-online.target`.
-   System services requiring a connection to start correctly must explicitly state so, i.e.
-   ```nix
--  systemd.services.<name> = {
--    wants = [ "network-online.target" ];
--    after = [ "network-online.target" ];
--  };
-+  {
-+    systemd.services."<name>" = {
-+      wants = [ "network-online.target" ];
-+      after = [ "network-online.target" ];
-+    };
-+  }
-   ```
-   This changed follows a deprecation period of one year started in NixOS 24.05 (see [PR #283818](https://github.com/NixOS/nixpkgs/pull/283818)).
- 
-@@ -457,15 +459,17 @@ Alongside many enhancements to NixOS modules and general system improvements, th
-   Example:
- 
-   ```nix
--  services.mysql = {
--    enable = true;
--    galeraCluster = {
-+  {
-+    services.mysql = {
-       enable = true;
--      localName = "Node 1";
--      localAddress = "galera_01";
--      nodeAddresses = [ "galera_01" "galera_02" "galera_03"];
-+      galeraCluster = {
-+        enable = true;
-+        localName = "Node 1";
-+        localAddress = "galera_01";
-+        nodeAddresses = [ "galera_01" "galera_02" "galera_03"];
-+      };
-     };
--  };
-+  }
-   ```
- 
- - systemd's {manpage}`systemd-ssh-generator(8)` now works out of the box on NixOS.
+diff --git a/nixos/modules/i18n/input-method/default.md b/nixos/modules/i18n/input-method/default.md
+diff --git a/nixos/modules/programs/digitalbitbox/default.md b/nixos/modules/programs/digitalbitbox/default.md
+diff --git a/nixos/modules/programs/plotinus.md b/nixos/modules/programs/plotinus.md
+diff --git a/nixos/modules/programs/zsh/oh-my-zsh.md b/nixos/modules/programs/zsh/oh-my-zsh.md
+diff --git a/nixos/modules/security/acme/default.md b/nixos/modules/security/acme/default.md
+diff --git a/nixos/modules/services/backup/borgbackup.md b/nixos/modules/services/backup/borgbackup.md
+diff --git a/nixos/modules/services/databases/foundationdb.md b/nixos/modules/services/databases/foundationdb.md
 diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
-index fbff43290529..4bbddf1bbc42 100644
---- a/nixos/modules/services/databases/postgresql.md
-+++ b/nixos/modules/services/databases/postgresql.md
-@@ -94,13 +94,13 @@ database migrations.
- `ensureUsers` is run in `postgresql-setup`, so this is where `postStart` must be added to:
- 
- ```nix
--  {
--    systemd.services.postgresql-setup.postStart = ''
--      psql service1 -c 'GRANT SELECT ON ALL TABLES IN SCHEMA public TO "extraUser1"'
--      psql service1 -c 'GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO "extraUser1"'
--      # ....
--    '';
--  }
-+{
-+  systemd.services.postgresql-setup.postStart = ''
-+    psql service1 -c 'GRANT SELECT ON ALL TABLES IN SCHEMA public TO "extraUser1"'
-+    psql service1 -c 'GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO "extraUser1"'
-+    # ....
-+  '';
-+}
- ```
- 
- #### in intermediate oneshot service {#module-services-postgres-initializing-extra-permissions-superuser-oneshot}
-@@ -114,22 +114,22 @@ They differ in two aspects:
- Both can lead to unexpected errors either during initial database creation or restore, when using `postgresql.service`.
- 
- ```nix
--  {
--    systemd.services."migrate-service1-db1" = {
--      serviceConfig.Type = "oneshot";
--      requiredBy = "service1.service";
--      before = "service1.service";
--      after = "postgresql.target";
--      serviceConfig.User = "postgres";
--      environment.PGPORT = toString services.postgresql.settings.port;
--      path = [ postgresql ];
--      script = ''
--        psql service1 -c 'GRANT SELECT ON ALL TABLES IN SCHEMA public TO "extraUser1"'
--        psql service1 -c 'GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO "extraUser1"'
--        # ....
--      '';
--    };
--  }
-+{
-+  systemd.services."migrate-service1-db1" = {
-+    serviceConfig.Type = "oneshot";
-+    requiredBy = "service1.service";
-+    before = "service1.service";
-+    after = "postgresql.target";
-+    serviceConfig.User = "postgres";
-+    environment.PGPORT = toString services.postgresql.settings.port;
-+    path = [ postgresql ];
-+    script = ''
-+      psql service1 -c 'GRANT SELECT ON ALL TABLES IN SCHEMA public TO "extraUser1"'
-+      psql service1 -c 'GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO "extraUser1"'
-+      # ....
-+    '';
-+  };
-+}
- ```
- 
- ## Authentication {#module-services-postgres-authentication}
-@@ -147,13 +147,15 @@ Assume that your app creates a role `admin` and you want the `root` user to be a
- You can then use [](#opt-services.postgresql.identMap) to define the map and [](#opt-services.postgresql.authentication) to enable it:
- 
- ```nix
--services.postgresql = {
--  identMap = ''
--    admin root admin
--  '';
--  authentication = ''
--    local all admin peer map=admin
--  '';
-+{
-+  services.postgresql = {
-+    identMap = ''
-+      admin root admin
-+    '';
-+    authentication = ''
-+      local all admin peer map=admin
-+    '';
-+  };
- }
- ```
- 
+diff --git a/nixos/modules/services/databases/tigerbeetle.md b/nixos/modules/services/databases/tigerbeetle.md
+diff --git a/nixos/modules/services/desktop-managers/gnome.md b/nixos/modules/services/desktop-managers/gnome.md
+diff --git a/nixos/modules/services/desktops/flatpak.md b/nixos/modules/services/desktops/flatpak.md
+diff --git a/nixos/modules/services/development/athens.md b/nixos/modules/services/development/athens.md
+diff --git a/nixos/modules/services/development/blackfire.md b/nixos/modules/services/development/blackfire.md
+diff --git a/nixos/modules/services/development/livebook.md b/nixos/modules/services/development/livebook.md
+diff --git a/nixos/modules/services/editors/emacs.md b/nixos/modules/services/editors/emacs.md
+diff --git a/nixos/modules/services/hardware/display.md b/nixos/modules/services/hardware/display.md
+diff --git a/nixos/modules/services/mail/mailman.md b/nixos/modules/services/mail/mailman.md
+diff --git a/nixos/modules/services/matrix/maubot.md b/nixos/modules/services/matrix/maubot.md
+diff --git a/nixos/modules/services/matrix/mjolnir.md b/nixos/modules/services/matrix/mjolnir.md
+diff --git a/nixos/modules/services/matrix/synapse.md b/nixos/modules/services/matrix/synapse.md
+diff --git a/nixos/modules/services/misc/anki-sync-server.md b/nixos/modules/services/misc/anki-sync-server.md
+diff --git a/nixos/modules/services/misc/dump1090-fa.md b/nixos/modules/services/misc/dump1090-fa.md
+diff --git a/nixos/modules/services/misc/forgejo.md b/nixos/modules/services/misc/forgejo.md
+diff --git a/nixos/modules/services/misc/gitlab.md b/nixos/modules/services/misc/gitlab.md
 diff --git a/nixos/modules/services/misc/paisa.md b/nixos/modules/services/misc/paisa.md
-index 3d9878dd50af..e16b52cbcdb6 100644
---- a/nixos/modules/services/misc/paisa.md
-+++ b/nixos/modules/services/misc/paisa.md
-@@ -21,7 +21,9 @@ configure this in the module, but you can e.g. use systemd to give the unit
- access to the command at runtime.
- 
- ```nix
--systemd.services.paisa.path = [ pkgs.hledger ];
-+{
-+  systemd.services.paisa.path = [ pkgs.hledger ];
-+}
- ```
- 
- ::: {.note}
-diff --git a/nixos/modules/services/monitoring/glances.md b/nixos/modules/services/monitoring/glances.md
-index 69554b6bc5e4..071b2480ec2c 100644
---- a/nixos/modules/services/monitoring/glances.md
-+++ b/nixos/modules/services/monitoring/glances.md
-@@ -16,5 +16,5 @@ Use the following configuration to start a public instance of Glances locally:
-     enable = true;
-     openFirewall = true;
-   };
--};
-+}
- ```
+diff --git a/nixos/modules/services/monitoring/parsedmarc.md b/nixos/modules/services/monitoring/parsedmarc.md
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.md b/nixos/modules/services/monitoring/prometheus/exporters.md
+diff --git a/nixos/modules/services/network-filesystems/litestream/default.md b/nixos/modules/services/network-filesystems/litestream/default.md
+diff --git a/nixos/modules/services/network-filesystems/samba.md b/nixos/modules/services/network-filesystems/samba.md
+diff --git a/nixos/modules/services/networking/anubis.md b/nixos/modules/services/networking/anubis.md
+diff --git a/nixos/modules/services/networking/atalkd.md b/nixos/modules/services/networking/atalkd.md
 diff --git a/nixos/modules/services/networking/crab-hole.md b/nixos/modules/services/networking/crab-hole.md
-index a89a62fa0509..52a452b91545 100644
---- a/nixos/modules/services/networking/crab-hole.md
-+++ b/nixos/modules/services/networking/crab-hole.md
-@@ -103,7 +103,7 @@ Additionally you can set an optional timeout value.
-       certificate = ./dns.example.com.crt;
-       key = "/dns.example.com.key";
-       # optional (default = 3000)
--      timeout_ms = 3000
-+      timeout_ms = 3000;
-     }
-   ];
- }
+diff --git a/nixos/modules/services/networking/doh-server.md b/nixos/modules/services/networking/doh-server.md
 diff --git a/nixos/modules/services/networking/jotta-cli.md b/nixos/modules/services/networking/jotta-cli.md
-index 335e5c8e3856..d5629465377d 100644
---- a/nixos/modules/services/networking/jotta-cli.md
-+++ b/nixos/modules/services/networking/jotta-cli.md
-@@ -15,11 +15,13 @@ This adds `jotta-cli` to `environment.systemPackages` and starts a user service
- ## Example Configuration {#module-services-jotta-cli-example-configuration}
- 
- ```nix
--services.jotta-cli = {
--  enable = true;
--  options = [ "slow" ];
--  package = pkgs.jotta-cli;
--};
-+{
-+  services.jotta-cli = {
-+    enable = true;
-+    options = [ "slow" ];
-+    package = pkgs.jotta-cli;
-+  };
-+}
- ```
- 
- This uses `jotta-cli` and `jottad` from the `pkgs.jotta-cli` package and starts `jottad` in low memory mode.
-diff --git a/nixos/modules/services/networking/netbird/server.md b/nixos/modules/services/networking/netbird/server.md
-index 3649e97b379e..1de251b80109 100644
---- a/nixos/modules/services/networking/netbird/server.md
-+++ b/nixos/modules/services/networking/netbird/server.md
-@@ -9,34 +9,36 @@ To fully setup Netbird as a self-hosted server, we need both a Coturn server and
- There are quite a few settings that need to be passed to Netbird for it to function, and a minimal config looks like :
- 
- ```nix
--services.netbird.server = {
--  enable = true;
-+{
-+  services.netbird.server = {
-+    enable = true;
- 
--  domain = "netbird.example.selfhosted";
-+    domain = "netbird.example.selfhosted";
- 
--  enableNginx = true;
-+    enableNginx = true;
- 
--  coturn = {
--    enable = true;
-+    coturn = {
-+      enable = true;
- 
--    passwordFile = "/path/to/a/secret/password";
--  };
-+      passwordFile = "/path/to/a/secret/password";
-+    };
- 
--  management = {
--    oidcConfigEndpoint = "https://sso.example.selfhosted/oauth2/openid/netbird/.well-known/openid-configuration";
--
--    settings = {
--      TURNConfig = {
--        Turns = [
--          {
--            Proto = "udp";
--            URI = "turn:netbird.example.selfhosted:3478";
--            Username = "netbird";
--            Password._secret = "/path/to/a/secret/password";
--          }
--        ];
-+    management = {
-+      oidcConfigEndpoint = "https://sso.example.selfhosted/oauth2/openid/netbird/.well-known/openid-configuration";
-+
-+      settings = {
-+        TURNConfig = {
-+          Turns = [
-+            {
-+              Proto = "udp";
-+              URI = "turn:netbird.example.selfhosted:3478";
-+              Username = "netbird";
-+              Password._secret = "/path/to/a/secret/password";
-+            }
-+          ];
-+        };
-       };
-     };
-   };
--};
-+}
- ```
-diff --git a/nixos/modules/services/networking/pihole-ftl.md b/nixos/modules/services/networking/pihole-ftl.md
-index 0f79fd6101c4..3d49f640c805 100644
---- a/nixos/modules/services/networking/pihole-ftl.md
-+++ b/nixos/modules/services/networking/pihole-ftl.md
-@@ -99,17 +99,16 @@ to configure additional interfaces with different configuration, use
- {
-   services.pihole-ftl = {
-     settings.misc.dnsmasq_lines = [
--        # Specify the secondary interface
--        "interface=enp1s0"
--        # A different device is the router on this network, e.g. the one
--        # provided by your ISP
--        "dhcp-option=enp1s0,option:router,192.168.0.1"
--        # Specify the IPv4 ranges to allocate, with a 1-day lease time
--        "dhcp-range=enp1s0,192.168.0.10,192.168.0.253,1d"
--        # Enable IPv6
--        "dhcp-range=::f,::ff,constructor:enp1s0,ra-names,ra-stateless"
--      ];
--    };
-+      # Specify the secondary interface
-+      "interface=enp1s0"
-+      # A different device is the router on this network, e.g. the one
-+      # provided by your ISP
-+      "dhcp-option=enp1s0,option:router,192.168.0.1"
-+      # Specify the IPv4 ranges to allocate, with a 1-day lease time
-+      "dhcp-range=enp1s0,192.168.0.10,192.168.0.253,1d"
-+      # Enable IPv6
-+      "dhcp-range=::f,::ff,constructor:enp1s0,ra-names,ra-stateless"
-+    ];
-   };
- }
- ```
+diff --git a/nixos/modules/services/networking/mosquitto.md b/nixos/modules/services/networking/mosquitto.md
+diff --git a/nixos/modules/services/networking/netbird.md b/nixos/modules/services/networking/netbird.md
+diff --git a/nixos/modules/services/networking/pleroma.md b/nixos/modules/services/networking/pleroma.md
+diff --git a/nixos/modules/services/networking/prosody.md b/nixos/modules/services/networking/prosody.md
+diff --git a/nixos/modules/services/networking/yggdrasil.md b/nixos/modules/services/networking/yggdrasil.md
+diff --git a/nixos/modules/services/search/meilisearch.md b/nixos/modules/services/search/meilisearch.md
 diff --git a/nixos/modules/services/system/kerberos/kerberos-server.md b/nixos/modules/services/system/kerberos/kerberos-server.md
-index 80c71be1541e..ba3b1057f382 100644
---- a/nixos/modules/services/system/kerberos/kerberos-server.md
-+++ b/nixos/modules/services/system/kerberos/kerberos-server.md
-@@ -24,7 +24,7 @@ To enable a Kerberos server:
-         admin_server = "kerberos.example.com";
-       };
-     };
--  }
-+  };
- 
-   services.kerberos-server = {
-     enable = true;
+diff --git a/nixos/modules/services/system/systemd-lock-handler.md b/nixos/modules/services/system/systemd-lock-handler.md
+diff --git a/nixos/modules/services/web-apps/akkoma.md b/nixos/modules/services/web-apps/akkoma.md
+diff --git a/nixos/modules/services/web-apps/c2fmzq-server.md b/nixos/modules/services/web-apps/c2fmzq-server.md
+diff --git a/nixos/modules/services/web-apps/castopod.md b/nixos/modules/services/web-apps/castopod.md
+diff --git a/nixos/modules/services/web-apps/filesender.md b/nixos/modules/services/web-apps/filesender.md
+diff --git a/nixos/modules/services/web-apps/gotosocial.md b/nixos/modules/services/web-apps/gotosocial.md
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.md b/nixos/modules/services/web-apps/jitsi-meet.md
+diff --git a/nixos/modules/services/web-apps/keycloak.md b/nixos/modules/services/web-apps/keycloak.md
 diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
-index b497562224a0..3ae19e1f8ad5 100644
---- a/nixos/modules/services/web-apps/nextcloud.md
-+++ b/nixos/modules/services/web-apps/nextcloud.md
-@@ -208,7 +208,9 @@ release notes when upgrading.
-     the cache size to zero:
- 
-     ```nix
--    services.nextcloud.phpOptions."realpath_cache_size" = "0";
-+    {
-+      services.nextcloud.phpOptions."realpath_cache_size" = "0";
-+    }
-     ```
- 
-   - **Empty Files on chunked uploads**
-@@ -286,9 +288,9 @@ that are managed by Nix:
- 
- ```nix
- { config, pkgs, ... }: {
--  services.nextcloud.extraApps = with config.services.nextcloud.package.packages.apps; [
-+  services.nextcloud.extraApps = with config.services.nextcloud.package.packages.apps; {
-     inherit user_oidc calendar contacts;
--  ];
-+  };
- }
- ```
- 
-diff --git a/nixos/modules/services/web-apps/szurubooru.md b/nixos/modules/services/web-apps/szurubooru.md
-index 368fe608d450..29c5caf42895 100644
---- a/nixos/modules/services/web-apps/szurubooru.md
-+++ b/nixos/modules/services/web-apps/szurubooru.md
-@@ -40,10 +40,10 @@ The prefered method to run this service is behind a reverse proxy not to expose
- 
-     server = {
-       port = 8080;
--      ...
-+      # ...
-     };
- 
--    ...
-+    # ...
-   };
- 
-   services.nginx.virtualHosts."szurubooru.domain.tld" = {
-diff --git a/pkgs/applications/networking/cluster/k3s/docs/examples/EXTERNAL_CONTAINERD.md b/pkgs/applications/networking/cluster/k3s/docs/examples/EXTERNAL_CONTAINERD.md
-index 7a6d9859ee50..3839d5c0ec75 100644
---- a/pkgs/applications/networking/cluster/k3s/docs/examples/EXTERNAL_CONTAINERD.md
-+++ b/pkgs/applications/networking/cluster/k3s/docs/examples/EXTERNAL_CONTAINERD.md
-@@ -6,26 +6,30 @@ containerd. This can be done in a few lines of configuration.
- ## Configure Containerd
- 
- ```nix
--virtualisation.containerd = {
--  enable = true;
--  settings.plugins."io.containerd.grpc.v1.cri".cni = {
--    bin_dir = "/var/lib/rancher/k3s/data/current/bin";
--    conf_dir = "/var/lib/rancher/k3s/agent/etc/cni/net.d";
-+{
-+  virtualisation.containerd = {
-+    enable = true;
-+    settings.plugins."io.containerd.grpc.v1.cri".cni = {
-+      bin_dir = "/var/lib/rancher/k3s/data/current/bin";
-+      conf_dir = "/var/lib/rancher/k3s/agent/etc/cni/net.d";
-+    };
-+    # Optionally, configure containerd to use the k3s pause image
-+    settings.plugins."io.containerd.grpc.v1.cri" = {
-+      sandbox_image = "docker.io/rancher/mirrored-pause:3.6";
-+    };
-   };
--  # Optionally, configure containerd to use the k3s pause image
--  settings.plugins."io.containerd.grpc.v1.cri" = {
--    sandbox_image = "docker.io/rancher/mirrored-pause:3.6";
--  };
--};
-+}
- ```
- 
- ## Configure k3s
- 
- ```nix
--services.k3s = {
--  enable = true;
--  extraFlags = [ "--container-runtime-endpoint unix:///run/containerd/containerd.sock" ];
--};
-+{
-+  services.k3s = {
-+    enable = true;
-+    extraFlags = [ "--container-runtime-endpoint unix:///run/containerd/containerd.sock" ];
-+  };
-+}
- ```
- 
- ## Importing Container Images
+diff --git a/nixos/modules/services/web-apps/pict-rs.md b/nixos/modules/services/web-apps/pict-rs.md
+diff --git a/nixos/modules/services/web-servers/garage.md b/nixos/modules/services/web-servers/garage.md
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.md b/nixos/modules/services/x11/desktop-managers/pantheon.md
+diff --git a/nixos/modules/system/boot/clevis.md b/nixos/modules/system/boot/clevis.md
+diff --git a/nixos/modules/system/boot/loader/external/external.md b/nixos/modules/system/boot/loader/external/external.md
+diff --git a/pkgs/README.md b/pkgs/README.md
+diff --git a/pkgs/applications/emulators/libretro/README.md b/pkgs/applications/emulators/libretro/README.md
 diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
-index 1b6e81110d0a..6853407a9a8d 100644
---- a/pkgs/by-name/README.md
-+++ b/pkgs/by-name/README.md
-@@ -99,9 +99,14 @@ Definitions like the following however, _can_ be transitioned:
- 
- ```nix
- # all-packages.nix
--fooWithBaz = foo.override {
--  bar = baz;
--};
-+{
-+  fooWithBaz = foo.override {
-+    bar = baz;
-+  };
-+}
-+```
-+
-+```nix
- # turned into pkgs/by-name/fo/fooWithBaz/package.nix with:
- {
-   foo,
 diff --git a/pkgs/by-name/az/azure-cli/README.md b/pkgs/by-name/az/azure-cli/README.md
-index 5907f1916f8f..29964f91948b 100644
---- a/pkgs/by-name/az/azure-cli/README.md
-+++ b/pkgs/by-name/az/azure-cli/README.md
-@@ -56,6 +56,7 @@ The output should look something like this:
- Based on this, you can add an attribute to `extensions-manual.nix`:
- 
- ```nix
-+{
-   azure-devops = mkAzExtension {
-     pname = "azure-devops";
-     version = "1.0.0";
-@@ -67,6 +68,7 @@ Based on this, you can add an attribute to `extensions-manual.nix`:
-     ];
-     meta.maintainers = with lib.maintainers; [ katexochen ];
-   };
-+}
- ```
- 
- * The attribute name should be the same as `pname`.
-@@ -113,5 +115,7 @@ If extensions are removed upstream, an alias is added to the end of `extensions-
- this example:
- 
- ```nix
--blockchain = throw "The 'blockchain' extension for azure-cli was deprecated upstream"; # Added 2024-04-26
-+{
-+  blockchain = throw "The 'blockchain' extension for azure-cli was deprecated upstream"; # Added 2024-04-26
-+}
- ```
+diff --git a/pkgs/development/tcl-modules/by-name/README.md b/pkgs/development/tcl-modules/by-name/README.md
 diff --git a/pkgs/servers/home-assistant/custom-components/README.md b/pkgs/servers/home-assistant/custom-components/README.md
-index b4115c63d061..c51e6512538e 100644
---- a/pkgs/servers/home-assistant/custom-components/README.md
-+++ b/pkgs/servers/home-assistant/custom-components/README.md
-@@ -80,6 +80,7 @@ needs to be. Instead of applying brittle substitutions the version constraint
- can be ignored on a per requirement basis.
- 
- ```nix
-+{
-   dependencies = [
-     pyemvue
-   ];
-@@ -88,5 +89,5 @@ can be ignored on a per requirement basis.
-   ignoreVersionRequirement = [
-     "pyemvue"
-   ];
-+}
- ```
--`
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/README.md b/pkgs/servers/home-assistant/custom-lovelace-modules/README.md
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/62fe01651911043bd3db0add920af3d2935d9869.patch
