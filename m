@@ -1,17 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] libpff: 20111114 -> 20231205
-Date: Tue, 22 Jul 2025 09:15:36 +0000
-Message-ID: <427398.r3042036317@nixpkgs.nixlore.dev>
-In-Reply-To: <427398@nixpkgs.nixlore.dev>
-References: <427398@nixpkgs.nixlore.dev>
+Subject: hayabusa: renaming package to "hayabusa-rust"
+Date: Tue, 22 Jul 2025 09:19:41 +0000
+Message-ID: <427399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427398#pullrequestreview-3042036317
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427399
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Currently I am building a package called hayabusa from https://github.com/Yamato-Security/hayabusa that is used for threat hunting and forensic. This tool does not exist on Nixpkgs.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Currently Nixpkgs has a different tool called hayabusa that is a rust fetch program and it is with no maintainers.
+
+Is it possible to rename the current `hayabusa` package name to `hayabusa-rust` so I can create the YamatoSecurity `hayabusa` package without adding any fancy suffix?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/427399
