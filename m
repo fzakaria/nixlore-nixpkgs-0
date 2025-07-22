@@ -1,46 +1,45 @@
-From: "John Soo" <john.soo@arista.com>
+From: "Gabriella Gonzalez" <gabriel@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/56] testing/run: remove lazyDerivation
-Date: Tue, 22 Jul 2025 00:23:16 +0000
-Message-ID: <427276.patch.7058480a9591@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/56] nixos-install: Disable min-free
+Date: Tue, 22 Jul 2025 00:23:17 +0000
+Message-ID: <427276.patch.57da0b06245c@nixpkgs.nixlore.dev>
 In-Reply-To: <427276@nixpkgs.nixlore.dev>
 References: <427276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/7058480a9591503f9dc06b70e7cd480ef0cb2a4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/57da0b06245ceb53d4ba43926ef14980f44221e1
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because we need things like __noChroot
----
- nixos/lib/testing/run.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+Fixes https://awakesecurity.atlassian.net/browse/MONAPP-27168
 
-diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
-index 4ea0b1e9a034..cccc0a6fb034 100644
---- a/nixos/lib/testing/run.nix
-+++ b/nixos/lib/testing/run.nix
-@@ -42,7 +42,7 @@ in
-     };
-   };
+`make-disk-image` was hanging in the middle of the `nixos-install`
+step:
+
+https://github.com/NixOS/nixpkgs/blob/41c440bebe969c5fc70c97f6b95536b33d50b152/nixos/lib/make-disk-image.nix#L279-L282
+
+… specifically the `nix-env` sub-step:
+
+https://github.com/NixOS/nixpkgs/blob/e6f82bab843bd083cc7b46448a3a73809791713f/nixos/modules/installer/tools/nixos-install.sh#L165-L167
+
+… if an auto-GC was triggered via the min-free option in the middle
+of that step.  The fix is to disable `min-free` during a `nixos-install`
+to prevent this from happening.
+---
+ pkgs/by-name/ni/nixos-install/nixos-install.sh | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ni/nixos-install/nixos-install.sh b/pkgs/by-name/ni/nixos-install/nixos-install.sh
+index 2a592223a921..6c7906ebfead 100755
+--- a/pkgs/by-name/ni/nixos-install/nixos-install.sh
++++ b/pkgs/by-name/ni/nixos-install/nixos-install.sh
+@@ -106,6 +106,8 @@ while [ "$#" -gt 0 ]; do
+     esac
+ done
  
--  config = {
-+  config = rec {
-     rawTestDerivation = hostPkgs.stdenv.mkDerivation {
-       name = "vm-test-run-${config.name}";
- 
-@@ -64,11 +64,8 @@ in
- 
-       meta = config.meta;
-     };
--    test = lib.lazyDerivation {
--      # lazyDerivation improves performance when only passthru items and/or meta are used.
--      derivation = config.rawTestDerivation;
--      inherit (config) passthru meta;
--    };
++extraBuildFlags+=('--option' 'min-free' '0')
 +
-+    test = rawTestDerivation;
- 
-     # useful for inspection (debugging / exploration)
-     passthru.config = config;
+ if ! test -e "$mountPoint"; then
+     echo "mount point $mountPoint doesn't exist"
+     exit 1
