@@ -1,67 +1,46 @@
 From: "Tomas Drtina" <tdrtina-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/55] Revert "toGNUCommandLine: Unwrap value if set by mkForce/mkOverride"
-Date: Tue, 22 Jul 2025 00:27:04 +0000
-Message-ID: <427277.patch.bd9c3f496646@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/55] Revert "testing/run: remove lazyDerivation"
+Date: Tue, 22 Jul 2025 00:27:05 +0000
+Message-ID: <427277.patch.b04be5cb50d9@nixpkgs.nixlore.dev>
 In-Reply-To: <427277@nixpkgs.nixlore.dev>
 References: <427277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/bd9c3f496646515b77ffaf0a4cf87f0cf0a48afb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/b04be5cb50d9b3733c37f5c24b8c1df0f931eb18
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 2e8c0beec1c6dbf66dc4e9d000d3518675df7a74.
+This reverts commit 7058480a9591503f9dc06b70e7cd480ef0cb2a4b.
 ---
- lib/cli.nix | 30 +++++++-----------------------
- 1 file changed, 7 insertions(+), 23 deletions(-)
+ nixos/lib/testing/run.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/lib/cli.nix b/lib/cli.nix
-index ca41929d709b..590ba691d386 100644
---- a/lib/cli.nix
-+++ b/lib/cli.nix
-@@ -118,16 +118,6 @@ rec {
+diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+index cccc0a6fb034..4ea0b1e9a034 100644
+--- a/nixos/lib/testing/run.nix
++++ b/nixos/lib/testing/run.nix
+@@ -42,7 +42,7 @@ in
+     };
+   };
  
-       mkList ? k: v: lib.concatMap (mkOption k) v,
+-  config = rec {
++  config = {
+     rawTestDerivation = hostPkgs.stdenv.mkDerivation {
+       name = "vm-test-run-${config.name}";
  
--      # any preprocessing of an attribute value of type "override"
--      # before we attempt to convert it to a command line option;
--      # by default we extract its "content" attribute.
--      #
--      # See also the mention of this attribute in the comments for `mkOption`.
--      unwrapOverride ? v: v.content,
+@@ -64,8 +64,11 @@ in
+ 
+       meta = config.meta;
+     };
 -
--      # NOTE: If you modify this attribute to support attrsets that might
--      # have a "_type" attribute named "override", then consider whether
--      # to also specify a non-default value for `unwrapOverride`.
-       mkOption ?
-         k: v:
-         if v == null then
-@@ -145,19 +135,13 @@ rec {
-     options:
-     let
-       render =
--        k: raw:
--        let
--          v = if lib.isType "override" raw then
--              unwrapOverride raw
--            else
--              raw;
--        in
--          if builtins.isBool v then
--            mkBool k v
--          else if builtins.isList v then
--            mkList k v
--          else
--            mkOption k v;
-+        k: v:
-+        if builtins.isBool v then
-+          mkBool k v
-+        else if builtins.isList v then
-+          mkList k v
-+        else
-+          mkOption k v;
+-    test = rawTestDerivation;
++    test = lib.lazyDerivation {
++      # lazyDerivation improves performance when only passthru items and/or meta are used.
++      derivation = config.rawTestDerivation;
++      inherit (config) passthru meta;
++    };
  
-     in
-     builtins.concatLists (lib.mapAttrsToList render options);
+     # useful for inspection (debugging / exploration)
+     passthru.config = config;
