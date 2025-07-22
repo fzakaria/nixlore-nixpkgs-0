@@ -1,27 +1,27 @@
-From: "icewind1991" <icewind1991@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/szurubooru: load secrets with systemd credentials + config permissions
-Date: Tue, 22 Jul 2025 19:38:47 +0000
-Message-ID: <427525.rc2223673171@nixpkgs.nixlore.dev>
-In-Reply-To: <427525.rc2223451742@nixpkgs.nixlore.dev>
-References: <427525@nixpkgs.nixlore.dev> <427525.rc2223451742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdash: init at 0-unstable-2023-06-24
+Date: Tue, 22 Jul 2025 19:39:09 +0000
+Message-ID: <427542.rc2223673933@nixpkgs.nixlore.dev>
+In-Reply-To: <427542.patch.9c72a507de8e@nixpkgs.nixlore.dev>
+References: <427542@nixpkgs.nixlore.dev> <427542.patch.9c72a507de8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427525#discussion_r2223673171
-X-GitHub-Login: icewind1991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427542#discussion_r2223673933
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/szurubooru.nix b/nixos/modules/services/web-apps/szurubooru.nix
-> @@ -299,19 +299,30 @@ in
+> diff --git a/pkgs/by-name/gd/gdash/package.nix b/pkgs/by-name/gd/gdash/package.nix
+> @@ -0,0 +1,47 @@
 > [...]
->          '';
-> 
->          serviceConfig = {
-> +          LoadCredential =
-> +            [
-> +              "secret:${cfg.server.settings.secretFile}"
-> +              "database:${cfg.database.passwordFile}"
-> +              "secret:${cfg.server.settings.secretFile}"
+> +    SDL2_image
+> +  ];
+> +
+> +  env.NIX_CFLAGS_COMPILE = " -I${SDL2_image}/include/SDL2";
+> +
+> +  doCheck = true;
+> +
+> +  checkPhase = "make check";
 
-Fixed
+Can we use checkTarget instead?
