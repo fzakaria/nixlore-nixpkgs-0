@@ -1,15 +1,17 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] formats.kdl: init (usage ergonomics)
-Date: Tue, 22 Jul 2025 22:14:15 +0000
-Message-ID: <426828.c3104981387@nixpkgs.nixlore.dev>
-In-Reply-To: <426828@nixpkgs.nixlore.dev>
-References: <426828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marp-cli: 4.2.0 -> 4.2.1
+Date: Tue, 22 Jul 2025 22:21:27 +0000
+Message-ID: <426740.c3104994719@nixpkgs.nixlore.dev>
+In-Reply-To: <426740@nixpkgs.nixlore.dev>
+References: <426740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-3104981387
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426740#issuecomment-3104994719
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems at least i and @nezia1 are in agreement that this probably needs a different namespace. But uh. Which namespace? I genuinely don't know.
+@Videl thanks for the help.
+
+If you or anyone would like to take over as maintainer they can replace me. 🙂
