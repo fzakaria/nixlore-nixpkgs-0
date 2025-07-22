@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 6.5.3.2773 -> 6.5.7.3298
-Date: Tue, 22 Jul 2025 17:54:11 +0000
-Message-ID: <427520.merged.1753206851@nixpkgs.nixlore.dev>
-In-Reply-To: <427520@nixpkgs.nixlore.dev>
-References: <427520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems: Add warning when Rust JSON format is used
+Date: Tue, 22 Jul 2025 17:55:11 +0000
+Message-ID: <427521.c3104105939@nixpkgs.nixlore.dev>
+In-Reply-To: <427521@nixpkgs.nixlore.dev>
+References: <427521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427520
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427521#issuecomment-3104105939
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64760df1313533086bd015eccd8140e86580869f.
+The issue is that nixpkgs doesn't use it much. This is for external API consumers. Unfortunately nixpkgs, the repo, while monorepo-like, is not the only user of Nixpkgs the API.
