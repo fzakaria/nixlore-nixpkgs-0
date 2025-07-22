@@ -1,43 +1,49 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: add valgrind support (disabled by default)
-Date: Tue, 22 Jul 2025 16:45:55 +0000
-Message-ID: <427506.patch.1e259ef462d9@nixpkgs.nixlore.dev>
-In-Reply-To: <427506@nixpkgs.nixlore.dev>
-References: <427506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordo: move to by-name
+Date: Tue, 22 Jul 2025 16:49:32 +0000
+Message-ID: <427505.c3103841568@nixpkgs.nixlore.dev>
+In-Reply-To: <427505@nixpkgs.nixlore.dev>
+References: <427505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427506/commits/1e259ef462d91bcbba5b5d448e3290b413fe9eaf
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427505#issuecomment-3103841568
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Keeping it disabled by default because it's a debug feature, but it's
-a useful thing to provide as an option.
----
- pkgs/applications/virtualization/qemu/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index e37809a8e6f5..dda07cb984dc 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -94,6 +94,8 @@
-   canokey-qemu,
-   capstoneSupport ? !minimal,
-   capstone,
-+  valgrindSupport ? false,
-+  valgrind-light,
-   pluginsSupport ? !stdenv.hostPlatform.isStatic,
-   enableDocs ? !minimal || toolsOnly,
-   enableTools ? !minimal || toolsOnly,
-@@ -248,7 +250,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals smbdSupport [ samba ]
-   ++ lib.optionals uringSupport [ liburing ]
-   ++ lib.optionals canokeySupport [ canokey-qemu ]
--  ++ lib.optionals capstoneSupport [ capstone ];
-+  ++ lib.optionals capstoneSupport [ capstone ]
-+  ++ lib.optionals valgrindSupport [ valgrind-light ];
- 
-   dontUseMesonConfigure = true; # meson's configurePhase isn't compatible with qemu build
-   dontAddStaticConfigureFlags = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 427505`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16450366574
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- discordo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- discordo
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- discordo
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- discordo
