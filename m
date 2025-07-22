@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cortex-tools: init at 0.11.3
-Date: Tue, 22 Jul 2025 15:02:06 +0000
-Message-ID: <427168.rc2222839920@nixpkgs.nixlore.dev>
-In-Reply-To: <427168.rc2222829954@nixpkgs.nixlore.dev>
-References: <427168@nixpkgs.nixlore.dev> <427168.rc2222829954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.21.0 -> 2.21.1
+Date: Tue, 22 Jul 2025 15:02:56 +0000
+Message-ID: <427447.c3103227070@nixpkgs.nixlore.dev>
+In-Reply-To: <427447@nixpkgs.nixlore.dev>
+References: <427447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427168#discussion_r2222839920
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427447#issuecomment-3103227070
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cortex-tools/package.nix b/pkgs/by-name/co/cortex-tools/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +    installShellCompletion --cmd cortextool \
-> +      --bash <($out/bin/cortextool --completion-script-bash) \
-> +      --zsh <($out/bin/cortextool --completion-script-zsh)
-> +  '';
-
-If this isn't true in practice them please ignore.
+Tests failing because of #426704 & co.
