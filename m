@@ -1,51 +1,58 @@
-From: "bas" <github.plated100@passmail.net>
+From: "Volker Diels-Grabsch" <v@njh.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/qbittorrent: add maintainer undefined-landmark
+Subject: [PATCH 1/4] ocamlPackages.melange-json-native: init at 2.0.0
 Date: Tue, 22 Jul 2025 15:46:51 +0000
-Message-ID: <427481.patch.380cd5924bbd@nixpkgs.nixlore.dev>
-In-Reply-To: <427481@nixpkgs.nixlore.dev>
-References: <427481@nixpkgs.nixlore.dev>
+Message-ID: <427482.patch.e8c990c4ca62@nixpkgs.nixlore.dev>
+In-Reply-To: <427482@nixpkgs.nixlore.dev>
+References: <427482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427481/commits/380cd5924bbdbd310bcf5ce26ba35cd83e766ab6
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427482/commits/e8c990c4ca624d80cfee19a51afe8f1cd525b9ac
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in PR #287923. The author agreed to add me as a maintainer
-to the module after merging.
 ---
- nixos/modules/services/torrent/qbittorrent.nix | 5 ++++-
- nixos/tests/qbittorrent.nix                    | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ .../ocaml-modules/melange-json/native.nix     | 20 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  1 +
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/melange-json/native.nix
 
-diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
-index f62750a02361..44c710c6da6b 100644
---- a/nixos/modules/services/torrent/qbittorrent.nix
-+++ b/nixos/modules/services/torrent/qbittorrent.nix
-@@ -234,5 +234,8 @@ in
-       ++ optionals (cfg.torrentingPort != null) [ cfg.torrentingPort ]
-     );
-   };
--  meta.maintainers = with maintainers; [ fsnkty ];
-+  meta.maintainers = with maintainers; [
-+    fsnkty
-+    undefined-landmark
+diff --git a/pkgs/development/ocaml-modules/melange-json/native.nix b/pkgs/development/ocaml-modules/melange-json/native.nix
+new file mode 100644
+index 000000000000..630f614e6edf
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/melange-json/native.nix
+@@ -0,0 +1,20 @@
++{
++  buildDunePackage,
++  melange-json,
++  ppxlib,
++  yojson,
++}:
++
++buildDunePackage {
++  pname = "melange-json-native";
++  inherit (melange-json) version src;
++  minimalOCamlVersion = "4.12";
++  propagatedBuildInputs = [
++    ppxlib
++    yojson
 +  ];
- }
-diff --git a/nixos/tests/qbittorrent.nix b/nixos/tests/qbittorrent.nix
-index e7bafbef0631..8b322af746da 100644
---- a/nixos/tests/qbittorrent.nix
-+++ b/nixos/tests/qbittorrent.nix
-@@ -3,7 +3,10 @@
-   name = "qbittorrent";
++  doCheck = false; # Fails due to missing "melange-jest", which in turn fails in command "npx jest"
++  meta = melange-json.meta // {
++    description = "Compositional JSON encode/decode PPX for OCaml";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 8c2a3770961d..3e62e9848142 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1144,6 +1144,7 @@ let
+         melange = callPackage ../development/tools/ocaml/melange { };
  
-   meta = with pkgs.lib.maintainers; {
--    maintainers = [ fsnkty ];
-+    maintainers = [
-+      fsnkty
-+      undefined-landmark
-+    ];
-   };
+         melange-json = callPackage ../development/ocaml-modules/melange-json { };
++        melange-json-native = callPackage ../development/ocaml-modules/melange-json/native.nix { };
  
-   nodes = {
+         memprof-limits = callPackage ../development/ocaml-modules/memprof-limits { };
+ 
