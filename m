@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] buildGoModule: add buildTestBinaries option
-Date: Tue, 22 Jul 2025 05:46:38 +0000
-Message-ID: <427334.patch.21c8967f1c05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] buildGoModule: add test for buildTestBinaries
+Date: Tue, 22 Jul 2025 05:46:39 +0000
+Message-ID: <427334.patch.1d2563835a20@nixpkgs.nixlore.dev>
 In-Reply-To: <427334@nixpkgs.nixlore.dev>
 References: <427334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427334/commits/21c8967f1c05993637ab5b1456a7ad614432e4d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427334/commits/1d2563835a20392a2b867de6cfe8c1a176c6dc53
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,53 +14,104 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/build-support/go/module.nix | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ pkgs/build-support/go/tests.nix               |  9 +++++
+ .../go/tests/build-test-binaries/go.mod       |  3 ++
+ .../go/tests/build-test-binaries/main_test.go |  7 ++++
+ .../go/tests/build-test-binaries/package.nix  | 34 +++++++++++++++++++
+ pkgs/test/default.nix                         |  2 ++
+ 5 files changed, 55 insertions(+)
+ create mode 100644 pkgs/build-support/go/tests.nix
+ create mode 100644 pkgs/build-support/go/tests/build-test-binaries/go.mod
+ create mode 100644 pkgs/build-support/go/tests/build-test-binaries/main_test.go
+ create mode 100644 pkgs/build-support/go/tests/build-test-binaries/package.nix
 
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index 9b692b4f6dec..a00e70ed3298 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -64,6 +64,12 @@ lib.extendMkDerivation {
-       # Go build flags.
-       GOFLAGS ? [ ],
- 
-+      # Instead of building binary targets with 'go install', build test binaries with 'go test'.
-+      # The binaries found in $out/bin can be executed as go tests outside of the sandbox.
-+      # This is mostly useful outside of nixpkgs, for example to build integration/e2e tests
-+      # that won't run within the sandbox.
-+      buildTestBinaries ? false,
+diff --git a/pkgs/build-support/go/tests.nix b/pkgs/build-support/go/tests.nix
+new file mode 100644
+index 000000000000..8966fe927aea
+--- /dev/null
++++ b/pkgs/build-support/go/tests.nix
+@@ -0,0 +1,9 @@
++{
++  lib,
++  callPackage,
++}:
 +
-       ...
-     }@args:
-     {
-@@ -338,8 +344,18 @@ lib.extendMkDerivation {
-                   export NIX_BUILD_CORES=1
-               fi
-               for pkg in $(getGoDirs ""); do
--                echo "Building subPackage $pkg"
--                buildGoDir install "$pkg"
-+                ${
-+                  if buildTestBinaries then
-+                    ''
-+                      echo "Building test binary for $pkg"
-+                      buildGoDir "test -c -o $GOPATH/bin/" "$pkg"
-+                    ''
-+                  else
-+                    ''
-+                      echo "Building subPackage $pkg"
-+                      buildGoDir install "$pkg"
-+                    ''
-+                }
-               done
-             ''
-           + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-@@ -359,7 +375,7 @@ lib.extendMkDerivation {
-           ''
-         );
++lib.packagesFromDirectoryRecursive {
++  inherit callPackage;
++  directory = ./tests;
++}
+diff --git a/pkgs/build-support/go/tests/build-test-binaries/go.mod b/pkgs/build-support/go/tests/build-test-binaries/go.mod
+new file mode 100644
+index 000000000000..26cef8bdf8fc
+--- /dev/null
++++ b/pkgs/build-support/go/tests/build-test-binaries/go.mod
+@@ -0,0 +1,3 @@
++module build-test-binaries
++
++go 1.24
+diff --git a/pkgs/build-support/go/tests/build-test-binaries/main_test.go b/pkgs/build-support/go/tests/build-test-binaries/main_test.go
+new file mode 100644
+index 000000000000..29378df53b02
+--- /dev/null
++++ b/pkgs/build-support/go/tests/build-test-binaries/main_test.go
+@@ -0,0 +1,7 @@
++package main
++
++import "testing"
++
++func TestHelloFromTest(t *testing.T) {
++	t.Log("Hello from test")
++}
+diff --git a/pkgs/build-support/go/tests/build-test-binaries/package.nix b/pkgs/build-support/go/tests/build-test-binaries/package.nix
+new file mode 100644
+index 000000000000..761d793233bd
+--- /dev/null
++++ b/pkgs/build-support/go/tests/build-test-binaries/package.nix
+@@ -0,0 +1,34 @@
++{
++  buildGoModule,
++  runCommandCC,
++}:
++
++let
++  testPackage = buildGoModule {
++    name = "build-test-binaries";
++    src = ./.;
++    vendorHash = null;
++    buildTestBinaries = true;
++  };
++in
++
++runCommandCC "build-test-binaries-check"
++  {
++    nativeBuildInputs = [ testPackage ];
++    passthru = { inherit testPackage; };
++  }
++  ''
++    fail() {
++      echo "Test failed: $1" >&2
++      exit 1
++    }
++
++    command -v build-test-binaries.test ||
++      fail "build-test-binaries.test not found in PATH"
++
++    build-test-binaries.test -test.v | tee $out ||
++      fail "build-test-binaries.test failed"
++
++    grep -q "Hello from test" $out ||
++      fail "Output does not contain expected string"
++  ''
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index fe6f9eb43852..7636498fff79 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -148,6 +148,8 @@ with pkgs;
  
--      doCheck = args.doCheck or true;
-+      doCheck = args.doCheck or (!buildTestBinaries);
-       checkPhase =
-         args.checkPhase or ''
-           runHook preCheck
+   php = recurseIntoAttrs (callPackages ./php { });
+ 
++  go = recurseIntoAttrs (callPackage ../build-support/go/tests.nix { });
++
+   pkg-config = recurseIntoAttrs (callPackage ../top-level/pkg-config/tests.nix { }) // {
+     __recurseIntoDerivationForReleaseJobs = true;
+   };
