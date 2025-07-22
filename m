@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lf: 35 -> 36
-Date: Tue, 22 Jul 2025 17:18:54 +0000
-Message-ID: <427432.r3044062104@nixpkgs.nixlore.dev>
-In-Reply-To: <427432@nixpkgs.nixlore.dev>
-References: <427432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hayabusa-sec: init at 3.3.0-unstable-2025-07-17
+Date: Tue, 22 Jul 2025 17:20:57 +0000
+Message-ID: <427422.r3044067868@nixpkgs.nixlore.dev>
+In-Reply-To: <427422@nixpkgs.nixlore.dev>
+References: <427422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427432#pullrequestreview-3044062104
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427422#pullrequestreview-3044067868
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Fine by me!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: 2hexed <2hexed@users.noreply.github.com>
