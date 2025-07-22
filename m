@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.12.3 -> 0.12.4
-Date: Mon, 21 Jul 2025 23:33:04 +0000
-Message-ID: <426341.c3099920809@nixpkgs.nixlore.dev>
-In-Reply-To: <426341@nixpkgs.nixlore.dev>
-References: <426341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitify: 6.4.1 -> 6.5.0
+Date: Tue, 22 Jul 2025 00:32:41 +0000
+Message-ID: <426359.c3100125506@nixpkgs.nixlore.dev>
+In-Reply-To: <426359@nixpkgs.nixlore.dev>
+References: <426359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426341#issuecomment-3099920809
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426359#issuecomment-3100125506
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmarking for backport because the bump (from 0.11.13 on stable) contains breaking changes.
+@NixOS/nixpkgs-merge-bot merge
