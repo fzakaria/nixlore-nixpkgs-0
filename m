@@ -1,19 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ci/pinned: update
-Date: Tue, 22 Jul 2025 19:14:01 +0000
-Message-ID: <427437.r3044458231@nixpkgs.nixlore.dev>
-In-Reply-To: <427437@nixpkgs.nixlore.dev>
-References: <427437@nixpkgs.nixlore.dev>
+Subject: Re: ly: no stdout/stderr when using ly's shell login
+Date: Tue, 22 Jul 2025 19:14:37 +0000
+Message-ID: <427414.c3104497356@nixpkgs.nixlore.dev>
+In-Reply-To: <427414@nixpkgs.nixlore.dev>
+References: <427414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427437#pullrequestreview-3044458231
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427414#issuecomment-3104497356
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-We (the Nix Formatting Team) have reviewed the nixfmt related changes, which LGTU.
-
-Reviewed-by: jfly <jfly@users.noreply.github.com>
+Thank you for investigating and reporting. I created a fix/workaround in https://github.com/NixOS/nixpkgs/pull/427541
