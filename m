@@ -1,41 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move to by-name part 1
-Date: Tue, 22 Jul 2025 18:33:08 +0000
-Message-ID: <427524.c3104272375@nixpkgs.nixlore.dev>
-In-Reply-To: <427524@nixpkgs.nixlore.dev>
-References: <427524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-25.05] zoom-us: 6.4.6.* -> 6.5.7.*
+Date: Tue, 22 Jul 2025 18:35:58 +0000
+Message-ID: <427532.c3104279381@nixpkgs.nixlore.dev>
+In-Reply-To: <427532@nixpkgs.nixlore.dev>
+References: <427532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427524#issuecomment-3104272375
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427532#issuecomment-3104279381
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 427524`
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16452536646
-
+Command: `nixpkgs-review pr 427532`
+Commit: `dd3293a6db25663ce3e7bd908db534fa4e76058c`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
 
+  :white_check_mark: 1 package built:
 
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- zoom-us
