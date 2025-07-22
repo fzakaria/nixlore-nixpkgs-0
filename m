@@ -1,58 +1,114 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] tuigreet: clean up and modernize
+Subject: [PATCH 1/1] ly: fix shell session outputs being piped to syslog
 Date: Tue, 22 Jul 2025 19:14:11 +0000
-Message-ID: <427540.patch.525b40ebed4d@nixpkgs.nixlore.dev>
-In-Reply-To: <427540@nixpkgs.nixlore.dev>
-References: <427540@nixpkgs.nixlore.dev>
+Message-ID: <427541.patch.b3f5cd0ba8e7@nixpkgs.nixlore.dev>
+In-Reply-To: <427541@nixpkgs.nixlore.dev>
+References: <427541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427540/commits/525b40ebed4d4bcd70decab1e332190ab51b4168
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427541/commits/b3f5cd0ba8e73ee5fa732b71218b3db6e2cf0321
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- removed `with lib;`
-- replaced `rec` with `finalAttrs`
-- removed redundant `useFetchCargoVendor`
-- updated fetcher attrs
+fixes https://github.com/NixOS/nixpkgs/issues/427414
 ---
- pkgs/by-name/tu/tuigreet/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../modules/services/display-managers/ly.nix  | 37 ++++++++++++++++++-
+ nixos/tests/ly.nix                            | 22 ++++++++++-
+ 2 files changed, 57 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tu/tuigreet/package.nix b/pkgs/by-name/tu/tuigreet/package.nix
-index 19ca3c8b592d..ef5f2320decb 100644
---- a/pkgs/by-name/tu/tuigreet/package.nix
-+++ b/pkgs/by-name/tu/tuigreet/package.nix
-@@ -6,15 +6,15 @@
-   installShellFiles,
-   scdoc,
- }:
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tuigreet";
-   version = "0.9.1";
+diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
+index 3dded8ed0624..dbfa208d48d3 100644
+--- a/nixos/modules/services/display-managers/ly.nix
++++ b/nixos/modules/services/display-managers/ly.nix
+@@ -33,6 +33,41 @@ let
+     exec systemd-cat -t xserver-wrapper ${xdmcfg.xserverBin} ${toString xdmcfg.xserverArgs} "$@"
+   '';
  
-   src = fetchFromGitHub {
-     owner = "apognu";
-     repo = "tuigreet";
--    rev = "refs/tags/${version}";
--    sha256 = "sha256-e0YtpakEaaWdgu+bMr2VFoUc6+SUMFk4hYtSyk5aApY=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-e0YtpakEaaWdgu+bMr2VFoUc6+SUMFk4hYtSyk5aApY=";
++  # handle shell sessions, otherwise call the default xsession-wrapper
++  sessionWrapper = pkgs.writeScript "xsession-wrapper" ''
++    #! ${pkgs.bash}/bin/bash
++    if [ "$XDG_SESSION_TYPE" = "tty" ]; then
++
++      . /etc/profile
++      if test -f ~/.profile; then
++          source ~/.profile
++      fi
++
++      cd "$HOME"
++
++      # Import environment variables into the systemd user environment.
++      # see config.services.xserver.displayManager.importedVariables
++      /run/current-system/systemd/bin/systemctl --user import-environment ${
++        toString [
++          "DBUS_SESSION_BUS_ADDRESS"
++          "XDG_SESSION_ID"
++        ]
++      }
++
++      if test "$1"; then
++        # Run the supplied session command. Remove any double quotes with eval.
++        eval exec "$@"
++      else
++        # TODO: Do we need this? Should not the session always exist?
++        echo "error: unknown session $1" 1>&2
++        exit 1
++      fi
++    else
++      # not a TTY session, but X11 or Wayland
++      source ${dmcfg.sessionData.wrapper};
++    fi
++  '';
++
+   defaultConfig = {
+     shutdown_cmd = "/run/current-system/systemd/bin/systemctl poweroff";
+     restart_cmd = "/run/current-system/systemd/bin/systemctl reboot";
+@@ -44,7 +79,7 @@ let
+     xsessions = "${dmcfg.sessionData.desktops}/share/xsessions";
+     xauth_cmd = lib.optionalString xcfg.enable "${pkgs.xorg.xauth}/bin/xauth";
+     x_cmd = lib.optionalString xcfg.enable xserverWrapper;
+-    setup_cmd = dmcfg.sessionData.wrapper;
++    setup_cmd = sessionWrapper;
    };
  
-   cargoHash = "sha256-w6ZOqpwogKoN4oqqI1gFqY8xAnfvhEBVaL8/6JXpKXs=";
-@@ -32,10 +32,10 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Graphical console greeter for greetd";
-     homepage = "https://github.com/apognu/tuigreet";
--    changelog = "https://github.com/apognu/tuigreet/releases/tag/${version}";
-+    changelog = "https://github.com/apognu/tuigreet/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ ];
-     platforms = lib.platforms.linux;
-     mainProgram = "tuigreet";
-   };
--}
-+})
+   finalConfig = defaultConfig // cfg.settings;
+diff --git a/nixos/tests/ly.nix b/nixos/tests/ly.nix
+index 1b57ebfabacd..94a10f69bc95 100644
+--- a/nixos/tests/ly.nix
++++ b/nixos/tests/ly.nix
+@@ -30,7 +30,12 @@ in
+       services.displayManager.defaultSession = "sway";
+       programs.sway.enable = true;
+     };
+-
++  nodes.machineShell =
++    { ... }:
++    lib.attrsets.recursiveUpdate machineBase {
++      services.displayManager.ly.x11Support = false;
++      services.displayManager.defaultSession = "shell";
++    };
+   testScript =
+     { nodes, ... }:
+     let
+@@ -64,5 +69,20 @@ in
+       machineNoX11.wait_for_file("/run/user/${toString user.uid}/sway-ipc.*.sock")
+       machineNoX11.sleep(5)
+       machineNoX11.screenshot("sway")
++
++      machineShell.wait_until_tty_matches("1", "password:")
++      machineShell.send_key("ctrl-alt-f1")
++      machineShell.sleep(1)
++      machineShell.screenshot("ly-shell")
++      machineShell.send_chars("alice")
++      machineShell.send_key("tab")
++      machineShell.send_chars("${user.password}")
++      machineShell.send_key("ret")
++      machineShell.wait_until_tty_matches("1","alice@machineShell")
++      machineShell.send_chars("echo The shell is alive.")
++      machineShell.send_key("ret")
++      machineShell.wait_until_tty_matches("1","alive")
++      machineShell.sleep(1)
++      machineShell.screenshot("shell")
+     '';
+ }
