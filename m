@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nightfox-gtk-theme: 0-unstable-2025-04-24 -> 0-unstable-2025-07-21
-Date: Tue, 22 Jul 2025 07:17:52 +0000
-Message-ID: <427374.patch.d8313d0304f8@nixpkgs.nixlore.dev>
-In-Reply-To: <427374@nixpkgs.nixlore.dev>
-References: <427374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] tests.nixpkgs-check-by-name: remove throw; no need for this
+Date: Tue, 22 Jul 2025 07:20:29 +0000
+Message-ID: <427373.merged.1753168829@nixpkgs.nixlore.dev>
+In-Reply-To: <427373@nixpkgs.nixlore.dev>
+References: <427373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427374/commits/d8313d0304f8f4f2e2cabadff57659e404fb1437
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427373
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nightfox-gtk-theme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nightfox-gtk-theme/package.nix b/pkgs/by-name/ni/nightfox-gtk-theme/package.nix
-index a5b76c8b1ec9..219c50bb0390 100644
---- a/pkgs/by-name/ni/nightfox-gtk-theme/package.nix
-+++ b/pkgs/by-name/ni/nightfox-gtk-theme/package.nix
-@@ -70,13 +70,13 @@ lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants lib
-   stdenvNoCC.mkDerivation
-   {
-     inherit pname;
--    version = "0-unstable-2025-04-24";
-+    version = "0-unstable-2025-07-21";
- 
-     src = fetchFromGitHub {
-       owner = "Fausto-Korpsvart";
-       repo = "Nightfox-GTK-Theme";
--      rev = "a301759d3650847d14a4c8f4d639f97015eb5b0d";
--      hash = "sha256-dPplS1NKtby/+9L0FtNEKIjLuhlR9KqS+TxwW12sPwc=";
-+      rev = "d6327b176d19f6f00a9fbe0175fb95953c12b7de";
-+      hash = "sha256-46ur/Mvc8r1yr/ViZ+pEbK2OdVSqJCSBh7e9AfrRIRY=";
-     };
- 
-     propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+Merged into release-25.05 as ec031223f1f94bbbaca8f7d975cb5a7441f90505.
