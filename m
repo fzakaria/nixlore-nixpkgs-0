@@ -1,55 +1,158 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gp-saml: migrate to by-name
-Date: Tue, 22 Jul 2025 16:15:17 +0000
-Message-ID: <427492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gp-saml-gui: migrate to by-name
+Date: Tue, 22 Jul 2025 16:15:18 +0000
+Message-ID: <427492.patch.8e41855fcdea@nixpkgs.nixlore.dev>
+In-Reply-To: <427492@nixpkgs.nixlore.dev>
+References: <427492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427492/commits/8e41855fcdea5a4c9e6915fc39cc4c93126b7b74
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate gp-saml to by-name
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+gp-saml-gui: refactor buildPythonPackage and meta
 ---
+ pkgs/by-name/gp/gp-saml-gui/package.nix       | 56 +++++++++++++++++++
+ pkgs/tools/networking/gp-saml-gui/default.nix | 54 ------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 56 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/by-name/gp/gp-saml-gui/package.nix
+ delete mode 100644 pkgs/tools/networking/gp-saml-gui/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427492
-base-commit: 37c8670ed90543737cc93035b8efd9c819da635f
+diff --git a/pkgs/by-name/gp/gp-saml-gui/package.nix b/pkgs/by-name/gp/gp-saml-gui/package.nix
+new file mode 100644
+index 000000000000..a33f5e505b14
+--- /dev/null
++++ b/pkgs/by-name/gp/gp-saml-gui/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  python3Packages,
++  webkitgtk_4_1,
++  wrapGAppsHook3,
++  glib-networking,
++  gobject-introspection,
++  openconnect,
++}:
++python3Packages.buildPythonPackage rec {
++  pname = "gp-saml-gui";
++  version = "0.1+20240731-${lib.strings.substring 0 7 src.rev}";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "dlenski";
++    repo = "gp-saml-gui";
++    rev = "c46af04b3a6325b0ecc982840d7cfbd1629b6d43";
++    hash = "sha256-4MFHad1cuCWawy2hrqdXOgud0pXpYiV9J3Jwqyg4Udk=";
++  };
++
++  buildInputs = lib.optional stdenv.hostPlatform.isLinux glib-networking;
++
++  nativeBuildInputs = [
++    wrapGAppsHook3
++    gobject-introspection
++    glib-networking
++  ];
++
++  dependencies =
++    with python3Packages;
++    [
++      requests
++      pygobject3
++    ]
++    ++ [
++      openconnect
++    ]
++    ++ lib.optional stdenv.hostPlatform.isLinux webkitgtk_4_1;
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --set WEBKIT_DISABLE_COMPOSITING_MODE "1"
++    )
++  '';
++
++  meta = {
++    description = "Interactively authenticate to GlobalProtect VPNs that require SAML";
++    mainProgram = "gp-saml-gui";
++    homepage = "https://github.com/dlenski/gp-saml-gui";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ pallix ];
++  };
++}
+diff --git a/pkgs/tools/networking/gp-saml-gui/default.nix b/pkgs/tools/networking/gp-saml-gui/default.nix
+deleted file mode 100644
+index f297f189851f..000000000000
+--- a/pkgs/tools/networking/gp-saml-gui/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  buildPythonPackage,
+-  webkitgtk_4_1,
+-  wrapGAppsHook3,
+-  glib-networking,
+-  gobject-introspection,
+-  openconnect,
+-  pygobject3,
+-  requests,
+-}:
+-buildPythonPackage rec {
+-  pname = "gp-saml-gui";
+-  version = "0.1+20240731-${lib.strings.substring 0 7 src.rev}";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "dlenski";
+-    repo = "gp-saml-gui";
+-    rev = "c46af04b3a6325b0ecc982840d7cfbd1629b6d43";
+-    sha256 = "sha256-4MFHad1cuCWawy2hrqdXOgud0pXpYiV9J3Jwqyg4Udk=";
+-  };
+-
+-  buildInputs = lib.optional stdenv.hostPlatform.isLinux glib-networking;
+-
+-  nativeBuildInputs = [
+-    wrapGAppsHook3
+-    gobject-introspection
+-    glib-networking
+-  ];
+-
+-  propagatedBuildInputs = [
+-    requests
+-    pygobject3
+-    openconnect
+-  ]
+-  ++ lib.optional stdenv.hostPlatform.isLinux webkitgtk_4_1;
+-
+-  preFixup = ''
+-    gappsWrapperArgs+=(
+-      --set WEBKIT_DISABLE_COMPOSITING_MODE "1"
+-    )
+-  '';
+-
+-  meta = with lib; {
+-    description = "Interactively authenticate to GlobalProtect VPNs that require SAML";
+-    mainProgram = "gp-saml-gui";
+-    homepage = "https://github.com/dlenski/gp-saml-gui";
+-    license = licenses.gpl3Only;
+-    maintainers = [ maintainers.pallix ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 15b7b79653f4..3256fd5c8850 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1085,8 +1085,6 @@ with pkgs;
+     }
+   );
+ 
+-  gp-saml-gui = python3Packages.callPackage ../tools/networking/gp-saml-gui { };
+-
+   inherit (callPackages ../tools/networking/ivpn/default.nix { })
+     ivpn
+     ivpn-service
