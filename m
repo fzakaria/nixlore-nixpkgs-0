@@ -1,27 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdash: init at 0-unstable-2023-06-24
-Date: Tue, 22 Jul 2025 19:39:09 +0000
-Message-ID: <427542.rc2223673933@nixpkgs.nixlore.dev>
-In-Reply-To: <427542.patch.9c72a507de8e@nixpkgs.nixlore.dev>
-References: <427542@nixpkgs.nixlore.dev> <427542.patch.9c72a507de8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ly: fix shell session outputs being piped to syslog
+Date: Tue, 22 Jul 2025 19:40:24 +0000
+Message-ID: <427541.c3104604248@nixpkgs.nixlore.dev>
+In-Reply-To: <427541@nixpkgs.nixlore.dev>
+References: <427541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427542#discussion_r2223673933
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427541#issuecomment-3104604248
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gd/gdash/package.nix b/pkgs/by-name/gd/gdash/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    SDL2_image
-> +  ];
-> +
-> +  env.NIX_CFLAGS_COMPILE = " -I${SDL2_image}/include/SDL2";
-> +
-> +  doCheck = true;
-> +
-> +  checkPhase = "make check";
+## `nixpkgs-review` result
 
-Can we use checkTarget instead?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427541`
+Commit: `875650e9f011cc6625690a07cd30519c96bd5add`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
