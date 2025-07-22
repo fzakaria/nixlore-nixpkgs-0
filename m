@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.homematicip: 2.0.7 -> 2.2.0
-Date: Tue, 22 Jul 2025 07:53:41 +0000
-Message-ID: <427378.patch.5c2729bb8154@nixpkgs.nixlore.dev>
-In-Reply-To: <427378@nixpkgs.nixlore.dev>
-References: <427378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] microsoft-edge: 138.0.3351.83 -> 138.0.3351.95
+Date: Tue, 22 Jul 2025 07:54:25 +0000
+Message-ID: <427270.c3101508817@nixpkgs.nixlore.dev>
+In-Reply-To: <427270@nixpkgs.nixlore.dev>
+References: <427270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427378/commits/5c2729bb8154708b1d5a0c63d4f29f4fb3557e9a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427270#issuecomment-3101508817
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/homematicip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+no this is fine, the backport just needs to be merged by someone with a commit bit.
 
-diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
-index 44a5c1b0dc37..26d4dee83323 100644
---- a/pkgs/development/python-modules/homematicip/default.nix
-+++ b/pkgs/development/python-modules/homematicip/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "homematicip";
--  version = "2.0.7";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "hahn-th";
-     repo = "homematicip-rest-api";
-     tag = version;
--    hash = "sha256-j4/QKNzX8Zi8mgS4DOBVBAwLBsM4qBEXCSIkub04KBQ=";
-+    hash = "sha256-GmP3ZWn678ss3VtF26iI4t3CZegbajENg7gL19u3Mas=";
-   };
- 
-   build-system = [
+we can only use the merge bot to merge into master, and only if the PR was opened by the bot that autoupdates packages
