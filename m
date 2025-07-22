@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yew-fmt: 0.6.2 -> 0.6.3
-Date: Tue, 22 Jul 2025 20:32:21 +0000
-Message-ID: <427465.merged.1753216341@nixpkgs.nixlore.dev>
-In-Reply-To: <427465@nixpkgs.nixlore.dev>
-References: <427465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transformers: 4.53.2 -> 4.53.3
+Date: Tue, 22 Jul 2025 20:32:51 +0000
+Message-ID: <427459.r3044792303@nixpkgs.nixlore.dev>
+In-Reply-To: <427459@nixpkgs.nixlore.dev>
+References: <427459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427459#pullrequestreview-3044792303
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89242ca8554eb92c2916641c78ecae1f5c2e1094.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
