@@ -1,78 +1,69 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome2.gtksourceview: unpin autotools
-Date: Tue, 22 Jul 2025 19:50:26 +0000
-Message-ID: <427547.patch.8bda549f22e9@nixpkgs.nixlore.dev>
-In-Reply-To: <427547@nixpkgs.nixlore.dev>
-References: <427547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: fix module maintainers
+Date: Tue, 22 Jul 2025 19:50:31 +0000
+Message-ID: <427548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427547/commits/8bda549f22e9d3072f13c84f0390c8a6153a9060
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427548
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-2/default.nix             |  4 +---
- .../gnome-2/desktop/gtksourceview/default.nix | 19 +++++++++++--------
- 2 files changed, 12 insertions(+), 11 deletions(-)
+`meta.maintainers` expects a list of maintainers,
+but `lib.teams.nextcloud` is an attribute set.
 
-diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
-index 14d8ac23b6b5..dd61bbed6828 100644
---- a/pkgs/desktops/gnome-2/default.nix
-+++ b/pkgs/desktops/gnome-2/default.nix
-@@ -33,9 +33,7 @@ lib.makeScope pkgs.newScope (
- 
-     #### DESKTOP
- 
--    gtksourceview = callPackage ./desktop/gtksourceview {
--      autoreconfHook = pkgs.autoreconfHook269;
--    };
-+    gtksourceview = callPackage ./desktop/gtksourceview { };
- 
-   }
- )
-diff --git a/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix b/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
-index 30a33349e5a2..77ced255f1da 100644
---- a/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
-+++ b/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
-@@ -4,6 +4,7 @@
-   fetchpatch,
-   fetchurl,
-   autoreconfHook,
-+  gtk-doc,
-   pkg-config,
-   atk,
-   cairo,
-@@ -48,10 +49,16 @@ stdenv.mkDerivation (finalAttrs: {
-   # Fix build with gcc 14
-   env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
- 
--  nativeBuildInputs = [
--    pkg-config
--    intltool
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ autoreconfHook ];
-+  nativeBuildInputs =
-+    [
-+      pkg-config
-+      intltool
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      autoreconfHook
-+      gtk-doc
-+    ];
-+
-   buildInputs =
-     [
-       atk
-@@ -68,10 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
-       gtk-mac-integration-gtk2
-     ];
- 
--  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    intltoolize --force
--  '';
--
-   doCheck = false; # requires X11 daemon
- 
-   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+Else, the `meta.maintainers` NixOS config doesn't evaluate, with:
+```
+error: A definition for option `meta.maintainers' is not of type `list of (maintainer)'. Definition values:
+- In `/nix/store/...-source/nixos/modules/services/web-apps/nextcloud.nix':
+    {
+      enableFeatureFreezePing = true;
+      members = [
+        {
+          email = "pascal.bach@nextrem.ch";
+    ...
+```
+Introduced in #393069, cc @Ma27.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427548
+base-commit: e906d9733a08d63cecc5131695d980d21e86c714
