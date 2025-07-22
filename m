@@ -1,33 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] home-assistant: python314 compat for update-component-packages
-Date: Tue, 22 Jul 2025 20:20:32 +0000
-Message-ID: <427555.patch.bc948277878a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.261 -> 0.13.262
+Date: Tue, 22 Jul 2025 20:20:33 +0000
+Message-ID: <427555.patch.251c954884ad@nixpkgs.nixlore.dev>
 In-Reply-To: <427555@nixpkgs.nixlore.dev>
 References: <427555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427555/commits/bc948277878a6257b8061e85f777dfc4a6b9f8f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427555/commits/251c954884ad55bb7905a30c5aee9f102c7a0a72
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgs/servers/home-assistant/update-component-packages.py:100: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
-  tarfile.open(fileobj=BytesIO(response.read())).extractall(tmp)
+https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/refs/tags/0.13.262/CHANGELOG.md
 ---
- pkgs/servers/home-assistant/update-component-packages.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/update-component-packages.py b/pkgs/servers/home-assistant/update-component-packages.py
-index c7ff548bd427..a30117184c9e 100755
---- a/pkgs/servers/home-assistant/update-component-packages.py
-+++ b/pkgs/servers/home-assistant/update-component-packages.py
-@@ -97,7 +97,7 @@ def parse_components(version: str = "master"):
-         with urlopen(
-             f"https://github.com/home-assistant/home-assistant/archive/{version}.tar.gz"
-         ) as response:
--            tarfile.open(fileobj=BytesIO(response.read())).extractall(tmp)
-+            tarfile.open(fileobj=BytesIO(response.read())).extractall(tmp, filter="data")
-         # Use part of a script from the Home Assistant codebase
-         core_path = os.path.join(tmp, f"core-{version}")
+diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+index 9323bd615afa..35d8fc0c4e09 100644
+--- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
++++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+@@ -18,7 +18,7 @@
  
+ buildPythonPackage rec {
+   pname = "pytest-homeassistant-custom-component";
+-  version = "0.13.261";
++  version = "0.13.262";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.13";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "MatthewFlamm";
+     repo = "pytest-homeassistant-custom-component";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-23qNOWz04uEPg2SHsdERVcFuYoVK16lznWYm8R1fJXc=";
++    hash = "sha256-dlGZD9JNEMGaDpH4RiX1LJtx2owdRJvJX+V2b5QzD7U=";
+   };
+ 
+   build-system = [ setuptools ];
