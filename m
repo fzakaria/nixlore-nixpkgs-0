@@ -1,43 +1,39 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-roborock: 2.24.0 -> 2.25.0
-Date: Tue, 22 Jul 2025 00:59:34 +0000
-Message-ID: <427285.patch.bfd94754d604@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.python-roborock: fix CLI by adding pyshark
+Date: Tue, 22 Jul 2025 00:59:35 +0000
+Message-ID: <427285.patch.e0a6565e0f9c@nixpkgs.nixlore.dev>
 In-Reply-To: <427285@nixpkgs.nixlore.dev>
 References: <427285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427285/commits/bfd94754d6044a5bac9c9fe161a2a1bab916bbd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427285/commits/e0a6565e0f9cb0b562c553e43be6707d2f6c4d60
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/humbertogontijo/python-roborock/compare/refs/tags/v2.24.0...refs/tags/v2.25.0
-
-Changelog: https://github.com/humbertogontijo/python-roborock/blob/v2.25.0/CHANGELOG.md
+https://github.com/Python-roborock/python-roborock/issues/223
 ---
- pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/python-roborock/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index c41483c039c2..b75bb4b3b614 100644
+index b75bb4b3b614..9ad2060e5dc2 100644
 --- a/pkgs/development/python-modules/python-roborock/default.nix
 +++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -24,7 +24,7 @@
+@@ -20,6 +20,7 @@
+   pytestCheckHook,
+   pythonOlder,
+   vacuum-map-parser-roborock,
++  pyshark,
+ }:
  
  buildPythonPackage rec {
-   pname = "python-roborock";
--  version = "2.24.0";
-+  version = "2.25.0";
-   pyproject = true;
+@@ -56,6 +57,7 @@ buildPythonPackage rec {
+     pycryptodome
+     pyrate-limiter
+     vacuum-map-parser-roborock
++    pyshark
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pycryptodomex ];
  
-   disabled = pythonOlder "3.11";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "humbertogontijo";
-     repo = "python-roborock";
-     tag = "v${version}";
--    hash = "sha256-TMnJMAK0MHswT1vPH1OnC35hrEOCHyH2YodNpM/VjC8=";
-+    hash = "sha256-RsNWhcScp81plqXg9NmRFJhF+aLA0ld0A5H6mHo60uE=";
-   };
- 
-   postPatch = ''
+   nativeCheckInputs = [
