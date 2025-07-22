@@ -1,49 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feather-tk: init at 0.3.0
-Date: Tue, 22 Jul 2025 11:00:07 +0000
-Message-ID: <427417.c3102234133@nixpkgs.nixlore.dev>
-In-Reply-To: <427417@nixpkgs.nixlore.dev>
-References: <427417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypr*,aquamarine,xdg-desktop-portal-hyprland: build using gcc15
+Date: Tue, 22 Jul 2025 11:02:49 +0000
+Message-ID: <427418.c3102242310@nixpkgs.nixlore.dev>
+In-Reply-To: <427418@nixpkgs.nixlore.dev>
+References: <427418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427417#issuecomment-3102234133
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427418#issuecomment-3102242310
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 427417`
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16442119124
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- feather-tk
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- feather-tk
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- feather-tk
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- feather-tk
+CI failures stem from `pkgs/top-level/all-packages.nix` where some of the hypr* packages have a stdenv override in their respective callPackage. Not sure if we should just override stdenv there for everything, unlike this approach. @JohnRTitor what do you think?
