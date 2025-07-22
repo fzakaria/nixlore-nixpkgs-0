@@ -1,17 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.omnom: test snapshot workflow
-Date: Tue, 22 Jul 2025 06:25:56 +0000
-Message-ID: <426121.r3041338117@nixpkgs.nixlore.dev>
-In-Reply-To: <426121@nixpkgs.nixlore.dev>
-References: <426121@nixpkgs.nixlore.dev>
+Subject: Re: linux: bluetooth headphones do not play audio
+Date: Tue, 22 Jul 2025 06:45:44 +0000
+Message-ID: <426467.c3101301175@nixpkgs.nixlore.dev>
+In-Reply-To: <426467@nixpkgs.nixlore.dev>
+References: <426467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426121#pullrequestreview-3041338117
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426467#issuecomment-3101301175
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Can someone please report this on LKML so it gets picked to stable?
