@@ -1,64 +1,76 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/55] python3Packages.spacy: 3.8.3 -> 3.8.5
-Date: Tue, 22 Jul 2025 00:26:54 +0000
-Message-ID: <427277.patch.95e9b3edae1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/55] python312Packages.spacy: cleanup
+Date: Tue, 22 Jul 2025 00:26:55 +0000
+Message-ID: <427277.patch.614f30de3ed3@nixpkgs.nixlore.dev>
 In-Reply-To: <427277@nixpkgs.nixlore.dev>
 References: <427277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/95e9b3edae1b609e1da685a98d8a75b1af7bc8f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/614f30de3ed314f3844621b04a09861ba49f1268
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spacy/default.nix |  6 ++----
- pkgs/top-level/python-packages.nix                | 13 +------------
- 2 files changed, 3 insertions(+), 16 deletions(-)
+ .../python-modules/spacy/default.nix          | 21 +++++++------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-index cbd02ae018a7..a773e1cb7a93 100644
+index a773e1cb7a93..dfcafdd57ddc 100644
 --- a/pkgs/development/python-modules/spacy/default.nix
 +++ b/pkgs/development/python-modules/spacy/default.nix
-@@ -38,14 +38,12 @@
- 
- buildPythonPackage rec {
-   pname = "spacy";
--  version = "3.8.3";
-+  version = "3.8.5";
+@@ -6,7 +6,7 @@
+   catalogue,
+   cymem,
+   cython_0,
+-  fetchPypi,
++  fetchFromGitHub,
+   git,
+   hypothesis,
+   jinja2,
+@@ -20,7 +20,6 @@
+   preshed,
+   pydantic,
+   pytestCheckHook,
+-  pythonOlder,
+   requests,
+   setuptools,
+   spacy-legacy,
+@@ -41,17 +40,13 @@ buildPythonPackage rec {
+   version = "3.8.5";
    pyproject = true;
  
--  disabled = pythonOlder "3.10";
--
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-galn3D1qWgqaslBVlIP+IJIwZYKpGS+Yvnpjvc4nl/c=";
-+    hash = "sha256-OLyLh3+yT0FJBf8XliADFgfNMf5vkA1noGcwFCcVZRw=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-OLyLh3+yT0FJBf8XliADFgfNMf5vkA1noGcwFCcVZRw=";
++  src = fetchFromGitHub {
++    owner = "explosion";
++    repo = "spaCy";
++    tag = "release-v${version}";
++    hash = "sha256-rgMstGSscUBACA5+veXD9H/lHuvWKs7hJ6hz6aKOB/0=";
    };
  
-   postPatch = ''
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 55efa594d601..9d7dafcf8b9b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16110,18 +16110,7 @@ self: super: with self; {
+-  postPatch = ''
+-    # unpin numpy, cannot use pythonRelaxDeps because it's in build-system
+-    substituteInPlace pyproject.toml setup.cfg \
+-      --replace-fail ",<2.1.0" ""
+-  '';
+-
+   build-system = [
+     cymem
+     cython_0
+@@ -132,11 +127,11 @@ buildPythonPackage rec {
+     tests.annotation = callPackage ./annotation-test { };
+   };
  
-   soxr = callPackage ../development/python-modules/soxr { libsoxr = pkgs.soxr; };
- 
--  spacy = callPackage ../development/python-modules/spacy {
--    # fix error: ‘_PyCFrame’ has no member named ‘use_tracing’
--    # see: https://aur.archlinux.org/packages/python-spacy
--    cython_0 = cython_0.overridePythonAttrs (old: rec {
--      version = "0.29.37";
--      src = pkgs.fetchPypi {
--        pname = "Cython";
--        inherit version;
--        hash = "sha256-+BPUpt2Ure5dT/JmGR0dlb9tQWSk+sxTVCLAIbJQTPs=";
--      };
--    });
--  };
-+  spacy = callPackage ../development/python-modules/spacy { };
- 
-   spacy-alignments = callPackage ../development/python-modules/spacy-alignments { };
- 
+-  meta = with lib; {
++  meta = {
+     description = "Industrial-strength Natural Language Processing (NLP)";
+     homepage = "https://github.com/explosion/spaCy";
+     changelog = "https://github.com/explosion/spaCy/releases/tag/release-v${version}";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     maintainers = [ ];
+     mainProgram = "spacy";
+   };
