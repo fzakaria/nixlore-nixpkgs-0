@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spek: move to by-name
-Date: Tue, 22 Jul 2025 16:19:37 +0000
-Message-ID: <427490.c3103637751@nixpkgs.nixlore.dev>
-In-Reply-To: <427490@nixpkgs.nixlore.dev>
-References: <427490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gp-saml: migrate to by-name
+Date: Tue, 22 Jul 2025 16:21:34 +0000
+Message-ID: <427492.c3103646217@nixpkgs.nixlore.dev>
+In-Reply-To: <427492@nixpkgs.nixlore.dev>
+References: <427492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427490#issuecomment-3103637751
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427492#issuecomment-3103646217
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,9 +16,9 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 427490`
+Command: `nixpkgs-review pr 427492`
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16449792784
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16449820174
 
 
 ---
