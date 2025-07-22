@@ -1,53 +1,133 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Illia Bobyr" <illia.bobyr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] zoom-us: 6.5.3.2773 -> 6.5.7.3298
-Date: Tue, 22 Jul 2025 18:27:20 +0000
-Message-ID: <427532.patch.dd3293a6db25@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] zoom-us: construct derivation on unsupported systems
+Date: Tue, 22 Jul 2025 18:27:21 +0000
+Message-ID: <427532.patch.1e1e944f51b3@nixpkgs.nixlore.dev>
 In-Reply-To: <427532@nixpkgs.nixlore.dev>
 References: <427532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427532/commits/dd3293a6db25663ce3e7bd908db534fa4e76058c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427532/commits/1e1e944f51b34714b02fbec96a9dc88ca8fac116
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22ac4204025b0db6388862e8683818bf98dd2af6)
+It seems to be better to construct the derivation even on unsupported systems.
+For example, OfBorg and nixpkgs CI automation are confused when a package derivation can not be queried for the package `name`.
+
+`mkDerivation` will show an appropriate error message if it is evaluated on an unsupported platform.
+The list of supported platforms is already specified in `meta.platforms`, which provides an excellent error message.
+
+Co-authored-by: Philip Taron <philip.taron@gmail.com>
+(cherry picked from commit 4dc2cc7805f1eb5db8b00696a9c9b09d047da1ec)
 ---
- pkgs/by-name/zo/zoom-us/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/zo/zoom-us/package.nix | 53 ++++++++++++++---------------
+ 1 file changed, 25 insertions(+), 28 deletions(-)
 
 diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-index 740dec92b317..a3b6df3faa43 100644
+index a3b6df3faa43..888531b32e53 100644
 --- a/pkgs/by-name/zo/zoom-us/package.nix
 +++ b/pkgs/by-name/zo/zoom-us/package.nix
-@@ -60,23 +60,23 @@ let
-   # and often with different versions. We write them on three lines
-   # like this (rather than using {}) so that the updater script can
+@@ -50,18 +50,18 @@
+   # This list can be overridden to add in extra packages
+   # that are independent of the underlying package attrset
+   targetPkgsFixed ? [ ],
+-
+ }:
+ 
+ let
+   inherit (stdenv.hostPlatform) system;
+ 
+-  # Zoom versions are released at different times for each platform
+-  # and often with different versions. We write them on three lines
+-  # like this (rather than using {}) so that the updater script can
++  # Zoom versions are released at different times per platform and often with different versions.
++  # We write them on three lines like this (rather than using {}) so that the updater script can
    # find where to edit them.
--  versions.aarch64-darwin = "6.5.3.58803";
--  versions.x86_64-darwin = "6.5.3.58803";
--  versions.x86_64-linux = "6.5.3.2773";
-+  versions.aarch64-darwin = "6.5.7.60598";
-+  versions.x86_64-darwin = "6.5.7.60598";
-+  versions.x86_64-linux = "6.5.7.3298";
+   versions.aarch64-darwin = "6.5.7.60598";
+   versions.x86_64-darwin = "6.5.7.60598";
++
++  # This is the fallback version so that evaluation can produce a meaningful result.
+   versions.x86_64-linux = "6.5.7.3298";
  
    srcs = {
-     aarch64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.aarch64-darwin}/zoomusInstallerFull.pkg?archType=arm64";
-       name = "zoomusInstallerFull.pkg";
--      hash = "sha256-Cwr4xshh3PJ3Vi4tH60/qeAp9OsvqdGkoj8Fwe88K/0=";
-+      hash = "sha256-o7ZxDYQS0J9Tl8kECSms1XQ6CVgxt453lDuFyZSZBv4=";
-     };
-     x86_64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-darwin}/zoomusInstallerFull.pkg";
--      hash = "sha256-45N/IhJpxZrxGVvqNWJC6ZiC6B3Srjd1Ucqxx+mc6eE=";
-+      hash = "sha256-y5/8xNtQTAbsXwbajFfzx0iNPEMQ0S+DAw2eS2mf5SQ=";
-     };
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-linux}/zoom_x86_64.pkg.tar.xz";
--      hash = "sha256-laZg8uAo4KhgntYetAZGoGp0QPkK9EXPQh6kJ6VEkgE=";
-+      hash = "sha256-6gzgJmB+/cwcEToQpniVVZyQZcqzblQG/num0X+xUIE=";
-     };
-   };
+@@ -82,9 +82,9 @@ let
+ 
+   unpacked = stdenv.mkDerivation {
+     pname = "zoom";
+-    version = versions.${system} or "";
++    version = versions.${system} or versions.x86_64-linux;
+ 
+-    src = srcs.${system};
++    src = srcs.${system} or srcs.x86_64-linux;
+ 
+     dontUnpack = stdenv.hostPlatform.isLinux;
+     unpackPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
+@@ -112,26 +112,26 @@ let
+       cpio
+     ];
+ 
+-    installPhase = ''
+-      runHook preInstall
+-      ${
+-        rec {
+-          aarch64-darwin = ''
++    installPhase =
++      ''
++        runHook preInstall
++      ''
++      + (
++        if stdenv.hostPlatform.isDarwin then
++          ''
+             mkdir -p $out/Applications
+             cp -R zoom.us.app $out/Applications/
+-          '';
+-          # darwin steps same on both architectures
+-          x86_64-darwin = aarch64-darwin;
+-          x86_64-linux = ''
++          ''
++        else
++          ''
+             mkdir $out
+             tar -C $out -xf $src
+             mv $out/usr/* $out/
+-          '';
+-        }
+-        .${system}
+-      }
+-      runHook postInstall
+-    '';
++          ''
++      )
++      + ''
++        runHook postInstall
++      '';
+ 
+     postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+       makeWrapper $out/Applications/zoom.us.app/Contents/MacOS/zoom.us $out/bin/zoom
+@@ -238,13 +238,10 @@ in
+ if !stdenv.hostPlatform.isLinux then
+   unpacked
+ else
+-  # We add the `unpacked` zoom archive to the FHS env
+-  # and also bind-mount its `/opt` directory.
+-  # This should assist Zoom in finding all its
+-  # files in the places where it expects them to be.
++  # We add the `unpacked` zoom archive to the FHS env and also bind-mount its `/opt` directory.
++  # This should assist Zoom in finding all its files in the places where it expects them to be.
+   buildFHSEnv {
+-    pname = "zoom"; # Will also be the program's name!
+-    version = versions.${system} or "";
++    inherit (unpacked) pname version;
+ 
+     targetPkgs = pkgs: (linuxGetDependencies pkgs) ++ [ unpacked ];
+     extraBwrapArgs = [ "--ro-bind ${unpacked}/opt /opt" ];
+@@ -256,7 +253,7 @@ else
+           $out/share/applications/Zoom.desktop \
+           --replace-fail Exec={/usr/bin/,}zoom
+ 
+-      # Backwards compatibility: we used to call it zoom-us
++      # Backwards compatibility: we also call it zoom-us
+       ln -s $out/bin/{zoom,zoom-us}
+     '';
  
