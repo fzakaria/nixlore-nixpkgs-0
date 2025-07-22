@@ -1,145 +1,28 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lspx: init at 0.3.1
-Date: Tue, 22 Jul 2025 04:08:11 +0000
-Message-ID: <427318.patch.5d61fe121e91@nixpkgs.nixlore.dev>
-In-Reply-To: <427318@nixpkgs.nixlore.dev>
-References: <427318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve{,studio}: 20.0 -> 20.0.1
+Date: Tue, 22 Jul 2025 04:16:59 +0000
+Message-ID: <427309.c3100842157@nixpkgs.nixlore.dev>
+In-Reply-To: <427309@nixpkgs.nixlore.dev>
+References: <427309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427318/commits/5d61fe121e9182ea970eec9fa81fafcbffb3623c
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427309#issuecomment-3100842157
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ls/lspx/package.nix | 120 +++++++++++++++++++++++++++++++
- 1 file changed, 120 insertions(+)
- create mode 100644 pkgs/by-name/ls/lspx/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ls/lspx/package.nix b/pkgs/by-name/ls/lspx/package.nix
-new file mode 100644
-index 000000000000..bb6705028236
---- /dev/null
-+++ b/pkgs/by-name/ls/lspx/package.nix
-@@ -0,0 +1,120 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  deno,
-+  jq,
-+  makeBinaryWrapper,
-+  writableTmpDirAsHomeHook,
-+  nix-update-script,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "lspx";
-+  version = "0.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "thefrontside";
-+    repo = "lspx";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-NEwcNE5RxN/rl75bRxUQgANtqp26Y88HV/WKMtytt8k=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir --parent $out/lib
-+    cp --recursive * $out/lib
-+    cp --recursive ${finalAttrs.passthru.denoDeps}/{vendor,node_modules} $out/lib
-+
-+    runHook postInstall
-+  '';
-+
-+  # Deno would fetch npm metadata to upgrade the lockfile, so run from the
-+  # vendored dependencies without it.
-+  postInstall = ''
-+    makeWrapper ${lib.getExe' deno "deno"} $out/bin/lspx \
-+      --add-flags "run --allow-all --cached-only --no-lock --vendor --node-modules-dir=manual $out/lib/main.ts" \
-+      --set DENO_NO_UPDATE_CHECK "1"
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ writableTmpDirAsHomeHook ];
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    $out/bin/lspx --help
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru = {
-+    denoDeps = stdenvNoCC.mkDerivation {
-+      pname = "${finalAttrs.pname}-deno-deps";
-+      inherit (finalAttrs) version src;
-+
-+      strictDeps = true;
-+      __structuredAttrs = true;
-+
-+      nativeBuildInputs = [
-+        deno
-+        jq
-+      ];
-+
-+      dontConfigure = true;
-+      dontFixup = true;
-+
-+      buildPhase = ''
-+        runHook preBuild
-+
-+        export DENO_DIR=$(mktemp -d) DENO_NO_UPDATE_CHECK=1
-+        deno install --frozen --vendor --node-modules-dir=auto --entrypoint main.ts
-+
-+        # The package metadata from jsr lists every published version.  Keep
-+        # only the vendored versions so that the output stays reproducible.
-+        for dir in vendor/jsr.io/*/*; do
-+          versions=()
-+          for meta in "$dir"/*_meta.json; do
-+            meta=''${meta##*/}
-+            versions+=("''${meta%_meta.json}")
-+          done
-+          jq '{ scope, name, versions: ($ARGS.positional | map({ (.): { } }) | add) }' \
-+            "$dir/meta.json" --args "''${versions[@]}" > "$dir/meta.json.new"
-+          mv "$dir/meta.json.new" "$dir/meta.json"
-+        done
-+
-+        runHook postBuild
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+        mkdir $out
-+        cp --recursive vendor node_modules $out
-+        runHook postInstall
-+      '';
-+
-+      outputHashMode = "recursive";
-+      outputHashAlgo = "sha256";
-+      outputHash = "sha256-ifuRFIbXQW21qoBLtGIwGJWIkWwgyM9jInZpalVs1cg=";
-+    };
-+
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "denoDeps"
-+      ];
-+    };
-+  };
-+
-+  meta = {
-+    description = "Language server multiplexer, supervisor, and interactive shell";
-+    homepage = "https://github.com/thefrontside/lspx";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "lspx";
-+    inherit (deno.meta) platforms;
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427309`
+Commit: `ee76bd128ace498ff3af7eb0fae31dd4de1761b9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- davinci-resolve
+- davinci-resolve-studio
