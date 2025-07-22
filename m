@@ -1,16 +1,17 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mealie: 2.8.0 -> 3.0.2
-Date: Tue, 22 Jul 2025 10:31:27 +0000
-Message-ID: <427176.c3102138208@nixpkgs.nixlore.dev>
-In-Reply-To: <427176@nixpkgs.nixlore.dev>
-References: <427176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hayabusa: unstable-2023-11-29 -> 0.3.6
+Date: Tue, 22 Jul 2025 10:31:38 +0000
+Message-ID: <427407.r3042377379@nixpkgs.nixlore.dev>
+In-Reply-To: <427407@nixpkgs.nixlore.dev>
+References: <427407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427176#issuecomment-3102138208
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427407#pullrequestreview-3042377379
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works perfectly well on my server, great update from their end !
-I'm just adding some tiny API tests in the `nixosTests` scripts, nothing fancy, and that'll be it
+Changes requested.
+
+please add alias in `pkgs/top-level/aliases.nix`
