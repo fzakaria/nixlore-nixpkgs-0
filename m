@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-cli: 1.4.0 -> 1.4.1
-Date: Tue, 22 Jul 2025 03:32:08 +0000
-Message-ID: <427286.c3100683905@nixpkgs.nixlore.dev>
-In-Reply-To: <427286@nixpkgs.nixlore.dev>
-References: <427286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: 2.3.1 -> 2.3.2
+Date: Tue, 22 Jul 2025 03:35:21 +0000
+Message-ID: <427287.r3040747384@nixpkgs.nixlore.dev>
+In-Reply-To: <427287@nixpkgs.nixlore.dev>
+References: <427287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427286#issuecomment-3100683905
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427287#pullrequestreview-3040747384
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: HHR2020 <HHR2020@users.noreply.github.com>
