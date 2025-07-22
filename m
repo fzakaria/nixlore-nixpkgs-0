@@ -1,20 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-25.05] yt-dlp: use fetchFromGitHub, use `nix-update-script`, generate manpages with pandoc
-Date: Tue, 22 Jul 2025 08:55:31 +0000
-Message-ID: <427392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] yt-dlp: use `fetchFromGitHub`
+Date: Tue, 22 Jul 2025 08:55:32 +0000
+Message-ID: <427392.patch.979994f9ceea@nixpkgs.nixlore.dev>
+In-Reply-To: <427392@nixpkgs.nixlore.dev>
+References: <427392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427392/commits/979994f9ceea22b43a6324e3ddeeb9a0f133c8d1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #421372.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit aa415e8988fe1246f7efac6defe15af0f0752e67)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/427392
-base-commit: dcef9109287ce78f76509895b6d11133d7a2b3c6
+ pkgs/by-name/yt/yt-dlp/package.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index 4ed1feb8a6f0..e4aedcfdfb6e 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   python3Packages,
+-  fetchPypi,
++  fetchFromGitHub,
+   ffmpeg-headless,
+   rtmpdump,
+   atomicparsley,
+@@ -17,13 +17,14 @@ python3Packages.buildPythonApplication rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2025.6.30";
++  version = "2025.06.30";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit version;
+-    pname = "yt_dlp";
+-    hash = "sha256-bQroVcClW/zCjf+6gE7IUlublV00pBGRoVYaTOwD2L0=";
++  src = fetchFromGitHub {
++    owner = "yt-dlp";
++    repo = "yt-dlp";
++    tag = version;
++    hash = "sha256-dwBe6oXh7G67kfiI6BqiC0ZHzleR7QlfMiTVXWYW85I=";
+   };
+ 
+   build-system = with python3Packages; [
+@@ -95,7 +96,7 @@ python3Packages.buildPythonApplication rec {
+       youtube-dl is released to the public domain, which means
+       you can modify it, redistribute it or use it however you like.
+     '';
+-    changelog = "https://github.com/yt-dlp/yt-dlp/blob/HEAD/Changelog.md";
++    changelog = "https://github.com/yt-dlp/yt-dlp/blob/${version}/Changelog.md";
+     license = licenses.unlicense;
+     maintainers = with maintainers; [
+       SuperSandro2000
