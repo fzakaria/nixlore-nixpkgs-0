@@ -1,143 +1,63 @@
-From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.attrsets.foldAttrs': init
-Date: Tue, 22 Jul 2025 15:11:04 +0000
-Message-ID: <427473.patch.d5af9fbb0817@nixpkgs.nixlore.dev>
-In-Reply-To: <427473@nixpkgs.nixlore.dev>
-References: <427473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubo: Add test for key import/export
+Date: Tue, 22 Jul 2025 15:17:28 +0000
+Message-ID: <427474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427473/commits/d5af9fbb08170ad910a1b3b27a24d78168d2126e
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427474
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as `foldAttrs`, but passing attribute name to the function.
-This is helpful in cases when the function needs to log or throw errors
-with attribute names included in the message. For example:
+On a trivial setup of Kubo this errors for me with
+```
+Error: open /nix/store/…-api/version: no such file or directory
+```
+And it seems that the approach in #226288 might have to do with it.
 
-```
-assertUniqueAttrs = foldAttrs' (
-  name: v: acc:
-  assert (assertMsg (acc == null) "${name} is defined in multiple sets");
-  v
-) null
-```
+The test is almost a verbatim copy of the help text of `ipfs key {import,export}`.
+
+@Luflosi maybe we can work together to get this fixed, i.e. make this test succeed? (I am running it as `nix build .#legacyPackages.x86_64-linux.nixosTests.kubo.kubo`.)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- lib/attrsets.nix   | 42 ++++++++++++++++++++++++++++++++++++++++++
- lib/default.nix    |  1 +
- lib/tests/misc.nix | 29 +++++++++++++++++++++++++++++
- 3 files changed, 72 insertions(+)
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 8fac72e741c7..706e510994be 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -826,6 +826,48 @@ rec {
-       n: a: foldr (name: o: o // { ${name} = op n.${name} (a.${name} or nul); }) a (attrNames n)
-     ) { } list_of_attrs;
- 
-+  /**
-+    Apply fold function to values grouped by key. Like
-+    [`lib.attrsets.foldAttrs`](#function-library-lib.attrsets.foldAttrs), but
-+    passes an attribute name as a first argument to `op`.
-+
-+    # Inputs
-+
-+    `op`
-+
-+    : A function, given an attribute name, a value and a collector combines the later two.
-+
-+    `nul`
-+
-+    : The starting value.
-+
-+    `list_of_attrs`
-+
-+    : A list of attribute sets to fold together by key.
-+
-+    # Type
-+
-+    ```
-+    foldAttrs' :: (String -> Any -> Any -> Any) -> Any -> [AttrSets] -> Any
-+    ```
-+
-+    # Examples
-+    :::{.example}
-+    ## `lib.attrsets.foldAttrs'` usage example
-+
-+    ```nix
-+    foldAttrs' (name: item: acc: ["${name}${toString item}"] ++ acc) [] [{ a = 2; b = 3; } { a = 4; }]
-+    => { a = [ "a2" "a4" ]; b = [ "b3" ]; }
-+    ```
-+
-+    :::
-+  */
-+  foldAttrs' =
-+    op: nul: list_of_attrs:
-+    foldr (
-+      n: a: foldr (name: o: o // { ${name} = op name n.${name} (a.${name} or nul); }) a (attrNames n)
-+    ) { } list_of_attrs;
-+
-   /**
-     Recursively collect sets that verify a given predicate named `pred`
-     from the set `attrs`. The recursion is stopped when the predicate is
-diff --git a/lib/default.nix b/lib/default.nix
-index d45e6de0c33f..b97f3296b208 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -197,6 +197,7 @@ let
-         filterAttrsRecursive
-         foldlAttrs
-         foldAttrs
-+        foldAttrs'
-         collect
-         nameValuePair
-         mapAttrs
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index d9a72b29f2f4..36930268ac16 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -52,6 +52,7 @@ let
-     fix
-     fold
-     foldAttrs
-+    foldAttrs'
-     foldl
-     foldl'
-     foldlAttrs
-@@ -1632,6 +1633,34 @@ runTests {
-     };
-   };
- 
-+  testFoldAttrs' = {
-+    expr =
-+      foldAttrs'
-+        (
-+          name: n: a:
-+          [ "${name}${toString n}" ] ++ a
-+        )
-+        [ ]
-+        [
-+          {
-+            a = 2;
-+            b = 7;
-+          }
-+          {
-+            a = 3;
-+            c = 8;
-+          }
-+        ];
-+    expected = {
-+      a = [
-+        "a2"
-+        "a3"
-+      ];
-+      b = [ "b7" ];
-+      c = [ "c8" ];
-+    };
-+  };
-+
-   testListCommonPrefixExample1 = {
-     expr = lists.commonPrefix [ 1 2 3 4 5 6 ] [ 1 2 4 8 ];
-     expected = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427474
+base-commit: 4a2e073071181e216c9fa43d6fc024ba3c7ae287
