@@ -1,50 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cvxpy: 1.6.6 -> 1.7.1
-Date: Tue, 22 Jul 2025 23:44:38 +0000
-Message-ID: <426679.c3105143814@nixpkgs.nixlore.dev>
-In-Reply-To: <426679@nixpkgs.nixlore.dev>
-References: <426679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] formats.kdl: init (usage ergonomics)
+Date: Tue, 22 Jul 2025 23:48:06 +0000
+Message-ID: <426828.c3105154297@nixpkgs.nixlore.dev>
+In-Reply-To: <426828@nixpkgs.nixlore.dev>
+References: <426828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426679#issuecomment-3105143814
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-3105154297
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> It seems at least i and @nezia1 are in agreement that this probably needs a different namespace. But uh. Which namespace? I genuinely don't know.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+As I said, I'd be completely fine with something like `pkgs.kdl`. I think introducing a new namespace here would make sense, and would allow for adding new functions to it! It just sucks that KDL is in such a weird spot, between fully mergeable and a `pkgs.writers` programming language, but I think this is probably our best course of action.
 
-Command: `nixpkgs-review pr 426679`
-Commit: `9fa73ecd3054a86e2a40917032291d3c9f6809c3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 24 packages built:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.cvxpy
-- python312Packages.cvxpy.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.pepit
-- python312Packages.pepit.dist
-- python312Packages.qutip
-- python312Packages.qutip.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
-- python313Packages.qutip
-- python313Packages.qutip.dist
+Or perhaps we could go with `pkgs.fromKDL`? I don't mind either, but we'd have to get more opinions from people more experienced with the underlying namespaces under `pkgs`/`lib`.
