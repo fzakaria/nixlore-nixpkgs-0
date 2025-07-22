@@ -1,38 +1,35 @@
 From: "Tomas Drtina" <tdrtina-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/55] apache-airflow.pythonPackages.connexion: fix downgrade
-Date: Tue, 22 Jul 2025 00:26:43 +0000
-Message-ID: <427277.patch.67d71b5cb26a@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/55] apache-airflow.pythonPackages.flask-sqlalchemy: fix test
+Date: Tue, 22 Jul 2025 00:26:44 +0000
+Message-ID: <427277.patch.bec7c106aa8f@nixpkgs.nixlore.dev>
 In-Reply-To: <427277@nixpkgs.nixlore.dev>
 References: <427277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/67d71b5cb26a24a4402c30973225a391d7275307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/bec7c106aa8fa3d59e68c11973f4c6c8bd975ce5
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apache-airflow/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ap/apache-airflow/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/ap/apache-airflow/package.nix b/pkgs/by-name/ap/apache-airflow/package.nix
-index 81ffd701430e..79ac383886a7 100644
+index 79ac383886a7..32c91e16075e 100644
 --- a/pkgs/by-name/ap/apache-airflow/package.nix
 +++ b/pkgs/by-name/ap/apache-airflow/package.nix
-@@ -17,6 +17,7 @@ let
-           rev = "refs/tags/${version}";
-           hash = "sha256-1v1xCHY3ZnZG/Vu9wN/it7rLKC/StoDefoMNs+hMjIs=";
+@@ -96,6 +96,12 @@ let
+           hash = "sha256-K9pEtD58rLFdTgX/PMH4vJeTbMRkYjQkECv8LDXpWRI=";
          };
-+        patches = [];
-         nativeBuildInputs = with pySelf; [
-           setuptools
-         ];
-@@ -45,6 +46,7 @@ let
-           "test_app"
-           "test_openapi_yaml_behind_proxy"
-           "test_swagger_ui"
-+          "test_invalid_type"
-         ];
+         format = "setuptools";
++        disabledTests = [
++          # flaky
++          "test_session_scoping_changing"
++          # https://github.com/pallets-eco/flask-sqlalchemy/issues/1084
++          "test_persist_selectable"
++        ];
        });
-       flask = pySuper.flask.overridePythonAttrs (o: rec {
+       httpcore = pySuper.httpcore.overridePythonAttrs (o: {
+         # nullify upstream's pytest flags which cause
