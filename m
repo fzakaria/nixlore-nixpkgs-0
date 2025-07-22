@@ -1,15 +1,15 @@
-From: "Videl" <Videl@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lzbench: 2.0.1 -> 2.1
-Date: Tue, 22 Jul 2025 22:19:30 +0000
-Message-ID: <426192.r3045033332@nixpkgs.nixlore.dev>
-In-Reply-To: <426192@nixpkgs.nixlore.dev>
-References: <426192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] nspr: 4.36 -> 4.37
+Date: Tue, 22 Jul 2025 23:27:59 +0000
+Message-ID: <426505.merged.1753226879@nixpkgs.nixlore.dev>
+In-Reply-To: <426505@nixpkgs.nixlore.dev>
+References: <426505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426192#pullrequestreview-3045033332
-X-GitHub-Login: Videl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426505
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good and runs.
+Merged into staging-25.05 as 768267113760b5fa7cb4cf64b730fdf0206bb462.
