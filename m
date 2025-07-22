@@ -1,27 +1,19 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parca-agent: 0.39.1 -> 0.39.2
-Date: Tue, 22 Jul 2025 11:28:33 +0000
-Message-ID: <427403.c3102318833@nixpkgs.nixlore.dev>
-In-Reply-To: <427403@nixpkgs.nixlore.dev>
-References: <427403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypr*,aquamarine,xdg-desktop-portal-hyprland: build using gcc15
+Date: Tue, 22 Jul 2025 11:30:29 +0000
+Message-ID: <427418.c3102324430@nixpkgs.nixlore.dev>
+In-Reply-To: <427418@nixpkgs.nixlore.dev>
+References: <427418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427403#issuecomment-3102318833
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427418#issuecomment-3102324430
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+okie dokie.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Since some of the packages were using gcc14 directly from their package.nix, I decided to just revert all hypr* packages gcc14Stdenv back to stdenv, and override each one to use gcc15Stdenv in all-packages.nix.
 
-Command: `nixpkgs-review pr 427403`
-Commit: `e2e26192e07aa3c0ed9f51fe8211283d13044d35`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- parca-agent
+Hopefully this clears everything up 🙏🏽
