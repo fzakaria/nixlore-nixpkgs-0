@@ -1,15 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubergrunt: 0.17.3 -> 0.18.0
-Date: Tue, 22 Jul 2025 20:29:02 +0000
-Message-ID: <427451.merged.1753216142@nixpkgs.nixlore.dev>
-In-Reply-To: <427451@nixpkgs.nixlore.dev>
-References: <427451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-licence-detector: 0.8.0 -> 0.9.0
+Date: Tue, 22 Jul 2025 20:29:52 +0000
+Message-ID: <427450.rc2223764236@nixpkgs.nixlore.dev>
+In-Reply-To: <427450.patch.1757c02cde18@nixpkgs.nixlore.dev>
+References: <427450@nixpkgs.nixlore.dev> <427450.patch.1757c02cde18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427450#discussion_r2223764236
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4834496046e0c9c1402cf28b781885f9a19bcfa5.
+> diff --git a/pkgs/by-name/go/go-licence-detector/package.nix b/pkgs/by-name/go/go-licence-detector/package.nix
+> @@ -6,16 +6,21 @@
+> [...]
+> -    hash = "sha256-mytZc5sfYkzvdv53EVnM97fvfOPh+Y06j+aB8bhFv5o=";
+> +    hash = "sha256-z2fJsDnDhD/0fF1QEQIKB398TqAsug1Ye5LbGpJWyfE=";
+>    };
+>  
+> -  vendorHash = "sha256-7vIP5pGFH6CbW/cJp+DiRg2jFcLFEBl8dQzUw1ogTTA=";
+> +  postPatch = ''
+> +    substituteInPlace go.mod \
+> +      --replace-fail "go 1.24.5" "go 1.24"
+
+Do we have less fragile solutions than this?
