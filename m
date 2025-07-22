@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hayabusa: unstable-2023-11-29 -> 0.3.6
-Date: Tue, 22 Jul 2025 10:27:54 +0000
-Message-ID: <427407.c3102121980@nixpkgs.nixlore.dev>
-In-Reply-To: <427407@nixpkgs.nixlore.dev>
-References: <427407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysilero-vad: 2.1.0 -> 2.1.1
+Date: Tue, 22 Jul 2025 10:28:18 +0000
+Message-ID: <427206.merged.1753180098@nixpkgs.nixlore.dev>
+In-Reply-To: <427206@nixpkgs.nixlore.dev>
+References: <427206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427407#issuecomment-3102121980
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427206
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/renaming-a-package-in-nixpkgs-repository/67047/1
+Merged into master as e9614705f6af55a2d685816e47cde64ed326a893.
