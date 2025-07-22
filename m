@@ -1,76 +1,134 @@
-From: "Mel Zuser" <mel.zuser@arista.com>
+From: "Arunabh" <arunabhghosh98@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/56] nixos/buildkite-agents: add user option
-Date: Tue, 22 Jul 2025 00:23:23 +0000
-Message-ID: <427276.patch.0799e6532e11@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/56] pythonPackages.pymisp: init at 2.4.174
+Date: Tue, 22 Jul 2025 00:23:24 +0000
+Message-ID: <427276.patch.500fe44443e6@nixpkgs.nixlore.dev>
 In-Reply-To: <427276@nixpkgs.nixlore.dev>
 References: <427276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/0799e6532e11393ffbcddd4ad5799e1134d55abc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/500fe44443e6f7336880e6cdd0d171ed917793c8
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: John Soo <jsoo1@users.noreply.github.com>
 ---
- .../buildkite-agents.nix                       | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ .../python-modules/pymisp/default.nix         | 61 +++++++++++++++++++
+ .../pymisp/pymisp-remove-poetry-group.patch   | 25 ++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 88 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymisp/default.nix
+ create mode 100644 pkgs/development/python-modules/pymisp/pymisp-remove-poetry-group.patch
 
-diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
-index abef4dff3ea3..8f9eb8f9077b 100644
---- a/nixos/modules/services/continuous-integration/buildkite-agents.nix
-+++ b/nixos/modules/services/continuous-integration/buildkite-agents.nix
-@@ -51,6 +51,12 @@ let
-           type = lib.types.str;
-         };
- 
-+        user = lib.mkOption {
-+          default = "buildkite-agent-${name}";
-+          description = "The username of the agent";
-+          type = lib.types.passwdEntry lib.types.str;
-+        };
+diff --git a/pkgs/development/python-modules/pymisp/default.nix b/pkgs/development/python-modules/pymisp/default.nix
+new file mode 100644
+index 000000000000..f8a5d16233b9
+--- /dev/null
++++ b/pkgs/development/python-modules/pymisp/default.nix
+@@ -0,0 +1,61 @@
++{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, pytestCheckHook, pytest-mock, poetry-core
++, requests, python-dateutil, jsonschema, deprecated, setuptools
++}:
 +
-         extraGroups = lib.mkOption {
-           default = [ "keys" ];
-           description = "Groups the user for this buildkite agent should belong to";
-@@ -178,26 +184,26 @@ in
++let version = "2.4.174"; in
++
++buildPythonPackage {
++  pname = "pymisp";
++  inherit version;
++  format = "pyproject";
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "MISP";
++    repo = "PyMISP";
++    rev = "v${version}";
++    hash = "sha256-OBchUEz+ZK6XNbnFFL6nsCuXniZ0vAfdJLj6LaFC2i0=";
++  };
++
++  patches = [ ./pymisp-remove-poetry-group.patch ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'jsonschema = "^4.18.4"' 'jsonschema = "*"' \
++      --replace 'requests = "^2.31.0"' 'requests = "*"' \
++      --replace 'deprecated = "^1.2.14"' 'deprecated = "*"' \
++      --replace 'publicsuffixlist = {version = "^0.10.0.20230730", optional = true}' ""
++  '';
++
++  nativeBuildInputs = [ poetry-core setuptools ];
++
++  checkInputs = [ pytestCheckHook pytest-mock ];
++
++  propagatedBuildInputs = [
++    requests python-dateutil jsonschema deprecated
++  ];
++
++  pythonImportsCheck = [ "pymisp" ];
++
++  # testing optional email feature
++  pytestFlagsArray = [ "--ignore tests/test_emailobject.py" ];
++
++  disabledTests = [
++    "test_mime"
++    "test_default_attributes"
++    "test_feed"
++    "test_git_vuln_finder"
++    "test_obj_default_values"
++    "test_object_galaxy"
++    "test_object_tag"
++    "test_to_dict_json_format"
++  ];
++
++  meta = with lib; {
++    description = "Python API for MISP";
++    homepage =  "https://github.com/MISP/PyMISP";
++    maintainers = [ maintainers.jsoo1 ];
++    platforms = platforms.unix;
++    license = licenses.bsd2;
++  };
++}
+diff --git a/pkgs/development/python-modules/pymisp/pymisp-remove-poetry-group.patch b/pkgs/development/python-modules/pymisp/pymisp-remove-poetry-group.patch
+new file mode 100644
+index 000000000000..0c17d0c358ec
+--- /dev/null
++++ b/pkgs/development/python-modules/pymisp/pymisp-remove-poetry-group.patch
+@@ -0,0 +1,25 @@
++diff --git a/pyproject.toml b/pyproject.toml
++index 7fc1a65..15548d8 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -71,20 +71,6 @@ url = ['pyfaup']
++ email = ['extract_msg', "RTFDE", "oletools"]
++ brotli = ['urllib3']
++ 
++-[tool.poetry.group.dev.dependencies]
++-requests-mock = "^1.11.0"
++-mypy = "^1.4.1"
++-ipython = [
++-    {version = "<8.13.0", python = "<3.9"},
++-    {version = "^8.13.0", python = ">=3.9"}
++-]
++-jupyterlab = "^4.0.3"
++-types-requests = "^2.31.0.2"
++-types-python-dateutil = "^2.8.19.14"
++-types-redis = "^4.6.0.3"
++-types-Flask = "^1.1.6"
++-pytest-cov = "^4.1.0"
++-
++ [build-system]
++ requires = ["poetry_core>=1.1", "setuptools"]
++ build-backend = "poetry.core.masonry.api"
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 155c29d3b09a..dee82d480526 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12670,6 +12670,8 @@ self: super: with self; {
  
-   config.users.users = mapAgents (
-     name: cfg: {
--      "buildkite-agent-${name}" = {
--        name = "buildkite-agent-${name}";
-+      ${cfg.user} = {
-+        name = cfg.user;
-         home = cfg.dataDir;
-         createHome = true;
-         description = "Buildkite agent user";
-         extraGroups = cfg.extraGroups;
-         isSystemUser = true;
--        group = "buildkite-agent-${name}";
-+        group = cfg.user;
-       };
-     }
-   );
-   config.users.groups = mapAgents (
-     name: cfg: {
--      "buildkite-agent-${name}" = { };
-+      ${cfg.user} = { };
-     }
-   );
+   pymitv = callPackage ../development/python-modules/pymitv { };
  
-   config.systemd.services = mapAgents (
-     name: cfg: {
--      "buildkite-agent-${name}" = {
-+      ${cfg.user} = {
-         description = "Buildkite Agent";
-         wantedBy = [ "multi-user.target" ];
-         after = [ "network.target" ];
-@@ -241,7 +247,7 @@ in
++  pymisp = callPackage ../development/python-modules/pymisp { };
++
+   pymodbus = callPackage ../development/python-modules/pymodbus { };
  
-         serviceConfig = {
-           ExecStart = "${cfg.package}/bin/buildkite-agent start --config ${cfg.dataDir}/buildkite-agent.cfg";
--          User = "buildkite-agent-${name}";
-+          User = cfg.user;
-           RestartSec = 5;
-           Restart = "on-failure";
-           TimeoutSec = 10;
+   pymodbus-repl = callPackage ../development/python-modules/pymodbus-repl { };
