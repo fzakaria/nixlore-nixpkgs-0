@@ -1,17 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pike: use tag
-Date: Tue, 22 Jul 2025 06:23:42 +0000
-Message-ID: <427351.r3041332729@nixpkgs.nixlore.dev>
-In-Reply-To: <427351@nixpkgs.nixlore.dev>
-References: <427351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] espanso-wayland: fix eval on darwin
+Date: Tue, 22 Jul 2025 06:23:48 +0000
+Message-ID: <427353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427351#pullrequestreview-3041332729
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427353
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #426955.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427353
+base-commit: be125bdb1901ce41845e0ed84be28a45fb07593c
