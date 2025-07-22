@@ -1,27 +1,15 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] carburetor: 5.0.0 -> 5.1.1
-Date: Tue, 22 Jul 2025 14:06:27 +0000
-Message-ID: <427457.rc2222656891@nixpkgs.nixlore.dev>
-In-Reply-To: <427457.patch.c87da712e4ee@nixpkgs.nixlore.dev>
-References: <427457@nixpkgs.nixlore.dev> <427457.patch.c87da712e4ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electrs: 0.10.9 -> 0.10.10
+Date: Tue, 22 Jul 2025 14:06:34 +0000
+Message-ID: <427443.merged.1753193194@nixpkgs.nixlore.dev>
+In-Reply-To: <427443@nixpkgs.nixlore.dev>
+References: <427443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427457#discussion_r2222656891
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427443
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/carburetor/package.nix b/pkgs/by-name/ca/carburetor/package.nix
-> @@ -28,16 +28,9 @@ python3Packages.buildPythonApplication {
-> [...]
->  
-> -  patches = [
-> -    (fetchpatch2 {
-> -      url = "https://framagit.org/tractor/carburetor/-/commit/620b70288942497abc20ad26c043b593f66e9e3b.diff";
-> -      hash = "sha256-oFKLjvu+fwgyU4FIUb2K8jwXOP34P3pEazOhofwveJw=";
-> -    })
-> -  ];
-> -
-
-It was a patch from main that's included on this release so I removed it.
+Merged into master as 7cda8f1aa97af6cdd2ed3b63cc3abe581baa6e5f.
