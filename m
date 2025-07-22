@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-roborock: 2.24.0 -> 2.25.0
-Date: Tue, 22 Jul 2025 20:53:45 +0000
-Message-ID: <427285.merged.1753217625@nixpkgs.nixlore.dev>
-In-Reply-To: <427285@nixpkgs.nixlore.dev>
-References: <427285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.16.13 -> 3.16.15
+Date: Tue, 22 Jul 2025 20:54:19 +0000
+Message-ID: <427384.merged.1753217659@nixpkgs.nixlore.dev>
+In-Reply-To: <427384@nixpkgs.nixlore.dev>
+References: <427384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427285
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427384
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fae1d20a35c2f20406366c3727b30a17b72b30c8.
+Merged into master as 72262cb78baae6e392de6eca3880c3d8f31aa2e2.
