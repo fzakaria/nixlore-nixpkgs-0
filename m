@@ -1,48 +1,43 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komikku: 1.81.0 -> 1.82.0
-Date: Tue, 22 Jul 2025 12:40:01 +0000
-Message-ID: <427433.patch.2f35dd680a2d@nixpkgs.nixlore.dev>
-In-Reply-To: <427433@nixpkgs.nixlore.dev>
-References: <427433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/build: build nixpkgs tarball
+Date: Tue, 22 Jul 2025 12:40:19 +0000
+Message-ID: <427434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427433/commits/2f35dd680a2d2432f37d2a847c613390a880b708
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427434
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komikku/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+This adds a build job for the tarball, which might help uncover eval issues on attributes not normally touched by Eval, aka those added in `pkgs/top-level/packages-config.nix`.
 
-diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
-index bbfffa359945..30755a5ecfb2 100644
---- a/pkgs/by-name/ko/komikku/package.nix
-+++ b/pkgs/by-name/ko/komikku/package.nix
-@@ -23,7 +23,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.81.0";
-+  version = "1.82.0";
-   pyproject = false;
- 
-   src = fetchFromGitea {
-@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     tag = "v${version}";
--    hash = "sha256-k64bcJLKFUMy60a5zj740Pk3lGZ6vKaAv5HOHfoW9p4=";
-+    hash = "sha256-F+RlfnKnMqlPTk1iv79ah/UaEjd7Og+gV1YVsZqkIBk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -65,7 +65,6 @@ python3.pkgs.buildPythonApplication rec {
-     natsort
-     piexif
-     pillow
--    pillow-heif
-     curl-cffi
-     pygobject3
-     python-magic
+Resolves #393430.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427434
+base-commit: 3316421975e37bbecfaeeefcbe1b543d911c69b9
