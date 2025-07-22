@@ -1,29 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hayabusa-sec: init at 3.3.0-unstable-2025-07-17
-Date: Tue, 22 Jul 2025 13:00:08 +0000
-Message-ID: <427422.rc2222459160@nixpkgs.nixlore.dev>
-In-Reply-To: <427422.patch.a3fbf2c805b3@nixpkgs.nixlore.dev>
-References: <427422@nixpkgs.nixlore.dev> <427422.patch.a3fbf2c805b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] invoiceplane: Fix cross-compilation
+Date: Tue, 22 Jul 2025 13:00:53 +0000
+Message-ID: <427440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427422#discussion_r2222459160
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427440
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    perl
-> +    bash
-> +    musl
-> +  ];
-> +
-> +  buildInputs = [
-> +    openssl
-> +    rust-jemalloc-sys
+Bot-based backport to `release-25.05`, triggered by a label in #424698.
 
-```suggestion
-    rust-jemalloc-sys # transitive dependency via the hayabusa-evtx crate
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427440
+base-commit: 148958abe5867da10a466e61638b3dc1ef5a39f6
