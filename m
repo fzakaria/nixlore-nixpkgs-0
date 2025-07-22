@@ -1,45 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyseerr: 2.7.0 -> 2.7.2
-Date: Tue, 22 Jul 2025 18:56:50 +0000
-Message-ID: <427537.patch.e9cc071eb53b@nixpkgs.nixlore.dev>
-In-Reply-To: <427537@nixpkgs.nixlore.dev>
-References: <427537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xp-pen-deco-01-v2-driver: 3.4.9-231023 -> 4.0.7-250117
+Date: Tue, 22 Jul 2025 18:58:32 +0000
+Message-ID: <427534.c3104395428@nixpkgs.nixlore.dev>
+In-Reply-To: <427534@nixpkgs.nixlore.dev>
+References: <427534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427537/commits/e9cc071eb53b18b9ea925f3461e44337049ce83e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427534#issuecomment-3104395428
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jellyseerr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/je/jellyseerr/package.nix b/pkgs/by-name/je/jellyseerr/package.nix
-index 7351676250ce..52f7428e5aa5 100644
---- a/pkgs/by-name/je/jellyseerr/package.nix
-+++ b/pkgs/by-name/je/jellyseerr/package.nix
-@@ -17,19 +17,19 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jellyseerr";
--  version = "2.7.0";
-+  version = "2.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "Fallenbagel";
-     repo = "jellyseerr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JzJYRwrwDk8LQZAfWwym+SFTn8YhALghpZb2Dd+3nP4=";
-+    hash = "sha256-MaLmdG98WewnNJt7z6OP9xv6zlNwwu/+YnPM0Iebxj4=";
-   };
- 
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-Ym16jPHMHKmojMQOuMamDsW/u+oP1UhbCP5dooTUzFQ=";
-+    hash = "sha256-3df72m/ARgfelBLE6Bhi8+ThHytowVOBL2Ndk7auDgg=";
-   };
- 
-   buildInputs = [ sqlite ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 427534`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16452968289
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xp-pen-deco-01-v2-driver (libsForQt5.xp-pen-deco-01-v2-driver)
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
