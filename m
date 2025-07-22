@@ -1,22 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sncli: init at 0.4.4
-Date: Tue, 22 Jul 2025 13:43:15 +0000
-Message-ID: <427228.rc2222586394@nixpkgs.nixlore.dev>
-In-Reply-To: <427228.patch.fd12678744fa@nixpkgs.nixlore.dev>
-References: <427228@nixpkgs.nixlore.dev> <427228.patch.fd12678744fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sheldon: 0.8.4 -> 0.8.5
+Date: Tue, 22 Jul 2025 13:43:44 +0000
+Message-ID: <427442.c3102792869@nixpkgs.nixlore.dev>
+In-Reply-To: <427442@nixpkgs.nixlore.dev>
+References: <427442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427228#discussion_r2222586394
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427442#issuecomment-3102792869
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/sncli/package.nix b/pkgs/by-name/sn/sncli/package.nix
-> @@ -0,0 +1,39 @@
-> +{
-> +  python3Packages,
-> +  lib,
-> +  pkgs,
-
-`pkgs` cannot be injected here. Instead, you need to inject `fetchFromGitHub`.
+@NixOS/nixpkgs-merge-bot merge
