@@ -1,15 +1,26 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: livebook
-Date: Tue, 22 Jul 2025 11:32:17 +0000
-Message-ID: <427329.c3102329662@nixpkgs.nixlore.dev>
-In-Reply-To: <427329@nixpkgs.nixlore.dev>
-References: <427329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pff-tools: init at 0-unstable-2025-07-22
+Date: Tue, 22 Jul 2025 11:33:11 +0000
+Message-ID: <427421.c3102332318@nixpkgs.nixlore.dev>
+In-Reply-To: <427421@nixpkgs.nixlore.dev>
+References: <427421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427329#issuecomment-3102329662
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427421#issuecomment-3102332318
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm bisecting to try to find the commit that broke livebook (it wasn't the version bump last month).  This is going to take a while because there's a bunch of commits between the last good build and the present where hydra didn't build much.
+> > Hi,
+> > Can you change: `meta = with lib; {` to `meta = {`
+> > Best Regards
+> 
+> Fixed. I will switch to status "Open" when https://nixpk.gs/pr-tracker.html?pr=427383 will be deployed because needed.
+
+Hi,
+
+Why you just not sync to master ?
+I think is better to rebase to master and backport.
+
+Best Regards
