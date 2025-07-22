@@ -1,41 +1,66 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python3Packages.homeassistant-stubs: 2025.7.2 -> 2025.7.3
-Date: Tue, 22 Jul 2025 20:20:34 +0000
-Message-ID: <427555.patch.883c69cfa208@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python3Packages.aurorapy: drop future dependency
+Date: Tue, 22 Jul 2025 20:20:35 +0000
+Message-ID: <427555.patch.8405a97c796b@nixpkgs.nixlore.dev>
 In-Reply-To: <427555@nixpkgs.nixlore.dev>
 References: <427555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427555/commits/883c69cfa208dd6926edc345f9d03a307b9ec76c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427555/commits/8405a97c796b8df380b44139523dbacb570e5ce9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2025.7.3
+Fixes the build on Python 3.13.
 ---
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aurorapy/default.nix       | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index b2817d8edee4..f0dae10f0e95 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -10,7 +10,7 @@
- 
+diff --git a/pkgs/development/python-modules/aurorapy/default.nix b/pkgs/development/python-modules/aurorapy/default.nix
+index 011c9f58e4b5..25d26affe6ce 100644
+--- a/pkgs/development/python-modules/aurorapy/default.nix
++++ b/pkgs/development/python-modules/aurorapy/default.nix
+@@ -2,10 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitLab,
+-  future,
+   pyserial,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+   six,
+ }:
+@@ -13,9 +11,7 @@
  buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2025.7.2";
-+  version = "2025.7.3";
-   pyproject = true;
+   pname = "aurorapy";
+   version = "0.2.7";
+-  format = "pyproject";
+-
+-  disabled = pythonOlder "3.7";
++  pyproject = true;
  
-   disabled = python.version != home-assistant.python.version;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     tag = version;
--    hash = "sha256-qpNDeJHnGmjxgFOfNDl1jyK+t/BFzC+VtkTu+zL8NaQ=";
-+    hash = "sha256-iHNBFtdIQMAKiQGJ35xCBqDbYYphoAJPXjhmgIEEE5E=";
+   src = fetchFromGitLab {
+     owner = "energievalsabbia";
+@@ -24,12 +20,15 @@ buildPythonPackage rec {
+     hash = "sha256-rGwfGq3zdoG9NCGqVN29Q4bWApk5B6CRdsW9ctWgOec=";
    };
  
-   build-system = [
+-  nativeBuildInputs = [ setuptools ];
++  postPatch = ''
++    sed -i "/from past.builtins import map/d" aurorapy/client.py
++  '';
+ 
+-  propagatedBuildInputs = [
+-    future
+-    pyserial
+-  ];
++  build-system = [ setuptools ];
++
++  pythonRemoveDeps = [ "future" ];
++
++  dependencies = [ pyserial ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
