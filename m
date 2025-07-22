@@ -1,33 +1,43 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/doc/mailman: fix syntax in code block
-Date: Tue, 22 Jul 2025 14:23:39 +0000
-Message-ID: <427460.patch.d3caafc32f68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/doc/modular-services: run nixfmt on code blocks
+Date: Tue, 22 Jul 2025 14:23:40 +0000
+Message-ID: <427460.patch.fed181fac11b@nixpkgs.nixlore.dev>
 In-Reply-To: <427460@nixpkgs.nixlore.dev>
 References: <427460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427460/commits/d3caafc32f68040ba90848d73555c8ed304af02d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427460/commits/fed181fac11b376fc242c4805b91d852902fbc35
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/mailman.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/development/modular-services.md | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/mail/mailman.md b/nixos/modules/services/mail/mailman.md
-index d5a8e5ba84fa..341c3d6744b6 100644
---- a/nixos/modules/services/mail/mailman.md
-+++ b/nixos/modules/services/mail/mailman.md
-@@ -19,8 +19,8 @@ For a basic configuration with Postfix as the MTA, the following settings are su
-       local_recipient_maps = [ "hash:/var/lib/mailman/data/postfix_lmtp" ];
-       relay_domains = [ "hash:/var/lib/mailman/data/postfix_domains" ];
-       smtpd_tls_chain_files = [
--        config.security.acme.certs."lists.example.org".directory + "/full.pem"
--        config.security.acme.certs."lists.example.org".directory + "/key.pem"
-+        (config.security.acme.certs."lists.example.org".directory + "/full.pem")
-+        (config.security.acme.certs."lists.example.org".directory + "/key.pem")
-       ];
-     };
+diff --git a/nixos/doc/manual/development/modular-services.md b/nixos/doc/manual/development/modular-services.md
+index eadead5c4a40..c34871f7725f 100644
+--- a/nixos/doc/manual/development/modular-services.md
++++ b/nixos/doc/manual/development/modular-services.md
+@@ -45,11 +45,18 @@ So note that the default value of `system.services.<name>` is not a complete ser
+ It is possible to write service modules that are portable. This is done by either avoiding the `systemd` option tree, or by defining process-manager-specific definitions in an optional way:
+ 
+ ```nix
+-{ config, options, lib, ... }: {
++{
++  config,
++  options,
++  lib,
++  ...
++}:
++{
+   _class = "service";
+   config = {
+     process.argv = [ (lib.getExe config.foo.program) ];
+-  } // lib.optionalAttrs (options?systemd) {
++  }
++  // lib.optionalAttrs (options ? systemd) {
+     # ... systemd-specific definitions ...
    };
+ }
