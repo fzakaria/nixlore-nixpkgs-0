@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium-next-{desktop, server}: 0.95.0 -> 0.97.1
-Date: Tue, 22 Jul 2025 09:37:37 +0000
-Message-ID: <427121.merged.1753177057@nixpkgs.nixlore.dev>
-In-Reply-To: <427121@nixpkgs.nixlore.dev>
-References: <427121@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_trilium-next-desktop_0.95_=E2=86=92_0.97?=
+Date: Tue, 22 Jul 2025 09:37:38 +0000
+Message-ID: <427068.closed.1753177058@nixpkgs.nixlore.dev>
+In-Reply-To: <427068@nixpkgs.nixlore.dev>
+References: <427068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427068
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5fe40918e2fed61a11db3cdc41f901872f52b08.
+Closed.
