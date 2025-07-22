@@ -1,53 +1,43 @@
-From: "vog" <vog@users.noreply.github.com>
+From: "Volker Diels-Grabsch" <v@njh.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] junixsocket{,-native}-common: init at 2.10.1
-Date: Tue, 22 Jul 2025 19:04:21 +0000
-Message-ID: <427538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] junixsocket-common: init at 2.10.1
+Date: Tue, 22 Jul 2025 19:04:22 +0000
+Message-ID: <427538.patch.67f0915d2b53@nixpkgs.nixlore.dev>
+In-Reply-To: <427538@nixpkgs.nixlore.dev>
+References: <427538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427538/commits/67f0915d2b53b6b3285f0e51c91514b4474f4693
 X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ju/junixsocket-common/package.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+ create mode 100644 pkgs/by-name/ju/junixsocket-common/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427538
-base-commit: c2a6650fe9a97a8b9a0c0301c85afbadb6a94cb8
+diff --git a/pkgs/by-name/ju/junixsocket-common/package.nix b/pkgs/by-name/ju/junixsocket-common/package.nix
+new file mode 100644
+index 000000000000..b1df42ca3104
+--- /dev/null
++++ b/pkgs/by-name/ju/junixsocket-common/package.nix
+@@ -0,0 +1,18 @@
++{
++  fetchMavenArtifact,
++  lib,
++}:
++
++fetchMavenArtifact {
++  groupId = "com.kohlschutter.junixsocket";
++  artifactId = "junixsocket-common";
++  version = "2.10.1";
++  hash = "sha256-GeX3YVrSKT81Mrw/mRsxOWwRYYNOidmmqgx975OcZyk=";
++  meta = {
++    homepage = "https://kohlschutter.github.io/junixsocket/";
++    description = "Java/JNI library that allows the use of Unix Domain Sockets (AF_UNIX sockets) and other socket types, such as AF_TIPC and AF_VSOCK, from Java, using the standard Socket API";
++    license = lib.licenses.asl20;
++    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
++    maintainers = [ lib.maintainers.vog ];
++  };
++}
