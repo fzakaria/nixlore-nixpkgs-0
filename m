@@ -1,57 +1,57 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tantivy-go: regenerate lockfile
-Date: Fri, 11 Dec 2026 11:03:02 +0000
-Message-ID: <600727.c7618354138@nixpkgs.nixlore.dev>
-In-Reply-To: <600727@nixpkgs.nixlore.dev>
-References: <600727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1425 -> 3.0.1427
+Date: Tue, 22 Jul 2025 20:25:40 +0000
+Message-ID: <427556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600727#issuecomment-7618354138
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427556
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1425...refs/tags/3.0.1427
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1427/CHANGELOG.md
 
-Command: `nixpkgs-review pr 600727`
-Commit: [`6f9066829825f22c78c679cf58b9e3ca669a881f`](https://github.com/NixOS/nixpkgs/commit/6f9066829825f22c78c679cf58b9e3ca669a881f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f9066829825f22c78c679cf58b9e3ca669a881f..pull/600727/head))
-Merge: [`7c0bd81e9704019989657241d8a7773cb9c6712a`](https://github.com/NixOS/nixpkgs/commit/7c0bd81e9704019989657241d8a7773cb9c6712a)
+## Things done
 
-Triggered by @autrimpo (5968483)
-Logs: https://github.com/autrimpo/nixpkgs-review-gha/actions/runs/48766306212/attempts/1
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
-:x: 1 package failed to build:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- anytype-cli
-:white_check_mark: 3 packages built:
-
-- tantivy-go
-- anytype-heart
-- anytype
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- anytype-cli
-:white_check_mark: 3 packages built:
-
-- tantivy-go
-- anytype-heart
-- anytype
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
 
-- anytype-cli
-- tantivy-go
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427556
+base-commit: 74b4049e567d8f7c1b42d0e7d6daca4bf8803ba6
