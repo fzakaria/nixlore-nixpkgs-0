@@ -1,61 +1,44 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] yt-dlp: use `fetchFromGitHub`
-Date: Tue, 22 Jul 2025 08:55:32 +0000
-Message-ID: <427392.patch.979994f9ceea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] yt-dlp: use `nix-update-script`
+Date: Tue, 22 Jul 2025 08:55:33 +0000
+Message-ID: <427392.patch.4362343a5e3d@nixpkgs.nixlore.dev>
 In-Reply-To: <427392@nixpkgs.nixlore.dev>
 References: <427392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427392/commits/979994f9ceea22b43a6324e3ddeeb9a0f133c8d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427392/commits/4362343a5e3de52efb69e119921abfc8f6d35392
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aa415e8988fe1246f7efac6defe15af0f0752e67)
+(cherry picked from commit 14f75ec36686a00b12f467eab8a892437c46ff45)
 ---
- pkgs/by-name/yt/yt-dlp/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/by-name/yt/yt-dlp/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 4ed1feb8a6f0..e4aedcfdfb6e 100644
+index e4aedcfdfb6e..a2d2e211db30 100644
 --- a/pkgs/by-name/yt/yt-dlp/package.nix
 +++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   python3Packages,
--  fetchPypi,
-+  fetchFromGitHub,
-   ffmpeg-headless,
-   rtmpdump,
-   atomicparsley,
-@@ -17,13 +17,14 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2025.6.30";
-+  version = "2025.06.30";
-   pyproject = true;
+@@ -9,7 +9,7 @@
+   ffmpegSupport ? true,
+   rtmpSupport ? true,
+   withAlias ? false, # Provides bin/youtube-dl for backcompat
+-  update-python-libraries,
++  nix-update-script,
+ }:
  
--  src = fetchPypi {
--    inherit version;
--    pname = "yt_dlp";
--    hash = "sha256-bQroVcClW/zCjf+6gE7IUlublV00pBGRoVYaTOwD2L0=";
-+  src = fetchFromGitHub {
-+    owner = "yt-dlp";
-+    repo = "yt-dlp";
-+    tag = version;
-+    hash = "sha256-dwBe6oXh7G67kfiI6BqiC0ZHzleR7QlfMiTVXWYW85I=";
-   };
+ python3Packages.buildPythonApplication rec {
+@@ -80,10 +80,7 @@ python3Packages.buildPythonApplication rec {
+     ln -s "$out/bin/yt-dlp" "$out/bin/youtube-dl"
+   '';
  
-   build-system = with python3Packages; [
-@@ -95,7 +96,7 @@ python3Packages.buildPythonApplication rec {
-       youtube-dl is released to the public domain, which means
-       you can modify it, redistribute it or use it however you like.
-     '';
--    changelog = "https://github.com/yt-dlp/yt-dlp/blob/HEAD/Changelog.md";
-+    changelog = "https://github.com/yt-dlp/yt-dlp/blob/${version}/Changelog.md";
-     license = licenses.unlicense;
-     maintainers = with maintainers; [
-       SuperSandro2000
+-  passthru.updateScript = [
+-    update-python-libraries
+-    (toString ./.)
+-  ];
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = with lib; {
+     homepage = "https://github.com/yt-dlp/yt-dlp/";
