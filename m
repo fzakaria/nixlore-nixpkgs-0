@@ -1,104 +1,40 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] cudaPackages: fix package set leakage
-Date: Tue, 22 Jul 2025 14:25:05 +0000
-Message-ID: <427462.patch.a31ffc2ae8d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] cudaPackages.nsight_systems: add dependency on e2fsprogs
+Date: Tue, 22 Jul 2025 14:25:06 +0000
+Message-ID: <427462.patch.2817b30b02ef@nixpkgs.nixlore.dev>
 In-Reply-To: <427462@nixpkgs.nixlore.dev>
 References: <427462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427462/commits/a31ffc2ae8d067e2d3a88cb933927ff163fcd128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427462/commits/2817b30b02ef41aa806f4e87b8bc02651a37dede
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
-(cherry picked from commit fc2c3507992c3e5c6d9e260f9a727576e553dd0c)
+(cherry picked from commit 6afc3ae486b9c35a6a0388b2530545e72443bd36)
 ---
- pkgs/top-level/cuda-packages.nix | 46 +++++++++++++++++++++++---------
- 1 file changed, 34 insertions(+), 12 deletions(-)
+ pkgs/development/cuda-modules/_cuda/fixups/nsight_systems.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index 72fea9de9ec4..57444cbc3c6f 100644
---- a/pkgs/top-level/cuda-packages.nix
-+++ b/pkgs/top-level/cuda-packages.nix
-@@ -25,7 +25,7 @@
-   _cuda,
-   cudaMajorMinorVersion,
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/nsight_systems.nix b/pkgs/development/cuda-modules/_cuda/fixups/nsight_systems.nix
+index 5f2319adfb75..823559dfae72 100644
+--- a/pkgs/development/cuda-modules/_cuda/fixups/nsight_systems.nix
++++ b/pkgs/development/cuda-modules/_cuda/fixups/nsight_systems.nix
+@@ -2,6 +2,7 @@
+   boost178,
+   cuda_cudart,
+   cudaOlder,
++  e2fsprogs,
+   gst_all_1,
    lib,
--  newScope,
-+  pkgs,
-   stdenv,
- }:
- let
-@@ -50,6 +50,36 @@ let
-     lib.intersectLists jetsonCudaCapabilities (config.cudaCapabilities or [ ]) != [ ];
-   redistSystem = _cuda.lib.getRedistSystem hasJetsonCudaCapability stdenv.hostPlatform.system;
- 
-+  # We must use an instance of Nixpkgs where the CUDA package set we're building is the default; if we do not, members
-+  # of the versioned, non-default package sets may rely on (transitively) members of the default, unversioned CUDA
-+  # package set.
-+  # See `Using cudaPackages.pkgs` in doc/languages-frameworks/cuda.section.md for more information.
-+  pkgs' =
-+    let
-+      cudaPackagesUnversionedName = "cudaPackages";
-+      cudaPackagesMajorVersionName = cudaLib.mkVersionedName cudaPackagesUnversionedName (
-+        versions.major cudaMajorMinorVersion
-+      );
-+      cudaPackagesMajorMinorVersionName = cudaLib.mkVersionedName cudaPackagesUnversionedName cudaMajorMinorVersion;
-+    in
-+    # If the CUDA version of pkgs matches our CUDA version, we are constructing the default package set and can use
-+    # pkgs without modification.
-+    if pkgs.cudaPackages.cudaMajorMinorVersion == cudaMajorMinorVersion then
-+      pkgs
-+    else
-+      pkgs.extend (
-+        final: _: {
-+          __attrsFailEvaluation = true;
-+          recurseForDerivations = false;
-+          # The CUDA package set will be available as cudaPackages_x_y, so we need only update the aliases for the
-+          # minor-versioned and unversioned package sets.
-+          # cudaPackages_x = cudaPackages_x_y
-+          ${cudaPackagesMajorVersionName} = final.${cudaPackagesMajorMinorVersionName};
-+          # cudaPackages = cudaPackages_x
-+          ${cudaPackagesUnversionedName} = final.${cudaPackagesMajorVersionName};
-+        }
-+      );
-+
-   passthruFunction = final: {
-     # NOTE:
-     # It is important that _cuda is not part of the package set fixed-point. As described by
-@@ -63,22 +93,14 @@ let
- 
-     inherit cudaMajorMinorVersion;
- 
-+    pkgs = pkgs';
-+
-     cudaNamePrefix = "cuda${cudaMajorMinorVersion}";
- 
-     cudaMajorVersion = versions.major cudaMajorMinorVersion;
-     cudaOlder = strings.versionOlder cudaMajorMinorVersion;
-     cudaAtLeast = strings.versionAtLeast cudaMajorMinorVersion;
- 
--    # Maintain a reference to the final cudaPackages.
--    # Without this, if we use `final.callPackage` and a package accepts `cudaPackages` as an
--    # argument, it's provided with `cudaPackages` from the top-level scope, which is not what we
--    # want. We want to provide the `cudaPackages` from the final scope -- that is, the *current*
--    # scope. However, we also want to prevent `pkgs/top-level/release-attrpaths-superset.nix` from
--    # recursing more than one level here.
--    cudaPackages = final // {
--      __attrsFailEvaluation = true;
--    };
--
-     flags =
-       cudaLib.formatCapabilities {
-         inherit (final.backendStdenv) cudaCapabilities cudaForwardCompat;
-@@ -208,7 +230,7 @@ let
-     ++ _cuda.extensions
-   );
- 
--  cudaPackages = customisation.makeScope newScope (
-+  cudaPackages = customisation.makeScope pkgs'.newScope (
-     fixedPoints.extends composedExtension passthruFunction
-   );
- in
+   nss,
+@@ -77,6 +78,7 @@ in
+     (qt.qtwayland or qt.full)
+     boost178
+     cuda_cudart.stubs
++    e2fsprogs
+     gst_all_1.gst-plugins-base
+     gst_all_1.gstreamer
+     nss
