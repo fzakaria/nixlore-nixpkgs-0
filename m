@@ -1,19 +1,17 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] treewide: run nixfmt 1.0.0
-Date: Tue, 22 Jul 2025 12:47:26 +0000
-Message-ID: <427437.patch.5a0711127cd8@nixpkgs.nixlore.dev>
-In-Reply-To: <427437@nixpkgs.nixlore.dev>
-References: <427437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypr*,aquamarine,xdg-desktop-portal-hyprland: build using gcc15
+Date: Tue, 22 Jul 2025 12:47:29 +0000
+Message-ID: <427418.r3042848123@nixpkgs.nixlore.dev>
+In-Reply-To: <427418@nixpkgs.nixlore.dev>
+References: <427418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427437/commits/5a0711127cd8b916c3d3128f473388c8c79df0da
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427418#pullrequestreview-3042848123
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
----
-[nixlore: this commit changes 5118 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/5a0711127cd8b916c3d3128f473388c8c79df0da.patch
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
