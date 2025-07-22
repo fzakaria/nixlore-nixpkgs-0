@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: fix passthru tests after b937eac
-Date: Tue, 22 Jul 2025 23:08:50 +0000
-Message-ID: <427590.merged.1753225730@nixpkgs.nixlore.dev>
-In-Reply-To: <427590@nixpkgs.nixlore.dev>
-References: <427590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.13 -> 1.39.14
+Date: Tue, 22 Jul 2025 23:12:08 +0000
+Message-ID: <427578.r3045118922@nixpkgs.nixlore.dev>
+In-Reply-To: <427578@nixpkgs.nixlore.dev>
+References: <427578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427590
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427578#pullrequestreview-3045118922
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6855b0a86e7d1d687eed0945d96fd44abd82f8bc.
+Approved.
+
+Tested it on x86_64-linux, works well!
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
