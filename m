@@ -1,66 +1,65 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-25.05] zoom-us: 6.4.6.* -> 6.5.7.*
-Date: Tue, 22 Jul 2025 18:27:13 +0000
-Message-ID: <427532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] zoom-us: 6.4.6.* -> 6.4.10.* (#410244)
+Date: Tue, 22 Jul 2025 18:27:14 +0000
+Message-ID: <427532.patch.9e609af83a70@nixpkgs.nixlore.dev>
+In-Reply-To: <427532@nixpkgs.nixlore.dev>
+References: <427532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427532/commits/9e609af83a70ece401de1f4180409b1324cc3dba
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport to `release-25.05` for these PRs:
-
-- https://github.com/NixOS/nixpkgs/pull/410244
-- https://github.com/NixOS/nixpkgs/pull/414415
-- https://github.com/NixOS/nixpkgs/pull/419757
-- https://github.com/NixOS/nixpkgs/pull/422532
-- https://github.com/NixOS/nixpkgs/pull/425420
-- https://github.com/NixOS/nixpkgs/pull/427520
-- https://github.com/NixOS/nixpkgs/pull/293422
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit d9de8d96a1da105fe736d58ab03fc1dbff9586b1)
 ---
+ pkgs/by-name/zo/zoom-us/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427532
-base-commit: 3f7a24d6c01fc1875650ff6f7849126910fe9369
+diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
+index 5e757660f970..18c0d580dde3 100644
+--- a/pkgs/by-name/zo/zoom-us/package.nix
++++ b/pkgs/by-name/zo/zoom-us/package.nix
+@@ -60,23 +60,23 @@ let
+   # and often with different versions. We write them on three lines
+   # like this (rather than using {}) so that the updater script can
+   # find where to edit them.
+-  versions.aarch64-darwin = "6.4.6.53970";
+-  versions.x86_64-darwin = "6.4.6.53970";
+-  versions.x86_64-linux = "6.4.6.1370";
++  versions.aarch64-darwin = "6.4.10.56141";
++  versions.x86_64-darwin = "6.4.10.56141";
++  versions.x86_64-linux = "6.4.10.2027";
+ 
+   srcs = {
+     aarch64-darwin = fetchurl {
+       url = "https://zoom.us/client/${versions.aarch64-darwin}/zoomusInstallerFull.pkg?archType=arm64";
+       name = "zoomusInstallerFull.pkg";
+-      hash = "sha256-yNsiFZNte4432d8DUyDhPUOVbLul7gUdvr+3qK/Y+tk=";
++      hash = "sha256-LIQl+s/2WfYFIEG/ZsvpWlsWRhToB+5+ymAXCMhDqWE=";
+     };
+     x86_64-darwin = fetchurl {
+       url = "https://zoom.us/client/${versions.x86_64-darwin}/zoomusInstallerFull.pkg";
+-      hash = "sha256-Ut93qQFFN0d58wXD5r8u0B17HbihFg3FgY3a1L8nsIA=";
++      hash = "sha256-jP9ajDCo8iImS8YGFLjNMOLLh9g8uSqYIRl3aqhJAaM=";
+     };
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${versions.x86_64-linux}/zoom_x86_64.pkg.tar.xz";
+-      hash = "sha256-Y+8garSqDcKLCVv1cTiqGEfrGKpK3UoXIq8X4E8CF+8=";
++      hash = "sha256-BwYO8IlQJjZwwn/qokZ+gAgcgmAjG34uExHCajchVqs=";
+     };
+   };
+ 
+@@ -246,7 +246,10 @@ else
+     version = versions.${system} or "";
+ 
+     targetPkgs = pkgs: (linuxGetDependencies pkgs) ++ [ unpacked ];
+-    extraPreBwrapCmds = "unset QT_PLUGIN_PATH";
++    extraPreBwrapCmds = ''
++      unset QT_PLUGIN_PATH
++      unset LANG  # would break settings dialog on non-"en_XX" locales
++    '';
+     extraBwrapArgs = [ "--ro-bind ${unpacked}/opt /opt" ];
+     runScript = "/opt/zoom/ZoomLauncher";
+ 
