@@ -1,134 +1,80 @@
-From: "Arunabh" <arunabhghosh98@gmail.com>
+From: "John Soo" <john.soo@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/56] pythonPackages.pymisp: init at 2.4.174
-Date: Tue, 22 Jul 2025 00:23:24 +0000
-Message-ID: <427276.patch.500fe44443e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/56] mailsend-go: init at 1.0.10
+Date: Tue, 22 Jul 2025 00:23:25 +0000
+Message-ID: <427276.patch.64b861ffea57@nixpkgs.nixlore.dev>
 In-Reply-To: <427276@nixpkgs.nixlore.dev>
 References: <427276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/500fe44443e6f7336880e6cdd0d171ed917793c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/64b861ffea57f533d9cdabf68c3f95fd2fae273a
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: John Soo <jsoo1@users.noreply.github.com>
----
- .../python-modules/pymisp/default.nix         | 61 +++++++++++++++++++
- .../pymisp/pymisp-remove-poetry-group.patch   | 25 ++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 88 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymisp/default.nix
- create mode 100644 pkgs/development/python-modules/pymisp/pymisp-remove-poetry-group.patch
+mailsend-go is a rewrite of mailsend in go.
 
-diff --git a/pkgs/development/python-modules/pymisp/default.nix b/pkgs/development/python-modules/pymisp/default.nix
+mailsend is not receiving feature updates as of 2019-02-11.
+---
+ pkgs/tools/networking/mailsend-go/default.nix | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/tools/networking/mailsend-go/default.nix
+
+diff --git a/pkgs/tools/networking/mailsend-go/default.nix b/pkgs/tools/networking/mailsend-go/default.nix
 new file mode 100644
-index 000000000000..f8a5d16233b9
+index 000000000000..ad8f67900658
 --- /dev/null
-+++ b/pkgs/development/python-modules/pymisp/default.nix
-@@ -0,0 +1,61 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, pytestCheckHook, pytest-mock, poetry-core
-+, requests, python-dateutil, jsonschema, deprecated, setuptools
-+}:
++++ b/pkgs/tools/networking/mailsend-go/default.nix
+@@ -0,0 +1,38 @@
++{ lib, fetchFromGitHub, gitUpdater, buildGoModule }:
++let
++  pname = "mailsend-go";
 +
-+let version = "2.4.174"; in
++  version = "1.0.10";
 +
-+buildPythonPackage {
-+  pname = "pymisp";
-+  inherit version;
-+  format = "pyproject";
-+  disabled = pythonOlder "3.8";
++  owner = "muquit";
++
++  rev-prefix = "v";
++
++  url = "https://github.com/${owner}/${pname}";
++in
++
++buildGoModule {
++  inherit pname version;
 +
 +  src = fetchFromGitHub {
-+    owner = "MISP";
-+    repo = "PyMISP";
-+    rev = "v${version}";
-+    hash = "sha256-OBchUEz+ZK6XNbnFFL6nsCuXniZ0vAfdJLj6LaFC2i0=";
++    inherit owner;
++    repo = pname;
++    rev = "${rev-prefix}${version}";
++    hash = "sha256-0coNy7gUhnC9LFVYUrgecmnwq7yW2UzisWc9iQdnh/Q=";
 +  };
 +
-+  patches = [ ./pymisp-remove-poetry-group.patch ];
++  vendorHash = "sha256-Y6aAeMvQtWrTWHeNPymbUvwFQbEgdHy2DWm6emtZuxg=";
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'jsonschema = "^4.18.4"' 'jsonschema = "*"' \
-+      --replace 'requests = "^2.31.0"' 'requests = "*"' \
-+      --replace 'deprecated = "^1.2.14"' 'deprecated = "*"' \
-+      --replace 'publicsuffixlist = {version = "^0.10.0.20230730", optional = true}' ""
-+  '';
-+
-+  nativeBuildInputs = [ poetry-core setuptools ];
-+
-+  checkInputs = [ pytestCheckHook pytest-mock ];
-+
-+  propagatedBuildInputs = [
-+    requests python-dateutil jsonschema deprecated
-+  ];
-+
-+  pythonImportsCheck = [ "pymisp" ];
-+
-+  # testing optional email feature
-+  pytestFlagsArray = [ "--ignore tests/test_emailobject.py" ];
-+
-+  disabledTests = [
-+    "test_mime"
-+    "test_default_attributes"
-+    "test_feed"
-+    "test_git_vuln_finder"
-+    "test_obj_default_values"
-+    "test_object_galaxy"
-+    "test_object_tag"
-+    "test_to_dict_json_format"
-+  ];
++  passthru.updateScript = gitUpdater {
++    inherit url rev-prefix;
++  };
 +
 +  meta = with lib; {
-+    description = "Python API for MISP";
-+    homepage =  "https://github.com/MISP/PyMISP";
++    description = "Multi-platform command line tool to send mail via SMTP protocol";
++    homepage = url;
++    changelog = "https://raw.githubusercontent.com/${owner}/${pname}/${rev-prefix}${version}/ChangeLog.md";
++    license = licenses.mit;
 +    maintainers = [ maintainers.jsoo1 ];
-+    platforms = platforms.unix;
-+    license = licenses.bsd2;
++    platforms = platforms.all;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/pymisp/pymisp-remove-poetry-group.patch b/pkgs/development/python-modules/pymisp/pymisp-remove-poetry-group.patch
-new file mode 100644
-index 000000000000..0c17d0c358ec
---- /dev/null
-+++ b/pkgs/development/python-modules/pymisp/pymisp-remove-poetry-group.patch
-@@ -0,0 +1,25 @@
-+diff --git a/pyproject.toml b/pyproject.toml
-+index 7fc1a65..15548d8 100644
-+--- a/pyproject.toml
-++++ b/pyproject.toml
-+@@ -71,20 +71,6 @@ url = ['pyfaup']
-+ email = ['extract_msg', "RTFDE", "oletools"]
-+ brotli = ['urllib3']
-+ 
-+-[tool.poetry.group.dev.dependencies]
-+-requests-mock = "^1.11.0"
-+-mypy = "^1.4.1"
-+-ipython = [
-+-    {version = "<8.13.0", python = "<3.9"},
-+-    {version = "^8.13.0", python = ">=3.9"}
-+-]
-+-jupyterlab = "^4.0.3"
-+-types-requests = "^2.31.0.2"
-+-types-python-dateutil = "^2.8.19.14"
-+-types-redis = "^4.6.0.3"
-+-types-Flask = "^1.1.6"
-+-pytest-cov = "^4.1.0"
-+-
-+ [build-system]
-+ requires = ["poetry_core>=1.1", "setuptools"]
-+ build-backend = "poetry.core.masonry.api"
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 155c29d3b09a..dee82d480526 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12670,6 +12670,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff9041c61f98..dc70d2393a70 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4358,6 +4358,8 @@ with pkgs;
+     libtool = if stdenv.hostPlatform.isDarwin then cctools else libtool;
+   };
  
-   pymitv = callPackage ../development/python-modules/pymitv { };
- 
-+  pymisp = callPackage ../development/python-modules/pymisp { };
++  mailsend-go = callPackage ../tools/networking/mailsend-go { };
 +
-   pymodbus = callPackage ../development/python-modules/pymodbus { };
- 
-   pymodbus-repl = callPackage ../development/python-modules/pymodbus-repl { };
+   mailutils = callPackage ../tools/networking/mailutils {
+     sasl = gsasl;
+   };
