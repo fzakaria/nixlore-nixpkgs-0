@@ -1,46 +1,32 @@
 From: "Tomas Drtina" <tdrtina-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/55] Revert "testing/run: remove lazyDerivation"
-Date: Tue, 22 Jul 2025 00:27:05 +0000
-Message-ID: <427277.patch.b04be5cb50d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/55] Revert "nixos-install: Disable min-free"
+Date: Tue, 22 Jul 2025 00:27:06 +0000
+Message-ID: <427277.patch.04ebb78b388e@nixpkgs.nixlore.dev>
 In-Reply-To: <427277@nixpkgs.nixlore.dev>
 References: <427277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/b04be5cb50d9b3733c37f5c24b8c1df0f931eb18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277/commits/04ebb78b388e13d104b2d2c4515f9cb756f7ac41
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 7058480a9591503f9dc06b70e7cd480ef0cb2a4b.
+This reverts commit 57da0b06245ceb53d4ba43926ef14980f44221e1.
 ---
- nixos/lib/testing/run.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/ni/nixos-install/nixos-install.sh | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
-index cccc0a6fb034..4ea0b1e9a034 100644
---- a/nixos/lib/testing/run.nix
-+++ b/nixos/lib/testing/run.nix
-@@ -42,7 +42,7 @@ in
-     };
-   };
+diff --git a/pkgs/by-name/ni/nixos-install/nixos-install.sh b/pkgs/by-name/ni/nixos-install/nixos-install.sh
+index 6c7906ebfead..2a592223a921 100755
+--- a/pkgs/by-name/ni/nixos-install/nixos-install.sh
++++ b/pkgs/by-name/ni/nixos-install/nixos-install.sh
+@@ -106,8 +106,6 @@ while [ "$#" -gt 0 ]; do
+     esac
+ done
  
--  config = rec {
-+  config = {
-     rawTestDerivation = hostPkgs.stdenv.mkDerivation {
-       name = "vm-test-run-${config.name}";
- 
-@@ -64,8 +64,11 @@ in
- 
-       meta = config.meta;
-     };
+-extraBuildFlags+=('--option' 'min-free' '0')
 -
--    test = rawTestDerivation;
-+    test = lib.lazyDerivation {
-+      # lazyDerivation improves performance when only passthru items and/or meta are used.
-+      derivation = config.rawTestDerivation;
-+      inherit (config) passthru meta;
-+    };
- 
-     # useful for inspection (debugging / exploration)
-     passthru.config = config;
+ if ! test -e "$mountPoint"; then
+     echo "mount point $mountPoint doesn't exist"
+     exit 1
