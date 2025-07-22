@@ -1,17 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policy needed for PRs that are seemingly abandoned by their author
-Date: Tue, 22 Jul 2025 14:39:03 +0000
-Message-ID: <427163.c3103065578@nixpkgs.nixlore.dev>
-In-Reply-To: <427163@nixpkgs.nixlore.dev>
-References: <427163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hayabusa: unstable-2023-11-29 -> 0.3.6
+Date: Tue, 22 Jul 2025 14:39:20 +0000
+Message-ID: <427407.c3103066668@nixpkgs.nixlore.dev>
+In-Reply-To: <427407@nixpkgs.nixlore.dev>
+References: <427407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427163#issuecomment-3103065578
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427407#issuecomment-3103066668
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey folks, I think I was wrong. It seems I didn't understand that it is in fact normal to replace PRs with new ones. That's my bad and I apologize to @eclairevoyant for my mistake.
+> > Somehow I didn't see you renamed it. I thought you wouldn't do it based on your comment where you said that you would rename your own `hayabusa`. What happened? You changed your mind?
+> 
+> I already renamed my own hayabusa to `hayabusa-sec`. Now the point is just, for this package, if it is needed to add the alias or not. If not, we can keep `hayabusa` name here. For me no difference. It depends on what is the most suitable approach for fetchers like this.
 
-My two cents are that I'd personally prefer if the author of an original PR were pinged first, so they'd be given an opportunity to resume their work rather than have it replaced. IMO whether or not a PR can be considered abandoned should be a function of the author's responsiveness, not a function of time. But in this case the author was not given a chance to resume their work. Like I said, I was mistaken, and I no longer believe this is inappropriate per se, given current status quo. But my preference would be that, regardless of how long it's been, the author be given a chance to resume first.
+Fair enough, but that still contradicts what you said in your original comment. There's no need to rename this package, so please don't rename it unless there's a good reason to do so. And if that's the case, then an alias will be needed.
