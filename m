@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hayabusa: unstable-2023-11-29 -> 0.3.6
-Date: Tue, 22 Jul 2025 11:06:43 +0000
-Message-ID: <427407.rc2222189163@nixpkgs.nixlore.dev>
-In-Reply-To: <427407@nixpkgs.nixlore.dev>
-References: <427407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypr*,aquamarine,xdg-desktop-portal-hyprland: build using gcc15
+Date: Tue, 22 Jul 2025 11:06:45 +0000
+Message-ID: <427418.c3102253583@nixpkgs.nixlore.dev>
+In-Reply-To: <427418@nixpkgs.nixlore.dev>
+References: <427418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427407#discussion_r2222189163
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427418#issuecomment-3102253583
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hayabusa-rust/package.nix b/pkgs/by-name/ha/hayabusa-rust/package.nix
-> @@ -7,19 +7,19 @@
-> [...]
-> +  version = "0.3.6";
->  
->    src = fetchFromGitHub {
->      owner = "notarin";
->      repo = "hayabusa";
-> -    rev = "306167c632173f6633e51c5610fe32af7718ec25";
-> -    hash = "sha256-e2zoVIhxcE9cUypi8Uzz3YZe2JvIaEVuWOGpqHVtxn8=";
-> +    rev = "v${finalAttrs.version}";
+> I can force push this to use that approach for all the packages instead?
 
-Use tag please
+Sure.
