@@ -1,17 +1,29 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policy needed for PRs that are seemingly abandoned by their author
-Date: Tue, 22 Jul 2025 19:30:55 +0000
-Message-ID: <427163.c3104549761@nixpkgs.nixlore.dev>
-In-Reply-To: <427163@nixpkgs.nixlore.dev>
-References: <427163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.solarman: init at 1.5.1
+Date: Tue, 22 Jul 2025 19:37:14 +0000
+Message-ID: <427419.rc2223669835@nixpkgs.nixlore.dev>
+In-Reply-To: <427419.patch.65a423451e88@nixpkgs.nixlore.dev>
+References: <427419@nixpkgs.nixlore.dev> <427419.patch.65a423451e88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427163#issuecomment-3104549761
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427419#discussion_r2223669835
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IMO whether or not a PR can be considered abandoned should be a function of the author's responsiveness, not a function of time
+> diff --git a/pkgs/development/python-modules/pysolarmanv5/default.nix b/pkgs/development/python-modules/pysolarmanv5/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  pythonImportsCheck = [ "pysolarmanv5" ];
+> +
+> +  meta = {
+> +    description = "Python module to interact with Solarman Data Logging Sticks";
+> +    changelog = "https://github.com/jmccrohan/pysolarmanv5/blob/main/CHANGELOG.md";
 
-I'm in agreement of this. It's a bit difficult to give a good threshold for when someone could consider a PR abandoned purely off of the amount of time. I think if a PR is stagnant for 1 week, and then the author also fails to respond 1 week after that, then it's open for anyone to replace. The initial one week is just a grace period because we need a minimum threshold of inactivity grace.
+```suggestion
+    changelog = "https://github.com/jmccrohan/pysolarmanv5/blob/${src.tag}/CHANGELOG.md";
+```
