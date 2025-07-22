@@ -1,40 +1,32 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ly: 1.1.0 -> 1.1.1
-Date: Tue, 22 Jul 2025 19:36:59 +0000
-Message-ID: <427544.patch.1380d707a63b@nixpkgs.nixlore.dev>
-In-Reply-To: <427544@nixpkgs.nixlore.dev>
-References: <427544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdash: init at 0-unstable-2023-06-24
+Date: Tue, 22 Jul 2025 19:37:44 +0000
+Message-ID: <427542.rc2223671047@nixpkgs.nixlore.dev>
+In-Reply-To: <427542.patch.9c72a507de8e@nixpkgs.nixlore.dev>
+References: <427542@nixpkgs.nixlore.dev> <427542.patch.9c72a507de8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427544/commits/1380d707a63b21373e80fd4cf46bcb625d0c6b75
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427542#discussion_r2223671047
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adopt minor bugfix release from upstream
----
- pkgs/by-name/ly/ly/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gd/gdash/package.nix b/pkgs/by-name/gd/gdash/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  buildInputs = [
+> +    glib.dev
+> +    gtk3.dev
+> +    SDL2_mixer.dev
 
-diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
-index 5cc31fdcefb6..6867ac974ef8 100644
---- a/pkgs/by-name/ly/ly/package.nix
-+++ b/pkgs/by-name/ly/ly/package.nix
-@@ -13,14 +13,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ly";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "AnErrupTion";
-     repo = "ly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+rRvrlzV5MDwb/7pr/oZjxxDmE1kbnchyUi70xwp0Cw=";
-+    hash = "sha256-q/MFI02YdAkPdkbi8FtsM46MNalraz2MJf4Oav3fCZA=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    glib
+    gtk3
+    SDL2_mixer
+```
+This is done automatically
