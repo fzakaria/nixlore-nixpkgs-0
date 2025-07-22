@@ -1,59 +1,36 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.systems: Add warning when Rust JSON format is used
-Date: Tue, 22 Jul 2025 17:49:32 +0000
-Message-ID: <427521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.systems: Add warning when Rust JSON format is used
+Date: Tue, 22 Jul 2025 17:49:33 +0000
+Message-ID: <427521.patch.7959d0085016@nixpkgs.nixlore.dev>
+In-Reply-To: <427521@nixpkgs.nixlore.dev>
+References: <427521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427521/commits/7959d0085016e0a5728af96ee0c58b16fdd3bac2
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This format is unstable and may change without warning between releases. It is not part of the Rust
-backwards-compat guarantee.
-
-Examples:
-rust-lang/rust#144218
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This format is unstable and may change without warning
+between releases. It is not part of the Rust
+backwards-compat guarentee.
 ---
+ lib/systems/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427521
-base-commit: 27eec4088430f45fd5d7d36cb907cd261ef2092c
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 6f5be39d29ac..119e7a25dd22 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -505,7 +505,9 @@ let
+             rustcTargetSpec =
+               rust.rustcTargetSpec or (
+                 if rust ? platform then
+-                  builtins.toFile (final.rust.rustcTarget + ".json") (toJSON rust.platform)
++                  lib.warnOnInstantiate
++                    "The Rust target JSON format is unstable, and may change between releases without warning."
++                    (builtins.toFile (final.rust.rustcTarget + ".json") (toJSON (rust.platform)))
+                 else
+                   final.rust.rustcTarget
+               );
