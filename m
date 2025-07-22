@@ -1,27 +1,27 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-lsp: init at 0.1.1
-Date: Tue, 22 Jul 2025 06:44:08 +0000
-Message-ID: <427033.rc2221388371@nixpkgs.nixlore.dev>
-In-Reply-To: <427033.rc2220404629@nixpkgs.nixlore.dev>
-References: <427033@nixpkgs.nixlore.dev> <427033.rc2220404629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feat(kde): introduce Plasma6 styling plugin `Klassy`
+Date: Tue, 22 Jul 2025 06:46:02 +0000
+Message-ID: <426928.rc2221391672@nixpkgs.nixlore.dev>
+In-Reply-To: <426928.rc2217809979@nixpkgs.nixlore.dev>
+References: <426928@nixpkgs.nixlore.dev> <426928.rc2217809979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427033#discussion_r2221388371
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426928#discussion_r2221391672
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/md/md-lsp/package.nix b/pkgs/by-name/md/md-lsp/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/kde/plasma/klassy/package.nix b/pkgs/kde/plasma/klassy/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "md-lsp";
-> +  version = "0.1.0";
+> +  pname = "klassy";
+> +  version = "6.4.breeze6.4.0";
 > +
 > +  src = fetchFromGitHub {
-> +    owner = "matkrin";
-> +    repo = "md-lsp";
-> +    rev = "e73dfb76024b1f544782da232297371874f4f058";
+> +    owner = "paulmcauley";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "0hrr8kg988qzpk8mccc8kk9lah9b89wx0h47s1981wvb9bci5dpr";
 
-Just got confirmation that they added it upstream, I'll update soon.
+It is absolutely possible because SRI hashes are the exact same values, just encoded differently.
