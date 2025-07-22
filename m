@@ -1,27 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] feather-tk: init at 0.3.0
-Date: Tue, 22 Jul 2025 11:49:34 +0000
-Message-ID: <427417.rc2222276805@nixpkgs.nixlore.dev>
-In-Reply-To: <427417.patch.88b5a752cf45@nixpkgs.nixlore.dev>
-References: <427417@nixpkgs.nixlore.dev> <427417.patch.88b5a752cf45@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jul 2025 11:56:15 +0000
+Message-ID: <427417.c3102399935@nixpkgs.nixlore.dev>
+In-Reply-To: <427417@nixpkgs.nixlore.dev>
+References: <427417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427417#discussion_r2222276805
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427417#issuecomment-3102399935
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/feather-tk/package.nix b/pkgs/by-name/fe/feather-tk/package.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +  version = "0.3.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "darbyjohnston";
-> +    repo = "feather-tk";
-> +    tag = finalAttrs.version;
-> +    sha256 = "sha256-776V1nMsAatGkYNBq7QFRX28cI3/NU/2YRSbhfezr0g=";
-> +    fetchSubmodules = true;
+Hi, @GaetanLepage
 
-As this impacts the has, I recommend having it above `hash = ...`.
+Have fix hash for otio too in dedicated commit is same projet.
+If need to make dedicated PR no problem.
+
+Best Regards
