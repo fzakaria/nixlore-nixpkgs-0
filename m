@@ -1,27 +1,83 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.omnom: test snapshot workflow
-Date: Tue, 22 Jul 2025 13:19:04 +0000
-Message-ID: <426121.rc2222512354@nixpkgs.nixlore.dev>
-In-Reply-To: <426121.patch.1d47e296a0bf@nixpkgs.nixlore.dev>
-References: <426121@nixpkgs.nixlore.dev> <426121.patch.1d47e296a0bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.7.21 -> 0.8.0
+Date: Tue, 22 Jul 2025 13:26:07 +0000
+Message-ID: <426319.c3102710222@nixpkgs.nixlore.dev>
+In-Reply-To: <426319@nixpkgs.nixlore.dev>
+References: <426319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426121#discussion_r2222512354
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426319#issuecomment-3102710222
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/omnom/default.nix b/nixos/tests/omnom/default.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +      output = server.succeed("omnom create-token user addon")
-> +      match = re.search(r"Token (.+?) created", output)
-> +      assert match is not None, "Addon token not found"
-> +      token = match[1]
-> +
-> +      server.wait_for_x()
-> +      server.succeed(f"librewolf --new-window '{login_url}' >&2 &")
-> +      server.wait_for_window("Omnom \u2014 LibreWolf")
+## `nixpkgs-review` result
 
-I *think* just `"Omnom"` should work here too? `wait_for_window` doesn't look for an exact window title match IIRC, prolly abit nicer to not have to look for a UTF-8 character and the exact browser name.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426319 --skip-package servo --skip-package-regex home-assistant.*`
+Commit: `25cbeca1edd28c9f359b326eaf9de02ab4203238`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 57 packages built:
+
+- hatch
+- hatch.dist
+- prefect
+- prefect.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.ffmpy
+- python312Packages.ffmpy.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python312Packages.snakemake
+- python312Packages.snakemake-storage-plugin-s3
+- python312Packages.snakemake-storage-plugin-s3.dist
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.snakemake.dist
+- python312Packages.uv
+- python312Packages.uv-build
+- python312Packages.uv-build.dist
+- python312Packages.uv.dist
+- python312Packages.yte
+- python312Packages.yte.dist
+- python313Packages.ffmpy
+- python313Packages.ffmpy.dist
+- python313Packages.gradio
+- python313Packages.gradio-client
+- python313Packages.gradio-client.dist
+- python313Packages.gradio-pdf
+- python313Packages.gradio-pdf.dist
+- python313Packages.gradio.dist
+- python313Packages.private-gpt
+- python313Packages.private-gpt.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- snakemake (python313Packages.snakemake)
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-s3.dist
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- snakemake.dist (python313Packages.snakemake.dist)
+- python313Packages.uv
+- python313Packages.uv-build
+- python313Packages.uv-build.dist
+- python313Packages.uv.dist
+- python313Packages.yte
+- python313Packages.yte.dist
+- uv
+- zotify
+- zotify.dist
