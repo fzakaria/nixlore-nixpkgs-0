@@ -1,55 +1,159 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fwbuilder: migrate to by-name
-Date: Tue, 22 Jul 2025 15:56:01 +0000
-Message-ID: <427489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fwbuilder: migrate to by-name
+Date: Tue, 22 Jul 2025 15:56:02 +0000
+Message-ID: <427489.patch.5329425f2e0c@nixpkgs.nixlore.dev>
+In-Reply-To: <427489@nixpkgs.nixlore.dev>
+References: <427489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427489/commits/5329425f2e0c77bf2220aff541acebf0dc37b202
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate to by-name
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fw/fwbuilder/package.nix     | 56 +++++++++++++++++++++++
+ pkgs/tools/security/fwbuilder/default.nix | 56 -----------------------
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 56 insertions(+), 58 deletions(-)
+ create mode 100644 pkgs/by-name/fw/fwbuilder/package.nix
+ delete mode 100644 pkgs/tools/security/fwbuilder/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427489
-base-commit: 7d0a507de2e014b7e35ddd390edcd1c20e51edcf
+diff --git a/pkgs/by-name/fw/fwbuilder/package.nix b/pkgs/by-name/fw/fwbuilder/package.nix
+new file mode 100644
+index 000000000000..284e302f0188
+--- /dev/null
++++ b/pkgs/by-name/fw/fwbuilder/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  ninja,
++  wrapQtAppsHook,
++  wayland,
++  wayland-protocols,
++  qtwayland,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "fwbuilder";
++  version = "6.0.0-rc1";
++
++  src = fetchFromGitHub {
++    owner = "fwbuilder";
++    repo = "fwbuilder";
++    rev = "v${version}";
++    hash = "sha256-j5HjGcIqq93Ca9OBqEgSotoSXyw+q6Fqxa3hKk1ctwQ=";
++  };
++
++  postPatch = ''
++    # Avoid blanket -Werror as it triggers on any minor compiler
++    # warnings like deprecated functions or invalid indentat8ion.
++    # Leave fixing these problems to upstream.
++    substituteInPlace CMakeLists.txt --replace ';-Werror;' ';'
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    wayland
++    wayland-protocols
++    qtwayland
++  ];
++
++  meta = with lib; {
++    description = "GUI Firewall Management Application";
++    longDescription = ''
++      Firewall Builder is a GUI firewall management application for iptables,
++      PF, Cisco ASA/PIX/FWSM, Cisco router ACL and more. Firewall configuration
++      data is stored in a central file that can scale to hundreds of firewalls
++      managed from a single UI.
++    '';
++    homepage = "https://github.com/fwbuilder/fwbuilder";
++    license = licenses.gpl2Only;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.elatov ];
++  };
++}
+diff --git a/pkgs/tools/security/fwbuilder/default.nix b/pkgs/tools/security/fwbuilder/default.nix
+deleted file mode 100644
+index 284e302f0188..000000000000
+--- a/pkgs/tools/security/fwbuilder/default.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  ninja,
+-  wrapQtAppsHook,
+-  wayland,
+-  wayland-protocols,
+-  qtwayland,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "fwbuilder";
+-  version = "6.0.0-rc1";
+-
+-  src = fetchFromGitHub {
+-    owner = "fwbuilder";
+-    repo = "fwbuilder";
+-    rev = "v${version}";
+-    hash = "sha256-j5HjGcIqq93Ca9OBqEgSotoSXyw+q6Fqxa3hKk1ctwQ=";
+-  };
+-
+-  postPatch = ''
+-    # Avoid blanket -Werror as it triggers on any minor compiler
+-    # warnings like deprecated functions or invalid indentat8ion.
+-    # Leave fixing these problems to upstream.
+-    substituteInPlace CMakeLists.txt --replace ';-Werror;' ';'
+-  '';
+-
+-  nativeBuildInputs = [
+-    cmake
+-    ninja
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    wayland
+-    wayland-protocols
+-    qtwayland
+-  ];
+-
+-  meta = with lib; {
+-    description = "GUI Firewall Management Application";
+-    longDescription = ''
+-      Firewall Builder is a GUI firewall management application for iptables,
+-      PF, Cisco ASA/PIX/FWSM, Cisco router ACL and more. Firewall configuration
+-      data is stored in a central file that can scale to hundreds of firewalls
+-      managed from a single UI.
+-    '';
+-    homepage = "https://github.com/fwbuilder/fwbuilder";
+-    license = licenses.gpl2Only;
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.elatov ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bdbc642c239a..9f84e0681d4c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1088,8 +1088,6 @@ with pkgs;
+ 
+   gp-saml-gui = python3Packages.callPackage ../tools/networking/gp-saml-gui { };
+ 
+-  fwbuilder = libsForQt5.callPackage ../tools/security/fwbuilder { };
+-
+   inherit (callPackages ../tools/networking/ivpn/default.nix { })
+     ivpn
+     ivpn-service
