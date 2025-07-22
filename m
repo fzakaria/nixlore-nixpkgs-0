@@ -1,17 +1,17 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.2.18 -> 1.2.19
-Date: Tue, 22 Jul 2025 19:49:31 +0000
-Message-ID: <427428.r3044663720@nixpkgs.nixlore.dev>
-In-Reply-To: <427428@nixpkgs.nixlore.dev>
-References: <427428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcfflasher: 4.8.0 -> 4.10.0
+Date: Tue, 22 Jul 2025 19:54:05 +0000
+Message-ID: <427239.r3044679515@nixpkgs.nixlore.dev>
+In-Reply-To: <427239@nixpkgs.nixlore.dev>
+References: <427239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427428#pullrequestreview-3044663720
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427239#pullrequestreview-3044679515
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+Reviewed-by: fleaz <fleaz@users.noreply.github.com>
