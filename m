@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyuv: disable tests on loongarch64
-Date: Tue, 22 Jul 2025 19:56:27 +0000
-Message-ID: <426838.merged.1753214187@nixpkgs.nixlore.dev>
-In-Reply-To: <426838@nixpkgs.nixlore.dev>
-References: <426838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installer/nixos-generate-config: remove broadcom_sta
+Date: Tue, 22 Jul 2025 20:13:13 +0000
+Message-ID: <426831.c3104692664@nixpkgs.nixlore.dev>
+In-Reply-To: <426831@nixpkgs.nixlore.dev>
+References: <426831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426838
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426831#issuecomment-3104692664
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5a1022b4a7836525f919df926722b4b2ab59aa3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-install-fails-due-to-insecure-broadcom-driver/67053/3
