@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: drop emaryn
-Date: Tue, 22 Jul 2025 06:15:35 +0000
-Message-ID: <425953.c3101226915@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jul 2025 06:20:25 +0000
+Message-ID: <425953.c3101237232@nixpkgs.nixlore.dev>
 In-Reply-To: <425953@nixpkgs.nixlore.dev>
 References: <425953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425953#issuecomment-3101226915
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425953#issuecomment-3101237232
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about adding this new rule in the contributor guidelines? So that new contributors are aware of that from the beginning.
+That's true as well.
 
-I'm not sure about that. It just seems like common sense to me, if we start documenting things like that, where does it end? I think a good rule of thumb is, that something should have happened multiple times (aka by multiple users!) to be worth documenting - otherwise it's very much a special case. I only know about this one case, so far - I have never seen it elsewhere, yet.
+I understand, but some people are reluctant to leave breadcrumbs on proprietary platforms. Whether due to privacy concerns or personal convictions, they prefer not to leave any trace. While it might seem like common sense to you, that's not the case for everyone. Emaryn is not the first person I’ve seen do this (and not just in `nixpkgs`).
 
-I really think that the ability to delete your own comments entirely is a misfeature of GitHub. Maybe within a certain period of time (1h or so) to handle accidental secrets disclosure or something like that. But weeks after? They should just not allow it.
+Perhaps there’s room for improvement on GitHub’s side, but that’s beyond our control — which is why I suggested including this rule in the contributor’s guide.
