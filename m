@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airwindows: 0-unstable-2025-07-06 -> 0-unstable-2025-07-19
-Date: Tue, 22 Jul 2025 20:12:52 +0000
-Message-ID: <427115.merged.1753215172@nixpkgs.nixlore.dev>
-In-Reply-To: <427115@nixpkgs.nixlore.dev>
-References: <427115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] bikeshed: 5.3.2 -> 5.3.3
+Date: Tue, 22 Jul 2025 20:13:00 +0000
+Message-ID: <427109.merged.1753215180@nixpkgs.nixlore.dev>
+In-Reply-To: <427109@nixpkgs.nixlore.dev>
+References: <427109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427109
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68a09fb650dfd549823a20061afa6419bd7c9574.
+Merged into release-25.05 as d42d10d70618c5c51e7a4c849a6c2c14e9843242.
