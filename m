@@ -1,27 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oss-rebuild: init at 0-unstable-2025-07-22
-Date: Tue, 22 Jul 2025 08:29:54 +0000
-Message-ID: <427360.rc2221700806@nixpkgs.nixlore.dev>
-In-Reply-To: <427360.rc2221452058@nixpkgs.nixlore.dev>
-References: <427360@nixpkgs.nixlore.dev> <427360.rc2221452058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p2pool: 4.8.1 -> 4.9
+Date: Tue, 22 Jul 2025 08:30:25 +0000
+Message-ID: <427381.c3101644761@nixpkgs.nixlore.dev>
+In-Reply-To: <427381@nixpkgs.nixlore.dev>
+References: <427381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427360#discussion_r2221700806
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427381#issuecomment-3101644761
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/oss-rebuild/package.nix b/pkgs/by-name/os/oss-rebuild/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +buildGoModule (finalAttrs: {
-> +  pname = "oss-rebuild";
-> +  version = "unstable-2025-07-22";
-
-Yes, I'm aware of that. Just expected nix-init to comply with it. It's fixed now.
+@NixOS/nixpkgs-merge-bot merge
