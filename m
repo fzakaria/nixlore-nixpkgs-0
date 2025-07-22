@@ -1,53 +1,62 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] markdown-code-runner: 0-unstable-2025-04-18 -> 0.2.0
-Date: Tue, 22 Jul 2025 17:30:31 +0000
-Message-ID: <427516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] markdown-code-runner: 0-unstable-2025-04-18 -> 0.2.0
+Date: Tue, 22 Jul 2025 17:30:32 +0000
+Message-ID: <427516.patch.c93188c8e6ac@nixpkgs.nixlore.dev>
+In-Reply-To: <427516@nixpkgs.nixlore.dev>
+References: <427516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427516/commits/c93188c8e6acae53e7379ca32a996730ff2997f0
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../by-name/ma/markdown-code-runner/package.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427516
-base-commit: 3e919736b226935a050daffee35127b7cdca837e
+diff --git a/pkgs/by-name/ma/markdown-code-runner/package.nix b/pkgs/by-name/ma/markdown-code-runner/package.nix
+index 5cf2bb999d9a..45aa510f2e9d 100644
+--- a/pkgs/by-name/ma/markdown-code-runner/package.nix
++++ b/pkgs/by-name/ma/markdown-code-runner/package.nix
+@@ -2,23 +2,28 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  versionCheckHook,
+ }:
+ 
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "markdown-code-runner";
+-  version = "0-unstable-2025-04-18";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "drupol";
+     repo = "markdown-code-runner";
+-    rev = "9907df63574d714abcd78f9dfdf4bdda73ff30d6";
+-    hash = "sha256-Bn+IsZzV07bm5TNRX3+OOuxi3kj7d73gYPzcdIxWMi8=";
++    tag = finalAttrs.version;
++    hash = "sha256-ZKjtOJ/HaOlLE3ozGRLbG20z1pmq6rIMr8jw4pOmy4Y=";
+   };
+ 
+-  cargoHash = "sha256-HOJCnuzd6i4v1SpR4jstlpNkvSgH/4kvvE6Lsr4cgbI=";
++  cargoHash = "sha256-dwHggLxy82dhssDSerOGaB2/DQed/b8PpTLJOkX7z1Q=";
+ 
+   dontUseCargoParallelTests = true;
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++
+   meta = {
+     description = "Configurable Markdown code runner that executes and optionally replaces code blocks using external commands";
+     longDescription = ''
+@@ -35,4 +40,4 @@ rustPlatform.buildRustPackage {
+     maintainers = with lib.maintainers; [ drupol ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
