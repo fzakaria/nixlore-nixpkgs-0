@@ -1,43 +1,20 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parca-agent: 0.39.1 -> 0.39.2
-Date: Tue, 22 Jul 2025 09:58:44 +0000
-Message-ID: <427403.c3101970100@nixpkgs.nixlore.dev>
-In-Reply-To: <427403@nixpkgs.nixlore.dev>
-References: <427403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] google-chrome: 138.0.7204.100 -> 138.0.7204.157
+Date: Tue, 22 Jul 2025 09:59:24 +0000
+Message-ID: <427406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427403#issuecomment-3101970100
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427406
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #427401.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 427403`
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16440852716
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- parca-agent
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- parca-agent
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/427406
+base-commit: 141713f9af3a8670f06a52296edfa6710a208896
