@@ -1,27 +1,55 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/treefmt: add markdown-code-runner
-Date: Tue, 22 Jul 2025 15:43:02 +0000
-Message-ID: <427460.rc2222999721@nixpkgs.nixlore.dev>
-In-Reply-To: <427460.patch.a7b3b2584a7b@nixpkgs.nixlore.dev>
-References: <427460@nixpkgs.nixlore.dev> <427460.patch.a7b3b2584a7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/qbittorrent: add maintainer undefined-landmark
+Date: Tue, 22 Jul 2025 15:46:49 +0000
+Message-ID: <427481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427460#discussion_r2222999721
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427481
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/default.nix b/ci/default.nix
-> @@ -75,6 +75,30 @@ let
-> [...]
-> +              '';
-> +            in
-> +            pkgs.writeScriptBin "markdown-code-runner" ''
-> +              #!${pkgs.runtimeShell}
-> +              for file in "$@"; do
-> +                ${pkgs.markdown-code-runner}/bin/mdcr --config=${config} "$file"
-> +                ${pkgs.gnused}/bin/sed -i 's/^\s*$//g' "$file"
-> +              done
+I added myself as a maintainer for the qbittorrent service module. As mentioned in https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-3093185792 the author (@fsnkty) agrees with adding me. Now that the module is merged, this PR adds me as a maintainer.
 
-The bash wrapper doesn't handle syntax errors well, yet. It needs to collect exit codes and then exit with 1 at the end if any of the calls failed.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427481
+base-commit: 38f88b01d8128aa82b7eb698d077422c0cac8893
