@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.8.12 -> 0.9.0
-Date: Tue, 22 Jul 2025 09:56:34 +0000
-Message-ID: <427355.c3101961204@nixpkgs.nixlore.dev>
-In-Reply-To: <427355@nixpkgs.nixlore.dev>
-References: <427355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 138.0.7204.100 -> 138.0.7204.157
+Date: Tue, 22 Jul 2025 09:58:35 +0000
+Message-ID: <427401.merged.1753178315@nixpkgs.nixlore.dev>
+In-Reply-To: <427401@nixpkgs.nixlore.dev>
+References: <427401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427355#issuecomment-3101961204
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427401
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Non peut-etre" ! :D
-
-Thanks for letting me discover this, going to adopt it :)
+Merged into master as 78f194b3ae2a85dabb6789ba0929fc260687fd97.
