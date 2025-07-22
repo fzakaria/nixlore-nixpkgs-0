@@ -1,164 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.testcontainers: 4.10.0 -> 4.12.0
+Subject: [PATCH 3/6] nixos/doc/wireless: fix comments
 Date: Tue, 22 Jul 2025 12:47:23 +0000
-Message-ID: <427405.c3102573425@nixpkgs.nixlore.dev>
-In-Reply-To: <427405@nixpkgs.nixlore.dev>
-References: <427405@nixpkgs.nixlore.dev>
+Message-ID: <427437.patch.0f3f710c8687@nixpkgs.nixlore.dev>
+In-Reply-To: <427437@nixpkgs.nixlore.dev>
+References: <427437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427405#issuecomment-3102573425
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427437/commits/0f3f710c86878c769e3929692aab58f39cfbc09c
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427405`
-Commit: `310c43aba3f33646da4d8ecf8516b1c2ba9f5278`
-
+Those had been misplaced by nixfmt.
 ---
-### `x86_64-linux`
+ nixos/doc/manual/configuration/wireless.section.md | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 138 packages built:
-
-- gpt-cli
-- gpt-cli.dist
-- home-assistant-component-tests.home_connect
-- home-assistant-component-tests.mcp
-- home-assistant-component-tests.mcp_server
-- litellm
-- litellm.dist
-- mcp-proxy
-- mcp-proxy.dist
-- open-webui
-- open-webui.dist
-- private-gpt
-- private-gpt.dist
-- python312Packages.aio-pika
-- python312Packages.aio-pika.dist
-- python312Packages.aiohomeconnect
-- python312Packages.aiohomeconnect.dist
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python312Packages.cohere
-- python312Packages.cohere.dist
-- python312Packages.django-mcp-server
-- python312Packages.django-mcp-server.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
-- python312Packages.fastapi-mcp
-- python312Packages.fastapi-mcp.dist
-- python312Packages.fastmcp
-- python312Packages.fastmcp.dist
-- python312Packages.fireworks-ai
-- python312Packages.fireworks-ai.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
-- python312Packages.httpx-sse
-- python312Packages.httpx-sse.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-fireworks
-- python312Packages.langchain-fireworks.dist
-- python312Packages.langchain-mistralai
-- python312Packages.langchain-mistralai.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-sdk
-- python312Packages.langgraph-sdk.dist
-- python312Packages.langgraph.dist
-- python312Packages.lida
-- python312Packages.lida.dist
-- python312Packages.llm-command-r
-- python312Packages.llm-command-r.dist
-- python312Packages.llm-grok
-- python312Packages.llm-grok.dist
-- python312Packages.llm-mistral
-- python312Packages.llm-mistral.dist
-- python312Packages.llmx
-- python312Packages.llmx.dist
-- python312Packages.mcp
-- python312Packages.mcp.dist
-- python312Packages.mcpadapt
-- python312Packages.mcpadapt.dist
-- python312Packages.mlcroissant
-- python312Packages.mlcroissant.dist
-- python312Packages.openai-agents
-- python312Packages.openai-agents.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python312Packages.sse-starlette
-- python312Packages.sse-starlette.dist
-- python312Packages.tensorflow-datasets
-- python312Packages.tensorflow-datasets.dist
-- python312Packages.testcontainers
-- python312Packages.testcontainers.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python313Packages.aio-pika
-- python313Packages.aio-pika.dist
-- python313Packages.aiohomeconnect
-- python313Packages.aiohomeconnect.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-- python313Packages.cohere
-- python313Packages.cohere.dist
-- python313Packages.django-mcp-server
-- python313Packages.django-mcp-server.dist
-- python313Packages.fastapi-mcp
-- python313Packages.fastapi-mcp.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
-- python313Packages.fireworks-ai
-- python313Packages.fireworks-ai.dist
-- python313Packages.gradio
-- python313Packages.gradio.dist
-- python313Packages.httpx-sse
-- python313Packages.httpx-sse.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-fireworks
-- python313Packages.langchain-fireworks.dist
-- python313Packages.langchain-mistralai
-- python313Packages.langchain-mistralai.dist
-- python313Packages.langgraph
-- python313Packages.langgraph-sdk
-- python313Packages.langgraph-sdk.dist
-- python313Packages.langgraph.dist
-- python313Packages.lida
-- python313Packages.lida.dist
-- python313Packages.llm-command-r
-- python313Packages.llm-command-r.dist
-- python313Packages.llm-grok
-- python313Packages.llm-grok.dist
-- python313Packages.llm-mistral
-- python313Packages.llm-mistral.dist
-- python313Packages.llmx
-- python313Packages.llmx.dist
-- python313Packages.mcp
-- python313Packages.mcp.dist
-- python313Packages.mcpadapt
-- python313Packages.mcpadapt.dist
-- python313Packages.mlcroissant
-- python313Packages.mlcroissant.dist
-- python313Packages.openai-agents
-- python313Packages.openai-agents.dist
-- python313Packages.private-gpt
-- python313Packages.private-gpt.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.sse-starlette
-- python313Packages.sse-starlette.dist
-- python313Packages.testcontainers
-- python313Packages.testcontainers.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- rembg
-- rembg.dist
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
+diff --git a/nixos/doc/manual/configuration/wireless.section.md b/nixos/doc/manual/configuration/wireless.section.md
+index 3331935d5c17..ca581c183087 100644
+--- a/nixos/doc/manual/configuration/wireless.section.md
++++ b/nixos/doc/manual/configuration/wireless.section.md
+@@ -15,16 +15,16 @@ NixOS lets you specify networks for wpa_supplicant declaratively:
+ ```nix
+ {
+   networking.wireless.networks = {
++    # SSID with no spaces or special characters
+     echelon = {
+-      # SSID with no spaces or special characters
+       psk = "abcdefgh";
+     };
++    # SSID with spaces and/or special characters
+     "echelon's AP" = {
+-      # SSID with spaces and/or special characters
+       psk = "ijklmnop";
+     };
++    # Hidden SSID
+     echelon = {
+-      # Hidden SSID
+       hidden = true;
+       psk = "qrstuvwx";
+     };
