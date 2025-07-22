@@ -1,64 +1,28 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwupd: 2.0.12 -> 2.0.13
-Date: Tue, 22 Jul 2025 08:49:52 +0000
-Message-ID: <427391.patch.c5daa57822ac@nixpkgs.nixlore.dev>
-In-Reply-To: <427391@nixpkgs.nixlore.dev>
-References: <427391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haxor-news: unstable-2020-10-20 -> unstable-2022-04-22
+Date: Tue, 22 Jul 2025 08:50:48 +0000
+Message-ID: <427340.c3101716180@nixpkgs.nixlore.dev>
+In-Reply-To: <427340@nixpkgs.nixlore.dev>
+References: <427340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427391/commits/c5daa57822ac06785d4495633c00b4ad26e12fa8
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427340#issuecomment-3101716180
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fwupd/fwupd/compare/refs/tags/2.0.12...refs/tags/2.0.13
+## `nixpkgs-review` result
 
-Changelog: https://github.com/fwupd/fwupd/releases/tag/2.0.13
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427340`
+Commit: `d6966c3ef22eb2bfbb4c72600fc85ad74deb7a9a`
+
 ---
- pkgs/by-name/fw/fwupd/package.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fw/fwupd/package.nix b/pkgs/by-name/fw/fwupd/package.nix
-index 4707f56cca7b..901505481c22 100644
---- a/pkgs/by-name/fw/fwupd/package.nix
-+++ b/pkgs/by-name/fw/fwupd/package.nix
-@@ -76,8 +76,6 @@
-   efibootmgr,
-   tpm2-tools,
- 
--  fetchpatch2,
--
-   # passthru
-   nixosTests,
-   nix-update-script,
-@@ -135,7 +133,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fwupd";
--  version = "2.0.12";
-+  version = "2.0.13";
- 
-   # libfwupd goes to lib
-   # daemon, plug-ins and libfwupdplugin go to out
-@@ -153,7 +151,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fwupd";
-     repo = "fwupd";
-     tag = finalAttrs.version;
--    hash = "sha256-AYPrQzk28CS4Yhj2+KARt3b1SC02YifEftsSF+fKJ+Y=";
-+    hash = "sha256-iarQfen2MCgQUDST5c81+KBd8gxBqM9EO6f0fN4fZbI=";
-   };
- 
-   patches = [
-@@ -174,11 +172,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # EFI capsule is located in fwupd-efi now.
-     ./efi-app-path.patch
--
--    (fetchpatch2 {
--      url = "https://github.com/fwupd/fwupd/pull/8959.diff?full_index=1";
--      hash = "sha256-w4uf1CXSyy1pqqM4lzMZoOFhDxadcU3Tdnz0dJgLW7w=";
--    })
-   ];
- 
-   postPatch =
+  :white_check_mark: 2 packages built:
+
+- haxor-news
+- haxor-news.dist
