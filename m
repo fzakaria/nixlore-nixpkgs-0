@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] supersonic-wayland: drop darwin as supported platform
-Date: Tue, 22 Jul 2025 06:22:23 +0000
-Message-ID: <427347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic-wayland: drop darwin as supported platform
+Date: Tue, 22 Jul 2025 06:22:24 +0000
+Message-ID: <427196.c3101241379@nixpkgs.nixlore.dev>
+In-Reply-To: <427196@nixpkgs.nixlore.dev>
+References: <427196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427196#issuecomment-3101241379
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #427196.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427347
-base-commit: be125bdb1901ce41845e0ed84be28a45fb07593c
+Successfully created backport PR for `release-25.05`:
+- #427347
