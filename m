@@ -1,63 +1,55 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "canberkkoc" <canberkkoc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/56] libavif: 1.2.1 -> 1.3.0
-Date: Tue, 22 Jul 2025 00:24:09 +0000
-Message-ID: <427276.patch.5ff165918e85@nixpkgs.nixlore.dev>
-In-Reply-To: <427276@nixpkgs.nixlore.dev>
-References: <427276@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/55] MONAPP-41664: CVE-2025-48174, CVE-2025-48175 Patch on Libavif
+Date: Tue, 22 Jul 2025 00:26:11 +0000
+Message-ID: <427277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427276/commits/5ff165918e855bd0ddbe701f3f9ba8a08f37e00a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427277
 X-GitHub-Login: canberkkoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/AOMediaCodec/libavif/releases/tag/v1.3.0
----
- pkgs/by-name/li/libavif/package.nix | 19 ++-----------------
- 1 file changed, 2 insertions(+), 17 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/li/libavif/package.nix b/pkgs/by-name/li/libavif/package.nix
-index b6855d280c1d..186a7ce0cacd 100644
---- a/pkgs/by-name/li/libavif/package.nix
-+++ b/pkgs/by-name/li/libavif/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   libaom,
-   cmake,
-   pkg-config,
-@@ -32,29 +31,15 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "libavif";
--  version = "1.2.1";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "AOMediaCodec";
-     repo = "libavif";
-     rev = "v${version}";
--    hash = "sha256-cT8Q/VEJ+r971cbuZX92Gf6UX2kMOyZd4Cs2xMxS0Tw=";
-+    hash = "sha256-0J56wpXa2AVh9JUp5UY2kzWijNE3i253RKhpG5oDFJE=";
-   };
- 
--  # Adjust some tests to pass on aarch64
--  # FIXME: remove in next update
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/AOMediaCodec/libavif/commit/1e9ef51f32fa23bd7a94d8c01d5205334bc9c52f.patch";
--      hash = "sha256-4V7NpuJ+YNm103RMO47TIZaApTm3S6c5RKsjLZFNwYw=";
--    })
--
--    (fetchpatch {
--      url = "https://github.com/AOMediaCodec/libavif/commit/0f1618a25c5eba41b6fec947207d0a32ae3cc6c5.patch";
--      hash = "sha256-ORNhD4QtHmBcOYSajnZn7QMfRC3MF4rgUin/Vw+2ztA=";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace contrib/gdk-pixbuf/avif.thumbnailer.in \
-       --replace-fail '@CMAKE_INSTALL_FULL_BINDIR@/gdk-pixbuf-thumbnailer' "$out/libexec/gdk-pixbuf-thumbnailer-avif"
+Cherry pick the package bump for patching vulnerability on package version.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427277
+base-commit: 2edefbb8b9483c2b3351e0e898ee9749afeb1800
