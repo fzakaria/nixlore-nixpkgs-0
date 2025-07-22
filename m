@@ -1,15 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysilero-vad: 2.1.0 -> 2.1.1
-Date: Tue, 22 Jul 2025 10:28:18 +0000
-Message-ID: <427206.merged.1753180098@nixpkgs.nixlore.dev>
-In-Reply-To: <427206@nixpkgs.nixlore.dev>
-References: <427206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shipwright: 9.0.2 -> 9.0.5
+Date: Tue, 22 Jul 2025 10:30:15 +0000
+Message-ID: <427395.c3102132936@nixpkgs.nixlore.dev>
+In-Reply-To: <427395@nixpkgs.nixlore.dev>
+References: <427395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427206
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427395#issuecomment-3102132936
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9614705f6af55a2d685816e47cde64ed326a893.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 427395`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16440929112
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- shipwright
