@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse-backup: 2.6.26 -> 2.6.29
-Date: Tue, 22 Jul 2025 17:06:28 +0000
-Message-ID: <427511.patch.662fc0b5d8e9@nixpkgs.nixlore.dev>
-In-Reply-To: <427511@nixpkgs.nixlore.dev>
-References: <427511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krane: move to by-name
+Date: Tue, 22 Jul 2025 17:07:01 +0000
+Message-ID: <427510.c3103911710@nixpkgs.nixlore.dev>
+In-Reply-To: <427510@nixpkgs.nixlore.dev>
+References: <427510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427511/commits/662fc0b5d8e92ebd2f7930c846715364d7c000b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427510#issuecomment-3103911710
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickhouse-backup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clickhouse-backup/package.nix b/pkgs/by-name/cl/clickhouse-backup/package.nix
-index c390fd8ac046..7db90be81f6c 100644
---- a/pkgs/by-name/cl/clickhouse-backup/package.nix
-+++ b/pkgs/by-name/cl/clickhouse-backup/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "clickhouse-backup";
--  version = "2.6.26";
-+  version = "2.6.29";
- 
-   src = fetchFromGitHub {
-     owner = "Altinity";
-     repo = "clickhouse-backup";
-     rev = "v${version}";
--    hash = "sha256-CdDzIKCtOE8Q7I6YhMIi4oyjo5rnYrySvzbpcdgQH6s=";
-+    hash = "sha256-B0G4Umnolpc3bACkL3EXN+b8Szb8MnBekQ6GLZAhr/w=";
-   };
- 
-   vendorHash = "sha256-Vqudi7sl9VTWo4g+74qh9sMUOGd9OpNDlzimEPm/EtU=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 427510`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16450734009
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
