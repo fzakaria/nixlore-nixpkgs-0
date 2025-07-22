@@ -1,17 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.Slint.slint: init at 1.12.1
-Date: Tue, 22 Jul 2025 04:37:09 +0000
-Message-ID: <427177.c3100914151@nixpkgs.nixlore.dev>
-In-Reply-To: <427177@nixpkgs.nixlore.dev>
-References: <427177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pike: init at v8.0.2020
+Date: Tue, 22 Jul 2025 04:39:16 +0000
+Message-ID: <427071.rc2221097691@nixpkgs.nixlore.dev>
+In-Reply-To: <427071.rc2220388030@nixpkgs.nixlore.dev>
+References: <427071@nixpkgs.nixlore.dev> <427071.rc2220388030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427177#issuecomment-3100914151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427071#discussion_r2221097691
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe it's better to build it from source, the patching won't be needed anymore, and it'll reduce the size by 200 MB 
+> diff --git a/pkgs/by-name/pi/pike/package.nix b/pkgs/by-name/pi/pike/package.nix
+> @@ -0,0 +1,212 @@
+> [...]
+> +  pname = "pike";
+> +  version = "v8.0.2020";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "pikelang";
+> +    repo = "Pike";
+> +    rev = "${finalAttrs.version}";
+> +    sha256 = "sha256-VHfMfICtvCHdFTIjiYw9tR5g9KycR7jqdg3wT+T37mA=";
 
-Building it from source or simply using slint from nixpkgs, is in this case, the same... modulo a potential version compatibility mismatch.
+Why is this marked as resolved while not being done and ignored ?
