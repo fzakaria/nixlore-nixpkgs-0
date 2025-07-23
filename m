@@ -1,22 +1,27 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jdk{8,11,17,23,24}: always enable __structuredAttrs; cleanup
-Date: Wed, 23 Jul 2025 13:34:59 +0000
-Message-ID: <425773.c3108499080@nixpkgs.nixlore.dev>
-In-Reply-To: <425773@nixpkgs.nixlore.dev>
-References: <425773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-adapter: init at 1.3.0
+Date: Wed, 23 Jul 2025 14:43:05 +0000
+Message-ID: <425813.rc2225834534@nixpkgs.nixlore.dev>
+In-Reply-To: <425813.patch.cf18bddd6f16@nixpkgs.nixlore.dev>
+References: <425813@nixpkgs.nixlore.dev> <425813.patch.cf18bddd6f16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425773#issuecomment-3108499080
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425813#discussion_r2225834534
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did the cleanup and left some comments explaining some of the weirder changes. Other than those, the cleanup consisted of:
-- moving comments out of hooks to prevent rebuilds due to comments
-- move inputs that are always used together
-- use more common constructs (e.g `lib.optionals` vs `${if atLeast17 then "configurePlatforms" else null} = ...`)
+> diff --git a/pkgs/development/python-modules/sqlalchemy-adapter/default.nix b/pkgs/development/python-modules/sqlalchemy-adapter/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    "sqlalchemy_adapter"
+> +  ];
+> +
+> +  meta = {
+> +    description = "SQLAlchemy Adapter for PyCasbin";
+> +    homepage = "https://pypi.org/project/sqlalchemy-adapter/";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ ];
 
-Built all jdk derivations and everything seems to be okay.
-
-EDIT: it's the first time I'm doing anything like this,.so I'm especially open to suggestions! Thanks!
+New packages must have maintainers
