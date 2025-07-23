@@ -1,29 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/eval: fail on asserts when generating attrpaths
-Date: Wed, 23 Jul 2025 14:34:11 +0000
-Message-ID: <426629.rc2225807258@nixpkgs.nixlore.dev>
-In-Reply-To: <426629.rc2224612254@nixpkgs.nixlore.dev>
-References: <426629@nixpkgs.nixlore.dev> <426629.rc2224612254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] formats.kdl: init (usage ergonomics)
+Date: Wed, 23 Jul 2025 14:42:51 +0000
+Message-ID: <426828.c3108954370@nixpkgs.nixlore.dev>
+In-Reply-To: <426828@nixpkgs.nixlore.dev>
+References: <426828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426629#discussion_r2225807258
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-3108954370
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -113,14 +113,6 @@ with pkgs;
-> [...]
-> -  ### Evaluating the entire Nixpkgs naively will fail, make failure fast
-> -  AAAAAASomeThingsFailToEvaluate = throw ''
-> -    Please be informed that this pseudo-package is not the only part
-> -    of Nixpkgs that fails to evaluate. You should not evaluate
-> -    entire Nixpkgs without some special measures to handle failing
-> -    packages, like using pkgs/top-level/release-attrpaths-superset.nix.
-> -  '';
-> -
+> Having functions (that aren't package expressions) at the top-level would be confusing.
 
-> (It would be cool to catch evaluation errors in non‐recursed package sets too but I don’t know how much of a pain that would be.)
-
-It would increase eval time, ofc. But I'm also not clear how we'd report rebuilds then, we couldn't really track which packages are rebuilds for hydra and which are not. Or could we?
+Already happens a ton (just open up Noogle and scroll down past the subattrs). I don't *like* it - I wish there was a separate output for functions that rely on `pkgs` - but there is precedence for it.
