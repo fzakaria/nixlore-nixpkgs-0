@@ -1,93 +1,82 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] go-httpbin: init at 2.18.3, nixos/go-httpbin: init module
-Date: Wed, 23 Jul 2025 12:49:39 +0000
-Message-ID: <427717.c3107994939@nixpkgs.nixlore.dev>
-In-Reply-To: <427717@nixpkgs.nixlore.dev>
-References: <427717@nixpkgs.nixlore.dev>
+Subject: Xfce4: doesn't respond to Fn keys except brightness
+Date: Wed, 23 Jul 2025 12:52:52 +0000
+Message-ID: <427732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427717#issuecomment-3107994939
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427732
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.05)
 
-Command: `nixpkgs-review pr 427717`
-Commit: [`5ee448a71ef5933d3ece5a3928ae00bc3d229c0c`](https://github.com/NixOS/nixpkgs/commit/5ee448a71ef5933d3ece5a3928ae00bc3d229c0c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ee448a71ef5933d3ece5a3928ae00bc3d229c0c..pull/427717/head))
-Merge: [`14a52447d8381ac80098afe458c90f8dc156cfe2`](https://github.com/NixOS/nixpkgs/commit/14a52447d8381ac80098afe458c90f8dc156cfe2)
+### Describe the bug
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16470867871
+Xfce doesn't respond on Fn keys such as: "Quick Search", "Disable TouchPad", multimedia keys, "Lock session" (similar to Meta + L on Windows).
 
-Download packages from cache:
+### Steps to reproduce
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-427717-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/6l73yygaj7lla4q57i8x7i62yvgkq0b3-go-httpbin-2.18.3
+Install xfce with configuration:
+```nix
+services.xserver.enable = true;
+services.xserver.desktopManager.xfce.enable = true;
+services.xserver.desktopManager.xfce.enableWaylandSession = true;
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-427717-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/wfmsrqsjiqzxc4ypw69frpys1p4q3izy-go-httpbin-2.18.3
+Try to use Fn keys.
+
+### Expected behaviour
+
+All missed keys should work
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
 ```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-427717-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/zf5xa9g5339llj10x3yjbxaadfq4vx2d-go-httpbin-2.18.3
-```
----
-### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+### Additional context
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+_No response_
 
-  :white_check_mark: 1 package built:
+### System metadata
 
-- go-httpbin
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.6-zen1, NixOS, 25.05 (Warbler), 25.05.806796.92c2e04a4755`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos-25.05, unstable"`
+ - nixpkgs: `/nix/store/1hb3jxk3xxvhmc2mgx3jjglnijxzradn-nixos-25.05/nixos`
+
+### Notify maintainers
+
+
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
 
-  :white_check_mark: 1 package built:
+### I assert that this issue is relevant for Nixpkgs
 
-- go-httpbin
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- go-httpbin
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- go-httpbin
+GitHub: https://github.com/NixOS/nixpkgs/issues/427732
