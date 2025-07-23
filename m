@@ -1,31 +1,30 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gstools: 1.6.1 -> 1.7.0
-Date: Tue, 22 Jul 2025 22:23:54 +0000
-Message-ID: <426988.rc2223938833@nixpkgs.nixlore.dev>
-In-Reply-To: <426988.patch.aa565ae949b8@nixpkgs.nixlore.dev>
-References: <426988@nixpkgs.nixlore.dev> <426988.patch.aa565ae949b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcu: init at 1.1.119
+Date: Wed, 23 Jul 2025 00:24:00 +0000
+Message-ID: <427032.rc2224064048@nixpkgs.nixlore.dev>
+In-Reply-To: <427032.rc2221378960@nixpkgs.nixlore.dev>
+References: <427032@nixpkgs.nixlore.dev> <427032.rc2221378960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426988#discussion_r2223938833
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427032#discussion_r2224064048
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gstools/default.nix b/pkgs/development/python-modules/gstools/default.nix
-> @@ -5,58 +5,71 @@
-> [...]
->    pyproject = true;
+> diff --git a/pkgs/by-name/li/libftdi1/package.nix b/pkgs/by-name/li/libftdi1/package.nix
+> @@ -90,6 +90,10 @@ stdenv.mkDerivation {
+>        cp -r doc/html "$out/share/doc/libftdi1/"
+>      '';
 >  
->    src = fetchFromGitHub {
->      owner = "GeoStat-Framework";
->      repo = "GSTools";
->      tag = "v${version}";
-> -    hash = "sha256-Aieuk0Xjlut8rTZoFHcBpPtyIj/fstMrHiiKyDOpQlg=";
-> +    hash = "sha256-5Aaa5Um9yTIAFURW7xd9x1ukhheD7zr1Gj5MQWd/idU=";
+> +  preFixup = ''
+> +    substituteInPlace $out/lib/pkgconfig/libftdi1.pc --replace-fail "libdir=${placeholder "out"}/${placeholder "out"}/lib" "libdir=${placeholder "out"}/lib"
+> +  '';
+> +
 
+I'm sure there's a nixpkgs-specific thing for cmake I'm doing wrong here, but I don't see what upstream is doing wrong here. This is what libftdi1 has in it's CMakeLists.txt:
 ```
-error: hash mismatch in fixed-output derivation '/nix/store/wsvcv1aafhh6d5xqvvhjgsc1il37apc3-source.drv':
-         specified: sha256-5Aaa5Um9yTIAFURW7xd9x1ukhheD7zr1Gj5MQWd/idU=
-            got:    sha256-rQ7mSa1BWAaRiiE6aQD6jl8BktihY9bjFJV+5eT9n/M=
+    set(libdir ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR})
 ```
+
+where the cmake docs have `CMAKE_INSTALL_PREFIX` conventionally set to /usr/local and `CMAKE_INSTALL_LIBDIR` conventionally set to `lib`. It just so happens that in the cmake setup hook, `CMAKE_INSTALL_PREFIX` is set to a nix output path, as is `CMAKE_INSTALL_LIBDIR`, so we end up with an invalid path that looks like `/nix/store/.../nix/store/...`. I think the onus is on nixpkgs to make the installation work, not libftdi1. Is there another way you think this problem could be solved?
