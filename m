@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jaco Malan" <jacomalan.12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] p2pool: 4.7 -> 4.8
-Date: Wed, 23 Jul 2025 00:23:32 +0000
-Message-ID: <427608.patch.0357a92d0977@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] maintainers: add JacoMalan1
+Date: Wed, 23 Jul 2025 00:23:33 +0000
+Message-ID: <427608.patch.bf99931ea733@nixpkgs.nixlore.dev>
 In-Reply-To: <427608@nixpkgs.nixlore.dev>
 References: <427608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427608/commits/0357a92d0977a1992d14e76e93b115ac73ae3135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427608/commits/bf99931ea733302554dc3cfac6cfcc27ac283994
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7c7cd4da982d846de63284efb102fd0ae4127c18)
+(cherry picked from commit 999af6fa0d0e5d59b501313a3b55f5fe5c3901d6)
 ---
- pkgs/by-name/p2/p2pool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/p2/p2pool/package.nix b/pkgs/by-name/p2/p2pool/package.nix
-index 23e76b810f0f..a10acdf65546 100644
---- a/pkgs/by-name/p2/p2pool/package.nix
-+++ b/pkgs/by-name/p2/p2pool/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "p2pool";
--  version = "4.7";
-+  version = "4.8";
- 
-   src = fetchFromGitHub {
-     owner = "SChernykh";
-     repo = "p2pool";
-     rev = "v${version}";
--    hash = "sha256-F8kgoGgnFk6vE1nNnV6TShwnEAnqxD1wbsCAnL7mHRM=";
-+    hash = "sha256-D1yQMcgRYVZf3/VGCmp6ZGu5YlWUmvlCx3pZqQF7JDM=";
-     fetchSubmodules = true;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6fec3c2603bc..fbe03d7f865c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11021,6 +11021,13 @@
+     githubId = 45084216;
+     keys = [ { fingerprint = "1BF9 8D10 E0D0 0B41 5723  5836 4C13 3A84 E646 9228"; } ];
    };
- 
++  JacoMalan1 = {
++    name = "Jaco Malan";
++    email = "jacom@codelog.co.za";
++    github = "JacoMalan1";
++    githubId = 10290409;
++    keys = [ { fingerprint = "339C 9213 7F2D 5D6E 2B6A  6E98 240B B4C4 27BC 327A"; } ];
++  };
+   jaculabilis = {
+     name = "Tim Van Baak";
+     email = "tim.vanbaak@gmail.com";
