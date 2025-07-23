@@ -1,19 +1,17 @@
-From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.slack-sdk: 3.35.0 -> 3.36.0
-Date: Wed, 23 Jul 2025 08:45:19 +0000
-Message-ID: <427557.r3046347046@nixpkgs.nixlore.dev>
-In-Reply-To: <427557@nixpkgs.nixlore.dev>
-References: <427557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: remove patch in favor of meson flag
+Date: Wed, 23 Jul 2025 08:47:03 +0000
+Message-ID: <427593.c3106570538@nixpkgs.nixlore.dev>
+In-Reply-To: <427593@nixpkgs.nixlore.dev>
+References: <427593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427557#pullrequestreview-3046347046
-X-GitHub-Login: JacoMalan1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427593#issuecomment-3106570538
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Nice. @jmbaur Did the meson configs upstream learn this behavior in some patch release? Or did we just miss it the first time around?j
 
-LGTM
-
-Reviewed-by: JacoMalan1 <JacoMalan1@users.noreply.github.com>
+It appears we just missed it! https://github.com/systemd/systemd/commit/0abd510f7f628d0369f0814b671302e93c62b161
