@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux_6_12: 6.12.34 -> 6.12.35
-Date: Wed, 23 Jul 2025 16:41:14 +0000
-Message-ID: <427794.r3048248932@nixpkgs.nixlore.dev>
-In-Reply-To: <427794@nixpkgs.nixlore.dev>
-References: <427794@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 16:44:01 +0000
+Message-ID: <427797.r3048259490@nixpkgs.nixlore.dev>
+In-Reply-To: <427797@nixpkgs.nixlore.dev>
+References: <427797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427794#pullrequestreview-3048248932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427797#pullrequestreview-3048259490
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,4 +25,4 @@ Occasionally, it is not possible to cherry-pick exactly the same patch. This mos
 > [!WARNING]
 > Couldn't locate original commit hash in message of cfcaf03833285d4fd109ac94c07ff0dbeec9ddb7.
 
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/16476524831/job/46579533028?pr=427794) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/16476568731/job/46579690035?pr=427797) with slightly better highlighting._
