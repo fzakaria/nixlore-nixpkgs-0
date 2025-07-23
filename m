@@ -1,27 +1,15 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shipwright: 9.0.2 -> 9.0.5
-Date: Tue, 22 Jul 2025 23:52:01 +0000
-Message-ID: <427395.r3045165958@nixpkgs.nixlore.dev>
-In-Reply-To: <427395@nixpkgs.nixlore.dev>
-References: <427395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-wanxiang: 8.7.7 -> 9.1.3
+Date: Wed, 23 Jul 2025 00:41:20 +0000
+Message-ID: <427313.c3105253531@nixpkgs.nixlore.dev>
+In-Reply-To: <427313@nixpkgs.nixlore.dev>
+References: <427313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427395#pullrequestreview-3045165958
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427313#issuecomment-3105253531
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427395`
-Commit: `83c5978fd7e05a19fc8e1430c7cec841a8ceb036`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shipwright
+@NixOS/nixpkgs-merge-bot merge
