@@ -1,15 +1,26 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] p2pool: 4.4 -> 4.8.1
-Date: Wed, 23 Jul 2025 23:37:02 +0000
-Message-ID: <427608.closed.1753313822@nixpkgs.nixlore.dev>
-In-Reply-To: <427608@nixpkgs.nixlore.dev>
-References: <427608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nitransforms: 24.1.2 -> 25.0.0
+Date: Wed, 23 Jul 2025 23:47:53 +0000
+Message-ID: <427636.rc2226966561@nixpkgs.nixlore.dev>
+In-Reply-To: <427636.rc2226656511@nixpkgs.nixlore.dev>
+References: <427636@nixpkgs.nixlore.dev> <427636.rc2226656511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427608
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427636#discussion_r2226966561
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/nitransforms/default.nix b/pkgs/development/python-modules/nitransforms/default.nix
+> @@ -13,14 +13,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "nitransforms";
+> -  version = "24.1.2";
+> +  version = "25.0.0";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.8";
+
+Pushed, also did some minor cleanups.
