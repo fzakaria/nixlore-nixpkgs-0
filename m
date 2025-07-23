@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddns-go: 6.11.3 -> 6.12.0
-Date: Wed, 23 Jul 2025 20:05:41 +0000
-Message-ID: <427852.patch.15c16a2cecec@nixpkgs.nixlore.dev>
-In-Reply-To: <427852@nixpkgs.nixlore.dev>
-References: <427852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] vmware-workstation: 17.6.3 -> 17.6.4
+Date: Wed, 23 Jul 2025 20:07:40 +0000
+Message-ID: <427802.c3109986031@nixpkgs.nixlore.dev>
+In-Reply-To: <427802@nixpkgs.nixlore.dev>
+References: <427802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427852/commits/15c16a2cececb86b71355dde03840caad93fd5a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427802#issuecomment-3109986031
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddns-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> @jonhermansen Please read the log before posting this as a failed review. This was not helpful.
+>
+> This is a fetch restricted package - you have to download the files manually.
 
-diff --git a/pkgs/by-name/dd/ddns-go/package.nix b/pkgs/by-name/dd/ddns-go/package.nix
-index 6599cf0a62f3..18b228f77cbc 100644
---- a/pkgs/by-name/dd/ddns-go/package.nix
-+++ b/pkgs/by-name/dd/ddns-go/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "ddns-go";
--  version = "6.11.3";
-+  version = "6.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "jeessy2";
-     repo = "ddns-go";
-     rev = "v${version}";
--    hash = "sha256-65j1hZqnpSRpDmkzjb8ciJoVGHbV2xuOwBLcsW65eOE=";
-+    hash = "sha256-6syI3XQNiERqxHUWmquNGHyKHymVkVgD8Yh2iZoek4g=";
-   };
- 
--  vendorHash = "sha256-oHiREhvqu14z5StjzD4PgtFasYQ0X435eMCRMiWUzg0=";
-+  vendorHash = "sha256-0HH5KkMVQzD/xyaue9Sh6CE5dI/aZJMwei7ynhzp9dc=";
- 
-   ldflags = [
-     "-X main.version=${version}"
+Sorry, I had a problem with nixpkgs-review so I triggered the github action, but obviously the file will not be available. Did not mean to create extra noise.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427802`
+Commit: `a5ce3f388e43ed09edcb2c1b446034ce273ce5db`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vmware-workstation
