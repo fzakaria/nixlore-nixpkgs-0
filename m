@@ -1,26 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 138.0.7204.100 -> 138.0.7204.157
-Date: Wed, 23 Jul 2025 19:43:30 +0000
-Message-ID: <427401.c3109912913@nixpkgs.nixlore.dev>
-In-Reply-To: <427401@nixpkgs.nixlore.dev>
-References: <427401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kavita: 0.8.5.11 -> 0.8.7
+Date: Wed, 23 Jul 2025 19:49:22 +0000
+Message-ID: <427104.c3109927087@nixpkgs.nixlore.dev>
+In-Reply-To: <427104@nixpkgs.nixlore.dev>
+References: <427104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427401#issuecomment-3109912913
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427104#issuecomment-3109927087
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but given the state of how google-chrome was before Jon and I got in
-
-Can you elaborate on that?
-
-Because I personally feel like `google-chrome` went downhill since it was split from `chromium` and is no longer being dragged along in `chromium` bumps.
-
-There was only a single regression (#306010) in years before the split due to an upstream bug, which could not be patched against in the traditional sense, because this is a proprietary binary package, unlike `chromium`.
-A regression that affected some Wayland users, in an update that contained 20+ security fixes, with multiple easy workarounds until upstream landed and released the proper fix.
-
-Compare that to critical security updates that are skipped or weeks behind and fairly unhelpful commit messages.
-
-Security-critical packages like browsers come with additional responsibilities, which, in my opinion, have not been met by you two since it this `google-chrome` was split.
+As suggested by @nevivurn, I removed the restore-migrations patch since it's not needed for the 24.11 -> 25.05 upgrade path. I agree with this approach and added a comment explaining upstream's migration behavior for future reference.
