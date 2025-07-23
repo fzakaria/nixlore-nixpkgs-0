@@ -1,19 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: unset PKG_CONFIG_*
-Date: Wed, 23 Jul 2025 16:09:13 +0000
-Message-ID: <427574.r3048147974@nixpkgs.nixlore.dev>
-In-Reply-To: <427574@nixpkgs.nixlore.dev>
-References: <427574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] tokyonight-gtk-theme: 0-unstable-2025-04-24 -> 0-unstable-2025-07-21
+Date: Wed, 23 Jul 2025 16:15:51 +0000
+Message-ID: <427711.r3048167533@nixpkgs.nixlore.dev>
+In-Reply-To: <427711@nixpkgs.nixlore.dev>
+References: <427711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427574#pullrequestreview-3048147974
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427711#pullrequestreview-3048167533
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Code removal LGTM; doing a build.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
