@@ -1,10 +1,12 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] koto{,-ls}: 0.15.3 -> 0.16.0
-Date: Wed, 23 Jul 2025 17:53:16 +0000
-Message-ID: <427820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] koto: 0.15.3 -> 0.16.0
+Date: Wed, 23 Jul 2025 17:53:17 +0000
+Message-ID: <427820.patch.76c4605fabea@nixpkgs.nixlore.dev>
+In-Reply-To: <427820@nixpkgs.nixlore.dev>
+References: <427820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427820/commits/76c4605fabea25b888c5e6ea2d49a7b39d3a2d74
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,48 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/koto-lang/koto/blob/v0.16.0/CHANGELOG.md
 Diff: https://github.com/koto-lang/koto/compare/v0.15.3...v0.16.0
-
-Changelog: https://github.com/koto-lang/koto-ls/releases/tag/v0.16.0
-Diff: https://github.com/koto-lang/koto-ls/compare/v0.15.3...v0.16.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ko/koto/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427820
-base-commit: cbc293dd9fd24012aa7e7086dbff41dad1265c1e
+diff --git a/pkgs/by-name/ko/koto/package.nix b/pkgs/by-name/ko/koto/package.nix
+index 3d82d8b3682b..0525e87dbe88 100644
+--- a/pkgs/by-name/ko/koto/package.nix
++++ b/pkgs/by-name/ko/koto/package.nix
+@@ -9,17 +9,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "koto";
+-  version = "0.15.3";
++  version = "0.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "koto-lang";
+     repo = "koto";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-sFADZj0mBe8TQ2x6NeXLqvvXK13WhVGD2anGWoWrSZw=";
++    hash = "sha256-KdwKJ0ZKKHU+Fe/TTIITHOyRH9uoJ3LU3qXqUwpJI6g=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-Ok4rgqiQ7N5knXdb0Mfn3fYPPLXoRtOZVv8RvWR2h3k=";
++  cargoHash = "sha256-5uWCpTnGbqoogOxSD2GcXMjQpoYIp1GfB9k4bd+Easc=";
+ 
+   postPatch = ''
+     tomlq -ti 'del(.bench)' crates/koto/Cargo.toml
