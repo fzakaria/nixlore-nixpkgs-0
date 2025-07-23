@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.camlgpc: init at 1.2
-Date: Wed, 23 Jul 2025 08:55:03 +0000
-Message-ID: <427604.merged.1753260903@nixpkgs.nixlore.dev>
-In-Reply-To: <427604@nixpkgs.nixlore.dev>
-References: <427604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ocamlPackages.camlgpc: init at 1.2
+Date: Wed, 23 Jul 2025 08:55:47 +0000
+Message-ID: <427690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427604
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427690
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b3896f81da8caed67ec46fbe9155d13ea07df68.
+Bot-based backport to `release-25.05`, triggered by a label in #427604.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427690
+base-commit: 95d9b65a9dc41af2f915bbfec046b711e51ee390
