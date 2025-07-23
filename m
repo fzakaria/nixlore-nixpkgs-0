@@ -1,31 +1,15 @@
-From: "RatCornu" <balthazar.patiachvili@crans.org>
+From: "caseymatt" <caseymatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/szurubooru: change python3.12 to python3
-Date: Wed, 23 Jul 2025 18:17:48 +0000
-Message-ID: <427826.patch.f07a87c1e56a@nixpkgs.nixlore.dev>
-In-Reply-To: <427826@nixpkgs.nixlore.dev>
-References: <427826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabiew: 0.10.1 -> 0.11.0
+Date: Wed, 23 Jul 2025 18:18:23 +0000
+Message-ID: <427821.c3109648650@nixpkgs.nixlore.dev>
+In-Reply-To: <427821@nixpkgs.nixlore.dev>
+References: <427821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427826/commits/f07a87c1e56a3b83f65fb5f1a70d038130ee270c
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427821#issuecomment-3109648650
+X-GitHub-Login: caseymatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/szurubooru.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/szurubooru.nix b/nixos/modules/services/web-apps/szurubooru.nix
-index 95b1a7ad7e8b..90d4bf1a74ee 100644
---- a/nixos/modules/services/web-apps/szurubooru.nix
-+++ b/nixos/modules/services/web-apps/szurubooru.nix
-@@ -15,7 +15,7 @@ let
-     types
-     ;
-   format = pkgs.formats.yaml { };
--  python = pkgs.python312;
-+  python = pkgs.python3;
- in
- 
- {
+Looks like the bot already got to this: https://github.com/NixOS/nixpkgs/pull/427323
