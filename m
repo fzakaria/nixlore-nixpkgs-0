@@ -1,23 +1,60 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "getreu" <getreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] mastodon: 4.3.9 -> 4.3.10
-Date: Wed, 23 Jul 2025 15:17:31 +0000
-Message-ID: <427774.rc2225927077@nixpkgs.nixlore.dev>
-In-Reply-To: <427774.patch.74afb7b671c2@nixpkgs.nixlore.dev>
-References: <427774@nixpkgs.nixlore.dev> <427774.patch.74afb7b671c2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tpnote_1.25.12_=E2=86=92_1.25.13?=
+Date: Wed, 23 Jul 2025 15:23:27 +0000
+Message-ID: <427775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427774#discussion_r2225927077
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427775
+X-GitHub-Login: getreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-> @@ -5,20 +5,19 @@
->    patches ? [ ],
->  }:
->  let
-> -  version = "4.3.9";
-> +  version = "4.4.2";
+### Nixpkgs version
 
-Incorrect version.
+- Unstable (25.11)
+
+### Package name
+
+tpnote
+
+### Upstream version
+
+1.25.13
+
+### Nixpkgs version
+
+1.25.12
+
+### Changelog
+
+https://github.com/getreu/tp-note/releases/tag/v1.25.13
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/427775
