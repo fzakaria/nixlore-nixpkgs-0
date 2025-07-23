@@ -1,47 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Abdillah" <Abdillah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orchard: 0.36.0 -> 0.37.0
-Date: Wed, 23 Jul 2025 08:03:08 +0000
-Message-ID: <427677.patch.abdfcc5f3a1d@nixpkgs.nixlore.dev>
-In-Reply-To: <427677@nixpkgs.nixlore.dev>
-References: <427677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpactor: use supplied php package for runtime basis (add enabled extension)
+Date: Wed, 23 Jul 2025 08:03:33 +0000
+Message-ID: <427672.rc2224746125@nixpkgs.nixlore.dev>
+In-Reply-To: <427672.patch.03e6d9f7a00e@nixpkgs.nixlore.dev>
+References: <427672@nixpkgs.nixlore.dev> <427672.patch.03e6d9f7a00e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427677/commits/abdfcc5f3a1d20e9f688f8ce5df1b3ff382a5cbf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427672#discussion_r2224746125
+X-GitHub-Login: Abdillah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/or/orchard/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ph/phpactor/package.nix b/pkgs/by-name/ph/phpactor/package.nix
+> @@ -3,6 +3,14 @@
+>    fetchFromGitHub,
+>    installShellFiles,
+>    php,
+> +  phpRuntime ? php.withExtensions (
+> +    { all, ... }:
+> +    with all;
+> +    [
 
-diff --git a/pkgs/by-name/or/orchard/package.nix b/pkgs/by-name/or/orchard/package.nix
-index 05924132cef8..2f85633231a3 100644
---- a/pkgs/by-name/or/orchard/package.nix
-+++ b/pkgs/by-name/or/orchard/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "orchard";
--  version = "0.36.0";
-+  version = "0.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = "orchard";
-     rev = version;
--    hash = "sha256-1i62fKxuLYtLIUSbUZ4nu3I1r9V6PUhaWpspH/H7k+Q=";
-+    hash = "sha256-V5pBiF1IIfyyZIAoHnAccZ6YNddA4MosEJROJVEpwoo=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -24,7 +24,7 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-dWx4Ivw25H07rd0pNC3VecS7QcIc9ikEwjjUS53SefU=";
-+  vendorHash = "sha256-VHEj4y7XSfdbSeBo9+ZwBZXUj/ur0w6gPrxCt2xNQMM=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+In my POV, it is more user friendly to append the extensions instead of hard-specify them:
+
+```
+{ all, enabled, ... }:
+with all;
+enabled ++ [
+# ...
+```
+
+If the above actually works (the passed PHP's extensions getting appended with hard-coded extensions), we may not need another `phpRuntime` parameter. Then just use `php` all together.
+
+What do you all think?
