@@ -1,17 +1,27 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gradio-client: 0.10.1 -> 0.11.0 python3Packages.gradio: 5.29.0 -> 5.38.1
-Date: Wed, 23 Jul 2025 22:21:49 +0000
-Message-ID: <427872.c3110638952@nixpkgs.nixlore.dev>
-In-Reply-To: <427872@nixpkgs.nixlore.dev>
-References: <427872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duff: unpin autotools
+Date: Wed, 23 Jul 2025 22:24:53 +0000
+Message-ID: <427762.c3110654440@nixpkgs.nixlore.dev>
+In-Reply-To: <427762@nixpkgs.nixlore.dev>
+References: <427762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427872#issuecomment-3110638952
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427762#issuecomment-3110654440
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec, it looks like you're running nixfmt 1.0.0 locally, but nixpkgs ci still uses an older version of nixfmt (fixing that is happening in https://github.com/NixOS/nixpkgs/pull/427437).
+## `nixpkgs-review` result
 
-If you use flakes, `nix fmt` should do the right thing.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427762`
+Commit: `a69e41e8b75268ccd5a699e4af18d805bd5c9301`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- duff
