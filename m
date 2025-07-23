@@ -1,21 +1,15 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lisp-modules: Fetch systems over HTTPS
-Date: Wed, 23 Jul 2025 17:13:40 +0000
-Message-ID: <427484.c3109468095@nixpkgs.nixlore.dev>
-In-Reply-To: <427484@nixpkgs.nixlore.dev>
-References: <427484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdash: init at 0-unstable-2023-06-24
+Date: Wed, 23 Jul 2025 17:15:12 +0000
+Message-ID: <427542.c3109472280@nixpkgs.nixlore.dev>
+In-Reply-To: <427542@nixpkgs.nixlore.dev>
+References: <427542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427484#issuecomment-3109468095
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427542#issuecomment-3109472280
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it makes sense to switch to https. 
-
-But, if we do it now, there'll be a large merge conflict with staging (after a recent mass bump). What do you think about waiting for that to reach master first? Or about retargeting to staging?
-
-See: 
-- https://github.com/NixOS/nixpkgs/pull/424897
-- https://nixpk.gs/pr-tracker.html?pr=424897
+According to the source, it should work on Mac, too. But I don't want to start tinkering without the hardware. You think it's okay to make it it Linux-only, create an issue, and wait for some macface to create a PR?
