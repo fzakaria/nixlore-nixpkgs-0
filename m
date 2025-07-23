@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wpa_supplicant: harden and run as unprivileged user
-Date: Wed, 23 Jul 2025 21:51:35 +0000
-Message-ID: <427528.rc2226778393@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 22:04:51 +0000
+Message-ID: <427528.rc2226807440@nixpkgs.nixlore.dev>
 In-Reply-To: <427528.rc2226684030@nixpkgs.nixlore.dev>
 References: <427528@nixpkgs.nixlore.dev> <427528.rc2226684030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#discussion_r2226778393
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#discussion_r2226807440
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++	if (grp != NULL) {
 > ++		lchown(ctrl->local.sun_path, -1, grp->gr_gid);
 
-> Shouldn’t the socket be owned by the creating user and group by default?
-
-No, that's in fact what `wpa_cli` would do without the patch. It doesn't work because then the `wpa_supplicant` daemon can't access the socket.
+I am sorry – I missed the important bit you also mentioned in the comment: That the socket is created by the client and not the daemon.
