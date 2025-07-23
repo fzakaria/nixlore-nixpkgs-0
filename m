@@ -1,27 +1,23 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook-desktop: 0.9.24 -> 0.9.25
-Date: Wed, 23 Jul 2025 17:01:27 +0000
-Message-ID: <427801.c3109435038@nixpkgs.nixlore.dev>
-In-Reply-To: <427801@nixpkgs.nixlore.dev>
-References: <427801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imageio: fix build, enable most tests
+Date: Wed, 23 Jul 2025 17:02:03 +0000
+Message-ID: <427800.rc2226178657@nixpkgs.nixlore.dev>
+In-Reply-To: <427800.rc2226170277@nixpkgs.nixlore.dev>
+References: <427800@nixpkgs.nixlore.dev> <427800.rc2226170277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427801#issuecomment-3109435038
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427800#discussion_r2226178657
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/imageio/0003-tests-replace-libgl-runtime-lookup-with-build-time-l.patch b/pkgs/development/python-modules/imageio/0003-tests-replace-libgl-runtime-lookup-with-build-time-l.patch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The only actual change is to rebase it so that it applies cleanly (no fuzzing.)
 
-Command: `nixpkgs-review pr 427801`
-Commit: `b24f9ea06e67b2b905c3220c6d419a60944d4778`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lockbook-desktop
+I prefer patches to be in `git format-patch` format, exported like so:
+```
+git format-patch --zero-commit --signoff --minimal --full-index --no-signature <tag>
+```
+Can revert if you think it ought to be completely minimal.
