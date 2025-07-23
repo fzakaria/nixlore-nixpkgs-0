@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.gstools: 1.6.1 -> 1.7.0
-Date: Wed, 23 Jul 2025 16:49:07 +0000
-Message-ID: <426988.rc2226152347@nixpkgs.nixlore.dev>
-In-Reply-To: <426988.patch.21bdd3714f63@nixpkgs.nixlore.dev>
-References: <426988@nixpkgs.nixlore.dev> <426988.patch.21bdd3714f63@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 16:53:04 +0000
+Message-ID: <426988.rc2226160226@nixpkgs.nixlore.dev>
+In-Reply-To: <426988.rc2226152347@nixpkgs.nixlore.dev>
+References: <426988@nixpkgs.nixlore.dev> <426988.rc2226152347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426988#discussion_r2226152347
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426988#discussion_r2226160226
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "GSTools-Cython";
 > +    rev = "v${version}";
 
-```suggestion
-    tag = "v${version}";
-```
+Some habits are hard to break. Fixed.
