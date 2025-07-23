@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tup: fuse readirplus patch
-Date: Wed, 23 Jul 2025 12:34:24 +0000
-Message-ID: <427602.c3107855883@nixpkgs.nixlore.dev>
-In-Reply-To: <427602@nixpkgs.nixlore.dev>
-References: <427602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go-httpbin: init at 2.18.3, nixos/go-httpbin: init module
+Date: Wed, 23 Jul 2025 12:35:33 +0000
+Message-ID: <427717.c3107865775@nixpkgs.nixlore.dev>
+In-Reply-To: <427717@nixpkgs.nixlore.dev>
+References: <427717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427602#issuecomment-3107855883
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427717#issuecomment-3107865775
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,94 +16,96 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 427602`
+Command: `nixpkgs-review pr 427717`
 
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/16470675920
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- tup
-- tup.bin
-- tup.man
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/16470623202
 
 ---
-### `aarch64-linux` (sandbox = true)
+### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :fast_forward: 2 packages blacklisted:
 
-- tup
-- tup.bin
-- tup.man
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- go-httpbin
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :x: 1 package failed to build:
+
+- go-httpbin
+
+---
+
+Error logs: `aarch64-linux`
+
+go-httpbin
+<pre>Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Building subPackage ./cmd/go-httpbin
+Building subPackage ./httpbin
+Building subPackage ./httpbin/cmd
+Building subPackage ./httpbin/digest
+Building subPackage ./httpbin/websocket
+Building subPackage ./internal/testing/assert
+Building subPackage ./internal/testing/must
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }
+--- FAIL: TestWeightedRandomChoice (0.00s)
+    --- FAIL: TestWeightedRandomChoice/A:0.5,B:0.3,C:0.1,D:0.1 (0.00s)
+        helpers_test.go:571: given choices:      "A:0.5,B:0.3,C:0.1,D:0.1"
+        helpers_test.go:572: parsed choices:     [{A 0.5} {B 0.3} {C 0.1} {D 0.1}]
+        helpers_test.go:573: normalized choices: [{A 0.5} {B 0.3} {C 0.1} {D 0.1}]
+        helpers_test.go:584: expected value between 0.45 and 0.55, got 0.449
+FAIL
+FAIL	github.com/mccutchen/go-httpbin/v2/httpbin	4.562s
+FAIL</pre>
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :x: 3 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- tup
-- tup.bin
-- tup.man
-
----
-
-Error logs: `x86_64-darwin`
-
-tup
-<pre>  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_match.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_match_data.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_newline.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_ord2utf.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_pattern_info.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_script_run.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_serialize.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_string_utils.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_study.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_substitute.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_substring.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_tables.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_ucd.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_valid_utf.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_xclass.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/tup/server/fuse_fs.c
-../src/tup/server/fuse_fs.c:1483:29: error: use of undeclared identifier 'FUSE_CAP_READDIRPLUS'
- 1483 |         conn->want = conn->want & ~FUSE_CAP_READDIRPLUS;
-      |                                    ^
-1 error generated.</pre>
+- go-httpbin
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 3 packages failed to build:
+  :x: 1 package failed to build:
 
-- tup
-- tup.bin
-- tup.man
+- go-httpbin
 
 ---
 
 Error logs: `aarch64-darwin`
 
-tup
-<pre>  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_match.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_match_data.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_newline.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_ord2utf.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_pattern_info.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_script_run.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_serialize.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_string_utils.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_study.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_substitute.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_substring.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_tables.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_ucd.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_valid_utf.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/pcre/pcre2_xclass.c
-  bootstrap CC  -DTUP_SERVER="fuse" -DPCRE2_CODE_UNIT_WIDTH=8 -DHAVE_CONFIG_H ../src/tup/server/fuse_fs.c
-../src/tup/server/fuse_fs.c:1483:29: error: use of undeclared identifier 'FUSE_CAP_READDIRPLUS'
- 1483 |         conn->want = conn->want & ~FUSE_CAP_READDIRPLUS;
-      |                                    ^
-1 error generated.</pre>
+go-httpbin
+<pre>@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Building subPackage ./cmd/go-httpbin
+Building subPackage ./httpbin
+Building subPackage ./httpbin/cmd
+Building subPackage ./httpbin/digest
+Building subPackage ./httpbin/websocket
+Building subPackage ./internal/testing/assert
+Building subPackage ./internal/testing/must
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }
+--- FAIL: TestAnything (0.00s)
+    --- FAIL: TestAnything/PUT/QueryParams (0.00s)
+        handlers_test.go:971: error making HTTP request: PUT http://127.0.0.1:49233/anything?bar=bar1&bar=bar2&foo=foo: Put "http://127.0.0.1:49233/anything?bar=bar1&bar=bar2&foo=foo": dial tcp 127.0.0.1:49233: connect: operation not permitted
+FAIL
+FAIL	github.com/mccutchen/go-httpbin/v2/httpbin	4.922s
+FAIL</pre>
