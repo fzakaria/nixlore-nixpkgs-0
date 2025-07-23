@@ -1,15 +1,27 @@
-From: "guilherme-n-l" <guilherme-n-l@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdcc-cli: Init with 0.1.0
-Date: Wed, 23 Jul 2025 16:03:22 +0000
-Message-ID: <427039.c3109248202@nixpkgs.nixlore.dev>
-In-Reply-To: <427039@nixpkgs.nixlore.dev>
-References: <427039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deco: fix build
+Date: Wed, 23 Jul 2025 16:05:20 +0000
+Message-ID: <426954.rc2226058566@nixpkgs.nixlore.dev>
+In-Reply-To: <426954.rc2225611363@nixpkgs.nixlore.dev>
+References: <426954@nixpkgs.nixlore.dev> <426954.rc2225611363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427039#issuecomment-3109248202
-X-GitHub-Login: guilherme-n-l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426954#discussion_r2226058566
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Accidentally squashed everything. Will make another PR later.
+> diff --git a/pkgs/by-name/de/deco/package.nix b/pkgs/by-name/de/deco/package.nix
+> @@ -9,13 +9,13 @@
+> [...]
+>    src = fetchFromGitHub {
+> -    owner = "ebzzry";
+> +    owner = "vedainc";
+>      repo = "deco";
+> -    rev = "dd8ec7905bc85d085eb2ee3bddabea451054288c";
+> -    sha256 = "sha256-/3GeNvWOCRPOYTUbodXDUxR5QVDEyx6x2Jt5PxsPdvk=";
+> +    rev = "2fd28241ed28c07b9d641061d4e1bf3cacfcc7a0";
+> +    sha256 = "sha256-kjXEvgYO1p/dX9nXQ3HHcXmJdtxDM6xzKqDQu3yM4Tw=";
+
+Thanks!
