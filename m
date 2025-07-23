@@ -1,40 +1,101 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s7: 11.5-unstable-2025-07-14 -> 11.5-unstable-2025-07-22
-Date: Wed, 23 Jul 2025 01:27:01 +0000
-Message-ID: <427619.patch.9e1b1e5d43f2@nixpkgs.nixlore.dev>
-In-Reply-To: <427619@nixpkgs.nixlore.dev>
-References: <427619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] p2pool: 4.4 -> 4.8.1
+Date: Wed, 23 Jul 2025 01:33:16 +0000
+Message-ID: <427608.c3105336681@nixpkgs.nixlore.dev>
+In-Reply-To: <427608@nixpkgs.nixlore.dev>
+References: <427608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427619/commits/9e1b1e5d43f28bba2dc550b7d515166cfd1c8e7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427608#issuecomment-3105336681
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/s7/s7/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/s7/s7/package.nix b/pkgs/by-name/s7/s7/package.nix
-index 4d6ee771f7b8..a47d6d75521a 100644
---- a/pkgs/by-name/s7/s7/package.nix
-+++ b/pkgs/by-name/s7/s7/package.nix
-@@ -19,14 +19,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "s7";
--  version = "11.5-unstable-2025-07-14";
-+  version = "11.5-unstable-2025-07-22";
- 
-   src = fetchFromGitLab {
-     domain = "cm-gitlab.stanford.edu";
-     owner = "bil";
-     repo = "s7";
--    rev = "df56e55d023d0ed9c5be5a4fb6cd7a7f4cbc22fe";
--    hash = "sha256-iFOT7tTCTxOmLKj11NFTJ87ybE7XvLpRVQZgBTEjMbQ=";
-+    rev = "03939f855e15f84f9113a92271cdfa0a09b28a67";
-+    hash = "sha256-n6Uattns9TxXRi1lz/adexa13nlYXSp0usTT9uZ47JY=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 427608 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16458991263
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- p2pool
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- p2pool
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- p2pool
+
+---
+
+Error logs: `x86_64-darwin`
+
+p2pool
+<pre>/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(cpu_aarch64_fuchsia.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(cpu_aarch64_linux.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(cpu_aarch64_openbsd.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(cpu_aarch64_sysreg.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(cpu_aarch64_win.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(cpu_arm_freebsd.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(cpu_arm_linux.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(fips_shared_support.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(poly1305.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(poly1305_arm.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(deterministic.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(ios.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(passive.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(trusty.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(urandom.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(windows.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(thread_none.c.o) has no symbols
+/nix/store/yi22n386iqm3x4j5mi8y9ca8lkqxc52d-clang-wrapper-19.1.7/bin/ranlib: file: libcrypto.a(thread_win.c.o) has no symbols
+[ 13%] Built target crypto
+make: *** [Makefile:136: all] Error 2</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- p2pool
+
+---
+
+Error logs: `aarch64-darwin`
+
+p2pool
+<pre>[  3%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/ares_platform.c.o
+[  3%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/ares_process.c.o
+[  3%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/ares_query.c.o
+[  3%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/ares_rand.c.o
+[  3%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/ares_search.c.o
+[  3%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/ares_send.c.o
+[  3%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/ares_strcasecmp.c.o
+[  3%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/ares_strdup.c.o
+[  3%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/ares_strsplit.c.o
+[  4%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/ares_strerror.c.o
+[  4%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/ares_timeout.c.o
+[  4%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/ares_version.c.o
+[  4%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/ares_writev.c.o
+[  4%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/bitncmp.c.o
+[  4%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/inet_net_pton.c.o
+[  4%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/inet_ntop.c.o
+[  4%] Building C object external/src/grpc/third_party/cares/cares/src/lib/CMakeFiles/c-ares.dir/windows_port.c.o
+[  4%] Linking C static library ../../nix/store/2pwi6k18h82h16d6gh5k3gvb1psfx948-p2pool-4.8.1/lib/libcares.a
+[  4%] Built target c-ares
+make: *** [Makefile:136: all] Error 2</pre>
