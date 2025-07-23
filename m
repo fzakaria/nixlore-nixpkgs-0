@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xdcc-cli: init at 0.1.0
-Date: Wed, 23 Jul 2025 19:30:20 +0000
-Message-ID: <427799.rc2226461321@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 19:30:47 +0000
+Message-ID: <427799.rc2226462141@nixpkgs.nixlore.dev>
 In-Reply-To: <427799.patch.05c9cbdbc5d7@nixpkgs.nixlore.dev>
 References: <427799@nixpkgs.nixlore.dev> <427799.patch.05c9cbdbc5d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427799#discussion_r2226461321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427799#discussion_r2226462141
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/xd/xdcc-cli/package.nix b/pkgs/by-name/xd/xdcc-cli/package.nix
 > @@ -0,0 +1,28 @@
-> +{
-> +  lib,
-> +  pkgs,
+> [...]
+> +  rustPlatform,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "xdcc-cli";
+> +  version = "0.1.0";
+> +
+> +  src = pkgs.fetchFromGitHub {
 
 ```suggestion
-  fetchFromGitHub,
+  src = fetchFromGitHub {
 ```
