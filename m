@@ -1,17 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cjdns: 21.4 -> 22.1
-Date: Tue, 22 Jul 2025 23:40:41 +0000
-Message-ID: <426168.r3045147335@nixpkgs.nixlore.dev>
-In-Reply-To: <426168@nixpkgs.nixlore.dev>
-References: <426168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustdress: init at 0.5.2
+Date: Wed, 23 Jul 2025 01:03:24 +0000
+Message-ID: <426511.r3045260582@nixpkgs.nixlore.dev>
+In-Reply-To: <426511@nixpkgs.nixlore.dev>
+References: <426511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426168#pullrequestreview-3045147335
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426511#pullrequestreview-3045260582
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-great work
+Approved.
 
-left 2 comments
+lgtm!
+
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
