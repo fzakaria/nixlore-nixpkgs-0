@@ -1,91 +1,53 @@
-From: "dramforever" <dramforever@live.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayback-x11: 0-unstable-2025-07-20 -> 0.2
-Date: Wed, 23 Jul 2025 20:45:33 +0000
-Message-ID: <427861.patch.6f1bdec00310@nixpkgs.nixlore.dev>
-In-Reply-To: <427861@nixpkgs.nixlore.dev>
-References: <427861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bash: 5.3p0 -> 5.3p3
+Date: Wed, 23 Jul 2025 20:52:51 +0000
+Message-ID: <427862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427861/commits/6f1bdec00310e58786a751b3b6b8f13902b33e5e
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427862
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wayback-x11/package.nix | 24 ++++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/wa/wayback-x11/package.nix b/pkgs/by-name/wa/wayback-x11/package.nix
-index 2c3423f0a952..620bf263357d 100644
---- a/pkgs/by-name/wa/wayback-x11/package.nix
-+++ b/pkgs/by-name/wa/wayback-x11/package.nix
-@@ -2,13 +2,14 @@
-   fetchFromGitLab,
-   lib,
-   libxkbcommon,
-+  makeWrapper,
-   meson,
-   ninja,
-+  nix-update-script,
-   pixman,
-   pkg-config,
-   scdoc,
-   stdenv,
--  unstableGitUpdater,
-   wayland,
-   wayland-protocols,
-   wayland-scanner,
-@@ -16,16 +17,16 @@
-   xwayland,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "wayback";
--  version = "0-unstable-2025-07-20";
-+  version = "0.2";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "wayback";
-     repo = "wayback";
--    rev = "4b1b4c59f67a2639e960d6b19e1282cf03fc3660";
--    hash = "sha256-+4fPMVVPoUAYbt0jgfl+dmt0ZNyGGWF7xuF1UzZ2uiU=";
-+    tag = "${finalAttrs.version}";
-+    hash = "sha256-8pfW1tu7OI6dLSR9iiVuJDdK76fRgpQmesW5wJUVN/0=";
-   };
- 
-   strictDeps = true;
-@@ -35,6 +36,7 @@ stdenv.mkDerivation {
-   ];
- 
-   nativeBuildInputs = [
-+    makeWrapper
-     meson
-     ninja
-     pkg-config
-@@ -51,14 +53,20 @@ stdenv.mkDerivation {
-     xwayland
-   ];
- 
--  passthru.updateScript = unstableGitUpdater { };
-+  postInstall = ''
-+    wrapProgram "$out/bin/wayback-session" \
-+      --set XWAYBACK_PATH "$out/bin/Xwayback"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "X11 compatibility layer leveraging wlroots and Xwayland";
-     homepage = "https://wayback.freedesktop.org";
-+    changelog = "https://gitlab.freedesktop.org/wayback/wayback/-/releases/${finalAttrs.version}";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
--    mainProgram = "wayback-session";
-+    mainProgram = "Xwayback";
-     maintainers = with lib.maintainers; [ dramforever ];
-   };
--}
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427862
+base-commit: a506444d89eb2542aab6066aeab64ffe3fbb1ebc
