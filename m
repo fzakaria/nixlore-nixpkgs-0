@@ -1,12 +1,12 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Update many Ethereum Python packages (common fixes)
-Date: Wed, 23 Jul 2025 07:49:09 +0000
-Message-ID: <426863.c3106330760@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 08:20:50 +0000
+Message-ID: <426863.c3106450589@nixpkgs.nixlore.dev>
 In-Reply-To: <426863@nixpkgs.nixlore.dev>
 References: <426863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426863#issuecomment-3106330760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426863#issuecomment-3106450589
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,14 +20,7 @@ Command: `nixpkgs-review pr 426863`
 Commit: `4f3efcf9bac1611913bd70f6c2817909be05f0ab`
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.py-eth-sig-utils
-- python312Packages.py-eth-sig-utils.dist
-- python313Packages.py-eth-sig-utils
-- python313Packages.py-eth-sig-utils.dist
+### `aarch64-darwin`
 
   :white_check_mark: 61 packages built:
 
