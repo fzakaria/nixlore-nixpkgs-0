@@ -1,19 +1,17 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-tsp: init at 0.5.0
-Date: Wed, 23 Jul 2025 13:58:09 +0000
-Message-ID: <427160.r3047590906@nixpkgs.nixlore.dev>
-In-Reply-To: <427160@nixpkgs.nixlore.dev>
-References: <427160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] do-agent: remove yvt from maintainers
+Date: Wed, 23 Jul 2025 13:59:35 +0000
+Message-ID: <427102.rc2225712206@nixpkgs.nixlore.dev>
+In-Reply-To: <427102.patch.cf28a1eaeb63@nixpkgs.nixlore.dev>
+References: <427102@nixpkgs.nixlore.dev> <427102.patch.cf28a1eaeb63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427160#pullrequestreview-3047590906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427102#discussion_r2225712206
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-Others lgtm
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Please add this in a separate commit `maintainers: drop yvt`
