@@ -1,21 +1,23 @@
 From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] formats.kdl: init (usage ergonomics)
-Date: Wed, 23 Jul 2025 15:13:10 +0000
-Message-ID: <426828.c3109062821@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 15:17:04 +0000
+Message-ID: <426828.c3109077638@nixpkgs.nixlore.dev>
 In-Reply-To: <426828@nixpkgs.nixlore.dev>
 References: <426828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-3109062821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-3109077638
 X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Having functions (that aren't package expressions) at the top-level would be confusing. IMO it merits going in some other namespace (there's a `pkgs.lib` right?)
+I do see one problem with that, kinda, for my use case: as far as i understand it, niri plans to make some breaking changes with KDL v2 (since the syntax is already distinct), and preserve the old config structure if you pass it a KDL v1 document. https://github.com/YaLTeR/niri/discussions/1142
 
-There is. `pkgs.lib` is an alias for `lib`. I think it's there solely as a parameter to `callPackage`. There's also `pkgs.pkgs`, which is an alias for `pkgs`, presumably for the same reason.
+So, it would perhaps be nice to encode the KDL version in the type somehow (maybe as part of the document definition?).
 
-Honestly, everything except the generator could just go in `lib`, though. nezia suggested we put something in `pkgs.writers`, maybe it makes sense to split the KDL type into somewhere under `lib`, and the generator to `pkgs.writers`? This could allow neat separation of parameters, because only the generator needs the version. We could make it a parameter only to the `pkgs.writers`, and have the `lib` be version-free? KDL is sufficiently "simple" that i don't think we *should* be needing any configuration for the `lib` part of it; maybe it doesn't need to be a function at all.
+But, that's not the "normal" case: KDL v1 and v2 are supposed to be forwards-and-backwards-compatible with lossless conversion. Encoding the KDL version before the "writers" step does feel like it's basically ignoring the philosophy of KDL.
 
-So, `lib.kdl`?
+Perhaps it would be better for specifically niri to have a `kdl-version` option (next to `config`), because it plans to behave "weirdly", and e.g. a very simple document which is valid in both (like `spawn-at-startup "hello"` with no other config) could potentially change meaning in niri after the v2 switch. Compare to `services.caddy.adapter` (which also represents a "config version" or a format or something)
+
+It's also important to stress that i am trying to accommodate a hypothetical future version of a software that does not exist yet and is subject to change. Take this comment with a grain of salt
