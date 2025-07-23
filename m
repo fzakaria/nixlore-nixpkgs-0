@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pelikanade" <pelikanade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.8.0 -> 0.8.2
-Date: Wed, 23 Jul 2025 09:47:43 +0000
-Message-ID: <427600.c3106758043@nixpkgs.nixlore.dev>
-In-Reply-To: <427600@nixpkgs.nixlore.dev>
-References: <427600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orbstack: init at 1.11.3-19358
+Date: Wed, 23 Jul 2025 09:54:50 +0000
+Message-ID: <427676.c3106777994@nixpkgs.nixlore.dev>
+In-Reply-To: <427676@nixpkgs.nixlore.dev>
+References: <427676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427600#issuecomment-3106758043
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427676#issuecomment-3106777994
+X-GitHub-Login: pelikanade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Prince213 @GaetanLepage This is the first PR in which uv has reached the 1001-2500 rebuild range on linux, and should therefore target staging branches in future
+## `nixpkgs-review` result
 
-Right, let's keep this in mind for the next ones. Any idea why the number of rebuilds escalated recently?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427676`
+Commit: `1102ede02879406500cbb0cfa41227ae8db0e9a7`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- orbstack
