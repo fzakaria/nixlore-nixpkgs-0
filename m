@@ -1,66 +1,55 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsi686Linux: only throw with aliases enabled
-Date: Wed, 23 Jul 2025 07:03:19 +0000
-Message-ID: <427660.patch.9eef0fc08411@nixpkgs.nixlore.dev>
-In-Reply-To: <427660@nixpkgs.nixlore.dev>
-References: <427660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cross-seed: 6.11.1 -> 6.13.1
+Date: Wed, 23 Jul 2025 07:03:50 +0000
+Message-ID: <427661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427660/commits/9eef0fc08411103b1c86fea69a12777ede0dd755
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427661
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the regular user, this still throws early whenever an attribute
-tries to use `pkgsi686Linux`. For CI, this doesn't throw, but instead
-overwrites `mkDerivation` to return only derivations marked as
-`meta.broken`. This propagates to all reverse dependencies and allows
-filtering out these attributes nicely on unsupported platforms.
+see: https://github.com/cross-seed/cross-seed/releases/tag/v6.13.1
 
-(cherry picked from commit eb875b4a98cc48956f84f12e351cf8b6c0ae7f96)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/top-level/stage.nix | 28 ++++++++++++++++++++++++----
- 1 file changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 3cd2a95f8ff0..d08ae439bd33 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -236,12 +236,32 @@ let
-     # All packages built for i686 Linux.
-     # Used by wine, firefox with debugging version of Flash, ...
-     pkgsi686Linux =
--      if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86 then
-+      let
-+        isSupported = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86;
-+      in
-+      if !config.allowAliases || isSupported then
-         nixpkgsFun {
-           overlays = [
--            (self': super': {
--              pkgsi686Linux = super';
--            })
-+            (
-+              self': super':
-+              {
-+                pkgsi686Linux = super';
-+              }
-+              // lib.optionalAttrs (!isSupported) {
-+                # Overrides pkgsi686Linux.stdenv.mkDerivation to produce only broken derivations,
-+                # when used on a non x86_64-linux platform in CI.
-+                # TODO: Remove this, once pkgsi686Linux can become a variant.
-+                stdenv = super'.stdenv // {
-+                  mkDerivation =
-+                    args:
-+                    (super'.stdenv.mkDerivation args).overrideAttrs (prevAttrs: {
-+                      meta = prevAttrs.meta or { } // {
-+                        broken = true;
-+                      };
-+                    });
-+                };
-+              }
-+            )
-           ] ++ overlays;
-           ${if stdenv.hostPlatform == stdenv.buildPlatform then "localSystem" else "crossSystem"} = {
-             config = lib.systems.parse.tripleFromSystem (
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427661
+base-commit: a05107fc68fefc2df255b9bb0fc76e61d80f017b
