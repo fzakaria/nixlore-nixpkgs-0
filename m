@@ -1,91 +1,55 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] WIP
-Date: Wed, 23 Jul 2025 17:36:09 +0000
-Message-ID: <427815.patch.634146b9c8d2@nixpkgs.nixlore.dev>
-In-Reply-To: <427815@nixpkgs.nixlore.dev>
-References: <427815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] catppuccinifier-gui: 9.0.0 -> 9.1.0; build from source
+Date: Wed, 23 Jul 2025 17:36:29 +0000
+Message-ID: <427816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427815/commits/634146b9c8d20d5f509898f881b6e6214b7a5891
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427816
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../build-support/rust/fetch-cargo-vendor.nix | 33 +++++++++++++++----
- .../rust/hooks/cargo-setup-hook.sh            |  6 +++-
- 2 files changed, 31 insertions(+), 8 deletions(-)
+as discussed https://github.com/NixOS/nixpkgs/pull/427720#issuecomment-3108826940
 
-diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-index 5f5a16440778..2867f3e27584 100644
---- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
-+++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-@@ -7,6 +7,7 @@
-   cargo,
-   nix-prefetch-git,
-   cacert,
-+  makeBinaryWrapper,
- }:
- 
- let
-@@ -87,17 +88,35 @@ let
-     }
-     // builtins.removeAttrs args removedArgs
-   );
-+
- in
- 
--runCommand "${name}-vendor"
-+(runCommand "${name}-vendor"
-   {
-     inherit vendorStaging;
--    nativeBuildInputs = [
--      fetchCargoVendorUtil
--      cargo
--      replaceWorkspaceValues
--    ];
-+    nativeBuildInputs = [ makeBinaryWrapper ];
-   }
-   ''
--    fetch-cargo-vendor-util create-vendor "$vendorStaging" "$out"
-+    makeBinaryWrapper ${fetchCargoVendorUtil}/bin/fetch-cargo-vendor-util $out/bin/unpack-vendor \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          cargo
-+          replaceWorkspaceValues
-+        ]
-+      } \
-+      --add-flags create-vendor \
-+      --add-flags "$vendorStaging"
-+
-+    # just a decoration
-+    ln -s "$vendorStaging" "$out/vendor-staging"
-   ''
-+).overrideAttrs # idk I just wanted to have access to finalAttrs
-+  (
-+    finalAttrs: _: {
-+      passthru.vendorFetched =
-+        runCommand "${name}-vendor-fetched" { nativeBuildInputs = [ finalAttrs.finalPackage ]; }
-+          ''
-+            unpack-vendor $out
-+          '';
-+    }
-+  )
-diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-index 1c779a6541d8..5cd48ca1f5aa 100644
---- a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-@@ -8,7 +8,11 @@ cargoSetupPostUnpackHook() {
-     if [ -z $cargoVendorDir ]; then
-         if [ -d "$cargoDeps" ]; then
-             local dest=$(stripHash "$cargoDeps")
--            cp -Lr --reflink=auto -- "$cargoDeps" "$dest"
-+            if [ -e "$cargoDeps/bin/unpack-vendor" ]; then
-+                "$cargoDeps/bin/unpack-vendor" "$dest"
-+            else
-+                cp -Lr --reflink=auto -- "$cargoDeps" "$dest"
-+            fi
-             chmod -R +644 -- "$dest"
-         else
-             unpackFile "$cargoDeps"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427816
+base-commit: 60e91e57fba6cbbcb5689a21cfde880952ac457a
