@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Cinnamon updates 2025-07-22
-Date: Wed, 23 Jul 2025 16:23:35 +0000
-Message-ID: <427464.merged.1753287815@nixpkgs.nixlore.dev>
-In-Reply-To: <427464@nixpkgs.nixlore.dev>
-References: <427464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhd: 4.7.0.0 -> 4.8.0.0
+Date: Wed, 23 Jul 2025 16:43:14 +0000
+Message-ID: <427479.c3109379398@nixpkgs.nixlore.dev>
+In-Reply-To: <427479@nixpkgs.nixlore.dev>
+References: <427479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427464
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427479#issuecomment-3109379398
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 649c61d2b8380e174e4256af7b8c85da27257d88.
+Running nixpkgs-review now...
