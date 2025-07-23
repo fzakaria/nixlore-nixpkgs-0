@@ -1,55 +1,35 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ci/pinned: update
-Date: Wed, 23 Jul 2025 11:30:08 +0000
-Message-ID: <427724.patch.14a6d9de4600@nixpkgs.nixlore.dev>
-In-Reply-To: <427724@nixpkgs.nixlore.dev>
-References: <427724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat: 4.0.6.19-29383 -> 4.0.6.25-29387 for darwin
+Date: Wed, 23 Jul 2025 11:39:32 +0000
+Message-ID: <427626.c3107374609@nixpkgs.nixlore.dev>
+In-Reply-To: <427626@nixpkgs.nixlore.dev>
+References: <427626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427724/commits/14a6d9de4600fbe6d86abe1ea2a538522069e8d0
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427626#issuecomment-3107374609
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This gives us a fixed `lixPackageSets.git`.
+## `nixpkgs-review` result
 
-From the nixpkgs-unstable channel:
-https://hydra.nixos.org/build/304569381#tabs-buildinputs
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Changes for treefmt-nix:
-https://github.com/numtide/treefmt-nix/compare/58bd4da459f0a39e506847109a2a5cfceb837796...7d81f6fb2e19bf84f1c65135d1060d829fae2408
+Command: `nixpkgs-review pr 427626`
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/16469477005
+
 ---
- ci/pinned.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### `x86_64-darwin` (sandbox = true)
 
-diff --git a/ci/pinned.json b/ci/pinned.json
-index 1f1af448a2e8..14a454c2e258 100644
---- a/ci/pinned.json
-+++ b/ci/pinned.json
-@@ -9,9 +9,9 @@
-       },
-       "branch": "nixpkgs-unstable",
-       "submodules": false,
--      "revision": "6a489c9482ca676ce23c0bcd7f2e1795383325fa",
--      "url": "https://github.com/NixOS/nixpkgs/archive/6a489c9482ca676ce23c0bcd7f2e1795383325fa.tar.gz",
--      "hash": "0vsvkhy3gb8yzq62vazhmpqixssmd4xinnll7w73l4vrqd611wlf"
-+      "revision": "641d909c4a7538f1539da9240dedb1755c907e40",
-+      "url": "https://github.com/NixOS/nixpkgs/archive/641d909c4a7538f1539da9240dedb1755c907e40.tar.gz",
-+      "hash": "10hpb1aw884k3zzcy1mhf47dqvfagiyx7kr6hg0p5xcwg04mkx8x"
-     },
-     "treefmt-nix": {
-       "type": "Git",
-@@ -22,9 +22,9 @@
-       },
-       "branch": "main",
-       "submodules": false,
--      "revision": "58bd4da459f0a39e506847109a2a5cfceb837796",
--      "url": "https://github.com/numtide/treefmt-nix/archive/58bd4da459f0a39e506847109a2a5cfceb837796.tar.gz",
--      "hash": "01bg9b4xzlv6s5q1q78vib6l2csw02b3rk5bm5yj4gx2sk2hvmrq"
-+      "revision": "7d81f6fb2e19bf84f1c65135d1060d829fae2408",
-+      "url": "https://github.com/numtide/treefmt-nix/archive/7d81f6fb2e19bf84f1c65135d1060d829fae2408.tar.gz",
-+      "hash": "1cg20q8ja8k2nb7mzy95hgmd8whxapc3fbyndh1ip5dr6d1grxfs"
-     }
-   },
-   "version": 5
+  :white_check_mark: 1 package built:
+
+- wechat
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- wechat
