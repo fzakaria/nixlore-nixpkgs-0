@@ -1,28 +1,30 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pymatgen
-Date: Wed, 23 Jul 2025 13:48:17 +0000
-Message-ID: <427385.c3108663791@nixpkgs.nixlore.dev>
-In-Reply-To: <427385@nixpkgs.nixlore.dev>
-References: <427385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hayabusa-sec: init at 3.3.0-unstable-2025-07-17
+Date: Wed, 23 Jul 2025 13:50:39 +0000
+Message-ID: <427422.rc2225686424@nixpkgs.nixlore.dev>
+In-Reply-To: <427422.patch.a3fbf2c805b3@nixpkgs.nixlore.dev>
+References: <427422@nixpkgs.nixlore.dev> <427422.patch.a3fbf2c805b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427385#issuecomment-3108663791
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427422#discussion_r2225686424
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Libraries don't go in your system config.
-Use development shells - see https://nix.dev/tutorials/first-steps/declarative-shell.
+> diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  cargoHash = "sha256-wcH1Ron5Zx2ypWyaW0z7L9rCanAcosvpPQnP60qbvWQ=";
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    perl
 
-If you can reproduce the issue in a dev shell, then there's something to discuss.
-
-The hydra log is unrelated, it's a failure in duckdb due to
+```suggestion
 ```
-tests/fast/api/test_query_progress.py:46: AssertionError
-=========================== short test summary info ============================
-FAILED tests/fast/api/test_query_progress.py::TestQueryProgress::test_query_progress - AssertionError: query finished too quick
-= 1 failed, 1917 passed, 86 skipped, 7 deselected, 3 xfailed in 101.16s (0:01:41) =
-```
 
-So hydra cannot repro your error.
+I guess, or also add `env.OPENSSL_NO_VENDOR = true;`
