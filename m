@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "James Ellis" <JamesEllisDev@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] Ferdium: 7.0.1 -> 7.1.0
-Date: Wed, 23 Jul 2025 05:56:46 +0000
-Message-ID: <427651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ferdium: update version to 7.1.0 and fix hash values
+Date: Wed, 23 Jul 2025 05:56:47 +0000
+Message-ID: <427651.patch.9021c5474f94@nixpkgs.nixlore.dev>
+In-Reply-To: <427651@nixpkgs.nixlore.dev>
+References: <427651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427651/commits/9021c5474f94f795b0777ae140180bc6eb379262
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #413052.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 71674f4e40a66eb1ecc3c776e2906b10db57091d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/427651
-base-commit: 4d6b06ce91214b2ca10c87d5882c0b282fc5cab1
+ .../networking/instant-messengers/ferdium/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/ferdium/default.nix b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
+index 2616621ad27c..2d2ceb4c7798 100644
+--- a/pkgs/applications/networking/instant-messengers/ferdium/default.nix
++++ b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
+@@ -15,15 +15,15 @@ let
+     ."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   hash =
+     {
+-      amd64-linux_hash = "sha256-e5O8cvQqvymHQiu7kY1AhKfoVOsDLYK8hDX+PKgZPFs=";
+-      arm64-linux_hash = "sha256-UskXFGxAFOrAK8bIXRHSwN0G1lakGyuRGXTYYRFKHaw=";
++      amd64-linux_hash = "sha256-84W40++U+5/kTI84vGEqAVb93TCgFPduBkhMQG0yDRo=";
++      arm64-linux_hash = "sha256-lOQW559aXXBIDuindVj8YBB8pzNAJPoTSJ70y1YnZQ4=";
+     }
+     ."${arch}-linux_hash";
+ in
+ mkFranzDerivation rec {
+   pname = "ferdium";
+   name = "Ferdium";
+-  version = "7.0.1";
++  version = "7.1.0";
+   src = fetchurl {
+     url = "https://github.com/ferdium/ferdium-app/releases/download/v${version}/Ferdium-linux-${version}-${arch}.deb";
+     inherit hash;
