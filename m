@@ -1,64 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhd: 4.7.0.0 -> 4.8.0.0
-Date: Wed, 23 Jul 2025 19:04:43 +0000
-Message-ID: <427479.c3109802702@nixpkgs.nixlore.dev>
-In-Reply-To: <427479@nixpkgs.nixlore.dev>
-References: <427479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisp-modules: Fetch systems over HTTPS
+Date: Wed, 23 Jul 2025 19:44:28 +0000
+Message-ID: <427484.c3109914955@nixpkgs.nixlore.dev>
+In-Reply-To: <427484@nixpkgs.nixlore.dev>
+References: <427484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427479#issuecomment-3109802702
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427484#issuecomment-3109914955
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Ah, true - when I was doing the bump, I also had this problem. So I entered the shell from `master` before checking out `staging`, to avoid the rebuild of the shell. So, instead of `nix-shell --command 'sbcl --script ql-import.lisp'`:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+bash:~/Repos/nixpkgs/pkgs/development/lisp-modules (master) 
+$ nix-shell 
 
-Command: `nixpkgs-review pr 427479`
-Commit: `d2c072bc05842967396df8274f8c10f19ae52436`
+[nix-shell:~/Repos//nixpkgs/pkgs/development/lisp-modules]$ git checkout staging
+Przełączono na gałąź „staging”
+Twoja gałąź jest na bieżąco z „upstream/staging”.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 38 packages built:
-
-- abracadabra
-- cubicsdr
-- dump1090-fa
-- dumphfdl
-- gnss-sdr
-- gnuradio
-- gnuradioMinimal
-- gnuradioPackages.bladeRF
-- gnuradioPackages.fosphor
-- gnuradioPackages.lora_sdr
-- gnuradioPackages.lora_sdr.dev
-- gnuradioPackages.osmosdr
-- gnuradioPackages.osmosdr.dev
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- inspectrum
-- openwebrx
-- openwebrx.dist
-- pothos
-- python312Packages.soapysdr-with-plugins
-- python313Packages.soapysdr-with-plugins
-- qradiolink
-- rtl_433
-- sdrangel
-- sdrpp
-- sigdigger
-- soapysdr-with-plugins
-- soapyuhd
-- srsran
-- srsran.dev
-- suscan
-- trunk-recorder
-- uhd
-- uhd.dev
-- uhdMinimal
-- uhdMinimal.dev
-- welle-io
+[nix-shell:~/Repos/nixpkgs/pkgs/development/lisp-modules]$ sbcl --script ql-import.lisp
+...
+```
