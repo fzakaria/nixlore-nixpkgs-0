@@ -1,55 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] siyuan: 3.2.0 -> 3.2.1
-Date: Wed, 23 Jul 2025 15:49:25 +0000
-Message-ID: <427779.patch.5f4c4c36d163@nixpkgs.nixlore.dev>
-In-Reply-To: <427779@nixpkgs.nixlore.dev>
-References: <427779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] snipe-it: 8.1.18 -> 8.2.0
+Date: Wed, 23 Jul 2025 15:49:41 +0000
+Message-ID: <427780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427779/commits/5f4c4c36d163389306342de1f34c47aa399f9a15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427780
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/siyuan/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #427778.
 
-diff --git a/pkgs/by-name/si/siyuan/package.nix b/pkgs/by-name/si/siyuan/package.nix
-index bc33bcaf5758..5d027d61f6b7 100644
---- a/pkgs/by-name/si/siyuan/package.nix
-+++ b/pkgs/by-name/si/siyuan/package.nix
-@@ -35,20 +35,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "siyuan";
--  version = "3.2.0";
-+  version = "3.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "siyuan-note";
-     repo = "siyuan";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Dqdooc1fhBxPDsdFXjUcsVkiXWHWGypyq8qJLd30tEA=";
-+    hash = "sha256-QDuSYEp9wdhVQt9cydxEMkjJyom+VwhJYl6vBbA1S00=";
-   };
- 
-   kernel = buildGoModule {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-kernel";
-     inherit (finalAttrs) src;
-     sourceRoot = "${finalAttrs.src.name}/kernel";
--    vendorHash = "sha256-LXW3k3wsszJ0Ep8JyGhe9jvlH2FA0a3GCrmDrzJ34Wk=";
-+    vendorHash = "sha256-5BCwk1bP4dHMLNV175OMHrmZVPInpjdE5vcETcsLhVw=";
- 
-     patches = [
-       (replaceVars ./set-pandoc-path.patch {
-@@ -97,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
-       postPatch
-       ;
-     fetcherVersion = 1;
--    hash = "sha256-eSf4mpKBm1G4K9+V6VXEiPrIVQMyru7o9BGVIUycQaQ=";
-+    hash = "sha256-WktlH+HmV4tegHxPb3BjYMr6EPsslCKb6p8aJ5bSdlY=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/app";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427780
+base-commit: b8267a610dd10e4c7935d626f8f4446d5ee7a668
