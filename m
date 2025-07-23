@@ -1,29 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mariokart64recomp: init at 0.9.1-unstable-2025-10-02
-Date: Wed, 23 Jul 2025 05:56:44 +0000
-Message-ID: <427596.rc2224462550@nixpkgs.nixlore.dev>
-In-Reply-To: <427596.patch.41a35d8d6836@nixpkgs.nixlore.dev>
-References: <427596@nixpkgs.nixlore.dev> <427596.patch.41a35d8d6836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] Ferdium: 7.0.1 -> 7.1.0
+Date: Wed, 23 Jul 2025 05:56:46 +0000
+Message-ID: <427651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427596#discussion_r2224462550
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427651
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mariokart64recomp/package.nix b/pkgs/by-name/ma/mariokart64recomp/package.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +
-> +      # reverse engineering
-> +      unfree
-> +    ];
-> +    maintainers = with lib.maintainers; [ qubitnano ];
-> +    mainProgram = "MarioKart64Recompiled";
-> +    platforms = [ "x86_64-linux" ];
-> +    hydraPlatforms = [ ];
+Bot-based backport to `release-25.05`, triggered by a label in #413052.
 
-```suggestion
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427651
+base-commit: 4d6b06ce91214b2ca10c87d5882c0b282fc5cab1
