@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] greetd.*: move to 'pkgs/by-name', modernize
-Date: Wed, 23 Jul 2025 17:23:57 +0000
-Message-ID: <427540.c3109495842@nixpkgs.nixlore.dev>
-In-Reply-To: <427540@nixpkgs.nixlore.dev>
-References: <427540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisp-modules: Fetch systems over HTTPS
+Date: Wed, 23 Jul 2025 17:24:44 +0000
+Message-ID: <427484.c3109497958@nixpkgs.nixlore.dev>
+In-Reply-To: <427484@nixpkgs.nixlore.dev>
+References: <427484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427540#issuecomment-3109495842
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427484#issuecomment-3109497958
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@queezle42, as a maintainer of the Greetd module: do I need to mention the Greetd package renaming in NixOS release notes, or are Nixpkgs ones enough?
+Another option is to merge the change to the generator, and do the bump normally in staging (after the generator change propagates).
