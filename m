@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtorrent: fix version hash mismatch for 0.15.1
-Date: Wed, 23 Jul 2025 22:15:39 +0000
-Message-ID: <427849.rc2226830561@nixpkgs.nixlore.dev>
-In-Reply-To: <427849.patch.f432d7fea7ec@nixpkgs.nixlore.dev>
-References: <427849@nixpkgs.nixlore.dev> <427849.patch.f432d7fea7ec@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 22:16:07 +0000
+Message-ID: <427849.rc2226831581@nixpkgs.nixlore.dev>
+In-Reply-To: <427849.rc2226830561@nixpkgs.nixlore.dev>
+References: <427849@nixpkgs.nixlore.dev> <427849.rc2226830561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427849#discussion_r2226830561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427849#discussion_r2226831581
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-/GWC28LsY7GcUH+SBzi01sOWVfA1lyM0r9OdUDTYbT8=";
 > +    rev = "v0.15.1";
 
-```suggestion
-    rev = "v${version}";
-```
+You will also need to add `rec`. Or use `finalAttrs`.
