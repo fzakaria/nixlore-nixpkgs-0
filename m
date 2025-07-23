@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.packages.zenpower: fix build for 6.16
-Date: Wed, 23 Jul 2025 13:16:01 +0000
-Message-ID: <427517.merged.1753276561@nixpkgs.nixlore.dev>
-In-Reply-To: <427517@nixpkgs.nixlore.dev>
-References: <427517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xp-pen-deco-01-v2-driver: 3.4.9-231023 -> 4.0.7-250117
+Date: Wed, 23 Jul 2025 13:19:11 +0000
+Message-ID: <427534.c3108324336@nixpkgs.nixlore.dev>
+In-Reply-To: <427534@nixpkgs.nixlore.dev>
+References: <427534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427517
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427534#issuecomment-3108324336
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 992097d2d155518753978003a44b63216787f44e.
+fixes #424193
