@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 138.0.7204.157 -> 138.0.7204.168
-Date: Wed, 23 Jul 2025 11:53:10 +0000
-Message-ID: <427616.merged.1753271590@nixpkgs.nixlore.dev>
-In-Reply-To: <427616@nixpkgs.nixlore.dev>
-References: <427616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Configuration fixes for ghc-9.12.x
+Date: Wed, 23 Jul 2025 11:57:27 +0000
+Message-ID: <427726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427616
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427726
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 94cf7cbc86960a4cf2c77f6d06e84d3f602aee07.
+I added a couple of trivial jailbreaks to `configuration-ghc-9.12.x.nix` to fix ghc-9.12.x builds of important packages like xmonad, xmobar, etc.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427726
+base-commit: b4f09161356b5b49aff7b4b888bfc63d58590d5b
