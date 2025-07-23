@@ -1,55 +1,42 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "GiggleSquid" <jack.connors@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cross-seed: 6.11.1 -> 6.13.1
-Date: Wed, 23 Jul 2025 07:03:50 +0000
-Message-ID: <427661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cross-seed: 6.11.1 -> 6.13.1
+Date: Wed, 23 Jul 2025 07:03:51 +0000
+Message-ID: <427661.patch.134cc129b308@nixpkgs.nixlore.dev>
+In-Reply-To: <427661@nixpkgs.nixlore.dev>
+References: <427661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427661/commits/134cc129b3083f8fe0c4527f51340c214e477346
 X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see: https://github.com/cross-seed/cross-seed/releases/tag/v6.13.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cr/cross-seed/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427661
-base-commit: a05107fc68fefc2df255b9bb0fc76e61d80f017b
+diff --git a/pkgs/by-name/cr/cross-seed/package.nix b/pkgs/by-name/cr/cross-seed/package.nix
+index f5abb0347bf0..3266cbf69a8b 100644
+--- a/pkgs/by-name/cr/cross-seed/package.nix
++++ b/pkgs/by-name/cr/cross-seed/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "cross-seed";
+-  version = "6.11.1";
++  version = "6.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cross-seed";
+     repo = "cross-seed";
+     tag = "v${version}";
+-    hash = "sha256-ZyagXbbYUZA2CfoqVh0pmKt91kTLUGB8hUItgHbPb2w=";
++    hash = "sha256-9esKfc2TuJtMPWF9JV7ML8udjVkcIIU7pN+eOsvg2Z4=";
+   };
+ 
+-  npmDepsHash = "sha256-hSiGnw3Fo//oTONBmtuv0sDvldCzs1PsdImxdGWEpMo=";
++  npmDepsHash = "sha256-fxeFLcfRSHMMLoay/MiiX2wwJPF+XhoAUFnQvxnlvqA=";
+ 
+   passthru = {
+     updateScript = nix-update-script;
