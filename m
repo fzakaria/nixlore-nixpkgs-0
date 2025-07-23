@@ -1,53 +1,77 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jaq: init passthru.tests
-Date: Wed, 23 Jul 2025 23:01:58 +0000
-Message-ID: <427899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jaq: init passthru.tests
+Date: Wed, 23 Jul 2025 23:01:59 +0000
+Message-ID: <427899.patch.5051bfc798bc@nixpkgs.nixlore.dev>
+In-Reply-To: <427899@nixpkgs.nixlore.dev>
+References: <427899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427899/commits/5051bfc798bcd70df900aceb38f0aceca12a375f
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ pkgs/by-name/ja/jaq/package.nix | 40 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 39 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427899
-base-commit: 0d1ff2746a602a64a62d19beee106e0654b28a84
+diff --git a/pkgs/by-name/ja/jaq/package.nix b/pkgs/by-name/ja/jaq/package.nix
+index 1f3561a7c286..7b4e5bbc271b 100644
+--- a/pkgs/by-name/ja/jaq/package.nix
++++ b/pkgs/by-name/ja/jaq/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   versionCheckHook,
+   nix-update-script,
++  runCommand,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -25,7 +26,44 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.simple =
++      runCommand "jaq-test"
++        {
++          nativeBuildInputs = [ finalAttrs.finalPackage ];
++        }
++        ''
++          set -o pipefail
++
++          # checking if 1 + 2 == 3.
++          if [[ "$(echo '{"a": 1, "b": 2}' | jaq 'add')" -eq 3 ]]; then
++            echo "test 1 passed"
++          else
++            echo "test 1 failed"
++            exit 1
++          fi
++
++          # echo out 0-3, map over them multiplying by 2, keep all elements under 5, add the results up together. Should be 6
++          if [[ "$(echo '[0, 1, 2, 3]' | jaq 'map(.*2) | [.[] | select(. < 5)] | add')" -eq 6 ]]; then
++            echo "test 2 passed"
++          else
++            echo "test 2 failed"
++            exit 1
++          fi
++
++          # fail on malformed input
++          if ! echo "0, 1, 4, " | jaq &>/dev/null; then
++            echo "test 3 passed"
++          else
++            echo "test 3 failed"
++            exit 1
++          fi
++
++          echo "All tests passed!"
++          touch $out
++        '';
++  };
+ 
+   meta = {
+     description = "Jq clone focused on correctness, speed and simplicity";
