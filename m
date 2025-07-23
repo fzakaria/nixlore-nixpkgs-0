@@ -1,46 +1,38 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] jrl-cmakemodules: fix permissions of installed scripts
-Date: Wed, 23 Jul 2025 18:20:17 +0000
-Message-ID: <427827.patch.8d70225c8885@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] coal: 3.0.1 -> 3.0.2
+Date: Wed, 23 Jul 2025 18:20:18 +0000
+Message-ID: <427827.patch.6edce88f40dd@nixpkgs.nixlore.dev>
 In-Reply-To: <427827@nixpkgs.nixlore.dev>
 References: <427827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427827/commits/8d70225c8885f1c5f6234b26d303edf23a5e7eca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427827/commits/6edce88f40dda051371f63101eb8ed3ff472e4bf
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jr/jrl-cmakemodules/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/co/coal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/jr/jrl-cmakemodules/package.nix b/pkgs/by-name/jr/jrl-cmakemodules/package.nix
-index f8858ef14c3d..b3ba427511e6 100644
---- a/pkgs/by-name/jr/jrl-cmakemodules/package.nix
-+++ b/pkgs/by-name/jr/jrl-cmakemodules/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   nix-update-script,
-   cmake,
- }:
-@@ -17,6 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-WQiAAexshQ4zgaBNo/CD91XV+PAeoPZatmehSA14aPM=";
+diff --git a/pkgs/by-name/co/coal/package.nix b/pkgs/by-name/co/coal/package.nix
+index 22c9d456f0c1..a02726d89596 100644
+--- a/pkgs/by-name/co/coal/package.nix
++++ b/pkgs/by-name/co/coal/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "coal";
+-  version = "3.0.1";
++  version = "3.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "coal-library";
+     repo = "coal";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2X1chL4tYQXo50W/C5z+IVA1DGPcPdA378lh+7Bs2OE=";
++    hash = "sha256-7Ww1vAzKaCccBpBQU1hzI7Jk+oXw73zhnH594Xn9gbw=";
    };
  
-+  patches = [
-+    # ref. https://github.com/jrl-umi3218/jrl-cmakemodules/pull/783
-+    (fetchpatch {
-+      name = "fix-permissions.patch";
-+      url = "https://github.com/jrl-umi3218/jrl-cmakemodules/commit/defed70c8a7c5e4bd5b26006bef26e3fb22c3b26.patch";
-+      hash = "sha256-muO6DwQhNPCv6DPmnHnEHjsh/FSj0ljgNCb+ZowLRaY=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
- 
-   passthru.updateScript = nix-update-script { };
+   strictDeps = true;
