@@ -1,17 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] assetripper: init at 1.3.0
-Date: Wed, 23 Jul 2025 17:12:34 +0000
-Message-ID: <427561.r3048346629@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 17:30:43 +0000
+Message-ID: <427561.c3109513673@nixpkgs.nixlore.dev>
 In-Reply-To: <427561@nixpkgs.nixlore.dev>
 References: <427561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427561#pullrequestreview-3048346629
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427561#issuecomment-3109513673
+X-GitHub-Login: YoshiRulz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Ran `treefmt` per failing check.
