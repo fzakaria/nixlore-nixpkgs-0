@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wpa_supplicant: harden and run as unprivileged user
-Date: Wed, 23 Jul 2025 23:10:35 +0000
-Message-ID: <427528.rc2226923714@nixpkgs.nixlore.dev>
-In-Reply-To: <427528.rc2226668788@nixpkgs.nixlore.dev>
-References: <427528@nixpkgs.nixlore.dev> <427528.rc2226668788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] junixsocket{,-native}-common: init at 2.10.1
+Date: Wed, 23 Jul 2025 23:56:19 +0000
+Message-ID: <427538.c3111511143@nixpkgs.nixlore.dev>
+In-Reply-To: <427538@nixpkgs.nixlore.dev>
+References: <427538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#discussion_r2226923714
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427538#issuecomment-3111511143
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-> @@ -123,30 +106,92 @@ let
-> [...]
-> +          "CAP_NET_RAW"
-> +        ];
-> +        CapabilityBoundingSet = [
-> +          "CAP_NET_ADMIN"
-> +          "CAP_NET_RAW"
-> +        ];
-> +        RootDirectory = "/run/wpa_supplicant";
-> +        RootDirectoryStartOnly = true;
-
-store paths as in /nix/store paths?
+The new packages LGTM, but I don't know about maven packaging. And do we have to unconditionally link them into postgresql_jdbc and keycloak, or can users add these manually to nixos configurations such as `services.keycloak.plugins`?
