@@ -1,19 +1,17 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assetripper: init at 1.3.0
-Date: Wed, 23 Jul 2025 02:18:16 +0000
-Message-ID: <427561.r3045355916@nixpkgs.nixlore.dev>
-In-Reply-To: <427561@nixpkgs.nixlore.dev>
-References: <427561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.42 -> 8.0.43, enable strictDeps
+Date: Wed, 23 Jul 2025 02:21:46 +0000
+Message-ID: <427609.r3045363250@nixpkgs.nixlore.dev>
+In-Reply-To: <427609@nixpkgs.nixlore.dev>
+References: <427609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427561#pullrequestreview-3045355916
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427609#pullrequestreview-3045363250
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Just saw the commits.
-
-Please change this to be only one commit with the same text as the title of this PR "assetripper: init at 1.3.0". Force push the new single commit, and then rerequest a review from me.
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
