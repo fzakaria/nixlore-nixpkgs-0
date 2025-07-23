@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diamond: 2.1.12 -> 2.1.13
-Date: Wed, 23 Jul 2025 17:23:55 +0000
-Message-ID: <427810.patch.0657e56507c6@nixpkgs.nixlore.dev>
-In-Reply-To: <427810@nixpkgs.nixlore.dev>
-References: <427810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.80.122 -> 1.80.124
+Date: Wed, 23 Jul 2025 17:24:07 +0000
+Message-ID: <427803.r3048377401@nixpkgs.nixlore.dev>
+In-Reply-To: <427803@nixpkgs.nixlore.dev>
+References: <427803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427810/commits/0657e56507c6d1171345b80ef4459bfb5f5c1bb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427803#pullrequestreview-3048377401
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/diamond/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/di/diamond/package.nix b/pkgs/by-name/di/diamond/package.nix
-index 3df9a9234b9a..8f4d70d146c4 100644
---- a/pkgs/by-name/di/diamond/package.nix
-+++ b/pkgs/by-name/di/diamond/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "diamond";
--  version = "2.1.12";
-+  version = "2.1.13";
- 
-   src = fetchFromGitHub {
-     owner = "bbuchfink";
-     repo = "diamond";
-     rev = "v${version}";
--    sha256 = "sha256-C4hr0Strv7h76NzcOLB0tfbqKSk+Us6cwoJlstYfvto=";
-+    sha256 = "sha256-1y1eBOmWxZSPKX/VWo1tyimDxqyabOpyP6fX1CcL9sU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427803`
+Commit: `18939487ebf15994e60f8dd3dc99f3a8cfef6c0e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+Reviewed-by: dstremur <dstremur@users.noreply.github.com>
