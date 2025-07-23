@@ -1,60 +1,15 @@
-From: "no-ej" <no-ej@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_tor-browser_14.5.4_=E2=86=92_14.5.5?=
-Date: Wed, 23 Jul 2025 18:59:23 +0000
-Message-ID: <427835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsoup_2_4: mark vulnerable
+Date: Wed, 23 Jul 2025 19:10:03 +0000
+Message-ID: <427813.c3109818309@nixpkgs.nixlore.dev>
+In-Reply-To: <427813@nixpkgs.nixlore.dev>
+References: <427813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427835
-X-GitHub-Login: no-ej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427813#issuecomment-3109818309
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (25.05)
-
-### Package name
-
-tor-browser
-
-### Upstream version
-
-14.5.5
-
-### Nixpkgs version
-
-14.5.4
-
-### Changelog
-
-https://blog.torproject.org/new-release-tor-browser-1455/
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@felschr @panicgh @joachifm @hax404
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/427835
+The whole thing of the `webkitgtk_4_0` is to depend on `libsoup_2_4`, no we can not get rid of that dep. Things should move to a higher ABI of webkitgtk (like `webkitgtk_4_1`, or ideally `webkitgtk_6_0`).
