@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] home-assistant: 2025.7.2 -> 2025.7.3
-Date: Wed, 23 Jul 2025 01:09:34 +0000
-Message-ID: <427555.merged.1753232974@nixpkgs.nixlore.dev>
-In-Reply-To: <427555@nixpkgs.nixlore.dev>
-References: <427555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krane: move to by-name
+Date: Wed, 23 Jul 2025 01:33:57 +0000
+Message-ID: <427510.r3045304989@nixpkgs.nixlore.dev>
+In-Reply-To: <427510@nixpkgs.nixlore.dev>
+References: <427510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427555
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427510#pullrequestreview-3045304989
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c90ffe28dd811bd01a558a6efcb5e7d70eab4a1f.
+Approved.
+
+Thanks @liberodark! It looks like there are some conflicts to resolve now though.
+
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
