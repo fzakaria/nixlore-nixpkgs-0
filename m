@@ -1,51 +1,17 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Videl" <Videl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cjdns: 21.4 -> 22.1
-Date: Wed, 23 Jul 2025 10:19:02 +0000
-Message-ID: <426168.c3106871763@nixpkgs.nixlore.dev>
-In-Reply-To: <426168@nixpkgs.nixlore.dev>
-References: <426168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lzbench: 2.0.1 -> 2.1
+Date: Wed, 23 Jul 2025 11:00:38 +0000
+Message-ID: <426192.c3107002592@nixpkgs.nixlore.dev>
+In-Reply-To: <426192@nixpkgs.nixlore.dev>
+References: <426192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426168#issuecomment-3106871763
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426192#issuecomment-3107002592
+X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Can this be merged?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 426168`
-
-Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/16466948102
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cjdns
-- cjdns-tools
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cjdns
-- cjdns-tools
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cjdns
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cjdns
+@NixOS/nixpkgs-merge-bot merge
