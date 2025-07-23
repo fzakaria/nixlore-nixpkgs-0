@@ -1,43 +1,27 @@
-From: "parth" <parth@mehrotra.me>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook-desktop: 0.9.24 -> 0.9.25
-Date: Wed, 23 Jul 2025 16:55:31 +0000
-Message-ID: <427801.patch.b24f9ea06e67@nixpkgs.nixlore.dev>
-In-Reply-To: <427801@nixpkgs.nixlore.dev>
-References: <427801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imageio: fix build, enable most tests
+Date: Wed, 23 Jul 2025 16:55:47 +0000
+Message-ID: <427800.rc2226166949@nixpkgs.nixlore.dev>
+In-Reply-To: <427800.patch.ffa9e79f2925@nixpkgs.nixlore.dev>
+References: <427800@nixpkgs.nixlore.dev> <427800.patch.ffa9e79f2925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427801/commits/b24f9ea06e67b2b905c3220c6d419a60944d4778
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427800#discussion_r2226166949
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
+> @@ -41,11 +42,29 @@ buildPythonPackage rec {
+> [...]
+> +      (replaceVars ./0001-tests-switch-to-a-local-git-repository-by-default.patch {
+> +        test_images = fetchFromGitHub {
+> +          owner = "imageio";
+> +          repo = "test_images";
+> +          rev = "f676c96b1af7e04bb1eed1e4551e058eb2f14acd";
+> +          leaveDotGit = true;
+> +          hash = "sha256-Kh8DowuhcCT5C04bE5yJa2C+efilLxP0AM31XjnHRf4=";
+> +        };
 
-diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
-index d68e66f62a93..1364545c2b76 100644
---- a/pkgs/by-name/lo/lockbook-desktop/package.nix
-+++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
-@@ -18,17 +18,17 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "lockbook-desktop";
--  version = "0.9.24";
-+  version = "0.9.25";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = version;
--    hash = "sha256-NEKmZlBw1OkikHHeohZH01/+E6bslQ6+EK0lhleI9UA=";
-+    hash = "sha256-8zkEVdvoM0PDqGyqY16ZRgyY8G0LplmhAb0THwqTVig=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-UDidgvZlFkUrNpnwJijEQ8ib2kiou0cHKOuBnk0u704=";
-+  cargoHash = "sha256-2NGb4a/Ak8DlaxHVElJg8Vhrt4W4XPZdDE283TH19C4=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Had a look, this repo is not updated frequently, so unlikely to get out of sync. :+1:
