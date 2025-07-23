@@ -1,38 +1,32 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ucx: no with lib; in meta
-Date: Wed, 23 Jul 2025 22:29:28 +0000
-Message-ID: <427890.patch.41108ad5e620@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ucx: mark loongarch64 badPlatform
+Date: Wed, 23 Jul 2025 22:29:29 +0000
+Message-ID: <427890.patch.41d9acc3f742@nixpkgs.nixlore.dev>
 In-Reply-To: <427890@nixpkgs.nixlore.dev>
 References: <427890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427890/commits/41108ad5e620b52c140783f4b92a54685fe39f55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427890/commits/41d9acc3f74264c50d4ba68b3309dbeff4699152
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/uc/ucx/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/uc/ucx/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/uc/ucx/package.nix b/pkgs/by-name/uc/ucx/package.nix
-index b517b9960f90..b020231c25ce 100644
+index b020231c25ce..c82c686ac243 100644
 --- a/pkgs/by-name/uc/ucx/package.nix
 +++ b/pkgs/by-name/uc/ucx/package.nix
-@@ -103,11 +103,11 @@ stdenv'.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Unified Communication X library";
+@@ -108,6 +108,9 @@ stdenv'.mkDerivation (finalAttrs: {
      homepage = "https://www.openucx.org";
--    license = licenses.bsd3;
--    platforms = platforms.linux;
--    maintainers = [ maintainers.markuskowa ];
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ markuskowa ];
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.linux;
++    # LoongArch64 is not supported.
++    # See: https://github.com/openucx/ucx/issues/9873
++    badPlatforms = lib.platforms.loongarch64;
+     maintainers = with lib.maintainers; [ markuskowa ];
    };
  })
