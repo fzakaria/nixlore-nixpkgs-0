@@ -1,48 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "juliamertz" <juliamertz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cirq-aqt: 1.5.0 -> 1.6.0
-Date: Wed, 23 Jul 2025 13:48:41 +0000
-Message-ID: <427750.patch.98e9a7067958@nixpkgs.nixlore.dev>
-In-Reply-To: <427750@nixpkgs.nixlore.dev>
-References: <427750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aptakube: 1.11.10 -> 1.13.0
+Date: Wed, 23 Jul 2025 13:54:05 +0000
+Message-ID: <427751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427750/commits/98e9a706795894ed4f07de87eb320e27394bfbd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427751
+X-GitHub-Login: juliamertz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cirq-core/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelogs:
+- https://github.com/aptakube/aptakube/releases/tag/1.12.0
+- https://github.com/aptakube/aptakube/releases/tag/1.12.1
+- https://github.com/aptakube/aptakube/releases/tag/1.12.2
 
-diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
-index 7dbf44955694..7c9c79675c76 100644
---- a/pkgs/development/python-modules/cirq-core/default.nix
-+++ b/pkgs/development/python-modules/cirq-core/default.nix
-@@ -37,14 +37,14 @@
- 
- buildPythonPackage rec {
-   pname = "cirq-core";
--  version = "1.5.0";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "quantumlib";
-     repo = "cirq";
-     tag = "v${version}";
--    hash = "sha256-4FgXX4ox7BkjmLecxsvg0/JpcrHPn6hlFw5rk4bn9Cc=";
-+    hash = "sha256-LlWv4wWQWZsTB9JXS21O1WkIYhKkJwY5SM70hnzfnDQ=";
-   };
- 
-   sourceRoot = "${src.name}/${pname}";
-@@ -107,7 +107,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Framework for creating, editing, and invoking Noisy Intermediate Scale Quantum (NISQ) circuits";
-     homepage = "https://github.com/quantumlib/cirq";
--    changelog = "https://github.com/quantumlib/Cirq/releases/tag/v${version}";
-+    changelog = "https://github.com/quantumlib/Cirq/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       drewrisinger
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427751
+base-commit: 3c65deee7c2400bfe85746682a4c2f16f03e8787
