@@ -1,17 +1,51 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospace: 0.18.5-Beta -> 0.19.2-Beta
-Date: Wed, 23 Jul 2025 09:56:51 +0000
-Message-ID: <426361.c3106783643@nixpkgs.nixlore.dev>
-In-Reply-To: <426361@nixpkgs.nixlore.dev>
-References: <426361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cjdns: 21.4 -> 22.1
+Date: Wed, 23 Jul 2025 10:19:02 +0000
+Message-ID: <426168.c3106871763@nixpkgs.nixlore.dev>
+In-Reply-To: <426168@nixpkgs.nixlore.dev>
+References: <426168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426361#issuecomment-3106783643
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426168#issuecomment-3106871763
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll try to give v0.19.2 a go when I get home.
+## `nixpkgs-review` result
 
-thanks, it's a really small fix it seems (only 1 commit and 4 lines changed) https://github.com/nikitabobko/AeroSpace/compare/v0.19.1-Beta...v0.19.2-Beta
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 426168`
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/16466948102
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cjdns
+- cjdns-tools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cjdns
+- cjdns-tools
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cjdns
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cjdns
