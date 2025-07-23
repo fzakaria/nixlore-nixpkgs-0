@@ -1,46 +1,33 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pkgsStatic.nix-eval-jobs: reduce closure size
-Date: Wed, 23 Jul 2025 07:39:34 +0000
-Message-ID: <427671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix-eval-jobs: refactor
+Date: Wed, 23 Jul 2025 07:39:35 +0000
+Message-ID: <427671.patch.eb5ef3e6e530@nixpkgs.nixlore.dev>
+In-Reply-To: <427671@nixpkgs.nixlore.dev>
+References: <427671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427671/commits/eb5ef3e6e530cafe5ef2d1ea84f1b2afb80a038f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The runtime closure *for the static build* is reduced from 430 MB to 40 MB this way.
-
-Needs https://github.com/NixOS/nixpkgs/pull/424520 to build in `pkgsStatic` in the first place.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/package-management/nix-eval-jobs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427671
-base-commit: dd5179c43c414cb32c76ea6b782719d40503c56b
+diff --git a/pkgs/tools/package-management/nix-eval-jobs/default.nix b/pkgs/tools/package-management/nix-eval-jobs/default.nix
+index 8d282bc88be7..2b99958ad7c8 100644
+--- a/pkgs/tools/package-management/nix-eval-jobs/default.nix
++++ b/pkgs/tools/package-management/nix-eval-jobs/default.nix
+@@ -17,8 +17,8 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "nix-eval-jobs";
++    tag = "v${version}";
+     hash = "sha256-AJ22q6yWc1hPkqssXMxQqD6QUeJ6hbx52xWHhKsmuP0=";
+   };
+ 
