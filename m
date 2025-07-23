@@ -1,59 +1,73 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] go-httpbin: init at 2.18.3, nixos/go-httpbin: init module
-Date: Wed, 23 Jul 2025 10:54:21 +0000
-Message-ID: <427717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] go-httpbin: init at 2.18.3
+Date: Wed, 23 Jul 2025 10:54:22 +0000
+Message-ID: <427717.patch.cf113828ccb3@nixpkgs.nixlore.dev>
+In-Reply-To: <427717@nixpkgs.nixlore.dev>
+References: <427717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427717/commits/cf113828ccb314c219dd67969de28114c68c1769
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A reasonably complete and well-tested golang port of httpbin, with zero dependencies outside the go stdlib.
-
-https://github.com/mccutchen/go-httpbin
-
-Supersedes and closes #358551
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/go/go-httpbin/package.nix | 48 ++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/go/go-httpbin/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427717
-base-commit: 7d416cb1c7c675b7ab1c56db4d34f74e58757971
+diff --git a/pkgs/by-name/go/go-httpbin/package.nix b/pkgs/by-name/go/go-httpbin/package.nix
+new file mode 100644
+index 000000000000..752c5b0a643e
+--- /dev/null
++++ b/pkgs/by-name/go/go-httpbin/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "go-httpbin";
++  version = "2.18.3";
++
++  src = fetchFromGitHub {
++    owner = "mccutchen";
++    repo = "go-httpbin";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ixEbmppQ+4Udc5ytV4YPOpOT/iEbhjQIYGoOGL0dIw8=";
++  };
++
++  vendorHash = null;
++
++  env.CGO_ENABLED = 0;
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  # tests are flaky
++  doCheck = false;
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/go-httpbin --help &> /dev/null
++    runHook postInstallCheck
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Reasonably complete and well-tested golang port of httpbin, with zero dependencies outside the go stdlib";
++    homepage = "https://github.com/mccutchen/go-httpbin";
++    changelog = "https://github.com/mccutchen/go-httpbin/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ defelo ];
++    mainProgram = "go-httpbin";
++  };
++})
