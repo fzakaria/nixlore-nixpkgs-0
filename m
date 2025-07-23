@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/alertmanager-ntfy: improve documentation about topic option
-Date: Wed, 23 Jul 2025 17:35:42 +0000
-Message-ID: <426956.merged.1753292142@nixpkgs.nixlore.dev>
-In-Reply-To: <426956@nixpkgs.nixlore.dev>
-References: <426956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] md-lsp: init at 0.1.1
+Date: Wed, 23 Jul 2025 17:37:31 +0000
+Message-ID: <427033.c3109532068@nixpkgs.nixlore.dev>
+In-Reply-To: <427033@nixpkgs.nixlore.dev>
+References: <427033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426956
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427033#issuecomment-3109532068
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c6641db928f240f106cdb9f27b6a69e3598139d.
+The new `0.1.0` tag introduced a `CHANGELOG.md` file that is now messing up the tests after I updated the cargoHash and the Git Hash. I'll ask upstream to fix this.
