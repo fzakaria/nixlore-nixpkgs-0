@@ -1,15 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.logs-syslog: init at 0.5.0
-Date: Wed, 23 Jul 2025 19:32:54 +0000
-Message-ID: <427704.r3048734201@nixpkgs.nixlore.dev>
-In-Reply-To: <427704@nixpkgs.nixlore.dev>
-References: <427704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quantlib: 1.38 -> 1.39
+Date: Wed, 23 Jul 2025 19:36:03 +0000
+Message-ID: <427743.r3048742617@nixpkgs.nixlore.dev>
+In-Reply-To: <427743@nixpkgs.nixlore.dev>
+References: <427743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427704#pullrequestreview-3048734201
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427743#pullrequestreview-3048742617
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+RPackages.RQuantLib still works as expected. GTG
+
+Reviewed-by: Kupac <Kupac@users.noreply.github.com>
