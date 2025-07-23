@@ -1,19 +1,21 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdash: init at 0-unstable-2023-06-24
-Date: Wed, 23 Jul 2025 06:08:53 +0000
-Message-ID: <427542.r3045786509@nixpkgs.nixlore.dev>
-In-Reply-To: <427542@nixpkgs.nixlore.dev>
-References: <427542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/treefmt: add markdown-code-runner
+Date: Wed, 23 Jul 2025 06:12:37 +0000
+Message-ID: <427460.c3105894929@nixpkgs.nixlore.dev>
+In-Reply-To: <427460@nixpkgs.nixlore.dev>
+References: <427460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427542#pullrequestreview-3045786509
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427460#issuecomment-3105894929
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Maybe there is a strong argument for assuming the comment should usually go above instead of below?
 
-Can't build at the moment (afk), but Nix code looks good, and CI is happy
+I'd argue:
+- A comment at the end of the line is always *about that line*.
+- Comments on separate lines should usually go *before* the thing that they concern.
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+There are probably edge-cases where just moving the comment to the next line is the right thing... but my guess is that the majority of cases is better handled by moving them to the previous line instead.
