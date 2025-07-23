@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.7.6 -> 1.7.8
-Date: Wed, 23 Jul 2025 05:36:41 +0000
-Message-ID: <427530.c3105786054@nixpkgs.nixlore.dev>
-In-Reply-To: <427530@nixpkgs.nixlore.dev>
-References: <427530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iio-sensor-proxy: Fix on cros-ec devices (e.g. Framework 12)
+Date: Wed, 23 Jul 2025 05:47:35 +0000
+Message-ID: <427476.r3045712292@nixpkgs.nixlore.dev>
+In-Reply-To: <427476@nixpkgs.nixlore.dev>
+References: <427476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427530#issuecomment-3105786054
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427476#pullrequestreview-3045712292
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #427648
+Approved.
+
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
