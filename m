@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tcping-rs: init at 1.2.18
-Date: Wed, 23 Jul 2025 14:51:32 +0000
-Message-ID: <425909.rc2225857155@nixpkgs.nixlore.dev>
-In-Reply-To: <425909.patch.3d0a214d1e98@nixpkgs.nixlore.dev>
-References: <425909@nixpkgs.nixlore.dev> <425909.patch.3d0a214d1e98@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 16:32:45 +0000
+Message-ID: <425909.rc2226114373@nixpkgs.nixlore.dev>
+In-Reply-To: <425909.rc2225857155@nixpkgs.nixlore.dev>
+References: <425909@nixpkgs.nixlore.dev> <425909.rc2225857155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425909#discussion_r2225857155
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425909#discussion_r2226114373
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  passthru.updateScript = lib.nix-update-script { };
 
-This is non-existent. It comes from `pkgs`, so you have to add it as input here.
+I updated it. Is it correct now?
