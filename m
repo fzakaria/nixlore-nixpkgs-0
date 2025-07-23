@@ -1,55 +1,36 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "Konstantin Alekseev" <konstantin@kotify.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] playwright: 1.53.1 -> 1.54.1
-Date: Wed, 23 Jul 2025 02:51:29 +0000
-Message-ID: <427631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] playwright-driver: fix webkit build
+Date: Wed, 23 Jul 2025 02:51:30 +0000
+Message-ID: <427631.patch.57a191e6f87b@nixpkgs.nixlore.dev>
+In-Reply-To: <427631@nixpkgs.nixlore.dev>
+References: <427631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427631/commits/57a191e6f87b4e48689acecc3a5ee989b3dd0814
 X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/issues/424056
 fixes #425505
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/web/playwright/webkit.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427631
-base-commit: 25b519148d8229f8293df2b52f4ab44c0e9c7a75
+diff --git a/pkgs/development/web/playwright/webkit.nix b/pkgs/development/web/playwright/webkit.nix
+index 91eefb5f1b86..b11880ee0ca3 100644
+--- a/pkgs/development/web/playwright/webkit.nix
++++ b/pkgs/development/web/playwright/webkit.nix
+@@ -102,7 +102,11 @@ let
+           hash = "sha256-X4fbYTMS+kHfZRbeGzSdBW5jQKw8UN44FEyFRUtw0qo=";
+         })
+       ];
+-      postPatch = "";
++      postPatch = ''
++        # Fix multiple definition errors by using C++17 instead of C++11
++        substituteInPlace CMakeLists.txt \
++          --replace "set(CMAKE_CXX_STANDARD 11)" "set(CMAKE_CXX_STANDARD 17)"
++      '';
+       postInstall = "";
+ 
+       cmakeFlags =
