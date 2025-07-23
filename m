@@ -1,21 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freedv: 2.0.0 -> 2.0.1
-Date: Wed, 23 Jul 2025 10:43:10 +0000
-Message-ID: <427049.c3106945640@nixpkgs.nixlore.dev>
-In-Reply-To: <427049@nixpkgs.nixlore.dev>
-References: <427049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosOptionsDoc: Fix cross
+Date: Wed, 23 Jul 2025 12:17:58 +0000
+Message-ID: <426996.merged.1753273078@nixpkgs.nixlore.dev>
+In-Reply-To: <426996@nixpkgs.nixlore.dev>
+References: <426996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427049#issuecomment-3106945640
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426996
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice work!
-
-I was working on an update myself and ran into the same issue with the Git version generation. Your approach however is a lot more pragmatic and practical than what I have been trying.
-
-I find the way upstream is (ab)using CMake frustrating, although I can see that it’s difficult to achieve want they need in a clean manner without an actual package manager, which CMake clearly is not.
-
-I’ll check that the package builds cleanly on Linux.
+Merged into master as 2bb57ed7e7fc2b7ce3b39c6934e4fb069dc7922d.
