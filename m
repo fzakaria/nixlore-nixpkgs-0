@@ -1,43 +1,187 @@
-From: "nilp0inter" <nilp0inter@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: qwen-code
-Date: Wed, 23 Jul 2025 20:04:42 +0000
-Message-ID: <427851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchmetrics: 1.7.4 -> 1.8.0
+Date: Wed, 23 Jul 2025 20:05:24 +0000
+Message-ID: <427836.c3109978425@nixpkgs.nixlore.dev>
+In-Reply-To: <427836@nixpkgs.nixlore.dev>
+References: <427836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427851
-X-GitHub-Login: nilp0inter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427836#issuecomment-3109978425
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
-Qwen Code is a command-line AI workflow tool adapted from Google's Gemini CLI and officially developed by the Qwen team. It is specifically optimized for `Qwen3-Coder` models to facilitate advanced code understanding, editing of large codebases, and automation of development workflows like analyzing commits or handling pull requests.
+## `nixpkgs-review` result
 
-The tool requires Node.js and is used by developers to interact with Qwen models directly from their terminal. Given its origin from a major LLM provider and its focus on developer productivity, it is a valuable tool for anyone integrating AI into their coding workflow within the Nix ecosystem.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Upstream homepage
-https://github.com/QwenLM/qwen-code
+Command: `nixpkgs-review pr 427836`
 
-### Source URL
-https://github.com/QwenLM/qwen-code
-
-### License
-Apache-2.0
-
-### Platforms
-x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin (as a Node.js application)
-
-### Additional context
-- **Dependency:** Requires Node.js version 20 or higher.
-- **Maintenance:** I plan to use this package actively and am willing to help maintain it.
-
-### I assert that this issue is relevant for Nixpkgs
-- [x] I assert that this package does not yet exist in an open pull request or in Nixpkgs Unstable.
-- [x] I assert that this is not a duplicate of any known issue.
-- [x] I assert that I have read the NixOS Code of Conduct and agree to abide by it.
-
-### For this package's maintainers:
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16479774745
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/427851
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.whisperx
+- python312Packages.whisperx.dist
+
+  :white_check_mark: 30 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.gluonts
+- python312Packages.gluonts.dist
+- python312Packages.lightning
+- python312Packages.lightning.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+- python313Packages.gluonts
+- python313Packages.gluonts.dist
+- python313Packages.lightning
+- python313Packages.lightning.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- python313Packages.torchmetrics
+- python313Packages.torchmetrics.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.whisperx
+- python312Packages.whisperx.dist
+
+  :white_check_mark: 30 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.gluonts
+- python312Packages.gluonts.dist
+- python312Packages.lightning
+- python312Packages.lightning.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+- python313Packages.gluonts
+- python313Packages.gluonts.dist
+- python313Packages.lightning
+- python313Packages.lightning.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- python313Packages.torchmetrics
+- python313Packages.torchmetrics.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 34 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.gluonts
+- python312Packages.gluonts.dist
+- python312Packages.lightning
+- python312Packages.lightning.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python312Packages.whisperx
+- python312Packages.whisperx.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+- python313Packages.gluonts
+- python313Packages.gluonts.dist
+- python313Packages.lightning
+- python313Packages.lightning.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- python313Packages.torchmetrics
+- python313Packages.torchmetrics.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 34 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.gluonts
+- python312Packages.gluonts.dist
+- python312Packages.lightning
+- python312Packages.lightning.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python312Packages.whisperx
+- python312Packages.whisperx.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+- python313Packages.gluonts
+- python313Packages.gluonts.dist
+- python313Packages.lightning
+- python313Packages.lightning.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- python313Packages.torchmetrics
+- python313Packages.torchmetrics.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
