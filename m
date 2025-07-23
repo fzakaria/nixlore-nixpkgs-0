@@ -1,91 +1,119 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] python3Packages.tsid: depend on pkgs.tsid
-Date: Wed, 23 Jul 2025 18:20:34 +0000
-Message-ID: <427827.patch.c8b1b01d95ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] python3Packages.aligator: depend on pkgs.aligator
+Date: Wed, 23 Jul 2025 18:20:35 +0000
+Message-ID: <427827.patch.07ca2f318471@nixpkgs.nixlore.dev>
 In-Reply-To: <427827@nixpkgs.nixlore.dev>
 References: <427827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427827/commits/c8b1b01d95eef1c061b44164dff94cf38ad175cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427827/commits/07ca2f3184712519b5668ac16d54aabf29874447
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-instead of rebuild, use the new BUILD_STANDALONE_PYTHON_INTERFACE feature.
 ---
- pkgs/by-name/ts/tsid/package.nix              | 14 ++-----
- .../python-modules/tsid/default.nix           | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  7 +---
- 3 files changed, 43 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/tsid/default.nix
+ pkgs/by-name/al/aligator/package.nix          | 25 ++-------
+ .../python-modules/aligator/default.nix       | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  7 +--
+ 3 files changed, 60 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/development/python-modules/aligator/default.nix
 
-diff --git a/pkgs/by-name/ts/tsid/package.nix b/pkgs/by-name/ts/tsid/package.nix
-index fc7457be1e35..d9d38e929fcd 100644
---- a/pkgs/by-name/ts/tsid/package.nix
-+++ b/pkgs/by-name/ts/tsid/package.nix
-@@ -9,8 +9,6 @@
-   pinocchio,
-   proxsuite,
-   stdenv,
--  pythonSupport ? false,
+diff --git a/pkgs/by-name/al/aligator/package.nix b/pkgs/by-name/al/aligator/package.nix
+index 5e09bc3f847d..0fdd49972d1c 100644
+--- a/pkgs/by-name/al/aligator/package.nix
++++ b/pkgs/by-name/al/aligator/package.nix
+@@ -4,8 +4,6 @@
+   fontconfig,
+   llvmPackages,
+   nix-update-script,
 -  python3Packages,
- }:
+-  pythonSupport ? false,
+   stdenv,
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -25,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   cmakeFlags = [
--    (lib.cmakeBool "BUILD_PYTHON_INTERFACE" pythonSupport)
-+    (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false)
-     (lib.cmakeBool "BUILD_WITH_OSQP" true)
-     (lib.cmakeBool "BUILD_WITH_PROXQP" true)
-     (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
-@@ -40,22 +38,16 @@ stdenv.mkDerivation (finalAttrs: {
-     doxygen
+   # nativeBuildInputs
+@@ -50,45 +48,33 @@ stdenv.mkDerivation (finalAttrs: {
      cmake
+     graphviz
      pkg-config
 -  ]
 -  ++ lib.optionals pythonSupport [
 -    python3Packages.python
 -    python3Packages.pythonImportsCheckHook
    ];
- 
++
+   buildInputs = [
+     fmt
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     llvmPackages.openmp
+   ];
++
    propagatedBuildInputs = [
-     eiquadprog
-     osqp-eigen
-+    pinocchio
-     proxsuite
+-    suitesparse
 -  ]
--  ++ lib.optional (!pythonSupport) pinocchio
--  ++ lib.optional pythonSupport python3Packages.pinocchio;
-+  ];
+-  ++ lib.optionals pythonSupport [
+-    python3Packages.crocoddyl
+-    python3Packages.matplotlib
+-    python3Packages.pinocchio
+-  ]
+-  ++ lib.optionals (!pythonSupport) [
+     crocoddyl
+     pinocchio
++    suitesparse
+   ];
++
+   checkInputs = [
+     catch2_3
+     gbenchmark
+   ];
+ 
+   cmakeFlags = [
+-    (lib.cmakeBool "BUILD_PYTHON_INTERFACE" pythonSupport)
++    (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false)
+     (lib.cmakeBool "BUILD_WITH_PINOCCHIO_SUPPORT" true)
+     (lib.cmakeBool "BUILD_CROCODDYL_COMPAT" true)
+     (lib.cmakeBool "BUILD_WITH_OPENMP_SUPPORT" true)
+     (lib.cmakeBool "BUILD_WITH_CHOLMOD_SUPPORT" true)
+     (lib.cmakeBool "GENERATE_PYTHON_STUBS" false) # this need git at configure time
+-  ]
+-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && pythonSupport) [
+-    # ignore one failing test for now
+-    (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" "--exclude-regex;'aligator-test-py-rollout|aligator-test-py-frames'")
+   ];
+ 
+   # Fontconfig error: Cannot load default config file: No such file: (null)
+@@ -103,7 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
    doCheck = true;
--  pythonImportsCheck = [ "tsid" ];
+-  pythonImportsCheck = [ "aligator" ];
  
-   meta = {
-     description = "Efficient Task Space Inverse Dynamics (TSID) based on Pinocchio";
-diff --git a/pkgs/development/python-modules/tsid/default.nix b/pkgs/development/python-modules/tsid/default.nix
+   passthru.updateScript = nix-update-script { };
+ 
+diff --git a/pkgs/development/python-modules/aligator/default.nix b/pkgs/development/python-modules/aligator/default.nix
 new file mode 100644
-index 000000000000..3894c80d2854
+index 000000000000..6ef954f53a0e
 --- /dev/null
-+++ b/pkgs/development/python-modules/tsid/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/aligator/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +
 +  toPythonModule,
 +  pythonImportsCheckHook,
++  stdenv,
 +
-+  tsid,
++  aligator,
 +
++  crocoddyl,
 +  pinocchio,
 +  python,
++  matplotlib,
++  pytest,
 +}:
 +toPythonModule (
-+  tsid.overrideAttrs (super: {
++  aligator.overrideAttrs (super: {
 +    pname = "py-${super.pname}";
 +
 +    cmakeFlags = super.cmakeFlags ++ [
@@ -93,40 +121,51 @@ index 000000000000..3894c80d2854
 +      (lib.cmakeBool "BUILD_STANDALONE_PYTHON_INTERFACE" true)
 +    ];
 +
-+    # those are used by CMake at configure/build time
++    # this is used by CMake at configure/build time
 +    nativeBuildInputs = super.nativeBuildInputs ++ [
 +      python
 +    ];
 +
 +    propagatedBuildInputs = super.propagatedBuildInputs ++ [
++      aligator
++      crocoddyl
 +      pinocchio
-+      tsid
 +    ];
 +
 +    nativeCheckInputs = [
 +      pythonImportsCheckHook
 +    ];
 +
++    checkInputs = super.checkInputs ++ [
++      matplotlib
++      pytest
++    ];
++
++    disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++      # SIGTRAP
++      "aligator-test-py-rollout"
++    ];
++
 +    pythonImportsCheck = [
-+      "tsid"
++      "aligator"
 +    ];
 +  })
 +)
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c77ad5075b6e..7eedb93fbd2c 100644
+index 7eedb93fbd2c..78d92b941423 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18825,12 +18825,7 @@ self: super: with self; {
+@@ -594,12 +594,7 @@ self: super: with self; {
  
-   tsfresh = callPackage ../development/python-modules/tsfresh { };
+   algebraic-data-types = callPackage ../development/python-modules/algebraic-data-types { };
  
--  tsid = toPythonModule (
--    pkgs.tsid.override {
--      pythonSupport = true;
+-  aligator = toPythonModule (
+-    pkgs.aligator.override {
 -      python3Packages = self;
+-      pythonSupport = true;
 -    }
 -  );
-+  tsid = callPackage ../development/python-modules/tsid { inherit (pkgs) tsid; };
++  aligator = callPackage ../development/python-modules/aligator { inherit (pkgs) aligator; };
  
-   tskit = callPackage ../development/python-modules/tskit { };
+   alive-progress = callPackage ../development/python-modules/alive-progress { };
  
