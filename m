@@ -1,35 +1,20 @@
-From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xinit: fix sysserverrc and sysclientrc substitutions
-Date: Wed, 23 Jul 2025 16:28:57 +0000
-Message-ID: <427789.patch.3e4072fb1e83@nixpkgs.nixlore.dev>
-In-Reply-To: <427789@nixpkgs.nixlore.dev>
-References: <427789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] devenv: 1.7 -> 1.8
+Date: Wed, 23 Jul 2025 16:31:25 +0000
+Message-ID: <427790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427789/commits/3e4072fb1e83c20be36e9f2c89adab59e86aeb8f
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427790
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #426272.
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 49f4838a058b..b5f4867f40d8 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -1251,9 +1251,9 @@ self: super:
-             xorg.xorgproto
-           ];
-         postFixup = ''
--          substituteInPlace $out/bin/startx \
--            --replace $out/etc/X11/xinit/xserverrc /etc/X11/xinit/xserverrc \
--            --replace $out/etc/X11/xinit/xinitrc /etc/X11/xinit/xinitrc
-+          sed -i $out/bin/startx \
-+            -e '/^sysserverrc=/ s:=.*:=/etc/X11/xinit/xserverrc:' \
-+            -e '/^sysclientrc=/ s:=.*:=/etc/X11/xinit/xinitrc:'
-         '';
-         meta = attrs.meta // {
-           mainProgram = "xinit";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427790
+base-commit: 66a70d64f27e31baa5d9a597e18147a34dee6dba
