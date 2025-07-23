@@ -1,27 +1,29 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deco: fix build
-Date: Wed, 23 Jul 2025 16:05:20 +0000
-Message-ID: <426954.rc2226058566@nixpkgs.nixlore.dev>
-In-Reply-To: <426954.rc2225611363@nixpkgs.nixlore.dev>
-References: <426954@nixpkgs.nixlore.dev> <426954.rc2225611363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gstools: 1.6.1 -> 1.7.0
+Date: Wed, 23 Jul 2025 16:09:27 +0000
+Message-ID: <426988.rc2226067089@nixpkgs.nixlore.dev>
+In-Reply-To: <426988.patch.21bdd3714f63@nixpkgs.nixlore.dev>
+References: <426988@nixpkgs.nixlore.dev> <426988.patch.21bdd3714f63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426954#discussion_r2226058566
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426988#discussion_r2226067089
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deco/package.nix b/pkgs/by-name/de/deco/package.nix
-> @@ -9,13 +9,13 @@
+> diff --git a/pkgs/development/python-modules/gstools-cython/default.nix b/pkgs/development/python-modules/gstools-cython/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
->    src = fetchFromGitHub {
-> -    owner = "ebzzry";
-> +    owner = "vedainc";
->      repo = "deco";
-> -    rev = "dd8ec7905bc85d085eb2ee3bddabea451054288c";
-> -    sha256 = "sha256-/3GeNvWOCRPOYTUbodXDUxR5QVDEyx6x2Jt5PxsPdvk=";
-> +    rev = "2fd28241ed28c07b9d641061d4e1bf3cacfcc7a0";
-> +    sha256 = "sha256-kjXEvgYO1p/dX9nXQ3HHcXmJdtxDM6xzKqDQu3yM4Tw=";
+> +
+> +  dependencies = [
+> +    numpy
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-cov
 
-Thanks!
+```suggestion
+    pytest-cov-stub
+```
