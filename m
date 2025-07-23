@@ -1,33 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.marcusolsson-dynamictext-panel: 5.7.0 -> 6.0.0
-Date: Wed, 23 Jul 2025 11:50:01 +0000
-Message-ID: <427725.patch.768b388da469@nixpkgs.nixlore.dev>
-In-Reply-To: <427725@nixpkgs.nixlore.dev>
-References: <427725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 138.0.7204.157 -> 138.0.7204.168
+Date: Wed, 23 Jul 2025 11:52:47 +0000
+Message-ID: <427616.r3047020341@nixpkgs.nixlore.dev>
+In-Reply-To: <427616@nixpkgs.nixlore.dev>
+References: <427616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427725/commits/768b388da4691704ec576b7340af3f5505d96caa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427616#pullrequestreview-3047020341
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/marcusolsson-dynamictext-panel/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix
-index cc469de1f3a3..579088e408eb 100644
---- a/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "marcusolsson-dynamictext-panel";
--  version = "5.7.0";
--  zipHash = "sha256-HYmSj3DUdDM5m+D/nXNGmP2YpsljS895kOl+Ki1Zz88=";
-+  version = "6.0.0";
-+  zipHash = "sha256-OfQWEwEu+c0DvuACddBM5wjXZWxr6D3QP/N4KUQfQ+k=";
-   meta = with lib; {
-     description = "Dynamic, data-driven text panel for Grafana";
-     license = licenses.asl20;
+~~~bash
+# nix-build -A nixosTests.chromium --system x86_64-linux
+/nix/store/wb60wdf5afd65xnczv7d5jfjbad35vf1-vm-test-run-chromium-stable
+
+# nix-build -A nixosTests.chromium --system aarch64-linux
+/nix/store/kpqbrs0l40js36k3a3yb5rblnknkliri-vm-test-run-chromium-stable
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427616`
+Commit: `70a619a68843b4e726ff40719657d2b00b68a81c`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 24 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
