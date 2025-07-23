@@ -1,59 +1,76 @@
-From: "DenzoNL" <DenzoNL@users.noreply.github.com>
+From: "Dennis Bogers" <d.bogers@korsit.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtorrent: fix version hash mismatch for 0.15.1
-Date: Wed, 23 Jul 2025 20:00:08 +0000
-Message-ID: <427849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtorrent: fix version hash mismatch and modernize package
+Date: Wed, 23 Jul 2025 20:00:09 +0000
+Message-ID: <427849.patch.f432d7fea7ec@nixpkgs.nixlore.dev>
+In-Reply-To: <427849@nixpkgs.nixlore.dev>
+References: <427849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427849/commits/f432d7fea7ecf184c1b0d2152deacf860e1f67c2
 X-GitHub-Login: DenzoNL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rtorrent derivation specifies that this is version 0.15.1, but when you look up the [commit hash it points to](https://github.com/rakshasa/rtorrent/commit/68fdb86c723a0ae67ebaffec416af99fec41dcbc), it turns out this actually version 0.15.0.
+Backports finalAttrs pattern from master (700a1e18eb0d) while keeping
+version at 0.15.1 for stable branch. This fixes the issue where the
+package declared version 0.15.1 but used a commit hash pointing to
+v0.15.0, causing the binary to report the wrong version.
 
-This PR corrects that and replaces the incorrect hash with a simple version tag.
+Changes:
+- Use v${finalAttrs.version} instead of hardcoded commit hash
+- Switch to modern finalAttrs pattern
+- Remove autoconf-archive dependency (no longer needed)
+- Ensures rtorrent binary correctly reports version 0.15.1
 
-Some trackers are extremely picky about rtorrent client versions and ban 0.15.0 but specifically allow 0.15.1, so this PR can hopefully prevent some confusion and make sure that the derivation is correct.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Note: Lua support options from newer versions were not backported
+as rtorrent 0.15.1 lacks --with-lua configure support.
 ---
+ pkgs/by-name/rt/rtorrent/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427849
-base-commit: b8bb7269e2be0f5b95c2b119672ad367aa2508ab
+diff --git a/pkgs/by-name/rt/rtorrent/package.nix b/pkgs/by-name/rt/rtorrent/package.nix
+index d2a892bde048..e3193c3374d9 100644
+--- a/pkgs/by-name/rt/rtorrent/package.nix
++++ b/pkgs/by-name/rt/rtorrent/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   stdenv,
+-  autoconf-archive,
+   autoreconfHook,
+   cppunit,
+   curl,
+@@ -17,15 +16,15 @@
+   gitUpdater,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "rakshasa-rtorrent";
+   version = "0.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rakshasa";
+     repo = "rtorrent";
+-    rev = "68fdb86c723a0ae67ebaffec416af99fec41dcbc";
+-    hash = "sha256-/GWC28LsY7GcUH+SBzi01sOWVfA1lyM0r9OdUDTYbT8=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-5ewAeoHvKcZ+5HTMlXLTu63JE3plKATvZToFEDZ9vOs=";
+   };
+ 
+   outputs = [
+@@ -38,7 +37,6 @@ stdenv.mkDerivation {
+   };
+ 
+   nativeBuildInputs = [
+-    autoconf-archive
+     autoreconfHook
+     installShellFiles
+     pkg-config
+@@ -85,4 +83,4 @@ stdenv.mkDerivation {
+     platforms = lib.platforms.unix;
+     mainProgram = "rtorrent";
+   };
+-}
++})
