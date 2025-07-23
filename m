@@ -1,17 +1,23 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.4.1 -> 4.4.2
-Date: Wed, 23 Jul 2025 15:14:20 +0000
-Message-ID: <427771.r3047908154@nixpkgs.nixlore.dev>
-In-Reply-To: <427771@nixpkgs.nixlore.dev>
-References: <427771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.05] mastodon: 4.3.9 -> 4.3.10
+Date: Wed, 23 Jul 2025 15:17:31 +0000
+Message-ID: <427774.rc2225927077@nixpkgs.nixlore.dev>
+In-Reply-To: <427774.patch.74afb7b671c2@nixpkgs.nixlore.dev>
+References: <427774@nixpkgs.nixlore.dev> <427774.patch.74afb7b671c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427771#pullrequestreview-3047908154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427774#discussion_r2225927077
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
+> @@ -5,20 +5,19 @@
+>    patches ? [ ],
+>  }:
+>  let
+> -  version = "4.3.9";
+> +  version = "4.4.2";
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Incorrect version.
