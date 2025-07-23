@@ -1,23 +1,21 @@
 From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] formats.kdl: init (usage ergonomics)
-Date: Wed, 23 Jul 2025 15:17:04 +0000
-Message-ID: <426828.c3109077638@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 15:33:25 +0000
+Message-ID: <426828.c3109145012@nixpkgs.nixlore.dev>
 In-Reply-To: <426828@nixpkgs.nixlore.dev>
 References: <426828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-3109077638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-3109145012
 X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do see one problem with that, kinda, for my use case: as far as i understand it, niri plans to make some breaking changes with KDL v2 (since the syntax is already distinct), and preserve the old config structure if you pass it a KDL v1 document. https://github.com/YaLTeR/niri/discussions/1142
+Potential issue with trying to use the `pkgs.writers` namespace: [It seems to expect that data formats come from `pkgs.formats`](https://github.com/hsjobeki/nixpkgs/blob/f0efec9cacfa9aef98a3c70fda2753b9825e262f/pkgs/build-support/writers/data.nix#L67-L98).
 
-So, it would perhaps be nice to encode the KDL version in the type somehow (maybe as part of the document definition?).
+But, like, [`writeNginxConfig`](https://github.com/NixOS/nixpkgs/blob/ebb563419858c09822118de8c942a0e3b2bd354e/pkgs/build-support/writers/scripts.nix#L1099-L1111) is not from `pkgs.formats`. It has no `formats` counterpart. It's also just weirdly in the `scripts.nix` file, even though it's obviously not a script. lol. Literally every other format here has a `*Bin` counterpart, because they define executables, but `writeNginxConfig` doesn't, because it's a *config*.
 
-But, that's not the "normal" case: KDL v1 and v2 are supposed to be forwards-and-backwards-compatible with lossless conversion. Encoding the KDL version before the "writers" step does feel like it's basically ignoring the philosophy of KDL.
+Following the precedent of `pkgs.writers.writeNginxConfig`, it seems obvious that `pkgs.writers.writeKDL` doesn't have to come from `pkgs.formats`.
 
-Perhaps it would be better for specifically niri to have a `kdl-version` option (next to `config`), because it plans to behave "weirdly", and e.g. a very simple document which is valid in both (like `spawn-at-startup "hello"` with no other config) could potentially change meaning in niri after the v2 switch. Compare to `services.caddy.adapter` (which also represents a "config version" or a format or something)
-
-It's also important to stress that i am trying to accommodate a hypothetical future version of a software that does not exist yet and is subject to change. Take this comment with a grain of salt
+But was `writeNginxConfig` maybe a mistake? Like, idk lol. Should we be saying "oh lol there's precedent" or should we think harder about this?
