@@ -1,76 +1,55 @@
-From: "Volker Diels-Grabsch" <v@njh.eu>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.camlgpc: init at 1.2
-Date: Wed, 23 Jul 2025 08:55:48 +0000
-Message-ID: <427690.patch.489ee45a07bf@nixpkgs.nixlore.dev>
-In-Reply-To: <427690@nixpkgs.nixlore.dev>
-References: <427690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pocket-casts: 0.10.3 -> 0.10.4
+Date: Wed, 23 Jul 2025 08:59:50 +0000
+Message-ID: <427691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427690/commits/489ee45a07bfc5a5dd2142864c43d0ff129b1485
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427691
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8b3896f81da8caed67ec46fbe9155d13ea07df68)
----
- .../ocaml-modules/camlgpc/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/camlgpc/default.nix
+https://github.com/FelicianoTech/pocket-casts-desktop-app/releases/tag/v0.10.4
 
-diff --git a/pkgs/development/ocaml-modules/camlgpc/default.nix b/pkgs/development/ocaml-modules/camlgpc/default.nix
-new file mode 100644
-index 000000000000..4b201aab71c8
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/camlgpc/default.nix
-@@ -0,0 +1,36 @@
-+{
-+  buildDunePackage,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  lib,
-+}:
-+
-+let
-+  pname = "camlgpc";
-+  version = "1.2";
-+in
-+buildDunePackage {
-+  inherit pname version;
-+  src = fetchFromGitHub {
-+    owner = "johnwhitington";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-+Dx8BuRlxb8xh41jHskrNcKGV/HgedauLt1vo1tADHw=";
-+  };
-+  patches = [
-+    (fetchpatch {
-+      name = "camlgpc-pr-5-switch-to-dune";
-+      url = "https://github.com/johnwhitington/camlgpc/pull/5.diff";
-+      hash = "sha256-znm+mX60RwYNCYXwm9HYCO8BRbzUM0Bm6dI1f1FzncA=";
-+    })
-+  ];
-+  propagatedBuildInputs = [ ];
-+  doCheck = true;
-+  checkInputs = [ ];
-+  meta = {
-+    description = "OCaml interface to Alan Murta's General Polygon Clipper";
-+    homepage = "https://github.com/johnwhitington/camlgpc";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.vog ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b4f07524185f..8b631b7cbc5e 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -151,6 +151,8 @@ let
- 
-         callipyge = callPackage ../development/ocaml-modules/callipyge { };
- 
-+        camlgpc = callPackage ../development/ocaml-modules/camlgpc { };
-+
-         camlidl = callPackage ../development/tools/ocaml/camlidl { };
- 
-         camlimages = callPackage ../development/ocaml-modules/camlimages { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427691
+base-commit: 0a5c852bbf3b8f98b60cb5ed2b7f4a8f75ae735b
