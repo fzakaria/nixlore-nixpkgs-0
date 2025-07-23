@@ -1,163 +1,101 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/go-httpbin: init module
-Date: Wed, 23 Jul 2025 10:54:23 +0000
-Message-ID: <427717.patch.224dc30d3966@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/go-httpbin: init
+Date: Wed, 23 Jul 2025 10:54:24 +0000
+Message-ID: <427717.patch.e1b8c6c49379@nixpkgs.nixlore.dev>
 In-Reply-To: <427717@nixpkgs.nixlore.dev>
 References: <427717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427717/commits/224dc30d39666971172f070541145ac865e35e89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427717/commits/e1b8c6c49379913cf22cbcabd9a0d0dade2cfa03
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2511.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- .../modules/services/web-apps/go-httpbin.nix  | 111 ++++++++++++++++++
- 3 files changed, 114 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/go-httpbin.nix
+ nixos/tests/all-tests.nix              |  1 +
+ nixos/tests/go-httpbin.nix             | 38 ++++++++++++++++++++++++++
+ pkgs/by-name/go/go-httpbin/package.nix |  6 +++-
+ 3 files changed, 44 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/go-httpbin.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index eb17c8f20d9a..c662f12568a0 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -38,6 +38,8 @@
- 
- - [Chhoto URL](https://github.com/SinTan1729/chhoto-url), a simple, blazingly fast, selfhosted URL shortener with no unnecessary features, written in Rust. Available as [services.chhoto-url](#opt-services.chhoto-url.enable).
- 
-+- [go-httpbin](https://github.com/mccutchen/go-httpbin), a reasonably complete and well-tested golang port of httpbin, with zero dependencies outside the go stdlib. Available as [services.go-httpbin](#opt-services.go-httpbin.enable).
-+
- - [tuwunel](https://matrix-construct.github.io/tuwunel/), a federated chat server implementing the Matrix protocol, forked from Conduwuit. Available as [services.matrix-tuwunel](#opt-services.matrix-tuwunel.enable).
- 
- - [Broadcast Box](https://github.com/Glimesh/broadcast-box), a WebRTC broadcast server. Available as [services.broadcast-box](options.html#opt-services.broadcast-box.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 9c9d49c09ad4..1450ae8439c6 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1575,6 +1575,7 @@
-   ./services/web-apps/gerrit.nix
-   ./services/web-apps/glance.nix
-   ./services/web-apps/glitchtip.nix
-+  ./services/web-apps/go-httpbin.nix
-   ./services/web-apps/goatcounter.nix
-   ./services/web-apps/gotify-server.nix
-   ./services/web-apps/gotosocial.nix
-diff --git a/nixos/modules/services/web-apps/go-httpbin.nix b/nixos/modules/services/web-apps/go-httpbin.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5fdeacd8e59b..add87e2d7ea6 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -607,6 +607,7 @@ in
+   gnupg = runTest ./gnupg.nix;
+   goatcounter = runTest ./goatcounter.nix;
+   go-camo = runTest ./go-camo.nix;
++  go-httpbin = runTest ./go-httpbin.nix;
+   go-neb = runTest ./go-neb.nix;
+   gobgpd = runTest ./gobgpd.nix;
+   gocd-agent = runTest ./gocd-agent.nix;
+diff --git a/nixos/tests/go-httpbin.nix b/nixos/tests/go-httpbin.nix
 new file mode 100644
-index 000000000000..f751b93244ef
+index 000000000000..318fd8886c58
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/go-httpbin.nix
-@@ -0,0 +1,111 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.go-httpbin;
-+
-+  environment = lib.mapAttrs (
-+    _: value: if lib.isBool value then lib.boolToString value else toString value
-+  ) cfg.settings;
-+in
++++ b/nixos/tests/go-httpbin.nix
+@@ -0,0 +1,38 @@
++{ lib, ... }:
 +
 +{
++  name = "go-httpbin";
 +  meta.maintainers = with lib.maintainers; [ defelo ];
 +
-+  options.services.go-httpbin = {
-+    enable = lib.mkEnableOption "go-httpbin";
-+
-+    package = lib.mkPackageOption pkgs "go-httpbin" { };
-+
-+    settings = lib.mkOption {
-+      description = ''
-+        Configuration of go-httpbin.
-+        See <https://github.com/mccutchen/go-httpbin#configuration> for a list of options.
-+      '';
-+      example = {
-+        HOST = "0.0.0.0";
-+        PORT = 8080;
-+      };
-+
-+      type = lib.types.submodule {
-+        freeformType =
-+          with lib.types;
-+          attrsOf (oneOf [
-+            str
-+            int
-+            bool
-+          ]);
-+
-+        options = {
-+          HOST = lib.mkOption {
-+            type = lib.types.str;
-+            description = "The host to listen on.";
-+            default = "127.0.0.1";
-+            example = "0.0.0.0";
-+          };
-+
-+          PORT = lib.mkOption {
-+            type = lib.types.port;
-+            description = "The port to listen on.";
-+            example = 8080;
-+          };
-+        };
-+      };
++  nodes.machine = {
++    services.go-httpbin = {
++      enable = true;
++      settings.PORT = 8000;
 +    };
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.go-httpbin = {
-+      wantedBy = [ "multi-user.target" ];
-+
-+      inherit environment;
-+
-+      serviceConfig = {
-+        User = "go-httpbin";
-+        Group = "go-httpbin";
-+        DynamicUser = true;
-+
-+        ExecStart = lib.getExe cfg.package;
-+
-+        # hardening
-+        AmbientCapabilities = "";
-+        CapabilityBoundingSet = [ "" ];
-+        DevicePolicy = "closed";
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [ "AF_INET AF_INET6" ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SocketBindAllow = "tcp:${toString cfg.settings.PORT}";
-+        SocketBindDeny = "any";
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged"
-+          "~@resources"
-+        ];
-+        UMask = "0077";
-+      };
-+    };
++  interactive.nodes.machine = {
++    services.go-httpbin.settings.HOST = "0.0.0.0";
++    networking.firewall.allowedTCPPorts = [ 8000 ];
++    virtualisation.forwardPorts = [
++      {
++        from = "host";
++        host.port = 8000;
++        guest.port = 8000;
++      }
++    ];
 +  };
++
++  testScript = ''
++    import json
++
++    machine.wait_for_unit("go-httpbin.service")
++    machine.wait_for_open_port(8000)
++
++    resp = json.loads(machine.succeed("curl localhost:8000/get?foo=bar"))
++    assert resp["args"]["foo"] == ["bar"]
++    assert resp["method"] == "GET"
++    assert resp["origin"] == "127.0.0.1"
++    assert resp["url"] == "http://localhost:8000/get?foo=bar"
++  '';
 +}
+diff --git a/pkgs/by-name/go/go-httpbin/package.nix b/pkgs/by-name/go/go-httpbin/package.nix
+index 752c5b0a643e..9a77b98f4619 100644
+--- a/pkgs/by-name/go/go-httpbin/package.nix
++++ b/pkgs/by-name/go/go-httpbin/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  nixosTests,
+   nix-update-script,
+ }:
+ 
+@@ -35,7 +36,10 @@ buildGoModule (finalAttrs: {
+     runHook postInstallCheck
+   '';
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    tests = { inherit (nixosTests) go-httpbin; };
++    updateScript = nix-update-script { };
++  };
+ 
+   meta = {
+     description = "Reasonably complete and well-tested golang port of httpbin, with zero dependencies outside the go stdlib";
