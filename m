@@ -1,15 +1,29 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdcc-cli: Init with 0.1.0
-Date: Wed, 23 Jul 2025 16:13:13 +0000
-Message-ID: <427039.c3109278738@nixpkgs.nixlore.dev>
-In-Reply-To: <427039@nixpkgs.nixlore.dev>
-References: <427039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gstools: 1.6.1 -> 1.7.0
+Date: Wed, 23 Jul 2025 16:15:26 +0000
+Message-ID: <426988.rc2226079150@nixpkgs.nixlore.dev>
+In-Reply-To: <426988.rc2226067089@nixpkgs.nixlore.dev>
+References: <426988@nixpkgs.nixlore.dev> <426988.rc2226067089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427039#issuecomment-3109278738
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426988#discussion_r2226079150
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't have to :confused: Just `git reset --hard ORIG_HEAD` (or 86432b3a804bde97dca70da7368f552aa254de74)
+> diff --git a/pkgs/development/python-modules/gstools-cython/default.nix b/pkgs/development/python-modules/gstools-cython/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  dependencies = [
+> +    numpy
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-cov
+
+Nice. I didn't know that.
+
+Fixed.
