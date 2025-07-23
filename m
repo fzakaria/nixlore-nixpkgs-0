@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cortex-tools: init at 0.11.3
-Date: Wed, 23 Jul 2025 12:09:47 +0000
-Message-ID: <427168.merged.1753272587@nixpkgs.nixlore.dev>
-In-Reply-To: <427168@nixpkgs.nixlore.dev>
-References: <427168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p2pool: 4.8.1 -> 4.9
+Date: Wed, 23 Jul 2025 12:12:13 +0000
+Message-ID: <427381.reopened.1753272733@nixpkgs.nixlore.dev>
+In-Reply-To: <427381@nixpkgs.nixlore.dev>
+References: <427381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427168
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427381
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c17f7930c3eedaaa993298540960623f9dbad9ea.
+Reopened.
