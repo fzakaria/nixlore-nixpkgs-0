@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/aliases: abort evaluation on check error
-Date: Wed, 23 Jul 2025 13:41:37 +0000
-Message-ID: <427737.merged.1753278097@nixpkgs.nixlore.dev>
-In-Reply-To: <427737@nixpkgs.nixlore.dev>
-References: <427737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 18.2.0 -> 18.2.1
+Date: Wed, 23 Jul 2025 13:42:32 +0000
+Message-ID: <427729.r3047526616@nixpkgs.nixlore.dev>
+In-Reply-To: <427729@nixpkgs.nixlore.dev>
+References: <427729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427737
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427729#pullrequestreview-3047526616
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5ad88e01e847968d13e60edad2d3e9dcb0ee839.
+Deploying on x86_64-linux for local testing.
