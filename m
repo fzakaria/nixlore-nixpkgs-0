@@ -1,83 +1,45 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: 1.21.0 -> 1.21.3
+Subject: [PATCH 2/2] koto-ls: 0.15.3 -> 0.16.0
 Date: Wed, 23 Jul 2025 17:53:18 +0000
-Message-ID: <427817.c3109572176@nixpkgs.nixlore.dev>
-In-Reply-To: <427817@nixpkgs.nixlore.dev>
-References: <427817@nixpkgs.nixlore.dev>
+Message-ID: <427820.patch.efba5cc1c2a5@nixpkgs.nixlore.dev>
+In-Reply-To: <427820@nixpkgs.nixlore.dev>
+References: <427820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427817#issuecomment-3109572176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427820/commits/efba5cc1c2a5bacbeea56ff40008a0508af0e0a8
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 427817`
-Commit: [`9c69918b5663c65b432b0964e1cbc3c79aefc731`](https://github.com/NixOS/nixpkgs/commit/9c69918b5663c65b432b0964e1cbc3c79aefc731) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9c69918b5663c65b432b0964e1cbc3c79aefc731..pull/427817/head))
-Merge: [`57d0a9d3d8b100af269baafadea69649fafa1a1f`](https://github.com/NixOS/nixpkgs/commit/57d0a9d3d8b100af269baafadea69649fafa1a1f)
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16477874303
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-427817-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/lnc73s9s0ncxbkawpi398i26gwbwzp5l-anubis-1.21.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-427817-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/szyjbjp0dznxbzgsv20yyjpciikmvs1z-anubis-1.21.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-427817-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/5alszsf3aqj90qnz7c8cga5vi83k5bgs-anubis-1.21.1
-```
+Changelog: https://github.com/koto-lang/koto-ls/releases/tag/v0.16.0
+Diff: https://github.com/koto-lang/koto-ls/compare/v0.15.3...v0.16.0
 ---
-### `x86_64-linux`
+ pkgs/by-name/ko/koto-ls/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- anubis
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anubis
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- anubis
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- anubis
+diff --git a/pkgs/by-name/ko/koto-ls/package.nix b/pkgs/by-name/ko/koto-ls/package.nix
+index 63d1c16bbe2c..ff5e509a55dc 100644
+--- a/pkgs/by-name/ko/koto-ls/package.nix
++++ b/pkgs/by-name/ko/koto-ls/package.nix
+@@ -7,17 +7,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "koto-ls";
+-  version = "0.15.3";
++  version = "0.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "koto-lang";
+     repo = "koto-ls";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4s+zWiI6Yxv1TB0drds27txnL0kE6RoqjRI36Clls6Y=";
++    hash = "sha256-a2YGjAZvLyPRfFdZdd0z7sbijS1RCPa5wY2DkJZwbmk=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-ewBAixbksI9ora5hBZR12lzxCPzxM2Cp6GvQz6hGCSY=";
++  cargoHash = "sha256-GFgIW+x+kncf1OTWZZZjD9yoLEwW01pWAUnJQCpPFhQ=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
