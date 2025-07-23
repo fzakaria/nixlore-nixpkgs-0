@@ -1,59 +1,55 @@
-From: "Julia Mertz" <info@juliamertz.dev>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aptakube: 1.11.10 -> 1.13.0
-Date: Wed, 23 Jul 2025 13:54:06 +0000
-Message-ID: <427751.patch.74b99976e9c9@nixpkgs.nixlore.dev>
-In-Reply-To: <427751@nixpkgs.nixlore.dev>
-References: <427751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wannier90: unbreak build. Add patch to fix test code
+Date: Wed, 23 Jul 2025 13:56:45 +0000
+Message-ID: <427752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427751/commits/74b99976e9c923d34ed9dfaee9be8194cab7826e
-X-GitHub-Login: juliamertz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427752
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/aptakube/darwin.nix  | 2 +-
- pkgs/by-name/ap/aptakube/linux.nix   | 2 +-
- pkgs/by-name/ap/aptakube/package.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+This patch replaces the `pipes` python module with `shlex`  in the test runner.
 
-diff --git a/pkgs/by-name/ap/aptakube/darwin.nix b/pkgs/by-name/ap/aptakube/darwin.nix
-index a01e8798cddc..a0ba094a10f1 100644
---- a/pkgs/by-name/ap/aptakube/darwin.nix
-+++ b/pkgs/by-name/ap/aptakube/darwin.nix
-@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://github.com/aptakube/aptakube/releases/download/${version}/Aptakube_${version}_universal.dmg";
--    sha256 = "sha256-ljVl490cZuIcRSP8RKmf8Eq5D4OibLfuA8SugUlf1Yw=";
-+    sha256 = "sha256-iYKOGsAw+VMrokr92R01coCzL8xHWDC2Zn1QZueldqw=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
-diff --git a/pkgs/by-name/ap/aptakube/linux.nix b/pkgs/by-name/ap/aptakube/linux.nix
-index ce14bce74e35..b962f9fddfd8 100644
---- a/pkgs/by-name/ap/aptakube/linux.nix
-+++ b/pkgs/by-name/ap/aptakube/linux.nix
-@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://github.com/aptakube/aptakube/releases/download/${version}/aptakube_${version}_amd64.deb";
--    sha256 = "sha256-lT8v2nXVfZb5W/FP/ymWjGypQLz7ONlp9+GblMKKXuw=";
-+    sha256 = "sha256-lmDIfaQA2tFFH2hd7/93TG9a+bP3E60cvUgoTpZUV90=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/ap/aptakube/package.nix b/pkgs/by-name/ap/aptakube/package.nix
-index 2ff007fed528..20fe4738c6a6 100644
---- a/pkgs/by-name/ap/aptakube/package.nix
-+++ b/pkgs/by-name/ap/aptakube/package.nix
-@@ -6,7 +6,7 @@
- }:
- let
-   pname = "aptakube";
--  version = "1.11.10";
-+  version = "1.13.0";
-   meta = {
-     homepage = "https://aptakube.com/";
-     description = "Modern, lightweight and multi-cluster Kubernetes GUI";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427752
+base-commit: 4a6cb14e8c36f4a2932cb99ab3bc7342628af845
