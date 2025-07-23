@@ -1,60 +1,50 @@
-From: "guilherme-n-l" <acc.guilhermenl@gmail.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xdcc-cli: init at 0.1.0
-Date: Wed, 23 Jul 2025 16:49:07 +0000
-Message-ID: <427799.patch.05c9cbdbc5d7@nixpkgs.nixlore.dev>
-In-Reply-To: <427799@nixpkgs.nixlore.dev>
-References: <427799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.imageio: fix build, enable most tests
+Date: Wed, 23 Jul 2025 16:49:27 +0000
+Message-ID: <427800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427799/commits/05c9cbdbc5d7f338b2327a0ce9c6d3aa82a4efbb
-X-GitHub-Login: guilherme-n-l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427800
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xdcc-cli: parameter shortcuts + nix-update-script
----
- pkgs/by-name/xd/xdcc-cli/package.nix | 34 ++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/xd/xdcc-cli/package.nix
+With 624897829bf52e44f4d1277200357e2ae7244a55 ([reported here](https://github.com/NixOS/nixpkgs/pull/424782#issuecomment-3085694971)), the new parenthesization logic exposes a coding defect in `imageio` where they do a [string test vs. `"not needs_internet"`](https://github.com/imageio/imageio/blob/98f2a0e91074e8278a130e83a17083ec7e78eac3/tests/conftest.py#L84) instead of something parsed.
 
-diff --git a/pkgs/by-name/xd/xdcc-cli/package.nix b/pkgs/by-name/xd/xdcc-cli/package.nix
-new file mode 100644
-index 000000000000..4997f9f44467
---- /dev/null
-+++ b/pkgs/by-name/xd/xdcc-cli/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "xdcc-cli";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "jreiml";
-+    repo = "xdcc-cli";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-rPMerxQLB+/S3FtM4e5lCk0yAOUtWRhA8debwxbqmNI=";
-+  };
-+
-+  cargoHash = "sha256-qAQkKGyLEUR4Pf5KVjqBsdyFxsgD/docRWKrQsf7KVo=";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "CLI tool for downloading files using XDCC written in Rust";
-+    homepage = "https://github.com/jreiml/xdcc-cli";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ guilhermenl ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "xdcc-cli";
-+  };
-+})
+Instead of fixing that, we can actually enable almost all of the tests in this module with a new patch which downloads the https://github.com/imageio/test_images repository and provides it to the test suite.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427800
+base-commit: 597b453848a3b5cd15f56abe17184d130eae0f6c
