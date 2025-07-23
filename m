@@ -1,58 +1,52 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.oslo-log: 7.1.0 -> 7.2.0
-Date: Wed, 23 Jul 2025 20:31:04 +0000
-Message-ID: <427857.patch.4de74c8f52c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3Packages.python-designateclient: 6.2.0 -> 6.3.0
+Date: Wed, 23 Jul 2025 20:31:05 +0000
+Message-ID: <427857.patch.a486467bb28b@nixpkgs.nixlore.dev>
 In-Reply-To: <427857@nixpkgs.nixlore.dev>
 References: <427857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427857/commits/4de74c8f52c534fb08fb9e5a80de1e39b8341bb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427857/commits/a486467bb28be8078a6535c451e4f4bb7a878431
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openstack/oslo.log/compare/refs/tags/7.1.0...refs/tags/7.2.0
+Diff: https://github.com/openstack/python-designateclient/compare/6.2.0...6.3.0
 ---
- .../development/python-modules/oslo-log/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ .../python-modules/python-designateclient/default.nix    | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-log/default.nix b/pkgs/development/python-modules/oslo-log/default.nix
-index 3d285fe8ddcc..bd88d84b867b 100644
---- a/pkgs/development/python-modules/oslo-log/default.nix
-+++ b/pkgs/development/python-modules/oslo-log/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
+diff --git a/pkgs/development/python-modules/python-designateclient/default.nix b/pkgs/development/python-modules/python-designateclient/default.nix
+index 632b79265d5c..0503854204b3 100644
+--- a/pkgs/development/python-modules/python-designateclient/default.nix
++++ b/pkgs/development/python-modules/python-designateclient/default.nix
+@@ -2,7 +2,7 @@
+   lib,
    buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
- 
-   # build-system
-   setuptools,
-@@ -26,24 +25,16 @@
+   debtcollector,
+-  fetchFromGitea,
++  fetchFromGitHub,
+   jsonschema,
+   keystoneauth1,
+   openstackdocstheme,
+@@ -22,16 +22,15 @@
  
  buildPythonPackage rec {
-   pname = "oslo-log";
--  version = "7.1.0";
-+  version = "7.2.0";
+   pname = "python-designateclient";
+-  version = "6.2.0";
++  version = "6.3.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.9";
+ 
+-  src = fetchFromGitea {
+-    domain = "opendev.org";
++  src = fetchFromGitHub {
      owner = "openstack";
-     repo = "oslo.log";
-     tag = version;
--    hash = "sha256-ybWrNwP9L7iOzft10TgRFxA4mCRDVozVC2ZAopgITqo=";
-+    hash = "sha256-d5U3zvymIoGYfXfHFp7+gQuDOLHy/q4c+NOlUoCmikU=";
+     repo = "python-designateclient";
+-    rev = version;
++    tag = version;
+     hash = "sha256-Upfu6FDaCRXniJLacuIt6K0qi8aOvHU0t43F3uWvhG8=";
    };
  
--  patches = [
--    # remove removed alias from tests
--    (fetchpatch {
--      url = "https://github.com/openstack/oslo.log/commit/69a285a8c830712b4b8aafc8ecd4e2d7654e1ffe.patch";
--      hash = "sha256-e0kRSHJPHITP/XgPHhY5kGzCupE00oBnCJYiUCs3Yks=";
--    })
--  ];
--
-   # Manually set version because prb wants to get it from the git upstream repository (and we are
-   # installing from tarball instead)
-   PBR_VERSION = version;
