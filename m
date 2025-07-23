@@ -1,58 +1,64 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] electron{-source,-bin,-chromedriver}: updates
-Date: Wed, 23 Jul 2025 08:49:14 +0000
-Message-ID: <427689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] electron-source.electron_36: 36.7.1 -> 36.7.3
+Date: Wed, 23 Jul 2025 08:49:15 +0000
+Message-ID: <427689.patch.b4b2e0e77033@nixpkgs.nixlore.dev>
+In-Reply-To: <427689@nixpkgs.nixlore.dev>
+References: <427689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427689/commits/b4b2e0e77033d58a52569a4d9e47180c59088930
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/electron/electron/releases/tag/v36.7.2
-https://github.com/electron/electron/releases/tag/v36.7.3
-
-https://github.com/electron/electron/releases/tag/v37.2.3
-https://github.com/electron/electron/releases/tag/v37.2.4
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Changelog: https://github.com/electron/electron/releases/tag/v36.7.3
+- Diff: https://github.com/electron/electron/compare/refs/tags/v36.7.1...v36.7.3
 ---
+ pkgs/development/tools/electron/info.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427689
-base-commit: f207025e038541848ee3a6c59b058747c7b11b37
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index bccecd057e11..4f1360aa1a56 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -1366,10 +1366,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-/5e0R3R3RRsRNcYYHqb/VJ8DIXc528baIccnQocoxwU=",
++                    "hash": "sha256-XywLLfMxQEMkRW9yev9tz52GxW0Hkg8DkdcBg4hTmCw=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v36.7.1"
++                    "tag": "v36.7.3"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1695,10 +1695,10 @@
+             },
+             "src/third_party/electron_node": {
+                 "args": {
+-                    "hash": "sha256-UFKajmYdtI645aCY8lX8X7mCZv7/k458u72cnqk25RI=",
++                    "hash": "sha256-Qog6QBWGikETuaGj1rWTMe8q9bMu1HSK8HBUrldVnpI=",
+                     "owner": "nodejs",
+                     "repo": "node",
+-                    "tag": "v22.17.0"
++                    "tag": "v22.17.1"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -2628,10 +2628,10 @@
+                 "fetcher": "fetchFromGitiles"
+             }
+         },
+-        "electron_yarn_hash": "10n86jnzcq8kh0nk29ljw9wi1fgj13f07h92b009i1dryagliyrs",
++        "electron_yarn_hash": "1lzjbq2r81hlzrhr7rxdfjq6z4h3k1106azn7mraj00d91cyp0af",
+         "modules": "135",
+-        "node": "22.17.0",
+-        "version": "36.7.1"
++        "node": "22.17.1",
++        "version": "36.7.3"
+     },
+     "37": {
+         "chrome": "138.0.7204.100",
