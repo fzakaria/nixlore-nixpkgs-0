@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solanum: 0-unstable-2025-06-11 -> 0-unstable-2025-07-20
-Date: Wed, 23 Jul 2025 20:01:17 +0000
-Message-ID: <427850.patch.37a9e6a50afd@nixpkgs.nixlore.dev>
-In-Reply-To: <427850@nixpkgs.nixlore.dev>
-References: <427850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 3.51 -> 3.58
+Date: Wed, 23 Jul 2025 20:02:36 +0000
+Message-ID: <427839.c3109969230@nixpkgs.nixlore.dev>
+In-Reply-To: <427839@nixpkgs.nixlore.dev>
+References: <427839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427850/commits/37a9e6a50afd8227c64e2be95048b83607330db7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427839#issuecomment-3109969230
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/irc/solanum/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/irc/solanum/default.nix b/pkgs/servers/irc/solanum/default.nix
-index 6cadf2dc57eb..2dbd9ab7f6ce 100644
---- a/pkgs/servers/irc/solanum/default.nix
-+++ b/pkgs/servers/irc/solanum/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation {
-   pname = "solanum";
--  version = "0-unstable-2025-06-11";
-+  version = "0-unstable-2025-07-20";
- 
-   src = fetchFromGitHub {
-     owner = "solanum-ircd";
-     repo = "solanum";
--    rev = "70d491d8a4ad9fa02ce5394d9007baf5f23ca61c";
--    hash = "sha256-+AYEfG0MJE7LnoS1saA1zSSKNxAvxMppobYUK+sP4fw=";
-+    rev = "7feda92636c9d5b5e7decceee1273dd18b6cc31b";
-+    hash = "sha256-cfDwdE2CA69dSg59Sn1TKk3OWxvoTIm/KCiKfgzokVU=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427839`
+Commit: `c85b8c43b1f397464c1839faabe4784272ff513a`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- opencode
