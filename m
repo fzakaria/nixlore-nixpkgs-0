@@ -1,55 +1,53 @@
-From: "hrenard" <hrenard@users.noreply.github.com>
+From: "Hugo Renard" <hugo.renard@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stunner-webrtc: init at 0.5.8
-Date: Wed, 23 Jul 2025 10:18:13 +0000
-Message-ID: <427706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stunner-webrtc: init at 0.5.8
+Date: Wed, 23 Jul 2025 10:18:14 +0000
+Message-ID: <427706.patch.f5650227261c@nixpkgs.nixlore.dev>
+In-Reply-To: <427706@nixpkgs.nixlore.dev>
+References: <427706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427706/commits/f5650227261c6aea3b1b23ca05001c57bd6d226a
 X-GitHub-Login: hrenard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Stunner](https://github.com/firefart/stunner) is a tool to test and exploit STUN, TURN and TURN over TCP servers.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/st/stunner-webrtc/package.nix | 28 ++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/st/stunner-webrtc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427706
-base-commit: 677fcddcb526e98dd521d0e789860f3b68aef1f9
+diff --git a/pkgs/by-name/st/stunner-webrtc/package.nix b/pkgs/by-name/st/stunner-webrtc/package.nix
+new file mode 100644
+index 000000000000..8dc6ad9718a4
+--- /dev/null
++++ b/pkgs/by-name/st/stunner-webrtc/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "stunner";
++  version = "0.5.8";
++
++  src = fetchFromGitHub {
++    owner = "firefart";
++    repo = "stunner";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-A/k43ZOk/JIpCHBI1ygFBjmbDWWmLMIzuDbM6+8FKdw=";
++  };
++
++  vendorHash = "sha256-cXvHNn4BbVVUVgy5IwCe/K1ISV8CyDilJrNYEK2QFU8=";
++
++  meta = {
++    description = "Test and exploit STUN, TURN and TURN over TCP servers";
++    homepage = "https://github.com/firefart/stunner";
++    changelog = "https://github.com/firefart/stunner/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.cc-by-nc-sa-40;
++    maintainers = with lib.maintainers; [ hougo ];
++    mainProgram = "stunner";
++  };
++})
