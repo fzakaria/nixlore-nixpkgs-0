@@ -1,19 +1,19 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Qwerty-Space" <Qwerty-Space@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] formats.kdl: init (usage ergonomics)
-Date: Wed, 23 Jul 2025 16:05:56 +0000
-Message-ID: <426828.c3109256034@nixpkgs.nixlore.dev>
-In-Reply-To: <426828@nixpkgs.nixlore.dev>
-References: <426828@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/glance.configFile AND/OR glance.extraConfig
+Date: Wed, 23 Jul 2025 16:08:21 +0000
+Message-ID: <426790.c3109264099@nixpkgs.nixlore.dev>
+In-Reply-To: <426790@nixpkgs.nixlore.dev>
+References: <426790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-3109256034
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426790#issuecomment-3109264099
+X-GitHub-Login: Qwerty-Space
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't find an example of functions at the top-level, can you share any?
+Having to convert from yaml to nix is rather awkward. YAML is easier and faster to write. It's simpler, and more readable, easier to follow. Many applications already use yaml, so allowing people to use it can reduce the learning curve. Using yaml for the configuration allows for a clearer separatien between the nix logic and yaml configuration. Yaml also results in simpler diffs. 
 
-https://github.com/user-attachments/assets/8b46ad22-c6a6-4300-ad7e-5ab0f6599307
+But my main reason is that it took longer to write my configuration, and it was more hassle when using nix. The documention is in yaml, so I had to mentally convert it. Sometimes testing it in the command line to make sure I was doing it correctly. 
 
-If you want an example you'd know of, there's of course `fetchFromGitHub`.
+It just adds more unnecessary steps when configuring an application, and bloats the config file by quite a lot
