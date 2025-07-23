@@ -1,19 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] autoreconfHook264, automake111x, autoconf213, autoconf264: drop
-Date: Wed, 23 Jul 2025 08:28:07 +0000
-Message-ID: <427182.r3046271804@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 08:35:21 +0000
+Message-ID: <427182.merged.1753259721@nixpkgs.nixlore.dev>
 In-Reply-To: <427182@nixpkgs.nixlore.dev>
 References: <427182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427182#pullrequestreview-3046271804
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427182
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Yay! Nice to see they are not used any more (at least the quick grep and eval test do not complain)
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Merged into master as 92764a0a89c835b929c39766c780a0ec24ac5dd6.
