@@ -1,57 +1,47 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libmpdclient: 2.22 -> 2.23; enable tests
-Date: Wed, 23 Jul 2025 00:17:37 +0000
-Message-ID: <427605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libmpdclient: enable tests
+Date: Wed, 23 Jul 2025 00:17:38 +0000
+Message-ID: <427605.patch.58b1241a3952@nixpkgs.nixlore.dev>
+In-Reply-To: <427605@nixpkgs.nixlore.dev>
+References: <427605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427605/commits/58b1241a39524a54be8c25b960f7bdcfbfed66aa
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Changelog: https://raw.githubusercontent.com/MusicPlayerDaemon/libmpdclient/v2.23/NEWS
-
-Closes: #419740
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libmpdclient/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427605
-base-commit: 8cf338f2bd34b72cfaf3fa65509801a40bc4a11a
+diff --git a/pkgs/by-name/li/libmpdclient/package.nix b/pkgs/by-name/li/libmpdclient/package.nix
+index fcc8c2636a47..877143c66caa 100644
+--- a/pkgs/by-name/li/libmpdclient/package.nix
++++ b/pkgs/by-name/li/libmpdclient/package.nix
+@@ -5,6 +5,8 @@
+   meson,
+   ninja,
+   stdenv,
++  pkg-config,
++  check,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -27,6 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
+       fixDarwinDylibNames
+     ];
+ 
++  nativeCheckInputs = [
++    pkg-config
++    check
++  ];
++
++  mesonFlags = lib.optional finalAttrs.doCheck (lib.strings.mesonBool "test" true);
++
++  doCheck = true;
++
+   meta = {
+     description = "Client library for MPD (music player daemon)";
+     homepage = "https://www.musicpd.org/libs/libmpdclient/";
