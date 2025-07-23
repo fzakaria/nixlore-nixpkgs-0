@@ -1,54 +1,15 @@
-From: "powerofthe69" <powerofthe69@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Backport_to_Stable:_r2modman_3.1.58_=E2=86=92_3.2.1?=
-Date: Wed, 23 Jul 2025 03:39:21 +0000
-Message-ID: <427635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-ls: fix src hash
+Date: Wed, 23 Jul 2025 03:42:47 +0000
+Message-ID: <427562.merged.1753242167@nixpkgs.nixlore.dev>
+In-Reply-To: <427562@nixpkgs.nixlore.dev>
+References: <427562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427635
-X-GitHub-Login: powerofthe69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427562
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Package name
-
-r2modman
-
-### Version in unstable
-
-3.2.1
-
-### Version in stable
-
-3.1.58
-
-### Reasoning for backport
-
-r2modman is constantly updated on Github with new game support and bug fixes for erroneous behaviors. The version needs backported to continue playing the latest games with mods.
-
-Is it possible to have this automatically backport similar to how updates are received automatically on unstable?
-
-### Notify maintainers
-
-@aidalgol @huantianad 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+port+to+stable%22+).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/427635
+Merged into master as 69b7416dd6f12cc0c6d7b9237918ab83acf8f60f.
