@@ -1,33 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome2.gtksourceview: unpin autotools
-Date: Wed, 23 Jul 2025 09:32:39 +0000
-Message-ID: <427547.c3106717073@nixpkgs.nixlore.dev>
-In-Reply-To: <427547@nixpkgs.nixlore.dev>
-References: <427547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/treefmt: add markdown-code-runner
+Date: Wed, 23 Jul 2025 10:51:05 +0000
+Message-ID: <427460.rc2225145980@nixpkgs.nixlore.dev>
+In-Reply-To: <427460.rc2223567653@nixpkgs.nixlore.dev>
+References: <427460@nixpkgs.nixlore.dev> <427460.rc2223567653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427547#issuecomment-3106717073
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427460#discussion_r2225145980
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/ci/default.nix b/ci/default.nix
+> @@ -75,6 +75,30 @@ let
+>            includes = [ "*" ];
+>            priority = 1;
+>          };
+> +
+> +        # TODO: Upstream this into treefmt eventually?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427547`
-Commit: `8bda549f22e9d3072f13c84f0390c8a6153a9060`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 7 packages built:
-
-- advi
-- glsurf
-- gnome2.gtksourceview
-- heptagon
-- prooftree
-- proverifWithGui
-- satysfi
+I think the treefmt-nix integration could be more elaborate than just a simple tool - it should re-use the *other* formatters configured via treefmt. Thus, I opened https://github.com/numtide/treefmt-nix/issues/387 to discuss this first.
