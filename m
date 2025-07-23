@@ -1,19 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/build: build nixpkgs tarball
-Date: Wed, 23 Jul 2025 12:26:50 +0000
-Message-ID: <427434.c3107794415@nixpkgs.nixlore.dev>
-In-Reply-To: <427434@nixpkgs.nixlore.dev>
-References: <427434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mailman: add package option
+Date: Wed, 23 Jul 2025 12:34:21 +0000
+Message-ID: <427455.rc2225446456@nixpkgs.nixlore.dev>
+In-Reply-To: <427455.rc2223268757@nixpkgs.nixlore.dev>
+References: <427455@nixpkgs.nixlore.dev> <427455.rc2223268757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427434#issuecomment-3107794415
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427455#discussion_r2225446456
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> pending the blockers mentioned in the description.
+> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
+> @@ -117,6 +114,10 @@ in
+>          description = "Enable Mailman on this host. Requires an active MTA on the host (e.g. Postfix).";
+>        };
+>  
+> +      packageSet = lib.mkPackageOption pkgs "mailmanPackages" { } // {
+> +        type = lib.types.raw;
 
-The update for the pin is not needed anymore, because we don't need to use Nix 2.30 for it. Lix is equally fast, it's only Nix 2.28 and 2.29 that are slow (I did not test 2.24).
-
-Thus, I don't consider there to be any blockers right now.
+I copied this from https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/system/boot/kernel.nix#L62 which is the only option we could find that is similar to this.
