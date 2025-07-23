@@ -1,46 +1,60 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] crocoddyl: add missing include
-Date: Wed, 23 Jul 2025 18:20:24 +0000
-Message-ID: <427827.patch.8a09ddc4e230@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/23] aligator: 0.15.0 -> 0.16.0
+Date: Wed, 23 Jul 2025 18:20:25 +0000
+Message-ID: <427827.patch.c57655b6a4b0@nixpkgs.nixlore.dev>
 In-Reply-To: <427827@nixpkgs.nixlore.dev>
 References: <427827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427827/commits/8a09ddc4e2301883ee64cbe48b0b6f8b87c5a41c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427827/commits/c57655b6a4b0c591f14b292d6ed7c3488d3ec9cc
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crocoddyl/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Diff: https://github.com/Simple-Robotics/aligator/compare/v0.15.0...v0.16.0
 
-diff --git a/pkgs/by-name/cr/crocoddyl/package.nix b/pkgs/by-name/cr/crocoddyl/package.nix
-index 98e3d79b12e3..ccc05b0297f1 100644
---- a/pkgs/by-name/cr/crocoddyl/package.nix
-+++ b/pkgs/by-name/cr/crocoddyl/package.nix
-@@ -4,6 +4,7 @@
-   doxygen,
-   example-robot-data,
-   fetchFromGitHub,
-+  fetchpatch,
-   ipopt,
-   lapack,
-   lib,
-@@ -25,6 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-m7UiCa8ydjsAIhsFiShTi3/JaKgq2TCQ1XYAMyTNg1U=";
+Changelog: https://github.com/Simple-Robotics/aligator/blob/v0.16.0/CHANGELOG.md
+---
+ pkgs/by-name/al/aligator/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/al/aligator/package.nix b/pkgs/by-name/al/aligator/package.nix
+index 9b4057e58267..5e09bc3f847d 100644
+--- a/pkgs/by-name/al/aligator/package.nix
++++ b/pkgs/by-name/al/aligator/package.nix
+@@ -23,18 +23,19 @@
+   pinocchio,
+ 
+   # checkInputs
++  catch2_3,
+   gbenchmark,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aligator";
+-  version = "0.15.0";
++  version = "0.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Simple-Robotics";
+     repo = "aligator";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-x9vOj5Dy2SaQOLBCM13wZ/4SxgBz+99K/UxJqhKTg3c=";
++    hash = "sha256-OyCJa2iTkCxVLooSKdVgBd0y7rHObo4vFcc56t48TSY=";
    };
  
-+  patches = [
-+    # ref. https://github.com/loco-3d/crocoddyl/pull/1440 merged upstream
-+    (fetchpatch {
-+      name = "add-missing-include.patch";
-+      url = "https://github.com/loco-3d/crocoddyl/commit/6994bea7bb3ae6027f5b611ef1635768538150fd.patch";
-+      hash = "sha256-XbQKRWpWm5Rk4figoA2swId4Pz2xKDpU4NFP46p8WO0=";
-+    })
-+  ];
-+
    outputs = [
-     "out"
-     "doc"
+@@ -73,11 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
+     pinocchio
+   ];
+   checkInputs = [
++    catch2_3
+     gbenchmark
+-  ]
+-  ++ lib.optionals pythonSupport [
+-    python3Packages.matplotlib
+-    python3Packages.pytest
+   ];
+ 
+   cmakeFlags = [
