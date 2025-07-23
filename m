@@ -1,17 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdcc-cli: Init with 0.1.0
-Date: Wed, 23 Jul 2025 17:33:13 +0000
-Message-ID: <427039.c3109520455@nixpkgs.nixlore.dev>
-In-Reply-To: <427039@nixpkgs.nixlore.dev>
-References: <427039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/alertmanager-ntfy: improve documentation about topic option
+Date: Wed, 23 Jul 2025 17:34:04 +0000
+Message-ID: <426956.r3048403648@nixpkgs.nixlore.dev>
+In-Reply-To: <426956@nixpkgs.nixlore.dev>
+References: <426956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427039#issuecomment-3109520455
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426956#pullrequestreview-3048403648
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can't. It's not on any repo anymore
+Approved.
 
-It is still in your local clone
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>
