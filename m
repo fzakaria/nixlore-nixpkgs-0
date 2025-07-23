@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtorrent: fix version hash mismatch for 0.15.1
-Date: Wed, 23 Jul 2025 22:18:43 +0000
-Message-ID: <427849.c3110621893@nixpkgs.nixlore.dev>
-In-Reply-To: <427849@nixpkgs.nixlore.dev>
-References: <427849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gradio-client: 0.10.1 -> 0.11.0 python3Packages.gradio: 5.29.0 -> 5.38.1
+Date: Wed, 23 Jul 2025 22:21:49 +0000
+Message-ID: <427872.c3110638952@nixpkgs.nixlore.dev>
+In-Reply-To: <427872@nixpkgs.nixlore.dev>
+References: <427872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427849#issuecomment-3110621893
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427872#issuecomment-3110638952
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be honest this PR has lots of issues, it would be probably better to backport the commits from `master` instead of possible.
+@sarahec, it looks like you're running nixfmt 1.0.0 locally, but nixpkgs ci still uses an older version of nixfmt (fixing that is happening in https://github.com/NixOS/nixpkgs/pull/427437).
+
+If you use flakes, `nix fmt` should do the right thing.
