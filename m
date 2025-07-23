@@ -1,59 +1,39 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wechat: 4.0.6.19-29383 -> 4.0.6.25-29387 for darwin
-Date: Wed, 23 Jul 2025 02:30:48 +0000
-Message-ID: <427626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wechat: 4.0.6.19-29383 -> 4.0.6.25-29387 for darwin
+Date: Wed, 23 Jul 2025 02:30:49 +0000
+Message-ID: <427626.patch.8e82f4fb9891@nixpkgs.nixlore.dev>
+In-Reply-To: <427626@nixpkgs.nixlore.dev>
+References: <427626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427626/commits/8e82f4fb9891c39178a1e37a98a0c22bb416376b
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes (from https://dldir1.qq.com/weixin/mac/mac-release.xml):
-> - Messages can be set as reminders.
-> - Content in Favorites can be sent in Chats.
-> - Compact size is supported for independent chat and image windows.
-> - Fixed some known issues.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/we/wechat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427626
-base-commit: 47632015eee0ba154db920d50851ac92f8409b69
+diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
+index ca5db30472f3..d68959fcdf4a 100644
+--- a/pkgs/by-name/we/wechat/package.nix
++++ b/pkgs/by-name/we/wechat/package.nix
+@@ -30,14 +30,14 @@ let
+       # https://dldir1.qq.com/weixin/mac/mac-release.xml
+       any-darwin =
+         let
+-          version = "4.0.6.19-29383";
++          version = "4.0.6.25-29387";
+           version' = lib.replaceString "-" "_" version;
+         in
+         {
+           inherit version;
+           src = fetchurl {
+             url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_${version'}.dmg";
+-            hash = "sha256-HloG++DGzsxM7C0AbN4PXkkzFdhUhBDcH5Vq+bTUuEE=";
++            hash = "sha256-vdeUUJdbIxT8tX5Xo9QIzbWTwRjtSXwrNoImMwt5xkY=";
+           };
+         };
+     in
