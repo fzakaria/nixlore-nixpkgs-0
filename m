@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bark-server: 2.2.1 -> 2.2.5
-Date: Wed, 23 Jul 2025 07:11:05 +0000
-Message-ID: <427662.c3106151978@nixpkgs.nixlore.dev>
-In-Reply-To: <427662@nixpkgs.nixlore.dev>
-References: <427662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cross-seed: 6.11.1 -> 6.13.1
+Date: Wed, 23 Jul 2025 07:11:18 +0000
+Message-ID: <427661.c3106153909@nixpkgs.nixlore.dev>
+In-Reply-To: <427661@nixpkgs.nixlore.dev>
+References: <427661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427662#issuecomment-3106151978
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427661#issuecomment-3106153909
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427661`
+Commit: `134cc129b3083f8fe0c4527f51340c214e477346`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cross-seed
