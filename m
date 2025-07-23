@@ -1,20 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Patrick Poitras" <patrick.f.poitras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] wpa_supplicant: Add upstream patch that suppresses some log messages
-Date: Wed, 23 Jul 2025 14:47:03 +0000
-Message-ID: <427767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add patch that suppresses ctrl-event-signal-change messages for wpa_supplicant
+Date: Wed, 23 Jul 2025 14:47:04 +0000
+Message-ID: <427767.patch.be05cf6a2ac1@nixpkgs.nixlore.dev>
+In-Reply-To: <427767@nixpkgs.nixlore.dev>
+References: <427767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427767/commits/be05cf6a2ac170027c34bb9278af7716d75e1ed7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #413125.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5c14fd3cb4d5e0744c6471c9733e380dd935270a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/427767
-base-commit: b5edbcbf5205a1fdd45382e41aa07736ff95838f
+ pkgs/os-specific/linux/wpa_supplicant/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+index 75c17d40a0e0..d51c0bb87aed 100644
+--- a/pkgs/os-specific/linux/wpa_supplicant/default.nix
++++ b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+@@ -34,6 +34,11 @@ stdenv.mkDerivation rec {
+       revert = true;
+     })
+     ./unsurprising-ext-password.patch
++    (fetchpatch {
++      name = "suppress-ctrl-event-signal-change.patch";
++      url = "https://w1.fi/cgit/hostap/patch/?id=c330b5820eefa8e703dbce7278c2a62d9c69166a";
++      hash = "sha256-5ti5OzgnZUFznjU8YH8Cfktrj4YBzsbbrEbNvec+ppQ=";
++    })
+   ];
+ 
+   # TODO: Patch epoll so that the dbus actually responds
