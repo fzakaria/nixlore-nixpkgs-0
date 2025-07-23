@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] iscc: Fix running windows installers
-Date: Wed, 23 Jul 2025 13:12:50 +0000
-Message-ID: <426651.merged.1753276370@nixpkgs.nixlore.dev>
-In-Reply-To: <426651@nixpkgs.nixlore.dev>
-References: <426651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/eval: fail on asserts when generating attrpaths
+Date: Wed, 23 Jul 2025 13:27:13 +0000
+Message-ID: <426629.rc2225616456@nixpkgs.nixlore.dev>
+In-Reply-To: <426629.rc2224612254@nixpkgs.nixlore.dev>
+References: <426629@nixpkgs.nixlore.dev> <426629.rc2224612254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426651
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426629#discussion_r2225616456
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as f6313393ea5c3abbf97f2fb19ed45e5c860134c2.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -113,14 +113,6 @@ with pkgs;
+> [...]
+> -  ### Evaluating the entire Nixpkgs naively will fail, make failure fast
+> -  AAAAAASomeThingsFailToEvaluate = throw ''
+> -    Please be informed that this pseudo-package is not the only part
+> -    of Nixpkgs that fails to evaluate. You should not evaluate
+> -    entire Nixpkgs without some special measures to handle failing
+> -    packages, like using pkgs/top-level/release-attrpaths-superset.nix.
+> -  '';
+> -
+
+No. It's fine to have the eval fail somewhere else.
