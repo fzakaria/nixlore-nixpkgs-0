@@ -1,47 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] go-licence-detector: 0.9.0 -> 0.9.1
-Date: Thu, 24 Jul 2025 02:09:17 +0000
-Message-ID: <427942.patch.1e1803c7684e@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] quantlib: 1.38 -> 1.39
+Date: Thu, 24 Jul 2025 02:09:18 +0000
+Message-ID: <427942.patch.8974d3a9c4b9@nixpkgs.nixlore.dev>
 In-Reply-To: <427942@nixpkgs.nixlore.dev>
 References: <427942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/1e1803c7684ef3182f23400c78cea3c9d16c27a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/8974d3a9c4b9f246bf4073a1a4ea5026557f9eed
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/elastic/go-licence-detector/releases/tag/v0.9.1
-Diff: https://github.com/elastic/go-licence-detector/compare/v0.9.0...v0.9.1
 ---
- pkgs/by-name/go/go-licence-detector/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/by-name/qu/quantlib/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/go-licence-detector/package.nix b/pkgs/by-name/go/go-licence-detector/package.nix
-index f4e1d3f66c8b..7e6fb1aacfcd 100644
---- a/pkgs/by-name/go/go-licence-detector/package.nix
-+++ b/pkgs/by-name/go/go-licence-detector/package.nix
-@@ -6,20 +6,15 @@
+diff --git a/pkgs/by-name/qu/quantlib/package.nix b/pkgs/by-name/qu/quantlib/package.nix
+index fc8555fc7cb8..978bd6a8ecd1 100644
+--- a/pkgs/by-name/qu/quantlib/package.nix
++++ b/pkgs/by-name/qu/quantlib/package.nix
+@@ -8,7 +8,7 @@
  
- buildGoModule rec {
-   pname = "go-licence-detector";
--  version = "0.9.0";
-+  version = "0.9.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "quantlib";
+-  version = "1.38";
++  version = "1.39";
  
-   src = fetchFromGitHub {
-     owner = "elastic";
-     repo = "go-licence-detector";
-     rev = "v${version}";
--    hash = "sha256-z2fJsDnDhD/0fF1QEQIKB398TqAsug1Ye5LbGpJWyfE=";
-+    hash = "sha256-Mo4eBBP9UueLEMVnxndatizDaxVyZuHACvFoV38dRVI=";
+   outputs = [
+     "out"
+@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "lballabio";
+     repo = "QuantLib";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-4a86sGUOz/B5IQHE41r5+OTvR9es4FgXeufy3bKRWAc=";
++    hash = "sha256-UrFamEIeFTR0finNGESlDYbvrmD8jtv73tDUJ17P7WA=";
    };
  
--  postPatch = ''
--    substituteInPlace go.mod \
--      --replace-fail "go 1.24.5" "go 1.24"
--  '';
--
-   vendorHash = "sha256-quFa2gBPsyRMOBde+KsIF8NCHYSF+X9skvIWnpm2Nss=";
- 
-   meta = with lib; {
+   nativeBuildInputs = [ cmake ];
