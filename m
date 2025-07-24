@@ -1,12 +1,12 @@
 From: "Adam Clark" <clark.adam.p@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] oci-containers: deduplicate network list
-Date: Thu, 24 Jul 2025 06:46:41 +0000
-Message-ID: <427978.patch.c6892178ef67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] NixOS/oci-containers: deduplicate network list
+Date: Thu, 24 Jul 2025 06:46:42 +0000
+Message-ID: <427978.patch.b520fa7af3dd@nixpkgs.nixlore.dev>
 In-Reply-To: <427978@nixpkgs.nixlore.dev>
 References: <427978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427978/commits/c6892178ef67ab23529da18f0e6ac5358cf97450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427978/commits/b520fa7af3ddc2b75fec9d000b4b2d8217eea51f
 X-GitHub-Login: clarkadamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
