@@ -1,55 +1,46 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ncps: support sign narinfo option
-Date: Thu, 24 Jul 2025 19:27:51 +0000
-Message-ID: <428138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ncps: support sign narinfo option
+Date: Thu, 24 Jul 2025 19:27:52 +0000
+Message-ID: <428138.patch.3bd3493d361e@nixpkgs.nixlore.dev>
+In-Reply-To: <428138@nixpkgs.nixlore.dev>
+References: <428138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428138/commits/3bd3493d361e66a59ea6f59f4ed69beb480bcba8
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ncps` supports turning off signing narinfos using a command line option, support that in the module.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/networking/ncps.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428138
-base-commit: aaa9838faee87663d68d5fb494fd0fa62426d4f1
+diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
+index ebc3af2cec0f..83161c051b5d 100644
+--- a/nixos/modules/services/networking/ncps.nix
++++ b/nixos/modules/services/networking/ncps.nix
+@@ -48,6 +48,7 @@ let
+       "--cache-lru-schedule-timezone='${cfg.cache.lru.scheduleTimeZone}'"
+     ])
+     ++ (lib.optional (cfg.cache.secretKeyPath != null) "--cache-secret-key-path='%d/secretKey'")
++    ++ (lib.optional (!cfg.cache.signNarinfo) "--cache-sign-narinfo='false'")
+     ++ (lib.forEach cfg.upstream.caches (url: "--upstream-cache='${url}'"))
+     ++ (lib.forEach cfg.upstream.publicKeys (pk: "--upstream-public-key='${pk}'"))
+     ++ (lib.optional (cfg.netrcFile != null) "--netrc-file='${cfg.netrcFile}'")
+@@ -180,6 +181,15 @@ in
+             The path to the temporary directory that is used by the cache to download NAR files
+           '';
+         };
++
++        signNarinfo = lib.mkOption {
++          type = lib.types.bool;
++          default = true;
++          example = "false";
++          description = ''
++            Whether to sign narInfo files or passthru as-is from upstream
++          '';
++        };
+       };
+ 
+       server = {
