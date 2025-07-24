@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] glab: 1.61.0 -> 1.62.0, cleanup
-Date: Thu, 24 Jul 2025 16:48:27 +0000
-Message-ID: <426485.rc2229035649@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jul 2025 16:57:15 +0000
+Message-ID: <426485.rc2229062318@nixpkgs.nixlore.dev>
 In-Reply-To: <426485.rc2227938468@nixpkgs.nixlore.dev>
 References: <426485@nixpkgs.nixlore.dev> <426485.rc2227938468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426485#discussion_r2229035649
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426485#discussion_r2229062318
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-+dXMlNc54i/vEwYV0YRKXrdWejcgfXFW+tFq3tf8TZY=";
 > +    leaveDotGit = true;
 
-> Do you have an idea on how to retrieve the commit id without using leaveDotGit and without specifying it explicitly in the nix file ?
+I just notice that I already delete the `.git` directory once I used it: https://github.com/NixOS/nixpkgs/blob/3f3185053e60aba5d036f8d37a5e56861d357e20/pkgs/by-name/gl/glab/package.nix#L27
 
-No.
-
-builtins.fetchGit could work, but AFAIK it's banned in nixpkgs, since using it would have all clients start downloading sources just to eval the package set.
-
-If you see at the end of https://github.com/NixOS/nixpkgs/issues/8567, we might get a hook in the future, to export some stuff (reproducibly) before removing the .git directory.
-
-Hm, wait... doesn't the existing fetchers have some post* hooks already? Looking... fetchgit (which fetchFromGitLab automatically uses in some situations, and can be forced with arg `forceFetchGit = true`) has a postFetch hook. Maybe you can run `git rev-parse HEAD > commit-id` there and then reference the `commit-id` file inside the builder?
+Isn't it enough to avoid instability ?
