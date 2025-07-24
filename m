@@ -1,17 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chhoto-url: 6.2.10 -> 6.2.11
-Date: Thu, 24 Jul 2025 15:01:46 +0000
-Message-ID: <428019.c3113817337@nixpkgs.nixlore.dev>
-In-Reply-To: <428019@nixpkgs.nixlore.dev>
-References: <428019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imageio: fix build, enable most tests
+Date: Thu, 24 Jul 2025 15:03:52 +0000
+Message-ID: <427800.merged.1753369432@nixpkgs.nixlore.dev>
+In-Reply-To: <427800@nixpkgs.nixlore.dev>
+References: <427800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428019#issuecomment-3113817337
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427800
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@EloDef merge not permitted (#305350): 
-R-Ryantm Maintainer merge: pr author is not r-ryantm
-CommitterPR: EloDef is not a package maintainer, valid maintainers are: Defelo
+Merged into staging-next as 27493716af4e52087acb47419626847bdf9ea3f3.
