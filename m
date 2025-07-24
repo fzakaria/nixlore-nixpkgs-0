@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] groovy: 4.0.27 -> 4.0.28
-Date: Thu, 24 Jul 2025 01:09:14 +0000
-Message-ID: <427922.patch.28d063b2d7ac@nixpkgs.nixlore.dev>
-In-Reply-To: <427922@nixpkgs.nixlore.dev>
-References: <427922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/tlsrpt: fix permissions for postfix
+Date: Thu, 24 Jul 2025 01:09:39 +0000
+Message-ID: <427923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427922/commits/28d063b2d7ac2d716600504a209eb9f51799d79a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427923
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/groovy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #427915.
 
-diff --git a/pkgs/by-name/gr/groovy/package.nix b/pkgs/by-name/gr/groovy/package.nix
-index 13ef94b916f3..a4725d196b61 100644
---- a/pkgs/by-name/gr/groovy/package.nix
-+++ b/pkgs/by-name/gr/groovy/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "groovy";
--  version = "4.0.27";
-+  version = "4.0.28";
- 
-   src = fetchurl {
-     url = "mirror://apache/groovy/${version}/distribution/apache-groovy-binary-${version}.zip";
--    sha256 = "sha256-vJF8i7AbKDLxJKe9Y6PHK6XoPvfwVmUN/ZoveUSWBoU=";
-+    sha256 = "sha256-agUr/SynfVfg2zBKMT3ZpymUXFoxQg5tSFBb5IQL/FQ=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427923
+base-commit: 25b03f4e284d4f39318ed87cb88b06ec71a3e9a1
