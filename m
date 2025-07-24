@@ -1,19 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: remove +1 footer
-Date: Thu, 24 Jul 2025 17:05:23 +0000
-Message-ID: <426306.c3114213418@nixpkgs.nixlore.dev>
-In-Reply-To: <426306@nixpkgs.nixlore.dev>
-References: <426306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] glab: 1.61.0 -> 1.62.0, cleanup
+Date: Thu, 24 Jul 2025 17:12:05 +0000
+Message-ID: <426485.rc2229096934@nixpkgs.nixlore.dev>
+In-Reply-To: <426485.rc2227938468@nixpkgs.nixlore.dev>
+References: <426485@nixpkgs.nixlore.dev> <426485.rc2227938468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426306#issuecomment-3114213418
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426485#discussion_r2229096934
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could always collect more representative data by removing it and seeing what happens to the statistics 😅
+> diff --git a/pkgs/by-name/gl/glab/package.nix b/pkgs/by-name/gl/glab/package.nix
+> @@ -3,35 +3,49 @@
+> [...]
+>  
+>    src = fetchFromGitLab {
+>      owner = "gitlab-org";
+>      repo = "cli";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-pouFnmHCfRFDy+MMbRI82o73jO8hRewHeXgGnJ4hnww=";
+> +    hash = "sha256-+dXMlNc54i/vEwYV0YRKXrdWejcgfXFW+tFq3tf8TZY=";
+> +    leaveDotGit = true;
 
-I'd go for an A/B test.. 50% of PRs get it, 50% don't.
-
-(let me write up a CI job to handle these 50%...)
+Oh, you already use postFetch :-) Sorry I missed that. I'm not sure when the leaveDotGit conditional code is executed, but since you explicitly remove .git I don't think it matters.
