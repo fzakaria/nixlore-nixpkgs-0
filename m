@@ -1,31 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppman: init at 0.5.9
-Date: Wed, 23 Jul 2025 23:25:43 +0000
-Message-ID: <426830.rc2226943274@nixpkgs.nixlore.dev>
-In-Reply-To: <426830.patch.6b78cd27f2ec@nixpkgs.nixlore.dev>
-References: <426830@nixpkgs.nixlore.dev> <426830.patch.6b78cd27f2ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] formats.kdl: init (usage ergonomics)
+Date: Thu, 24 Jul 2025 01:54:29 +0000
+Message-ID: <426828.c3111690425@nixpkgs.nixlore.dev>
+In-Reply-To: <426828@nixpkgs.nixlore.dev>
+References: <426828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426830#discussion_r2226943274
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-3111690425
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cp/cppman/package.nix b/pkgs/by-name/cp/cppman/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "cppman"
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "C++ 98/11/14 manual pages for Linux/MacOS";
+I've opened a draft PR in home-manager, with a "real" example of a module. It's basically a subset of what i want `niri-flake`'s settings structure to look like, ideally, in the future, at some point. Go take a look at it.
 
-The description may be somewhat misleading as the package does not contain the manual pages themselves, but a fetcher / generator / viewer, which, as far as I can tell, is not even limited to Linux and Mac OS.
-
-```suggestion
-    description = "Terminal viewer for C++ 98/11/14 manual pages";
-```
+- https://github.com/nix-community/home-manager/pull/7534
