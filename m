@@ -1,60 +1,97 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] installShellFiles: Add nushell support to installShellCompletion
-Date: Thu, 24 Jul 2025 22:06:52 +0000
-Message-ID: <428168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] installShellFiles: Add nushell support to installShellCompletion
+Date: Thu, 24 Jul 2025 22:06:53 +0000
+Message-ID: <428168.patch.23d3a000714d@nixpkgs.nixlore.dev>
+In-Reply-To: <428168@nixpkgs.nixlore.dev>
+References: <428168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428168/commits/23d3a000714df4410f861c589b057ed69c7b9ab9
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-#384084
-
-1. Add nushell support to the script
-2. Add nushell to the tests
-3. Update the docs and release notes
-
-TODO: Actually integrate these completions with NixOS. But that can be done in a later PR.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../in/installShellFiles/setup-hook.sh        | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428168
-base-commit: 62b91ec79b54279e6e6aea17bc7604f7a56a98c8
+diff --git a/pkgs/by-name/in/installShellFiles/setup-hook.sh b/pkgs/by-name/in/installShellFiles/setup-hook.sh
+index b34893916541..94231824222c 100644
+--- a/pkgs/by-name/in/installShellFiles/setup-hook.sh
++++ b/pkgs/by-name/in/installShellFiles/setup-hook.sh
+@@ -51,11 +51,11 @@ installManPage() {
+ # installShellCompletion [--cmd <name>] ([--bash|--fish|--zsh] [--name <name>] <path>)...
+ #
+ # Each path is installed into the appropriate directory for shell completions for the given shell.
+-# If one of `--bash`, `--fish`, or `--zsh` is given the path is assumed to belong to that shell.
+-# Otherwise the file extension will be examined to pick a shell. If the shell is unknown a warning
+-# will be logged and the command will return a non-zero status code after processing any remaining
+-# paths. Any of the shell flags will affect all subsequent paths (unless another shell flag is
+-# given).
++# If one of `--bash`, `--fish`, `--zsh`, or `--nushell` is given the path is assumed to belong to
++# that shell. Otherwise the file extension will be examined to pick a shell. If the shell is
++# unknown a warning will be logged and the command will return a non-zero status code after
++# processing any remaining paths. Any of the shell flags will affect all subsequent paths (unless
++# another shell flag is given).
+ #
+ # If the shell completion needs to be renamed before installing the optional `--name <name>` flag
+ # may be given. Any name provided with this flag only applies to the next path.
+@@ -84,6 +84,7 @@ installManPage() {
+ #
+ #   installShellCompletion --bash --name foobar.bash share/completions.bash
+ #   installShellCompletion --fish --name foobar.fish share/completions.fish
++#   installShellCompletion --nushell --name foobar share/completions.nu
+ #   installShellCompletion --zsh --name _foobar share/completions.zsh
+ #
+ # Or to use shell newline escaping to split a single invocation across multiple lines:
+@@ -91,6 +92,7 @@ installManPage() {
+ #   installShellCompletion --cmd foobar \
+ #     --bash <($out/bin/foobar --bash-completion) \
+ #     --fish <($out/bin/foobar --fish-completion) \
++#     --nushell <($out/bin/foobar --nushell-completion)
+ #     --zsh <($out/bin/foobar --zsh-completion)
+ #
+ # If any argument is `--` the remaining arguments will be treated as paths.
+@@ -100,7 +102,7 @@ installShellCompletion() {
+         # Parse arguments
+         if (( parseArgs )); then
+             case "$arg" in
+-            --bash|--fish|--zsh)
++            --bash|--fish|--zsh|--nushell)
+                 shell=${arg#--}
+                 continue;;
+             --name)
+@@ -146,7 +148,7 @@ installShellCompletion() {
+         elif [[ -p "$arg" ]]; then
+             # this is a named fd or fifo
+             if [[ -z "$curShell" ]]; then
+-                nixErrorLog "${FUNCNAME[0]}: named pipe requires one of --bash, --fish, or --zsh"
++                nixErrorLog "${FUNCNAME[0]}: named pipe requires one of --bash, --fish, --zsh, or --nushell"
+                 return 1
+             elif [[ -z "$name" && -z "$cmdname" ]]; then
+                 nixErrorLog "${FUNCNAME[0]}: named pipe requires one of --cmd or --name"
+@@ -161,6 +163,7 @@ installShellCompletion() {
+                 case "$argbase" in
+                 ?*.bash) curShell=bash;;
+                 ?*.fish) curShell=fish;;
++                ?*.nu) curShell=nushell;;
+                 ?*.zsh) curShell=zsh;;
+                 *)
+                     if [[ "$argbase" = _* && "$argbase" != *.* ]]; then
+@@ -182,6 +185,7 @@ installShellCompletion() {
+         elif [[ -n "$cmdname" ]]; then
+             case "$curShell" in
+             bash|fish) outName=$cmdname.$curShell;;
++            nushell) outName=$cmdname.nu;;
+             zsh) outName=_$cmdname;;
+             *)
+                 # Our list of shells is out of sync with the flags we accept or extensions we detect.
+@@ -193,6 +197,7 @@ installShellCompletion() {
+         case "$curShell" in
+         bash) sharePath=bash-completion/completions;;
+         fish) sharePath=fish/vendor_completions.d;;
++        nushell) sharePath=nushell/vendor/autoload;;
+         zsh)
+             sharePath=zsh/site-functions
+             # only apply automatic renaming if we didn't have a manual rename
