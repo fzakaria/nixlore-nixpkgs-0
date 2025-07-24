@@ -1,53 +1,27 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "pelikanade" <pelikanade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-pages: 6.14 -> 6.15
-Date: Thu, 24 Jul 2025 09:05:37 +0000
-Message-ID: <427989.r3050774895@nixpkgs.nixlore.dev>
-In-Reply-To: <427989@nixpkgs.nixlore.dev>
-References: <427989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] goldfish: init at 17.11.20
+Date: Thu, 24 Jul 2025 09:07:00 +0000
+Message-ID: <427863.rc2227920774@nixpkgs.nixlore.dev>
+In-Reply-To: <427863.rc2227240184@nixpkgs.nixlore.dev>
+References: <427863@nixpkgs.nixlore.dev> <427863.rc2227240184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427989#pullrequestreview-3050774895
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427863#discussion_r2227920774
+X-GitHub-Login: pelikanade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/go/goldfish/package.nix b/pkgs/by-name/go/goldfish/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "R7RS-small scheme implementation based on s7 scheme";
+> +    homepage = "https://gitee.com/XmacsLabs/goldfish";
+> +    license = lib.licenses.asl20;
+> +    mainProgram = "goldfish";
+> +    platforms = lib.platforms.all;
 
-## `nixpkgs-review` result for [#427989](https://github.com/NixOS/nixpkgs/pull/427989)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 427989`
-
-Logs: https://github.com/dstremur/nixpkgs-review-gha/actions/runs/16492434984
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- man-pages
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- man-pages
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- man-pages
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- man-pages
-
-Reviewed-by: dstremur <dstremur@users.noreply.github.com>
+Yes — it’s usually safer to default to `lib.platforms.linux`, and you can always expand it later if `darwin` support is confirmed.
