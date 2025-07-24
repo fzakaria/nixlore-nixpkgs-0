@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frr: 10.3.1 -> 10.4.0
-Date: Thu, 24 Jul 2025 09:51:19 +0000
-Message-ID: <426536.merged.1753350679@nixpkgs.nixlore.dev>
-In-Reply-To: <426536@nixpkgs.nixlore.dev>
-References: <426536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] glab: 1.61.0 -> 1.62.0, cleanup
+Date: Thu, 24 Jul 2025 10:00:12 +0000
+Message-ID: <426485.rc2228057677@nixpkgs.nixlore.dev>
+In-Reply-To: <426485.rc2227938468@nixpkgs.nixlore.dev>
+References: <426485@nixpkgs.nixlore.dev> <426485.rc2227938468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426536
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426485#discussion_r2228057677
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e19b35842f3474f1ed88d8bdce8aeab65e4a38f3.
+> diff --git a/pkgs/by-name/gl/glab/package.nix b/pkgs/by-name/gl/glab/package.nix
+> @@ -3,35 +3,49 @@
+> [...]
+>  
+>    src = fetchFromGitLab {
+>      owner = "gitlab-org";
+>      repo = "cli";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-pouFnmHCfRFDy+MMbRI82o73jO8hRewHeXgGnJ4hnww=";
+> +    hash = "sha256-+dXMlNc54i/vEwYV0YRKXrdWejcgfXFW+tFq3tf8TZY=";
+> +    leaveDotGit = true;
+
+Ah crap. Is it better to remove it?
