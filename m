@@ -1,33 +1,33 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] linux_testing: 6.16-rc6 -> 6.16-rc7
-Date: Thu, 24 Jul 2025 13:43:21 +0000
-Message-ID: <428053.patch.cf7434b60d0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] linux_6_15: 6.15.7 -> 6.15.8
+Date: Thu, 24 Jul 2025 13:43:22 +0000
+Message-ID: <428053.patch.3f63f8ada97c@nixpkgs.nixlore.dev>
 In-Reply-To: <428053@nixpkgs.nixlore.dev>
 References: <428053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428053/commits/cf7434b60d0b678faf7199c6933ad69f84d92e6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428053/commits/3f63f8ada97cb4bfe753fbfe0cbf13d4c70a8e60
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e82cff6cb4966bd83bc6f2b35c44a8ae72cb5b7c)
+(cherry picked from commit b1b640337494c62c22dc765adc42971aa4732179)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index eca0f7e2755a..ee03a4ae9eba 100644
+index ee03a4ae9eba..fed068de7750 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.16-rc6",
--        "hash": "sha256:03sz5gbnz1s763nlq2sbqk3bmjca24hq2n9wrpqhy6gyrd11s22f"
-+        "version": "6.16-rc7",
-+        "hash": "sha256:071xwskg7rpa6j09khdxzzccqp8a2fk68l0p2bn7ycr51pyywxz9"
+@@ -36,7 +36,7 @@
+         "hash": "sha256:06rvydmc2yfspidnsay5hin3i8p4fxy3bvzwnry7gjf9dl5cs71z"
      },
-     "6.1": {
-         "version": "6.1.146",
+     "6.15": {
+-        "version": "6.15.7",
+-        "hash": "sha256:1sgq32ivnrvlqskmz6i5k9157y6c5x3r9lj3pl0i23habc8ds1rm"
++        "version": "6.15.8",
++        "hash": "sha256:19i87zpq3zhpg09sdirnzys2s2yrv9xn8mpibl1a6qmr2sy94znk"
+     }
+ }
