@@ -1,61 +1,82 @@
 From: "Berk D. Demir" <bdd@mindcast.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] _1password-gui: 8.11.0 -> 8.11.2
-Date: Thu, 24 Jul 2025 02:09:07 +0000
-Message-ID: <427942.patch.b70166103737@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] _1password-gui: update.sh improvements
+Date: Thu, 24 Jul 2025 02:09:08 +0000
+Message-ID: <427942.patch.049594d9c417@nixpkgs.nixlore.dev>
 In-Reply-To: <427942@nixpkgs.nixlore.dev>
 References: <427942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/b701661037370654cbd390bf9df72a2dc8901ad5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/049594d9c417c28c4b33cfbdf836c24e0c75a720
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_1/_1password-gui/sources.json | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+- Handle the macOS Beta channel app-updates feed quirk
+  (This is a known issue to the upstream)
 
-diff --git a/pkgs/by-name/_1/_1password-gui/sources.json b/pkgs/by-name/_1/_1password-gui/sources.json
-index 7296265b84f0..422568cd31e7 100644
---- a/pkgs/by-name/_1/_1password-gui/sources.json
-+++ b/pkgs/by-name/_1/_1password-gui/sources.json
-@@ -1,28 +1,28 @@
- {
-   "stable": {
-     "linux": {
--      "version": "8.11.0",
-+      "version": "8.11.2",
-       "sources": {
-         "x86_64": {
--          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.11.0.x64.tar.gz",
--          "hash": "sha256-aE7AQPzgMNZh++HOFduT4c7qipEvjUdQ9sBH8epuXeE="
-+          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.11.2.x64.tar.gz",
-+          "hash": "sha256-2yYzUO/ZdB/BA3wT+2fKM0ZzJzBpVH/N5xaIg50lzzo="
-         },
-         "aarch64": {
--          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.11.0.arm64.tar.gz",
--          "hash": "sha256-5jmMolrISZaoqsGEYhsTxlKgAZk+RdVUOBMQDIn9nFM="
-+          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.11.2.arm64.tar.gz",
-+          "hash": "sha256-slKgf7ahA6pFBR2V9L8mI7ROisARRY7M4IjB1UYhwvU="
-         }
-       }
-     },
-     "darwin": {
--      "version": "8.11.0",
-+      "version": "8.11.2",
-       "sources": {
-         "x86_64": {
--          "url": "https://downloads.1password.com/mac/1Password-8.11.0-x86_64.zip",
--          "hash": "sha256-bZoX7mxh7JqYKgPQGUjrWEFYKGjl7dzhpL/CIt5IY00="
-+          "url": "https://downloads.1password.com/mac/1Password-8.11.2-x86_64.zip",
-+          "hash": "sha256-jcfSjcAajkgRQP0JA//f4Ltc62nDeISFZxYuGObFMKA="
-         },
-         "aarch64": {
--          "url": "https://downloads.1password.com/mac/1Password-8.11.0-aarch64.zip",
--          "hash": "sha256-I88nfsb1xsErgafmo0qqSHcalhTMkGH9m0bMWAGlad8="
-+          "url": "https://downloads.1password.com/mac/1Password-8.11.2-aarch64.zip",
-+          "hash": "sha256-pdnEhTJCSod/VnbKVvCEqQzNjGwDPz28Or97+jLSwJk="
-         }
-       }
-     }
+- Handle OS specific updates
+  When the upstream releases an update for only one OS, handle it
+  gracefully and also include a notice in parens for the commit message:
+  e.g.
+     _1password-gui: 1.2.2 -> 1.2.3 (darwin only)
+---
+ pkgs/by-name/_1/_1password-gui/update.sh | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/_1/_1password-gui/update.sh b/pkgs/by-name/_1/_1password-gui/update.sh
+index 07fc726e2f74..b4a2fb91f1f2 100755
+--- a/pkgs/by-name/_1/_1password-gui/update.sh
++++ b/pkgs/by-name/_1/_1password-gui/update.sh
+@@ -37,6 +37,7 @@ read_local_versions() {
+ 
+ read_remote_versions() {
+   local channel="$1"
++  local darwin_beta_maybe
+ 
+   if [[ ${channel} == "stable" ]]; then
+     remote_versions["stable/linux"]=$(
+@@ -56,10 +57,17 @@ read_remote_versions() {
+         | "${JQ[@]}" '.[] | select(.repo == "aur" and .srcname == "1password-beta") | .version | sub("_"; "-")'
+     )
+ 
+-    remote_versions["beta/darwin"]=$(
++    # Handle macOS Beta app-update feed quirk.
++    # If there is a newer release in the stable channel, queries for beta
++    # channel will return the stable channel version; masking the current beta.
++    darwin_beta_maybe=$(
+       "${CURL[@]}" "${APP_UPDATES_URI_BASE}/Y" \
+         | "${JQ[@]}" 'select(.available == "1") | .version'
+     )
++    # Only consider versions that end with '.BETA'
++    if [[ ${darwin_beta_maybe} =~ \.BETA$ ]]; then
++      remote_versions["beta/darwin"]=${darwin_beta_maybe}
++    fi
+   fi
+ }
+ 
+@@ -98,9 +106,12 @@ for i in "${!remote_versions[@]}"; do
+   fi
+ done
+ 
+-if [[ ${#new_version_available[@]} -eq 0 ]]; then
+-  # up to date
+-  exit
++num_updates=${#new_version_available[@]}
++if (( num_updates == 0 )); then
++  exit # up to date
++elif (( num_updates == 1 )); then
++  os=$(cut -d / -f 2 <<<"${new_version_available[@]}")
++  os_specific_update=" (${os} only)"
+ fi
+ 
+ ./update-sources.py "${new_version_available[@]}"
+@@ -109,7 +120,7 @@ cat <<EOF
+   {
+     "attrPath": "${attr_path}",
+     "oldVersion": "${old_version}",
+-    "newVersion": "${new_version}",
++    "newVersion": "${new_version}${os_specific_update-}",
+     "files": [
+       "$PWD/sources.json"
+     ]
