@@ -1,59 +1,55 @@
-From: "Povl Filip Sonne-Frederiksen" <22501790+pfmephisto@users.noreply.github.com>
+From: "christo-auer" <christo-auer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Bump cupy version change cython dependency
-Date: Thu, 24 Jul 2025 14:34:37 +0000
-Message-ID: <428078.patch.f88adefe4b27@nixpkgs.nixlore.dev>
-In-Reply-To: <428078@nixpkgs.nixlore.dev>
-References: <428078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.opencode-nvim: new plugin
+Date: Thu, 24 Jul 2025 14:37:47 +0000
+Message-ID: <428079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428078/commits/f88adefe4b27a7e65251fe919a682308c1a61b94
-X-GitHub-Login: pfmephisto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428079
+X-GitHub-Login: christo-auer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Povl Filip Sonne-Frederiksen <22501790+pfmephisto@users.noreply.github.com>
----
- pkgs/development/python-modules/cupy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+opencode.nvim is a plugin to integrate opencode into neovim: https://github.com/NickvanDyke/opencode.nvim
 
-diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-index a8f0cde1f0ca..a859ed5abb41 100644
---- a/pkgs/development/python-modules/cupy/default.nix
-+++ b/pkgs/development/python-modules/cupy/default.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  cython_0,
-+  cython_3_1,
-   fastrlock,
-   numpy,
-   wheel,
-@@ -58,7 +58,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "cupy";
--  version = "13.3.0";
-+  version = "13.5.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -69,7 +69,7 @@ buildPythonPackage rec {
-     owner = "cupy";
-     repo = "cupy";
-     tag = "v${version}";
--    hash = "sha256-eQZwOGCaWZ4b0JCHZlrPHVQVXQwSkibHb02j0czAMt8=";
-+    hash = "sha256-8RgyvsU3lnt6nO0J1tiLBOdYsX0jJkjPH/SpKQz4o7s=";
-     fetchSubmodules = true;
-   };
- 
-@@ -87,7 +87,7 @@ buildPythonPackage rec {
-     setuptools
-     wheel
-     addDriverRunpath
--    cython_0
-+    cython_3_1
-     cudaPackages.cuda_nvcc
-   ];
- 
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428079
+base-commit: 336f5f1f4b0e49f9e96c9b980dfe2092c6001b0a
