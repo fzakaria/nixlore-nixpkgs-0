@@ -1,38 +1,42 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] alt-tab-macos: 7.24.0 -> 7.25.0
-Date: Thu, 24 Jul 2025 02:08:56 +0000
-Message-ID: <427942.patch.1798bf4bcc38@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] pocketbase: 0.28.4 -> 0.29.0
+Date: Thu, 24 Jul 2025 02:08:57 +0000
+Message-ID: <427942.patch.3f9849a2338b@nixpkgs.nixlore.dev>
 In-Reply-To: <427942@nixpkgs.nixlore.dev>
 References: <427942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/1798bf4bcc383dff3aba519a901a3e80a10cdb56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/3f9849a2338b692a2cba384d8f26507303631766
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lwouis/alt-tab-macos/releases/tag/v7.25.0
-Diff: https://github.com/lwouis/alt-tab-macos/compare/v7.24.0...v7.25.0
 ---
- pkgs/by-name/al/alt-tab-macos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/po/pocketbase/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
-index 430c563295eb..48da2357d034 100644
---- a/pkgs/by-name/al/alt-tab-macos/package.nix
-+++ b/pkgs/by-name/al/alt-tab-macos/package.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/by-name/po/pocketbase/package.nix b/pkgs/by-name/po/pocketbase/package.nix
+index 959bc9369b35..e61156eb7db5 100644
+--- a/pkgs/by-name/po/pocketbase/package.nix
++++ b/pkgs/by-name/po/pocketbase/package.nix
+@@ -7,16 +7,16 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "alt-tab-macos";
--  version = "7.24.0";
-+  version = "7.25.0";
+ buildGoModule rec {
+   pname = "pocketbase";
+-  version = "0.28.4";
++  version = "0.29.0";
  
-   src = fetchurl {
-     url = "https://github.com/lwouis/alt-tab-macos/releases/download/v${finalAttrs.version}/AltTab-${finalAttrs.version}.zip";
--    hash = "sha256-iURIOxRgGCNXJA+9cDb07iwj0b4H8TdX8bPPmM3RjyI=";
-+    hash = "sha256-e13en0fQHO0i49gP1zU6ms9TDMAwo1qsubsTi/DdIUo=";
+   src = fetchFromGitHub {
+     owner = "pocketbase";
+     repo = "pocketbase";
+     rev = "v${version}";
+-    hash = "sha256-LMkyz8Eu5W9TGZva7bPiAoN21ymKvAO6oSZcvX6rX+s=";
++    hash = "sha256-yNz/bwjOPcj4N4yXi1pckz/rGNSJeCs8xeZHj+W/+2E=";
    };
  
-   sourceRoot = ".";
+-  vendorHash = "sha256-hOB8MOfG+RHDJEP5DSDvSiphb+c86QySNEmRr8633cM=";
++  vendorHash = "sha256-XfHU2E2VEcQEQtcGmZqEPjdy7wxvOEdcysSYYD5oLNM=";
+ 
+   # This is the released subpackage from upstream repo
+   subPackages = [ "examples/base" ];
