@@ -1,63 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ast-grep: 0.38.7 -> 0.39.1
-Date: Thu, 24 Jul 2025 12:28:57 +0000
-Message-ID: <427073.c3113288967@nixpkgs.nixlore.dev>
-In-Reply-To: <427073@nixpkgs.nixlore.dev>
-References: <427073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ci/pinned: update
+Date: Thu, 24 Jul 2025 13:00:21 +0000
+Message-ID: <427437.c3113383198@nixpkgs.nixlore.dev>
+In-Reply-To: <427437@nixpkgs.nixlore.dev>
+References: <427437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427073#issuecomment-3113288967
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427437#issuecomment-3113383198
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427073`
-Commit: `caafeac3b5510b7c4ebaf0cbdc67779cad0b521c`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- luajitPackages.grug-far-nvim
-- vimPlugins.grug-far-nvim
-
-  :white_check_mark: 6 packages built:
-
-- ast-grep
-- lua51Packages.grug-far-nvim
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.grug-far-nvim
-- lua54Packages.grug-far-nvim
-- serpl
-
----
-
-Error logs: `x86_64-linux`
-
-luajitPackages.grug-far-nvim
-<pre>  11|33333333322222222222222222222222222222222222222222222222222222222222222222222222
-  12|22222222222222222222222222222222222222222222222222222222222222222222222222222222
-  13|22222222222222222222222222222222222222222222222222222222222222222222222222222222
-  14|44444444444444444444444444444444444444444444444444444444444444444444444444444444
-  15|22222222222222222222222222222222222222222222222222222222222222222222222222222222
-  16|22222222222222222222222222222222222222222222222222222222222222222222222222222222
-  17|55555555555555555555555555555555555555555555555555555555555555555555555555555555
-  18|55555555555555555555555555555555555555555555555555555555555555555555555555555555
-  19|55555555555555555555555555555555555555555555555555555555555555555555555555555555
-  20|55555555555555555555555555555555555555555555555555555555555555555555555555555555
-  21|55555555555555555555555555555555555555555555555555555555555555555555555555555555
-  22|55555555555555555555555555555555555555555555555555555555555555555555555555555555
-  23|66666666666666666666666666666666666666666666666666666666666666666666666666666666
-  24|00000000000077777777777777777777777777777777777777777777777777777777777777777777
-  Traceback:
-    /build/source/lua/grug-far/test/helpers.lua:96
-    /build/source/lua/grug-far/test/helpers.lua:230
-    tests/base/test_quickfix.lua:36
-
-make: *** [Makefile:11: test] Error 1</pre>
+Backport in #428039.
