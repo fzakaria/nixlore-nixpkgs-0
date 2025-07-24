@@ -1,72 +1,51 @@
-From: "m-saghir" <m.m.b.saghir@icloud.com>
+From: "pelikanade" <pelikanade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] shapr3d: init at 5.910.0.9193
-Date: Thu, 24 Jul 2025 03:23:45 +0000
-Message-ID: <427948.patch.c6e5dfbd938d@nixpkgs.nixlore.dev>
-In-Reply-To: <427948@nixpkgs.nixlore.dev>
-References: <427948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] goldfish: init at 17.11.20
+Date: Thu, 24 Jul 2025 03:25:31 +0000
+Message-ID: <427863.rc2227240184@nixpkgs.nixlore.dev>
+In-Reply-To: <427863.patch.d7abdeb938c8@nixpkgs.nixlore.dev>
+References: <427863@nixpkgs.nixlore.dev> <427863.patch.d7abdeb938c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427948/commits/c6e5dfbd938de70c910478836f76d115ec27ee31
-X-GitHub-Login: m-saghir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427863#discussion_r2227240184
+X-GitHub-Login: pelikanade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shapr3d: suggestions for init
----
- pkgs/by-name/sh/shapr3d/package.nix | 46 +++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/sh/shapr3d/package.nix
+> diff --git a/pkgs/by-name/go/goldfish/package.nix b/pkgs/by-name/go/goldfish/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "R7RS-small scheme implementation based on s7 scheme";
+> +    homepage = "https://gitee.com/XmacsLabs/goldfish";
+> +    license = lib.licenses.asl20;
+> +    mainProgram = "goldfish";
+> +    platforms = lib.platforms.all;
 
-diff --git a/pkgs/by-name/sh/shapr3d/package.nix b/pkgs/by-name/sh/shapr3d/package.nix
-new file mode 100644
-index 000000000000..9ce66c5683f0
---- /dev/null
-+++ b/pkgs/by-name/sh/shapr3d/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  fetchurl,
-+  stdenv,
-+  undmg,
-+}:
-+let
-+  inherit (stdenv.hostPlatform) system;
-+  unsupported = throw "Shapr3D doesn't support ${system}";
-+  identifier = "5.910.0.9193";
-+  url =
-+    {
-+      aarch64-darwin = fetchurl {
-+        url = "https://download.shapr3d.com/mac/Shapr3D-${identifier}.dmg";
-+        hash = "sha256-aCxANPRSe/biEZVL2fHOHt1h7b2vMDwafuaU9NHoy5Q=";
-+      };
-+    }
-+    .${system} or unsupported;
-+in
-+stdenv.mkDerivation {
-+  pname = "shapr3d";
-+  version = identifier;
-+  src = url;
-+
-+  nativeBuildInputs = [ undmg ];
-+
-+  sourceRoot = "Shapr3D.app";
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/Applications/Shapr3D.app
-+    cp -R . $out/Applications/Shapr3D.app
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://www.shapr3d.com";
-+    description = "modeling software geared towards Apple devices";
-+    license = lib.licenses.unfree;
-+    platforms = [ "aarch64-darwin" ];
-+    maintainers = with lib.maintainers; [
-+      m-saghir
-+    ];
-+    changelog = "https://support.shapr3d.com/hc/en-us/articles/7770045712540-Shapr3D-release-updates";
-+  };
-+}
+This fails to build on `darwin`:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-427863/nixpkgs]$ nix build .#goldfish
+error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'goldfish-17.11.18'
+         whose name attribute is located at /nix/store/wxdkk1p0pnqbkpswndyjxp1apjgprffy-source/pkgs/stdenv/generic/make-derivation.nix:482:13
+
+       … while evaluating attribute 'buildInputs' of derivation 'goldfish-17.11.18'
+         at /nix/store/wxdkk1p0pnqbkpswndyjxp1apjgprffy-source/pkgs/stdenv/generic/make-derivation.nix:537:13:
+          536|             depsHostHost = elemAt (elemAt dependencies 1) 0;
+          537|             buildInputs = elemAt (elemAt dependencies 1) 1;
+             |             ^
+          538|             depsTargetTarget = elemAt (elemAt dependencies 2) 0;
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Package ‘s7-11.5-unstable-2025-07-22’ in /nix/store/wxdkk1p0pnqbkpswndyjxp1apjgprffy-source/pkgs/by-name/s7/s7/package.nix:161 is not available on the requested hostPlatform
+```
