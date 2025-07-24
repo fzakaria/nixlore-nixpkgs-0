@@ -1,34 +1,65 @@
 From: "M0ustach3" <37956764+M0ustach3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add m0ustach3
-Date: Thu, 24 Jul 2025 16:04:43 +0000
-Message-ID: <428103.patch.83d2ea42a7df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] eduvpn-daemon: init at 3.3.1
+Date: Thu, 24 Jul 2025 16:04:44 +0000
+Message-ID: <428103.patch.55edeef84715@nixpkgs.nixlore.dev>
 In-Reply-To: <428103@nixpkgs.nixlore.dev>
 References: <428103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428103/commits/83d2ea42a7df81402a608dfd7c9a2de2a12aad92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428103/commits/55edeef847157195b8adbd426b2f1a02f5ce0cf0
 X-GitHub-Login: M0ustach3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ed/eduvpn-daemon/package.nix | 40 +++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/ed/eduvpn-daemon/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a7d8467e28ce..545c26ecbe5c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15097,6 +15097,11 @@
-     github = "M0NsTeRRR";
-     githubId = 37785089;
-   };
-+  m0ustach3 = {
-+    name = "M0ustach3";
-+    github = "M0ustach3";
-+    githubId = 37956764;
+diff --git a/pkgs/by-name/ed/eduvpn-daemon/package.nix b/pkgs/by-name/ed/eduvpn-daemon/package.nix
+new file mode 100644
+index 000000000000..5d6509816cd7
+--- /dev/null
++++ b/pkgs/by-name/ed/eduvpn-daemon/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitea,
++  nix-update-script,
++}:
++
++buildGoModule rec {
++  pname = "eduvpn-daemon";
++  version = "3.3.1";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "eduVPN";
++    repo = "vpn-daemon";
++    tag = version;
++    hash = "sha256-tRdXc5sP8yInRMn6HFUf17ABIV1/mhugCH++TxuLcBw=";
 +  };
-   m1cr0man = {
-     email = "lucas+nix@m1cr0man.com";
-     github = "m1cr0man";
++
++  vendorHash = "sha256-KcLwKZFg9e6eLFoYFiE7DpPN7wQa5wNl8+5B3MDe8S4=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "OpenVPN & WireGuard Management Daemon";
++    homepage = "https://${src.domain}/${src.owner}/${src.repo}";
++    license = lib.licenses.mit;
++    changelog = "https://${src.domain}/${src.owner}/${src.repo}/src/tag/${version}/CHANGES.md";
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [
++      m0ustach3
++    ];
++    mainProgram = "vpn-daemon";
++  };
++}
