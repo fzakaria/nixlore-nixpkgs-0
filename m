@@ -1,56 +1,15 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] comma: Fix build on old rust version
-Date: Thu, 24 Jul 2025 15:38:34 +0000
-Message-ID: <428094.patch.08567941276b@nixpkgs.nixlore.dev>
-In-Reply-To: <428094@nixpkgs.nixlore.dev>
-References: <428094@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_comma_1.9.0_=E2=86=92_2.2.0?=
+Date: Thu, 24 Jul 2025 15:39:11 +0000
+Message-ID: <428073.c3113954414@nixpkgs.nixlore.dev>
+In-Reply-To: <428073@nixpkgs.nixlore.dev>
+References: <428073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428094/commits/08567941276b9e0e9abe1817d049e09e78afe43b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428073#issuecomment-3113954414
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patches attr is down for further backports
----
- pkgs/by-name/co/comma/package.nix      |  4 ++++
- pkgs/by-name/co/comma/rustverfix.patch | 14 ++++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/by-name/co/comma/rustverfix.patch
-
-diff --git a/pkgs/by-name/co/comma/package.nix b/pkgs/by-name/co/comma/package.nix
-index dd35a1b289ca..bd2331ef6d84 100644
---- a/pkgs/by-name/co/comma/package.nix
-+++ b/pkgs/by-name/co/comma/package.nix
-@@ -31,6 +31,10 @@ rustPlatform.buildRustPackage rec {
-       --replace-fail '"fzy"' '"${lib.getExe fzy}"'
-   '';
- 
-+  patches = [
-+    ./rustverfix.patch
-+  ];
-+
-   postInstall = ''
-     ln -s $out/bin/comma $out/bin/,
- 
-diff --git a/pkgs/by-name/co/comma/rustverfix.patch b/pkgs/by-name/co/comma/rustverfix.patch
-new file mode 100644
-index 000000000000..22298c0689cc
---- /dev/null
-+++ b/pkgs/by-name/co/comma/rustverfix.patch
-@@ -0,0 +1,14 @@
-+diff --git a/src/main.rs b/src/main.rs
-+index cdd04a0..413139a 100644
-+--- a/src/main.rs
-++++ b/src/main.rs
-+@@ -214,7 +214,7 @@ fn run_command_from_cache(
-+ 
-+ fn confirmer(run_cmd: &Command) -> bool {
-+     loop {
-+-        print!("Run '{}'? [Y/n]: ", run_cmd.get_program().display());
-++        print!("Run '{}'? [Y/n]: ", run_cmd.get_program().to_string_lossy());
-+         io::stdout().flush().unwrap();
-+ 
-+         let mut input = String::new();
-+
+https://github.com/NixOS/nixpkgs/pull/428094, I missed the nix-index backport when searching whether or not to backport comma.
