@@ -1,12 +1,12 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mariokart64recomp: init at 0.9.1-unstable-2025-10-02
-Date: Thu, 24 Jul 2025 19:58:50 +0000
-Message-ID: <427596.r3053095693@nixpkgs.nixlore.dev>
-In-Reply-To: <427596@nixpkgs.nixlore.dev>
-References: <427596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spaghettikart: init at 0-unstable-2025-08-07
+Date: Thu, 24 Jul 2025 20:08:33 +0000
+Message-ID: <427594.r3053123702@nixpkgs.nixlore.dev>
+In-Reply-To: <427594@nixpkgs.nixlore.dev>
+References: <427594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427596#pullrequestreview-3053095693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427594#pullrequestreview-3053123702
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Runs pretty choppy for me for whatever reason, but the package looks good.
-
-https://github.com/user-attachments/assets/9f01653b-3e89-4c70-a2f6-306341f32d56
+https://github.com/user-attachments/assets/1a066d1a-9fa9-4e7a-897e-062c04de0977
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 427596`
-Commit: `933e61222eff9bdb40f31aa2bddf3f9acea6a102`
+Command: `nixpkgs-review pr 427594`
+Commit: `f3ce59683542c79ad6b2e8d60d2ad2701dca7038`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- mariokart64recomp
-- n64recomp
+- spaghettikart
 
 Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
