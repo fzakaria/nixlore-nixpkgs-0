@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kid3: 3.9.6 -> 3.9.7
-Date: Thu, 24 Jul 2025 12:47:47 +0000
-Message-ID: <428036.patch.4727309dccdf@nixpkgs.nixlore.dev>
-In-Reply-To: <428036@nixpkgs.nixlore.dev>
-References: <428036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prctl: init at 1.7
+Date: Thu, 24 Jul 2025 12:48:57 +0000
+Message-ID: <427837.rc2228427799@nixpkgs.nixlore.dev>
+In-Reply-To: <427837.rc2228233355@nixpkgs.nixlore.dev>
+References: <427837@nixpkgs.nixlore.dev> <427837.rc2228233355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428036/commits/4727309dccdfd57da86a13b358bd8ac9ad889a35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427837#discussion_r2228427799
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kid3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pr/prctl/package.nix b/pkgs/by-name/pr/prctl/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    # Correct option parsing,
+> +    # cf. <https://github.com/hikerockies/prctl/pull/2>
+> +    ./prctl-getopt.patch
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace prctl.c \
+> +      --replace-fail '"/bin/bash"' '"${bash}${bash.shellPath}"'
 
-diff --git a/pkgs/by-name/ki/kid3/package.nix b/pkgs/by-name/ki/kid3/package.nix
-index f19d9f75b03d..741ed26eca8c 100644
---- a/pkgs/by-name/ki/kid3/package.nix
-+++ b/pkgs/by-name/ki/kid3/package.nix
-@@ -42,11 +42,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kid3";
--  version = "3.9.6";
-+  version = "3.9.7";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/kid3/${finalAttrs.version}/kid3-${finalAttrs.version}.tar.xz";
--    hash = "sha256-zyf/zENpyZQNp7/BL9EN+9pSa4GH5bYmYqvoBp/CbCc=";
-+    hash = "sha256-+c/u99Td3nitiXiHbLNSWEOjAlBPVHwiXpwiyB1xB2A=";
-   };
- 
-   nativeBuildInputs = [
+Applied your recommendation.
