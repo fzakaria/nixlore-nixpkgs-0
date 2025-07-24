@@ -1,17 +1,31 @@
 From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprsplit: 0.49.0 -> 0.50.1
-Date: Thu, 24 Jul 2025 08:42:10 +0000
-Message-ID: <427238.c3112584326@nixpkgs.nixlore.dev>
-In-Reply-To: <427238@nixpkgs.nixlore.dev>
-References: <427238@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `hyprsplit`
+Date: Thu, 24 Jul 2025 08:42:47 +0000
+Message-ID: <427149.c3112586168@nixpkgs.nixlore.dev>
+In-Reply-To: <427149@nixpkgs.nixlore.dev>
+References: <427149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427238#issuecomment-3112584326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427149#issuecomment-3112586168
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This should probably wait until [shezdy/hyprsplit#56](https://github.com/shezdy/hyprsplit/pull/56) is merged or the current build failures are otherwise fixed upstream, not sure how they'll update the tag on their end.
+> I've made a PR upstream to solve the root problem of _current_ build failures (i.e. not the bug mentioned in the OP, but a new one) [shezdy/hyprsplit#56](https://github.com/shezdy/hyprsplit/pull/56)).
+> 
+> In the meantime, you can use the following to work around the failure:
+> 
+>     plugins = [
+>       (inputs.hyprsplit.packages.${pkgs.system}.hyprsplit.overrideAttrs {
+>         version = "0.50.0"; # replace with 0.50.1 if applicable
+>         src = pkgs.fetchFromGitHub {
+>           owner = "SeraphimRP";
+>           repo = "hyprsplit";
+>           rev = "31a3d2af34150aa3b5e8957665c887d1d5023504";
+>           hash = "sha256-hI59fDBb9qWj0geif35cRS7l/8EB4E7BloqLUIcTHrk=";
+>         };
+>       })
+>     ];
 
-No, that's not true. Hyprland in nixpkgs is not following master, but is pinned to 0.50.1. hyprtrails 0.50.1 is compatible and builds fine with that version of hyprland.
+You need this patch because your hyprland flake input is following latest master. Hyprland in nixpkgs is pinned to 0.50.1 which is compatible with hyprsplit 0.50.1.
