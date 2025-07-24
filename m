@@ -1,27 +1,19 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] booklore: init at 1.18.5, nixos/booklore: init module, nixos/tests/booklore: init tests
-Date: Thu, 24 Jul 2025 13:01:07 +0000
-Message-ID: <425872.rc2228456995@nixpkgs.nixlore.dev>
-In-Reply-To: <425872.rc2226067751@nixpkgs.nixlore.dev>
-References: <425872@nixpkgs.nixlore.dev> <425872.rc2226067751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mods: 1.7.0 -> 1.8.1
+Date: Thu, 24 Jul 2025 13:26:11 +0000
+Message-ID: <425603.r3051679634@nixpkgs.nixlore.dev>
+In-Reply-To: <425603@nixpkgs.nixlore.dev>
+References: <425603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425872#discussion_r2228456995
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425603#pullrequestreview-3051679634
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/booklore.nix b/nixos/modules/services/web-apps/booklore.nix
-> @@ -0,0 +1,313 @@
-> [...]
-> +
-> +  startupScript =
-> +    cmd:
-> +    pkgs.writeScript "booklore-env" ''
-> +      #!${lib.getExe pkgs.bash}
-> +      ${lib.strings.concatStringsSep "\n" (
-> +        lib.attrsets.mapAttrsToList (key: path: "export ${key}=$(cat \"${path}\")") cfg.secretFiles
-> +      )}
+Approved.
 
-done
+go code replacement looks good :)
+
+Reviewed-by: 6543 <6543@users.noreply.github.com>
