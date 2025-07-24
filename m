@@ -1,20 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] pkgs/top-level/stage.nix: fix allowVariants with variants set
-Date: Thu, 24 Jul 2025 20:21:06 +0000
-Message-ID: <428149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/top-level/stage.nix: fix allowVariants with variants set
+Date: Thu, 24 Jul 2025 20:21:07 +0000
+Message-ID: <428149.patch.36f230ecb5b3@nixpkgs.nixlore.dev>
+In-Reply-To: <428149@nixpkgs.nixlore.dev>
+References: <428149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428149/commits/36f230ecb5b3b39026c947c387e89ce25d09b83c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #426490.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5d5599f720409725ff8025657d0bb406d7d38eb1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/428149
-base-commit: dd715ec316a4b8b9cd95272dfe093cb91301b662
+ pkgs/top-level/stage.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 623d76d8858e..61919c78e33b 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -191,15 +191,19 @@ let
+ 
+   aliases = self: super: lib.optionalAttrs config.allowAliases (import ./aliases.nix lib self super);
+ 
+-  variants = import ./variants.nix {
+-    inherit
+-      lib
+-      nixpkgsFun
+-      stdenv
+-      overlays
+-      makeMuslParsedPlatform
+-      ;
+-  };
++  variants =
++    self: super:
++    lib.optionalAttrs config.allowVariants (
++      import ./variants.nix {
++        inherit
++          lib
++          nixpkgsFun
++          stdenv
++          overlays
++          makeMuslParsedPlatform
++          ;
++      } self super
++    );
+ 
+   # stdenvOverrides is used to avoid having multiple of versions
+   # of certain dependencies that were used in bootstrapping the
