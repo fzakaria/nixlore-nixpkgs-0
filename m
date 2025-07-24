@@ -1,19 +1,28 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] heroic-unwrapped: 2.17.2 -> 2.18.0
-Date: Thu, 24 Jul 2025 18:43:29 +0000
-Message-ID: <428111.r3052811133@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jul 2025 18:44:17 +0000
+Message-ID: <428111.c3114486753@nixpkgs.nixlore.dev>
 In-Reply-To: <428111@nixpkgs.nixlore.dev>
 References: <428111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428111#pullrequestreview-3052811133
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428111#issuecomment-3114486753
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I wrote a PR with the same diff and it worked fine. Approving.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fxzzi <fxzzi@users.noreply.github.com>
+Command: `nixpkgs-review pr 428111`
+Commit: `cb837e8bfc9e52683015e4da36408f7880db16a5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- heroic
+- heroic-unwrapped
