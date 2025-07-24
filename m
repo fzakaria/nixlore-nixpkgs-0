@@ -1,19 +1,15 @@
-From: "axman6" <axman6@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospace: 0.18.5-Beta -> 0.19.2-Beta
-Date: Thu, 24 Jul 2025 06:52:33 +0000
-Message-ID: <426361.r3050338844@nixpkgs.nixlore.dev>
-In-Reply-To: <426361@nixpkgs.nixlore.dev>
-References: <426361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] sydbox: 3.35.2 -> 3.36.0
+Date: Thu, 24 Jul 2025 06:56:39 +0000
+Message-ID: <426543.merged.1753340199@nixpkgs.nixlore.dev>
+In-Reply-To: <426543@nixpkgs.nixlore.dev>
+References: <426543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426361#pullrequestreview-3050338844
-X-GitHub-Login: axman6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426543
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've tested this out locally, this version seems to work fine with my AeroSpace config. LGTM!
-
-Reviewed-by: axman6 <axman6@users.noreply.github.com>
+Merged into release-25.05 as 256703440f678a90e7c340c05da2ec4045148836.
