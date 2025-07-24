@@ -1,31 +1,78 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tobias-kuendig" <tobias-kuendig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
-Date: Thu, 24 Jul 2025 16:25:35 +0000
-Message-ID: <428076.c3114096250@nixpkgs.nixlore.dev>
-In-Reply-To: <428076@nixpkgs.nixlore.dev>
-References: <428076@nixpkgs.nixlore.dev>
+Subject: gradia: 1.7.1 fails to launch: Namespace GtkSource not available
+Date: Thu, 24 Jul 2025 16:28:17 +0000
+Message-ID: <428106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#issuecomment-3114096250
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428106
+X-GitHub-Login: tobias-kuendig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it’s good to ensure all of (minimum versions, default versions, latest versions) work. That would be too much, though, so we have to pick and choose.
+### Nixpkgs version
 
-If we just compare minimum vs latest, then:
-- If we check only latest in Nixpkgs, we risk using features that older versions don't understand.
-- If we check only minimum in Nixpkgs, we can still rely on both Nix and Lix having a strong incentive to be able to evaluate older code.
+- Stable (25.05)
 
-I'd say the chance for breakage is smaller in the second case, although https://github.com/NixOS/nixpkgs/pull/428076#issuecomment-3113984770 explicitly mentions removal of "integer overflow". So we'd need to make sure to at least test with a version that throw for this as well.
+### Describe the bug
 
-> I don’t have a strong opinion on what we should pick if we can only have one except that it seems best to be conservative about unnecessary changes in this PR since it’s already likely to be a matter of some controversy.
+Running `gradia` immediately crashes.
+```python
+Traceback (most recent call last):
+  File "/nix/store/1i0q3ck4nhgyxzcaay88dxz08i83fmfz-gradia-1.7.1/bin/.gradia-wrapped", line 56, in <module>
+    from gradia import main
+  File "/nix/store/1i0q3ck4nhgyxzcaay88dxz08i83fmfz-gradia-1.7.1/share/gradia/gradia/main.py", line 29, in <module>
+    from gradia.ui.window import GradiaMainWindow
+  File "/nix/store/1i0q3ck4nhgyxzcaay88dxz08i83fmfz-gradia-1.7.1/share/gradia/gradia/ui/window.py", line 34, in <module>
+    from gradia.ui.image_loaders import ImportManager
+  File "/nix/store/1i0q3ck4nhgyxzcaay88dxz08i83fmfz-gradia-1.7.1/share/gradia/gradia/ui/image_loaders.py", line 24, in <module>
+    from gradia.ui.image_creation.source_image_generator import SourceImageGeneratorWindow
+  File "/nix/store/1i0q3ck4nhgyxzcaay88dxz08i83fmfz-gradia-1.7.1/share/gradia/gradia/ui/image_creation/source_image_generator.py", line 19, in <module>
+    gi.require_version("GtkSource", "5")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/nix/store/xsn98vs0pb475ryid7hj7iwzqd4vf03m-python3.13-pygobject-3.50.0/lib/python3.13/site-packages/gi/__init__.py", line 122, in require_version
+    raise ValueError('Namespace %s not available' % namespace)
+ValueError: Namespace GtkSource not available
+```
+### Steps to reproduce
 
-Absolutely, I don't intend to make any changes that way in this PR. But it's important to understand which direction to take wrt to `nixVersions.minimum`.
+Run `gradia` in a terminal
 
-My current gut feel is going towards: We should define both a minimum Nix and a minimum Lix version and test against both of these. But only these, not stable or latest - that would use too many resources.
+### Expected behaviour
 
-Also, since Lix is removing support for a few things, I would run Lix in PRs, to catch somebody using the removed features early. Then run Nix on pushes and then compare the results. This should give us really good coverage already.
+Application launches
 
-Since new versions are only introduced when updating the pinned nixpkgs, we could also add a matrix of eval jobs *only when `ci/pinned.json` changes* - and then test eval for all nix/lix versions at once, comparing hashes between them for consistency.
+### Additional context
+Introduced in #426869
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.12, NixOS, 25.05 (Warbler), 25.05.20250721.92c2e04`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/fsfmxh9ls5a0p78ixchmi32axb8gsll6-source`
+
+### Notify maintainers
+
+@Cameo007 @Henry-Hiles
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/428106
