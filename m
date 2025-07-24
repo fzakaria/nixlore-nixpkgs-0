@@ -1,31 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "hensoko" <hensoko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/peertube-runner: init module
-Date: Thu, 24 Jul 2025 12:45:56 +0000
-Message-ID: <427007.rc2228420703@nixpkgs.nixlore.dev>
-In-Reply-To: <427007.patch.f200c10c8a1d@nixpkgs.nixlore.dev>
-References: <427007@nixpkgs.nixlore.dev> <427007.patch.f200c10c8a1d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solidtime-desktop: init at 0.0.42
+Date: Thu, 24 Jul 2025 14:00:31 +0000
+Message-ID: <426985.c3113593726@nixpkgs.nixlore.dev>
+In-Reply-To: <426985@nixpkgs.nixlore.dev>
+References: <426985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427007#discussion_r2228420703
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426985#issuecomment-3113593726
+X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/peertube-runner.nix b/nixos/modules/services/web-apps/peertube-runner.nix
-> @@ -0,0 +1,246 @@
-> [...]
-> +      };
-> +    };
-> +    users.groups = lib.mkIf (cfg.group == "prunner") {
-> +      ${cfg.group} = { };
-> +    };
-> +  };
-> +
-> +  meta.maintainers = [ lib.teams.ngi ];
+## `nixpkgs-review` result
 
-Same as before: must be list of maintainer attrsets, `meta.teams` is not supported here:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-  meta.maintainers = lib.teams.ngi.members;
-```
+Command: `nixpkgs-review pr 426985`
+Commit: `2ea5361f5efbffc0e17eed650daabc96770733b5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- solidtime-desktop
