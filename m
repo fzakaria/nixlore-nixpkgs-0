@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloneit: 0-unstable-2024-06-28 -> 1.0.0-unstable-2025-07-22
-Date: Thu, 24 Jul 2025 16:35:55 +0000
-Message-ID: <428080.c3114125623@nixpkgs.nixlore.dev>
-In-Reply-To: <428080@nixpkgs.nixlore.dev>
-References: <428080@nixpkgs.nixlore.dev>
+Subject: Re: gradia: 1.7.1 fails to launch: Namespace GtkSource not available
+Date: Thu, 24 Jul 2025 16:36:26 +0000
+Message-ID: <428106.c3114127132@nixpkgs.nixlore.dev>
+In-Reply-To: <428106@nixpkgs.nixlore.dev>
+References: <428106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428080#issuecomment-3114125623
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428106#issuecomment-3114127132
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NotAShelf shouldn't this package's version be changed from `1.0.0-unstable-2025-07-22` to just `1.0.0`?
+Can reproduce (@Cameo007 please don't merge updates without testing...)
