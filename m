@@ -1,27 +1,52 @@
-From: "Tom94" <Tom94@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tev: 1.29 -> 2.3.1
-Date: Thu, 24 Jul 2025 12:19:36 +0000
-Message-ID: <427809.rc2228358847@nixpkgs.nixlore.dev>
-In-Reply-To: <427809.rc2228247584@nixpkgs.nixlore.dev>
-References: <427809@nixpkgs.nixlore.dev> <427809.rc2228247584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima-additional-guestagents: 1.2.0 -> 1.2.1
+Date: Thu, 24 Jul 2025 12:20:58 +0000
+Message-ID: <428025.r3051443533@nixpkgs.nixlore.dev>
+In-Reply-To: <428025@nixpkgs.nixlore.dev>
+References: <428025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427809#discussion_r2228358847
-X-GitHub-Login: Tom94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428025#pullrequestreview-3051443533
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tev/package.nix b/pkgs/by-name/te/tev/package.nix
-> @@ -1,82 +1,100 @@
-> [...]
-> -      libXext
-> -    ]);
-> +    ++ lib.optionals stdenv.isLinux [
-> +      libX11
-> +      xorg.libXrandr
-> +      xorg.libXinerama
-> +      xorg.libXcursor
-> +      xorg.libXi
+## `nixpkgs-review` result
 
-Thank you, I did not realize. Had copied the libX11 dependency from the previous package.nix. Fixed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428025`
+Commit: `6ab26e82ee49c573db867d1da360b3dca905d8c3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- colima
+- lima-additional-guestagents
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- colima
+- lima-additional-guestagents
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- colima
+- lima-additional-guestagents
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- colima
+- lima-additional-guestagents
