@@ -1,15 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gradia: 1.7.1 fails to launch: Namespace GtkSource not available
-Date: Thu, 24 Jul 2025 16:36:26 +0000
-Message-ID: <428106.c3114127132@nixpkgs.nixlore.dev>
-In-Reply-To: <428106@nixpkgs.nixlore.dev>
-References: <428106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloneit: 0-unstable-2024-06-28 -> 1.0.0-unstable-2025-07-22
+Date: Thu, 24 Jul 2025 16:37:27 +0000
+Message-ID: <428080.c3114129595@nixpkgs.nixlore.dev>
+In-Reply-To: <428080@nixpkgs.nixlore.dev>
+References: <428080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428106#issuecomment-3114127132
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428080#issuecomment-3114129595
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can reproduce (@Cameo007 please don't merge updates without testing...)
+We're still getting an unstable commit, so it's fine in the context. As upstream has not tagged very often, I'm in favor of continuing to use unstable commits instead of switching to 1.0.0.
