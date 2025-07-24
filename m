@@ -1,76 +1,19 @@
 From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libastyle: 3.6.9 -> 3.6.10
-Date: Thu, 24 Jul 2025 14:58:49 +0000
-Message-ID: <427613.c3113806179@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jul 2025 14:59:02 +0000
+Message-ID: <427613.r3052047158@nixpkgs.nixlore.dev>
 In-Reply-To: <427613@nixpkgs.nixlore.dev>
 References: <427613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427613#issuecomment-3113806179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427613#pullrequestreview-3052047158
 X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 427613`
-Commit: `d99ca2b37f1b9eb519a8b1e72e367bcf16522df6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- astyle
-- kdePackages.kdev-php
-- kdePackages.kdev-php.debug
-- kdePackages.kdev-php.dev
-- kdePackages.kdev-php.devtools
-- kdePackages.kdev-python
-- kdePackages.kdev-python.debug
-- kdePackages.kdev-python.dev
-- kdePackages.kdev-python.devtools
-- kdePackages.kdevelop
-- kdePackages.kdevelop.debug
-- kdePackages.kdevelop.dev
-- kdePackages.kdevelop.devtools
-- libastyle
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- astyle
-- kdePackages.kdev-php
-- kdePackages.kdev-php.debug
-- kdePackages.kdev-php.dev
-- kdePackages.kdev-php.devtools
-- kdePackages.kdev-python
-- kdePackages.kdev-python.debug
-- kdePackages.kdev-python.dev
-- kdePackages.kdev-python.devtools
-- kdePackages.kdevelop
-- kdePackages.kdevelop.debug
-- kdePackages.kdevelop.dev
-- kdePackages.kdevelop.devtools
-- libastyle
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- astyle
-- libastyle
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- astyle
-- libastyle
+Reviewed-by: karstx <karstx@users.noreply.github.com>
