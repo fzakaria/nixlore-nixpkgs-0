@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tokyonight-gtk-theme: 0-unstable-2025-04-24 -> 0-unstable-2025-07-21
-Date: Thu, 24 Jul 2025 18:58:08 +0000
-Message-ID: <427711.merged.1753383488@nixpkgs.nixlore.dev>
-In-Reply-To: <427711@nixpkgs.nixlore.dev>
-References: <427711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miracle-wm: 0.5.2-unstable-2025-07-06 -> 0.6.2
+Date: Thu, 24 Jul 2025 19:42:13 +0000
+Message-ID: <427580.merged.1753386133@nixpkgs.nixlore.dev>
+In-Reply-To: <427580@nixpkgs.nixlore.dev>
+References: <427580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427711
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427580
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e189576b5cf6f6b77a8718c6dccfaa4ad838ce57.
+Merged into master as ec9bf3ef08634282dda45235c6c1ba4ff714dc3e.
