@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloak-pt: 2.11.0 -> 2.12.0
-Date: Thu, 24 Jul 2025 19:13:56 +0000
-Message-ID: <427854.merged.1753384436@nixpkgs.nixlore.dev>
-In-Reply-To: <427854@nixpkgs.nixlore.dev>
-References: <427854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddns-go: 6.11.3 -> 6.12.0
+Date: Thu, 24 Jul 2025 19:14:21 +0000
+Message-ID: <427852.r3052946271@nixpkgs.nixlore.dev>
+In-Reply-To: <427852@nixpkgs.nixlore.dev>
+References: <427852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427852#pullrequestreview-3052946271
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b692d052f7df6666b2bc74fec93486288c27970.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
