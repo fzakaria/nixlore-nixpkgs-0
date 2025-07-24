@@ -1,44 +1,27 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Curious-r" <Curious-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.105.1 -> 0.106.1
-Date: Thu, 24 Jul 2025 14:27:27 +0000
-Message-ID: <427953.c3113690808@nixpkgs.nixlore.dev>
-In-Reply-To: <427953@nixpkgs.nixlore.dev>
-References: <427953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad-lsp: 1.2.5 -> 2.0.1
+Date: Thu, 24 Jul 2025 14:48:16 +0000
+Message-ID: <428026.rc2228748015@nixpkgs.nixlore.dev>
+In-Reply-To: <428026.rc2228627102@nixpkgs.nixlore.dev>
+References: <428026@nixpkgs.nixlore.dev> <428026.rc2228627102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427953#issuecomment-3113690808
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428026#discussion_r2228748015
+X-GitHub-Login: Curious-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/openscad-lsp/package.nix b/pkgs/by-name/op/openscad-lsp/package.nix
+> @@ -2,30 +2,39 @@
+> [...]
+> -  doCheck = false;
+> +  passthru.updateScript = nix-update-script { };
+>  
+>    meta = with lib; {
+>      description = "LSP (Language Server Protocol) server for OpenSCAD";
+>      mainProgram = "openscad-lsp";
+>      homepage = "https://github.com/Leathong/openscad-LSP";
+> +    changelog = "https://github.com/Leathong/openscad-LSP/releases/tag/v${finalAttrs.version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427953`
-Commit: `cc47ba4902aa1c5871c1a3784b642b321cc06122`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- nushell
-- nushellPlugins.formats
-- nushellPlugins.gstat
-- nushellPlugins.polars
-- nushellPlugins.query
-- tests.writers.simple.nu
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- nushell
-- nushellPlugins.formats
-- nushellPlugins.gstat
-- nushellPlugins.polars
-- nushellPlugins.query
-- tests.writers.simple.nu
+ok, thanks
