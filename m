@@ -1,55 +1,34 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.firefly-iii: Added meta.platforms so that tests are skipped appropriately
-Date: Thu, 24 Jul 2025 15:25:46 +0000
-Message-ID: <428090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.firefly-iii: Added meta.platforms so that tests are skipped appropriately
+Date: Thu, 24 Jul 2025 15:25:47 +0000
+Message-ID: <428090.patch.91a1beec9118@nixpkgs.nixlore.dev>
+In-Reply-To: <428090@nixpkgs.nixlore.dev>
+References: <428090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428090/commits/91a1beec911855511f3ed8e999faf3d82a16450d
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test fails on darwin, so we explicitly exclude it from the check.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/tests/firefly-iii.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428090
-base-commit: d181a43950edc8cb4e24f08abb6fda7e6a5f17c7
+diff --git a/nixos/tests/firefly-iii.nix b/nixos/tests/firefly-iii.nix
+index 6c1ff99d9c91..41baf49f7735 100644
+--- a/nixos/tests/firefly-iii.nix
++++ b/nixos/tests/firefly-iii.nix
+@@ -6,7 +6,10 @@ let
+ in
+ {
+   name = "firefly-iii";
+-  meta.maintainers = [ lib.maintainers.savyajha ];
++  meta = {
++    maintainers = [ lib.maintainers.savyajha ];
++    platforms = lib.platforms.linux;
++  };
+ 
+   nodes.fireflySqlite =
+     { config, ... }:
