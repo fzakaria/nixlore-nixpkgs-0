@@ -1,82 +1,41 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/build: build nixpkgs tarball
-Date: Thu, 24 Jul 2025 10:34:32 +0000
-Message-ID: <428014.patch.d3a548537507@nixpkgs.nixlore.dev>
-In-Reply-To: <428014@nixpkgs.nixlore.dev>
-References: <428014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] top-level/release-attrpaths-superset: remove __attrsFailEvaluation
+Date: Thu, 24 Jul 2025 10:36:27 +0000
+Message-ID: <428015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428014/commits/d3a548537507aa36629f28545789ff9e5f898f9d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428015
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a build job for the tarball, which might help uncover eval
-issues on attributes not normally touched by Eval, aka those added in
-`pkgs/top-level/packages-config.nix`.
+This doesn't seem to be necessary anymore. I confirmed by:
+- Adding a lib.warn into the __attrsFailsEvaluation branch - never got any.
+- Removing it everywhere and running full Eval on it - no errors, no rebuilds.
 
-(cherry picked from commit bfb20b9feada22bfc00ade6d079d95ca71732cf7)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .github/workflows/build.yml |  8 ++++++--
- ci/default.nix              | 16 +++++++++++++++-
- 2 files changed, 21 insertions(+), 3 deletions(-)
 
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index 2ca140aee4c8..7c4d9ac48a9b 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -27,8 +27,8 @@ jobs:
-         include:
-           - runner: ubuntu-24.04
-             system: x86_64-linux
--            builds: [shell, manual-nixos, lib-tests]
--            desc: shell, docs, lib
-+            builds: [shell, manual-nixos, lib-tests, tarball]
-+            desc: shell, docs, lib, tarball
-           - runner: ubuntu-24.04-arm
-             system: aarch64-linux
-             builds: [shell, manual-nixos, manual-nixpkgs, manual-nixpkgs-tests]
-@@ -85,6 +85,10 @@ jobs:
-         if: contains(matrix.builds, 'lib-tests') && !cancelled()
-         run: nix-build untrusted/ci -A lib-tests
- 
-+      - name: Build tarball
-+        if: contains(matrix.builds, 'tarball') && !cancelled()
-+        run: nix-build untrusted/ci -A tarball
-+
-       - name: Upload NixOS manual
-         if: |
-           contains(matrix.builds, 'manual-nixos') && !cancelled() &&
-diff --git a/ci/default.nix b/ci/default.nix
-index 68fce29901a0..a33b023a6beb 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -89,7 +89,7 @@ let
-     };
- 
- in
--{
-+rec {
-   inherit pkgs fmt;
-   requestReviews = pkgs.callPackage ./request-reviews { };
-   codeownersValidator = pkgs.callPackage ./codeowners-validator { };
-@@ -113,4 +113,18 @@ in
-     minimum = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.minimum; };
-   };
-   shell = import ../shell.nix { inherit nixpkgs system; };
-+  tarball = import ../pkgs/top-level/make-tarball.nix {
-+    # Mirrored from top-level release.nix:
-+    nixpkgs = {
-+      outPath = pkgs.lib.cleanSource ../.;
-+      revCount = 1234;
-+      shortRev = "abcdef";
-+      revision = "0000000000000000000000000000000000000000";
-+    };
-+    officialRelease = false;
-+    inherit pkgs lib-tests;
-+    # 2.28 / 2.29 take 9x longer than 2.30 or Lix.
-+    # TODO: Switch back to nixVersions.latest
-+    nix = pkgs.lix;
-+  };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428015
+base-commit: ee63cb8c1468fa7f4807671e2d3d354eb5911350
