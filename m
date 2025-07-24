@@ -1,25 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
-Date: Thu, 24 Jul 2025 15:10:31 +0000
-Message-ID: <428076.c3113849150@nixpkgs.nixlore.dev>
-In-Reply-To: <428076@nixpkgs.nixlore.dev>
-References: <428076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] chhoto-url: 6.2.10 -> 6.2.11
+Date: Thu, 24 Jul 2025 15:20:08 +0000
+Message-ID: <428089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#issuecomment-3113849150
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428089
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It’s unfortunate that 2.18 is no longer in Nixpkgs so we can’t use it directly for eval checks, but since we check parsing against Lix already it seems sensible to me to use it for baseline eval checks too, and in any case having a CI baseline that gets security patches seems like a good idea.
+Bot-based backport to `release-25.05`, triggered by a label in #428019.
 
-To be clear: We only do eval with Nix 2.29 right now. We do parse checks with Nix 2.3, 2.29 and Lix.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Do I understand correctly, that you're suggesting to just remove Nix 2.3 from that, and only do parse checks with 2.29 and Lix?
-
-Aka: Do we consider Lix to still reflect "2.18", even if it advances?
-
-> The PR title is inaccurate.
-
-This was written while I still assumed Lix to be something like 2.91.x, in which case it would have been accurate. I'm still not sure how to deal with the above.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428089
+base-commit: 09b4acd3955800dc734e55324324ae52dbd1ba96
