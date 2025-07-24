@@ -1,30 +1,55 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "p-alik" <p-alik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .git-blame-ignore-revs: add nixfmt 1.0.0 commits
-Date: Thu, 24 Jul 2025 17:36:55 +0000
-Message-ID: <428114.patch.969b20034661@nixpkgs.nixlore.dev>
-In-Reply-To: <428114@nixpkgs.nixlore.dev>
-References: <428114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ionosctl: init at v6.9.0
+Date: Thu, 24 Jul 2025 17:37:12 +0000
+Message-ID: <428115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428114/commits/969b2003466122d52d5c9b608ad89bbb0865584b
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428115
+X-GitHub-Login: p-alik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .git-blame-ignore-revs | 4 ++++
- 1 file changed, 4 insertions(+)
+[`ionosctl`](https://github.com/ionos-cloud/ionosctl)  - A CLI tool for management of [IONOS](https://www.ionos.com/) Cloud resources.
 
-diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
-index bf70344d74f1..d7c6649e1125 100644
---- a/.git-blame-ignore-revs
-+++ b/.git-blame-ignore-revs
-@@ -281,3 +281,7 @@ b4532efe93882ae2e3fc579929a42a5a56544146
- 
- # emacs: keep elpa/nongnu/melpa package overrides sorted
- 9f2faf683ed48704aa17f693208a13aa64e22181
-+
-+# nixfmt 1.0.0
-+62fe01651911043bd3db0add920af3d2935d9869 # !autorebase nix-shell --run treefmt
-+5a0711127cd8b916c3d3128f473388c8c79df0da # !autorebase nix-shell --run treefmt
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428115
+base-commit: 717a6a0725424c99257c1b5615e0943081c94c06
