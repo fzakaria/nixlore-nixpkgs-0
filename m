@@ -1,73 +1,59 @@
-From: "CheezuzCrust" <CheezuzCrust@users.noreply.github.com>
+From: "pfmephisto" <pfmephisto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_plasma-bigscreen_5.27.11_=E2=86=92_6.x.x?=
-Date: Thu, 24 Jul 2025 14:33:41 +0000
-Message-ID: <428077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cupy: 13.3.0 -> 13.5.1
+Date: Thu, 24 Jul 2025 14:34:36 +0000
+Message-ID: <428078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428077
-X-GitHub-Login: CheezuzCrust
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428078
+X-GitHub-Login: pfmephisto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.11)
+Bumped the version number of `cupy` to 13.5.1
+Changed `cython_0` to `cython_3_1`
 
-### Package name
+This is in the attempt to fix https://github.com/NixOS/nixpkgs/issues/428055 (build failure on python 3.13)
+I have tested it as an override in my flake on a x86_64-linux system but not directly this merge request as I am not sure how.
 
-libsForQt5.plasma-bigscreen
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Upstream version
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-6.x.x
-
-### Nixpkgs version
-
-5.27.11
-
-### Changelog
-
-updated for plasma 6, better UI
-
-### Additional context
-
-Recently, plasma-bigscreen has seen a slight revival. It would be great to offer the latest plasma bigscreen for nixos users and to make it as easy to use as the plasma 6 desktop:
-
-```nix
-#illustration of the possible simplicity / suggestion for the config options
-services = {
-  desktopManager.plasma6-bigscreen.enable = true;
-  displayManager.sddm.enable = true;
-  displayManager.sddm.wayland.enable = true;
-};
-```
-Alternatively, what DE do you guys use for your nixos-powered tv-boxes?
-
-
-### Notify maintainers
-
-
-@ttuegel 
-@nyanloutre 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/428077
+GitHub: https://github.com/NixOS/nixpkgs/pull/428078
+base-commit: 83e677f31c84212343f4cc553bab85c2efcad60a
