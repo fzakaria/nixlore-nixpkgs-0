@@ -1,57 +1,124 @@
-From: "wispl" <wispl@users.noreply.github.com>
+From: "wispl" <wispl.8qbkk@slmail.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fwupd: add enable option for fwupd refresh timer
-Date: Thu, 24 Jul 2025 05:28:00 +0000
-Message-ID: <427967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fwupd: add option for refreshTimer
+Date: Thu, 24 Jul 2025 05:28:01 +0000
+Message-ID: <427967.patch.c82d5ca18b0f@nixpkgs.nixlore.dev>
+In-Reply-To: <427967@nixpkgs.nixlore.dev>
+References: <427967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427967/commits/c82d5ca18b0f25f77b3173cacd8ab78818023f22
 X-GitHub-Login: wispl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a refreshTimer option to disable fwupd-refresh.service and timer. The auto-refresh is useful on a server but not so much on a desktop, where the user is more to call fwupdmgr refresh and update themselves.
+fixup: missing semicolon
 
-The refreshTimer is enabled by default for compatibility and as a good default. Feel free to close this if it is out of scope. Thank you!
+fixup: move polkit line up
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+fixup: wrap in mkMerge
 ---
+ nixos/modules/services/hardware/fwupd.nix | 73 +++++++++++++----------
+ 1 file changed, 43 insertions(+), 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/427967
-base-commit: 7f42228e48cb6e8344665c04ae2cbad4c86b227a
+diff --git a/nixos/modules/services/hardware/fwupd.nix b/nixos/modules/services/hardware/fwupd.nix
+index 1c059bf39e64..3634cdce1044 100644
+--- a/nixos/modules/services/hardware/fwupd.nix
++++ b/nixos/modules/services/hardware/fwupd.nix
+@@ -155,6 +155,15 @@ in
+           UEFI capsule configurations for the fwupd daemon.
+         '';
+       };
++
++      refreshTimer.enable = lib.mkOption {
++        type = lib.types.bool;
++        default = true;
++        description = ''
++          Enable fwupd-refresh.timer to automatically refresh fwupd metadata.
++          This is on by default, if you disable this, you must manually call "fwupdmgr refresh".
++        '';
++      };
+     };
+   };
+ 
+@@ -181,46 +190,50 @@ in
+   ];
+ 
+   ###### implementation
+-  config = lib.mkIf cfg.enable {
+-    # Disable test related plug-ins implicitly so that users do not have to care about them.
+-    services.fwupd.daemonSettings = {
+-      EspLocation = config.boot.loader.efi.efiSysMountPoint;
+-    };
++  config = lib.mkMerge [
++    (lib.mkIf (cfg.enable) {
++      # Disable test related plug-ins implicitly so that users do not have to care about them.
++      services.fwupd.daemonSettings = {
++        EspLocation = config.boot.loader.efi.efiSysMountPoint;
++      };
+ 
+-    environment.systemPackages = [ cfg.package ];
++      environment.systemPackages = [ cfg.package ];
+ 
+-    # customEtc overrides some files from the package
+-    environment.etc = originalEtc // customEtc // extraTrustedKeys // remotes;
++      # customEtc overrides some files from the package
++      environment.etc = originalEtc // customEtc // extraTrustedKeys // remotes;
+ 
+-    services.dbus.packages = [ cfg.package ];
++      services.dbus.packages = [ cfg.package ];
+ 
+-    services.udev.packages = [ cfg.package ];
++      services.udev.packages = [ cfg.package ];
+ 
+-    # required to update the firmware of disks
+-    services.udisks2.enable = true;
++      # required to update the firmware of disks
++      services.udisks2.enable = true;
+ 
+-    systemd = {
+-      packages = [ cfg.package ];
++      security.polkit.enable = true;
++    })
+ 
+-      # fwupd-refresh expects a user that we do not create, so just run with DynamicUser
+-      # instead and ensure we take ownership of /var/lib/fwupd
+-      services.fwupd-refresh.serviceConfig = {
+-        StateDirectory = "fwupd";
+-        # Better for debugging, upstream sets stderr to null for some reason..
+-        StandardError = "inherit";
+-      };
++    (lib.mkIf (cfg.enable && cfg.refreshTimer.enable) {
++      systemd = {
++        packages = [ cfg.package ];
+ 
+-      timers.fwupd-refresh.wantedBy = [ "timers.target" ];
+-    };
++        # fwupd-refresh expects a user that we do not create, so just run with DynamicUser
++        # instead and ensure we take ownership of /var/lib/fwupd
++        services.fwupd-refresh.serviceConfig = {
++          StateDirectory = "fwupd";
++          # Better for debugging, upstream sets stderr to null for some reason..
++          StandardError = "inherit";
++        };
+ 
+-    users.users.fwupd-refresh = {
+-      isSystemUser = true;
+-      group = "fwupd-refresh";
+-    };
+-    users.groups.fwupd-refresh = { };
++        timers.fwupd-refresh.wantedBy = [ "timers.target" ];
++      };
+ 
+-    security.polkit.enable = true;
+-  };
++      users.users.fwupd-refresh = {
++        isSystemUser = true;
++        group = "fwupd-refresh";
++      };
++      users.groups.fwupd-refresh = { };
++    })
++  ];
+ 
+   meta = {
+     maintainers = pkgs.fwupd.meta.maintainers;
