@@ -1,17 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] newsflash: 4.0.3 -> 4.1.2
-Date: Thu, 24 Jul 2025 13:39:42 +0000
-Message-ID: <427625.c3113522170@nixpkgs.nixlore.dev>
-In-Reply-To: <427625@nixpkgs.nixlore.dev>
-References: <427625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.logs-syslog: init at 0.5.0
+Date: Thu, 24 Jul 2025 13:44:50 +0000
+Message-ID: <427704.rc2228570122@nixpkgs.nixlore.dev>
+In-Reply-To: <427704.rc2226465407@nixpkgs.nixlore.dev>
+References: <427704@nixpkgs.nixlore.dev> <427704.rc2226465407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427625#issuecomment-3113522170
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427704#discussion_r2228570122
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I see the format action failed. How did you format the package file? When I run `nix-shell --run treefmt`, the file is formatted back to what it was. Should we drop the fomatting commit?
+> diff --git a/pkgs/development/ocaml-modules/logs-syslog/default.nix b/pkgs/development/ocaml-modules/logs-syslog/default.nix
+> @@ -0,0 +1,31 @@
+> +{
+> +  lib,
+> +  fetchurl,
+> +  buildDunePackage,
+> +  logs,
+> +  syslog-message,
+> +  ptime,
+> +  version ? "0.5.0",
 
-nixfmt is updated with some breaking changes, but the CI version wasn't updated.
+This is more convenient to override.
