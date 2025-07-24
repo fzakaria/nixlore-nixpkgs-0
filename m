@@ -1,57 +1,34 @@
-From: "M0ustach3" <M0ustach3@users.noreply.github.com>
+From: "M0ustach3" <37956764+M0ustach3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eduvpn-daemon: init at 3.3.1
-Date: Thu, 24 Jul 2025 16:04:42 +0000
-Message-ID: <428103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add m0ustach3
+Date: Thu, 24 Jul 2025 16:04:43 +0000
+Message-ID: <428103.patch.83d2ea42a7df@nixpkgs.nixlore.dev>
+In-Reply-To: <428103@nixpkgs.nixlore.dev>
+References: <428103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428103/commits/83d2ea42a7df81402a608dfd7c9a2de2a12aad92
 X-GitHub-Login: M0ustach3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #379153
-
-Not sure if this is still relevant, as the issue is from a few months ago, but hey there you go
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428103
-base-commit: d1ad94c091100f0245a57fe6a401334998279050
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a7d8467e28ce..545c26ecbe5c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15097,6 +15097,11 @@
+     github = "M0NsTeRRR";
+     githubId = 37785089;
+   };
++  m0ustach3 = {
++    name = "M0ustach3";
++    github = "M0ustach3";
++    githubId = 37956764;
++  };
+   m1cr0man = {
+     email = "lucas+nix@m1cr0man.com";
+     github = "m1cr0man";
