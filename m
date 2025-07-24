@@ -1,29 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solidtime-desktop: init at 0.0.42
-Date: Thu, 24 Jul 2025 09:02:33 +0000
-Message-ID: <426985.rc2227910363@nixpkgs.nixlore.dev>
-In-Reply-To: <426985.patch.036b6bcfb0e6@nixpkgs.nixlore.dev>
-References: <426985@nixpkgs.nixlore.dev> <426985.patch.036b6bcfb0e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/peertube-runner: init module
+Date: Thu, 24 Jul 2025 11:13:09 +0000
+Message-ID: <427007.rc2228214955@nixpkgs.nixlore.dev>
+In-Reply-To: <427007.patch.f200c10c8a1d@nixpkgs.nixlore.dev>
+References: <427007@nixpkgs.nixlore.dev> <427007.patch.f200c10c8a1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426985#discussion_r2227910363
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427007#discussion_r2228214955
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/solidtime-desktop/package.nix b/pkgs/by-name/so/solidtime-desktop/package.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/nixos/modules/services/web-apps/peertube-runner.nix b/nixos/modules/services/web-apps/peertube-runner.nix
+> @@ -0,0 +1,246 @@
 > [...]
-> +    homepage = "https://github.com/solidtime-io/solidtime-desktop";
-> +    changelog = "https://github.com/solidtime-io/solidtime-desktop/releases/tag/${src.tag}";
-> +    license = lib.licenses.agpl3Only;
-> +    mainProgram = "solidtime-desktop";
-> +    maintainers = with lib.maintainers; [ hensoko ];
-> +    platforms = lib.platforms.linux;
-> +  };
-> +}
+> +              default = null;
+> +              description = "Runner description declared to the PeerTube instance.";
+> +            };
+> +          };
+> +        });
+> +      default = { };
+> +      description = "PeerTube instances to register this runner with.";
+> +    };
 
-```suggestion
-})
-```
+Maybe add an `example`? I haven't checked how this is rendered in the manual yet, but getting an idea for how this setting should be populated shouldn't hurt I think.
