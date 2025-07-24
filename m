@@ -1,19 +1,24 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] workflows/eval: compare eval consistency and performance between Lix / Nix versions
-Date: Thu, 24 Jul 2025 17:49:27 +0000
-Message-ID: <427724.c3114333257@nixpkgs.nixlore.dev>
-In-Reply-To: <427724@nixpkgs.nixlore.dev>
-References: <427724@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jul 2025 17:49:56 +0000
+Message-ID: <427724.rc2229173593@nixpkgs.nixlore.dev>
+In-Reply-To: <427724.patch.b523f257ac01@nixpkgs.nixlore.dev>
+References: <427724@nixpkgs.nixlore.dev> <427724.patch.b523f257ac01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427724#issuecomment-3114333257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427724#discussion_r2229173593
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm pretty sure this is just measuring noise of nix_2_29 and the `--argstr nix` is ignored? Am I missing something?
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -56,7 +86,8 @@ jobs:
+>          run: |
+>            nix-build untrusted/ci -A eval.singleSystem \
+>              --argstr evalSystem "$MATRIX_SYSTEM" \
+> -            --arg chunkSize 10000 \
+> +            --arg chunkSize ${{ matrix.chunkSize }} \
+> +            --argstr nix ${{ matrix.nix }} \
 
-That would be a very good explanation. I *did* confirm that the attributes I had set up were working locally, it was downloading different lix versions from cache. Maybe I made a mistake when hooking things up in the workflow file.
-
-In this case, we'd now have a good idea of how noisy this is :D
+Right. I renamed that thing to `nixPath`....
