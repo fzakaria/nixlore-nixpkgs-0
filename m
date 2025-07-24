@@ -1,104 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lunasvg, plutosvg, plutovg: Add module testers and cmake config options
-Date: Thu, 24 Jul 2025 16:16:26 +0000
-Message-ID: <428096.c3114068881@nixpkgs.nixlore.dev>
-In-Reply-To: <428096@nixpkgs.nixlore.dev>
-References: <428096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multipass: 1.15.1 -> 1.16.0
+Date: Thu, 24 Jul 2025 16:16:29 +0000
+Message-ID: <428100.c3114069069@nixpkgs.nixlore.dev>
+In-Reply-To: <428100@nixpkgs.nixlore.dev>
+References: <428100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428096#issuecomment-3114068881
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428100#issuecomment-3114069069
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 428096`
-
-Logs: https://github.com/RossSmyth/nixpkgs-review-gha/actions/runs/16501869167
+Command: `nixpkgs-review pr 428100`
+Commit: `b9c53291e9cf10c76dfbfbc3f2d0f27ea0f26e32`
 
 ---
 ### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- python312Packages.pysdl3
-- python312Packages.pysdl3.dist
-- python313Packages.pysdl3
-- python313Packages.pysdl3.dist
-- tauon
-- tauon.dist
-
-  :white_check_mark: 8 packages built:
-
-- feather-tk
-- hyperhdr
-- lunasvg
-- pcsx2
-- plutosvg
-- plutosvg.dev
-- plutovg
-- sdl3-ttf
-
----
-### `aarch64-linux`
-
-  :x: 6 packages failed to build:
-
-- python312Packages.pysdl3
-- python312Packages.pysdl3.dist
-- python313Packages.pysdl3
-- python313Packages.pysdl3.dist
-- tauon
-- tauon.dist
-
-  :white_check_mark: 7 packages built:
-
-- feather-tk
-- hyperhdr
-- lunasvg
-- plutosvg
-- plutosvg.dev
-- plutovg
-- sdl3-ttf
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.pysdl3
-- python312Packages.pysdl3.dist
-- python313Packages.pysdl3
-- python313Packages.pysdl3.dist
-
-  :white_check_mark: 6 packages built:
-
-- feather-tk
-- lunasvg
-- plutosvg
-- plutosvg.dev
-- plutovg
-- sdl3-ttf
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.pysdl3
-- python312Packages.pysdl3.dist
-- python313Packages.pysdl3
-- python313Packages.pysdl3.dist
-
-  :white_check_mark: 6 packages built:
-
-- feather-tk
-- lunasvg
-- plutosvg
-- plutosvg.dev
-- plutovg
-- sdl3-ttf
+- multipass
