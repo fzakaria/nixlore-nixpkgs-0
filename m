@@ -1,58 +1,43 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python313Packages.slack-sdk: 3.35.0 -> 3.36.0
-Date: Thu, 24 Jul 2025 02:08:52 +0000
-Message-ID: <427942.patch.c0eba01f62cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python313Packages.aioairzone-cloud: 0.6.12 -> 0.6.16
+Date: Thu, 24 Jul 2025 02:08:53 +0000
+Message-ID: <427942.patch.af809fa4c3c3@nixpkgs.nixlore.dev>
 In-Reply-To: <427942@nixpkgs.nixlore.dev>
 References: <427942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/c0eba01f62cb69cda1d818f028fd0af90ce815c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/af809fa4c3c31f65a8890e83f102525fb981773d
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/slackapi/python-slack-sdk/releases/tag/v3.36.0
----
- .../python-modules/slack-sdk/default.nix            | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+Diff: https://github.com/Noltari/aioairzone-cloud/compare/refs/tags/0.6.12...refs/tags/0.6.16
 
-diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
-index 6093778bd751..143314a61700 100644
---- a/pkgs/development/python-modules/slack-sdk/default.nix
-+++ b/pkgs/development/python-modules/slack-sdk/default.nix
-@@ -6,7 +6,6 @@
-   boto3,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   moto,
-   pytest-asyncio,
-   pytestCheckHook,
-@@ -19,24 +18,16 @@
+Changelog: https://github.com/Noltari/aioairzone-cloud/releases/tag/0.6.16
+---
+ pkgs/development/python-modules/aioairzone-cloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioairzone-cloud/default.nix b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+index 30446b44d993..03c369b1e88b 100644
+--- a/pkgs/development/python-modules/aioairzone-cloud/default.nix
++++ b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "slack-sdk";
--  version = "3.35.0";
-+  version = "3.36.0";
+   pname = "aioairzone-cloud";
+-  version = "0.6.12";
++  version = "0.6.16";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "slackapi";
-     repo = "python-slack-sdk";
-     tag = "v${version}";
--    hash = "sha256-yjYpALyHSTLQSuwd6xth7nqfi3m1C9tqnWrrVRmI220=";
-+    hash = "sha256-Y6w4osSpirBjxPdZRlODwEAWd4Z+sPHrr7alVl/6mPA=";
+   disabled = pythonOlder "3.11";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "Noltari";
+     repo = "aioairzone-cloud";
+     tag = version;
+-    hash = "sha256-maSYT1sd1GTe0Av0NvOUinI/GBYFzjUAemRLx7sDPUk=";
++    hash = "sha256-EPj6tql05ZUImMAeeUTyNms1NdwJgtdCJmJ+O8HXP3I=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "fix-aiohttp-test_init_with_loop.patch";
--      url = "https://github.com/slackapi/python-slack-sdk/pull/1697.patch";
--      hash = "sha256-rHaJBH/Yxm3Sz/jmzc4G1pVJJXz0PL2880bz5n7w3ck=";
--    })
--  ];
--
    build-system = [ setuptools ];
- 
-   optional-dependencies.optional = [
