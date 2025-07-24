@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hedgedoc: add configureNginx option
-Date: Thu, 24 Jul 2025 20:02:03 +0000
-Message-ID: <427898.rc2229463474@nixpkgs.nixlore.dev>
-In-Reply-To: <427898.rc2227555188@nixpkgs.nixlore.dev>
-References: <427898@nixpkgs.nixlore.dev> <427898.rc2227555188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.2.20 -> 0.2.23
+Date: Thu, 24 Jul 2025 20:11:03 +0000
+Message-ID: <427987.r3053130150@nixpkgs.nixlore.dev>
+In-Reply-To: <427987@nixpkgs.nixlore.dev>
+References: <427987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427898#discussion_r2229463474
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427987#pullrequestreview-3053130150
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-> @@ -47,6 +47,12 @@ in
->      package = lib.mkPackageOption pkgs "hedgedoc" { };
->      enable = lib.mkEnableOption "the HedgeDoc Markdown Editor";
->  
-> +    configureNginx = lib.mkOption {
+Approved.
 
-Ups... 😂
+Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
