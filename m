@@ -1,44 +1,61 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "pterror" <pterror@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alsa-lib: provide update script
-Date: Thu, 24 Jul 2025 14:10:53 +0000
-Message-ID: <428067.patch.beba2af48250@nixpkgs.nixlore.dev>
-In-Reply-To: <428067@nixpkgs.nixlore.dev>
-References: <428067@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_openvscode-server_1.101.2_=E2=86=92_1.102.2?=
+Date: Thu, 24 Jul 2025 14:12:54 +0000
+Message-ID: <428068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428067/commits/beba2af482507e132ca4cc14fb5c940e437887f5
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428068
+X-GitHub-Login: pterror
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alsa-lib/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/al/alsa-lib/package.nix b/pkgs/by-name/al/alsa-lib/package.nix
-index 992844fc83df..8f564b7e6b59 100644
---- a/pkgs/by-name/al/alsa-lib/package.nix
-+++ b/pkgs/by-name/al/alsa-lib/package.nix
-@@ -5,6 +5,7 @@
-   alsa-topology-conf,
-   alsa-ucm-conf,
-   testers,
-+  directoryListingUpdater,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -36,7 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
--  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  passthru = {
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    updateScript = directoryListingUpdater {
-+      url = "https://www.alsa-project.org/files/pub/lib/";
-+    };
-+  };
- 
-   meta = {
-     homepage = "http://www.alsa-project.org/";
+- Unstable (25.11)
+
+### Package name
+
+openvscode-server
+
+### Upstream version
+
+1.102.2
+
+### Nixpkgs version
+
+1.101.2
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Should hopefully fix an issue with the builtin TypeScript extension not working
+- https://github.com/microsoft/vscode/issues/251686
+
+### Notify maintainers
+
+@dguenther @ghuntley @emilytrau
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/428068
