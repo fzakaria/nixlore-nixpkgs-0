@@ -1,27 +1,27 @@
-From: "hensoko" <hensoko@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] solidtime-desktop: init at 0.0.42
-Date: Thu, 24 Jul 2025 14:00:31 +0000
-Message-ID: <426985.c3113593726@nixpkgs.nixlore.dev>
-In-Reply-To: <426985@nixpkgs.nixlore.dev>
-References: <426985@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jul 2025 14:02:50 +0000
+Message-ID: <426985.rc2228619798@nixpkgs.nixlore.dev>
+In-Reply-To: <426985.patch.036b6bcfb0e6@nixpkgs.nixlore.dev>
+References: <426985@nixpkgs.nixlore.dev> <426985.patch.036b6bcfb0e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426985#issuecomment-3113593726
-X-GitHub-Login: hensoko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426985#discussion_r2228619798
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/so/solidtime-desktop/package.nix b/pkgs/by-name/so/solidtime-desktop/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +      --add-flags $out/opt/solidtime-desktop
+> +  '';
+> +
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      name = "solidtime-desktop";
+> +      exec = "solidtime-desktop %U";
+> +      icon = "solidtime-desktop";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 426985`
-Commit: `2ea5361f5efbffc0e17eed650daabc96770733b5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- solidtime-desktop
+Where is the icon?
