@@ -1,88 +1,62 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pkgsx86_64Darwin: move behind allowVariants
-Date: Thu, 24 Jul 2025 19:36:40 +0000
-Message-ID: <428141.patch.57a69785d00b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ci/eval: don't evaluate variants
+Date: Thu, 24 Jul 2025 19:36:41 +0000
+Message-ID: <428141.patch.e66898141d3b@nixpkgs.nixlore.dev>
 In-Reply-To: <428141@nixpkgs.nixlore.dev>
 References: <428141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428141/commits/57a69785d00b7eb75c2182cbbed57b53627d0da2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428141/commits/e66898141d3b851473db5169d8621f5c0325c60a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is already not used in-tree, so should be a variant.
+This removes pkgsx86_64Darwin from the top-level attributes when
+generating attrpaths for evaluation on Linux. Needed for attrpaths
+generation to succeed without silently catching eval errors.
 
-(cherry picked from commit 612e76db5101fbaa52fe1478c870109869e13dbd)
+Variants are still available during actual Eval for references from
+other packages, just not during attrpath generation. To remove it from
+Eval as well, issues around pkgsLLVM will have to be fixed first.
+
+(cherry picked from commit fc45a5f2c9fe7881f44877b861ae6c3ee8a3fba3)
 ---
- pkgs/top-level/stage.nix    | 22 ----------------------
- pkgs/top-level/variants.nix | 22 ++++++++++++++++++++++
- 2 files changed, 22 insertions(+), 22 deletions(-)
+ pkgs/by-name/bm/bmake/package.nix   | 4 ++--
+ pkgs/top-level/release-outpaths.nix | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 5dfc2519b29c..623d76d8858e 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -276,28 +276,6 @@ let
-       else
-         throw "i686 Linux package set can only be used with the x86 family.";
+diff --git a/pkgs/by-name/bm/bmake/package.nix b/pkgs/by-name/bm/bmake/package.nix
+index 74c546e1e84f..75a0da3750b3 100644
+--- a/pkgs/by-name/bm/bmake/package.nix
++++ b/pkgs/by-name/bm/bmake/package.nix
+@@ -4,7 +4,7 @@
+   fetchurl,
+   getopt,
+   ksh,
+-  pkgsMusl,
++  pkgsMusl ? { },
+   stdenv,
+   tzdata,
+ }:
+@@ -107,7 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--    # x86_64-darwin packages for aarch64-darwin users to use with Rosetta for incompatible packages
--    pkgsx86_64Darwin =
--      if stdenv.hostPlatform.isDarwin then
--        nixpkgsFun {
--          overlays = [
--            (self': super': {
--              pkgsx86_64Darwin = super';
--            })
--          ]
--          ++ overlays;
--          localSystem = {
--            config = lib.systems.parse.tripleFromSystem (
--              stdenv.hostPlatform.parsed
--              // {
--                cpu = lib.systems.parse.cpuTypes.x86_64;
--              }
--            );
--          };
--        }
--      else
--        throw "x86_64 Darwin package set can only be used on Darwin systems.";
--
-     # If already linux: the same package set unaltered
-     # Otherwise, return a natively built linux package set for the current cpu architecture string.
-     # (ABI and other details will be set to the default for the cpu/os pair)
-diff --git a/pkgs/top-level/variants.nix b/pkgs/top-level/variants.nix
-index 0eacaee9fd66..6c191fbcebf0 100644
---- a/pkgs/top-level/variants.nix
-+++ b/pkgs/top-level/variants.nix
-@@ -90,6 +90,28 @@ self: super: {
-     else
-       throw "Musl libc only supports 64-bit Linux systems.";
+   passthru = {
+     tests = {
+-      bmakeMusl = pkgsMusl.bmake;
++      bmakeMusl = pkgsMusl.bmake or null;
+     };
+   };
  
-+  # x86_64-darwin packages for aarch64-darwin users to use with Rosetta for incompatible packages
-+  pkgsx86_64Darwin =
-+    if stdenv.hostPlatform.isDarwin then
-+      nixpkgsFun {
-+        overlays = [
-+          (self': super': {
-+            pkgsx86_64Darwin = super';
-+          })
-+        ]
-+        ++ overlays;
-+        localSystem = {
-+          config = lib.systems.parse.tripleFromSystem (
-+            stdenv.hostPlatform.parsed
-+            // {
-+              cpu = lib.systems.parse.cpuTypes.x86_64;
-+            }
-+          );
-+        };
-+      }
-+    else
-+      throw "x86_64 Darwin package set can only be used on Darwin systems.";
-+
-   # Full package set with rocm on cuda off
-   # Mostly useful for asserting pkgs.pkgsRocm.torchWithRocm == pkgs.torchWithRocm and similar
-   pkgsRocm = nixpkgsFun ({
+diff --git a/pkgs/top-level/release-outpaths.nix b/pkgs/top-level/release-outpaths.nix
+index 731c65da73e3..18840848c185 100644
+--- a/pkgs/top-level/release-outpaths.nix
++++ b/pkgs/top-level/release-outpaths.nix
+@@ -29,6 +29,7 @@ let
+             allowBroken = includeBroken;
+             allowUnfree = true;
+             allowInsecurePredicate = x: true;
++            allowVariants = !attrNamesOnly;
+             checkMeta = checkMeta;
+ 
+             handleEvalIssue =
