@@ -1,34 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli-extensions.storage-preview: 1.0.0b6 -> 1.0.0b7
-Date: Thu, 24 Jul 2025 07:12:12 +0000
-Message-ID: <427981.patch.27d2e5e3713f@nixpkgs.nixlore.dev>
-In-Reply-To: <427981@nixpkgs.nixlore.dev>
-References: <427981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timoni: move to by-name
+Date: Thu, 24 Jul 2025 07:18:10 +0000
+Message-ID: <427979.c3112330700@nixpkgs.nixlore.dev>
+In-Reply-To: <427979@nixpkgs.nixlore.dev>
+References: <427979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427981/commits/27d2e5e3713f125fdd03bb34d491e9cd37d2f975
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427979#issuecomment-3112330700
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index 56f3ff246ac7..da2ba038f1ec 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -130,9 +130,9 @@
- 
-   storage-preview = mkAzExtension rec {
-     pname = "storage-preview";
--    version = "1.0.0b6";
-+    version = "1.0.0b7";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/storage_preview-${version}-py2.py3-none-any.whl";
--    hash = "sha256-467PbUh6rCPndvAXeZ5tMgCH34HL36Kzd9DzYlM63EA=";
-+    hash = "sha256-wtf+4TBDzpWO55w5VXnoERAbksP2QaSc29FHL3MNOBo=";
-     description = "Provides a preview for upcoming storage features";
-     propagatedBuildInputs = with python3Packages; [ azure-core ];
-     meta.maintainers = with lib.maintainers; [ katexochen ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 427979`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16490267303
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- timoni
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- timoni
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- timoni
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- timoni
