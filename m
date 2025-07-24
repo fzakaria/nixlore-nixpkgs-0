@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "keegancsmith" <keegancsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parcellite: unpin autotools
-Date: Thu, 24 Jul 2025 07:50:48 +0000
-Message-ID: <427766.c3112436321@nixpkgs.nixlore.dev>
-In-Reply-To: <427766@nixpkgs.nixlore.dev>
-References: <427766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] src-cli: 6.5.0 -> 6.6.0
+Date: Thu, 24 Jul 2025 07:51:19 +0000
+Message-ID: <427959.r3050522867@nixpkgs.nixlore.dev>
+In-Reply-To: <427959@nixpkgs.nixlore.dev>
+References: <427959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427766#issuecomment-3112436321
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427959#pullrequestreview-3050522867
+X-GitHub-Login: keegancsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427766`
-Commit: `1d41674b581f857b77cd557c591b8068310e1065`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- parcellite
+Reviewed-by: keegancsmith <keegancsmith@users.noreply.github.com>
