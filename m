@@ -1,27 +1,27 @@
-From: "jetjinser" <jetjinser@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] goldfish: init at 17.11.20
-Date: Thu, 24 Jul 2025 07:49:18 +0000
-Message-ID: <427863.rc2227728865@nixpkgs.nixlore.dev>
-In-Reply-To: <427863.rc2227240184@nixpkgs.nixlore.dev>
-References: <427863@nixpkgs.nixlore.dev> <427863.rc2227240184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parcellite: unpin autotools
+Date: Thu, 24 Jul 2025 07:50:48 +0000
+Message-ID: <427766.c3112436321@nixpkgs.nixlore.dev>
+In-Reply-To: <427766@nixpkgs.nixlore.dev>
+References: <427766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427863#discussion_r2227728865
-X-GitHub-Login: jetjinser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427766#issuecomment-3112436321
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goldfish/package.nix b/pkgs/by-name/go/goldfish/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "R7RS-small scheme implementation based on s7 scheme";
-> +    homepage = "https://gitee.com/XmacsLabs/goldfish";
-> +    license = lib.licenses.asl20;
-> +    mainProgram = "goldfish";
-> +    platforms = lib.platforms.all;
+## `nixpkgs-review` result
 
-ah, I think I should change goldfish `meta.platforms` to `lib.platforms.linux`, what do you think?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427766`
+Commit: `1d41674b581f857b77cd557c591b8068310e1065`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- parcellite
