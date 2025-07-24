@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] steampipePackages.steampipe-plugin-aws: 1.17.0 -> 1.19.0
-Date: Thu, 24 Jul 2025 02:09:37 +0000
-Message-ID: <427942.patch.b4ec100acdef@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.python-novaclient: 18.9.0 -> 18.10.0
+Date: Thu, 24 Jul 2025 02:09:38 +0000
+Message-ID: <427942.patch.a2635ae25abb@nixpkgs.nixlore.dev>
 In-Reply-To: <427942@nixpkgs.nixlore.dev>
 References: <427942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/b4ec100acdefda7b01078e44887b1aa9bc849b40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/a2635ae25abb7cfa72062f1cc9cf42af49107074
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../steampipe-packages/steampipe-plugin-aws/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/python-novaclient/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-aws/default.nix b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-aws/default.nix
-index db5c894189ed..29bceca18dc2 100644
---- a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-aws/default.nix
-+++ b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-aws/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/development/python-modules/python-novaclient/default.nix b/pkgs/development/python-modules/python-novaclient/default.nix
+index 9876da3d82b0..9ebb841c651b 100644
+--- a/pkgs/development/python-modules/python-novaclient/default.nix
++++ b/pkgs/development/python-modules/python-novaclient/default.nix
+@@ -22,7 +22,7 @@
  
- buildGoModule rec {
-   pname = "steampipe-plugin-aws";
--  version = "1.17.0";
-+  version = "1.19.0";
+ buildPythonPackage rec {
+   pname = "python-novaclient";
+-  version = "18.9.0";
++  version = "18.10.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "steampipe-plugin-aws";
-     tag = "v${version}";
--    hash = "sha256-fjxT3nG28CKdkvJSq/PJTqrttH0M96WlP1lWyh0sZtk=";
-+    hash = "sha256-LbaW6a2eR1U8y82CCm0pXbzl0YyqIAqdrjraFgiNsW8=";
+   disabled = pythonOlder "3.9";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "python_novaclient";
+     inherit version;
+-    hash = "sha256-z2pLjwHsVD1adcAcIYR0upsGO9n9N0OCH+3GioRcq04=";
++    hash = "sha256-LwZqAQYe6t0c6G+/4CZ6HQ0Yi2TBZBNh9yXEJ39nqWs=";
    };
  
--  vendorHash = "sha256-pKgt1KWVHwdVgHHNwL/FO+hLHFsCbtUepiNFItLyIlo=";
-+  vendorHash = "sha256-qRTcntW+CaDlBjcBWCocey8bAgCrar6ityuaK2AgTbY=";
- 
-   ldflags = [
-     "-s"
+   nativeBuildInputs = [
