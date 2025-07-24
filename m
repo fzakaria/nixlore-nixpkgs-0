@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgres-lsp: 0.9.0 -> 0.10.0
-Date: Thu, 24 Jul 2025 19:43:24 +0000
-Message-ID: <427897.c3114715246@nixpkgs.nixlore.dev>
-In-Reply-To: <427897@nixpkgs.nixlore.dev>
-References: <427897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] top-level/release-attrpaths-superset: remove __attrsFailEvaluation
+Date: Thu, 24 Jul 2025 19:45:36 +0000
+Message-ID: <428015.merged.1753386336@nixpkgs.nixlore.dev>
+In-Reply-To: <428015@nixpkgs.nixlore.dev>
+References: <428015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427897#issuecomment-3114715246
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428015
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 4fbb23ef4ed017a5662733c2b3ecf9d10d432312.
