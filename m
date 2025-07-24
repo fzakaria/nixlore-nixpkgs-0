@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "notohh" <notohh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs/bloodhound: update links to repository in meta section
-Date: Thu, 24 Jul 2025 18:31:04 +0000
-Message-ID: <427941.closed.1753381864@nixpkgs.nixlore.dev>
-In-Reply-To: <427941@nixpkgs.nixlore.dev>
-References: <427941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gale: 1.8.6 -> 1.9.1
+Date: Thu, 24 Jul 2025 18:36:46 +0000
+Message-ID: <428004.r3052782153@nixpkgs.nixlore.dev>
+In-Reply-To: <428004@nixpkgs.nixlore.dev>
+References: <428004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427941
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428004#pullrequestreview-3052782153
+X-GitHub-Login: notohh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: notohh <notohh@users.noreply.github.com>
