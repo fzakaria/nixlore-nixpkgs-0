@@ -1,38 +1,17 @@
-From: "aoli-al" <aoli.al@hotmail.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains-jdk: add missing runtime dependency.
-Date: Thu, 24 Jul 2025 19:27:55 +0000
-Message-ID: <428139.patch.07215ec60f52@nixpkgs.nixlore.dev>
-In-Reply-To: <428139@nixpkgs.nixlore.dev>
-References: <428139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic-unwrapped: 2.17.2 -> 2.18.0
+Date: Thu, 24 Jul 2025 19:30:53 +0000
+Message-ID: <428111.r3053011087@nixpkgs.nixlore.dev>
+In-Reply-To: <428111@nixpkgs.nixlore.dev>
+References: <428111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428139/commits/07215ec60f521b471b2db70dd293e4bc581a761e
-X-GitHub-Login: aoli-al
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428111#pullrequestreview-3053011087
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jetbrains-jdk/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index 0aea0f094780..d0c43cfc6b35 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -19,6 +19,7 @@
-   libXrender,
-   libX11,
-   libXext,
-+  libxkbcommon,
-   libxcb,
-   nss,
-   nspr,
-@@ -140,6 +141,7 @@ jdk.overrideAttrs (oldAttrs: rec {
-         libXrender
-         libX11
-         libXext
-+        libxkbcommon
-         libxcb
-         nss
-         nspr
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
