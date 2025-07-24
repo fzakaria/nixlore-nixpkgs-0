@@ -1,27 +1,28 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] glab: 1.61.0 -> 1.62.0, cleanup
-Date: Thu, 24 Jul 2025 10:13:14 +0000
-Message-ID: <426485.rc2228086600@nixpkgs.nixlore.dev>
-In-Reply-To: <426485.rc2227938468@nixpkgs.nixlore.dev>
-References: <426485@nixpkgs.nixlore.dev> <426485.rc2227938468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: remove +1 footer
+Date: Thu, 24 Jul 2025 10:21:59 +0000
+Message-ID: <426306.c3112910514@nixpkgs.nixlore.dev>
+In-Reply-To: <426306@nixpkgs.nixlore.dev>
+References: <426306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426485#discussion_r2228086600
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426306#issuecomment-3112910514
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glab/package.nix b/pkgs/by-name/gl/glab/package.nix
-> @@ -3,35 +3,49 @@
-> [...]
->  
->    src = fetchFromGitLab {
->      owner = "gitlab-org";
->      repo = "cli";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-pouFnmHCfRFDy+MMbRI82o73jO8hRewHeXgGnJ4hnww=";
-> +    hash = "sha256-+dXMlNc54i/vEwYV0YRKXrdWejcgfXFW+tFq3tf8TZY=";
-> +    leaveDotGit = true;
+So far, I think, we have:
+- 2 votes for keeping it as is
+- 2 votes for removal
+- 2 votes for replacing it with CI
 
-If you can make the build work without it; yes, absolutely.
+To break the tie, let's look at two distinct decisions:
+- Keep it in any form or not?
+- If yes: Template or Footer?
+
+We already have 4 votes for keeping it, while only 2 for removal. The 4 wanting to keep it already expressed their opinion on *how* to do so.
+
+Thus: @emilazy @philiptaron, if we don't remove it - which variant of keeping it would you prefer? Template or CI job?
+
+(ofc, if you'd like to bring up more arguments for removal, please do so as well)
