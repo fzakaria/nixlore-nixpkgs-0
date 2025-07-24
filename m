@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ansible: 11.7.0 -> 11.8.0
-Date: Thu, 24 Jul 2025 16:15:07 +0000
-Message-ID: <428104.patch.2b2cc09e9437@nixpkgs.nixlore.dev>
-In-Reply-To: <428104@nixpkgs.nixlore.dev>
-References: <428104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
+Date: Thu, 24 Jul 2025 16:15:58 +0000
+Message-ID: <428076.rc2228968243@nixpkgs.nixlore.dev>
+In-Reply-To: <428076.rc2228728721@nixpkgs.nixlore.dev>
+References: <428076@nixpkgs.nixlore.dev> <428076.rc2228728721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428104/commits/2b2cc09e9437fb58d2f34df86ee73acc2163ef57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#discussion_r2228968243
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -234,21 +208,9 @@ lib.makeExtensible (
+> [...]
+> -        in
+> -        if !self ? ${attribute} then
+> -          throw "The minimum supported Nix version is ${minver} (declared in lib/minver.nix), but pkgs.nixVersions.${attribute} does not exist."
+> -        else
+> -          nix;
+> +      # Lix has forked from Nix 2.18 and exposes its `builtins.nixVersion` as "2.18.3-lix".
+> +      # Thus, this is technically the minimum supported nix version.
+> +      minimum = pkgs.lix;
 
-diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
-index cf4e89c49075..5ba12e865c39 100644
---- a/pkgs/development/python-modules/ansible/default.nix
-+++ b/pkgs/development/python-modules/ansible/default.nix
-@@ -24,7 +24,7 @@
- 
- let
-   pname = "ansible";
--  version = "11.7.0";
-+  version = "11.8.0";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -34,7 +34,7 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-+d83xx1Af2W8ucXAbJkY4pfZ6nS1za9ZJsTJqp5E218=";
-+    hash = "sha256-KOoDLHfzRLuOpNfTn5pdTpNebItgg2yMiii5z2ya2xo=";
-   };
- 
-   # we make ansible-core depend on ansible, not the other way around,
+Lix is never going to change builtins.nixVersion so "good luck. it should be observably identical at least until we have builtins.features"! We saw it as a compat hazard in the very early days and hard-coded it permanently and we don't intend to violate that contract of "you can't detect it? you can't add it".
+
+You might realize a pattern of us being a stick in the mud about a strong compat policy, which is directly descending from Lix being influenced by the former nixpkgs nix package maintainers to be what they *wished* was the package in pkgs.nix if they could get away with doing that politically (e.g. see biases on this issue that result from composition of the SC).
