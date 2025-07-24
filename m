@@ -1,17 +1,27 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: fix shell session outputs being piped to syslog
-Date: Thu, 24 Jul 2025 10:18:15 +0000
-Message-ID: <427541.c3112898888@nixpkgs.nixlore.dev>
-In-Reply-To: <427541@nixpkgs.nixlore.dev>
-References: <427541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wpa_supplicant: harden and run as unprivileged user
+Date: Thu, 24 Jul 2025 11:29:41 +0000
+Message-ID: <427528.rc2228248369@nixpkgs.nixlore.dev>
+In-Reply-To: <427528.rc2225434890@nixpkgs.nixlore.dev>
+References: <427528@nixpkgs.nixlore.dev> <427528.rc2225434890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427541#issuecomment-3112898888
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#discussion_r2228248369
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I appear to have run into with issue with the NixOS test (only) on `aarch64-linux`, but I can’t judge whether it is even related to this change
+> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+> @@ -123,30 +105,92 @@ let
+> [...]
+> +            "+${pkgs.coreutils}/bin/chmod 664 /etc/wpa_supplicant/imperative.conf"
+> +            "+${pkgs.coreutils}/bin/chown -R wpa_supplicant:wpa_supplicant /etc/wpa_supplicant"
+> +          ]
+> +          ++ lib.optionals cfg.userControlled [
+> +            # set up client sockets directory
+> +            "+${pkgs.coreutils}/bin/mkdir /run/wpa_supplicant/client"
+> +            "+${pkgs.coreutils}/bin/chown wpa_supplicant:wpa_supplicant /run/wpa_supplicant/client"
+> +            "+${pkgs.coreutils}/bin/chmod g=u /run/wpa_supplicant/client"
 
-This is unrelated to the original contents of this PR. There seems to be a race condition where the ACLs for /dev/dri/card0 do not get set up properly and thus the Xserver fails to start, but I haven't yet been able to pinpoint the issue.
+Why is that not guaranteed? What should delete those files? If the user deletes them then that is their fault.
