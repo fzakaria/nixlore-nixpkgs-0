@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.trimesh: 4.7.0 -> 4.7.1
-Date: Thu, 24 Jul 2025 14:52:40 +0000
-Message-ID: <428085.patch.56c0cb435105@nixpkgs.nixlore.dev>
-In-Reply-To: <428085@nixpkgs.nixlore.dev>
-References: <428085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] meshcentral: 1.1.47 -> 1.1.48
+Date: Thu, 24 Jul 2025 14:54:17 +0000
+Message-ID: <428061.merged.1753368857@nixpkgs.nixlore.dev>
+In-Reply-To: <428061@nixpkgs.nixlore.dev>
+References: <428061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428085/commits/56c0cb435105c250e31a67eff2ecafc94b847027
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428061
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trimesh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index 062812a768ea..3638f932d9f3 100644
---- a/pkgs/development/python-modules/trimesh/default.nix
-+++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage rec {
-   pname = "trimesh";
--  version = "4.7.0";
-+  version = "4.7.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "mikedh";
-     repo = "trimesh";
-     tag = version;
--    hash = "sha256-oZNRQox1DyAca+adsqVyxWXKC1+BeUfTEOI6mzg7h8A=";
-+    hash = "sha256-8g7pxAqEM3KTVxCfQSTPuadScoBLdw0xAony6H0EjJ8=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into release-25.05 as 09b4acd3955800dc734e55324324ae52dbd1ba96.
