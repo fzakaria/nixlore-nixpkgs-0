@@ -1,19 +1,20 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lunasvg, plutosvg, plutovg: Add module testers and cmake config options
-Date: Thu, 24 Jul 2025 20:19:47 +0000
-Message-ID: <428096.r3053157212@nixpkgs.nixlore.dev>
-In-Reply-To: <428096@nixpkgs.nixlore.dev>
-References: <428096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] pkgs/top-level/stage.nix: fix allowVariants with variants set
+Date: Thu, 24 Jul 2025 20:21:06 +0000
+Message-ID: <428149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428096#pullrequestreview-3053157212
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428149
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #426490.
 
-LGTM
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: hatch01 <hatch01@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428149
+base-commit: dd715ec316a4b8b9cd95272dfe093cb91301b662
