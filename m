@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] sydbox: 3.35.2 -> 3.36.0
-Date: Thu, 24 Jul 2025 06:56:39 +0000
-Message-ID: <426543.merged.1753340199@nixpkgs.nixlore.dev>
-In-Reply-To: <426543@nixpkgs.nixlore.dev>
-References: <426543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.210.0 -> 0.211.0
+Date: Thu, 24 Jul 2025 07:11:02 +0000
+Message-ID: <426540.r3050390140@nixpkgs.nixlore.dev>
+In-Reply-To: <426540@nixpkgs.nixlore.dev>
+References: <426540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426543
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426540#pullrequestreview-3050390140
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 256703440f678a90e7c340c05da2ec4045148836.
+@NixOS/nixpkgs-merge-bot merge
