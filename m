@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcamera: fix regression due to library paths change
-Date: Thu, 24 Jul 2025 13:45:19 +0000
-Message-ID: <427606.merged.1753364719@nixpkgs.nixlore.dev>
-In-Reply-To: <427606@nixpkgs.nixlore.dev>
-References: <427606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcxr: 0.20.0 -> 0.21.1
+Date: Thu, 24 Jul 2025 13:56:21 +0000
+Message-ID: <427716.merged.1753365381@nixpkgs.nixlore.dev>
+In-Reply-To: <427716@nixpkgs.nixlore.dev>
+References: <427716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427606
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427716
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3055e9c183c78b61742ecdf8504179ccb9a63161.
+Merged into master as 15607957de0de8a65e9f51546a531751ecc18a34.
