@@ -1,13 +1,13 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: 1.21.0 -> 1.21.3
-Date: Thu, 24 Jul 2025 17:36:12 +0000
-Message-ID: <427817.c3114293989@nixpkgs.nixlore.dev>
-In-Reply-To: <427817@nixpkgs.nixlore.dev>
-References: <427817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.beanquery: 0.1.0-unstable-2025-01-10 -> 0.2.0, fava: 1.30.1 -> 1.30.5
+Date: Thu, 24 Jul 2025 17:46:03 +0000
+Message-ID: <427977.c3114322499@nixpkgs.nixlore.dev>
+In-Reply-To: <427977@nixpkgs.nixlore.dev>
+References: <427977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427817#issuecomment-3114293989
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427977#issuecomment-3114322499
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,68 +16,88 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 427817`
-Commit: [`24553b8791ea7cf0539dbfa843122a57a28e857e`](https://github.com/NixOS/nixpkgs/commit/24553b8791ea7cf0539dbfa843122a57a28e857e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24553b8791ea7cf0539dbfa843122a57a28e857e..pull/427817/head))
-Merge: [`db806d40caec4d35d4eccd6207299a7cf85dfef9`](https://github.com/NixOS/nixpkgs/commit/db806d40caec4d35d4eccd6207299a7cf85dfef9)
+Command: `nixpkgs-review pr 427977`
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16503555669
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-427817-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/5n0f95dsgf4s7kxlc6q9f6csxdza4vkr-anubis-1.21.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-427817-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/knvlhxk2m8cr1295a6kcq7j45v0shfcx-anubis-1.21.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-427817-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/0rmgwsm0k4zycy2j1x9cjj9bqbmz35bc-anubis-1.21.2
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anubis
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/16503928622
 
 ---
-### `aarch64-linux`
+### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- anubis
+- fava
+- fava.dist
+
+  :white_check_mark: 4 packages built:
+
+- beanquery (python313Packages.beanquery)
+- beanquery.dist (python313Packages.beanquery.dist)
+- python312Packages.beanquery
+- python312Packages.beanquery.dist
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+Error logs: `x86_64-darwin`
 
-- anubis
+fava
+<pre>        with watcher:
+            watcher.update([watcher_paths.file1], [])
+
+            watcher_paths.file1.unlink()
+>           assert _watcher_poll_check(watcher)
+E           assert False
+E            +  where False = _watcher_poll_check(<fava.core.watcher.WatchfilesWatcher object at 0x1138c4e10>)
+
+tests/test_core_watcher.py:133: AssertionError
+=============================== warnings summary ===============================
+tests/test_cli.py:69
+  /nix/build/nix-build-fava-1.30.5.drv-4099-4114062188/fava-frontend-1.30.5/tests/test_cli.py:69: PytestUnknownMarkWarning: Unknown pytest.mark.no_cover - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.no_cover
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_core_watcher.py::test_watchfiles_watcher - assert False
+FAILED tests/test_core_watcher.py::test_watchfiles_watcher_recognises_change_to_previously_deleted_file - assert False
+ERROR tests/test_cli.py::test_cli - PermissionError: [Errno 1] Operation not permitted
+======== 2 failed, 452 passed, 2 skipped, 1 warning, 1 error in 10.12s =========</pre>
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- anubis
+- fava
+- fava.dist
+
+  :white_check_mark: 4 packages built:
+
+- beanquery (python313Packages.beanquery)
+- beanquery.dist (python313Packages.beanquery.dist)
+- python312Packages.beanquery
+- python312Packages.beanquery.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+fava
+<pre>        with watcher:
+            watcher.update([watcher_paths.file1], [])
+
+            watcher_paths.file1.unlink()
+>           assert _watcher_poll_check(watcher)
+E           assert False
+E            +  where False = _watcher_poll_check(<fava.core.watcher.WatchfilesWatcher object at 0x1073dce10>)
+
+tests/test_core_watcher.py:133: AssertionError
+=============================== warnings summary ===============================
+tests/test_cli.py:69
+  /nix/build/nix-build-fava-1.30.5.drv-3804-2841852365/fava-frontend-1.30.5/tests/test_cli.py:69: PytestUnknownMarkWarning: Unknown pytest.mark.no_cover - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.no_cover
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_core_watcher.py::test_watchfiles_watcher - assert False
+FAILED tests/test_core_watcher.py::test_watchfiles_watcher_recognises_change_to_previously_deleted_file - assert False
+ERROR tests/test_cli.py::test_cli - PermissionError: [Errno 1] Operation not permitted
+========= 2 failed, 452 passed, 2 skipped, 1 warning, 1 error in 6.94s =========</pre>
