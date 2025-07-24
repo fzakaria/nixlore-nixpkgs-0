@@ -1,39 +1,125 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] libstaden-read: 1.15.0 -> 1-15-1
-Date: Thu, 24 Jul 2025 02:08:26 +0000
-Message-ID: <427942.patch.ed4163c491ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] gazelle-origin: migrate to by-name
+Date: Thu, 24 Jul 2025 02:08:27 +0000
+Message-ID: <427942.patch.e5c7114db14c@nixpkgs.nixlore.dev>
 In-Reply-To: <427942@nixpkgs.nixlore.dev>
 References: <427942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/ed4163c491ab45db16d92965f0e24602480d0f2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/e5c7114db14c77ed89078e7471ac7e6fa6b5686f
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libstaden-read/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ga/gazelle-origin/package.nix | 39 ++++++++++++++++++++++
+ pkgs/tools/misc/gazelle-origin/default.nix | 39 ----------------------
+ pkgs/top-level/all-packages.nix            |  2 --
+ 3 files changed, 39 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/by-name/ga/gazelle-origin/package.nix
+ delete mode 100644 pkgs/tools/misc/gazelle-origin/default.nix
 
-diff --git a/pkgs/by-name/li/libstaden-read/package.nix b/pkgs/by-name/li/libstaden-read/package.nix
-index 877c5042ff84..bf431ad89e0b 100644
---- a/pkgs/by-name/li/libstaden-read/package.nix
-+++ b/pkgs/by-name/li/libstaden-read/package.nix
-@@ -11,14 +11,14 @@
- stdenv.mkDerivation (finalAttrs: {
-   # Same name as the Debian library
-   pname = "libstaden-read";
--  version = "1.15.0";
-+  version = "1-15-1";
+diff --git a/pkgs/by-name/ga/gazelle-origin/package.nix b/pkgs/by-name/ga/gazelle-origin/package.nix
+new file mode 100644
+index 000000000000..37ef0aedd9cc
+--- /dev/null
++++ b/pkgs/by-name/ga/gazelle-origin/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  buildPythonApplication,
++  fetchFromGitHub,
++  bencoder,
++  pyyaml,
++  requests,
++}:
++buildPythonApplication rec {
++  pname = "gazelle-origin";
++  version = "3.0.0";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    repo = pname;
++    # Use the spinfast319 fork, since it seems that upstream
++    # at <https://github.com/x1ppy/gazelle-origin> is inactive
++    owner = "spinfast319";
++    rev = version;
++    hash = "sha256-+yMKnfG2f+A1/MxSBFLaHfpCgI2m968iXqt+2QanM/c=";
++  };
++
++  propagatedBuildInputs = [
++    bencoder
++    pyyaml
++    requests
++  ];
++
++  pythonImportsCheck = [ "gazelleorigin" ];
++
++  meta = with lib; {
++    description = "Tool for generating origin files using the API of Gazelle-based torrent trackers";
++    homepage = "https://github.com/spinfast319/gazelle-origin";
++    # TODO license is unspecified in the upstream, as well as the fork
++    license = licenses.unfree;
++    maintainers = with maintainers; [ somasis ];
++    mainProgram = "gazelle-origin";
++  };
++}
+diff --git a/pkgs/tools/misc/gazelle-origin/default.nix b/pkgs/tools/misc/gazelle-origin/default.nix
+deleted file mode 100644
+index 37ef0aedd9cc..000000000000
+--- a/pkgs/tools/misc/gazelle-origin/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{
+-  lib,
+-  buildPythonApplication,
+-  fetchFromGitHub,
+-  bencoder,
+-  pyyaml,
+-  requests,
+-}:
+-buildPythonApplication rec {
+-  pname = "gazelle-origin";
+-  version = "3.0.0";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    repo = pname;
+-    # Use the spinfast319 fork, since it seems that upstream
+-    # at <https://github.com/x1ppy/gazelle-origin> is inactive
+-    owner = "spinfast319";
+-    rev = version;
+-    hash = "sha256-+yMKnfG2f+A1/MxSBFLaHfpCgI2m968iXqt+2QanM/c=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    bencoder
+-    pyyaml
+-    requests
+-  ];
+-
+-  pythonImportsCheck = [ "gazelleorigin" ];
+-
+-  meta = with lib; {
+-    description = "Tool for generating origin files using the API of Gazelle-based torrent trackers";
+-    homepage = "https://github.com/spinfast319/gazelle-origin";
+-    # TODO license is unspecified in the upstream, as well as the fork
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ somasis ];
+-    mainProgram = "gazelle-origin";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 17d3cb80f782..de1e77cc8941 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12133,8 +12133,6 @@ with pkgs;
  
-   src = fetchFromGitHub {
-     owner = "jkbonfield";
-     repo = "io_lib";
-     rev = "io_lib-" + builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-2Dlx+MXmqar81/Xmf0oE+6lWX461EDYijiZsZf/VD28=";
-+    hash = "sha256-X96gFrefH2NAp4+fvVLXHP9FbF04gQOWLm/tAFJPgR8=";
-   };
+   gauche = callPackage ../development/interpreters/gauche { };
  
-   patches = [
+-  gazelle-origin = python3Packages.callPackage ../tools/misc/gazelle-origin { };
+-
+   geany = callPackage ../applications/editors/geany { };
+   geany-with-vte = callPackage ../applications/editors/geany/with-vte.nix { };
+ 
