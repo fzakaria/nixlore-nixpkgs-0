@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fabric-ai: 1.4.247 -> 1.4.264
-Date: Thu, 24 Jul 2025 10:47:16 +0000
-Message-ID: <427970.c3112983851@nixpkgs.nixlore.dev>
-In-Reply-To: <427970@nixpkgs.nixlore.dev>
-References: <427970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] workflows/build: build nixpkgs tarball
+Date: Thu, 24 Jul 2025 10:50:16 +0000
+Message-ID: <428014.merged.1753354216@nixpkgs.nixlore.dev>
+In-Reply-To: <428014@nixpkgs.nixlore.dev>
+References: <428014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427970#issuecomment-3112983851
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428014
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into release-25.05 as df6fc0042d7a9a209c8577225f41e24aed69d8a4.
