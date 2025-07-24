@@ -1,35 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hivex: unpin autotools
-Date: Thu, 24 Jul 2025 13:36:24 +0000
-Message-ID: <427889.c3113511178@nixpkgs.nixlore.dev>
-In-Reply-To: <427889@nixpkgs.nixlore.dev>
-References: <427889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] komikku: 1.81.0 -> 1.82.0
+Date: Thu, 24 Jul 2025 13:39:12 +0000
+Message-ID: <428052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427889#issuecomment-3113511178
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428052
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #427433.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427889`
-Commit: `8b1acd603e38e35250eb692d2ff98d3917a0be85`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- vagrant
-
-  :white_check_mark: 5 packages built:
-
-- hivex
-- libguestfs (python313Packages.guestfs)
-- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
-- python312Packages.guestfs
-- python312Packages.guestfs.guestfsd
+GitHub: https://github.com/NixOS/nixpkgs/pull/428052
+base-commit: aaa5d7a959c7c0ffdfc4fdcc4d83e52a08c80c51
