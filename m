@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-f: 1.3.0 -> 1.4.0
-Date: Thu, 24 Jul 2025 06:17:45 +0000
-Message-ID: <427972.patch.06bd2ab95a39@nixpkgs.nixlore.dev>
-In-Reply-To: <427972@nixpkgs.nixlore.dev>
-References: <427972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] openasar: 0-unstable-2025-07-14 -> 0-unstable-2025-07-15
+Date: Thu, 24 Jul 2025 06:17:59 +0000
+Message-ID: <427973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427972/commits/06bd2ab95a39bdd3eb4aa54161ec668103521c64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427973
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-f/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #427855.
 
-diff --git a/pkgs/by-name/gh/gh-f/package.nix b/pkgs/by-name/gh/gh-f/package.nix
-index d90ede5caa7e..0e2f3c598629 100644
---- a/pkgs/by-name/gh/gh-f/package.nix
-+++ b/pkgs/by-name/gh/gh-f/package.nix
-@@ -25,13 +25,13 @@ let
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "gh-f";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "gennaro-tedesco";
-     repo = "gh-f";
-     rev = "v${version}";
--    hash = "sha256-CW6iAI5IomJoMuPBFq/3owhZJbcruKtOqoxzsh+FNVw=";
-+    hash = "sha256-JlMJ5RplEtQ8ApN3x1Sl0Lkutb5kLpuMJrF96oKZC9k=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427973
+base-commit: 25ff20a127c4136c63c44d718db4d82695cb999a
