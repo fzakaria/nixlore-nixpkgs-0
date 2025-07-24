@@ -1,48 +1,41 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] various: Don't depend on libsoup2
-Date: Thu, 24 Jul 2025 13:04:36 +0000
-Message-ID: <428043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mate.caja-extensions: Re-enable upnp plugin
+Date: Thu, 24 Jul 2025 13:04:37 +0000
+Message-ID: <428043.patch.08df099ccf85@nixpkgs.nixlore.dev>
+In-Reply-To: <428043@nixpkgs.nixlore.dev>
+References: <428043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428043/commits/08df099ccf85811d7293eaa758724e92ac5efda2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc  #427813
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/mate-desktop/caja-extensions/commit/1d21084e8ffdacb3e3b60840261b6d456d23887e
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/428043
-base-commit: 8778d2d61a4a05395257f5e20602692577d1a1c1
+ pkgs/desktops/mate/caja-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/caja-extensions/default.nix b/pkgs/desktops/mate/caja-extensions/default.nix
+index 25c8d3a48863..993711849a10 100644
+--- a/pkgs/desktops/mate/caja-extensions/default.nix
++++ b/pkgs/desktops/mate/caja-extensions/default.nix
+@@ -8,7 +8,7 @@
+   glib,
+   gst_all_1,
+   gtk3,
+-  gupnp,
++  gupnp_1_6,
+   imagemagick,
+   mate-desktop,
+   wrapGAppsHook3,
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+     gtk3
+-    gupnp
++    gupnp_1_6
+     imagemagick
+     mate-desktop
+   ];
