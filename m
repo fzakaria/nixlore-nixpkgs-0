@@ -1,96 +1,67 @@
-From: "kajoox" <114672278+kajoox@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] logisim-ita: init at 2.16.2.0
-Date: Thu, 24 Jul 2025 16:01:18 +0000
-Message-ID: <428099.patch.ce437b8a4f3f@nixpkgs.nixlore.dev>
-In-Reply-To: <428099@nixpkgs.nixlore.dev>
-References: <428099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] multipass: 1.15.1 -> 1.16.0
+Date: Thu, 24 Jul 2025 16:02:34 +0000
+Message-ID: <428100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428099/commits/ce437b8a4f3f77d62c4e65fb0e68771975f89406
-X-GitHub-Login: kaypes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428100
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/logisim-ita/package.nix | 71 +++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/lo/logisim-ita/package.nix
+This commit bumps Canonical Multipass to the
+1.16.0 release.
 
-diff --git a/pkgs/by-name/lo/logisim-ita/package.nix b/pkgs/by-name/lo/logisim-ita/package.nix
-new file mode 100644
-index 000000000000..5baef7675e54
---- /dev/null
-+++ b/pkgs/by-name/lo/logisim-ita/package.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  jre,
-+  makeBinaryWrapper,
-+  makeDesktopItem,
-+  desktopToDarwinBundle,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "logisim-ita";
-+  version = "2.16.2.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/Logisim-Ita/Logisim/releases/download/v${finalAttrs.version}/logisim-ita.jar";
-+    hash = "sha256-6/eoyU3kLF78M3OkHPvRu1LEyUzaXQ/BbfoG5uR9WgM=";
-+  };
-+
-+  icon = fetchurl {
-+    url = "https://raw.githubusercontent.com/Logisim-Ita/Logisim/32f42d4076172e4110b74cc5d850a0f5ef5ac434/Logisim-Fork/src/main/java/resources/logisim/img/logisim-icon-128.png";
-+    hash = "sha256-aM8xWlsuO4d8hQ4Xlnm9cOwQnz4Af473Zm5rlNfBQS8=";
-+  };
-+
-+  dontUnpack = true;
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    desktopToDarwinBundle
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "logisim-ita";
-+      desktopName = "Logisim-ita";
-+      exec = "logisim-ita";
-+      icon = "logisim-ita";
-+      comment = finalAttrs.meta.description;
-+      categories = [
-+        "Education"
-+        "Electronics"
-+        "Engineering"
-+      ];
-+    })
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    makeBinaryWrapper ${jre}/bin/java $out/bin/logisim-ita \
-+      --add-flags "-jar $src"
-+
-+    install -Dm644 ${finalAttrs.icon} $out/share/icons/hicolor/128x128/apps/logisim-ita.png
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Educational tool for designing and simulating digital logic circuits";
-+    homepage = "https://github.com/Logisim-Ita/Logisim";
-+    changelog = "https://github.com/Logisim-Ita/Logisim/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "logisim-ita";
-+    maintainers = with lib.maintainers; [ kajoox ];
-+    platforms = lib.platforms.unix;
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+  };
-+})
+As part of this release, the upstream now uses
+upstream grpc, and thus some of the complexity
+in the package can be dropped.
+
+On this occasion, I have pulled a slightly newer
+pubspec.yaml from the upstream that is yet to be
+released which aided running the build with the
+Flutter toolchain available in nixpkgs.
+
+Upstream release: https://github.com/canonical/multipass/releases/tag/v1.16.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428100
+base-commit: 203c39cc245af3bd3fc4be746a0f72146f42077b
