@@ -1,27 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] glab: 1.61.0 -> 1.62.0, cleanup
-Date: Thu, 24 Jul 2025 09:13:46 +0000
-Message-ID: <426485.rc2227938468@nixpkgs.nixlore.dev>
-In-Reply-To: <426485.patch.595e2e9581b6@nixpkgs.nixlore.dev>
-References: <426485@nixpkgs.nixlore.dev> <426485.patch.595e2e9581b6@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Thu, 24 Jul 2025 09:42:26 +0000
+Message-ID: <426401.c3112783349@nixpkgs.nixlore.dev>
+In-Reply-To: <426401@nixpkgs.nixlore.dev>
+References: <426401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426485#discussion_r2227938468
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426401#issuecomment-3112783349
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glab/package.nix b/pkgs/by-name/gl/glab/package.nix
-> @@ -3,35 +3,49 @@
-> [...]
->  
->    src = fetchFromGitLab {
->      owner = "gitlab-org";
->      repo = "cli";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-pouFnmHCfRFDy+MMbRI82o73jO8hRewHeXgGnJ4hnww=";
-> +    hash = "sha256-+dXMlNc54i/vEwYV0YRKXrdWejcgfXFW+tFq3tf8TZY=";
-> +    leaveDotGit = true;
+> I'm still having issues with building even after reverting [5240499](https://github.com/NixOS/nixpkgs/commit/5240499fb672c5f7e25cd84bff780062cb3cf75a) and cherry-picking [#427905](https://github.com/NixOS/nixpkgs/pull/427905)
+> 
+> Getting some weird compiler segfault
 
-FYI: https://github.com/NixOS/nixpkgs/issues/8567 ("fetchgit with leaveDotGit = true is still not completely deterministic").
+I am currently building the same to see if I can repro your segfault.
