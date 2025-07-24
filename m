@@ -1,21 +1,45 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.8.1 -> 0.8.2
-Date: Thu, 24 Jul 2025 19:43:57 +0000
-Message-ID: <426847.r3053059027@nixpkgs.nixlore.dev>
-In-Reply-To: <426847@nixpkgs.nixlore.dev>
-References: <426847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomb: 2.11 -> 2.12
+Date: Thu, 24 Jul 2025 20:52:13 +0000
+Message-ID: <426598.c3114904552@nixpkgs.nixlore.dev>
+In-Reply-To: <426598@nixpkgs.nixlore.dev>
+References: <426598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426847#pullrequestreview-3053059027
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426598#issuecomment-3114904552
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Builds on my end, LGTM.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Do you want to open one against staging-25.05 for the 0.7.x bump (on the same release page) as well, or would you like me to open it?
+Command: `nixpkgs-review pr 426598`
 
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/16507541621
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- passExtensions.pass-tomb
+- tomb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- passExtensions.pass-tomb
+- tomb
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
