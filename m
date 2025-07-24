@@ -1,65 +1,24 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] plutovg: Add module testers
-Date: Thu, 24 Jul 2025 15:49:06 +0000
-Message-ID: <428096.patch.c8366fed2721@nixpkgs.nixlore.dev>
-In-Reply-To: <428096@nixpkgs.nixlore.dev>
-References: <428096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
+Date: Thu, 24 Jul 2025 15:49:08 +0000
+Message-ID: <428076.c3113984770@nixpkgs.nixlore.dev>
+In-Reply-To: <428076@nixpkgs.nixlore.dev>
+References: <428076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428096/commits/c8366fed2721f206d9bd441635062564cd60ecbf
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#issuecomment-3113984770
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plutovg/package.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+Lix probably cannot be relied upon long term to never ever invent new language features that are on by default, but in general our position is "we're not doing that until there's a versioning mechanism and if CppNix forces our hand by not having a stability policy and adding features that are relied upon then we will take it case by case".
 
-diff --git a/pkgs/by-name/pl/plutovg/package.nix b/pkgs/by-name/pl/plutovg/package.nix
-index 19aff76514a5..d5292b92de65 100644
---- a/pkgs/by-name/pl/plutovg/package.nix
-+++ b/pkgs/by-name/pl/plutovg/package.nix
-@@ -3,6 +3,8 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
-+  testers,
-+  fontFaceCache ? true,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "plutovg";
-@@ -16,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   cmakeFlags = [
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+    (lib.cmakeBool "PLUTOVG_DISABLE_FONT_FACE_CACHE_LOAD" (!fontFaceCache))
-     # the cmake package does not handle absolute CMAKE_INSTALL_INCLUDEDIR correctly
-     # (setting it to an absolute path causes include files to go to $out/$out/include,
-     #  because the absolute path is interpreted with root at $out).
-@@ -27,11 +31,24 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-   ];
- 
-+  passthru.tests = {
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+      versionCheck = true;
-+    };
-+    cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+      moduleNames = [ "plutovg" ];
-+      versionCheck = true;
-+    };
-+  };
-+
-   meta = {
-     homepage = "https://github.com/sammycage/plutovg/";
-     changelog = "https://github.com/sammycage/plutovg/releases/tag/v${finalAttrs.version}";
-     description = "Tiny 2D vector graphics library in C";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.eymeric ];
-+    pkgConfigModules = [ "plutovg" ];
-   };
- })
+Currently one known feature Lix doesn't have is builtins.warn (but we will add it, and adding builtins is.. mostly considered acceptable assuming they have a fully defined contract). In general the attitude is "you don't add something that cannot be detected at runtime. if you don't like that then build a feature detection mechanism". See the Lix builtins.features issue on said feature detection mechanism. 
+
+The other thing that Lix does is ban bad features that are sufficiently unused (thanks @piegamesde for pushing on this evolution!). The most notable ones so far are: 
+- integer overflow (just gone. there's no replacement) 
+- url literals (opt-out hard error)
+- legacy let {} syntax (opt-out hard error) 
+
+Those bans aren't a problem for nixpkgs because it just forces nixpkgs to stay honest with actually never adding them back.
