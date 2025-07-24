@@ -1,29 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmodsecurity: unpin autotools
-Date: Thu, 24 Jul 2025 11:46:59 +0000
-Message-ID: <427888.c3113149163@nixpkgs.nixlore.dev>
-In-Reply-To: <427888@nixpkgs.nixlore.dev>
-References: <427888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir-ls: force local installation
+Date: Thu, 24 Jul 2025 11:48:09 +0000
+Message-ID: <427805.r3051305817@nixpkgs.nixlore.dev>
+In-Reply-To: <427805@nixpkgs.nixlore.dev>
+References: <427805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427888#issuecomment-3113149163
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427805#pullrequestreview-3051305817
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Now the packaging makes sense, thanks a lot!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427888`
-Commit: `98307cbd00cb469fbb4dab1fe64815a4e0bd2396`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- libmodsecurity
-- libmodsecurity.dev
-- tengine
+But, it still fails to execute for me because it tries to write an updated lockfile: https://github.com/elixir-lsp/elixir-ls/blob/5fa0313564fcfbe0267e8475de41fe45b4be7efb/scripts/installer.exs#L359
