@@ -1,84 +1,31 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] hovercraft: refactor package definitions
-Date: Thu, 24 Jul 2025 02:08:35 +0000
-Message-ID: <427942.patch.611b8218e44f@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] hovercraft: remove toplevel
+Date: Thu, 24 Jul 2025 02:08:36 +0000
+Message-ID: <427942.patch.b5638f2f2ec5@nixpkgs.nixlore.dev>
 In-Reply-To: <427942@nixpkgs.nixlore.dev>
 References: <427942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/611b8218e44f04b49a3429bcaa99c7ac2414a7ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/b5638f2f2ec5d384cd8789656a74eb74fa63a441
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ho/hovercraft/package.nix | 31 ++++++++++----------------
- 1 file changed, 12 insertions(+), 19 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/ho/hovercraft/package.nix b/pkgs/by-name/ho/hovercraft/package.nix
-index a9c882443d0f..6d25cddf4c03 100644
---- a/pkgs/by-name/ho/hovercraft/package.nix
-+++ b/pkgs/by-name/ho/hovercraft/package.nix
-@@ -1,33 +1,26 @@
- {
-   lib,
--  buildPythonApplication,
--  isPy3k,
-   fetchFromGitHub,
--  manuel,
--  setuptools,
--  docutils,
--  lxml,
--  svg-path,
--  pygments,
--  watchdog,
-+  python3Packages,
-   fetchpatch,
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a31a981e57e2..7c74d183de46 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12501,8 +12501,6 @@ with pkgs;
+       haskellPackages.hledger-web;
+   hledger-utils = with python3.pkgs; toPythonApplication hledger-utils;
  
--buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "hovercraft";
-   version = "2.7";
-   format = "setuptools";
--  disabled = !isPy3k;
-+  disabled = !python3Packages.isPy3k;
+-  hovercraft = python3Packages.callPackage ../applications/misc/hovercraft { };
+-
+   hpack = haskell.lib.compose.justStaticExecutables haskellPackages.hpack;
  
-   src = fetchFromGitHub {
-     owner = "regebro";
-     repo = "hovercraft";
--    rev = version;
--    sha256 = "0k0gjlqjz424rymcfdjpj6a71ppblfls5f8y2hd800d1as4im8az";
-+    tag = version;
-+    hash = "sha256-X6EaiVahAYAaFB65oqmj695wlJFXNseqz0SQLzGVD0w=";
-   };
- 
--  nativeCheckInputs = [ manuel ];
--  propagatedBuildInputs = [
-+  nativeCheckInputs = with python3Packages; [ manuel ];
-+
-+  dependencies = with python3Packages; [
-     setuptools
-     docutils
-     lxml
-@@ -39,15 +32,15 @@ buildPythonApplication rec {
-     (fetchpatch {
-       name = "fix tests with pygments 2.14";
-       url = "https://sources.debian.org/data/main/h/hovercraft/2.7-5/debian/patches/0003-Fix-tests-with-pygments-2.14.patch";
--      sha256 = "sha256-qz4Kp4MxlS3KPKRB5/VESCI++66U9q6cjQ0cHy3QjTc=";
-+      hash = "sha256-qz4Kp4MxlS3KPKRB5/VESCI++66U9q6cjQ0cHy3QjTc=";
-     })
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Makes impress.js presentations from reStructuredText";
-     mainProgram = "hovercraft";
-     homepage = "https://github.com/regebro/hovercraft";
--    license = licenses.mit;
--    maintainers = with maintainers; [ makefu ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ makefu ];
-   };
- }
+   hpmyroom = libsForQt5.callPackage ../applications/networking/hpmyroom { };
