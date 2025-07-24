@@ -1,53 +1,55 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] source-han-sans: 2.004 -> 2.005
-Date: Thu, 24 Jul 2025 14:54:29 +0000
-Message-ID: <428086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] source-han-sans: 2.004 -> 2.005
+Date: Thu, 24 Jul 2025 14:54:30 +0000
+Message-ID: <428086.patch.a7a5cb5c81b6@nixpkgs.nixlore.dev>
+In-Reply-To: <428086@nixpkgs.nixlore.dev>
+References: <428086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428086/commits/a7a5cb5c81b62ca29d024a7b09fa430a9dacb309
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/data/fonts/source-han/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428086
-base-commit: ba815a1601d5f95361cc8711b588d371198437e3
+diff --git a/pkgs/data/fonts/source-han/default.nix b/pkgs/data/fonts/source-han/default.nix
+index 77489597a876..4dc5c06fa11c 100644
+--- a/pkgs/data/fonts/source-han/default.nix
++++ b/pkgs/data/fonts/source-han/default.nix
+@@ -89,9 +89,10 @@ in
+   sans = makeSuperOTC {
+     family = "sans";
+     description = "sans-serif";
+-    rev = "2.004R";
+-    hash = "sha256-b1kRiprdpaf+Tp5rtTgwn34dPFQR+anTKvMqeVAbfk8=";
++    rev = "2.005R";
++    hash = "sha256-oCTPF1lJSEfNR6rkN5vLPcUwAXxwnz9QPuDtkY3ZKVI=";
+     zip = ".zip";
++    prefix = "01_";
+   };
+ 
+   serif = makeSuperOTC {
+@@ -112,15 +113,15 @@ in
+ 
+   sans-vf-otf = makeVariable {
+     family = "sans";
+-    version = "2.004";
+-    hash = "sha256-V7PE09c7h4RDS8Ij4PSI36Gy+LM+PVDi73Rcs+4DfHo=";
++    version = "2.005";
++    hash = "sha256-7/THncqTE6IpPezcX14eYRRC8WR/xPv0XjfOPEfF8aU=";
+     format = "otf";
+   };
+ 
+   sans-vf-ttf = makeVariable {
+     family = "sans";
+-    version = "2.004";
+-    hash = "sha256-mXTG/d30gUxzxkJpaH4vOawRXMSxxTXlHCvHEsfGqbc=";
++    version = "2.005";
++    hash = "sha256-CL5kjZzCiNvdcwiFflTlarINpeYxvuqZH+4ayiIQdD8=";
+     format = "ttf";
+   };
+ 
