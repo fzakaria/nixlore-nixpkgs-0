@@ -1,45 +1,67 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] golangci-lint: 2.2.2 -> 2.3.0
-Date: Thu, 24 Jul 2025 02:08:43 +0000
-Message-ID: <427942.patch.67099ae09b9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] iio-sensor-proxy: Fix on cros-ec devices (e.g. Framework 12)
+Date: Thu, 24 Jul 2025 02:08:44 +0000
+Message-ID: <427942.patch.5959e69ef2a8@nixpkgs.nixlore.dev>
 In-Reply-To: <427942@nixpkgs.nixlore.dev>
 References: <427942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/67099ae09b9c9618359ea574d0998d45a5eec355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/5959e69ef2a806402b50ed774770225664857d13
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/golangci/golangci-lint/compare/refs/tags/v2.2.2...refs/tags/v2.3.0
+https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/400
+has finally been merged and fixed the regression in version 3.7.
+Since the merging has taken a long time, I don't expect a new release
+soon and we should include the patches.
 
-Changelog: https://github.com/golangci/golangci-lint/blob/v2.3.0/CHANGELOG.md
+Also see https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/issues/411
+Now monitor-sensor can show the display orientation and GNOME/KDE pick
+it up.
+
+Signed-off-by: Daniel Schaefer <git@danielschaefer.me>
 ---
- pkgs/by-name/go/golangci-lint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ii/iio-sensor-proxy/package.nix | 21 ++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/pkgs/by-name/go/golangci-lint/package.nix b/pkgs/by-name/go/golangci-lint/package.nix
-index 5da1c501a11d..0a87d4a4ef2b 100644
---- a/pkgs/by-name/go/golangci-lint/package.nix
-+++ b/pkgs/by-name/go/golangci-lint/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "golangci-lint";
--  version = "2.2.2";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "golangci";
-     repo = "golangci-lint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XpFbcyuARE4gvSsWoIXM+CMUiDeuIiM5dbGPt5ACLA8=";
-+    hash = "sha256-Kr4nkoqlCGyuaa4X1BLqe/WZA+ofYkWPizPMzcZQDQg=";
+diff --git a/pkgs/by-name/ii/iio-sensor-proxy/package.nix b/pkgs/by-name/ii/iio-sensor-proxy/package.nix
+index dee2b98620a6..e30fb572ea1b 100644
+--- a/pkgs/by-name/ii/iio-sensor-proxy/package.nix
++++ b/pkgs/by-name/ii/iio-sensor-proxy/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
++  fetchpatch2,
+   glib,
+   cmake,
+   libxml2,
+@@ -26,6 +27,26 @@ stdenv.mkDerivation rec {
+     hash = "sha256-MAfh6bgh39J5J3rlyPjyCkk5KcfWHMZLytZcBRPHaJE=";
    };
  
--  vendorHash = "sha256-Dh+HTUM3uD/l2g4R0hFEtrzjlrOcZQf2S3ELXKWl01U=";
-+  vendorHash = "sha256-SsKypfsr1woHah9rIyFnUNdp0mTde7k++E2CfE22LK4=";
- 
-   subPackages = [ "cmd/golangci-lint" ];
- 
++  # Fix devices with cros-ec-accel, like Chromebooks and Framework Laptop 12
++  # https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/400
++  patches = [
++    (fetchpatch2 {
++      name = "mr400_1.patch";
++      url = "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/commit/f35d293e65841a3b9c0de778300c7fa58b181fd0.patch";
++      hash = "sha256-Gk8Wpy+KFhHAsR3XklcsL3Eo4fHjQuFT6PCN5hz9KHk=";
++    })
++    (fetchpatch2 {
++      name = "mr400_2.patch";
++      url = "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/commit/7416edf4da98d8e3b75f9eddb7e5c488ac4a4c54.patch";
++      hash = "sha256-5UnYam6P+paBHAI0qKXDAvrFM8JYhRVTUFePRTHCp+U=";
++    })
++    (fetchpatch2 {
++      name = "mr400_3.patch";
++      url = "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/commit/d00109194422a4fe3e9a7bc1235ffc492459c61a.patch";
++      hash = "sha256-58KrXbdpR1eWbPmsr8b0ke67hX5J0o0gtqzrz3dc+ck=";
++    })
++  ];
++
+   postPatch = ''
+     # upstream meson.build currently doesn't have an option to change the default polkit dir
+     substituteInPlace data/meson.build \
