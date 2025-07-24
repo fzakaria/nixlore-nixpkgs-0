@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inkscape-extensions.textext: 1.11.1 -> 1.12.0
-Date: Thu, 24 Jul 2025 01:58:14 +0000
-Message-ID: <427938.patch.a723f6f76d8b@nixpkgs.nixlore.dev>
-In-Reply-To: <427938@nixpkgs.nixlore.dev>
-References: <427938@nixpkgs.nixlore.dev>
+Subject: Package Request: bloodhound-ce
+Date: Thu, 24 Jul 2025 02:01:29 +0000
+Message-ID: <427939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427938/commits/a723f6f76d8bfec0ac4b5d14dbbcd3b66cb532f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427939
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/inkscape/extensions/textext/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/applications/graphics/inkscape/extensions/textext/default.nix b/pkgs/applications/graphics/inkscape/extensions/textext/default.nix
-index 2d17a745202b..25d9fd64f23a 100644
---- a/pkgs/applications/graphics/inkscape/extensions/textext/default.nix
-+++ b/pkgs/applications/graphics/inkscape/extensions/textext/default.nix
-@@ -21,14 +21,14 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "textext";
--  version = "1.11.1";
-+  version = "1.12.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "textext";
-     repo = "textext";
-     tag = version;
--    sha256 = "sha256-eqyS3P+FrwwO567GBBOLk53fC6ROG6mZKHL1RGDPLpM=";
-+    sha256 = "sha256-Ka8NIvzhMZYPlc3q0U5Je7eXyBT61dJ3O++ETl+D7w0=";
-   };
- 
-   patches = [
+The current bloodhound package in nixpkgs refers to version 4.3.1, which is the legacy GUI version of BloodHound, which is deprecated since 2023. It may be useful to keep this package anyway, because some ingestors produce files which are only working with this version of bloodhound.
+
+However, the BloodHound project has moved to a new web-based architecture. It's being shipped as bloodhound-ce and it would be great to have this in nixpkgs too.
+
+### Upstream homepage
+https://specterops.io/bloodhound-community-edition/
+
+### Source URL
+https://github.com/SpecterOps/BloodHound
+
+### License
+Apache-2.0
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an open pull request or in Nixpkgs Unstable.
+- [x] I assert that this is not a duplicate of any known issue.
+- [x] I assert that I have read the NixOS Code of Conduct and agree to abide by it.
+
+---
+
+mention #81418
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/427939
