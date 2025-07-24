@@ -1,41 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fleet: 4.70.1 -> 4.71.0
-Date: Thu, 24 Jul 2025 01:42:53 +0000
-Message-ID: <427934.patch.41e9b384e12b@nixpkgs.nixlore.dev>
-In-Reply-To: <427934@nixpkgs.nixlore.dev>
-References: <427934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdcc-cli: init at 0.1.0
+Date: Thu, 24 Jul 2025 01:43:34 +0000
+Message-ID: <427799.rc2227098423@nixpkgs.nixlore.dev>
+In-Reply-To: <427799.patch.05c9cbdbc5d7@nixpkgs.nixlore.dev>
+References: <427799@nixpkgs.nixlore.dev> <427799.patch.05c9cbdbc5d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427934/commits/41e9b384e12b6b0613a0e621a0ff817bb7cc1ec2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427799#discussion_r2227098423
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fleet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/xd/xdcc-cli/package.nix b/pkgs/by-name/xd/xdcc-cli/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    repo = "xdcc-cli";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-rPMerxQLB+/S3FtM4e5lCk0yAOUtWRhA8debwxbqmNI=";
+> +  };
+> +
+> +  cargoHash = "sha256-qAQkKGyLEUR4Pf5KVjqBsdyFxsgD/docRWKrQsf7KVo=";
+> +
+> +  nativeCheckInputs = [ versionCheckHook ];
 
-diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
-index 4a366fe43b3d..1424d5860612 100644
---- a/pkgs/by-name/fl/fleet/package.nix
-+++ b/pkgs/by-name/fl/fleet/package.nix
-@@ -7,15 +7,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fleet";
--  version = "4.70.1";
-+  version = "4.71.0";
- 
-   src = fetchFromGitHub {
-     owner = "fleetdm";
-     repo = "fleet";
-     tag = "fleet-v${finalAttrs.version}";
--    hash = "sha256-YNb4gjHgIyCrKD/1kiJb6J+JHn/uyFb2PyoRtOGbohY=";
-+    hash = "sha256-nkSW3209rI3pNK6WTB0HSg5XVs6ZtKfEf8hP5OKMN/4=";
-   };
--  vendorHash = "sha256-mlZO7wxZamI7xjvZ+ncTkiqTsXhNhjjE0JI5+8bPbv0=";
-+  vendorHash = "sha256-UOY9W2ULh2eNIfUmyU38nZCVWNTWIDTf7GBBkptrlTQ=";
- 
-   subPackages = [
-     "cmd/fleet"
+```suggestion
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+```
