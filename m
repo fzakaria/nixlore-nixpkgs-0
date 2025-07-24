@@ -1,38 +1,18 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-rpi: fix eval on darwin
-Date: Thu, 24 Jul 2025 11:20:14 +0000
-Message-ID: <428023.patch.172db2e61ceb@nixpkgs.nixlore.dev>
-In-Reply-To: <428023@nixpkgs.nixlore.dev>
-References: <428023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igir: 2.11.0 -> 4.1.1
+Date: Thu, 24 Jul 2025 11:20:51 +0000
+Message-ID: <427846.r3051230249@nixpkgs.nixlore.dev>
+In-Reply-To: <427846@nixpkgs.nixlore.dev>
+References: <427846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428023/commits/172db2e61cebf7c26c8ce4d0bb4d946fb93c4ca7
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427846#pullrequestreview-3051230249
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`meta.platforms` should only contain Linux platforms.
----
- pkgs/os-specific/linux/kernel/linux-rpi.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-index db13fbdf2426..ebb02db7ae23 100644
---- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-@@ -43,12 +43,12 @@ lib.overrideDerivation
-       extraMeta =
-         if (rpiVersion < 3) then
-           {
--            platforms = with lib.platforms; arm;
-+            platforms = with lib.platforms; lib.intersectLists arm linux;
-             hydraPlatforms = [ ];
-           }
-         else
-           {
--            platforms = with lib.platforms; arm ++ aarch64;
-+            platforms = with lib.platforms; lib.intersectLists (arm ++ aarch64) linux;
-             hydraPlatforms = [ "aarch64-linux" ];
-           };
-       ignoreConfigErrors = true;
+1. Squash your commits, here only one should remain.
+2. The correct title (to both commit and PR) would be `igir: OLD -> NEW` (replace those with old and new versions respectively)
