@@ -1,15 +1,17 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-init: modernize
-Date: Thu, 24 Jul 2025 03:42:50 +0000
-Message-ID: <427894.merged.1753328570@nixpkgs.nixlore.dev>
-In-Reply-To: <427894@nixpkgs.nixlore.dev>
-References: <427894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mihomo: backport security patches
+Date: Thu, 24 Jul 2025 03:43:38 +0000
+Message-ID: <427870.r3049870508@nixpkgs.nixlore.dev>
+In-Reply-To: <427870@nixpkgs.nixlore.dev>
+References: <427870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427870#pullrequestreview-3049870508
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3480b5191b5dbb8cc3df8df30d16c5c4bdedeeda.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
