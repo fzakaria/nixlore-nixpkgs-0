@@ -1,23 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/build: build nixpkgs tarball
-Date: Thu, 24 Jul 2025 07:39:59 +0000
-Message-ID: <427434.rc2227693891@nixpkgs.nixlore.dev>
-In-Reply-To: <427434.patch.bfb20b9feada@nixpkgs.nixlore.dev>
-References: <427434@nixpkgs.nixlore.dev> <427434.patch.bfb20b9feada@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.81.0 -> 1.82.0
+Date: Thu, 24 Jul 2025 07:55:38 +0000
+Message-ID: <427433.r3050535532@nixpkgs.nixlore.dev>
+In-Reply-To: <427433@nixpkgs.nixlore.dev>
+References: <427433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427434#discussion_r2227693891
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427433#pullrequestreview-3050535532
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/default.nix b/ci/default.nix
-> @@ -113,4 +113,12 @@ in
->      minimum = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.minimum; };
->    };
->    shell = import ../shell.nix { inherit nixpkgs system; };
-> +  tarball = import ../pkgs/top-level/make-tarball.nix {
-> +    nixpkgs = nixpkgs';
+Approved.
 
-Ah, that's bad. This means we will always only test the pinned nixpkgs tarball building. But ofc, we need the current checkout.
+Tested on x86_64-linux :heavy_check_mark:
+
+Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>
