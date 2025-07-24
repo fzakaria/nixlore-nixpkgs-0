@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adios2: build on loongarch64
-Date: Thu, 24 Jul 2025 18:21:58 +0000
-Message-ID: <427895.merged.1753381318@nixpkgs.nixlore.dev>
-In-Reply-To: <427895@nixpkgs.nixlore.dev>
-References: <427895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.14 -> 1.39.13
+Date: Thu, 24 Jul 2025 18:30:03 +0000
+Message-ID: <427873.r3052760216@nixpkgs.nixlore.dev>
+In-Reply-To: <427873@nixpkgs.nixlore.dev>
+References: <427873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427895
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427873#pullrequestreview-3052760216
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1466b0769b39f295591267b01e79a1817b36994.
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>
