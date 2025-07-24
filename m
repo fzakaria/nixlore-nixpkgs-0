@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] gocryptfs: 2.5.4 -> 2.6.0
-Date: Thu, 24 Jul 2025 02:09:16 +0000
-Message-ID: <427942.patch.dc0acd45851b@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] go-licence-detector: 0.9.0 -> 0.9.1
+Date: Thu, 24 Jul 2025 02:09:17 +0000
+Message-ID: <427942.patch.1e1803c7684e@nixpkgs.nixlore.dev>
 In-Reply-To: <427942@nixpkgs.nixlore.dev>
 References: <427942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/dc0acd45851b385faea31997eda780c30e34bdba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/1e1803c7684ef3182f23400c78cea3c9d16c27a5
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/elastic/go-licence-detector/releases/tag/v0.9.1
+Diff: https://github.com/elastic/go-licence-detector/compare/v0.9.0...v0.9.1
 ---
- pkgs/by-name/go/gocryptfs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/go/go-licence-detector/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/go/gocryptfs/package.nix b/pkgs/by-name/go/gocryptfs/package.nix
-index 7c25e508a09f..eace2edb9f10 100644
---- a/pkgs/by-name/go/gocryptfs/package.nix
-+++ b/pkgs/by-name/go/gocryptfs/package.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/by-name/go/go-licence-detector/package.nix b/pkgs/by-name/go/go-licence-detector/package.nix
+index f4e1d3f66c8b..7e6fb1aacfcd 100644
+--- a/pkgs/by-name/go/go-licence-detector/package.nix
++++ b/pkgs/by-name/go/go-licence-detector/package.nix
+@@ -6,20 +6,15 @@
  
  buildGoModule rec {
-   pname = "gocryptfs";
--  version = "2.5.4";
-+  version = "2.6.0";
+   pname = "go-licence-detector";
+-  version = "0.9.0";
++  version = "0.9.1";
  
    src = fetchFromGitHub {
-     owner = "rfjakob";
-     repo = "gocryptfs";
+     owner = "elastic";
+     repo = "go-licence-detector";
      rev = "v${version}";
--    sha256 = "sha256-lDIKMcZLAE1ehijzhpx6G966xzdhusT40Dy06LXBn74=";
-+    sha256 = "sha256-zvem4Uc+pNCDVMsnl/BwMYLp3DSYnYy6jwWM2kduq7k=";
+-    hash = "sha256-z2fJsDnDhD/0fF1QEQIKB398TqAsug1Ye5LbGpJWyfE=";
++    hash = "sha256-Mo4eBBP9UueLEMVnxndatizDaxVyZuHACvFoV38dRVI=";
    };
  
--  vendorHash = "sha256-WfTJ8TuFupEa391XQMDl3hKTjrmRHJqvYb1haAGHW/U=";
-+  vendorHash = "sha256-dvOROh5TsMl+52RvKmDG4ftNv3WF19trgttu5BGWktU=";
+-  postPatch = ''
+-    substituteInPlace go.mod \
+-      --replace-fail "go 1.24.5" "go 1.24"
+-  '';
+-
+   vendorHash = "sha256-quFa2gBPsyRMOBde+KsIF8NCHYSF+X9skvIWnpm2Nss=";
  
-   nativeBuildInputs = [
-     makeWrapper
+   meta = with lib; {
