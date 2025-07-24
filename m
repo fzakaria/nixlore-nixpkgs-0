@@ -1,43 +1,38 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] alsa-firmware: use finalAttrs pattern
-Date: Thu, 24 Jul 2025 14:17:35 +0000
-Message-ID: <428071.patch.56e62fe9b968@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] alsa-firmware: remove use of with lib;
+Date: Thu, 24 Jul 2025 14:17:36 +0000
+Message-ID: <428071.patch.4095abd64e6b@nixpkgs.nixlore.dev>
 In-Reply-To: <428071@nixpkgs.nixlore.dev>
 References: <428071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428071/commits/56e62fe9b96835adc34648fb49001a6864dc36cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428071/commits/4095abd64e6b74344d00d61b5c888ff1f1e88f69
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alsa-firmware/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/al/alsa-firmware/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/al/alsa-firmware/package.nix b/pkgs/by-name/al/alsa-firmware/package.nix
-index af5cae0fb1f4..8a904508e7e0 100644
+index 8a904508e7e0..97b2244c8a65 100644
 --- a/pkgs/by-name/al/alsa-firmware/package.nix
 +++ b/pkgs/by-name/al/alsa-firmware/package.nix
-@@ -7,12 +7,12 @@
-   fetchpatch,
- }:
+@@ -47,11 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
+     rm -rf $out/bin
+   '';
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "alsa-firmware";
-   version = "1.2.4";
- 
-   src = fetchurl {
--    url = "mirror://alsa/firmware/alsa-firmware-${version}.tar.bz2";
-+    url = "mirror://alsa/firmware/alsa-firmware-${finalAttrs.version}.tar.bz2";
-     hash = "sha256-tnttfQi8/CR+9v8KuIqZwYgwWjz1euLf0LzZpbNs1bs=";
+-  meta = with lib; {
++  meta = {
+     homepage = "http://www.alsa-project.org/";
+     description = "Soundcard firmwares from the alsa project";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ l-as ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ l-as ];
    };
- 
-@@ -54,4 +54,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ l-as ];
-   };
--}
-+})
+ })
