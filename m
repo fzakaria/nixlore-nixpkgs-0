@@ -1,17 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/eval: fail on asserts when generating attrpaths
-Date: Thu, 24 Jul 2025 11:03:38 +0000
-Message-ID: <426629.c3113032571@nixpkgs.nixlore.dev>
-In-Reply-To: <426629@nixpkgs.nixlore.dev>
-References: <426629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x11_ssh_askpass: replace xmkmf with autoconf
+Date: Thu, 24 Jul 2025 11:07:29 +0000
+Message-ID: <426780.c3113043889@nixpkgs.nixlore.dev>
+In-Reply-To: <426780@nixpkgs.nixlore.dev>
+References: <426780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426629#issuecomment-3113032571
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426780#issuecomment-3113043889
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not merging because of a regression in https://github.com/NixOS/nixpkgs/pull/427219#issuecomment-3113024199.
+## `nixpkgs-review` result
 
-Edit: Will wait for the channel to be unblocked in case there are any other eval errors hiding that require a revert of the linux commit.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426780`
+Commit: `76f768a360dafc0189b6240675bebb36abc291ba`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- x11_ssh_askpass
+- x11_ssh_askpass.man
