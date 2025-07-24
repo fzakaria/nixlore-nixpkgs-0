@@ -1,20 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware.fw-fanctrl: add package option and refactor using lib.attrsets.recursiveUpdate
-Date: Thu, 24 Jul 2025 20:38:06 +0000
-Message-ID: <428029.c3114855163@nixpkgs.nixlore.dev>
-In-Reply-To: <428029@nixpkgs.nixlore.dev>
-References: <428029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy-bin: 1.34.3 -> 1.35.0
+Date: Thu, 24 Jul 2025 20:40:13 +0000
+Message-ID: <428044.merged.1753389613@nixpkgs.nixlore.dev>
+In-Reply-To: <428044@nixpkgs.nixlore.dev>
+References: <428044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428029#issuecomment-3114855163
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428044
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto happy to talk to you interactively, if you want to learn that rebase process. Hanging around at https://matrix.to/#/#framework:nixos.org (also via DM).
-
-- package option :+1: 
-- attrsets.recursiveUpdate :+1: 
-
-There are also some unaddressed points in the initial PR that can be addresses separately.
+Merged into master as 59f73fa14403c5ff6cf1e1a752675e8a5546a4e0.
