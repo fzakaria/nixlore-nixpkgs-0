@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.huaweicloud: 1.76.4 -> 1.76.5
-Date: Thu, 24 Jul 2025 04:43:56 +0000
-Message-ID: <427649.merged.1753332236@nixpkgs.nixlore.dev>
-In-Reply-To: <427649@nixpkgs.nixlore.dev>
-References: <427649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] newsflash: 4.0.3 -> 4.1.2
+Date: Thu, 24 Jul 2025 07:40:29 +0000
+Message-ID: <427625.r3050469903@nixpkgs.nixlore.dev>
+In-Reply-To: <427625@nixpkgs.nixlore.dev>
+References: <427625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427649
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427625#pullrequestreview-3050469903
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c9f0a4a82d3812df8888d5710ac3551d527a6b4.
+Tested on x86_64-linux :heavy_check_mark:
+
+I see the format action failed. How did you format the package file? When I run `nix-shell --run treefmt`, the file is formatted back to what it was. Should we drop the fomatting commit?
