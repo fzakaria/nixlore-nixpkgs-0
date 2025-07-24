@@ -1,122 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chex: 0.1.89 -> 0.1.90
-Date: Thu, 24 Jul 2025 01:11:26 +0000
-Message-ID: <427903.c3111627434@nixpkgs.nixlore.dev>
-In-Reply-To: <427903@nixpkgs.nixlore.dev>
-References: <427903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nmh: adopt package
+Date: Thu, 24 Jul 2025 01:12:18 +0000
+Message-ID: <427926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427903#issuecomment-3111627434
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427926
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- Changed source to mirror to fix build determinism (`nix build -f . nmh --rebuild`)
+- Removed unneeded package code.
+- Added myself to `meta.maintainers`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 427903`
-Commit: `fc9f3a7fd9a9597db54b63bbc0cb33c28a8bd32e`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 96 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.chex
-- python312Packages.chex.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowjax
-- python312Packages.flowjax.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python312Packages.paramax
-- python312Packages.paramax.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.chex
-- python313Packages.chex.dist
-- python313Packages.equinox
-- python313Packages.equinox.dist
-- python313Packages.flowmc
-- python313Packages.flowmc.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.lineax
-- python313Packages.lineax.dist
-- python313Packages.optax
-- python313Packages.optax.dist
-- python313Packages.optax.testsout
-- python313Packages.optimistix
-- python313Packages.optimistix.dist
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
-- python313Packages.paramax
-- python313Packages.paramax.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/427926
+base-commit: 9a18a47c113c1468e20327de1f4c82a77bbd32e1
