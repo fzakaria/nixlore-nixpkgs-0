@@ -1,33 +1,34 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] nixos/systemd-oomd: Drop swap ordering
-Date: Thu, 24 Jul 2025 05:45:38 +0000
-Message-ID: <427968.patch.6160af2a3605@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] nixos/tests/systemd-initrd-luks-tpm2: Fix on aarch64-linux
+Date: Thu, 24 Jul 2025 05:45:39 +0000
+Message-ID: <427968.patch.4dd4e54e2ce4@nixpkgs.nixlore.dev>
 In-Reply-To: <427968@nixpkgs.nixlore.dev>
 References: <427968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427968/commits/6160af2a3605afa9ffe7c322199cfbdd53215764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427968/commits/4dd4e54e2ce4a669d1bc139ae2783f24fa18c580
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ordering is present in the upstream unit in 258
----
- nixos/modules/system/boot/systemd/oomd.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Systemd wants you to run tpm unlock on a machine with the TCG
+bits of OVMF enabled. If not it just bails out with
 
-diff --git a/nixos/modules/system/boot/systemd/oomd.nix b/nixos/modules/system/boot/systemd/oomd.nix
-index b69cfd472165..90c786ec5c22 100644
---- a/nixos/modules/system/boot/systemd/oomd.nix
-+++ b/nixos/modules/system/boot/systemd/oomd.nix
-@@ -50,9 +50,6 @@ in
-       "systemd-oomd.socket"
-     ];
- 
--    systemd.services.systemd-oomd.after = [
--      "swap.target" # TODO: drop after systemd v258
--    ];
-     systemd.services.systemd-oomd.wantedBy = [ "multi-user.target" ];
- 
-     environment.etc."systemd/oomd.conf".text = utils.systemdUtils.lib.settingsToSections cfg.settings;
+No TPM2 hardware discovered and EFI firmware does not see it either, falling back to traditional unlocking
+---
+ nixos/tests/systemd-initrd-luks-tpm2.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/tests/systemd-initrd-luks-tpm2.nix b/nixos/tests/systemd-initrd-luks-tpm2.nix
+index 20e203b0e86b..6cc42bbbda73 100644
+--- a/nixos/tests/systemd-initrd-luks-tpm2.nix
++++ b/nixos/tests/systemd-initrd-luks-tpm2.nix
+@@ -11,6 +11,7 @@
+         useBootLoader = true;
+         # Booting off the TPM2-encrypted device requires an available init script
+         mountHostNixStore = true;
++        efi.OVMF = pkgs.OVMFFull; # this really should be the default. Only OVMFFull contains TCG
+         useEFIBoot = true;
+         tpm.enable = true;
+       };
