@@ -1,72 +1,39 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] dwm: modernize
-Date: Thu, 24 Jul 2025 02:08:25 +0000
-Message-ID: <427942.patch.8764e26bd16e@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] libstaden-read: 1.15.0 -> 1-15-1
+Date: Thu, 24 Jul 2025 02:08:26 +0000
+Message-ID: <427942.patch.ed4163c491ab@nixpkgs.nixlore.dev>
 In-Reply-To: <427942@nixpkgs.nixlore.dev>
 References: <427942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/8764e26bd16ecac263f2d0dc0a09a185aa4ab3a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/ed4163c491ab45db16d92965f0e24602480d0f2f
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dw/dwm/package.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/by-name/li/libstaden-read/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/dw/dwm/package.nix b/pkgs/by-name/dw/dwm/package.nix
-index 43a27b4f86a2..39dcd69080b4 100644
---- a/pkgs/by-name/dw/dwm/package.nix
-+++ b/pkgs/by-name/dw/dwm/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchzip,
-   libX11,
-   libXinerama,
-   libXft,
-@@ -16,13 +16,13 @@
-   gitUpdater,
- }:
+diff --git a/pkgs/by-name/li/libstaden-read/package.nix b/pkgs/by-name/li/libstaden-read/package.nix
+index 877c5042ff84..bf431ad89e0b 100644
+--- a/pkgs/by-name/li/libstaden-read/package.nix
++++ b/pkgs/by-name/li/libstaden-read/package.nix
+@@ -11,14 +11,14 @@
+ stdenv.mkDerivation (finalAttrs: {
+   # Same name as the Debian library
+   pname = "libstaden-read";
+-  version = "1.15.0";
++  version = "1-15-1";
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "dwm";
-   version = "6.5";
- 
--  src = fetchurl {
--    url = "https://dl.suckless.org/dwm/${pname}-${version}.tar.gz";
--    sha256 = "sha256-Ideev6ny+5MUGDbCZmy4H0eExp1k5/GyNS+blwuglyk=";
-+  src = fetchzip {
-+    url = "https://dl.suckless.org/dwm/dwm-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-Cc4B8evvuRxOjbeOhg3oAs3Nxi/msxWg950/eiq536w=";
+   src = fetchFromGitHub {
+     owner = "jkbonfield";
+     repo = "io_lib";
+     rev = "io_lib-" + builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-2Dlx+MXmqar81/Xmf0oE+6lWX461EDYijiZsZf/VD28=";
++    hash = "sha256-X96gFrefH2NAp4+fvVLXHP9FbF04gQOWLm/tAFJPgR8=";
    };
  
-   nativeBuildInputs = lib.optional stdenv.hostPlatform.isStatic pkg-config;
-@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
-     url = "git://git.suckless.org/dwm";
-   };
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://dwm.suckless.org/";
-     description = "Extremely fast, small, and dynamic window manager for X";
-     longDescription = ''
-@@ -70,9 +70,9 @@ stdenv.mkDerivation rec {
-       multiple tags. Selecting certain tags displays all windows with these
-       tags.
-     '';
--    license = licenses.mit;
--    maintainers = with maintainers; [ neonfuz ];
--    platforms = platforms.all;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ neonfuz ];
-+    platforms = lib.platforms.all;
-     mainProgram = "dwm";
-   };
--}
-+})
+   patches = [
