@@ -1,27 +1,24 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
-Date: Thu, 24 Jul 2025 17:06:41 +0000
-Message-ID: <428076.rc2229086827@nixpkgs.nixlore.dev>
-In-Reply-To: <428076.rc2228728721@nixpkgs.nixlore.dev>
-References: <428076@nixpkgs.nixlore.dev> <428076.rc2228728721@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jul 2025 17:09:12 +0000
+Message-ID: <428076.c3114224207@nixpkgs.nixlore.dev>
+In-Reply-To: <428076@nixpkgs.nixlore.dev>
+References: <428076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#discussion_r2229086827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#issuecomment-3114224207
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -234,21 +208,9 @@ lib.makeExtensible (
-> [...]
-> -        in
-> -        if !self ? ${attribute} then
-> -          throw "The minimum supported Nix version is ${minver} (declared in lib/minver.nix), but pkgs.nixVersions.${attribute} does not exist."
-> -        else
-> -          nix;
-> +      # Lix has forked from Nix 2.18 and exposes its `builtins.nixVersion` as "2.18.3-lix".
-> +      # Thus, this is technically the minimum supported nix version.
-> +      minimum = pkgs.lix;
+> If we just compare minimum vs latest, then:
+> 
+> * If we check only latest in Nixpkgs, we risk using features that older versions don't understand.
+> * If we check only minimum in Nixpkgs, we can still rely on both Nix and Lix having a strong incentive to be able to evaluate older code.
 
-I think that since the Nix team’s policy is to only support the latest version and the default version(s?) in Nixpkgs, `minimum` doesn’t make much sense at this point. But I do think putting 2.18 in `lib/minver.nix` makes sense as a “language, cache, etc. baseline” in lieu of a better versioning scheme for those. Maybe having a specific package alias for the baseline doesn’t make sense, though, if it’ll only be consumed by CI that can manually select what to use. That means `minver.nix` could drift from reality, but in the absence of actual Nix 2.18 it’s already a little fuzzy.
+I think we can expect newer versions to generally have better performance, though, which is important for CI. (Though I know both Nix and Lix have had regressions on this front, but I believe the recent trend is upwards for both.)
+
+> My current gut feel is going towards: We should define both a minimum Nix and a minimum Lix version and test against both of these. But only these, not stable or latest - that would use too many resources.
+
+I feel like we should certainly test against default, right? Default is what we actually ship. Non‐default latest versions are less relevant by any metric.
