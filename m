@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] quantlib: 1.38 -> 1.39
-Date: Thu, 24 Jul 2025 02:09:18 +0000
-Message-ID: <427942.patch.8974d3a9c4b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] duff: unpin autotools
+Date: Thu, 24 Jul 2025 02:09:19 +0000
+Message-ID: <427942.patch.a69e41e8b752@nixpkgs.nixlore.dev>
 In-Reply-To: <427942@nixpkgs.nixlore.dev>
 References: <427942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/8974d3a9c4b9f246bf4073a1a4ea5026557f9eed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427942/commits/a69e41e8b75268ccd5a699e4af18d805bd5c9301
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qu/quantlib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/qu/quantlib/package.nix b/pkgs/by-name/qu/quantlib/package.nix
-index fc8555fc7cb8..978bd6a8ecd1 100644
---- a/pkgs/by-name/qu/quantlib/package.nix
-+++ b/pkgs/by-name/qu/quantlib/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a31a981e57e2..16a3d6c2cc87 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2786,9 +2786,7 @@ with pkgs;
+     dub-to-nix
+     ;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quantlib";
--  version = "1.38";
-+  version = "1.39";
+-  duff = callPackage ../tools/filesystems/duff {
+-    autoreconfHook = buildPackages.autoreconfHook269;
+-  };
++  duff = callPackage ../tools/filesystems/duff { };
  
-   outputs = [
-     "out"
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "lballabio";
-     repo = "QuantLib";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-4a86sGUOz/B5IQHE41r5+OTvR9es4FgXeufy3bKRWAc=";
-+    hash = "sha256-UrFamEIeFTR0finNGESlDYbvrmD8jtv73tDUJ17P7WA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+   dvtm = callPackage ../tools/misc/dvtm {
+     # if you prefer a custom config, write the config.h in dvtm.config.h
