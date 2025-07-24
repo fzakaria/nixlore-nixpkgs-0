@@ -1,45 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtbase: backport fix for HTTP/2 stream corruption
-Date: Thu, 24 Jul 2025 18:39:54 +0000
-Message-ID: <428127.patch.36d94b3e6343@nixpkgs.nixlore.dev>
-In-Reply-To: <428127@nixpkgs.nixlore.dev>
-References: <428127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic-unwrapped: 2.17.2 -> 2.18.0
+Date: Thu, 24 Jul 2025 18:42:15 +0000
+Message-ID: <428119.c3114479789@nixpkgs.nixlore.dev>
+In-Reply-To: <428119@nixpkgs.nixlore.dev>
+References: <428119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428127/commits/36d94b3e6343bb15306333ccb5dd126496478c8e
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428119#issuecomment-3114479789
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recommended by KDE.
----
- .../development/libraries/qt-6/modules/qtbase/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-index df8286ee8f46..62b18f42dcb5 100644
---- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-@@ -80,6 +80,7 @@
-   libinput,
-   # options
-   qttranslations ? null,
-+  fetchpatch,
- }:
- 
- let
-@@ -217,6 +218,13 @@ stdenv.mkDerivation rec {
-     ./qmlimportscanner-import-path.patch
-     # don't pass qtbase's QML directory to qmlimportscanner if it's empty
-     ./skip-missing-qml-directory.patch
-+
-+    # Backport patch recommended by KDE to fix HTTP2 stream corruption issues
-+    # FIXME: remove in 6.9.2
-+    (fetchpatch {
-+      url = "https://invent.kde.org/qt/qt/qtbase/-/commit/904aec2f372e2981af19bf762583a0ef42ec6bb9.diff";
-+      hash = "sha256-bSf4TgYUk7Ariu37NHGQKv6wFArVpQLlnHCTbCFzAfI=";
-+    })
-   ];
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+Ah it was made between me checking and making this PR. Closing this and leaving a review on the other one.
