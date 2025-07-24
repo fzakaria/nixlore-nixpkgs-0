@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] glab: 1.61.0 -> 1.62.0, cleanup
-Date: Thu, 24 Jul 2025 17:26:27 +0000
-Message-ID: <426485.rc2229125015@nixpkgs.nixlore.dev>
-In-Reply-To: <426485.rc2227938468@nixpkgs.nixlore.dev>
-References: <426485@nixpkgs.nixlore.dev> <426485.rc2227938468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: remove +1 footer
+Date: Thu, 24 Jul 2025 17:26:39 +0000
+Message-ID: <426306.c3114269153@nixpkgs.nixlore.dev>
+In-Reply-To: <426306@nixpkgs.nixlore.dev>
+References: <426306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426485#discussion_r2229125015
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426306#issuecomment-3114269153
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glab/package.nix b/pkgs/by-name/gl/glab/package.nix
-> @@ -3,35 +3,49 @@
-> [...]
->  
->    src = fetchFromGitLab {
->      owner = "gitlab-org";
->      repo = "cli";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-pouFnmHCfRFDy+MMbRI82o73jO8hRewHeXgGnJ4hnww=";
-> +    hash = "sha256-+dXMlNc54i/vEwYV0YRKXrdWejcgfXFW+tFq3tf8TZY=";
-> +    leaveDotGit = true;
+> > Since we all have more important things to do, I will just close this here.
+> 
+> Appreciate you raising the issue, Wolfgang. I swear, I'm not trying to be ornery and irascible. 😀
 
-No problem, I've learned something :)
+I want to echo this, and I admire your ability and efforts to move large or controversial issues and PRs forward.
