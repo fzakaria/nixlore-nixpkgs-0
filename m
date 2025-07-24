@@ -1,53 +1,62 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phira-mp: init at 0.1.0-unstable-2025-06-10
-Date: Thu, 24 Jul 2025 23:01:04 +0000
-Message-ID: <428178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phira-mp: init at 0.1.0-unstable-2025-06-10
+Date: Thu, 24 Jul 2025 23:01:05 +0000
+Message-ID: <428178.patch.20b47638b46c@nixpkgs.nixlore.dev>
+In-Reply-To: <428178@nixpkgs.nixlore.dev>
+References: <428178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428178/commits/20b47638b46c217d1b5feb6cbd80a420d9abddd0
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ph/phira-mp/package.nix | 37 ++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/ph/phira-mp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428178
-base-commit: e4b5e2136f93bc4ed68fac5df9819f81b6b70b90
+diff --git a/pkgs/by-name/ph/phira-mp/package.nix b/pkgs/by-name/ph/phira-mp/package.nix
+new file mode 100644
+index 000000000000..4d9575ec71eb
+--- /dev/null
++++ b/pkgs/by-name/ph/phira-mp/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
++  openssl,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "phira-mp";
++  # 0.1.0 does not build because the time crate is too old and is incompatible with Rust 1.80.0 or later.
++  version = "0.1.0-unstable-2025-06-10";
++
++  src = fetchFromGitHub {
++    owner = "TeamFlos";
++    repo = "phira-mp";
++    rev = "30b481117af8d17cbfcca88de460e4a407a4cb67";
++    hash = "sha256-oKQbym627+7ghD7LRI0PaYWzqIm8PinjmUgqlkvDKRA=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  cargoHash = "sha256-fkGB9qgOxroOjfQMwXfJqSVWB1S7T+ndYVYEmGrqtIs=";
++
++  buildInputs = [ openssl ];
++
++  meta = {
++    description = "Multiplayer server for the rhythm game Phira";
++    homepage = "https://github.com/TeamFlos/phira-mp";
++    maintainers = with lib.maintainers; [ ulysseszhan ];
++    license = lib.licenses.unfree; # https://github.com/TeamFlos/phira-mp/issues/7
++    platforms = lib.platforms.unix;
++    mainProgram = "phira-mp-server";
++  };
++
++})
