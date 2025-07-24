@@ -1,15 +1,104 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmcl: 3.6.14 -> 3.6.15
-Date: Thu, 24 Jul 2025 21:18:28 +0000
-Message-ID: <428065.merged.1753391908@nixpkgs.nixlore.dev>
-In-Reply-To: <428065@nixpkgs.nixlore.dev>
-References: <428065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lunasvg, plutosvg, plutovg: Add module testers and cmake config options
+Date: Thu, 24 Jul 2025 21:18:38 +0000
+Message-ID: <428096.c3114995272@nixpkgs.nixlore.dev>
+In-Reply-To: <428096@nixpkgs.nixlore.dev>
+References: <428096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428065
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428096#issuecomment-3114995272
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce078a7cda83c43fae83e9cfee7b9cae59ccdbd4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 428096`
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/16507776326
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- python312Packages.pysdl3
+- python312Packages.pysdl3.dist
+- python313Packages.pysdl3
+- python313Packages.pysdl3.dist
+- tauon
+- tauon.dist
+
+  :white_check_mark: 8 packages built:
+
+- feather-tk
+- hyperhdr
+- lunasvg
+- pcsx2
+- plutosvg
+- plutosvg.dev
+- plutovg
+- sdl3-ttf
+
+---
+### `aarch64-linux`
+
+  :x: 6 packages failed to build:
+
+- python312Packages.pysdl3
+- python312Packages.pysdl3.dist
+- python313Packages.pysdl3
+- python313Packages.pysdl3.dist
+- tauon
+- tauon.dist
+
+  :white_check_mark: 7 packages built:
+
+- feather-tk
+- hyperhdr
+- lunasvg
+- plutosvg
+- plutosvg.dev
+- plutovg
+- sdl3-ttf
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 4 packages failed to build:
+
+- python312Packages.pysdl3
+- python312Packages.pysdl3.dist
+- python313Packages.pysdl3
+- python313Packages.pysdl3.dist
+
+  :white_check_mark: 6 packages built:
+
+- feather-tk
+- lunasvg
+- plutosvg
+- plutosvg.dev
+- plutovg
+- sdl3-ttf
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 4 packages failed to build:
+
+- python312Packages.pysdl3
+- python312Packages.pysdl3.dist
+- python313Packages.pysdl3
+- python313Packages.pysdl3.dist
+
+  :white_check_mark: 6 packages built:
+
+- feather-tk
+- lunasvg
+- plutosvg
+- plutosvg.dev
+- plutovg
+- sdl3-ttf
