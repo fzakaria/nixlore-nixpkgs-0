@@ -1,51 +1,30 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "Ali Rizvi" <contact@frontear.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] nixos/users-groups: New clock system group
-Date: Thu, 24 Jul 2025 05:45:36 +0000
-Message-ID: <427968.patch.f75a8b7e9a61@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] nixos/systemd-oomd: drop old `After=` dependency
+Date: Thu, 24 Jul 2025 05:45:37 +0000
+Message-ID: <427968.patch.107893c8f366@nixpkgs.nixlore.dev>
 In-Reply-To: <427968@nixpkgs.nixlore.dev>
 References: <427968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427968/commits/f75a8b7e9a613ff37fa3d84b2ce0f85dde433de6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427968/commits/107893c8f366230a9297dcb27fa7e646293d861e
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/users-groups.nix | 2 ++
- nixos/modules/misc/ids.nix            | 1 +
- 2 files changed, 3 insertions(+)
+ nixos/modules/system/boot/systemd/oomd.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 59f1b44483df..ad61a4116ef1 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -871,6 +871,7 @@ in
-         render.gid = ids.gids.render;
-         sgx.gid = ids.gids.sgx;
-         shadow.gid = ids.gids.shadow;
-+        clock.gid = ids.gids.clock;
-       };
+diff --git a/nixos/modules/system/boot/systemd/oomd.nix b/nixos/modules/system/boot/systemd/oomd.nix
+index 82a87f00e97b..b69cfd472165 100644
+--- a/nixos/modules/system/boot/systemd/oomd.nix
++++ b/nixos/modules/system/boot/systemd/oomd.nix
+@@ -52,7 +52,6 @@ in
  
-       system.activationScripts.users =
-@@ -1033,6 +1034,7 @@ in
-           cdrom = { };
-           tape = { };
-           kvm = { };
-+          clock = { };
-         };
-       };
+     systemd.services.systemd-oomd.after = [
+       "swap.target" # TODO: drop after systemd v258
+-      "systemd-sysusers.service" # TODO: drop after systemd v257.8
+     ];
+     systemd.services.systemd-oomd.wantedBy = [ "multi-user.target" ];
  
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index 949531d9a83c..b3cf6a063356 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -690,6 +690,7 @@ in
-       rstudio-server = 324;
-       localtimed = 325;
-       automatic-timezoned = 326;
-+      clock = 327;
- 
-       # When adding a gid, make sure it doesn't match an existing
-       # uid. Users and groups with the same name should have equal
