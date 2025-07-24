@@ -1,49 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.pyosohotwaterapi: clean-up
-Date: Thu, 24 Jul 2025 18:57:13 +0000
-Message-ID: <428129.patch.d1815feee49c@nixpkgs.nixlore.dev>
-In-Reply-To: <428129@nixpkgs.nixlore.dev>
-References: <428129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.napalm-ros: add python313 support
+Date: Thu, 24 Jul 2025 19:06:49 +0000
+Message-ID: <428128.c3114566805@nixpkgs.nixlore.dev>
+In-Reply-To: <428128@nixpkgs.nixlore.dev>
+References: <428128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428129/commits/d1815feee49cfcc40323671724197ec3e153232f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428128#issuecomment-3114566805
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pyosohotwaterapi/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyosohotwaterapi/default.nix b/pkgs/development/python-modules/pyosohotwaterapi/default.nix
-index a92dfc256dd2..9ba2348636ff 100644
---- a/pkgs/development/python-modules/pyosohotwaterapi/default.nix
-+++ b/pkgs/development/python-modules/pyosohotwaterapi/default.nix
-@@ -5,7 +5,6 @@
-   fetchFromGitHub,
-   loguru,
-   numpy,
--  pythonOlder,
-   setuptools,
-   unasync,
-   urllib3,
-@@ -16,8 +15,6 @@ buildPythonPackage rec {
-   version = "1.2.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.10";
--
-   src = fetchFromGitHub {
-     owner = "osohotwateriot";
-     repo = "apyosohotwaterapi";
-@@ -25,9 +22,6 @@ buildPythonPackage rec {
-     hash = "sha256-GFjA1RtJC2bxSoH2TIZwEdSAvpteYBTbsS81hhp4Y3E=";
-   };
- 
--  # https://github.com/osohotwateriot/apyosohotwaterapi/pull/3
--  pythonRemoveDeps = [ "pre-commit" ];
--
-   build-system = [
-     setuptools
-     unasync
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 428128`
+
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/16505543327
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.napalm-ros
+- python313Packages.napalm-ros.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.napalm-ros
+- python313Packages.napalm-ros.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
