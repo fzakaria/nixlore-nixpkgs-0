@@ -1,21 +1,25 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/services.dictd: init gcide at 0.54
-Date: Fri, 25 Jul 2025 02:48:41 +0000
-Message-ID: <427615.r3053888061@nixpkgs.nixlore.dev>
-In-Reply-To: <427615@nixpkgs.nixlore.dev>
-References: <427615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assetripper: init at 1.3.0
+Date: Fri, 25 Jul 2025 03:36:05 +0000
+Message-ID: <427561.rc2230065077@nixpkgs.nixlore.dev>
+In-Reply-To: <427561.patch.3090213d52ff@nixpkgs.nixlore.dev>
+References: <427561@nixpkgs.nixlore.dev> <427561.patch.3090213d52ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#pullrequestreview-3053888061
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427561#discussion_r2230065077
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/as/assetripper/package.nix b/pkgs/by-name/as/assetripper/package.nix
+> @@ -0,0 +1,79 @@
+> +{
+> +  autoPatchelfHook,
+> +  buildDotnetModule,
+> +  dbus,
+> +  dotnetCorePackages,
+> +  fetchFromGitHub,
+> +  lib,
 
-Thanks for your contribution! I only realized now that the comments below have reached double digits, but I hope you don't mind that these are what brings your contributions more in line with what Nixpkgs expects.
-
-I haven't tried it out yet, and I don't  fullyunderstand how the build process works, so hopefully someone with more energy or familiarity can provide further insights.
-
-In addition to code suggestions, the commit message for the second commit should be `dictdDBs.gcide: init at 0.53`. Also please remember to squash any fixups at the end, so the history remains clean.
+`lib` is usually the first argument.
