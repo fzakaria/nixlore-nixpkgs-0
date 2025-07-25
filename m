@@ -1,17 +1,29 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mx-puppet-discord: remove
-Date: Fri, 25 Jul 2025 00:42:49 +0000
-Message-ID: <428183.r3053716487@nixpkgs.nixlore.dev>
-In-Reply-To: <428183@nixpkgs.nixlore.dev>
-References: <428183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xapp-thumbnailers: init at 1.2.8
+Date: Fri, 25 Jul 2025 00:43:27 +0000
+Message-ID: <428135.rc2229859602@nixpkgs.nixlore.dev>
+In-Reply-To: <428135.patch.b3ad4503a867@nixpkgs.nixlore.dev>
+References: <428135@nixpkgs.nixlore.dev> <428135.patch.b3ad4503a867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428183#pullrequestreview-3053716487
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428135#discussion_r2229859602
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/xa/xapp-thumbnailers/package.nix b/pkgs/by-name/xa/xapp-thumbnailers/package.nix
+> @@ -0,0 +1,129 @@
+> [...]
+> +    "epub"
+> +    "gimp"
+> +    "jxl"
+> +    "mp3"
+> +    "ora"
+> +    "raw"
+> +    "vorbiscomment"
+> +  ];
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+```suggestion
+
+```
