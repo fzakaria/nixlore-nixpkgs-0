@@ -1,24 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd.disallowedReferences: avoid `null` values, really
-Date: Fri, 25 Jul 2025 10:47:00 +0000
-Message-ID: <428280.rc2230778188@nixpkgs.nixlore.dev>
-In-Reply-To: <428280.rc2230768287@nixpkgs.nixlore.dev>
-References: <428280@nixpkgs.nixlore.dev> <428280.rc2230768287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfonts: 1.2.0 -> 1.3.0
+Date: Fri, 25 Jul 2025 10:48:40 +0000
+Message-ID: <428254.r3054959140@nixpkgs.nixlore.dev>
+In-Reply-To: <428254@nixpkgs.nixlore.dev>
+References: <428254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428280#discussion_r2230778188
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428254#pullrequestreview-3054959140
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -878,8 +878,8 @@ stdenv.mkDerivation (finalAttrs: {
->      lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform)
->        # 'or p' is for manually specified buildPackages as they dont have __spliced
->        (
-> -        builtins.map (p: p.__spliced.buildHost or p) (
-> -          builtins.filter (p: p != null) finalAttrs.nativeBuildInputs
-> +        builtins.filter (p: p != null) (
+Approved.
 
-And the worst part is that Hydra's queue runner doesn't handle this kind of error ideally.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428254`
+Commit: `0c97d9aa61bf366864c26402376848ddcfb84c1b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cfonts
+
+Reviewed-by: dstremur <dstremur@users.noreply.github.com>
