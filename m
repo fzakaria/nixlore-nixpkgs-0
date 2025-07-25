@@ -1,13 +1,13 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pygments: 2.19.1 -> 2.19.2
-Date: Fri, 25 Jul 2025 20:28:44 +0000
-Message-ID: <428030.rc2231953449@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 20:37:57 +0000
+Message-ID: <428030.rc2231966811@nixpkgs.nixlore.dev>
 In-Reply-To: <428030.rc2231747787@nixpkgs.nixlore.dev>
 References: <428030@nixpkgs.nixlore.dev> <428030.rc2231747787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428030#discussion_r2231953449
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428030#discussion_r2231966811
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      hash = "sha256-Y2yyR3zsf4lSU2lwvFM7xDdDVC9wOSrgJjdGAK3VuIc=";
 >      };
 
-I think we should use a hash whenever we can, for reproducibility and security.
+I would see https://github.com/NixOS/nixpkgs/pull/428030#discussion_r2230998791 above in regards to this. I think keeping fetchPypi would be best for now
