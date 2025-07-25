@@ -1,35 +1,55 @@
-From: "crabdancing" <crabdancing@users.noreply.github.com>
+From: "Kernald" <Kernald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: KVMD
-Date: Fri, 25 Jul 2025 01:51:14 +0000
-Message-ID: <428203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kanidm: accept originUrls following rfc8252
+Date: Fri, 25 Jul 2025 01:51:42 +0000
+Message-ID: <428204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428203
-X-GitHub-Login: crabdancing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428204
+X-GitHub-Login: Kernald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Background
+## Things done
 
-KVMD is the main daemon of the 'PiKVM' device, designed as a line of open-source out-of-band management controllers. This lets you control computers remotely at BIOS and early-userspace level. A more detailed explanation about their precise nature is below.
+According to https://datatracker.ietf.org/doc/html/rfc8252#section-7.1, private use URIs should only have a single slash after the scheme component as there's no naming authority. KitchenOwl recently released [a fix](https://github.com/TomBursch/kitchenowl/issues/644) to follow this RFC, making Kanidm unable to provision a OAuth 2 provider with the correct URI.
 
-### Links
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Software website: https://github.com/pikvm/kvmd
-Main project git repo (with primary issue tracker): https://github.com/pikvm/pikvm
-Main project website: https://pikvm.org/
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Explanation
-
-For those less familiar, the idea behind these devices, is that they are small computers that hook up to the various facilities of another machine to control it at a sub-OS level, without any cooperation from the OEM to support such a feature. This allows you to, for instance, see the screen contents as rendered to a virtual monitor for BIOS and early userspace, send keyboard & mouse presses, control ATX signals for forcefully rebooting the machine, etc. This is an incredibly useful feature for homelabs and small datacenters, for situations where other remote management solutions (such as SSH) cannot function. KVMD is the main daemon facilitating this feature for the PiKVM, which makes it a natural first target for making the project more Nix-y.
-
-Of course, reproducible, auditable deployments seem quite critical for such a vital and security sensitive piece of hardware. While it's quite useful to run this on Pi devices in particular, thanks to their embedded form factor, fairly decent amount of processing power, and suite of GPIO pins -- this tooling could in principle be adapted to work on any general-purpose computer, regardless of architecture or brand, which could likely reduce the cost of such solutions for some people. It looks like people have [made progress in this direction in the past](https://github.com/purplepalmdash/pikvmx86), but the lack of Nixification likely made these projects less sustainable.
-
-### Prior art
-
-See @MatthewCroughan's work here: https://github.com/MatthewCroughan/nixkvm/tree/wip (wip branch)
-See drozdziak1's work here: https://github.com/drozdziak1/nixos-pikvm
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/428203
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428204
+base-commit: fa37714856a95ea38212d7340a2c56744861552c
