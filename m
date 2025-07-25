@@ -1,41 +1,22 @@
-From: "Johan Herland" <johan@herland.net>
+From: "joshheinrichs-shopify" <joshheinrichs-shopify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awscli2: Prevent pollution from other Python packages/envs
-Date: Fri, 25 Jul 2025 12:13:45 +0000
-Message-ID: <428297.patch.81c9d2f4bef5@nixpkgs.nixlore.dev>
-In-Reply-To: <428297@nixpkgs.nixlore.dev>
-References: <428297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite-cli: 1.6.6 -> 1.6.7
+Date: Fri, 25 Jul 2025 12:14:02 +0000
+Message-ID: <428199.rc2230935213@nixpkgs.nixlore.dev>
+In-Reply-To: <428199@nixpkgs.nixlore.dev>
+References: <428199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428297/commits/81c9d2f4bef55f5f102ac6878c660fed184d9c97
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428199#discussion_r2230935213
+X-GitHub-Login: joshheinrichs-shopify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prevent awscli2 from being polluted by other packages/environments
-setting $PYTHONPATH or $NIX_PYTHONPATH.
+> diff --git a/pkgs/by-name/ri/rimsort/package.nix b/pkgs/by-name/ri/rimsort/package.nix
+> @@ -72,38 +72,37 @@ stdenv.mkDerivation {
+>      makeBinaryWrapper
+>    ];
+>  
+> -  buildInputs =
 
-Solves https://github.com/NixOS/nixpkgs/issues/47900.
----
- pkgs/by-name/aw/awscli2/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
-index 451bb46c7de1..ebdc30b799a8 100644
---- a/pkgs/by-name/aw/awscli2/package.nix
-+++ b/pkgs/by-name/aw/awscli2/package.nix
-@@ -119,6 +119,14 @@ py.pkgs.buildPythonApplication rec {
-     less
-   ];
- 
-+  # Prevent breakage when running in a Python environment: https://github.com/NixOS/nixpkgs/issues/47900
-+  makeWrapperArgs = [
-+    "--unset"
-+    "NIX_PYTHONPATH"
-+    "--unset"
-+    "PYTHONPATH"
-+  ];
-+
-   nativeCheckInputs = with py.pkgs; [
-     addBinToPathHook
-     jsonschema
+these changes appear to be unrealted. otherwise looks good!
