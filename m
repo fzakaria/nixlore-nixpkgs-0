@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipxe: 1.21.1-unstable-2025-07-16 -> 1.21.1-unstable-2025-07-24
-Date: Fri, 25 Jul 2025 00:24:18 +0000
-Message-ID: <428188.patch.43cabfccc5c4@nixpkgs.nixlore.dev>
-In-Reply-To: <428188@nixpkgs.nixlore.dev>
-References: <428188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] z-library: init at 2.4.3
+Date: Fri, 25 Jul 2025 00:33:53 +0000
+Message-ID: <428181.rc2229852625@nixpkgs.nixlore.dev>
+In-Reply-To: <428181.patch.52983c1b8689@nixpkgs.nixlore.dev>
+References: <428181@nixpkgs.nixlore.dev> <428181.patch.52983c1b8689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428188/commits/43cabfccc5c44d9da794f00ab2aa1578d8a206b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428181#discussion_r2229852625
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ipxe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/so/z-library/package.nix b/pkgs/by-name/so/z-library/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Z-library desktop app";
+> +    homepage = "https://1lib.sk/";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = [ lib.maintainers.Techtix0 ];
+> +    mainProgram = "$out/bin/z-library";
 
-diff --git a/pkgs/by-name/ip/ipxe/package.nix b/pkgs/by-name/ip/ipxe/package.nix
-index 58fa43cc291b..a4a8347d6bd7 100644
---- a/pkgs/by-name/ip/ipxe/package.nix
-+++ b/pkgs/by-name/ip/ipxe/package.nix
-@@ -48,7 +48,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ipxe";
--  version = "1.21.1-unstable-2025-07-16";
-+  version = "1.21.1-unstable-2025-07-24";
- 
-   nativeBuildInputs = [
-     mtools
-@@ -66,8 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ipxe";
-     repo = "ipxe";
--    rev = "8a8904aaddcc9497b2c3d110785b52e4d1dca336";
--    hash = "sha256-q8KD4g2Sx+gnGHWi4Wpf2uJ/6YtUyqiRUXhOWLrGnxI=";
-+    rev = "e3a6e9230c4e513e6a529427d71a714849b6f788";
-+    hash = "sha256-/09YxHQGbSdiLwhxOIWh2lPPabTL9QQsOUYpo8zp2f0=";
-   };
- 
-   # Calling syslinux on a FAT image isn't going to work on Aarch64.
+```suggestion
+    mainProgram = "z-library";
+```
