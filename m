@@ -1,92 +1,50 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] immersed: add sources to passthru
-Date: Fri, 25 Jul 2025 15:34:45 +0000
-Message-ID: <428373.patch.3b72ee808c02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] immersed: 10.6.0 -> 10.9.0
+Date: Fri, 25 Jul 2025 15:34:46 +0000
+Message-ID: <428373.patch.60199cb5f2c5@nixpkgs.nixlore.dev>
 In-Reply-To: <428373@nixpkgs.nixlore.dev>
 References: <428373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428373/commits/3b72ee808c02fcc77b215afa45a353818e886cb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428373/commits/60199cb5f2c5a26c79ae2b5acfe28ff7477c63d1
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes getting the hashes easier
+Known bug: does not launch on COSMIC (other compositors unsure). Use XDG_SESSION_TYPE=x11 to fix.
 ---
- pkgs/by-name/im/immersed/package.nix | 50 ++++++++++++++++------------
- 1 file changed, 29 insertions(+), 21 deletions(-)
+ pkgs/by-name/im/immersed/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/im/immersed/package.nix b/pkgs/by-name/im/immersed/package.nix
-index ed235e9585d9..e39a0e16767f 100644
+index e39a0e16767f..491d6fae9d62 100644
 --- a/pkgs/by-name/im/immersed/package.nix
 +++ b/pkgs/by-name/im/immersed/package.nix
-@@ -9,7 +9,7 @@ let
+@@ -7,20 +7,20 @@
+ }:
+ let
    pname = "immersed";
-   version = "10.6.0";
+-  version = "10.6.0";
++  version = "10.9.0";
  
--  sources = rec {
-+  sources = lib.mapAttrs (_: fetchurl) (rec {
+   sources = lib.mapAttrs (_: fetchurl) (rec {
      x86_64-linux = {
-       url = "https://web.archive.org/web/20241229041449/https://static.immersed.com/dl/Immersed-x86_64.AppImage";
-       hash = "sha256-u07QpGXEXbp7ApZgerq36x+4Wxsz08YAruIVnZeS0ck=";
-@@ -23,9 +23,9 @@ let
-       hash = "sha256-Sgfm0giVR1dDIFIDpNmGmXLXLRgpMXrVxD/oyPc+Lq0=";
+-      url = "https://web.archive.org/web/20241229041449/https://static.immersed.com/dl/Immersed-x86_64.AppImage";
+-      hash = "sha256-u07QpGXEXbp7ApZgerq36x+4Wxsz08YAruIVnZeS0ck=";
++      url = "https://web.archive.org/web/20250725134919if_/https://static.immersed.com/dl/Immersed-x86_64.AppImage";
++      hash = "sha256-plGcvZRpV+nhQ4FoYiIuLmyOg/SHJ8ZjT4Fh6UyH9W0=";
+     };
+     aarch64-linux = {
+-      url = "https://web.archive.org/web/20241229041902/https://static.immersed.com/dl/Immersed-aarch64.AppImage";
++      url = "https://web.archive.org/web/20250725135029if_/https://static.immersed.com/dl/Immersed-aarch64.AppImage";
+       hash = "sha256-3BokV30y6QRjE94K7JQ6iIuQw1t+h3BKZY+nEFGTVHI=";
+     };
+     x86_64-darwin = {
+-      url = "https://web.archive.org/web/20241229041652/https://static.immersed.com/dl/Immersed.dmg";
+-      hash = "sha256-Sgfm0giVR1dDIFIDpNmGmXLXLRgpMXrVxD/oyPc+Lq0=";
++      url = "https://web.archive.org/web/20250725135025if_/https://static.immersed.com/dl/Immersed.dmg";
++      hash = "sha256-lmSkatB75Bztm19aCC50qrd/NV+HQX9nBMOTxIguaqI=";
      };
      aarch64-darwin = x86_64-darwin;
--  };
-+  });
- 
--  src = fetchurl (sources.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}"));
-+  src = sources.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
- 
-   meta = with lib; {
-     description = "VR coworking platform";
-@@ -40,21 +40,29 @@ let
-   };
- 
- in
--if stdenv.hostPlatform.isDarwin then
--  callPackage ./darwin.nix {
--    inherit
--      pname
--      version
--      src
--      meta
--      ;
--  }
--else
--  callPackage ./linux.nix {
--    inherit
--      pname
--      version
--      src
--      meta
--      ;
--  }
-+
-+(
-+  if stdenv.hostPlatform.isDarwin then
-+    callPackage ./darwin.nix {
-+      inherit
-+        pname
-+        version
-+        src
-+        meta
-+        ;
-+    }
-+  else
-+    callPackage ./linux.nix {
-+      inherit
-+        pname
-+        version
-+        src
-+        meta
-+        ;
-+    }
-+)
-+// {
-+  passthru = {
-+    inherit sources;
-+  };
-+}
+   });
