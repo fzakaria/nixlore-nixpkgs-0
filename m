@@ -1,17 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "gmarti" <gmarti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mcaselector: window maximizing issues on plasma6 and add missing fancy .desktop shortcut
-Date: Fri, 25 Jul 2025 16:23:01 +0000
-Message-ID: <428016.c3119170454@nixpkgs.nixlore.dev>
-In-Reply-To: <428016@nixpkgs.nixlore.dev>
-References: <428016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/frigate: don't clear model cache
+Date: Fri, 25 Jul 2025 16:31:32 +0000
+Message-ID: <427874.c3119252086@nixpkgs.nixlore.dev>
+In-Reply-To: <427874@nixpkgs.nixlore.dev>
+References: <427874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428016#issuecomment-3119170454
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427874#issuecomment-3119252086
+X-GitHub-Login: gmarti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure if this is a NixOS issue per-se, as we just package the upstream jar (we don't build it ourselves or anything)
+@mweinelt I tested on my setup and it works :+1: 
 
-Perhaps you can report this upstream?
+Frigate restarts, doesn't delete the models and doesn't redownload them :partying_face:
