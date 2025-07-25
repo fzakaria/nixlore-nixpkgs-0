@@ -1,28 +1,18 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_tg:_0.19.0_=E2=86=92_0.22.0?=
-Date: Fri, 25 Jul 2025 20:46:32 +0000
-Message-ID: <428415.c3120298877@nixpkgs.nixlore.dev>
-In-Reply-To: <428415@nixpkgs.nixlore.dev>
-References: <428415@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.s390x.hello
+Date: Fri, 25 Jul 2025 20:47:14 +0000
+Message-ID: <428260.c3120300474@nixpkgs.nixlore.dev>
+In-Reply-To: <428260@nixpkgs.nixlore.dev>
+References: <428260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428415#issuecomment-3120298877
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428260#issuecomment-3120300474
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Proposed `s390` exception as:
+- https://github.com/NixOS/nixpkgs/pull/428446
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428415`
-Commit: `5601b10229abb8717e656600778e48c0600bf6be`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- tg
-- tg.dist
+Once it's approved/merged I'll have a look at rust as well.
