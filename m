@@ -1,27 +1,49 @@
 From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nmh: adopt package
-Date: Fri, 25 Jul 2025 05:39:46 +0000
-Message-ID: <427926.rc2230197151@nixpkgs.nixlore.dev>
-In-Reply-To: <427926.rc2227949829@nixpkgs.nixlore.dev>
-References: <427926@nixpkgs.nixlore.dev> <427926.rc2227949829@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 05:50:53 +0000
+Message-ID: <427926.c3116489866@nixpkgs.nixlore.dev>
+In-Reply-To: <427926@nixpkgs.nixlore.dev>
+References: <427926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427926#discussion_r2230197151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427926#issuecomment-3116489866
 X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nm/nmh/package.nix b/pkgs/by-name/nm/nmh/package.nix
-> @@ -20,24 +19,28 @@
-> [...]
-> -  postPatch = ''
-> -    substituteInPlace \
-> -      sbr/arglist.c \
-> -      uip/mhbuildsbr.c \
-> -      uip/whatnowsbr.c \
-> -      uip/slocal.c \
-> -      --replace-fail '"/bin/sh"' '"${runtimeShell}"'
-> +  postPatch =
+## `nixpkgs-review` result for [#427926](https://github.com/NixOS/nixpkgs/pull/427926)
 
-Sure, okay. That seems reasonable.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 427926`
+
+Logs: https://github.com/JacoMalan1/nixpkgs-review-gha/actions/runs/16514761019
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nmh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nmh
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nmh
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nmh
