@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Acture" <Acture@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] dotnetCorePackages.dotnet_10.sdk: remove crossgen2/ilc linker hack
-Date: Fri, 25 Jul 2025 15:12:29 +0000
-Message-ID: <428344.merged.1753456349@nixpkgs.nixlore.dev>
-In-Reply-To: <428344@nixpkgs.nixlore.dev>
-References: <428344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flang: init at 20.x
+Date: Fri, 25 Jul 2025 15:13:52 +0000
+Message-ID: <428306.c3118483548@nixpkgs.nixlore.dev>
+In-Reply-To: <428306@nixpkgs.nixlore.dev>
+References: <428306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428344
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#issuecomment-3118483548
+X-GitHub-Login: Acture
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 8162a021bc59c7544ebe21b477f1f1c88650ab91.
+> And a must-have: commits and PRs in Nixpkgs follow `SCOPE: CHANGES`-type format per conventions, linked in the last checklist item
+
+Thought I was following conventional commits as specified in [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/) could you elaborate a little bit more?
