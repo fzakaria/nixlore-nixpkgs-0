@@ -1,29 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: add archiveReproducibilityWorkaround option
-Date: Fri, 25 Jul 2025 17:48:22 +0000
-Message-ID: <428377.rc2231702950@nixpkgs.nixlore.dev>
-In-Reply-To: <428377.patch.72299b373321@nixpkgs.nixlore.dev>
-References: <428377@nixpkgs.nixlore.dev> <428377.patch.72299b373321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fx: 37.0.1 -> 38.0.0
+Date: Fri, 25 Jul 2025 17:50:16 +0000
+Message-ID: <428223.r3056338594@nixpkgs.nixlore.dev>
+In-Reply-To: <428223@nixpkgs.nixlore.dev>
+References: <428223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428377#discussion_r2231702950
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428223#pullrequestreview-3056338594
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-> @@ -30,6 +34,18 @@ lib.makeOverridable (
-> [...]
-> +    archiveReproducibilityWorkaround
-> +    -> (
-> +      (tag != null)
-> +      && (rev == null)
-> +      && !fetchSubmodules
-> +      && (leaveDotGit == null)
-> +      && !deepClone
-> +      && !forceFetchGit
+Approved.
 
-```suggestion
-      && !forceFetchGit  # could be done, but not implemented
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
