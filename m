@@ -1,54 +1,31 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "jack" <github@jackr.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/transmisson: use umask from settings
-Date: Fri, 25 Jul 2025 09:01:06 +0000
-Message-ID: <428268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/transmisson: use umask from settings
+Date: Fri, 25 Jul 2025 09:01:07 +0000
+Message-ID: <428268.patch.5b6d12954737@nixpkgs.nixlore.dev>
+In-Reply-To: <428268@nixpkgs.nixlore.dev>
+References: <428268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428268/commits/5b6d1295473768624a00743597ebb47bd5729914
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Transmission currently doesn't use the user defined umask. Currently it is set to `0066`, but this change would make the default `if cfg.package == pkgs.transmission_3 then 18 else "022";`.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/torrent/transmission.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428268
-base-commit: 6027c30c8e9810896b92429f0092f624f7b1aace
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+index 8454910654bf..d8805a168dfc 100644
+--- a/nixos/modules/services/torrent/transmission.nix
++++ b/nixos/modules/services/torrent/transmission.nix
+@@ -387,7 +387,7 @@ in
+         RuntimeDirectoryMode = "755";
+         # This is for BindPaths= and BindReadOnlyPaths=
+         # to allow traversal of directories they create in RootDirectory=.
+-        UMask = "0066";
++        UMask = cfg.settings.umask;
+         # Using RootDirectory= makes it possible
+         # to use the same paths download-dir/incomplete-dir
+         # (which appear in user's interfaces) without requiring cfg.user
