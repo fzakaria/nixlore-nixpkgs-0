@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] async-profiler: 4.0 -> 4.1
-Date: Fri, 25 Jul 2025 21:29:56 +0000
-Message-ID: <428455.patch.b5dbe95cb2e6@nixpkgs.nixlore.dev>
-In-Reply-To: <428455@nixpkgs.nixlore.dev>
-References: <428455@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_stac-validator:_3.6.0_=E2=86=92_3.10.0?=
+Date: Fri, 25 Jul 2025 21:30:47 +0000
+Message-ID: <428451.c3120426129@nixpkgs.nixlore.dev>
+In-Reply-To: <428451@nixpkgs.nixlore.dev>
+References: <428451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428455/commits/b5dbe95cb2e6f3459d3f456501321d96093e5350
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428451#issuecomment-3120426129
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/async-profiler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/as/async-profiler/package.nix b/pkgs/by-name/as/async-profiler/package.nix
-index 44737209b9af..ce1ac1d6e498 100644
---- a/pkgs/by-name/as/async-profiler/package.nix
-+++ b/pkgs/by-name/as/async-profiler/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "async-profiler";
--  version = "4.0";
-+  version = "4.1";
- 
-   src = fetchFromGitHub {
-     owner = "jvm-profiling-tools";
-     repo = "async-profiler";
-     rev = "v${version}";
--    hash = "sha256-4S5Lbhqu2V7TzrbFf3G3G4OEYLU6w5lcgUl49k9YqSA=";
-+    hash = "sha256-82aZK9y1Y5PaYtIG7FqnrbYU+bQ3nNzOCn+3lFzyeCA=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428451`
+Commit: `99c9d5c79388d38e3d9d1f806e8a2cc5c4118d8d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- stac-validator
+- stac-validator.dist
