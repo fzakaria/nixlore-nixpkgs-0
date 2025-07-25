@@ -1,96 +1,153 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.8.2 -> 0.8.3
-Date: Fri, 25 Jul 2025 15:58:45 +0000
-Message-ID: <428235.c3118948130@nixpkgs.nixlore.dev>
-In-Reply-To: <428235@nixpkgs.nixlore.dev>
-References: <428235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux*.v4l2loopback: 0.15.0 -> 0.15.1
+Date: Fri, 25 Jul 2025 15:58:51 +0000
+Message-ID: <428326.c3118949018@nixpkgs.nixlore.dev>
+In-Reply-To: <428326@nixpkgs.nixlore.dev>
+References: <428326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428235#issuecomment-3118948130
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428326#issuecomment-3118949018
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
+
+**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/16522912757
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 428235 --skip-package-regex home-assistant.*`
-Commit: `4e2f0650396c0f03e9bd03e3e02adc01df9fb305`
+Command: `nixpkgs-review pr 428326`
+Commit: `44cb2708e5ab6ec98c0af47826f474413dec7e12`
 
 ---
 ### `x86_64-linux`
 
-  :x: 40 packages failed to build:
+  :fast_forward: 2 packages marked as broken and skipped:
 
-- hatch
-- hatch.dist
-- prefect
-- prefect.dist
-- private-gpt
-- private-gpt.dist
-- python312Packages.gradio
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.gradio.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python313Packages.gradio
-- python313Packages.gradio-client
-- python313Packages.gradio-client.dist
-- python313Packages.gradio-pdf
-- python313Packages.gradio-pdf.dist
-- python313Packages.gradio.dist
-- python313Packages.homeassistant-stubs
-- python313Packages.homeassistant-stubs.dist
-- python313Packages.private-gpt
-- python313Packages.private-gpt.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- snakemake (python313Packages.snakemake)
-- python313Packages.snakemake-storage-plugin-s3
-- python313Packages.snakemake-storage-plugin-s3.dist
-- python313Packages.snakemake-storage-plugin-xrootd
-- python313Packages.snakemake-storage-plugin-xrootd.dist
-- snakemake.dist (python313Packages.snakemake.dist)
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- rembg
-- rembg.dist
+- linuxKernel.packages.linux_5_4_hardened.v4l2loopback
+- linuxKernel.packages.linux_5_4_hardened.v4l2loopback.bin
 
-  :white_check_mark: 27 packages built:
+  :x: 4 packages failed to build:
 
-- python312Packages.ffmpy
-- python312Packages.ffmpy.dist
-- python312Packages.snakemake
-- python312Packages.snakemake-storage-plugin-s3
-- python312Packages.snakemake-storage-plugin-s3.dist
-- python312Packages.snakemake-storage-plugin-xrootd
-- python312Packages.snakemake-storage-plugin-xrootd.dist
-- python312Packages.snakemake.dist
-- python312Packages.uv
-- python312Packages.uv-build
-- python312Packages.uv-build.dist
-- python312Packages.uv.dist
-- python312Packages.yte
-- python312Packages.yte.dist
-- python313Packages.ffmpy
-- python313Packages.ffmpy.dist
-- python313Packages.uv
-- python313Packages.uv-build
-- python313Packages.uv-build.dist
-- python313Packages.uv.dist
-- python313Packages.yte
-- python313Packages.yte.dist
-- servo
-- uv
-- windmill
-- zotify
-- zotify.dist
+- linuxKernel.packages.linux_latest_libre.v4l2loopback
+- linuxKernel.packages.linux_latest_libre.v4l2loopback.bin
+- linuxKernel.packages.linux_libre.v4l2loopback
+- linuxKernel.packages.linux_libre.v4l2loopback.bin
+
+  :white_check_mark: 32 packages built:
+
+- linuxKernel.packages.linux_5_10.v4l2loopback
+- linuxKernel.packages.linux_5_10.v4l2loopback.bin
+- linuxKernel.packages.linux_5_10_hardened.v4l2loopback
+- linuxKernel.packages.linux_5_10_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_5_15.v4l2loopback
+- linuxKernel.packages.linux_5_15.v4l2loopback.bin
+- linuxKernel.packages.linux_5_15_hardened.v4l2loopback
+- linuxKernel.packages.linux_5_15_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_5_4.v4l2loopback
+- linuxKernel.packages.linux_5_4.v4l2loopback.bin
+- linuxKernel.packages.linux_6_1.v4l2loopback
+- linuxKernel.packages.linux_6_1.v4l2loopback.bin
+- linuxKernel.packages.linux_6_12.v4l2loopback
+- linuxKernel.packages.linux_6_12.v4l2loopback.bin
+- linuxKernel.packages.linux_hardened.v4l2loopback (linuxKernel.packages.linux_6_12_hardened.v4l2loopback)
+- linuxKernel.packages.linux_hardened.v4l2loopback.bin (linuxKernel.packages.linux_6_12_hardened.v4l2loopback.bin)
+- linuxKernel.packages.linux_6_15.v4l2loopback
+- linuxKernel.packages.linux_6_15.v4l2loopback.bin
+- linuxKernel.packages.linux_6_1_hardened.v4l2loopback
+- linuxKernel.packages.linux_6_1_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_6_6.v4l2loopback
+- linuxKernel.packages.linux_6_6.v4l2loopback.bin
+- linuxKernel.packages.linux_6_6_hardened.v4l2loopback
+- linuxKernel.packages.linux_6_6_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_lqx.v4l2loopback
+- linuxKernel.packages.linux_lqx.v4l2loopback.bin
+- linuxKernel.packages.linux_xanmod.v4l2loopback
+- linuxKernel.packages.linux_xanmod.v4l2loopback.bin
+- linuxKernel.packages.linux_xanmod_latest.v4l2loopback (linuxKernel.packages.linux_xanmod_stable.v4l2loopback)
+- linuxKernel.packages.linux_xanmod_latest.v4l2loopback.bin (linuxKernel.packages.linux_xanmod_stable.v4l2loopback.bin)
+- linuxKernel.packages.linux_zen.v4l2loopback
+- linuxKernel.packages.linux_zen.v4l2loopback.bin
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428326`
+Commit: `44cb2708e5ab6ec98c0af47826f474413dec7e12`
+
+---
+### `aarch64-darwin`
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428326`
+Commit: `44cb2708e5ab6ec98c0af47826f474413dec7e12`
+
+---
+### `x86_64-darwin`
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428326`
+Commit: `44cb2708e5ab6ec98c0af47826f474413dec7e12`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_4_hardened.v4l2loopback
+- linuxKernel.packages.linux_5_4_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_lqx.v4l2loopback
+- linuxKernel.packages.linux_lqx.v4l2loopback.bin
+- linuxKernel.packages.linux_xanmod.v4l2loopback
+- linuxKernel.packages.linux_xanmod.v4l2loopback.bin
+- linuxKernel.packages.linux_xanmod_latest.v4l2loopback
+- linuxKernel.packages.linux_xanmod_latest.v4l2loopback.bin
+- linuxKernel.packages.linux_xanmod_stable.v4l2loopback
+- linuxKernel.packages.linux_xanmod_stable.v4l2loopback.bin
+- linuxKernel.packages.linux_zen.v4l2loopback
+- linuxKernel.packages.linux_zen.v4l2loopback.bin
+
+  :x: 6 packages failed to build:
+
+- linuxKernel.packages.linux_5_4.v4l2loopback
+- linuxKernel.packages.linux_5_4.v4l2loopback.bin
+- linuxKernel.packages.linux_latest_libre.v4l2loopback
+- linuxKernel.packages.linux_latest_libre.v4l2loopback.bin
+- linuxKernel.packages.linux_libre.v4l2loopback
+- linuxKernel.packages.linux_libre.v4l2loopback.bin
+
+  :white_check_mark: 22 packages built:
+
+- linuxKernel.packages.linux_5_10.v4l2loopback
+- linuxKernel.packages.linux_5_10.v4l2loopback.bin
+- linuxKernel.packages.linux_5_10_hardened.v4l2loopback
+- linuxKernel.packages.linux_5_10_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_5_15.v4l2loopback
+- linuxKernel.packages.linux_5_15.v4l2loopback.bin
+- linuxKernel.packages.linux_5_15_hardened.v4l2loopback
+- linuxKernel.packages.linux_5_15_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_6_1.v4l2loopback
+- linuxKernel.packages.linux_6_1.v4l2loopback.bin
+- linuxKernel.packages.linux_6_12.v4l2loopback
+- linuxKernel.packages.linux_6_12.v4l2loopback.bin
+- linuxKernel.packages.linux_hardened.v4l2loopback (linuxKernel.packages.linux_6_12_hardened.v4l2loopback)
+- linuxKernel.packages.linux_hardened.v4l2loopback.bin (linuxKernel.packages.linux_6_12_hardened.v4l2loopback.bin)
+- linuxKernel.packages.linux_6_15.v4l2loopback
+- linuxKernel.packages.linux_6_15.v4l2loopback.bin
+- linuxKernel.packages.linux_6_1_hardened.v4l2loopback
+- linuxKernel.packages.linux_6_1_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_6_6.v4l2loopback
+- linuxKernel.packages.linux_6_6.v4l2loopback.bin
+- linuxKernel.packages.linux_6_6_hardened.v4l2loopback
+- linuxKernel.packages.linux_6_6_hardened.v4l2loopback.bin
