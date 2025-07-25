@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.radioparadise: 2.1.2 -> 2.2.0
-Date: Fri, 25 Jul 2025 22:36:58 +0000
-Message-ID: <428464.patch.0c3d14291f91@nixpkgs.nixlore.dev>
-In-Reply-To: <428464@nixpkgs.nixlore.dev>
-References: <428464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emiluaPlugins.qt6: 1.2.0 -> 1.2.2
+Date: Fri, 25 Jul 2025 22:38:24 +0000
+Message-ID: <428411.c3120580742@nixpkgs.nixlore.dev>
+In-Reply-To: <428411@nixpkgs.nixlore.dev>
+References: <428411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428464/commits/0c3d14291f91b2b21b5d4c7583b9cd415a9748f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428411#issuecomment-3120580742
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/addons/radioparadise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/kodi/addons/radioparadise/default.nix b/pkgs/applications/video/kodi/addons/radioparadise/default.nix
-index 0f6bd31a094a..7980cfd8677a 100644
---- a/pkgs/applications/video/kodi/addons/radioparadise/default.nix
-+++ b/pkgs/applications/video/kodi/addons/radioparadise/default.nix
-@@ -10,11 +10,11 @@
- buildKodiAddon rec {
-   pname = "radioparadise";
-   namespace = "script.radioparadise";
--  version = "2.1.2";
-+  version = "2.2.0";
- 
-   src = fetchzip {
-     url = "https://mirrors.kodi.tv/addons/${lib.toLower rel}/script.radioparadise/script.radioparadise-${version}.zip";
--    sha256 = "sha256-bzUfP1n/6FF42rH8NvkU6LBLKmY6IyF5ddpC/0jbK1U=";
-+    sha256 = "sha256-tZb/DW9wJRYWPqH/wuER1lRgI9ePWFBmuqdI6goDrbo=";
-   };
- 
-   propagatedBuildInputs = [
+@NixOS/nixpkgs-merge-bot merge
