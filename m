@@ -1,37 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.types: introduce a `fileset` type
-Date: Fri, 25 Jul 2025 15:35:03 +0000
-Message-ID: <428293.rc2231443404@nixpkgs.nixlore.dev>
-In-Reply-To: <428293.patch.9c00c9af7150@nixpkgs.nixlore.dev>
-References: <428293@nixpkgs.nixlore.dev> <428293.patch.9c00c9af7150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-07-17 -> 2025-07-23
+Date: Fri, 25 Jul 2025 15:36:43 +0000
+Message-ID: <428371.c3118724055@nixpkgs.nixlore.dev>
+In-Reply-To: <428371@nixpkgs.nixlore.dev>
+References: <428371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428293#discussion_r2231443404
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428371#issuecomment-3118724055
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -605,6 +609,13 @@ let
-> [...]
->        };
->  
-> +      fileset = mkOptionType {
-> +        name = "fileset";
-> +        description = "fileset";
-> +        check = isFileset;
-> +        merge = loc: defs: unions (map (x: x.value) defs);
-> +      };
+## `nixpkgs-review` result
 
-```suggestion
-        emptyValue.value = fileset.empty;
-      };
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Test case:
-```
-"${fileset.toSource { fileset = (evalModules { modules = [ { options.foo = mkOption { type = types.lazyAttrsOf types.fileset; }; config.foo.bar = mkIf false throw; } ]; }).config.foo.bar; root = ./.; }}" == "${builtins.path { filter = _: _: false; name = "source"; path = ./.; }}"
-```
+Command: `nixpkgs-review pr 428371`
+Commit: `e3ab06ae465c19bd442f003245424350d58e7311`
 
-It'd be good to have some test cases in `lib/tests/modules.sh` and/or `lib/tests/misc.nix`.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb
