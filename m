@@ -1,29 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eduvpn-daemon: init at 3.3.1
-Date: Fri, 25 Jul 2025 09:20:08 +0000
-Message-ID: <428103.rc2230609208@nixpkgs.nixlore.dev>
-In-Reply-To: <428103.patch.55edeef84715@nixpkgs.nixlore.dev>
-References: <428103@nixpkgs.nixlore.dev> <428103.patch.55edeef84715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: 2025.04.17.0 -> 2025.07.25.0
+Date: Fri, 25 Jul 2025 09:20:28 +0000
+Message-ID: <428269.c3117040773@nixpkgs.nixlore.dev>
+In-Reply-To: <428269@nixpkgs.nixlore.dev>
+References: <428269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428103#discussion_r2230609208
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428269#issuecomment-3117040773
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/eduvpn-daemon/package.nix b/pkgs/by-name/ed/eduvpn-daemon/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "OpenVPN & WireGuard Management Daemon";
-> +    homepage = "https://${src.domain}/${src.owner}/${src.repo}";
-> +    license = lib.licenses.mit;
-> +    changelog = "https://${src.domain}/${src.owner}/${src.repo}/src/tag/${version}/CHANGES.md";
-> +    platforms = platforms.all;
+> Works good locally on aarch64-darwin 👍
 
-```suggestion
-    platforms = lib.platforms.all;
-```
+Is the issue you reported fixed now?
