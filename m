@@ -1,39 +1,39 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] aws-c-mqtt: 0.11.0 -> 0.13.3
-Date: Fri, 25 Jul 2025 18:04:33 +0000
-Message-ID: <428410.patch.af28d439d8fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] aws-c-s3: 0.7.1 -> 0.8.6
+Date: Fri, 25 Jul 2025 18:04:34 +0000
+Message-ID: <428410.patch.e53b60bc61f2@nixpkgs.nixlore.dev>
 In-Reply-To: <428410@nixpkgs.nixlore.dev>
 References: <428410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428410/commits/af28d439d8fcb369a4afcb99c8a10f74aedaf0d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428410/commits/e53b60bc61f2c4a7a4f9cce9a913ca0adb096c9c
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://www.github.com/awslabs/aws-c-mqtt/compare/v0.11.0...v0.13.3
+Diff: https://www.github.com/awslabs/aws-c-s3/compare/v0.7.1...v0.8.6
 ---
- pkgs/by-name/aw/aws-c-mqtt/package.nix | 4 ++--
+ pkgs/by-name/aw/aws-c-s3/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/aw/aws-c-mqtt/package.nix b/pkgs/by-name/aw/aws-c-mqtt/package.nix
-index 1734aea049ad..d09cb15ed80e 100644
---- a/pkgs/by-name/aw/aws-c-mqtt/package.nix
-+++ b/pkgs/by-name/aw/aws-c-mqtt/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/by-name/aw/aws-c-s3/package.nix b/pkgs/by-name/aw/aws-c-s3/package.nix
+index 0282ca459b94..88419b389db4 100644
+--- a/pkgs/by-name/aw/aws-c-s3/package.nix
++++ b/pkgs/by-name/aw/aws-c-s3/package.nix
+@@ -17,13 +17,13 @@
  stdenv.mkDerivation rec {
-   pname = "aws-c-mqtt";
+   pname = "aws-c-s3";
    # nixpkgs-update: no auto update
--  version = "0.11.0";
-+  version = "0.13.3";
+-  version = "0.7.1";
++  version = "0.8.6";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-mqtt";
+     repo = "aws-c-s3";
      rev = "v${version}";
--    hash = "sha256-gIoC3OG6VFzNH9/DjuC42eCIuN+w1AikaGAbx6ao8qQ=";
-+    hash = "sha256-Nf8c5iVl+NOPZFjsAPCMOGq2e7D8e7PafuMQh6t0DYw=";
+-    hash = "sha256-UE42U3UszobaUdo0ry9IlwTbSbGqmYkux19ILrVgUZY=";
++    hash = "sha256-g2w1igjv0N0o6+bewypJm2coHTvhYN2v8usdMN7TBI4=";
    };
  
    nativeBuildInputs = [
