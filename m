@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: chroma plugin needs chromaprint
-Date: Fri, 25 Jul 2025 09:53:53 +0000
-Message-ID: <428173.merged.1753437233@nixpkgs.nixlore.dev>
-In-Reply-To: <428173@nixpkgs.nixlore.dev>
-References: <428173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymc: 5.25.0 -> 5.25.1
+Date: Fri, 25 Jul 2025 09:54:59 +0000
+Message-ID: <428142.r3054822529@nixpkgs.nixlore.dev>
+In-Reply-To: <428142@nixpkgs.nixlore.dev>
+References: <428142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428173
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428142#pullrequestreview-3054822529
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6feb072b8059e44513040d108cf2e0f5ed3bfd00.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
