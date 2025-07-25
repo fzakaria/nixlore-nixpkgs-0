@@ -1,15 +1,27 @@
 From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/services.dictd: init gcide at 0.54
-Date: Fri, 25 Jul 2025 23:07:37 +0000
-Message-ID: <427615.r3056995281@nixpkgs.nixlore.dev>
-In-Reply-To: <427615@nixpkgs.nixlore.dev>
-References: <427615@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 23:08:18 +0000
+Message-ID: <427615.rc2232162303@nixpkgs.nixlore.dev>
+In-Reply-To: <427615.rc2232160669@nixpkgs.nixlore.dev>
+References: <427615@nixpkgs.nixlore.dev> <427615.rc2232160669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#pullrequestreview-3056995281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#discussion_r2232162303
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/dict/gcide/default.nix b/pkgs/servers/dict/gcide/default.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +    ];
+> +
+> +  patchPhase = ''
+> +    sed -Ei "/The Collaborative International Dictionary of English v.${_major_debver}/ {
+> +      s/${_major_debver}/${version}/ ;
+> +    }" scan.l;
+> +
+> +    rm config.guess config.h.in config.sub configure install-sh;
+
+Also, this should go in `prePatch`
