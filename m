@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] various: Don't depend on libsoup2
-Date: Fri, 25 Jul 2025 08:00:13 +0000
-Message-ID: <428043.r3054492316@nixpkgs.nixlore.dev>
-In-Reply-To: <428043@nixpkgs.nixlore.dev>
-References: <428043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] komikku: 1.81.0 -> 1.82.0
+Date: Fri, 25 Jul 2025 08:27:37 +0000
+Message-ID: <428052.merged.1753432057@nixpkgs.nixlore.dev>
+In-Reply-To: <428052@nixpkgs.nixlore.dev>
+References: <428052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428043#pullrequestreview-3054492316
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428052
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks fine, the referenced issues/PRs all exist and are related. I did not run these things, but seeing as they build without libsoup now, this is probably always better than what we had before.
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Merged into release-25.05 as 82a690c85308541476890cf03c108cf68e104a95.
