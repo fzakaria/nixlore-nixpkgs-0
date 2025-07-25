@@ -1,12 +1,12 @@
 From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/services.dictd: init gcide at 0.54
-Date: Fri, 25 Jul 2025 02:28:28 +0000
-Message-ID: <427615.rc2229994019@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 02:28:31 +0000
+Message-ID: <427615.rc2229994126@nixpkgs.nixlore.dev>
 In-Reply-To: <427615.patch.5bcba685c2f5@nixpkgs.nixlore.dev>
 References: <427615@nixpkgs.nixlore.dev> <427615.patch.5bcba685c2f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#discussion_r2229994019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#discussion_r2229994126
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/dict/gcide/default.nix b/pkgs/servers/dict/gcide/default.nix
 > @@ -0,0 +1,126 @@
 > [...]
-> +
-> +    rm config.guess config.h.in config.sub configure install-sh;
-> +  '';
-> +
-> +  configurePhase = ''
-> +    autoreconf -fis;
-> +    ./configure;
-> +  '';
+> +      flex
+> +      ## Needed for: dictzip
+> +      dict
+> +    ]
+> +    ++ [
+> +      gcide
+> +      libmaa
+> +    ];
 
-These really shouldn't be necessary. Does `autoreconfHook` in `nativeBuildInputs` work?
+AFAICT, all of these are build time dependencies (except gcide which should not be here). Therefore they should be in `nativeBuildInputs`.
