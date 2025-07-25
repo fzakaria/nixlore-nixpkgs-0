@@ -1,15 +1,17 @@
-From: "Zuruuh" <Zuruuh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpactor: 2025.04.17.0 -> 2025.07.25.0
-Date: Fri, 25 Jul 2025 09:18:47 +0000
-Message-ID: <428269.c3117035970@nixpkgs.nixlore.dev>
-In-Reply-To: <428269@nixpkgs.nixlore.dev>
-References: <428269@nixpkgs.nixlore.dev>
+Subject: Re: fetchurl: infinite recursion when used in an overlay
+Date: Fri, 25 Jul 2025 09:19:15 +0000
+Message-ID: <428266.c3117037288@nixpkgs.nixlore.dev>
+In-Reply-To: <428266@nixpkgs.nixlore.dev>
+References: <428266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428269#issuecomment-3117035970
-X-GitHub-Login: Zuruuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428266#issuecomment-3117037288
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works good locally on aarch64-darwin :+1:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/overlay-with-overridden-fetchurl-to-access-resources/67131/9
