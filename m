@@ -1,15 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsoup_2_4: mark vulnerable
-Date: Fri, 25 Jul 2025 22:45:43 +0000
-Message-ID: <427813.c3120593453@nixpkgs.nixlore.dev>
-In-Reply-To: <427813@nixpkgs.nixlore.dev>
-References: <427813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware.fw-fanctrl: add package option and refactor using lib.attrsets.recursiveUpdate
+Date: Fri, 25 Jul 2025 22:52:48 +0000
+Message-ID: <428029.rc2232139682@nixpkgs.nixlore.dev>
+In-Reply-To: <428029.patch.15ad26705be8@nixpkgs.nixlore.dev>
+References: <428029@nixpkgs.nixlore.dev> <428029.patch.15ad26705be8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427813#issuecomment-3120593453
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428029#discussion_r2232139682
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, and fair enough. Though real blockers even to a security PR could exist, particularly if channel blockers have unmitigated dependencies on this. E.g. the mate and cinnamon tests would have qualified, and i am not super sure how to find those, short of trying to replicate and build all channel blockers locally. And i don't know how i would even do that. But, yes, phrasing could have been better...
+> diff --git a/nixos/modules/hardware/fw-fanctrl.nix b/nixos/modules/hardware/fw-fanctrl.nix
+> @@ -98,30 +93,36 @@ in
+> [...]
+> +      # Create suspend config
+> +      environment.etc."systemd/system-sleep/fw-fanctrl-suspend.sh".source =
+> +        "${cfg.package}/share/fw-fanctrl/fw-fanctrl-suspend";
+> +    };
+>  
+>    meta = {
+> -    maintainers = pkgs.fw-fanctrl.meta.maintainers;
+> +    maintainers = cfg.package.meta.maintainers;
+
+Maintainers shouldn't refer `cfg.package.meta.maintainers`.
