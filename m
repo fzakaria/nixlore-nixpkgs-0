@@ -1,55 +1,74 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appdaemon: 4.4.2 -> 4.5.11
-Date: Fri, 25 Jul 2025 13:55:05 +0000
-Message-ID: <428339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appdaemon: 4.4.2 -> 4.5.11
+Date: Fri, 25 Jul 2025 13:55:06 +0000
+Message-ID: <428339.patch.d44ee7c73888@nixpkgs.nixlore.dev>
+In-Reply-To: <428339@nixpkgs.nixlore.dev>
+References: <428339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428339/commits/d44ee7c738886ea508e607269ccc9558180937ad
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/AppDaemon/appdaemon/blob/4.5.11/docs/HISTORY.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/servers/home-assistant/appdaemon.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428339
-base-commit: 42bf885286192fc8dc5a1a44f4681146ad3dc65c
+diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
+index 36cccbe3f3f9..40e2c2b4ba63 100644
+--- a/pkgs/servers/home-assistant/appdaemon.nix
++++ b/pkgs/servers/home-assistant/appdaemon.nix
+@@ -1,28 +1,26 @@
+ {
+   lib,
+-  python3,
++  python3Packages,
+   fetchFromGitHub,
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "appdaemon";
+-  version = "4.4.2";
++  version = "4.5.11";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "AppDaemon";
+     repo = "appdaemon";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-T3InE4J4qYeFJTq6nrW8y5BOA7Z0n3t9eVpl641r/xk=";
++    hash = "sha256-1wnAniw7fdyfH6QeFjdIAxX5mU92ZZxLLJ/QkKge1eY=";
+   };
+ 
+   pythonRelaxDeps = true;
+ 
+-  nativeBuildInputs = with python3.pkgs; [
+-    setuptools
+-  ];
++  build-system = [ python3Packages.setuptools ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  dependencies = with python3Packages; [
+     aiohttp
+     aiohttp-jinja2
+     astral
+@@ -32,6 +30,7 @@ python3.pkgs.buildPythonApplication rec {
+     iso8601
+     paho-mqtt
+     pid
++    pydantic
+     python-dateutil
+     python-socketio
+     pytz
+@@ -39,7 +38,6 @@ python3.pkgs.buildPythonApplication rec {
+     requests
+     sockjs
+     uvloop
+-    websocket-client
+     tomli
+     tomli-w
+   ];
