@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustc: Fix cross-compilation for the targets with dot in name
-Date: Fri, 25 Jul 2025 13:37:08 +0000
-Message-ID: <426940.closed.1753450628@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 13:37:09 +0000
+Message-ID: <426940.reopened.1753450629@nixpkgs.nixlore.dev>
 In-Reply-To: <426940@nixpkgs.nixlore.dev>
 References: <426940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
