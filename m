@@ -1,15 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.openssh: use notify-reload for sshd
-Date: Fri, 25 Jul 2025 23:02:49 +0000
-Message-ID: <427620.merged.1753484569@nixpkgs.nixlore.dev>
-In-Reply-To: <427620@nixpkgs.nixlore.dev>
-References: <427620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/services.dictd: init gcide at 0.54
+Date: Fri, 25 Jul 2025 23:03:24 +0000
+Message-ID: <427615.rc2232154549@nixpkgs.nixlore.dev>
+In-Reply-To: <427615.patch.5bcba685c2f5@nixpkgs.nixlore.dev>
+References: <427615@nixpkgs.nixlore.dev> <427615.patch.5bcba685c2f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427620
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#discussion_r2232154549
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d392f98f001ab0422a36bb3698a564b8554ba301.
+> diff --git a/pkgs/servers/dict/gcide/default.nix b/pkgs/servers/dict/gcide/default.nix
+> @@ -0,0 +1,111 @@
+> +{
+> +  pkgs,
+
+Using `pkgs` here is not acceptable. Bring in dependencies individually. Again, check similar packages.
