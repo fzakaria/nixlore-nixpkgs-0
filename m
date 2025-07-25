@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastcore: 1.8.5 -> 1.8.6
-Date: Fri, 25 Jul 2025 03:45:21 +0000
-Message-ID: <428221.patch.1a5b399b86be@nixpkgs.nixlore.dev>
-In-Reply-To: <428221@nixpkgs.nixlore.dev>
-References: <428221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owmods-gui: 0.15.0 -> 0.15.3
+Date: Fri, 25 Jul 2025 03:46:09 +0000
+Message-ID: <428215.c3116287154@nixpkgs.nixlore.dev>
+In-Reply-To: <428215@nixpkgs.nixlore.dev>
+References: <428215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428221/commits/1a5b399b86be57aec9ac3a688194c63c0d95172b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428215#issuecomment-3116287154
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
-index f78b5f2b15f2..9d4b9b346e31 100644
---- a/pkgs/development/python-modules/fastcore/default.nix
-+++ b/pkgs/development/python-modules/fastcore/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "fastcore";
--  version = "1.8.5";
-+  version = "1.8.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "fastai";
-     repo = "fastcore";
-     tag = version;
--    hash = "sha256-Osjpt/oxw5LAVUvhPg2cICSeKaLrOdppNT0jqHz9HyA=";
-+    hash = "sha256-m/22tTIysVFgNWUUWKC/1TV/dkEki8dDACb0XvKayAw=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 428215`
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/16513139089
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- owmods-gui
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- owmods-gui
