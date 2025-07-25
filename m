@@ -1,12 +1,12 @@
 From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] assetripper: init at 1.3.0
-Date: Fri, 25 Jul 2025 03:36:05 +0000
-Message-ID: <427561.rc2230065077@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 03:36:29 +0000
+Message-ID: <427561.rc2230065450@nixpkgs.nixlore.dev>
 In-Reply-To: <427561.patch.3090213d52ff@nixpkgs.nixlore.dev>
 References: <427561@nixpkgs.nixlore.dev> <427561.patch.3090213d52ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427561#discussion_r2230065077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427561#discussion_r2230065450
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/as/assetripper/package.nix b/pkgs/by-name/as/assetripper/package.nix
 > @@ -0,0 +1,79 @@
-> +{
-> +  autoPatchelfHook,
-> +  buildDotnetModule,
-> +  dbus,
-> +  dotnetCorePackages,
-> +  fetchFromGitHub,
-> +  lib,
+> [...]
+> +    "--add-flags"
+> +    "--log=false"
+> +  ];
+> +
+> +  # Make the main executable available under a more intuitive name.
+> +  # Patch some prebuilt libraries fetched via NuGet.
+> +  fixupPhase = ''
+> +    ln -rs $out/bin/AssetRipper.GUI.Free $out/bin/AssetRipper
 
-`lib` is usually the first argument.
+Put this in `postInstall`.
