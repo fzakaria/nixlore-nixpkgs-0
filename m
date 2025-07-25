@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaperglot-cli: 0-unstable-2025-06-20 -> 0-unstable-2025-07-18
-Date: Fri, 25 Jul 2025 14:51:44 +0000
-Message-ID: <428360.c3118300096@nixpkgs.nixlore.dev>
-In-Reply-To: <428360@nixpkgs.nixlore.dev>
-References: <428360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypnotix: 4.9 -> 5.0
+Date: Fri, 25 Jul 2025 14:54:25 +0000
+Message-ID: <428190.merged.1753455265@nixpkgs.nixlore.dev>
+In-Reply-To: <428190@nixpkgs.nixlore.dev>
+References: <428190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428360#issuecomment-3118300096
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428190
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as e7515332eb4b8fce5125dddbf9e62ceebcd7bf2f.
