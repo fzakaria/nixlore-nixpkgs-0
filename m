@@ -1,15 +1,29 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-ai: 0.0.17 -> 0.0.18
-Date: Fri, 25 Jul 2025 17:46:03 +0000
-Message-ID: <428402.c3119739619@nixpkgs.nixlore.dev>
-In-Reply-To: <428402@nixpkgs.nixlore.dev>
-References: <428402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchFromGitHub: add archiveReproducibilityWorkaround option
+Date: Fri, 25 Jul 2025 17:48:22 +0000
+Message-ID: <428377.rc2231702950@nixpkgs.nixlore.dev>
+In-Reply-To: <428377.patch.72299b373321@nixpkgs.nixlore.dev>
+References: <428377@nixpkgs.nixlore.dev> <428377.patch.72299b373321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428402#issuecomment-3119739619
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428377#discussion_r2231702950
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+> @@ -30,6 +34,18 @@ lib.makeOverridable (
+> [...]
+> +    archiveReproducibilityWorkaround
+> +    -> (
+> +      (tag != null)
+> +      && (rev == null)
+> +      && !fetchSubmodules
+> +      && (leaveDotGit == null)
+> +      && !deepClone
+> +      && !forceFetchGit
+
+```suggestion
+      && !forceFetchGit  # could be done, but not implemented
+```
