@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kernald" <Kernald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fx: 37.0.1 -> 38.0.0
-Date: Fri, 25 Jul 2025 03:54:19 +0000
-Message-ID: <428223.patch.149db68da9e0@nixpkgs.nixlore.dev>
-In-Reply-To: <428223@nixpkgs.nixlore.dev>
-References: <428223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: accept originUrls following rfc8252
+Date: Fri, 25 Jul 2025 03:57:15 +0000
+Message-ID: <428204.c3116303959@nixpkgs.nixlore.dev>
+In-Reply-To: <428204@nixpkgs.nixlore.dev>
+References: <428204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428223/commits/149db68da9e035851e01471e83f239382e98ee51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428204#issuecomment-3116303959
+X-GitHub-Login: Kernald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fx/fx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adding a bit more context here: beyond the NixOS module, everything accepts this `prefix:/path` syntax just fine in the chain. With this patch applied:
 
-diff --git a/pkgs/by-name/fx/fx/package.nix b/pkgs/by-name/fx/fx/package.nix
-index 9c0342dac2bc..8e7292884ab3 100644
---- a/pkgs/by-name/fx/fx/package.nix
-+++ b/pkgs/by-name/fx/fx/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fx";
--  version = "37.0.1";
-+  version = "38.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "antonmedv";
-     repo = "fx";
-     tag = finalAttrs.version;
--    hash = "sha256-n2Jaw8ffRnMQ89OsV5HhRGkjD3n8p49N2jYyx3SUrjU=";
-+    hash = "sha256-9g9xtnmM3ANsvfxqE8pMTxiiUj+uQadhBooRQYKQpTg=";
-   };
- 
-   vendorHash = "sha256-yVAoswClpf5+1nwLyrLKLYFt9Noh2HRemif1e1nWm7M=";
+```
+❯ kanidm system oauth2 get kitchenowl
+// ...
+oauth2_rs_origin: kitchenowl:/signin/redirect
+oauth2_rs_origin: https://kitchen.redacted/signin/redirect
+oauth2_rs_origin: kitchenowl:///signin/redirect
+```
