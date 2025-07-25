@@ -1,69 +1,61 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.tree-sitter: fetch from PyPi
-Date: Fri, 25 Jul 2025 18:38:32 +0000
-Message-ID: <428417.patch.21c5e94d2907@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] Revert "aider-chat: fix tree-sitter query"
+Date: Fri, 25 Jul 2025 18:38:33 +0000
+Message-ID: <428417.patch.b6554c9f0eaf@nixpkgs.nixlore.dev>
 In-Reply-To: <428417@nixpkgs.nixlore.dev>
 References: <428417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428417/commits/21c5e94d2907537c5e16e3b493f15e6703b1dc11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428417/commits/b6554c9f0eafd8248986e43ae646c344631be30b
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows it to be updated according to the release cadence of the
-entire ecosystem, not as github tags are pushed.
-
-See: https://github.com/NixOS/nixpkgs/pull/425177
+This reverts commit c25bc14f677585545fac7bdc61bc5c2e31a85047.
 ---
- .../python-modules/tree-sitter/default.nix        | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ .../ai/aider-chat/fix-tree-sitter.patch       | 21 -------------------
+ pkgs/by-name/ai/aider-chat/package.nix        |  2 --
+ 2 files changed, 23 deletions(-)
+ delete mode 100644 pkgs/by-name/ai/aider-chat/fix-tree-sitter.patch
 
-diff --git a/pkgs/development/python-modules/tree-sitter/default.nix b/pkgs/development/python-modules/tree-sitter/default.nix
-index 1ca0885a73ac..4c176538beb0 100644
---- a/pkgs/development/python-modules/tree-sitter/default.nix
-+++ b/pkgs/development/python-modules/tree-sitter/default.nix
-@@ -2,8 +2,7 @@
-   lib,
-   stdenv,
-   buildPythonPackage,
--  fetchFromGitHub,
--  pytestCheckHook,
-+  fetchPypi,
-   pythonOlder,
-   setuptools,
-   tree-sitter-python,
-@@ -20,12 +19,9 @@ buildPythonPackage rec {
+diff --git a/pkgs/by-name/ai/aider-chat/fix-tree-sitter.patch b/pkgs/by-name/ai/aider-chat/fix-tree-sitter.patch
+deleted file mode 100644
+index df06e6036294..000000000000
+--- a/pkgs/by-name/ai/aider-chat/fix-tree-sitter.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/aider/repomap.py b/aider/repomap.py
+-index 23eee239..0a40f2e6 100644
+---- a/aider/repomap.py
+-+++ b/aider/repomap.py
+-@@ -16,6 +16,7 @@ from grep_ast import TreeContext, filename_to_lang
+- from pygments.lexers import guess_lexer_for_filename
+- from pygments.token import Token
+- from tqdm import tqdm
+-+from tree_sitter import QueryCursor
+- 
+- from aider.dump import dump
+- from aider.special import filter_important_files
+-@@ -286,7 +287,7 @@ class RepoMap:
+- 
+-         # Run the tags queries
+-         query = language.query(query_scm)
+--        captures = query.captures(tree.root_node)
+-+        captures = QueryCursor(query).captures(tree.root_node)
+- 
+-         saw = set()
+-         if USING_TSL_PACK:
+diff --git a/pkgs/by-name/ai/aider-chat/package.nix b/pkgs/by-name/ai/aider-chat/package.nix
+index 08ea22cd6967..588216b36ad7 100644
+--- a/pkgs/by-name/ai/aider-chat/package.nix
++++ b/pkgs/by-name/ai/aider-chat/package.nix
+@@ -146,8 +146,6 @@ let
+     ];
  
-   disabled = pythonOlder "3.10";
- 
--  src = fetchFromGitHub {
--    owner = "tree-sitter";
--    repo = "py-tree-sitter";
--    tag = "v${version}";
--    hash = "sha256-ZDt/8suteaAjGdk71l8eej7jDkkVpVDBIZS63SA8tsU=";
--    fetchSubmodules = true;
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-q9la9lyi9Pfso1Y0M5HtZp52Tzd0i1NSlG8A9/x45zQ=";
-   };
- 
-   # see https://github.com/tree-sitter/py-tree-sitter/issues/330#issuecomment-2629403946
-@@ -36,7 +32,6 @@ buildPythonPackage rec {
-   build-system = [ setuptools ];
- 
-   nativeCheckInputs = [
--    pytestCheckHook
-     tree-sitter-python
-     tree-sitter-rust
-     tree-sitter-html
-@@ -59,7 +54,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python bindings to the Tree-sitter parsing library";
-     homepage = "https://github.com/tree-sitter/py-tree-sitter";
--    changelog = "https://github.com/tree-sitter/py-tree-sitter/releases/tag/${src.tag}";
-+    changelog = "https://github.com/tree-sitter/py-tree-sitter/releases/tag/v${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
+     patches = [
+-      ./fix-tree-sitter.patch
+-
+       (replaceVars ./fix-flake8-invoke.patch {
+         flake8 = lib.getExe python3Packages.flake8;
+       })
