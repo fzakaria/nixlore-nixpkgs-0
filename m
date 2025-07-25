@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nghttp3: 1.10.1 -> 1.11.0
-Date: Fri, 25 Jul 2025 13:58:27 +0000
-Message-ID: <428340.patch.057164a72bee@nixpkgs.nixlore.dev>
-In-Reply-To: <428340@nixpkgs.nixlore.dev>
-References: <428340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfonts: 1.2.0 -> 1.3.0
+Date: Fri, 25 Jul 2025 13:59:15 +0000
+Message-ID: <428254.c3117926156@nixpkgs.nixlore.dev>
+In-Reply-To: <428254@nixpkgs.nixlore.dev>
+References: <428254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428340/commits/057164a72bee5d6a12985afa6b8473d41f05bd85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428254#issuecomment-3117926156
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ng/nghttp3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ng/nghttp3/package.nix b/pkgs/by-name/ng/nghttp3/package.nix
-index 6676fe825b35..59db62b92dab 100644
---- a/pkgs/by-name/ng/nghttp3/package.nix
-+++ b/pkgs/by-name/ng/nghttp3/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nghttp3";
--  version = "1.10.1";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = "nghttp3";
-     rev = "v${version}";
--    hash = "sha256-V4JFqi3VdblpBlZJ1uFX56AlJn894oiX86OfoxVjBbE=";
-+    hash = "sha256-8WQfXzzF3K0IJNectrE1amQ6Njq4pZslrcVun6Uhi6E=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 428254`
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/16523670209
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cfonts
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cfonts
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cfonts
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cfonts
