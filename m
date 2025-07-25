@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tencentcloud-sdk-python: 3.0.1429 -> 3.0.1430
-Date: Fri, 25 Jul 2025 19:30:38 +0000
-Message-ID: <428433.patch.4fce1d9b3f49@nixpkgs.nixlore.dev>
-In-Reply-To: <428433@nixpkgs.nixlore.dev>
-References: <428433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: improve accuracy of moveToOutput
+Date: Fri, 25 Jul 2025 19:33:55 +0000
+Message-ID: <428317.c3120101983@nixpkgs.nixlore.dev>
+In-Reply-To: <428317@nixpkgs.nixlore.dev>
+References: <428317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428433/commits/4fce1d9b3f496a338c20010e788524891ba60198
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428317#issuecomment-3120101983
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1429...refs/tags/3.0.1430
-
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1430/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index d615bae0d72f..fadb0f84f71e 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1429";
-+  version = "3.0.1430";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-icA5CuDkGYipXXcL1ePODBC8CMmMLLmBwD/X/nykqL8=";
-+    hash = "sha256-8ccjMWruE+6CYVj0MnO51sDUqeC68qAqNI1sW3+KGaI=";
-   };
- 
-   build-system = [ setuptools ];
+I guess bin/{prte_info,pcc} have been moved separately to submodule package prrte ?
