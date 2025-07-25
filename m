@@ -1,53 +1,57 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.pystac-client:_0.8.6_=E2=86=92_0.9.?= =?utf-8?q?0?=
-Date: Fri, 25 Jul 2025 20:19:36 +0000
-Message-ID: <428441.patch.5c69af230ba1@nixpkgs.nixlore.dev>
-In-Reply-To: <428441@nixpkgs.nixlore.dev>
-References: <428441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 1.84.3 -> 1.86.2
+Date: Fri, 25 Jul 2025 20:19:44 +0000
+Message-ID: <428442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428441/commits/5c69af230ba1184c880a53c772167e5c1d0542d0
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428442
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pystac-client/default.nix           | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+https://tailscale.com/changelog#2025-07-29
 
-diff --git a/pkgs/development/python-modules/pystac-client/default.nix b/pkgs/development/python-modules/pystac-client/default.nix
-index fe8cfca42d5e..661e8969bf3e 100644
---- a/pkgs/development/python-modules/pystac-client/default.nix
-+++ b/pkgs/development/python-modules/pystac-client/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pystac-client";
--  version = "0.8.6";
-+  version = "0.9.0";
-   pyproject = true;
-   disabled = pythonOlder "3.9";
- 
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "stac-utils";
-     repo = "pystac-client";
-     tag = "v${version}";
--    hash = "sha256-rbRxqR6hZy284JfQu5+dukFTBHllqzjo0k9aWhrkRAU=";
-+    hash = "sha256-+DOWf1ZAwylicdSuOBNivi0Z7DxaymZF756X7fogAjc=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -52,6 +52,12 @@ buildPythonPackage rec {
-     "-m 'not vcr'"
-   ];
- 
-+  # requires cql2
-+  disabledTests = [
-+    "test_filter_conversion_to_cql2_json"
-+    "test_filter_conversion_to_cql2_text"
-+  ];
-+
-   pythonImportsCheck = [ "pystac_client" ];
- 
-   meta = {
+Closes #428437
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428442
+base-commit: 21ee42cde7ead61553cad61cf047be0b87614957
