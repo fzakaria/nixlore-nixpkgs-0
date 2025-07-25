@@ -1,22 +1,27 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine: move gettext to nativeBuildInputs
-Date: Fri, 25 Jul 2025 08:41:29 +0000
-Message-ID: <428239.c3116924168@nixpkgs.nixlore.dev>
-In-Reply-To: <428239@nixpkgs.nixlore.dev>
-References: <428239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xapp-thumbnailers: init at 1.2.8
+Date: Fri, 25 Jul 2025 08:51:54 +0000
+Message-ID: <428135.rc2230548257@nixpkgs.nixlore.dev>
+In-Reply-To: <428135.rc2229860817@nixpkgs.nixlore.dev>
+References: <428135@nixpkgs.nixlore.dev> <428135.rc2229860817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428239#issuecomment-3116924168
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428135#discussion_r2230548257
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The gettext tools are only needed at build time.  
+> diff --git a/pkgs/by-name/xa/xapp-thumbnailers/package.nix b/pkgs/by-name/xa/xapp-thumbnailers/package.nix
+> @@ -0,0 +1,129 @@
+> [...]
+> +    done
+> +
+> +    # Make thumbnailer binaries executable (because not all of them are), use absolute paths in thumbnailer files
+> +    for format in ${lib.concatStringsSep " " thumbnailers}; do
+> +      chmod +x files/usr/bin/xapp-$format-thumbnailer
+> +      substituteInPlace files/usr/share/thumbnailers/xapp-$format-thumbnailer.thumbnailer \
+> +        --replace-fail "TryExec=xapp-$format-thumbnailer" "TryExec=${placeholder "out"}/bin/xapp-$format-thumbnailer" \
+> +        --replace-fail "Exec=xapp-$format-thumbnailer" "Exec=${placeholder "out"}/bin/xapp-$format-thumbnailer"
 
-> There's no runtime dependency on any part of
-gettext at all.  
-
-Source: https://list.winehq.org/pipermail/wine-devel/2012-October/097651.html
-
-So, it is reasonable to remove `gettext` from `buildInputs`.
+OK
