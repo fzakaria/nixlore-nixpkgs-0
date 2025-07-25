@@ -1,40 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wagtail: 6.4.1 -> 7.0.2
-Date: Fri, 25 Jul 2025 14:57:12 +0000
-Message-ID: <428366.patch.f6d6ca6ae528@nixpkgs.nixlore.dev>
-In-Reply-To: <428366@nixpkgs.nixlore.dev>
-References: <428366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kanshi: 1.7.0 -> 1.8.0
+Date: Fri, 25 Jul 2025 14:58:23 +0000
+Message-ID: <428367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428366/commits/f6d6ca6ae528296a046c3cfebdfbdd420b237530
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428367
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wagtail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://gitlab.freedesktop.org/emersion/kanshi/-/compare/v1.7.0...v1.8.0
+Changelog: https://gitlab.freedesktop.org/emersion/kanshi/-/tags/v1.8.0
+Migration notice: https://git.sr.ht/~emersion/kanshi#kanshi
 
-diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
-index fe49bbaf53a6..2398274365da 100644
---- a/pkgs/development/python-modules/wagtail/default.nix
-+++ b/pkgs/development/python-modules/wagtail/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "wagtail";
--  version = "6.4.1";
-+  version = "7.0.2";
-   pyproject = true;
- 
-   # The GitHub source requires some assets to be compiled, which in turn
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-   # until https://github.com/wagtail/wagtail/pull/13136 gets merged.
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zsPm1JIKbRePoetvSvgLNw/dVXDtkkuXkQThV/EMoJc=";
-+    hash = "sha256-BTyN+j1Bl564u1126CsbJRkm+iY3ZnRPM+RSsA6C/mg=";
-   };
- 
-   build-system = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428367
+base-commit: e7515332eb4b8fce5125dddbf9e62ceebcd7bf2f
