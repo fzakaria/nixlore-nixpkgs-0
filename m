@@ -1,17 +1,15 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine: move gettext to nativeBuildInputs
-Date: Fri, 25 Jul 2025 08:26:13 +0000
-Message-ID: <428239.c3116882484@nixpkgs.nixlore.dev>
-In-Reply-To: <428239@nixpkgs.nixlore.dev>
-References: <428239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alsa-firmware: clean up & provide update script
+Date: Fri, 25 Jul 2025 08:26:40 +0000
+Message-ID: <428071.merged.1753432000@nixpkgs.nixlore.dev>
+In-Reply-To: <428071@nixpkgs.nixlore.dev>
+References: <428071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428239#issuecomment-3116882484
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428071
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is l10n still working?
-
-Still working.
+Merged into master as 5ff293c4007434987276091d9ab28773ef5619df.
