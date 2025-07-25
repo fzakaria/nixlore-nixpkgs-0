@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nmh: adopt package
-Date: Fri, 25 Jul 2025 19:24:59 +0000
-Message-ID: <427926.rc2231860549@nixpkgs.nixlore.dev>
-In-Reply-To: <427926.rc2231118801@nixpkgs.nixlore.dev>
-References: <427926@nixpkgs.nixlore.dev> <427926.rc2231118801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 1.21.2 -> 1.21.3
+Date: Fri, 25 Jul 2025 19:29:46 +0000
+Message-ID: <428042.merged.1753471786@nixpkgs.nixlore.dev>
+In-Reply-To: <428042@nixpkgs.nixlore.dev>
+References: <428042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427926#discussion_r2231860549
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428042
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nm/nmh/package.nix b/pkgs/by-name/nm/nmh/package.nix
-> @@ -20,24 +19,28 @@
-> [...]
-> -  src = fetchFromSavannah {
-> -    repo = "nmh";
-> -    rev = finalAttrs.version;
-> -    hash = "sha256-ShAdinvBA7guVBhjqTelBRiUzyo5KqHcawlQS9kXtqs=";
-> +
-> +  src = fetchurl {
-> +    url = "mirror://savannah/${finalAttrs.pname}/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
-> +    sha256 = "sha256-Nmzgzj+URzAvVWcAkmnIuziC2AjzPu+shbo2fodchhU=";
-
-There's no reason for the `sha256` argument attr to be used anymore for fetchers, correct?
+Merged into master as ef312db1d83a4a62b47b75c6be38570714de7e47.
