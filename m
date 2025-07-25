@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-plz: 0.3.138 -> 0.3.139
-Date: Fri, 25 Jul 2025 09:58:07 +0000
-Message-ID: <428194.c3117147260@nixpkgs.nixlore.dev>
-In-Reply-To: <428194@nixpkgs.nixlore.dev>
-References: <428194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvitop: 1.5.1 -> 1.5.2
+Date: Fri, 25 Jul 2025 09:58:08 +0000
+Message-ID: <428272.r3054832941@nixpkgs.nixlore.dev>
+In-Reply-To: <428272@nixpkgs.nixlore.dev>
+References: <428272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428194#issuecomment-3117147260
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428272#pullrequestreview-3054832941
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
