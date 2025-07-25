@@ -1,29 +1,19 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/crowdsec: init module
-Date: Fri, 25 Jul 2025 19:49:22 +0000
-Message-ID: <426875.rc2231896877@nixpkgs.nixlore.dev>
-In-Reply-To: <426875.rc2218181631@nixpkgs.nixlore.dev>
-References: <426875@nixpkgs.nixlore.dev> <426875.rc2218181631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Detect ELF ABI version for bpf build on powerpc64
+Date: Fri, 25 Jul 2025 22:22:38 +0000
+Message-ID: <426919.c3120552725@nixpkgs.nixlore.dev>
+In-Reply-To: <426919@nixpkgs.nixlore.dev>
+References: <426919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875#discussion_r2231896877
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426919#issuecomment-3120552725
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -0,0 +1,924 @@
-> [...]
-> +        # cscli needs crowdsec on it's path in order to be able to run `cscli explain`
-> +        export PATH="$PATH:${lib.makeBinPath [ cfg.package ]}"
-> +        sudo=exec
-> +        if [ "$USER" != "${cfg.user}" ]; then
-> +            sudo='exec /run/wrappers/bin/sudo -u ${cfg.user}'
-> +        fi
-> +        $sudo ${lib.getExe' cfg.package "cscli"} -c=${configFile} "$@"
-> +      '';
+@OPNA2608 the upstream PR already landed, I asked about it being backported to 257.x in https://github.com/systemd/systemd/pull/38307#issuecomment-3120543119.
 
-> This feels like something that should be handled in the package.
+In the meantime, can you update this PR to be a `lib.optionals`  `fetchpatch`'ed https://github.com/systemd/systemd/commit/b676aeaee18044f51f9644d8e5ae4e7497581a44.patch, including a link to https://github.com/systemd/systemd/pull/38307#issuecomment-3120543119 in a comment above.
 
-So you mean that I should create a PR first to apply this to the package?
+Considering the upstream PR is already merged, the URL won't disappear, and if it stays conditionalized on the platform it could go to master directly, without a staging round.
