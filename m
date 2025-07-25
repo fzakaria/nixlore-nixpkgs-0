@@ -1,27 +1,21 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blackmagic: 1.8.2 -> 2.0.0 (bmputil: 0.1.3 -> 1.0.0)
-Date: Fri, 25 Jul 2025 15:10:52 +0000
-Message-ID: <427095.rc2231379018@nixpkgs.nixlore.dev>
-In-Reply-To: <427095.rc2228612856@nixpkgs.nixlore.dev>
-References: <427095@nixpkgs.nixlore.dev> <427095.rc2228612856@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: livebook
+Date: Fri, 25 Jul 2025 15:11:12 +0000
+Message-ID: <427329.c3118459090@nixpkgs.nixlore.dev>
+In-Reply-To: <427329@nixpkgs.nixlore.dev>
+References: <427329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427095#discussion_r2231379018
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427329#issuecomment-3118459090
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bm/bmputil/package.nix b/pkgs/by-name/bm/bmputil/package.nix
-> @@ -5,27 +5,39 @@
-> [...]
-> -    install -Dm 444 ${blackmagic.src}/driver/99-blackmagic.rules $out/lib/udev/rules.d/99-blackmagic.rules
-> +    install -Dm 444 ${blackmagic.src}/driver/99-blackmagic-plugdev.rules $out/lib/udev/rules.d/99-blackmagic-plugdev.rules
->    '';
->  
-> +  doCheck = false; # fails at least 1 test
-> +
->    nativeInstallCheckInputs = [ versionCheckHook ];
-> -  nativeBuildInputs = [ udevCheckHook ];
+>  I'll know for sure tomorrow.
 
-Makes sense! Adjusted
+The above is indeed the fix.  Now, we wait…
+
+As for the other thing, Livebook seems to work fine using only `beamMinimal28Packages`.  I can't find any docs, but as far as I can tell, the only thing different with the `*Minimal*` package set is lack of support for wxWidgets and systemd, neither of which we use for Livebook.  We wouldn't be the first to do this—Akkoma also uses the minimal package set.
+
+Doing this switch reduces Livebook's transitive closure size from 1.2GB to 0.2GB.  This doesn't say anything about the build deps, but I'm hoping for a similarly large reduction.  I'll mint the PR to do this change once master gets back into a good state.
