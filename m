@@ -1,105 +1,56 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "Bwc9876" <Bwc9876@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.tabula-py: read_pdf throws No JVM shared library file (libjvm.so) found
-Date: Fri, 25 Jul 2025 02:56:01 +0000
-Message-ID: <428214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] owmods-gui: 0.15.0 -> 0.15.3
+Date: Fri, 25 Jul 2025 03:02:20 +0000
+Message-ID: <428215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428214
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428215
+X-GitHub-Login: Bwc9876
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.11)
+Updates Outer Wilds Mod Manager to version v0.15.3.
+https://github.com/ow-mods/ow-mod-man/releases/tag/gui_v0.15.3
 
-### Describe the bug
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Pretty much the following:
-```
-λ  python
-Python 3.13.5 (main, Jun 11 2025, 15:36:57) [GCC 14.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import tabula
->>> tabula.read_pdf("2028.pdf", pages="all", multiple_tables=False)
-Traceback (most recent call last):
-  File "<python-input-1>", line 1, in <module>
-    tabula.read_pdf("2028.pdf", pages="all", multiple_tables=False)
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/dnb6qg32n7qfj53jh3a7igrzrvjngymb-python3-3.13.5-env/lib/python3.13/site-packages/tabula/io.py", line 400, in read_pdf
-    output = _run(
-        tabula_options,
-    ...<3 lines>...
-        force_subprocess=force_subprocess,
-    )
-  File "/nix/store/dnb6qg32n7qfj53jh3a7igrzrvjngymb-python3-3.13.5-env/lib/python3.13/site-packages/tabula/io.py", line 74, in _run
-    _tabula_vm = TabulaVm(java_options=java_options, silent=options.silent)
-  File "/nix/store/dnb6qg32n7qfj53jh3a7igrzrvjngymb-python3-3.13.5-env/lib/python3.13/site-packages/tabula/backend.py", line 45, in __init__
-    jpype.startJVM(*java_options, convertStrings=False)
-    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/dnb6qg32n7qfj53jh3a7igrzrvjngymb-python3-3.13.5-env/lib/python3.13/site-packages/jpype/_core.py", line 267, in startJVM
-    jvmpath = getDefaultJVMPath()
-  File "/nix/store/dnb6qg32n7qfj53jh3a7igrzrvjngymb-python3-3.13.5-env/lib/python3.13/site-packages/jpype/_jvmfinder.py", line 70, in getDefaultJVMPath
-    return finder.get_jvm_path()
-           ~~~~~~~~~~~~~~~~~~~^^
-  File "/nix/store/dnb6qg32n7qfj53jh3a7igrzrvjngymb-python3-3.13.5-env/lib/python3.13/site-packages/jpype/_jvmfinder.py", line 204, in get_jvm_path
-    raise JVMNotFoundException("No JVM shared library file ({0}) "
-    ...<2 lines>...
-                               .format(self._libfile))
-jpype._jvmfinder.JVMNotFoundException: No JVM shared library file (libjvm.so) found. Try setting up the JAVA_HOME environment variable properly.
-```
-### Steps to reproduce
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-1. Install python with `tabula-py`
-2. Run the commands as above
-3. Observe error
-
-### Expected behaviour
-
-The PDF be parsed and the method return a list of dataframes
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-I have a slight feeling that I'm missing something obvious here, but I haven't done any other installation steps other than just installing `tabula-py` in the past, so this shouldn't be user error.
-
-### System metadata
-
-- system: `"x86_64-linux"`
-- host os: `Linux 6.15.6, NixOS, 25.11 (Xantusia), 25.11.20250716.6e98748`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.28.4`
-- nixpkgs: `/nix/store/3abvz230bn897gbja4y653jx152m9fqw-source`
-
-### Notify maintainers
-
-@fabaff please help :)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/428214
+GitHub: https://github.com/NixOS/nixpkgs/pull/428215
+base-commit: 94a9375cb33770454d23e077b1cd11ae77e9fc16
