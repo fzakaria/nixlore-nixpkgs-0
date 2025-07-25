@@ -1,26 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "p-alik" <p-alik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eduvpn-daemon: init at 3.3.1
-Date: Fri, 25 Jul 2025 05:57:14 +0000
-Message-ID: <428103.rc2230219469@nixpkgs.nixlore.dev>
-In-Reply-To: <428103.patch.83d2ea42a7df@nixpkgs.nixlore.dev>
-References: <428103@nixpkgs.nixlore.dev> <428103.patch.83d2ea42a7df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ionosctl: init at v6.9.0
+Date: Fri, 25 Jul 2025 06:00:02 +0000
+Message-ID: <428115.rc2230223236@nixpkgs.nixlore.dev>
+In-Reply-To: <428115.rc2229862730@nixpkgs.nixlore.dev>
+References: <428115@nixpkgs.nixlore.dev> <428115.rc2229862730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428103#discussion_r2230219469
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428115#discussion_r2230223236
+X-GitHub-Login: p-alik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -15097,6 +15097,11 @@
->      github = "M0NsTeRRR";
->      githubId = 37785089;
->    };
-> +  m0ustach3 = {
-> +    name = "M0ustach3";
-> +    github = "M0ustach3";
-> +    githubId = 37956764;
-> +  };
+> diff --git a/pkgs/by-name/io/ionosctl/package.nix b/pkgs/by-name/io/ionosctl/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "ionosctl";
+> +  version = "6.9.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ionos-cloud";
+> +    repo = "ionosctl";
+> +    rev = "v${version}";
 
-Maintainer addition should precede new packages/tests/modules
+done in e98e34f7608fb5f461996b097d9dd4a37bd8fddd
