@@ -1,126 +1,95 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "TimP4w" <TimP4w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins: update on 2025-07-24
-Date: Fri, 25 Jul 2025 17:40:45 +0000
-Message-ID: <428165.c3119699884@nixpkgs.nixlore.dev>
-In-Reply-To: <428165@nixpkgs.nixlore.dev>
-References: <428165@nixpkgs.nixlore.dev>
+Subject: gnomeExtensions.disable-unredirect: Wrong extension installed instead
+Date: Fri, 25 Jul 2025 17:41:13 +0000
+Message-ID: <428405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428165#issuecomment-3119699884
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428405
+X-GitHub-Login: TimP4w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Stable (25.05)
 
-Command: `nixpkgs-review pr 428165`
-Commit: `818b900947eb600cba7a936ec2e4bdf096421fe7`
+### Describe the bug
 
----
-### `x86_64-linux`
+Should:
+When adding the extension `gnomeExtensions.disable-unredirect` it should add [disable-unredirect@exeos](https://extensions.gnome.org/extension/8008/disable-unredirect/)
 
-  :white_check_mark: 20 packages built:
+Is:
+However it installs `gnomeExtensions.disable-unredirect-fullscreen-windows` instead [disable-unredirect@vaina.lt](https://extensions.gnome.org/extension/1873/disable-unredirect-fullscreen-windows/)
 
-- yaziPlugins.chmod
-- yaziPlugins.git
-- yaziPlugins.glow
-- yaziPlugins.jump-to-char
-- yaziPlugins.lsar
-- yaziPlugins.mediainfo
-- yaziPlugins.mime-ext
-- yaziPlugins.mount
-- yaziPlugins.ouch
-- yaziPlugins.piper
-- yaziPlugins.projects
-- yaziPlugins.relative-motions
-- yaziPlugins.restore
-- yaziPlugins.smart-enter
-- yaziPlugins.smart-filter
-- yaziPlugins.smart-paste
-- yaziPlugins.starship
-- yaziPlugins.toggle-pane
-- yaziPlugins.vcs-files
-- yaziPlugins.yatline
 
----
-### `aarch64-linux`
+Reason:
+I suspect it's because of this line https://github.com/NixOS/nixpkgs/blob/3ff0e34b1383648053bba8ed03f201d3466f90c9/pkgs/desktops/gnome/extensions/default.nix#L98
 
-  :white_check_mark: 20 packages built:
+Where an alias for `disable-unredirect-fullscreen-windows` is defined that collides with `disable-unredirect`. The line should be removed. 
 
-- yaziPlugins.chmod
-- yaziPlugins.git
-- yaziPlugins.glow
-- yaziPlugins.jump-to-char
-- yaziPlugins.lsar
-- yaziPlugins.mediainfo
-- yaziPlugins.mime-ext
-- yaziPlugins.mount
-- yaziPlugins.ouch
-- yaziPlugins.piper
-- yaziPlugins.projects
-- yaziPlugins.relative-motions
-- yaziPlugins.restore
-- yaziPlugins.smart-enter
-- yaziPlugins.smart-filter
-- yaziPlugins.smart-paste
-- yaziPlugins.starship
-- yaziPlugins.toggle-pane
-- yaziPlugins.vcs-files
-- yaziPlugins.yatline
+### Steps to reproduce
 
----
-### `x86_64-darwin`
+```nix
+environment.systemPackages =
+    with pkgs;
+    [
+      gnomeExtensions.disable-unredirect
+    ];
 
-  :white_check_mark: 21 packages built:
+```
 
-- yaziPlugins.chmod
-- yaziPlugins.git
-- yaziPlugins.glow
-- yaziPlugins.jump-to-char
-- yaziPlugins.lsar
-- yaziPlugins.mactag
-- yaziPlugins.mediainfo
-- yaziPlugins.mime-ext
-- yaziPlugins.mount
-- yaziPlugins.ouch
-- yaziPlugins.piper
-- yaziPlugins.projects
-- yaziPlugins.relative-motions
-- yaziPlugins.restore
-- yaziPlugins.smart-enter
-- yaziPlugins.smart-filter
-- yaziPlugins.smart-paste
-- yaziPlugins.starship
-- yaziPlugins.toggle-pane
-- yaziPlugins.vcs-files
-- yaziPlugins.yatline
+### Expected behaviour
+
+Should install the correct extension
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.6, NixOS, 25.05 (Warbler), 25.05.20250715.32a4e87`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/gx1xw4qcjikfgygmsfj0dm4iahmf6cxk-source`
+```
+
+### Notify maintainers
+
+@honnip 
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 21 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- yaziPlugins.chmod
-- yaziPlugins.git
-- yaziPlugins.glow
-- yaziPlugins.jump-to-char
-- yaziPlugins.lsar
-- yaziPlugins.mactag
-- yaziPlugins.mediainfo
-- yaziPlugins.mime-ext
-- yaziPlugins.mount
-- yaziPlugins.ouch
-- yaziPlugins.piper
-- yaziPlugins.projects
-- yaziPlugins.relative-motions
-- yaziPlugins.restore
-- yaziPlugins.smart-enter
-- yaziPlugins.smart-filter
-- yaziPlugins.smart-paste
-- yaziPlugins.starship
-- yaziPlugins.toggle-pane
-- yaziPlugins.vcs-files
-- yaziPlugins.yatline
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/428405
