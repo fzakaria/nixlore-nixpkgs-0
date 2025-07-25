@@ -1,25 +1,19 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hydra-check: patch to fix x86_64-darwin, rust 1.88
-Date: Fri, 25 Jul 2025 15:41:35 +0000
-Message-ID: <427427.rc2231459835@nixpkgs.nixlore.dev>
-In-Reply-To: <427427.rc2231432313@nixpkgs.nixlore.dev>
-References: <427427@nixpkgs.nixlore.dev> <427427.rc2231432313@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 15:43:51 +0000
+Message-ID: <427427.r3055982547@nixpkgs.nixlore.dev>
+In-Reply-To: <427427@nixpkgs.nixlore.dev>
+References: <427427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427427#discussion_r2231459835
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427427#pullrequestreview-3055982547
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hydra-check/package.nix b/pkgs/by-name/hy/hydra-check/package.nix
-> @@ -23,6 +23,12 @@ rustPlatform.buildRustPackage rec {
->    useFetchCargoVendor = true;
->    cargoHash = "sha256-G9M+1OWp2jlDeSDFagH/YOCdxGQbcru1KFyKEUcMe7g=";
->  
-> +  patches =
-> +    lib.optional (stdenv.hostPlatform.system == "x86_64-darwin")
-> +      # work around rust 1.88 compiler / linker bug for x86_64-darwin
-> +      # see: https://github.com/NixOS/nixpkgs/issues/427072
+Approved.
 
-Thank you! Committed.
+Should be good to go when CI is green if you ask me, but I'd squash the commits or instead squash-and-merge.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
