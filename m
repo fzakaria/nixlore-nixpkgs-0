@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: Fix cross-compilation for the targets with dot in name
-Date: Fri, 25 Jul 2025 13:49:40 +0000
-Message-ID: <426940.merged.1753451380@nixpkgs.nixlore.dev>
-In-Reply-To: <426940@nixpkgs.nixlore.dev>
-References: <426940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/peertube-runner: init module
+Date: Fri, 25 Jul 2025 14:23:22 +0000
+Message-ID: <427007.rc2231227465@nixpkgs.nixlore.dev>
+In-Reply-To: <427007.rc2228285149@nixpkgs.nixlore.dev>
+References: <427007@nixpkgs.nixlore.dev> <427007.rc2228285149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426940
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427007#discussion_r2231227465
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 859c24dfc86f8d9194bf50a2a5df0fe8d9eceec2.
+> diff --git a/nixos/modules/services/web-apps/peertube-runner.nix b/nixos/modules/services/web-apps/peertube-runner.nix
+> @@ -0,0 +1,246 @@
+> [...]
+> +      after = [
+> +        "network.target"
+> +        (lib.mkIf config.services.peertube.enable "peertube.service")
+> +      ];
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      environment = env;
+> +      path = [ pkgs.ffmpeg-headless ];
+
+Hmm, okay then.
