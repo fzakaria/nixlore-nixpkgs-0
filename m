@@ -1,33 +1,19 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo: 12.0.0 -> 12.0.1
-Date: Fri, 25 Jul 2025 14:19:54 +0000
-Message-ID: <428355.patch.d818d9706cc0@nixpkgs.nixlore.dev>
-In-Reply-To: <428355@nixpkgs.nixlore.dev>
-References: <428355@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_plasma-bigscreen_5.27.11_=E2=86=92_6.x.x?=
+Date: Fri, 25 Jul 2025 14:20:04 +0000
+Message-ID: <428077.c3118003794@nixpkgs.nixlore.dev>
+In-Reply-To: <428077@nixpkgs.nixlore.dev>
+References: <428077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428355/commits/d818d9706cc0d5be0ac34ee02bdac1d0eb05eeb8
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428077#issuecomment-3118003794
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/12.0.1.md
-https://codeberg.org/forgejo/forgejo/releases/tag/v12.0.1
----
- pkgs/by-name/fo/forgejo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Coincidentally I decided to look into this today and got it up and running:
 
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index bc5b3fae0797..0f52612f16b4 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "12.0.0";
--  hash = "sha256-8cokjK9fbxd9lm+5oDoMll9f7ejiVzMNuDgC0Pk1pbM=";
-+  version = "12.0.1";
-+  hash = "sha256-MBk5QHjnyMXmQDIbMuehjcGN/PUN1ViRtIi1pJGHlW0=";
-   npmDepsHash = "sha256-kq2AV1D0xA4Csm8XUTU5D0iCmyuajcnwlLdPjJ/mj1g=";
-   vendorHash = "sha256-B9menPCDUOYHPCS0B5KpxuE03FdFXmA8XqkiYEAxs5Y=";
-   lts = false;
+![Image](https://github.com/user-attachments/assets/bd8475ad-fd9f-4313-bfef-5f249b32a9e2)
+
+Package bump and instructions for testing in https://github.com/NixOS/nixpkgs/pull/428353.
