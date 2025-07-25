@@ -1,55 +1,37 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kcollectd: fix meta section
-Date: Fri, 25 Jul 2025 15:14:06 +0000
-Message-ID: <428370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kcollectd: fix meta section
+Date: Fri, 25 Jul 2025 15:14:07 +0000
+Message-ID: <428370.patch.c8d8079757a1@nixpkgs.nixlore.dev>
+In-Reply-To: <428370@nixpkgs.nixlore.dev>
+References: <428370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428370/commits/c8d8079757a190de802d3897cfb9f6ab4af13069
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kcollectd: fix meta section
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/kc/kcollectd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428370
-base-commit: e7515332eb4b8fce5125dddbf9e62ceebcd7bf2f
+diff --git a/pkgs/by-name/kc/kcollectd/package.nix b/pkgs/by-name/kc/kcollectd/package.nix
+index e8ad620b4df7..da386c80c712 100644
+--- a/pkgs/by-name/kc/kcollectd/package.nix
++++ b/pkgs/by-name/kc/kcollectd/package.nix
+@@ -47,11 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
+     breeze-icons
+   ]);
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Graphical frontend to collectd";
+     homepage = "https://www.antonioerusso.com/projects/kcollectd/";
+-    maintainers = [ maintainers.symphorien ];
+-    license = [ lib.licenses.gpl3Plus ];
++    maintainers = with lib.maintainers; [ symphorien ];
++    license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.linux;
+     mainProgram = "kcollectd";
+   };
