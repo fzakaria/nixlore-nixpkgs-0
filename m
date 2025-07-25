@@ -1,72 +1,59 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mktestdocs: 0.2.3 -> 0.2.5
-Date: Fri, 25 Jul 2025 13:23:12 +0000
-Message-ID: <428321.c3117810023@nixpkgs.nixlore.dev>
-In-Reply-To: <428321@nixpkgs.nixlore.dev>
-References: <428321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] BREAKING: nixos: Avoid infinite recursion through environment variables
+Date: Fri, 25 Jul 2025 13:24:12 +0000
+Message-ID: <428328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428321#issuecomment-3117810023
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428328
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+TODO:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- See last commit
+- Add rl for jupyter service
 
-Command: `nixpkgs-review pr 428321`
+## Things done
 
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16522748933
+- Built on platform:
+  - [x] x86_64-linux
+    - works for @roberth's main config
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :x: 2 packages failed to build:
-
-- python312Packages.minari
-- python312Packages.minari.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mktestdocs
-- python312Packages.mktestdocs.dist
-- python313Packages.mktestdocs
-- python313Packages.mktestdocs.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.mktestdocs
-- python312Packages.mktestdocs.dist
-- python313Packages.mktestdocs
-- python313Packages.mktestdocs.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mktestdocs
-- python312Packages.mktestdocs.dist
-- python313Packages.mktestdocs
-- python313Packages.mktestdocs.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 8 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- minari (python313Packages.minari)
-- minari.dist (python313Packages.minari.dist)
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.mktestdocs
-- python312Packages.mktestdocs.dist
-- python313Packages.mktestdocs
-- python313Packages.mktestdocs.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428328
+base-commit: 54e401c6729d60b5ed0f4178106f20341cc08f50
