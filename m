@@ -1,27 +1,21 @@
-From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] filebrowser: 2.36.0 -> 2.40.1
-Date: Fri, 25 Jul 2025 18:08:32 +0000
-Message-ID: <426512.c3119850001@nixpkgs.nixlore.dev>
-In-Reply-To: <426512@nixpkgs.nixlore.dev>
-References: <426512@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Fri, 25 Jul 2025 19:46:08 +0000
+Message-ID: <426401.c3120134463@nixpkgs.nixlore.dev>
+In-Reply-To: <426401@nixpkgs.nixlore.dev>
+References: <426401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426512#issuecomment-3119850001
-X-GitHub-Login: HritwikSinghal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426401#issuecomment-3120134463
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Personal opinion: if the in-tree snappy breaks Ceph then we should fix the in-tree snappy such that our entire tree works properly without duplicating versions of it.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@benaryorg fine by me in general, especially if the rest of nixpkgs is happy with it; but if the rest of nixpkgs wants to move on to a newer version of some library that Ceph with its "we test with versions from RHEL" approach doesn't support, reviving old versions can be a good way to allow nixpkgs to stay "fresh".
 
-Command: `nixpkgs-review pr 426512 --package filebrowser`
-Commit: `da40ac7d807ae1b658f6bc545647900f266d9b5a`
+> Especially given [there was some code in there before that PR that explicitly mentions compatibility with Ceph](https://github.com/NixOS/nixpkgs/pull/406663/files).
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- filebrowser
+I asked some details about that now here: https://github.com/NixOS/nixpkgs/pull/406663#pullrequestreview-3056626787
