@@ -1,53 +1,60 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] charybdis: unpin autotools
-Date: Fri, 25 Jul 2025 13:08:41 +0000
-Message-ID: <428323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] charybdis: unpin autotools
+Date: Fri, 25 Jul 2025 13:08:42 +0000
+Message-ID: <428323.patch.5e5cb9e12400@nixpkgs.nixlore.dev>
+In-Reply-To: <428323@nixpkgs.nixlore.dev>
+References: <428323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428323/commits/5e5cb9e12400a358267d76b6b8bcdc01b827b857
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/servers/irc/charybdis/default.nix | 8 ++++++++
+ pkgs/top-level/all-packages.nix        | 4 +---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428323
-base-commit: 954703db4bff72531cbb6ce8d7dbf45c1596f40b
+diff --git a/pkgs/servers/irc/charybdis/default.nix b/pkgs/servers/irc/charybdis/default.nix
+index 1b9dc0757466..52235a2e3a97 100644
+--- a/pkgs/servers/irc/charybdis/default.nix
++++ b/pkgs/servers/irc/charybdis/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchurl,
+   autoreconfHook,
+   bison,
+   flex,
+@@ -20,6 +21,13 @@ stdenv.mkDerivation rec {
+     sha256 = "1lndk0yp27qm8bds4jd204ynxcq92fqmpfb0kkcla5zgky3miks3";
+   };
+ 
++  patches = [
++    (fetchurl {
++      url = "https://gitlab.alpinelinux.org/alpine/aports/-/raw/d13eb723d7e9512fb2f2516e5934bd927a92eb2c/community/charybdis/fix-missing-include.patch";
++      hash = "sha256-8JXYuIjoHQg+l33OjseF5nnd5ZPagBA2/bSa3Il5Te4=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace include/defaults.h --replace 'PKGLOCALSTATEDIR "' '"/var/lib/charybdis'
+     substituteInPlace include/defaults.h --replace 'ETCPATH "' '"/etc/charybdis'
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 230e160b992a..682cf2680031 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10156,9 +10156,7 @@ with pkgs;
+   dnsutils = bind.dnsutils;
+   dig = lib.addMetaAttrs { mainProgram = "dig"; } bind.dnsutils;
+ 
+-  charybdis = callPackage ../servers/irc/charybdis {
+-    autoreconfHook = buildPackages.autoreconfHook269;
+-  };
++  charybdis = callPackage ../servers/irc/charybdis { };
+ 
+   clickhouse-cli = with python3Packages; toPythonApplication clickhouse-cli;
+ 
