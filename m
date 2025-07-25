@@ -1,20 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hendrik Sokolowski" <hensoko@gssws.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nextcloud-spreed-signaling: init at 2.0.3
-Date: Fri, 25 Jul 2025 13:12:39 +0000
-Message-ID: <428325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-spreed-signaling: init at 2.0.3 (#392811)
+Date: Fri, 25 Jul 2025 13:12:40 +0000
+Message-ID: <428325.patch.e867ce876e6f@nixpkgs.nixlore.dev>
+In-Reply-To: <428325@nixpkgs.nixlore.dev>
+References: <428325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428325/commits/e867ce876e6f80529ddf1a5dc54dcbd9d0513f6b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #392811.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 52e7ef8d620830b7a6a53ef1b0dbfac0812f4b55)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/428325
-base-commit: 82a690c85308541476890cf03c108cf68e104a95
+ .../ne/nextcloud-spreed-signaling/package.nix | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
+
+diff --git a/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix b/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
+new file mode 100644
+index 000000000000..4f47573bf675
+--- /dev/null
++++ b/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "nextcloud-spreed-signaling";
++  version = "2.0.3";
++
++  src = fetchFromGitHub {
++    owner = "strukturag";
++    repo = "nextcloud-spreed-signaling";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-JBYhmIXDpovkXM8oYO3B9n2bs+H0GjmuT4Dl3gEQjPo=";
++  };
++
++  vendorHash = "sha256-MGz0tj6QwDXYDtamgN6d5yfIFHToE+XF3HYVsFRxHhM=";
++
++  strictDeps = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Dedicated signaling backend for nextcloud talk";
++    homepage = "https://github.com/strukturag/nextcloud-spreed-signaling";
++    downloadPage = "https://github.com/strukturag/nextcloud-spreed-signaling/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/strukturag/nextcloud-spreed-signaling/releases/tag/v${finalAttrs.version}";
++    mainProgram = "server";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [
++      hensoko
++    ];
++    platforms = [ "x86_64-linux" ];
++  };
++})
