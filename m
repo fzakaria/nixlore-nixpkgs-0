@@ -1,12 +1,12 @@
 From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rimsort: run nixfmt
-Date: Fri, 25 Jul 2025 01:26:41 +0000
-Message-ID: <428195.r3053810117@nixpkgs.nixlore.dev>
-In-Reply-To: <428195@nixpkgs.nixlore.dev>
-References: <428195@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_movim:_0.30.1_=E2=86=92_0.31?=
+Date: Fri, 25 Jul 2025 01:26:53 +0000
+Message-ID: <428198.r3053810848@nixpkgs.nixlore.dev>
+In-Reply-To: <428198@nixpkgs.nixlore.dev>
+References: <428198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428195#pullrequestreview-3053810117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428198#pullrequestreview-3053810848
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
