@@ -1,63 +1,53 @@
-From: "Hendrik Sokolowski" <hensoko@gssws.de>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-spreed-signaling: init at 2.0.3 (#392811)
-Date: Fri, 25 Jul 2025 13:12:40 +0000
-Message-ID: <428325.patch.e867ce876e6f@nixpkgs.nixlore.dev>
-In-Reply-To: <428325@nixpkgs.nixlore.dev>
-References: <428325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxKernel.packages.linux*.v4l2loopback: 0.15.0 -> 0.15.1
+Date: Fri, 25 Jul 2025 13:12:49 +0000
+Message-ID: <428326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428325/commits/e867ce876e6f80529ddf1a5dc54dcbd9d0513f6b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428326
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52e7ef8d620830b7a6a53ef1b0dbfac0812f4b55)
----
- .../ne/nextcloud-spreed-signaling/package.nix | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix b/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
-new file mode 100644
-index 000000000000..4f47573bf675
---- /dev/null
-+++ b/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "nextcloud-spreed-signaling";
-+  version = "2.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "strukturag";
-+    repo = "nextcloud-spreed-signaling";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JBYhmIXDpovkXM8oYO3B9n2bs+H0GjmuT4Dl3gEQjPo=";
-+  };
-+
-+  vendorHash = "sha256-MGz0tj6QwDXYDtamgN6d5yfIFHToE+XF3HYVsFRxHhM=";
-+
-+  strictDeps = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Dedicated signaling backend for nextcloud talk";
-+    homepage = "https://github.com/strukturag/nextcloud-spreed-signaling";
-+    downloadPage = "https://github.com/strukturag/nextcloud-spreed-signaling/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/strukturag/nextcloud-spreed-signaling/releases/tag/v${finalAttrs.version}";
-+    mainProgram = "server";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [
-+      hensoko
-+    ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428326
+base-commit: 54e401c6729d60b5ed0f4178106f20341cc08f50
