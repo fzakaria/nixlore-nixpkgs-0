@@ -1,15 +1,15 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tabiew: 0.10.1 -> 0.11.0
-Date: Fri, 25 Jul 2025 13:46:55 +0000
-Message-ID: <427323.c3117885271@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 13:47:05 +0000
+Message-ID: <427323.merged.1753451225@nixpkgs.nixlore.dev>
 In-Reply-To: <427323@nixpkgs.nixlore.dev>
 References: <427323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427323#issuecomment-3117885271
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427323
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as d1900be7ecaf5372ac83873b81da1ef961387208.
