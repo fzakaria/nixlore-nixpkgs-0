@@ -1,68 +1,30 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wine: move gettext to nativeBuildInputs
-Date: Fri, 25 Jul 2025 05:38:56 +0000
-Message-ID: <428239.patch.0671ce3e0139@nixpkgs.nixlore.dev>
-In-Reply-To: <428239@nixpkgs.nixlore.dev>
-References: <428239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phira-mp: init at 0.1.0-unstable-2025-06-10
+Date: Fri, 25 Jul 2025 05:44:10 +0000
+Message-ID: <428178.rc2230202529@nixpkgs.nixlore.dev>
+In-Reply-To: <428178.patch.20b47638b46c@nixpkgs.nixlore.dev>
+References: <428178@nixpkgs.nixlore.dev> <428178.patch.20b47638b46c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428239/commits/0671ce3e0139d2ef1d04a3545d3d4a5ce363bf5b
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428178#discussion_r2230202529
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/wine/base.nix | 25 +++++++++++++----------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/by-name/ph/phira-mp/package.nix b/pkgs/by-name/ph/phira-mp/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  buildInputs = [ openssl ];
+> +
+> +  meta = {
+> +    description = "Multiplayer server for the rhythm game Phira";
+> +    homepage = "https://github.com/TeamFlos/phira-mp";
+> +    maintainers = with lib.maintainers; [ ulysseszhan ];
+> +    license = lib.licenses.free; # https://github.com/TeamFlos/phira-mp/issues/7
 
-diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-index 6c3467b6e990..5323b2e0a88a 100644
---- a/pkgs/applications/emulators/wine/base.nix
-+++ b/pkgs/applications/emulators/wine/base.nix
-@@ -13,6 +13,7 @@
-   bison,
-   flex,
-   fontforge,
-+  gettext,
-   makeWrapper,
-   pkg-config,
-   nixosTests,
-@@ -92,16 +93,19 @@ stdenv.mkDerivation (
-     # Fixes "Compiler cannot create executables" building wineWow with mingwSupport
-     strictDeps = true;
- 
--    nativeBuildInputs = [
--      bison
--      flex
--      fontforge
--      makeWrapper
--      pkg-config
--    ]
--    ++ lib.optionals supportFlags.mingwSupport (
--      mingwGccs ++ lib.optional stdenv.hostPlatform.isDarwin setupHookDarwin
--    );
-+    nativeBuildInputs =
-+      with supportFlags;
-+      [
-+        bison
-+        flex
-+        fontforge
-+        makeWrapper
-+        pkg-config
-+      ]
-+      ++ lib.optional gettextSupport gettext
-+      ++ lib.optionals mingwSupport (
-+        mingwGccs ++ lib.optional stdenv.hostPlatform.isDarwin setupHookDarwin
-+      );
- 
-     buildInputs = toBuildInputs pkgArches (
-       with supportFlags;
-@@ -115,7 +119,6 @@ stdenv.mkDerivation (
-         ++ lib.optional stdenv.hostPlatform.isLinux pkgs.libcap
-         ++ lib.optional stdenv.hostPlatform.isDarwin pkgs.libinotify-kqueue
-         ++ lib.optional cupsSupport pkgs.cups
--        ++ lib.optional gettextSupport pkgs.gettext
-         ++ lib.optional dbusSupport pkgs.dbus
-         ++ lib.optional cairoSupport pkgs.cairo
-         ++ lib.optional odbcSupport pkgs.unixODBC
+While there's neither license file nor headers or even metadata about licenses, it's unfree
+```suggestion
+    license = lib.licenses.unfree; # https://github.com/TeamFlos/phira-mp/issues/7
+```
