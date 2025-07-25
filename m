@@ -1,53 +1,86 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.plantuml-markdown: patch path to local `plantuml`
-Date: Fri, 25 Jul 2025 08:15:15 +0000
-Message-ID: <428255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.plantuml-markdown: patch path to local `plantuml`
+Date: Fri, 25 Jul 2025 08:15:16 +0000
+Message-ID: <428255.patch.7b4b8c4d2fd9@nixpkgs.nixlore.dev>
+In-Reply-To: <428255@nixpkgs.nixlore.dev>
+References: <428255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428255/commits/7b4b8c4d2fd9fa6620d1278729ef1665a91c913c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/plantuml-markdown/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428255
-base-commit: 02109e62cb18ab407557376c24956ee7fa982aaa
+diff --git a/pkgs/development/python-modules/plantuml-markdown/default.nix b/pkgs/development/python-modules/plantuml-markdown/default.nix
+index d66c26e13a30..e5998caeb092 100644
+--- a/pkgs/development/python-modules/plantuml-markdown/default.nix
++++ b/pkgs/development/python-modules/plantuml-markdown/default.nix
+@@ -1,6 +1,7 @@
+ {
+   buildPythonPackage,
+   fetchFromGitHub,
++  pkgs, # Only for pkgs.plantuml,
+   lib,
+   plantuml,
+   markdown,
+@@ -9,7 +10,6 @@
+   runCommand,
+   writeText,
+   plantuml-markdown,
+-  pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,8 +17,6 @@ buildPythonPackage rec {
+   version = "3.11.1";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "mikitex70";
+     repo = "plantuml-markdown";
+@@ -26,6 +24,11 @@ buildPythonPackage rec {
+     hash = "sha256-DgHWqwPsZ5q1XqrfaAiUslKnJdHX4Pzw9lygF3iaxz4=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace plantuml_markdown/plantuml_markdown.py \
++      --replace-fail '"plantuml_cmd": ["plantuml"' '"plantuml_cmd": ["${lib.getExe pkgs.plantuml}"'
++  '';
++
+   propagatedBuildInputs = [
+     plantuml
+     markdown
+@@ -34,6 +37,7 @@ buildPythonPackage rec {
+   ];
+ 
+   # The package uses a custom script that downloads a certain version of plantuml for testing.
++  # Missing https://github.com/ezequielramos/http-server-mock which looks unmaintained
+   doCheck = false;
+ 
+   pythonImportsCheck = [ "plantuml_markdown" ];
+@@ -52,7 +56,7 @@ buildPythonPackage rec {
+       ! grep -q "Error" $out
+     '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "PlantUML plugin for Python-Markdown";
+     longDescription = ''
+       This plugin implements a block extension which can be used to specify a PlantUML
+@@ -60,7 +64,7 @@ buildPythonPackage rec {
+     '';
+     homepage = "https://github.com/mikitex70/plantuml-markdown";
+     changelog = "https://github.com/mikitex70/plantuml-markdown/releases/tag/${src.tag}";
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [ nikstur ];
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ nikstur ];
+   };
+ }
