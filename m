@@ -1,59 +1,72 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] {python3Packages.textual,tree-sitter.grammars}: unbreak
-Date: Fri, 25 Jul 2025 18:38:26 +0000
-Message-ID: <428417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] Revert "python3Packages.tree-sitter: 0.24.0 -> 0.24.0-unstable-2025-06-02"
+Date: Fri, 25 Jul 2025 18:38:27 +0000
+Message-ID: <428417.patch.726e1f55024b@nixpkgs.nixlore.dev>
+In-Reply-To: <428417@nixpkgs.nixlore.dev>
+References: <428417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428417/commits/726e1f55024b63d7ba673a5f49d94f7139f471ee
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge before https://github.com/NixOS/nixpkgs/pull/428416
-
-Fixes https://github.com/NixOS/nixpkgs/issues/425335#issuecomment-3117902848
-
-Built `discord` and `oterm` with it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This reverts commit 2e433f173c7bfe7ff02b01ad355c7eedb8621eda.
 ---
+ .../python-modules/tree-sitter/default.nix    | 30 +++++++------------
+ 1 file changed, 10 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428417
-base-commit: 1fd9a57cf1082a99c36aa337bb83f6fc3d2892a5
+diff --git a/pkgs/development/python-modules/tree-sitter/default.nix b/pkgs/development/python-modules/tree-sitter/default.nix
+index 19f839ffcb61..1ca0885a73ac 100644
+--- a/pkgs/development/python-modules/tree-sitter/default.nix
++++ b/pkgs/development/python-modules/tree-sitter/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "tree-sitter";
+-  version = "0.24.0-unstable-2025-06-02";
++  version = "0.24.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -23,8 +23,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "tree-sitter";
+     repo = "py-tree-sitter";
+-    rev = "9c78f3b8d10f81b97fbb2181c9333323d6375480";
+-    hash = "sha256-jPqTraGrYFXBlci4Zaleyp/NTQhvuI39tYWRckjnV2E=";
++    tag = "v${version}";
++    hash = "sha256-ZDt/8suteaAjGdk71l8eej7jDkkVpVDBIZS63SA8tsU=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -56,21 +56,11 @@ buildPythonPackage rec {
+     "test_dot_graphs"
+   ];
+ 
+-  meta =
+-    let
+-      # for an -unstable version, we grab the release notes for the last tagged
+-      # version it is based upon
+-      lastTag = lib.pipe version [
+-        lib.splitVersion
+-        (lib.take 3)
+-        (lib.concatStringsSep ".")
+-      ];
+-    in
+-    {
+-      description = "Python bindings to the Tree-sitter parsing library";
+-      homepage = "https://github.com/tree-sitter/py-tree-sitter";
+-      changelog = "https://github.com/tree-sitter/py-tree-sitter/releases/tag/v${lastTag}";
+-      license = lib.licenses.mit;
+-      maintainers = with lib.maintainers; [ fab ];
+-    };
++  meta = {
++    description = "Python bindings to the Tree-sitter parsing library";
++    homepage = "https://github.com/tree-sitter/py-tree-sitter";
++    changelog = "https://github.com/tree-sitter/py-tree-sitter/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
+ }
