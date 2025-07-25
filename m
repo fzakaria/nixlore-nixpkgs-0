@@ -1,53 +1,89 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] litestar: 2.13.0 -> 2.16.0
-Date: Fri, 25 Jul 2025 11:20:16 +0000
-Message-ID: <428287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] litestar: 2.13.0 -> 2.16.0
+Date: Fri, 25 Jul 2025 11:20:17 +0000
+Message-ID: <428287.patch.1305ab12b1bb@nixpkgs.nixlore.dev>
+In-Reply-To: <428287@nixpkgs.nixlore.dev>
+References: <428287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428287/commits/1305ab12b1bbc834d17f466e7d2859bf4e9b6384
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/litestar/default.nix          | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428287
-base-commit: 322ba378e58ec663ec0217c27ab20100fd126857
+diff --git a/pkgs/development/python-modules/litestar/default.nix b/pkgs/development/python-modules/litestar/default.nix
+index abf46e6fce89..dcd051ce59d0 100644
+--- a/pkgs/development/python-modules/litestar/default.nix
++++ b/pkgs/development/python-modules/litestar/default.nix
+@@ -13,11 +13,13 @@
+   cryptography,
+   fsspec,
+   httpx,
++  httpx-sse,
+   jinja2,
+   litestar-htmx,
+   mako,
+   msgspec,
+   multidict,
++  multipart,
+   picologging,
+   polyfactory,
+   psutil,
+@@ -43,14 +45,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "litestar";
+-  version = "2.13.0";
++  version = "2.16.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "litestar-org";
+     repo = "litestar";
+     tag = "v${version}";
+-    hash = "sha256-PR2DVNRtILHs7XwVi9/ZCVRJQFqfGLn1x2gpYtYjHDo=";
++    hash = "sha256-67O/NxPBBLa1QfH1o9laOAQEin8jRA8SkcV7QEzCjI0=";
+   };
+ 
+   build-system = [
+@@ -64,11 +66,13 @@ buildPythonPackage rec {
+     cryptography
+     fsspec
+     httpx
++    httpx-sse
+     jinja2
+     litestar-htmx
+     mako
+     msgspec
+     multidict
++    multipart
+     picologging
+     polyfactory
+     psutil
+@@ -92,6 +96,12 @@ buildPythonPackage rec {
+     pytest-rerunfailures
+     versionCheckHook
+   ];
++
++  disabledTests = [
++    # Network
++    "test_subprocess_async_client"
++  ];
++
+   versionCheckProgramArg = "version";
+ 
+   __darwinAllowLocalNetworking = true;
+@@ -105,7 +115,7 @@ buildPythonPackage rec {
+     homepage = "https://litestar.dev/";
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ bot-wxt1221 ];
+-    changelog = "https://github.com/litestar-org/litestar/releases/tag/v${version}";
++    changelog = "https://github.com/litestar-org/litestar/releases/tag/${src.tag}";
+     description = "Production-ready, Light, Flexible and Extensible ASGI API framework";
+     license = lib.licenses.mit;
+     mainProgram = "litestar";
