@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/crowdsec: init module
-Date: Fri, 25 Jul 2025 19:36:23 +0000
-Message-ID: <426875.rc2231879419@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 19:49:22 +0000
+Message-ID: <426875.rc2231896877@nixpkgs.nixlore.dev>
 In-Reply-To: <426875.rc2218181631@nixpkgs.nixlore.dev>
 References: <426875@nixpkgs.nixlore.dev> <426875.rc2218181631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875#discussion_r2231879419
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875#discussion_r2231896877
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        $sudo ${lib.getExe' cfg.package "cscli"} -c=${configFile} "$@"
 > +      '';
 
-Yeah, we can adjust `cscli` to have `crowdsec` in the path
+> This feels like something that should be handled in the package.
+
+So you mean that I should create a PR first to apply this to the package?
