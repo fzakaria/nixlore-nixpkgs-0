@@ -1,55 +1,117 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] q: migrate to by-name
-Date: Fri, 25 Jul 2025 15:00:26 +0000
-Message-ID: <428368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] q: migrate to by-name
+Date: Fri, 25 Jul 2025 15:00:27 +0000
+Message-ID: <428368.patch.41b745e11579@nixpkgs.nixlore.dev>
+In-Reply-To: <428368@nixpkgs.nixlore.dev>
+References: <428368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428368/commits/41b745e11579ddcf4b8ee959673048401c5bbc59
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-q: migrate to by-name and refactor src
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/q/q/package.nix        | 35 +++++++++++++++++++++++++++++
+ pkgs/tools/networking/q/default.nix | 35 -----------------------------
+ pkgs/top-level/all-packages.nix     |  2 --
+ 3 files changed, 35 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/q/q/package.nix
+ delete mode 100644 pkgs/tools/networking/q/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428368
-base-commit: e7515332eb4b8fce5125dddbf9e62ceebcd7bf2f
+diff --git a/pkgs/by-name/q/q/package.nix b/pkgs/by-name/q/q/package.nix
+new file mode 100644
+index 000000000000..89b76fcf2618
+--- /dev/null
++++ b/pkgs/by-name/q/q/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "q";
++  version = "0.19.5";
++
++  src = fetchFromGitHub {
++    owner = "natesales";
++    repo = "q";
++    rev = "v${version}";
++    sha256 = "sha256-Chvh+L1RV/T/blFjGS2wiJynXxbWE6eKbu4TRTFTb3o=";
++  };
++
++  vendorHash = "sha256-7OknLdkJB3ujX/DL+DVdWFK5RcoEw5R9h/KY4OfKeCw=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version}"
++  ];
++
++  doCheck = false; # tries to resolve DNS
++
++  meta = {
++    description = "Tiny and feature-rich command line DNS client with support for UDP, TCP, DoT, DoH, DoQ, and ODoH";
++    homepage = "https://github.com/natesales/q";
++    license = lib.licenses.gpl3Only;
++    maintainers = [ lib.maintainers.das_j ];
++    mainProgram = "q";
++  };
++}
+diff --git a/pkgs/tools/networking/q/default.nix b/pkgs/tools/networking/q/default.nix
+deleted file mode 100644
+index 89b76fcf2618..000000000000
+--- a/pkgs/tools/networking/q/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-}:
+-
+-buildGoModule rec {
+-  pname = "q";
+-  version = "0.19.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "natesales";
+-    repo = "q";
+-    rev = "v${version}";
+-    sha256 = "sha256-Chvh+L1RV/T/blFjGS2wiJynXxbWE6eKbu4TRTFTb3o=";
+-  };
+-
+-  vendorHash = "sha256-7OknLdkJB3ujX/DL+DVdWFK5RcoEw5R9h/KY4OfKeCw=";
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X main.version=${version}"
+-  ];
+-
+-  doCheck = false; # tries to resolve DNS
+-
+-  meta = {
+-    description = "Tiny and feature-rich command line DNS client with support for UDP, TCP, DoT, DoH, DoQ, and ODoH";
+-    homepage = "https://github.com/natesales/q";
+-    license = lib.licenses.gpl3Only;
+-    maintainers = [ lib.maintainers.das_j ];
+-    mainProgram = "q";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0563255a989d..5e7559fcda30 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1129,8 +1129,6 @@ with pkgs;
+ 
+   py7zr = with python3Packages; toPythonApplication py7zr;
+ 
+-  q = callPackage ../tools/networking/q { };
+-
+   qFlipper = libsForQt5.callPackage ../tools/misc/qflipper { };
+ 
+   ronin = callPackage ../tools/security/ronin { };
