@@ -1,12 +1,12 @@
 From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rapidraw: init at 1.2.12
-Date: Fri, 25 Jul 2025 03:06:39 +0000
-Message-ID: <425819.rc2230039745@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 03:23:48 +0000
+Message-ID: <425819.rc2230055345@nixpkgs.nixlore.dev>
 In-Reply-To: <425819.rc2230021280@nixpkgs.nixlore.dev>
 References: <425819@nixpkgs.nixlore.dev> <425819.rc2230021280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819#discussion_r2230039745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819#discussion_r2230055345
 X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        --set ORT_STRATEGY "system" \
 > +        --set ORT_DYLIB_PATH "$out/lib/RapidRAW/resources/libonnxruntime.so"
 
-oh wait would that go in a hook?
+oh nvm
