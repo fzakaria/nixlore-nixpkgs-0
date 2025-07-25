@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.volkovlabs-form-panel: 5.1.0 -> 6.0.0
-Date: Fri, 25 Jul 2025 07:44:55 +0000
-Message-ID: <427715.merged.1753429495@nixpkgs.nixlore.dev>
-In-Reply-To: <427715@nixpkgs.nixlore.dev>
-References: <427715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Configuration fixes for ghc-9.12.x
+Date: Fri, 25 Jul 2025 10:43:11 +0000
+Message-ID: <427726.merged.1753440191@nixpkgs.nixlore.dev>
+In-Reply-To: <427726@nixpkgs.nixlore.dev>
+References: <427726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427715
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427726
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2177e08bc927c7592a18c7461085d4df0967bf88.
+Merged into master as 7666598aaa7398c48b6a9f827df1433d31b38213.
