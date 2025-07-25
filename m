@@ -1,17 +1,29 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: livebook
-Date: Fri, 25 Jul 2025 05:35:14 +0000
-Message-ID: <427329.c3116461984@nixpkgs.nixlore.dev>
-In-Reply-To: <427329@nixpkgs.nixlore.dev>
-References: <427329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildGoModule: add buildTestBinaries option, add tests
+Date: Fri, 25 Jul 2025 08:12:50 +0000
+Message-ID: <427334.rc2230467350@nixpkgs.nixlore.dev>
+In-Reply-To: <427334.patch.969cc016b0c0@nixpkgs.nixlore.dev>
+References: <427334@nixpkgs.nixlore.dev> <427334.patch.969cc016b0c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427329#issuecomment-3116461984
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427334#discussion_r2230467350
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Rant: Man, livebook sure does depend on a lot of things. I wouldn't have guessed gcc, two versions of llvm, clang, ruby, python, perl, gtk, webkitgtk, qt6, and ghc are all necessary to build it, but they are. After this, I might see if I can get it to build on one of the `beamMinimal` package sets since that should at least cut out the graphical toolkits.
+> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+> @@ -194,6 +194,12 @@ Specifies the contents of the `go.sum` file and triggers rebuilds when it change
+> [...]
+>  Defaults to `null`
+>  
+> +### `buildTestBinaries` {#var-go-buildTestBinaries}
+> +
+> +This option allows to compile test binaries instead of the usual binaries produced by a package.
+> +Go can [compile test into binaries](https://pkg.go.dev/cmd/go#hdr-Test_packages) using the `go test -c` command.
+> +These binaries can then be executed at a later point (outside the Nix sandbox) to run the tests.
+> +This is mostly useful for downstream consumers to run integration or end-to-end tests that won't work in the Nix sandbox, for example require network access.
 
-Holy moly, that's quite the list. Thanks for the effort!
+```suggestion
+This is mostly useful for downstream consumers to run integration or end-to-end tests that won't work in the Nix sandbox, for example because they require network access.
+```
