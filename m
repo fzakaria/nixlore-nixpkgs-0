@@ -1,55 +1,34 @@
-From: "Kernald" <Kernald@users.noreply.github.com>
+From: "Marc Plano-Lesay" <kernald@enoent.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kanidm: accept originUrls following rfc8252
-Date: Fri, 25 Jul 2025 01:51:42 +0000
-Message-ID: <428204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanidm: accept originUrls following rfc8252
+Date: Fri, 25 Jul 2025 01:51:43 +0000
+Message-ID: <428204.patch.a16d7ce4ea5b@nixpkgs.nixlore.dev>
+In-Reply-To: <428204@nixpkgs.nixlore.dev>
+References: <428204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428204/commits/a16d7ce4ea5be5bba52ff0ef6b13b37d9028bc83
 X-GitHub-Login: Kernald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-According to https://datatracker.ietf.org/doc/html/rfc8252#section-7.1, private use URIs should only have a single slash after the scheme component as there's no naming authority. KitchenOwl recently released [a fix](https://github.com/TomBursch/kitchenowl/issues/644) to follow this RFC, making Kanidm unable to provision a OAuth 2 provider with the correct URI.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+According to https://datatracker.ietf.org/doc/html/rfc8252#section-7.1,
+private use URIs should only have a single slash after the scheme
+component as there's no naming authority.
 ---
+ nixos/modules/services/security/kanidm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428204
-base-commit: fa37714856a95ea38212d7340a2c56744861552c
+diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+index 02774fe114da..77aa6bafebab 100644
+--- a/nixos/modules/services/security/kanidm.nix
++++ b/nixos/modules/services/security/kanidm.nix
+@@ -548,7 +548,7 @@ in
+                 description = "The redirect URL of the service. These need to exactly match the OAuth2 redirect target";
+                 type =
+                   let
+-                    originStrType = types.strMatching ".*://.*$";
++                    originStrType = types.strMatching ".*://?.*$";
+                   in
+                   types.either originStrType (types.nonEmptyListOf originStrType);
+                 example = "https://someservice.example.com/auth/login";
