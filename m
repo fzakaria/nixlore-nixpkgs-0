@@ -1,57 +1,80 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3.pkgs.beetcamp: init at 0.22.0
-Date: Fri, 25 Jul 2025 00:01:24 +0000
-Message-ID: <428185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3.pkgs.coloraide: init at 4.7.2
+Date: Fri, 25 Jul 2025 00:01:25 +0000
+Message-ID: <428185.patch.f7cb3d5cb7ea@nixpkgs.nixlore.dev>
+In-Reply-To: <428185@nixpkgs.nixlore.dev>
+References: <428185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428185/commits/f7cb3d5cb7eabe6dbaea25283e6bdec45e287b38
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://github.com/snejus/beetcamp/
-
-This required adding some new dependencies.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/coloraide/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/coloraide/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428185
-base-commit: e2265f6540461ec15f62901eafd7dd0bca7e940d
+diff --git a/pkgs/development/python-modules/coloraide/default.nix b/pkgs/development/python-modules/coloraide/default.nix
+new file mode 100644
+index 000000000000..88605667912c
+--- /dev/null
++++ b/pkgs/development/python-modules/coloraide/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  hatchling,
++  typing-extensions,
++}:
++let
++  pname = "coloraide";
++  version = "4.7.2";
++in
++buildPythonPackage {
++  inherit pname version;
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-fomOKtF3hzgJvR9f2x2QYYrYdASf6tlS/0Rw0VdmbUs=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
++    typing-extensions
++  ];
++
++  pythonImportsCheck = [
++    "coloraide"
++  ];
++
++  meta = {
++    description = "A color library for Python";
++    homepage = "https://pypi.org/project/coloraide/";
++    license = lib.licenses.mit;
++    maintainers = [
++      lib.maintainers._9999years
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index aafdab065454..b397360c29ed 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2801,6 +2801,8 @@ self: super: with self; {
+ 
+   color-parser-py = callPackage ../development/python-modules/color-parser-py { };
+ 
++  coloraide = callPackage ../development/python-modules/coloraide { };
++
+   colorama = callPackage ../development/python-modules/colorama { };
+ 
+   colorcet = callPackage ../development/python-modules/colorcet { };
