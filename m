@@ -1,12 +1,12 @@
 From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfonts: 1.2.0 -> 1.3.0
-Date: Fri, 25 Jul 2025 10:48:40 +0000
-Message-ID: <428254.r3054959140@nixpkgs.nixlore.dev>
-In-Reply-To: <428254@nixpkgs.nixlore.dev>
-References: <428254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.azure-devops: 1.0.1 -> 1.0.2
+Date: Fri, 25 Jul 2025 10:51:22 +0000
+Message-ID: <428243.r3054965721@nixpkgs.nixlore.dev>
+In-Reply-To: <428243@nixpkgs.nixlore.dev>
+References: <428243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428254#pullrequestreview-3054959140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428243#pullrequestreview-3054965721
 X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,14 +18,15 @@ Approved.
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 428254`
-Commit: `0c97d9aa61bf366864c26402376848ddcfb84c1b`
+Command: `nixpkgs-review pr 428243`
+Commit: `d8a88efc826bccf6fbeda80b151047dea5f7bbba`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- cfonts
+- azure-cli-extensions.azure-devops
+- azure-cli-extensions.azure-devops.dist
 
 Reviewed-by: dstremur <dstremur@users.noreply.github.com>
