@@ -1,15 +1,17 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rawtherapee: fix version information
-Date: Fri, 25 Jul 2025 00:38:43 +0000
-Message-ID: <428189.c3115420175@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 00:39:10 +0000
+Message-ID: <428189.r3053713240@nixpkgs.nixlore.dev>
 In-Reply-To: <428189@nixpkgs.nixlore.dev>
 References: <428189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428189#issuecomment-3115420175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428189#pullrequestreview-3053713240
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please run nix fmt
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
