@@ -1,12 +1,12 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ionosctl: init at v6.9.0
-Date: Fri, 25 Jul 2025 00:46:10 +0000
-Message-ID: <428115.rc2229861571@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 00:47:31 +0000
+Message-ID: <428115.rc2229862730@nixpkgs.nixlore.dev>
 In-Reply-To: <428115.patch.a234c70cbaa8@nixpkgs.nixlore.dev>
 References: <428115@nixpkgs.nixlore.dev> <428115.patch.a234c70cbaa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428115#discussion_r2229861571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428115#discussion_r2229862730
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/io/ionosctl/package.nix b/pkgs/by-name/io/ionosctl/package.nix
 > @@ -0,0 +1,36 @@
 > [...]
+> +buildGoModule rec {
+> +  pname = "ionosctl";
+> +  version = "6.9.0";
 > +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X=github.com/ionos-cloud/ionosctl/v6/internal/version.Version=${version}"
-> +  ];
-> +
-> +  meta = with lib; {
+> +  src = fetchFromGitHub {
+> +    owner = "ionos-cloud";
+> +    repo = "ionosctl";
+> +    rev = "v${version}";
 
-avoid `with lib;`
+
+```suggestion
+    tag = "v${version}";
+```
