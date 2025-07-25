@@ -1,17 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ionosctl: init at v6.9.0
-Date: Fri, 25 Jul 2025 07:01:28 +0000
-Message-ID: <428115.r3054332434@nixpkgs.nixlore.dev>
-In-Reply-To: <428115@nixpkgs.nixlore.dev>
-References: <428115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: unify usage of lib functions
+Date: Fri, 25 Jul 2025 07:02:05 +0000
+Message-ID: <428157.c3116660961@nixpkgs.nixlore.dev>
+In-Reply-To: <428157@nixpkgs.nixlore.dev>
+References: <428157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428115#pullrequestreview-3054332434
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428157#issuecomment-3116660961
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> an update to .git-blame-ignore-revs will follow once this is merged in a new pull :)
 
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+You can already add it in this PR
