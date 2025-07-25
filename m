@@ -1,245 +1,58 @@
-From: "Timon Schelling" <me@timon.zip>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphite: init at 0-unstable-2026-01-06
-Date: Fri, 25 Jul 2025 01:56:55 +0000
-Message-ID: <428206.patch.c12bf40a8cd8@nixpkgs.nixlore.dev>
-In-Reply-To: <428206@nixpkgs.nixlore.dev>
-References: <428206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: add hhr2020
+Date: Fri, 25 Jul 2025 02:10:56 +0000
+Message-ID: <428207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428206/commits/c12bf40a8cd85fed406e7ab5b293f93570b387af
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428207
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graphite/package.nix | 220 +++++++++++++++++++++++++++
- 1 file changed, 220 insertions(+)
- create mode 100644 pkgs/by-name/gr/graphite/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/gr/graphite/package.nix b/pkgs/by-name/gr/graphite/package.nix
-new file mode 100644
-index 000000000000..f523b0b924f4
---- /dev/null
-+++ b/pkgs/by-name/gr/graphite/package.nix
-@@ -0,0 +1,220 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  fetchurl,
-+  fetchzip,
-+  fetchNpmDeps,
-+  symlinkJoin,
-+  makeWrapper,
-+  rustc,
-+  cargo,
-+  npmHooks,
-+  writableTmpDirAsHomeHook,
-+  lld,
-+  binaryen,
-+  wasm-pack,
-+  cargo-about,
-+  nodejs,
-+  pkg-config,
-+  wasm-bindgen-cli_0_2_100,
-+  cef-binary,
-+  wayland,
-+  openssl,
-+  vulkan-loader,
-+  libGL,
-+  libxkbcommon,
-+  xorg,
-+}:
-+
-+let
-+  version = "0-unstable-2026-01-06";
-+  rev = "e88db022afa0bae62e90ee834cc48eb3f32b6f52";
-+
-+  srcHash = "sha256-orVg/SPBjoBQ6HWcL4OPGT9H/ezRykvGd4CP2uf+6+Y=";
-+  shaderHash = "sha256-uc6FU0df5Xqp6YXEwODULhgUjSQvjRFGvdk+uFB7II0=";
-+  cargoHash = "sha256-sWVDd8i2gaDpO65tT8XRMvEQ39KNgGLqjM1Zw8QHaDU=";
-+  npmHash = "sha256-D8VCNK+Ca3gxO+5wriBn8FszG8/x8n/zM6/MPo9E2j4=";
-+
-+  brandingRev = "f8b02e68c92f5bbd27626bdd7a51102303b70a40";
-+  brandingHash = "sha256-Q/p04xtYjt8nEKEPcWRGjTvP54fAr3cLlEpZn61IGyQ=";
-+
-+  src = fetchFromGitHub {
-+    owner = "GraphiteEditor";
-+    repo = "Graphite";
-+    inherit rev;
-+    hash = srcHash;
-+  };
-+
-+  shaders = fetchurl {
-+    url = "https://raw.githubusercontent.com/timon-schelling/graphite-artifacts/refs/heads/main/rev/${rev}/raster_nodes_shaders_entrypoint.wgsl";
-+    hash = shaderHash;
-+  };
-+
-+  branding = fetchzip {
-+    url = "https://github.com/Keavon/graphite-branded-assets/archive/${brandingRev}.tar.gz";
-+    hash = brandingHash;
-+  };
-+
-+  resources = stdenv.mkDerivation (finalAttrs: {
-+    pname = "graphite-resources";
-+    inherit version src;
-+
-+    cargoDeps = rustPlatform.fetchCargoVendor {
-+      src = finalAttrs.src;
-+      sourceRoot = finalAttrs.src.name;
-+      hash = cargoHash;
-+    };
-+
-+    npmDeps = fetchNpmDeps {
-+      inherit (finalAttrs) pname version;
-+      src = "${finalAttrs.src}/frontend";
-+      hash = npmHash;
-+    };
-+
-+    npmRoot = "frontend";
-+    npmConfigScript = "setup";
-+    makeCacheWritable = true;
-+
-+    nativeBuildInputs = [
-+      rustPlatform.cargoSetupHook
-+      rustc
-+      cargo
-+      npmHooks.npmConfigHook
-+      lld
-+      writableTmpDirAsHomeHook
-+      binaryen
-+      wasm-pack
-+      nodejs
-+      pkg-config
-+      wasm-bindgen-cli_0_2_100
-+      cargo-about
-+      makeWrapper
-+    ];
-+
-+    prePatch = ''
-+      mkdir branding
-+      cp -r ${branding}/* branding
-+      cp $src/.branding branding/.branding
-+    '';
-+
-+    buildPhase = ''
-+      runHook preBuild
-+      pushd frontend
-+      npm run native:build-production
-+      popd
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out
-+      cp -r frontend/dist/* $out/
-+      runHook postInstall
-+    '';
-+  });
-+
-+  libraries = [
-+    stdenv.cc.cc.lib
-+    stdenv.cc.libc.out
-+    vulkan-loader
-+    libGL
-+    wayland
-+    openssl
-+    libxkbcommon
-+    xorg.libXcursor
-+    xorg.libxcb
-+    xorg.libX11
-+  ];
-+  cef = cef-binary.overrideAttrs {
-+    postFixup = ''
-+      strip $out/Release/*.so*
-+    '';
-+  };
-+  cefPath = symlinkJoin {
-+    name = "cef-path";
-+    paths = [
-+      "${cef}/Release"
-+      "${cef}/Resources"
-+    ];
-+    postBuild = ''
-+      ln -s ${cef}/include $out/include
-+      echo '${
-+        builtins.toJSON {
-+          type = "minimal";
-+          name = builtins.baseNameOf cef.src.url;
-+          sha1 = "";
-+        }
-+      }' > $out/archive.json
-+    '';
-+  };
-+in
-+rustPlatform.buildRustPackage {
-+  pname = "graphite";
-+  inherit version src cargoHash;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+  ];
-+
-+  buildInputs = libraries;
-+
-+  env.CEF_PATH = cefPath;
-+  env.RASTER_NODES_SHADER_PATH = shaders;
-+  env.EMBEDDED_RESOURCES = resources;
-+  cargoBuildFlags = [
-+    "-p"
-+    "graphite-desktop"
-+  ];
-+
-+  postUnpack = ''
-+    mkdir ./branding
-+    cp -r ${branding}/* ./branding
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p $out/share/applications
-+    cp $src/desktop/assets/*.desktop $out/share/applications/
-+
-+    mkdir -p $out/share/icons/hicolor/scalable/apps
-+    cp ${branding}/app-icons/graphite.svg $out/share/icons/hicolor/scalable/apps/art.graphite.Graphite.svg
-+  '';
-+
-+  postFixup = ''
-+    patchelf \
-+      --set-rpath "${lib.makeLibraryPath libraries}:${cefPath}" \
-+      --add-needed libGL.so \
-+      $out/bin/graphite
-+  '';
-+
-+  # There are currently no tests for the desktop application
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Open source vector graphics editor and procedural design engine";
-+    homepage = "https://graphite.art";
-+    mainProgram = "graphite";
-+    longDescription = ''
-+      Graphite is an open source vector graphics editor and procedural design engine.
-+      Create and animate with a nondestructive editing workflow that
-+      combines layer-based compositing with node-based generative design.
-+    '';
-+
-+    # All Graphite code is licensed under the Apache License 2.0.
-+    # This derivation also bundles the official branding assets
-+    # which are licensed under the separate Graphite Branding License.
-+    license = with lib.licenses; [
-+      asl20
-+      {
-+        fullName = "Graphite Branding License";
-+        url = "https://graphite.art/license/#branding";
-+        free = false;
-+        redistributable = true;
-+      }
-+    ];
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ timon ];
-+  };
-+}
+1. add myself as a maintainer
+2. adopt clash-verge-rev
+
+See #428045
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428207
+base-commit: fa37714856a95ea38212d7340a2c56744861552c
