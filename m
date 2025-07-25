@@ -1,39 +1,39 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] aws-c-s3: 0.7.1 -> 0.8.6
-Date: Fri, 25 Jul 2025 18:04:34 +0000
-Message-ID: <428410.patch.e53b60bc61f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] aws-c-io: 0.15.3 -> 0.21.2
+Date: Fri, 25 Jul 2025 18:04:35 +0000
+Message-ID: <428410.patch.89247cf90706@nixpkgs.nixlore.dev>
 In-Reply-To: <428410@nixpkgs.nixlore.dev>
 References: <428410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428410/commits/e53b60bc61f2c4a7a4f9cce9a913ca0adb096c9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428410/commits/89247cf90706c30cd8d0e7804b986eaec478a760
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://www.github.com/awslabs/aws-c-s3/compare/v0.7.1...v0.8.6
+Diff: https://www.github.com/awslabs/aws-c-io/compare/v0.15.3...v0.21.2
 ---
- pkgs/by-name/aw/aws-c-s3/package.nix | 4 ++--
+ pkgs/by-name/aw/aws-c-io/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/aw/aws-c-s3/package.nix b/pkgs/by-name/aw/aws-c-s3/package.nix
-index 0282ca459b94..88419b389db4 100644
---- a/pkgs/by-name/aw/aws-c-s3/package.nix
-+++ b/pkgs/by-name/aw/aws-c-s3/package.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/by-name/aw/aws-c-io/package.nix b/pkgs/by-name/aw/aws-c-io/package.nix
+index 2d6201cf37a2..68efabd3aef1 100644
+--- a/pkgs/by-name/aw/aws-c-io/package.nix
++++ b/pkgs/by-name/aw/aws-c-io/package.nix
+@@ -12,13 +12,13 @@
  stdenv.mkDerivation rec {
-   pname = "aws-c-s3";
+   pname = "aws-c-io";
    # nixpkgs-update: no auto update
--  version = "0.7.1";
-+  version = "0.8.6";
+-  version = "0.15.3";
++  version = "0.21.2";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-s3";
+     repo = "aws-c-io";
      rev = "v${version}";
--    hash = "sha256-UE42U3UszobaUdo0ry9IlwTbSbGqmYkux19ILrVgUZY=";
-+    hash = "sha256-g2w1igjv0N0o6+bewypJm2coHTvhYN2v8usdMN7TBI4=";
+-    hash = "sha256-/pG/+MHAu/TYTtY/RQrr1U1ev2FZ1p/O8kIRUDDOcvQ=";
++    hash = "sha256-QNf4TJIqtypDliiu6I72CbgjyJhdS9Uuim9tZOb3SJs=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ cmake ];
