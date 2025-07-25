@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openmpi: build on platform without ucx
-Date: Fri, 25 Jul 2025 11:51:10 +0000
-Message-ID: <427890.merged.1753444270@nixpkgs.nixlore.dev>
-In-Reply-To: <427890@nixpkgs.nixlore.dev>
-References: <427890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] goldfish: init at 17.11.20
+Date: Fri, 25 Jul 2025 11:53:18 +0000
+Message-ID: <427863.rc2230895848@nixpkgs.nixlore.dev>
+In-Reply-To: <427863.patch.d7abdeb938c8@nixpkgs.nixlore.dev>
+References: <427863@nixpkgs.nixlore.dev> <427863.patch.d7abdeb938c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427890
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427863#discussion_r2230895848
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44550d19f448561f2909b8f44f1454d07b3f26c2.
+> diff --git a/pkgs/by-name/go/goldfish/package.nix b/pkgs/by-name/go/goldfish/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  readline,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "goldfish";
+> +  version = "17.11.18";
+> +
+> +  src = fetchgit {
+
+Let's use https://github.com/XmacsLabs/goldfish instead.
