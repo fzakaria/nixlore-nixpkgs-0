@@ -1,27 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] z-library: init at 2.4.3
-Date: Fri, 25 Jul 2025 08:18:46 +0000
-Message-ID: <428181.rc2230479381@nixpkgs.nixlore.dev>
-In-Reply-To: <428181.patch.52983c1b8689@nixpkgs.nixlore.dev>
-References: <428181@nixpkgs.nixlore.dev> <428181.patch.52983c1b8689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xapp-thumbnailers: init at 1.2.8
+Date: Fri, 25 Jul 2025 08:23:10 +0000
+Message-ID: <428135.rc2230488833@nixpkgs.nixlore.dev>
+In-Reply-To: <428135.rc2229859602@nixpkgs.nixlore.dev>
+References: <428135@nixpkgs.nixlore.dev> <428135.rc2229859602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428181#discussion_r2230479381
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428135#discussion_r2230488833
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/z-library/package.nix b/pkgs/by-name/so/z-library/package.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/by-name/xa/xapp-thumbnailers/package.nix b/pkgs/by-name/xa/xapp-thumbnailers/package.nix
+> @@ -0,0 +1,129 @@
 > [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Z-library desktop app";
-> +    homepage = "https://1lib.sk/";
-> +    license = lib.licenses.gpl3Only;
+> +    "epub"
+> +    "gimp"
+> +    "jxl"
+> +    "mp3"
+> +    "ora"
+> +    "raw"
+> +    "vorbiscomment"
+> +  ];
 
-What is the source of this information? I couldn't find license file in the downloaded archive.
+I originally added this to the top because I had `thumbnailers ? allThumbnailers`. I thought once dcraw is fixed we can simply go back to that. Would you be okay with keeping this?
