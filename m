@@ -1,50 +1,57 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] gnome-notes: Use webkit2gtk-4.1
-Date: Fri, 25 Jul 2025 13:45:03 +0000
-Message-ID: <428335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-notes: Use webkit2gtk-4.1
+Date: Fri, 25 Jul 2025 13:45:04 +0000
+Message-ID: <428335.patch.3f3d0e4fc25f@nixpkgs.nixlore.dev>
+In-Reply-To: <428335@nixpkgs.nixlore.dev>
+References: <428335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428335/commits/3f3d0e4fc25f30c107574a238b782821307cb1bc
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from [#428043](https://github.com/NixOS/nixpkgs/pull/428043))
+This already depends on libedataserver-1.2 which requires libsoup3.
 
-Otherwise this crashes at startup `libsoup-ERROR **: 21:52:03.046: libsoup3 symbols detected. Using libsoup2 and libsoup3 in the same process is not supported.`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit ca331e0330a769f63cd4bea1f8165562284c4c10)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/428335
-base-commit: 82a690c85308541476890cf03c108cf68e104a95
+ pkgs/by-name/gn/gnome-notes/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnome-notes/package.nix b/pkgs/by-name/gn/gnome-notes/package.nix
+index a67795c140bb..85a6238d34d1 100644
+--- a/pkgs/by-name/gn/gnome-notes/package.nix
++++ b/pkgs/by-name/gn/gnome-notes/package.nix
+@@ -19,7 +19,7 @@
+   libuuid,
+   curl,
+   libhandy,
+-  webkitgtk_4_0,
++  webkitgtk_4_1,
+   gnome,
+   adwaita-icon-theme,
+   libxml2,
+@@ -43,6 +43,13 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.gnome.org/GNOME/gnome-notes/-/commit/994af76ce5144062d55d141129bf6bf5fab002ee.patch";
+       hash = "sha256-z7dPOLZzaqvdqUIDy6+V3dKossRbG0EDjBu2oJCF6b4=";
+     })
++
++    # build: Depend on webkit2gtk-4.1
++    # https://gitlab.gnome.org/GNOME/gnome-notes/-/merge_requests/200
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-notes/-/commit/0791507873c96d0463cd0c83108415541f854edd.patch";
++      hash = "sha256-TwCi9sDudeiOjrH2VevAynxvy/WTmwB2HrWqhviPg8o=";
++    })
+   ];
+ 
+   doCheck = true;
+@@ -71,7 +78,7 @@ stdenv.mkDerivation rec {
+     libuuid
+     curl
+     libhandy
+-    webkitgtk_4_0
++    webkitgtk_4_1
+     tinysparql
+     gnome-online-accounts
+     gsettings-desktop-schemas
