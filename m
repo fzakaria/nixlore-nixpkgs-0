@@ -1,15 +1,27 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: 1.21.0 -> 1.21.3
-Date: Fri, 25 Jul 2025 19:41:21 +0000
-Message-ID: <427817.c3120123238@nixpkgs.nixlore.dev>
-In-Reply-To: <427817@nixpkgs.nixlore.dev>
-References: <427817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygments: 2.19.1 -> 2.19.2
+Date: Fri, 25 Jul 2025 20:28:44 +0000
+Message-ID: <428030.rc2231953449@nixpkgs.nixlore.dev>
+In-Reply-To: <428030.rc2231747787@nixpkgs.nixlore.dev>
+References: <428030@nixpkgs.nixlore.dev> <428030.rc2231747787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427817#issuecomment-3120123238
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428030#discussion_r2231953449
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/TecharoHQ/anubis/security/advisories/GHSA-jhjj-2g64-px7c
+> diff --git a/pkgs/development/python-modules/pygments/default.nix b/pkgs/development/python-modules/pygments/default.nix
+> @@ -15,14 +15,14 @@
+> [...]
+>  
+>      disabled = pythonOlder "3.8"; # 2.18.0 requirement
+>  
+>      src = fetchPypi {
+>        inherit pname version;
+> -      hash = "sha256-YcFtKoV23AZJ2fOeCJtfArzSf7oQ2PtNzCgXP3pFFR8=";
+> +      hash = "sha256-Y2yyR3zsf4lSU2lwvFM7xDdDVC9wOSrgJjdGAK3VuIc=";
+>      };
+
+I think we should use a hash whenever we can, for reproducibility and security.
