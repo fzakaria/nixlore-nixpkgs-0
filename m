@@ -1,13 +1,13 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "Tom94" <Tom94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tev: 1.29 -> 2.5.2
-Date: Fri, 25 Jul 2025 07:56:48 +0000
-Message-ID: <428032.rc2230431915@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 07:57:55 +0000
+Message-ID: <428032.rc2230434093@nixpkgs.nixlore.dev>
 In-Reply-To: <428032.rc2229871789@nixpkgs.nixlore.dev>
 References: <428032@nixpkgs.nixlore.dev> <428032.rc2229871789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428032#discussion_r2230431915
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428032#discussion_r2230434093
+X-GitHub-Login: Tom94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --prefix LD_LIBRARY_PATH ":" "${
 > +        lib.makeLibraryPath [
 
-Look at the result below. Still missing some libraries.
+The actual change I pushed includes those. (I also tested the program to make sure it works.)
