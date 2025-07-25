@@ -1,15 +1,17 @@
-From: "Vuks69" <Vuks69@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
-Date: Fri, 25 Jul 2025 17:35:40 +0000
-Message-ID: <425607.c3119665656@nixpkgs.nixlore.dev>
-In-Reply-To: <425607@nixpkgs.nixlore.dev>
-References: <425607@nixpkgs.nixlore.dev>
+Subject: Re: libvirt: virbr0 always DOWN
+Date: Fri, 25 Jul 2025 20:50:09 +0000
+Message-ID: <425874.c3120308761@nixpkgs.nixlore.dev>
+In-Reply-To: <425874@nixpkgs.nixlore.dev>
+References: <425874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#issuecomment-3119665656
-X-GitHub-Login: Vuks69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425874#issuecomment-3120308761
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the patch! Applied it and updated commitmsg and PR title.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/issues-with-virt-manager-default-network-down-in-nixos-25-11/66808/3
