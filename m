@@ -1,17 +1,27 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.beanquery: 0.1.0-unstable-2025-01-10 -> 0.2.0, fava: 1.30.1 -> 1.30.5
-Date: Fri, 25 Jul 2025 09:23:52 +0000
-Message-ID: <427977.r3054734030@nixpkgs.nixlore.dev>
-In-Reply-To: <427977@nixpkgs.nixlore.dev>
-References: <427977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openmpi: build on platform without ucx
+Date: Fri, 25 Jul 2025 09:49:32 +0000
+Message-ID: <427890.rc2230670860@nixpkgs.nixlore.dev>
+In-Reply-To: <427890.patch.41d9acc3f742@nixpkgs.nixlore.dev>
+References: <427890@nixpkgs.nixlore.dev> <427890.patch.41d9acc3f742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427977#pullrequestreview-3054734030
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427890#discussion_r2230670860
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/uc/ucx/package.nix b/pkgs/by-name/uc/ucx/package.nix
+> @@ -103,11 +103,12 @@ stdenv'.mkDerivation (finalAttrs: {
+> [...]
+>      description = "Unified Communication X library";
+>      homepage = "https://www.openucx.org";
+> -    license = licenses.bsd3;
+> -    platforms = platforms.linux;
+> -    maintainers = [ maintainers.markuskowa ];
+> +    license = lib.licenses.bsd3;
+> +    platforms = lib.platforms.linux;
+> +    badPlatforms = lib.platforms.loongarch64;
 
-Reviewed-by: alapshin <alapshin@users.noreply.github.com>
+Is there anything wort commenting here?
