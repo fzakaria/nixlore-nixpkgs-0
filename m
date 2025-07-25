@@ -1,17 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ca-certs-nss: 3.113.1 -> 3.114
-Date: Fri, 25 Jul 2025 17:31:03 +0000
-Message-ID: <428054.r3056285013@nixpkgs.nixlore.dev>
-In-Reply-To: <428054@nixpkgs.nixlore.dev>
-References: <428054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygments: 2.19.1 -> 2.19.2
+Date: Fri, 25 Jul 2025 18:13:13 +0000
+Message-ID: <428030.rc2231746485@nixpkgs.nixlore.dev>
+In-Reply-To: <428030.patch.2f9f0ac7054e@nixpkgs.nixlore.dev>
+References: <428030@nixpkgs.nixlore.dev> <428030.patch.2f9f0ac7054e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428054#pullrequestreview-3056285013
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428030#discussion_r2231746485
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pygments/default.nix b/pkgs/development/python-modules/pygments/default.nix
+> @@ -15,14 +15,14 @@
+>  let
+>    pygments = buildPythonPackage rec {
+>      pname = "pygments";
+> -    version = "2.19.1";
+> +    version = "2.19.2";
+>      pyproject = true;
+>  
+>      disabled = pythonOlder "3.8"; # 2.18.0 requirement
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+```suggestion
+```
+This can be removed
