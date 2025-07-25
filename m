@@ -1,52 +1,24 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeromq: Fix cross-compilation
-Date: Fri, 25 Jul 2025 10:39:51 +0000
-Message-ID: <428281.patch.f1ca05eb9d0e@nixpkgs.nixlore.dev>
-In-Reply-To: <428281@nixpkgs.nixlore.dev>
-References: <428281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd.disallowedReferences: avoid `null` values, really
+Date: Fri, 25 Jul 2025 10:41:10 +0000
+Message-ID: <428280.rc2230768287@nixpkgs.nixlore.dev>
+In-Reply-To: <428280.patch.059cdd0c790a@nixpkgs.nixlore.dev>
+References: <428280@nixpkgs.nixlore.dev> <428280.patch.059cdd0c790a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428281/commits/f1ca05eb9d0e2fa1e13912e24ea9d481e6520a79
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428280#discussion_r2230768287
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zeromq/package.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -878,8 +878,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform)
+>        # 'or p' is for manually specified buildPackages as they dont have __spliced
+>        (
+> -        builtins.map (p: p.__spliced.buildHost or p) (
+> -          builtins.filter (p: p != null) finalAttrs.nativeBuildInputs
+> +        builtins.filter (p: p != null) (
 
-diff --git a/pkgs/by-name/ze/zeromq/package.nix b/pkgs/by-name/ze/zeromq/package.nix
-index 845aef375bc5..918099c8b624 100644
---- a/pkgs/by-name/ze/zeromq/package.nix
-+++ b/pkgs/by-name/ze/zeromq/package.nix
-@@ -8,6 +8,7 @@
-   asciidoc,
-   xmlto,
-   enableDrafts ? false,
-+  fetchpatch,
-   # for passthru.tests
-   azmq,
-   cppzmq,
-@@ -25,10 +26,20 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "zeromq";
-     repo = "libzmq";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-q2h5y0Asad+fGB9haO4Vg7a1ffO2JSb7czzlhmT3VmI=";
-   };
- 
-+  # Use proper STREQUAL instead of EQUAL to compare strings
-+  # See: https://github.com/zeromq/libzmq/pull/4711
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/zeromq/libzmq/pull/4711/commits/55bd6b3df06734730d3012c17bc26681e25b549d.patch";
-+      hash = "sha256-/FVah+s7f1hWXv3MXkYfIiV1XAiMVDa0tmt4BQmSgmY=";
-+      name = "cacheline_undefined.patch";
-+    })
-+  ];
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [
+I was wondering about this. Doesn't `stdenv.mkDerivation` have a strict mode that does something very similar to this check? Do we even still need it at all?
