@@ -1,27 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: add archiveReproducibilityWorkaround option
-Date: Fri, 25 Jul 2025 17:39:17 +0000
-Message-ID: <428377.rc2231687908@nixpkgs.nixlore.dev>
-In-Reply-To: <428377.patch.72299b373321@nixpkgs.nixlore.dev>
-References: <428377@nixpkgs.nixlore.dev> <428377.patch.72299b373321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ddgs: 9.2.3 -> 9.4.3
+Date: Fri, 25 Jul 2025 17:39:30 +0000
+Message-ID: <428180.r3056307655@nixpkgs.nixlore.dev>
+In-Reply-To: <428180@nixpkgs.nixlore.dev>
+References: <428180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428377#discussion_r2231687908
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428180#pullrequestreview-3056307655
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-> @@ -124,6 +143,95 @@ lib.makeOverridable (
-> [...]
-> +                t: .tree.sha[:7],
-> +                P: [.parents[] | .sha] | join(" "),
-> +                p: [.parents[] | .sha[:7]] | join(" "),
-> +                an: .author.name,
-> +                ae: .author.email,
-> +                ai: .author.date, # man calls this "ISO 8601-like format", but we just use ISO 8601 provided by GitHub
-> +                aI: .author.date,
-> +                cn: .committer.name,
+Approved.
 
-I assume the same answer will apply here
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
