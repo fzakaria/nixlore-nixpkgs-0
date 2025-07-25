@@ -1,64 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sncli: init at 0.4.4
-Date: Fri, 25 Jul 2025 09:28:35 +0000
-Message-ID: <427228.r3054747408@nixpkgs.nixlore.dev>
-In-Reply-To: <427228@nixpkgs.nixlore.dev>
-References: <427228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra-check: patch to fix x86_64-darwin, rust 1.88
+Date: Fri, 25 Jul 2025 10:01:54 +0000
+Message-ID: <427427.rc2230698090@nixpkgs.nixlore.dev>
+In-Reply-To: <427427.patch.87f679dc0a94@nixpkgs.nixlore.dev>
+References: <427427@nixpkgs.nixlore.dev> <427427.patch.87f679dc0a94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427228#pullrequestreview-3054747408
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427427#discussion_r2230698090
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/hy/hydra-check/package.nix b/pkgs/by-name/hy/hydra-check/package.nix
+> @@ -23,6 +24,13 @@ rustPlatform.buildRustPackage rec {
+>    useFetchCargoVendor = true;
+>    cargoHash = "sha256-G9M+1OWp2jlDeSDFagH/YOCdxGQbcru1KFyKEUcMe7g=";
+>  
+> +  patches =
+> +    lib.optional
+> +      (lib.hasPrefix "1.88" buildPackages.rustc.version && stdenv.buildPlatform.system == "x86_64-darwin")
 
-I've been testing this, and it seems to work, finally.
+Thanks for downstreaming this patch :). I don't like this approach though - why not apply the patch unconditionally? I'll break it down per condition:
 
-Here's my last change request, as a git patch:
-
-```diff
-diff --git i/pkgs/by-name/sn/sncli/package.nix w/pkgs/by-name/sn/sncli/package.nix
-index 264469ba6528..6cf09230b69e 100644
---- i/pkgs/by-name/sn/sncli/package.nix
-+++ w/pkgs/by-name/sn/sncli/package.nix
-@@ -1,8 +1,7 @@
- {
--  fetchFromGitHub,
-   lib,
-   python3Packages,
--  ...
-+  fetchFromGitHub,
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "sncli";
-@@ -16,13 +15,12 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-Ldm8oQdJvZXjD2ZdnkK+HZjMkbDXGkJSkai3iuhNziw";
-   };
- 
--  build-system = [ python3Packages.setuptools ];
-+  build-system = with python3Packages; [ setuptools ];
- 
-   dependencies = with python3Packages; [
--    urwid
-     requests
-     simperium3
--    setuptools
-+    urwid
-   ];
- 
-   pythonImportsCheck = [ "simplenote_cli" ];
-diff --git i/pkgs/development/python-modules/simperium3/default.nix w/pkgs/development/python-modules/simperium3/default.nix
-index bb051eca4481..0943fa5cc5eb 100644
---- i/pkgs/development/python-modules/simperium3/default.nix
-+++ w/pkgs/development/python-modules/simperium3/default.nix
-@@ -4,7 +4,6 @@
-   requests,
-   setuptools,
-   fetchPypi,
--  ...
- }:
- buildPythonPackage rec {
-   pname = "Simperium3";
-```
+- `stdenv.buildPlatform.system ==`: It'd be easier for everyone to know whether the test applies or not, if the patch would be applied without this condition.
+- `lib.hasPrefix "1.88" buildPackages.rustc.version`: Do we have an idea for when rustc 1.89 will reach Nixpkgs? If the patch will be applied never the less, would it be bad for rustc 1.89? I think we can trust upstream to update their Cargo.toml file when rustc 1.89 will reach nixpkgs `master`?
