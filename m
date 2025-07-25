@@ -1,54 +1,48 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wealthfolio: 1.1.5 -> 1.1.6
-Date: Fri, 25 Jul 2025 08:26:07 +0000
-Message-ID: <428257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wealthfolio: 1.1.5 -> 1.1.6
+Date: Fri, 25 Jul 2025 08:26:08 +0000
+Message-ID: <428257.patch.3a383c24711e@nixpkgs.nixlore.dev>
+In-Reply-To: <428257@nixpkgs.nixlore.dev>
+References: <428257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428257/commits/3a383c24711e68eb175f2eb1754e42d5482a66e3
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/afadil/wealthfolio/releases/tag/v1.1.6
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/we/wealthfolio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428257
-base-commit: 02109e62cb18ab407557376c24956ee7fa982aaa
+diff --git a/pkgs/by-name/we/wealthfolio/package.nix b/pkgs/by-name/we/wealthfolio/package.nix
+index 31b6c06ef864..40f667ecc140 100644
+--- a/pkgs/by-name/we/wealthfolio/package.nix
++++ b/pkgs/by-name/we/wealthfolio/package.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wealthfolio";
+-  version = "1.1.5";
++  version = "1.1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "afadil";
+     repo = "wealthfolio";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-w/NA8rOkJHCrxQc4VTt3q9iLlTlQHp3x23lpcZJj9sI=";
++    hash = "sha256-YjCAMWyGSEEC4NhSKxWbaP11yP9xLs5Mk5B+NZRQwDo=";
+   };
+ 
+   pnpmDeps = pnpm_9.fetchDeps {
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       cargoRoot
+       ;
+-    hash = "sha256-FU02JpDc3VvFqwXTBzpBQM2RBp/BcdPlEg2iCvvskA8=";
++    hash = "sha256-scgo526LDZTj7XHiX4/hF8PRPJuA7ul8DD3kIZyPUKs=";
+   };
+ 
+   nativeBuildInputs = [
