@@ -1,19 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contact: init at 1.3.16
-Date: Fri, 25 Jul 2025 01:29:52 +0000
-Message-ID: <427048.r3053823538@nixpkgs.nixlore.dev>
-In-Reply-To: <427048@nixpkgs.nixlore.dev>
-References: <427048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: Fix cross-compilation for the targets with dot in name
+Date: Fri, 25 Jul 2025 08:05:05 +0000
+Message-ID: <426940.c3116820488@nixpkgs.nixlore.dev>
+In-Reply-To: <426940@nixpkgs.nixlore.dev>
+References: <426940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427048#pullrequestreview-3053823538
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426940#issuecomment-3116820488
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+Please target staging
