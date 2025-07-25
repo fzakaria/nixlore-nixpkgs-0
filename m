@@ -1,40 +1,50 @@
 From: "Niols" <niols@niols.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lib.fileset: expose the `empty` fileset
-Date: Fri, 25 Jul 2025 11:41:29 +0000
-Message-ID: <428293.patch.b99df9d49420@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lib.types: add a `fileset` type
+Date: Fri, 25 Jul 2025 11:41:30 +0000
+Message-ID: <428293.patch.9c00c9af7150@nixpkgs.nixlore.dev>
 In-Reply-To: <428293@nixpkgs.nixlore.dev>
 References: <428293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428293/commits/b99df9d49420998abd4fb72d666ec1835dec10e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428293/commits/9c00c9af715093c34830a873ba499b0fb42551d5
 X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/fileset/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ lib/types.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-index 27a4d80f68ad..32bc00a227b3 100644
---- a/lib/fileset/default.nix
-+++ b/lib/fileset/default.nix
-@@ -1007,6 +1007,17 @@ in
-           submodules = recurseSubmodules;
+diff --git a/lib/types.nix b/lib/types.nix
+index 6b51f9254a00..1085c36cab01 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -66,6 +66,11 @@ let
+     fixupOptionType
+     mergeOptionDecls
+     ;
++  inherit (lib.fileset)
++    isFileset
++    unions
++    empty
++    ;
+ 
+   inAttrPosSuffix =
+     v: name:
+@@ -612,6 +617,15 @@ let
          };
+       };
  
-+  /**
-+    The empty fileset. It can be useful as a default value or as starting accumulator for a folding operation.
++      fileset = mkOptionType {
++        name = "fileset";
++        description = "fileset";
++        descriptionClass = "noun";
++        check = isFileset;
++        merge = loc: defs: unions (map (x: x.value) defs);
++        emptyValue.value = empty;
++      };
 +
-+    # Type
-+
-+    ```
-+    empty :: FileSet
-+    ```
-+  */
-+  empty = _emptyWithoutBase;
-+
-   /**
-     Tests whether a given value is a fileset, or can be used in place of a fileset.
- 
+       # A package is a top-level store path (/nix/store/hash-name). This includes:
+       # - derivations
+       # - more generally, attribute sets with an `outPath` or `__toString` attribute
