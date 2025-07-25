@@ -1,24 +1,41 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmpi: improve accuracy of moveToOutput
-Date: Fri, 25 Jul 2025 15:18:53 +0000
-Message-ID: <428317.rc2231401161@nixpkgs.nixlore.dev>
-In-Reply-To: <428317.patch.179b0cfef150@nixpkgs.nixlore.dev>
-References: <428317@nixpkgs.nixlore.dev> <428317.patch.179b0cfef150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcollectd: fix meta section
+Date: Fri, 25 Jul 2025 15:20:44 +0000
+Message-ID: <428370.c3118552903@nixpkgs.nixlore.dev>
+In-Reply-To: <428370@nixpkgs.nixlore.dev>
+References: <428370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428317#discussion_r2231401161
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428370#issuecomment-3118552903
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openmpi/package.nix b/pkgs/by-name/op/openmpi/package.nix
-> @@ -241,14 +239,13 @@ stdenv.mkDerivation (finalAttrs: {
->          ))
->          (lib.concatStringsSep "\n")
->        ]}
-> -      # A symlink to $\{lib.getDev pmix}/bin/pmixcc upstreeam puts here as well
-> -      # from some reason.
-> -      moveToOutput "bin/pcc" "''${!outputDev}"
+## `nixpkgs-review` result
 
-Have you explained this removal?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 428370`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16525423507
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
