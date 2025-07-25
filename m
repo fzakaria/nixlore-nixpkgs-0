@@ -1,17 +1,21 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.135.3 -> 1.136.0
-Date: Fri, 25 Jul 2025 07:59:42 +0000
-Message-ID: <428248.r3054490653@nixpkgs.nixlore.dev>
-In-Reply-To: <428248@nixpkgs.nixlore.dev>
-References: <428248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages: update on 2025-07-24
+Date: Fri, 25 Jul 2025 08:05:23 +0000
+Message-ID: <428161.rc2230450556@nixpkgs.nixlore.dev>
+In-Reply-To: <428161.patch.a85fdbf4c5a3@nixpkgs.nixlore.dev>
+References: <428161@nixpkgs.nixlore.dev> <428161.patch.a85fdbf4c5a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428248#pullrequestreview-3054490653
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428161#discussion_r2230450556
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -174,18 +176,14 @@ in
+>  
+>        # TODO: remove with new nvim-web-devicons release
+>        # Disabled devicons test because we have old version as dep and fzf-lua checks for a new icon
 
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+Is this still valid?
