@@ -1,80 +1,105 @@
 From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3.pkgs.coloraide: init at 4.7.2
-Date: Fri, 25 Jul 2025 00:01:25 +0000
-Message-ID: <428185.patch.f7cb3d5cb7ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3.pkgs.rich-tables: init at 0.8.0
+Date: Fri, 25 Jul 2025 00:01:26 +0000
+Message-ID: <428185.patch.2a1374786a4d@nixpkgs.nixlore.dev>
 In-Reply-To: <428185@nixpkgs.nixlore.dev>
 References: <428185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428185/commits/f7cb3d5cb7eabe6dbaea25283e6bdec45e287b38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428185/commits/2a1374786a4deabfb1f5de093918504ab9b2ed2b
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/coloraide/default.nix      | 41 +++++++++++++++++++
+ .../python-modules/rich-tables/default.nix    | 66 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/coloraide/default.nix
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rich-tables/default.nix
 
-diff --git a/pkgs/development/python-modules/coloraide/default.nix b/pkgs/development/python-modules/coloraide/default.nix
+diff --git a/pkgs/development/python-modules/rich-tables/default.nix b/pkgs/development/python-modules/rich-tables/default.nix
 new file mode 100644
-index 000000000000..88605667912c
+index 000000000000..2c7d29b51316
 --- /dev/null
-+++ b/pkgs/development/python-modules/coloraide/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/rich-tables/default.nix
+@@ -0,0 +1,66 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  hatchling,
++  poetry-core,
++  coloraide,
++  humanize,
++  multimethod,
++  platformdirs,
++  rich,
++  sqlparse,
 +  typing-extensions,
++  rgbxy ? null,
 +}:
 +let
-+  pname = "coloraide";
-+  version = "4.7.2";
++  version = "0.8.0";
 +in
 +buildPythonPackage {
-+  inherit pname version;
++  pname = "rich-tables";
++  inherit version;
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-fomOKtF3hzgJvR9f2x2QYYrYdASf6tlS/0Rw0VdmbUs=";
++    pname = "rich_tables";
++    inherit version;
++    hash = "sha256-MN8QH6kLyogbcQ0VE9U034cwSFnaFDB2/Rnvy1DYyl4=";
 +  };
 +
 +  build-system = [
-+    hatchling
++    poetry-core
 +  ];
 +
 +  dependencies = [
++    coloraide
++    humanize
++    multimethod
++    platformdirs
++    rich
++    sqlparse
 +    typing-extensions
 +  ];
 +
++  optional-dependencies = {
++    hue = [
++      rgbxy
++    ];
++  };
++
++  pythonRelaxDeps = [
++    "multimethod"
++  ];
++
 +  pythonImportsCheck = [
-+    "coloraide"
++    "rich_tables"
 +  ];
 +
 +  meta = {
-+    description = "A color library for Python";
-+    homepage = "https://pypi.org/project/coloraide/";
++    description = "Ready-made rich tables for various purposes";
++    homepage = "https://pypi.org/project/rich-tables/";
 +    license = lib.licenses.mit;
 +    maintainers = [
 +      lib.maintainers._9999years
 +    ];
++    mainProgram = "table";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aafdab065454..b397360c29ed 100644
+index b397360c29ed..58c4e5e209b1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2801,6 +2801,8 @@ self: super: with self; {
+@@ -15827,6 +15827,8 @@ self: super: with self; {
  
-   color-parser-py = callPackage ../development/python-modules/color-parser-py { };
+   rich-rst = callPackage ../development/python-modules/rich-rst { };
  
-+  coloraide = callPackage ../development/python-modules/coloraide { };
++  rich-tables = callPackage ../development/python-modules/rich-tables { };
 +
-   colorama = callPackage ../development/python-modules/colorama { };
+   rich-theme-manager = callPackage ../development/python-modules/rich-theme-manager { };
  
-   colorcet = callPackage ../development/python-modules/colorcet { };
+   rich-toolkit = callPackage ../development/python-modules/rich-toolkit { };
