@@ -1,30 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coffea: 2025.7.1 -> 2025.7.2
-Date: Fri, 25 Jul 2025 18:30:58 +0000
-Message-ID: <428399.c3119922191@nixpkgs.nixlore.dev>
-In-Reply-To: <428399@nixpkgs.nixlore.dev>
-References: <428399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: format
+Date: Fri, 25 Jul 2025 18:31:04 +0000
+Message-ID: <428350.c3119922479@nixpkgs.nixlore.dev>
+In-Reply-To: <428350@nixpkgs.nixlore.dev>
+References: <428350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428399#issuecomment-3119922191
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428350#issuecomment-3119922479
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428399`
-Commit: `ce7abcc441ad5221c45cf1b8ed7520e0b406ae49`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python313Packages.coffea
-- python313Packages.coffea.dist
+Not really. This PR came up on Matrix. The issue is that successful formatting checks still allow merges into the branch even after the formatting check has switched to use the new version, so you can merge “green” PRs that break the branch. A merge queue would fix that.
