@@ -1,15 +1,17 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python313Packages.notmuch: bindings old, replaced with notmuch2
-Date: Fri, 25 Jul 2025 00:59:51 +0000
-Message-ID: <427950.closed.1753405191@nixpkgs.nixlore.dev>
-In-Reply-To: <427950@nixpkgs.nixlore.dev>
-References: <427950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc_cli: 1.73.0 -> 1.74.0
+Date: Fri, 25 Jul 2025 01:01:46 +0000
+Message-ID: <427933.r3053735047@nixpkgs.nixlore.dev>
+In-Reply-To: <427933@nixpkgs.nixlore.dev>
+References: <427933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427950
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427933#pullrequestreview-3053735047
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
