@@ -1,48 +1,22 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] alsa-utils: provide precise licence information
-Date: Fri, 25 Jul 2025 12:49:46 +0000
-Message-ID: <428312.patch.10e1a6b53980@nixpkgs.nixlore.dev>
-In-Reply-To: <428312@nixpkgs.nixlore.dev>
-References: <428312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: turn off auto-update checks via `makeWrapper`
+Date: Fri, 25 Jul 2025 12:50:30 +0000
+Message-ID: <428242.r3055286053@nixpkgs.nixlore.dev>
+In-Reply-To: <428242@nixpkgs.nixlore.dev>
+References: <428242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428312/commits/10e1a6b53980144d1787cf7100aa53e05b1729da
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428242#pullrequestreview-3055286053
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of the code is licenced under GPL 2 or later, with the following
-exceptions:
+Changes requested.
 
-- alsactl is mostly GPL 2+ with init_parse.c, init_sysdeps.c,
-  init_sysdeps.c, init_utils_run.c and init_utils_string.c being marked
-  as GPL 2 only, and
-- alsaucm is LGPL 2.1 or later.
+Good suggestion :rocket:
+Although I think I'd prefer to just patch out the behavior entirely.
 
-I think it is safe to assume that following explicit licence
-compatibility clauses the complete package can be distributed under
-the terms of GPL version 2, but this commit exposes the licence
-information as precisely as possible.
----
- pkgs/by-name/al/alsa-utils/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+The wrappers in nixpkgs are pretty good but they can still cause some issues.
 
-diff --git a/pkgs/by-name/al/alsa-utils/package.nix b/pkgs/by-name/al/alsa-utils/package.nix
-index 46c24bd3b3ba..343fce8dd957 100644
---- a/pkgs/by-name/al/alsa-utils/package.nix
-+++ b/pkgs/by-name/al/alsa-utils/package.nix
-@@ -87,7 +87,12 @@ stdenv.mkDerivation (finalAttrs: {
-       MIDI functionality to the Linux-based operating system.
-     '';
- 
--    license = lib.licenses.gpl2;
-+    license = with lib.licenses; [
-+      gpl2Plus
-+      gpl2Only # alsactl (init_{parse,sysdeps,sysfs,utils_{run,string}}.c, rest GPL 2.0+)
-+      lgpl21Plus # alsaucm
-+    ];
-+
-     platforms = lib.platforms.linux;
-     maintainers = [ ];
-   };
+I've got a separate PR I'll push in a bit & cross reference here.
