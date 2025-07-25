@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.xenstore_transport: 1.4.0 -> 1.5.0
-Date: Fri, 25 Jul 2025 00:51:07 +0000
-Message-ID: <427449.c3115437285@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 00:55:38 +0000
+Message-ID: <427449.c3115444562@nixpkgs.nixlore.dev>
 In-Reply-To: <427449@nixpkgs.nixlore.dev>
 References: <427449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427449#issuecomment-3115437285
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427449#issuecomment-3115444562
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SigmaSquadron merge not permitted (#305350): 
-pkgs/development/ocaml-modules/xenstore_transport/default.nix is not in pkgs/by-name/
+oh, right.
