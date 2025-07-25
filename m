@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt: virbr0 always DOWN
-Date: Fri, 25 Jul 2025 20:50:09 +0000
-Message-ID: <425874.c3120308761@nixpkgs.nixlore.dev>
-In-Reply-To: <425874@nixpkgs.nixlore.dev>
-References: <425874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jdk{8,11,17,23,24}: always enable __structuredAttrs; cleanup
+Date: Fri, 25 Jul 2025 21:16:36 +0000
+Message-ID: <425773.r3056811326@nixpkgs.nixlore.dev>
+In-Reply-To: <425773@nixpkgs.nixlore.dev>
+References: <425773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425874#issuecomment-3120308761
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425773#pullrequestreview-3056811326
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/issues-with-virt-manager-default-network-down-in-nixos-25-11/66808/3
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
