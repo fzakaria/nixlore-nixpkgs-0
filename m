@@ -1,30 +1,17 @@
-From: "Timucin Besken" <timucin@besken.ch>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: remove disable-unredirect alias
-Date: Fri, 25 Jul 2025 20:32:00 +0000
-Message-ID: <428444.patch.5d099282adce@nixpkgs.nixlore.dev>
-In-Reply-To: <428444@nixpkgs.nixlore.dev>
-References: <428444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/drupal: config extend
+Date: Fri, 25 Jul 2025 20:34:59 +0000
+Message-ID: <428153.c3120268242@nixpkgs.nixlore.dev>
+In-Reply-To: <428153@nixpkgs.nixlore.dev>
+References: <428153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428444/commits/5d099282adcea9667a07178b771f1a4f1d1ec8d7
-X-GitHub-Login: TimP4w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428153#issuecomment-3120268242
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/extensions/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+@jfly Thanks for that information. OK, I thought what I was looking at seemed unrelated, but it's good to know for sure. I've noticed that the logs have changed each time I push to this branch, so I assume this is sort of slowly getting resolved by other maintainers as we speak.
 
-diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
-index da2a8b5d4c95..c952ca8d04d7 100644
---- a/pkgs/desktops/gnome/extensions/default.nix
-+++ b/pkgs/desktops/gnome/extensions/default.nix
-@@ -93,7 +93,6 @@ rec {
-       // lib.optionalAttrs config.allowAliases {
-         unite-shell = gnomeExtensions.unite; # added 2021-01-19
-         arc-menu = gnomeExtensions.arcmenu; # added 2021-02-14
--        disable-unredirect = gnomeExtensions.disable-unredirect-fullscreen-windows; # added 2021-11-20
- 
-         icon-hider = throw "gnomeExtensions.icon-hider was removed on 2024-03-15. The extension has not received any updates since 2020/3.34.";
-         nohotcorner = throw "gnomeExtensions.nohotcorner removed since 2019-10-09: Since 3.34, it is a part of GNOME Shell configurable through GNOME Tweaks.";
+I guess my strategy right now will be to just wait for the formatting errors to get resolved and then re-open and rebase my branch when that happens. A merge train/queue does sound like the fix for the future, but as for the old stuff I don't know of a way to expire jobs. Unless you add a new merge job that runs nxmt on everything before it gets merged and then figure out what fails from that, but that might just make a bigger problem.
