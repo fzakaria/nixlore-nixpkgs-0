@@ -1,31 +1,24 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wealthfolio: 1.1.5 -> 1.1.6
-Date: Fri, 25 Jul 2025 10:46:32 +0000
-Message-ID: <428257.r3054954393@nixpkgs.nixlore.dev>
-In-Reply-To: <428257@nixpkgs.nixlore.dev>
-References: <428257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd.disallowedReferences: avoid `null` values, really
+Date: Fri, 25 Jul 2025 10:47:00 +0000
+Message-ID: <428280.rc2230778188@nixpkgs.nixlore.dev>
+In-Reply-To: <428280.rc2230768287@nixpkgs.nixlore.dev>
+References: <428280@nixpkgs.nixlore.dev> <428280.rc2230768287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428257#pullrequestreview-3054954393
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428280#discussion_r2230778188
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -878,8 +878,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform)
+>        # 'or p' is for manually specified buildPackages as they dont have __spliced
+>        (
+> -        builtins.map (p: p.__spliced.buildHost or p) (
+> -          builtins.filter (p: p != null) finalAttrs.nativeBuildInputs
+> +        builtins.filter (p: p != null) (
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428257`
-Commit: `3a383c24711e68eb175f2eb1754e42d5482a66e3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wealthfolio
-
-Reviewed-by: dstremur <dstremur@users.noreply.github.com>
+And the worst part is that Hydra's queue runner doesn't handle this kind of error ideally.
