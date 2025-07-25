@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkdocs-backlinks: init at 0.9.1
-Date: Fri, 25 Jul 2025 05:14:50 +0000
-Message-ID: <428034.merged.1753420490@nixpkgs.nixlore.dev>
-In-Reply-To: <428034@nixpkgs.nixlore.dev>
-References: <428034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nmh: adopt package
+Date: Fri, 25 Jul 2025 05:39:46 +0000
+Message-ID: <427926.rc2230197151@nixpkgs.nixlore.dev>
+In-Reply-To: <427926.rc2227949829@nixpkgs.nixlore.dev>
+References: <427926@nixpkgs.nixlore.dev> <427926.rc2227949829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428034
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427926#discussion_r2230197151
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3935fce40797784e999267b0d036c3a217b0f2a6.
+> diff --git a/pkgs/by-name/nm/nmh/package.nix b/pkgs/by-name/nm/nmh/package.nix
+> @@ -20,24 +19,28 @@
+> [...]
+> -  postPatch = ''
+> -    substituteInPlace \
+> -      sbr/arglist.c \
+> -      uip/mhbuildsbr.c \
+> -      uip/whatnowsbr.c \
+> -      uip/slocal.c \
+> -      --replace-fail '"/bin/sh"' '"${runtimeShell}"'
+> +  postPatch =
+
+Sure, okay. That seems reasonable.
