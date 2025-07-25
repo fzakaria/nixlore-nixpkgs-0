@@ -1,53 +1,122 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jerryscript: init at 3.0.0
-Date: Fri, 25 Jul 2025 21:51:35 +0000
-Message-ID: <428456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jerryscript: init at 3.0.0
+Date: Fri, 25 Jul 2025 21:51:36 +0000
+Message-ID: <428456.patch.e2ce8a39872e@nixpkgs.nixlore.dev>
+In-Reply-To: <428456@nixpkgs.nixlore.dev>
+References: <428456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428456/commits/e2ce8a39872ec028fb4e67c8866cd6bf5e77e863
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/je/jerryscript/package.nix | 97 +++++++++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+ create mode 100644 pkgs/by-name/je/jerryscript/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428456
-base-commit: f5200ebe5afeb010fe17ec5ffa96d819d14fd5c4
+diff --git a/pkgs/by-name/je/jerryscript/package.nix b/pkgs/by-name/je/jerryscript/package.nix
+new file mode 100644
+index 000000000000..300a6618fcd4
+--- /dev/null
++++ b/pkgs/by-name/je/jerryscript/package.nix
+@@ -0,0 +1,97 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  ninja,
++  python3,
++  validatePkgConfig,
++  versionCheckHook,
++  testers,
++  nix-update-script,
++
++  enableCmdline ? !stdenv.hostPlatform.isNone,
++  enableMath ? false,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "jerryscript";
++  version = "3.0.0";
++
++  outputs = [
++    "out"
++    "lib"
++    "dev"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "jerryscript-project";
++    repo = "jerryscript";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Evu4qLlwg3Sf9w/ojtZMNxGJEtopHgKnwqlpf115zD4=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "JERRY_CMDLINE" enableCmdline)
++    (lib.cmakeBool "JERRY_MATH" enableMath)
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++  ];
++
++  nativeCheckInputs = [
++    python3
++  ];
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++
++    pushd ../
++    python3 tools/run-tests.py --unittests
++    popd
++
++    runHook postCheck
++  '';
++
++  # Uses a custom lib variable that ignores what nixpkgs's cmake setupHook specifies.
++  postInstall = ''
++    mkdir -p "$lib/lib"
++    mv "$out/lib/"*.so "$lib/lib"
++  '';
++
++  nativeInstallCheckInputs = [
++    validatePkgConfig
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++  postInstallCheck = ''
++    echo 'print("Hello" + " " + "World!")' | \
++    "$out/bin/jerry" - | \
++    cmp - <(echo "Hello World!")
++  '';
++
++  passthru = {
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++      versionCheck = true;
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Lightweight JavaScript engine for resource-constrained devices";
++    homepage = "https://jerryscript.net/";
++    downloadPage = "https://github.com/jerryscript-project/jerryscript/";
++    changelog = "https://github.com/jerryscript-project/jerryscript/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    mainProgram = "jerry";
++    pkgConfigModules = [
++      "libjerry-core"
++      "libjerry-ext"
++      "libjerry-port"
++    ];
++    maintainers = with lib.maintainers; [ RossSmyth ];
++  };
++})
