@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] homepage-dashboard: fix enableLocalIcons = true build
-Date: Fri, 25 Jul 2025 19:52:36 +0000
-Message-ID: <428436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] homepage-dashboard: fix enableLocalIcons = true build
+Date: Fri, 25 Jul 2025 19:52:37 +0000
+Message-ID: <428436.patch.abf57e52904b@nixpkgs.nixlore.dev>
+In-Reply-To: <428436@nixpkgs.nixlore.dev>
+References: <428436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428436/commits/abf57e52904b9323bd9891b6c128e14945e8e844
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #425070.
+Fix this build error:
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+  Running phase: installPhase
+  cp: cannot create regular file '/nix/store/pyxl74qanpdplcjqs7r4g2ywlnaa56ms-homepage-dashboard-1.3.2/share/homepage/public/icons/assetgrid.png': Permission denied
 
+While at it, use "cp -r" instead of globs to prevent potential issues
+with overlong command lines.
+
+(cherry picked from commit ced555605ff415b3d6a77eb52e8c360c686b6142)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/428436
-base-commit: 5bf457ecc98cc693a47655e6da7493e7dbd901af
+ pkgs/by-name/ho/homepage-dashboard/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ho/homepage-dashboard/package.nix b/pkgs/by-name/ho/homepage-dashboard/package.nix
+index d40fabfd5e2c..4e202ab82a9c 100644
+--- a/pkgs/by-name/ho/homepage-dashboard/package.nix
++++ b/pkgs/by-name/ho/homepage-dashboard/package.nix
+@@ -21,8 +21,8 @@ let
+ 
+   installLocalIcons = ''
+     mkdir -p $out/share/homepage/public/icons
+-    cp ${dashboardIcons}/png/* $out/share/homepage/public/icons
+-    cp ${dashboardIcons}/svg/* $out/share/homepage/public/icons
++    cp -r --no-preserve=mode ${dashboardIcons}/png/. $out/share/homepage/public/icons
++    cp -r --no-preserve=mode ${dashboardIcons}/svg/. $out/share/homepage/public/icons
+     cp ${dashboardIcons}/LICENSE $out/share/homepage/public/icons/
+   '';
+ in
