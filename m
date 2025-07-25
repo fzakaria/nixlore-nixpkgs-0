@@ -1,40 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] owi: 0.2-unstable-2025-07-11 -> 0.2-unstable-2025-07-23
-Date: Fri, 25 Jul 2025 16:21:36 +0000
-Message-ID: <428381.patch.71f0179a2456@nixpkgs.nixlore.dev>
-In-Reply-To: <428381@nixpkgs.nixlore.dev>
-References: <428381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] installShellFiles: Allow installManPage to take a piped input
+Date: Fri, 25 Jul 2025 16:23:08 +0000
+Message-ID: <428382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428381/commits/71f0179a2456f1f642b26a58cd8083e10ef42179
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428382
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ow/owi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ow/owi/package.nix b/pkgs/by-name/ow/owi/package.nix
-index 4b306120a697..d1e52452ccac 100644
---- a/pkgs/by-name/ow/owi/package.nix
-+++ b/pkgs/by-name/ow/owi/package.nix
-@@ -15,14 +15,14 @@ let
- in
- ocamlPackages.buildDunePackage rec {
-   pname = "owi";
--  version = "0.2-unstable-2025-07-11";
-+  version = "0.2-unstable-2025-07-23";
- 
-   src = fetchFromGitHub {
-     owner = "ocamlpro";
-     repo = "owi";
--    rev = "be3d93320dcbf7d4e991f9b240ff490b5a1b0acc";
-+    rev = "bcebeb15de0a4968d1cb59970ee4a0c635e78bf4";
-     fetchSubmodules = true;
--    hash = "sha256-yc/f/N+smGk3NwtZnP/k4ISN3mvp1GL9VTcjgosbQJw=";
-+    hash = "sha256-MOgh5Q5Ai1Nk8DllUswiOk+Qu+hMRp7Q6mYPNSUs/1A=";
-   };
- 
-   nativeBuildInputs = with ocamlPackages; [
+1. Add the `--name` flag to `installManPage`
+
+This change is backwards compatible because the script would fail if you provided a file named `--name` previously. It now doesn't fail if for some reason that is desired.
+
+2. Install manpage from a pipe if a pipe is detected
+3. Add `--` argument to stop parsing flags after
+4. Add tests
+5. Update documentation
+6. Add release notes
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428382
+base-commit: 9910bc5b76d191e02d5b3f3efb6e6a1042f9f20c
