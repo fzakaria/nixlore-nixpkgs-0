@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "joshheinrichs-shopify" <joshheinrichs-shopify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_10.sdk: remove crossgen2/ilc linker hack
-Date: Fri, 25 Jul 2025 13:31:18 +0000
-Message-ID: <428126.r3055419922@nixpkgs.nixlore.dev>
-In-Reply-To: <428126@nixpkgs.nixlore.dev>
-References: <428126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite-cli: 1.6.6 -> 1.6.7
+Date: Fri, 25 Jul 2025 13:31:21 +0000
+Message-ID: <428199.r3055420059@nixpkgs.nixlore.dev>
+In-Reply-To: <428199@nixpkgs.nixlore.dev>
+References: <428199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428126#pullrequestreview-3055419922
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428199#pullrequestreview-3055420059
+X-GitHub-Login: joshheinrichs-shopify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: joshheinrichs-shopify <joshheinrichs-shopify@users.noreply.github.com>
