@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.s390x.hello
-Date: Fri, 25 Jul 2025 12:36:29 +0000
-Message-ID: <428260.c3117626582@nixpkgs.nixlore.dev>
-In-Reply-To: <428260@nixpkgs.nixlore.dev>
-References: <428260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpdirfs: fix build
+Date: Fri, 25 Jul 2025 12:39:20 +0000
+Message-ID: <428164.merged.1753447160@nixpkgs.nixlore.dev>
+In-Reply-To: <428164@nixpkgs.nixlore.dev>
+References: <428164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428260#issuecomment-3117626582
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428164
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Glancing at https://hydra.nixos.org/job/nixpkgs/cross-trunk/bootstrapTools.s390x-unknown-linux-gnu.build it's a recent regression after 2025-05-16. Let's see what bisect says before looking into it more.
+Merged into master as 892b920a257e012a77f6ef27b89fa7767713953b.
