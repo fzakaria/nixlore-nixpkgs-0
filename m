@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnucash: use webkitgtk_4_1, fix python support
-Date: Fri, 25 Jul 2025 23:10:25 +0000
-Message-ID: <428027.merged.1753485025@nixpkgs.nixlore.dev>
-In-Reply-To: <428027@nixpkgs.nixlore.dev>
-References: <428027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mkdocs-material: 9.6.4 -> 9.6.15
+Date: Fri, 25 Jul 2025 23:16:03 +0000
+Message-ID: <428049.r3057010228@nixpkgs.nixlore.dev>
+In-Reply-To: <428049@nixpkgs.nixlore.dev>
+References: <428049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428027
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428049#pullrequestreview-3057010228
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44be3d17ca1c154b09952c97b1187f0a4fd9a1fe.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
