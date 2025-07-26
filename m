@@ -1,38 +1,30 @@
-From: "S0AndS0" <S0AndS0@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/services.dictd: init gcide at 0.54
-Date: Sat, 26 Jul 2025 15:54:48 +0000
-Message-ID: <427615.c3122088393@nixpkgs.nixlore.dev>
-In-Reply-To: <427615@nixpkgs.nixlore.dev>
-References: <427615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libmpdclient: 2.22 -> 2.23; enable tests
+Date: Sat, 26 Jul 2025 19:13:30 +0000
+Message-ID: <427605.c3122576167@nixpkgs.nixlore.dev>
+In-Reply-To: <427605@nixpkgs.nixlore.dev>
+References: <427605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#issuecomment-3122088393
-X-GitHub-Login: S0AndS0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427605#issuecomment-3122576167
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks dramforever for sticking with me, and ensuring I don't make a total mess of things!
-
-Latest force-push (commit hash `3b6c7f24a0b6`) _should_ include almost all change requests, and local build/tests seem to be okay :tada:
-
-> `[root@nixos:/etc/nixos]# nixos-rebuild switch --impure --flake . && dict hello`
-
+This change broke cross compilation
 ```
-warning: Git tree '/etc/nixos' is dirty
-building the system configuration...
-warning: Git tree '/etc/nixos' is dirty
-#> ...
-Done. The new configuration is /nix/store/377vr3j69x4kbhmkgd777pabyh7l12kv-nixos-system-nixos-25.11.20250708.9807714
-1 definition found
+% nix-build . -A pkgsCross.riscv64.libmpdclient
+<..............>
+Compiler for C supports arguments -Wunreachable-code-aggressive: NO
+Compiler for C supports link arguments -Wl,--version-script=/build/source/test.ld: YES
+Configuring version.h using configuration
+Found pkg-config: NO
+Did not find CMake 'cmake'
+Found CMake: NO
+Run-time dependency check found: NO
 
-From The Collaborative International Dictionary of English v.0.53 [dict-gcide]:
+meson.build:202:14: ERROR: Dependency lookup for check with method 'pkgconfig' failed: Pkg-config for machine host machine not found. Giving up.
 
-  Hello \Hel*lo"\, interj. & n.
-     An exclamation used as a greeting, to call attention, as an
-     exclamation of surprise, or to encourage one. This variant of
-     {Halloo} and {Holloo} has become the dominant form. In the
-     United States, it is the most common greeting used in
-     answering a telephone.
-     [1913 Webster +PJC]
+A full log can be found at /build/source/build/meson-logs/meson-log.txt
 ```
