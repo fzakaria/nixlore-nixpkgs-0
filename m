@@ -1,15 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcomix: Use Python 3.12
-Date: Sat, 26 Jul 2025 16:54:00 +0000
-Message-ID: <428638.c3122156133@nixpkgs.nixlore.dev>
-In-Reply-To: <428638@nixpkgs.nixlore.dev>
-References: <428638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: warn on explicit useFetchCargoVendor
+Date: Sat, 26 Jul 2025 16:57:50 +0000
+Message-ID: <428565.merged.1753549070@nixpkgs.nixlore.dev>
+In-Reply-To: <428565@nixpkgs.nixlore.dev>
+References: <428565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428638#issuecomment-3122156133
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428565
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doing this rather than vendoring the patch, because it seems more than one patch from the unreleased master branch are needed for this to work.
+Merged into master as 7379d27cddb838c205119f9eede242810cd299a7.
