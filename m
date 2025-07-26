@@ -1,74 +1,111 @@
 From: "znaniye" <zn4niye@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.aiocmd: init at 0.1.5
-Date: Sat, 26 Jul 2025 19:55:20 +0000
-Message-ID: <428681.patch.fbae6414248d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openfreebuds: init at 0.17.1
+Date: Sat, 26 Jul 2025 19:55:21 +0000
+Message-ID: <428681.patch.800e12d84865@nixpkgs.nixlore.dev>
 In-Reply-To: <428681@nixpkgs.nixlore.dev>
 References: <428681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428681/commits/fbae6414248df96d1d0ef2fc38cd272373748bd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428681/commits/800e12d84865a111c2d1d1eb7928e6a0a9babd1a
 X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiocmd/default.nix         | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiocmd/default.nix
+ pkgs/by-name/op/openfreebuds/package.nix | 70 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  4 ++
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/op/openfreebuds/package.nix
 
-diff --git a/pkgs/development/python-modules/aiocmd/default.nix b/pkgs/development/python-modules/aiocmd/default.nix
+diff --git a/pkgs/by-name/op/openfreebuds/package.nix b/pkgs/by-name/op/openfreebuds/package.nix
 new file mode 100644
-index 000000000000..a35a63f5f002
+index 000000000000..abb348f91dd8
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiocmd/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/op/openfreebuds/package.nix
+@@ -0,0 +1,70 @@
 +{
-+  buildPythonPackage,
 +  fetchFromGitHub,
 +  lib,
-+  prompt-toolkit,
-+  setuptools,
++  nix-update-script,
++  python3Packages,
++  qt6,
++  qt6Packages,
 +}:
-+buildPythonPackage rec {
-+  name = "aiocmd";
-+  version = "0.1.5";
++python3Packages.buildPythonApplication rec {
++  name = "openfreebuds";
++  version = "0.17.1";
++
 +  src = fetchFromGitHub {
-+    owner = "KimiNewt";
-+    repo = "aiocmd";
++    owner = "melianmiko";
++    repo = "OpenFreebuds";
 +    tag = "v${version}";
-+    hash = "sha256-C8dpeMTaoOMgfNP19JUYKUf+Vyw36Ry6dHkhaSm/QNk=";
++    hash = "sha256-y89BTKk14P/2kkYo63i9HgAdenzCVVnNArDsTmo4bPU=";
 +  };
 +
 +  pyproject = true;
 +
-+  build-system = [ setuptools ];
++  pythonRelaxDeps = [ "psutil" ];
 +
-+  dependencies = [ prompt-toolkit ];
++  build-system = with python3Packages; [
++    pdm-backend
++    pyqt6
++  ];
 +
-+  doCheck = false;
++  nativeBuildInputs = [
++    qt6Packages.wrapQtAppsHook
++    qt6Packages.qttools
++  ];
 +
-+  pythonImportsCheck = [ "aiocmd" ];
++  buildInputs = [ qt6.qtbase ];
++
++  dependencies = with python3Packages; [
++    aiocmd
++    aiohttp
++    dbus-next
++    pillow
++    psutil
++    pynput
++    pyqt6
++    qasync
++  ];
++
++  preBuild = ''
++    find openfreebuds_qt/designer -name "*.ui" | while read ui_file; do
++      py_file="''${ui_file%.ui}.py"
++      pyuic6 "$ui_file" -o "$py_file"
++    done
++
++    lrelease openfreebuds_qt/assets/i18n/*.ts
++  '';
++
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Asyncio-based automatic CLI creation tool using prompt-toolkit";
-+    homepage = "https://github.com/KimiNewt/aiocmd";
-+    license = lib.licenses.mit;
++    changelog = "https://github.com/melianmiko/OpenFreebuds/blob/${src.rev}/CHANGELOG.md";
++    description = "Open source app for HUAWEI FreeBuds (Linux + Windows)";
++    homepage = "https://github.com/melianmiko/OpenFreebuds";
++    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.znaniye ];
 +    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2d3c984bebaf..41df3bbd0753 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -226,6 +226,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e8aac496ba84..c678b32343ae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16552,6 +16552,10 @@ with pkgs;
+     flutter = flutter324;
+   };
  
-   aiocache = callPackage ../development/python-modules/aiocache { };
- 
-+  aiocmd = callPackage ../development/python-modules/aiocmd { };
++  openfreebuds = callPackage ../by-name/op/openfreebuds/package.nix {
++    python3Packages = python3Full.pkgs;
++  };
 +
-   aiocoap = callPackage ../development/python-modules/aiocoap { };
- 
-   aiocomelit = callPackage ../development/python-modules/aiocomelit { };
+   davis = callPackage ../by-name/da/davis/package.nix {
+     php = php83; # https://github.com/tchapi/davis/issues/195
+   };
