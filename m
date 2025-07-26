@@ -1,65 +1,55 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renpy: pin to python 3.12; 8.3.7.25031702 -> 8.4.1.25072401; auto update version codename
-Date: Sat, 26 Jul 2025 18:16:35 +0000
-Message-ID: <428643.c3122196461@nixpkgs.nixlore.dev>
-In-Reply-To: <428643@nixpkgs.nixlore.dev>
-References: <428643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.chromadb: remove pulsar-client dependency
+Date: Sat, 26 Jul 2025 18:16:51 +0000
+Message-ID: <428652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428643#issuecomment-3122196461
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428652
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Removed since chroma-core/chroma@b8dfc5b0f35a20f5049b1981d2885da2bae58242 (released in `0.5.0`)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 428643`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/16542509438
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- katawa-shoujo-re-engineered
-
-  :white_check_mark: 1 package built:
-
-- renpy
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- katawa-shoujo-re-engineered
-
-  :white_check_mark: 1 package built:
-
-- renpy
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- katawa-shoujo-re-engineered
-
-  :white_check_mark: 1 package built:
-
-- renpy
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- katawa-shoujo-re-engineered
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 1 package built:
-
-- renpy
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428652
+base-commit: cb4f5d2d9b6fe6750ef9659dfe72fae04e117a23
