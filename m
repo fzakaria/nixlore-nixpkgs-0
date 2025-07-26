@@ -1,17 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] celestia: unpin autotools
-Date: Sat, 26 Jul 2025 09:35:05 +0000
-Message-ID: <428329.r3057989905@nixpkgs.nixlore.dev>
-In-Reply-To: <428329@nixpkgs.nixlore.dev>
-References: <428329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.18-3 -> 0.3.20-4
+Date: Sat, 26 Jul 2025 09:35:18 +0000
+Message-ID: <428490.r3057989934@nixpkgs.nixlore.dev>
+In-Reply-To: <428490@nixpkgs.nixlore.dev>
+References: <428490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428329#pullrequestreview-3057989905
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428490#pullrequestreview-3057989934
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Thanks for your first PR.
+
+Please squash the commits together there must be only 1 commit in this PR.
