@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.polyswarm-api: 3.13.1 -> 3.13.2
-Date: Sat, 26 Jul 2025 06:51:23 +0000
-Message-ID: <428533.patch.6c2950b3abef@nixpkgs.nixlore.dev>
-In-Reply-To: <428533@nixpkgs.nixlore.dev>
-References: <428533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerfmt: init at 0.3.7
+Date: Sat, 26 Jul 2025 06:53:07 +0000
+Message-ID: <428515.rc2232679405@nixpkgs.nixlore.dev>
+In-Reply-To: <428515.rc2232583751@nixpkgs.nixlore.dev>
+References: <428515@nixpkgs.nixlore.dev> <428515.rc2232583751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428533/commits/6c2950b3abef593abc4315c5ae6b81f376c7956f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428515#discussion_r2232679405
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/polyswarm-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/do/dockerfmt/package.nix b/pkgs/by-name/do/dockerfmt/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    owner = "reteps";
+> +    repo = "dockerfmt";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-cNxPe0LOZyUxyw43fmTQeoxvXcT9K+not/3SvChBSx4=";
+> +  };
+> +
+> +  vendorHash = "sha256-fLGgvAxSAiVSrsnF7r7EpPKCOOD9jzUsXxVQNWjYq80=";
+> +
 
-diff --git a/pkgs/development/python-modules/polyswarm-api/default.nix b/pkgs/development/python-modules/polyswarm-api/default.nix
-index 7a7a989d8eb1..176492757262 100644
---- a/pkgs/development/python-modules/polyswarm-api/default.nix
-+++ b/pkgs/development/python-modules/polyswarm-api/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "polyswarm-api";
--  version = "3.13.1";
-+  version = "3.13.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "polyswarm";
-     repo = "polyswarm-api";
-     tag = version;
--    hash = "sha256-+oKhKn+wUnvKlNymY/vtXn0cHBMyawBNhOQRu0tYC/M=";
-+    hash = "sha256-yDnE32/6dzFCops5xQAvvg45R0coR0H/LdWIM0f+wME=";
-   };
- 
-   build-system = [ setuptools ];
+Added it!
