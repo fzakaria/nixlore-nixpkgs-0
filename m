@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] publicsuffix-list: 0-unstable-2025-06-10 -> 0-unstable-2025-07-22
-Date: Sat, 26 Jul 2025 21:57:54 +0000
-Message-ID: <426431.merged.1753567074@nixpkgs.nixlore.dev>
-In-Reply-To: <426431@nixpkgs.nixlore.dev>
-References: <426431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] depmod: add override option
+Date: Sat, 26 Jul 2025 22:04:03 +0000
+Message-ID: <426290.c3123436997@nixpkgs.nixlore.dev>
+In-Reply-To: <426290@nixpkgs.nixlore.dev>
+References: <426290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426431
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426290#issuecomment-3123436997
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 171ccfaa60741511153c49bb3f84d571a5b77ae8.
+> This is extreme amounts of overengineering to specifically address _one_ use case (unless there's something I'm missing), with badly maintained, vendor brained software. Do we really need this?
+
+I'm also no fan of vendor brained software, but it doesn't seem too bad in terms of what's needed to support this, and I see other usecases for this as well. Think about hacking on a kernel module in a separate tree, and wanting to overshadow the existing one baked into your booted kernel.
