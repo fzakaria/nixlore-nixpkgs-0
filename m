@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-crev: 0.26.4 -> 0.26.5
-Date: Sat, 26 Jul 2025 08:40:49 +0000
-Message-ID: <428448.c3121508635@nixpkgs.nixlore.dev>
-In-Reply-To: <428448@nixpkgs.nixlore.dev>
-References: <428448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deb: 3.2.1 -> 3.3.0
+Date: Sat, 26 Jul 2025 08:40:54 +0000
+Message-ID: <428486.merged.1753519254@nixpkgs.nixlore.dev>
+In-Reply-To: <428486@nixpkgs.nixlore.dev>
+References: <428486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428448#issuecomment-3121508635
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428486
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 038629dc492c0b01d71c07278ec1e02ca1e2bb5a.
