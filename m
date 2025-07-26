@@ -1,36 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "heichro" <heichro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] got: 0.115 -> 0.116
-Date: Sat, 26 Jul 2025 19:19:02 +0000
-Message-ID: <428669.patch.aff2926aa92b@nixpkgs.nixlore.dev>
-In-Reply-To: <428669@nixpkgs.nixlore.dev>
-References: <428669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] epson-inkjet-printer-workforce-840-series: init at 1.0.0
+Date: Sat, 26 Jul 2025 19:19:39 +0000
+Message-ID: <428670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428669/commits/aff2926aa92b4882e85bd22ee9910c8da49032f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428670
+X-GitHub-Login: heichro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/got/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Proprietary CUPS drivers for Epson inkjet printers. This printer driver is supporting the following printers:
+- Epson Stylus Office BX925
+- Epson WorkForce 840
 
-diff --git a/pkgs/by-name/go/got/package.nix b/pkgs/by-name/go/got/package.nix
-index fb1c03c11cc2..75a3c3cee44e 100644
---- a/pkgs/by-name/go/got/package.nix
-+++ b/pkgs/by-name/go/got/package.nix
-@@ -25,11 +25,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "got";
--  version = "0.115";
-+  version = "0.116";
- 
-   src = fetchurl {
-     url = "https://gameoftrees.org/releases/portable/got-portable-${finalAttrs.version}.tar.gz";
--    hash = "sha256-rfC8HMN0dH34+1Jbd3uPEtG/1uiTdSKBkilhssiJiec=";
-+    hash = "sha256-6KZK1zuCwbbfnfnaWj6Nqb5gUcNJc3mUCAaHjZWOTf8=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428670
+base-commit: 126ca3676e1268e224a85a63fb7e88ae078addda
