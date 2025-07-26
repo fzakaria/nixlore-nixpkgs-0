@@ -1,17 +1,27 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] models-dev: init at 0-unstable-2025-07-14
-Date: Sat, 26 Jul 2025 12:36:51 +0000
-Message-ID: <426698.c3121755531@nixpkgs.nixlore.dev>
-In-Reply-To: <426698@nixpkgs.nixlore.dev>
-References: <426698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppman: init at 0.5.9
+Date: Sat, 26 Jul 2025 13:15:10 +0000
+Message-ID: <426830.rc2232924249@nixpkgs.nixlore.dev>
+In-Reply-To: <426830.patch.6b78cd27f2ec@nixpkgs.nixlore.dev>
+References: <426830@nixpkgs.nixlore.dev> <426830.patch.6b78cd27f2ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426698#issuecomment-3121755531
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426830#discussion_r2232924249
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> CI is broken ?
+> diff --git a/pkgs/by-name/cp/cppman/package.nix b/pkgs/by-name/cp/cppman/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    python3Packages.soupsieve
+> +    python3Packages.typing-extensions
+> +    python3Packages.webencodings
+> +    groff
+> +  ];
+> +
+> +  # cppman pins all dependency versions via requirements.txt as install_requires, causing this check to fail.
+> +  dontCheckRuntimeDeps = true;
 
-No, it’s just that bun behaves differently between release-25.05 (bun 1.2.13) and unstable (bun 1.2.18). I’m not sure where the patch should be included. The patch doesn’t cause any issues in master, but it is only necessary because of the backport. What do you think, should I make a PR to master to fix backporting?
+I think that `pythonRelaxDeps = true` is more adapted.
