@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerfmt: init at 0.3.7
-Date: Sat, 26 Jul 2025 08:32:09 +0000
-Message-ID: <428515.merged.1753518729@nixpkgs.nixlore.dev>
-In-Reply-To: <428515@nixpkgs.nixlore.dev>
-References: <428515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ed-odyssey-materials-helper: 2.178 -> 2.199 and fixes
+Date: Sat, 26 Jul 2025 08:32:28 +0000
+Message-ID: <428549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428515
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428549
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 723f69b662b75fe1f20b1bee966aa419d2438c82.
+Bot-based backport to `release-25.05`, triggered by a label in #426078.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428549
+base-commit: 13e8d35b7d6028b7198f8186bc0347c6abaa2701
