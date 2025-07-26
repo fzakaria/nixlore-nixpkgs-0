@@ -1,38 +1,27 @@
-From: "Maxime Brunet" <max@brnt.mx>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.chromadb: remove pulsar-client dependency
-Date: Sat, 26 Jul 2025 18:16:52 +0000
-Message-ID: <428652.patch.31401425333f@nixpkgs.nixlore.dev>
-In-Reply-To: <428652@nixpkgs.nixlore.dev>
-References: <428652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] phel: 0.18.0 -> 0.18.1
+Date: Sat, 26 Jul 2025 18:17:29 +0000
+Message-ID: <428651.c3122196899@nixpkgs.nixlore.dev>
+In-Reply-To: <428651@nixpkgs.nixlore.dev>
+References: <428651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428652/commits/31401425333f0a9c4ac94f48c958721e980bdd85
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428651#issuecomment-3122196899
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/chromadb/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
-index 04a3ea2cf783..ac363b290e78 100644
---- a/pkgs/development/python-modules/chromadb/default.nix
-+++ b/pkgs/development/python-modules/chromadb/default.nix
-@@ -33,7 +33,6 @@
-   orjson,
-   overrides,
-   posthog,
--  pulsar-client,
-   pydantic,
-   pypika,
-   pyyaml,
-@@ -139,7 +138,6 @@ buildPythonPackage rec {
-     orjson
-     overrides
-     posthog
--    pulsar-client
-     pydantic
-     pypika
-     pyyaml
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428651`
+Commit: `1d86f62edf801b01f1f2e0d05448ab86058783bc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- phel
