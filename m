@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bustle: 0.11.0 -> 0.12.0
-Date: Sat, 26 Jul 2025 07:49:54 +0000
-Message-ID: <428409.merged.1753516194@nixpkgs.nixlore.dev>
-In-Reply-To: <428409@nixpkgs.nixlore.dev>
-References: <428409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] bustle: 0.11.0 -> 0.12.0
+Date: Sat, 26 Jul 2025 07:50:28 +0000
+Message-ID: <428541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428409
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428541
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11418946edc1af2c7efa33fc93b63c8723051c82.
+Bot-based backport to `release-25.05`, triggered by a label in #428409.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428541
+base-commit: 13e8d35b7d6028b7198f8186bc0347c6abaa2701
