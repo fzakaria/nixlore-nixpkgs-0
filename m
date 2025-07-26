@@ -1,34 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] venator: init at 1.0.4
-Date: Sat, 26 Jul 2025 12:01:41 +0000
-Message-ID: <428403.rc2232868362@nixpkgs.nixlore.dev>
-In-Reply-To: <428403.patch.d734dad0af7c@nixpkgs.nixlore.dev>
-References: <428403@nixpkgs.nixlore.dev> <428403.patch.d734dad0af7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic: fix in combination with __structuredAttrs
+Date: Sat, 26 Jul 2025 12:09:31 +0000
+Message-ID: <428430.c3121713042@nixpkgs.nixlore.dev>
+In-Reply-To: <428430@nixpkgs.nixlore.dev>
+References: <428430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428403#discussion_r2232868362
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428430#issuecomment-3121713042
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/venator/package.nix b/pkgs/by-name/ve/venator/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    webkitgtk_4_1
-> +  ];
-> +
-> +  cargoHash = "sha256-OLtWDJuK9fXbpjUfidLP2nKdD49cWmqWI92bhV29054=";
-> +  buildAndTestSubdir = "venator-app/src-tauri";
-> +  npmRoot = "venator-app";
-> +
-> +  meta = with lib; {
-
-```suggestion
-  meta = {
-    description = "A desktop app for viewing logs and traces from OpenTelemetry and the Rust tracing ecosystem";
-    homepage = "https://github.com/kmdreko/venator";
-    license = licenses.mit;
-    mainProgram = "venator";
-    maintainers = with maintainers; [ frankp ];
-```
+wouldn't the adapter move the first NIX_CFLAGS_LINK to env and the the override add it to top-level ? anyway your example also illustrates it well.
