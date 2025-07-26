@@ -1,57 +1,52 @@
-From: "weriomat" <weriomat@users.noreply.github.com>
+From: "Nick Ionata" <n.ionata129@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] nixos/vector: add graceful shutdown limit option; nixos/vector: add option to disable the configuration validation
-Date: Sat, 26 Jul 2025 15:40:44 +0000
-Message-ID: <428623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/vector: add graceful shutdown limit option
+Date: Sat, 26 Jul 2025 15:40:45 +0000
+Message-ID: <428623.patch.e6279c5e3533@nixpkgs.nixlore.dev>
+In-Reply-To: <428623@nixpkgs.nixlore.dev>
+References: <428623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428623/commits/e6279c5e3533dad588a123d0b5fa5075181edcc4
 X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual Backport of [#414311](https://github.com/NixOS/nixpkgs/pull/414311) and [#425119](https://github.com/NixOS/nixpkgs/pull/425119).
+This adds a NixOS module option to configure the Vector cli option
+`--graceful-shutdown-limit-secs`,
+https://vector.dev/docs/reference/cli/#vector_graceful_shutdown_limit_secs.
 
-CC @adamcstephens
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 25a40ead28cb77bc49a5fa9e7213fbf538fe25d0)
 ---
+ nixos/modules/services/logging/vector.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428623
-base-commit: 126a0eebedffcbbf91180492717966316e8cfa31
+diff --git a/nixos/modules/services/logging/vector.nix b/nixos/modules/services/logging/vector.nix
+index dd9aa769ee59..5e5d4efd1630 100644
+--- a/nixos/modules/services/logging/vector.nix
++++ b/nixos/modules/services/logging/vector.nix
+@@ -22,6 +22,15 @@ in
+       '';
+     };
+ 
++    gracefulShutdownLimitSecs = lib.mkOption {
++      type = lib.types.ints.positive;
++      default = 60;
++      description = ''
++        Set the duration in seconds to wait for graceful shutdown after SIGINT or SIGTERM are received.
++        After the duration has passed, Vector will force shutdown.
++      '';
++    };
++
+     settings = lib.mkOption {
+       type = (pkgs.formats.json { }).type;
+       default = { };
+@@ -56,7 +65,7 @@ in
+               '';
+         in
+         {
+-          ExecStart = "${lib.getExe cfg.package} --config ${validateConfig conf}";
++          ExecStart = "${lib.getExe cfg.package} --config ${validateConfig conf} --graceful-shutdown-limit-secs ${builtins.toString cfg.gracefulShutdownLimitSecs}";
+           DynamicUser = true;
+           Restart = "always";
+           StateDirectory = "vector";
