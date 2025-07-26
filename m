@@ -1,48 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau: 0.683 -> 0.684
-Date: Sat, 26 Jul 2025 10:52:27 +0000
-Message-ID: <428498.c3121612635@nixpkgs.nixlore.dev>
-In-Reply-To: <428498@nixpkgs.nixlore.dev>
-References: <428498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.rfc3161-client: 1.0.1 -> 1.0.3; python313Packages.sigstore: 3.6.2 -> 3.6.4
+Date: Sat, 26 Jul 2025 10:53:18 +0000
+Message-ID: <428308.merged.1753527198@nixpkgs.nixlore.dev>
+In-Reply-To: <428308@nixpkgs.nixlore.dev>
+References: <428308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428498#issuecomment-3121612635
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428308
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428498`
-Commit: `46f71edf2b9824ff6b288a713fc22e657b211e45`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- luau
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- luau
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- luau
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- luau
+Merged into master as 3d0fc5ea54d9806cad278a610b8e2f246f14df98.
