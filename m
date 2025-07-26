@@ -1,22 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lact: allow configuring declaratively
-Date: Sat, 26 Jul 2025 11:13:49 +0000
-Message-ID: <427876.rc2232848654@nixpkgs.nixlore.dev>
-In-Reply-To: <427876.rc2232791919@nixpkgs.nixlore.dev>
-References: <427876@nixpkgs.nixlore.dev> <427876.rc2232791919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsoup_2_4: mark vulnerable
+Date: Sat, 26 Jul 2025 11:18:45 +0000
+Message-ID: <427813.c3121637753@nixpkgs.nixlore.dev>
+In-Reply-To: <427813@nixpkgs.nixlore.dev>
+References: <427813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427876#discussion_r2232848654
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427813#issuecomment-3121637753
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/lact.nix b/nixos/modules/services/hardware/lact.nix
-> @@ -7,6 +7,7 @@
->  
->  let
->    cfg = config.services.lact;
-> +  configFile = pkgs.writers.writeJSON "lact-config.json" cfg.settings;
+Also the gnucash PR and probably some more. 
 
-I'll fix it as soon as I fix my hardware. Might take a while, sorry for the oversight.
+If we only could build things on Hydra despite having know vulnerabilities than this would be a no brainer.
