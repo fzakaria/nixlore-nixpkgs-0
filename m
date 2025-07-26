@@ -1,57 +1,49 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [WIP] nixos/olm: init; nixos/{olm,newt,pangolin,gerbil}: add documentation chapters
-Date: Sat, 26 Jul 2025 12:34:18 +0000
-Message-ID: <428592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/newt: minor option description improvements
+Date: Sat, 26 Jul 2025 12:34:19 +0000
+Message-ID: <428592.patch.c749b0211c71@nixpkgs.nixlore.dev>
+In-Reply-To: <428592@nixpkgs.nixlore.dev>
+References: <428592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428592/commits/c749b0211c7152d9037e2f55649fd124ae45b616
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds some documentation chapters for the Pangolin stack, and improves some option descriptions.
+The lack of double line breaks in the description of the environmentFile
+option was causing display issues in search.nixos.org.
 
-Oh, I guess it also refactor the entire client-side module set and adds the Olm module too.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
+ nixos/modules/services/networking/newt.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428592
-base-commit: 34cc90edcfb4a139fa8dccc8608807dea705436c
+diff --git a/nixos/modules/services/networking/newt.nix b/nixos/modules/services/networking/newt.nix
+index 9caa45351958..3241554d2bf7 100644
+--- a/nixos/modules/services/networking/newt.nix
++++ b/nixos/modules/services/networking/newt.nix
+@@ -48,17 +48,19 @@ in
+         };
+         description = "Settings for Newt module, see [Newt CLI docs](https://github.com/fosrl/newt?tab=readme-ov-file#cli-args) for more information.";
+       };
+-
+-      # provide path to file to keep secrets out of the nix store
+       environmentFile = lib.mkOption {
+         type = with lib.types; nullOr path;
+         default = null;
+         description = ''
+           Path to a file containing sensitive environment variables for Newt. See <https://docs.fossorial.io/Newt/overview#cli-args>
+           These will overwrite anything defined in the config.
+-          The file should contain environment-variable assignments like:
++
++          The file should contain environment variable assignments similar to the following:
++
++          ```
+           NEWT_ID=2ix2t8xk22ubpfy
+           NEWT_SECRET=nnisrfsdfc7prqsp9ewo1dvtvci50j5uiqotez00dgap0ii2
++          ```
+         '';
+       };
+     };
