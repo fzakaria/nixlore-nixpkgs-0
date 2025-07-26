@@ -1,20 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] phel: 0.18.0 -> 0.18.1
-Date: Sat, 26 Jul 2025 18:11:46 +0000
-Message-ID: <428651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phel: 0.18.0 -> 0.18.1
+Date: Sat, 26 Jul 2025 18:11:47 +0000
+Message-ID: <428651.patch.1d86f62edf80@nixpkgs.nixlore.dev>
+In-Reply-To: <428651@nixpkgs.nixlore.dev>
+References: <428651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428651/commits/1d86f62edf801b01f1f2e0d05448ab86058783bc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #418902.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit acdb7d4da2c206ee9afebfd4b6ce84fc9f02581c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/428651
-base-commit: d8737474ff406fe2019d6ce37405300e70410911
+ pkgs/by-name/ph/phel/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ph/phel/package.nix b/pkgs/by-name/ph/phel/package.nix
+index 83cd031815b2..9d14d111067c 100644
+--- a/pkgs/by-name/ph/phel/package.nix
++++ b/pkgs/by-name/ph/phel/package.nix
+@@ -7,16 +7,16 @@
+ 
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "phel";
+-  version = "0.18.0";
++  version = "0.18.1";
+ 
+   src = fetchFromGitHub {
+     owner = "phel-lang";
+     repo = "phel-lang";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5FwYBt1v1zhOnv4Q4zvWUxnVnOeV6rpdSW9i8ptVpW4=";
++    hash = "sha256-YwmDTj1uc71rpp5Iq/7cDq0gLLy8Bh96bu0RaYqi5J0=";
+   };
+ 
+-  vendorHash = "sha256-mLSxlPzS/uSNEu7BnQR9yaj3OCSqMe5DHqkLI8dG6SQ=";
++  vendorHash = "sha256-zZK4v9IncoOurf2yUeFqwmAkqsMBlLfuZTUm9cWQBCA=";
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
