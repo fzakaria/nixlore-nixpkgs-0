@@ -1,47 +1,55 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "DoctorDalek1963" <DoctorDalek1963@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yosys: fetch patch to fix amaranth code compilation
-Date: Sat, 26 Jul 2025 11:46:28 +0000
-Message-ID: <428579.patch.3431dc91df99@nixpkgs.nixlore.dev>
-In-Reply-To: <428579@nixpkgs.nixlore.dev>
-References: <428579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sunsetr: init at 0.6.1
+Date: Sat, 26 Jul 2025 11:47:33 +0000
+Message-ID: <428580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428579/commits/3431dc91df992f5b84cc4cfdf0dc5702a2c3107c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428580
+X-GitHub-Login: DoctorDalek1963
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses
-https://github.com/NixOS/nixpkgs/pull/397611#issuecomment-3121635236
----
- pkgs/by-name/yo/yosys/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+This PR packages [sunsetr](https://github.com/psi4j/sunsetr) at v0.6.1 and adds myself as a maintainer for it.
 
-diff --git a/pkgs/by-name/yo/yosys/package.nix b/pkgs/by-name/yo/yosys/package.nix
-index 66107035aec5..de1b7f3f5227 100644
---- a/pkgs/by-name/yo/yosys/package.nix
-+++ b/pkgs/by-name/yo/yosys/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
- 
-   # nativeBuildInputs
-   bison,
-@@ -134,6 +135,14 @@ stdenv.mkDerivation (finalAttrs: {
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
- 
-   patches = [
-+    # Backport fix amaranth code compilation
-+    # TODO remove when updating to 0.56
-+    # https://github.com/YosysHQ/yosys/pull/5182
-+    (fetchpatch2 {
-+      name = "treat-zero-width-constant-as-zero.patch";
-+      url = "https://github.com/YosysHQ/yosys/commit/478b6a2b3fbab0fd4097b841914cbe8bb9f67268.patch";
-+      hash = "sha256-KeLoZfkXMk2KIPN9XBQdqWqohywQONlWUIvrGwgphKs=";
-+    })
-     ./plugin-search-dirs.patch
-     ./fix-clang-build.patch
-   ];
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428580
+base-commit: 921d2fe699d1adbd06a71e928d85f9b29fbae578
