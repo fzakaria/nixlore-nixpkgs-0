@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.snakemake-storage-plugin-s3: 0.3.3 -> 0.3.4
-Date: Sat, 26 Jul 2025 18:06:00 +0000
-Message-ID: <428649.patch.893ff3f810ea@nixpkgs.nixlore.dev>
-In-Reply-To: <428649@nixpkgs.nixlore.dev>
-References: <428649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add ssl_ecdh_curve to recommendedTlsSettings, remove ssl_stapling
+Date: Sat, 26 Jul 2025 18:07:08 +0000
+Message-ID: <428594.c3122191522@nixpkgs.nixlore.dev>
+In-Reply-To: <428594@nixpkgs.nixlore.dev>
+References: <428594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428649/commits/893ff3f810ea086d72ab44311097713e07d59dcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428594#issuecomment-3122191522
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/snakemake-storage-plugin-s3/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I just created the branch/commit to remove the `ssl_stapling` and only then decided to look at the PRs - thx for beating me to it!
 
-diff --git a/pkgs/development/python-modules/snakemake-storage-plugin-s3/default.nix b/pkgs/development/python-modules/snakemake-storage-plugin-s3/default.nix
-index d5b77dace8f9..273b666756af 100644
---- a/pkgs/development/python-modules/snakemake-storage-plugin-s3/default.nix
-+++ b/pkgs/development/python-modules/snakemake-storage-plugin-s3/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "snakemake-storage-plugin-s3";
--  version = "0.3.3";
-+  version = "0.3.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "snakemake";
-     repo = "snakemake-storage-plugin-s3";
-     tag = "v${version}";
--    hash = "sha256-jIz8Stx2Abd+xGx6kEwlgq3KGsFO13Lk2N8eLB8marA=";
-+    hash = "sha256-mHDlY4OZYoTp7G0COM4PYe7S7LptiM/9DnAMADLThbg=";
-   };
- 
-   build-system = [ poetry-core ];
+On adding the `ssl_ecdh_curve` again: I don't know anything about it, but in 4ed98d69ed434451c597168e77af8a12d69beaae @emilazy removed it mentioning https://github.com/mozilla/server-side-tls/issues/189
