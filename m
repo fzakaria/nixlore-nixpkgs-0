@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] logisim-ita: init at 2.16.2.0
-Date: Sat, 26 Jul 2025 20:56:57 +0000
-Message-ID: <428099.rc2233257661@nixpkgs.nixlore.dev>
-In-Reply-To: <428099.patch.ce437b8a4f3f@nixpkgs.nixlore.dev>
-References: <428099@nixpkgs.nixlore.dev> <428099.patch.ce437b8a4f3f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.polyswarm-api: 3.13.1 -> 3.13.2
+Date: Sat, 26 Jul 2025 21:03:42 +0000
+Message-ID: <428533.r3058516443@nixpkgs.nixlore.dev>
+In-Reply-To: <428533@nixpkgs.nixlore.dev>
+References: <428533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428099#discussion_r2233257661
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428533#pullrequestreview-3058516443
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/logisim-ita/package.nix b/pkgs/by-name/lo/logisim-ita/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    })
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    makeBinaryWrapper ${jre}/bin/java $out/bin/logisim-ita \
+Approved.
 
-Can we use a minimal jre instead?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
