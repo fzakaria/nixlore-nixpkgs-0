@@ -1,30 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.asyncpysupla: init at 0.0.5
-Date: Sat, 26 Jul 2025 06:14:46 +0000
-Message-ID: <428528.c3121354406@nixpkgs.nixlore.dev>
-In-Reply-To: <428528@nixpkgs.nixlore.dev>
-References: <428528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerfmt: init at 0.3.7
+Date: Sat, 26 Jul 2025 06:15:27 +0000
+Message-ID: <428515.rc2232610971@nixpkgs.nixlore.dev>
+In-Reply-To: <428515.rc2232581874@nixpkgs.nixlore.dev>
+References: <428515@nixpkgs.nixlore.dev> <428515.rc2232581874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428528#issuecomment-3121354406
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428515#discussion_r2232610971
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/do/dockerfmt/package.nix b/pkgs/by-name/do/dockerfmt/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-cNxPe0LOZyUxyw43fmTQeoxvXcT9K+not/3SvChBSx4=";
+> +  };
+> +
+> +  vendorHash = "sha256-fLGgvAxSAiVSrsnF7r7EpPKCOOD9jzUsXxVQNWjYq80=";
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "version";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428528`
-Commit: `fd6567c8700787655b26332b284db1fc2bb4f32f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.asyncpysupla
-- python312Packages.asyncpysupla.dist
-- python313Packages.asyncpysupla
-- python313Packages.asyncpysupla.dist
+Fixed it up.
