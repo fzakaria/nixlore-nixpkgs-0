@@ -1,31 +1,27 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-valgrind: Ignore empty_tests_not_leak_in_release_mode
-Date: Sat, 26 Jul 2025 16:30:34 +0000
-Message-ID: <428634.patch.717c6fc47859@nixpkgs.nixlore.dev>
-In-Reply-To: <428634@nixpkgs.nixlore.dev>
-References: <428634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-music: 5.57.0 -> 5.61.1
+Date: Sat, 26 Jul 2025 16:31:09 +0000
+Message-ID: <428633.c3122128291@nixpkgs.nixlore.dev>
+In-Reply-To: <428633@nixpkgs.nixlore.dev>
+References: <428633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428634/commits/717c6fc47859f84073ada00bdb848192ab72c307
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428633#issuecomment-3122128291
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/ca/cargo-valgrind/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-valgrind/package.nix b/pkgs/by-name/ca/cargo-valgrind/package.nix
-index 6f983ca0d5e3..e90570ebfaf9 100644
---- a/pkgs/by-name/ca/cargo-valgrind/package.nix
-+++ b/pkgs/by-name/ca/cargo-valgrind/package.nix
-@@ -35,6 +35,7 @@ rustPlatform.buildRustPackage rec {
-   checkFlags = [
-     "--skip tests_are_runnable"
-     "--skip default_cargo_project_reports_no_violations"
-+    "--skip empty_tests_not_leak_in_release_mode"
-   ];
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428633`
+Commit: `15e1ff1b349f6ceb7e8dd0f1c8035d3979524838`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yandex-music
