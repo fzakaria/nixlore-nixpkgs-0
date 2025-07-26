@@ -1,17 +1,17 @@
-From: "Ecorous" <Ecorous@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.105.1 -> 0.106.1
-Date: Sat, 26 Jul 2025 09:03:10 +0000
-Message-ID: <427953.r3057983556@nixpkgs.nixlore.dev>
-In-Reply-To: <427953@nixpkgs.nixlore.dev>
-References: <427953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl: 2.26.2 -> 2.27.6
+Date: Sat, 26 Jul 2025 09:12:51 +0000
+Message-ID: <427804.c3121551163@nixpkgs.nixlore.dev>
+In-Reply-To: <427804@nixpkgs.nixlore.dev>
+References: <427804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427953#pullrequestreview-3057983556
-X-GitHub-Login: Ecorous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427804#issuecomment-3121551163
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> How are you all seeing so few rebuilds?
 
-Reviewed-by: Ecorous <Ecorous@users.noreply.github.com>
+Can this be because the nix-community cache is enabled on the system?
