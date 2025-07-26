@@ -1,78 +1,59 @@
-From: "timoteuszelle" <tim@oudesluijszelle.nl>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] framework-led-matrix-monitor: 1.1.1
-Date: Sat, 26 Jul 2025 14:36:27 +0000
-Message-ID: <428617.patch.43485b34f6e3@nixpkgs.nixlore.dev>
-In-Reply-To: <428617@nixpkgs.nixlore.dev>
-References: <428617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] snis-assets: switch to unofficial snapshots; update meta
+Date: Sat, 26 Jul 2025 14:37:50 +0000
+Message-ID: <428618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428617/commits/43485b34f6e3c6f01840f5af264ff21fb014b774
-X-GitHub-Login: timoteuszelle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428618
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../framework-led-matrix-monitor/package.nix  | 53 +++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/fr/framework-led-matrix-monitor/package.nix
+**IMPORTANT: This changes `src` of the package to a repo controlled by me.**
 
-diff --git a/pkgs/by-name/fr/framework-led-matrix-monitor/package.nix b/pkgs/by-name/fr/framework-led-matrix-monitor/package.nix
-new file mode 100644
-index 000000000000..73c3b17cae59
---- /dev/null
-+++ b/pkgs/by-name/fr/framework-led-matrix-monitor/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+}:
-+
-+python3Packages.buildPythonApplication {
-+  pname = "framework-led-matrix-monitor";
-+  version = "1.1.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "timoteuszelle";
-+    repo = "led-matrix";
-+    rev = "v1.1.1";
-+    hash = "sha256-6JDJCE5DiEUxdoP6xORZgzvrCGBbRTIbdw7hUS1Rxok=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+    wheel
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    numpy
-+    psutil
-+    pyserial
-+    evdev
-+    pynput
-+  ];
-+
-+  # No tests available in upstream
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "System monitor for Framework 16 LED matrix modules";
-+    longDescription = ''
-+      A Python application that displays real-time system performance
-+      metrics on Framework 16 laptop LED matrix panels. Shows CPU utilization,
-+      memory usage, battery status, disk I/O, network activity, temperatures,
-+      and fan speeds across the left and right LED matrix modules.
-+
-+      This package includes additional enhancements beyond the original,
-+      such as a plugin system, NixOS integration, and improved Linux support.
-+    '';
-+    homepage = "https://github.com/timoteuszelle/led-matrix";
-+    changelog = "https://github.com/timoteuszelle/led-matrix/blob/main/VERSION.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ timoteuszelle ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "framework-led-matrix-monitor";
-+  };
-+}
+The upstream does not provide a stable URL for the game assets. See https://github.com/smcameron/space-nerds-in-space/issues/419.
+
+This PR should unblock https://github.com/NixOS/nixpkgs/pull/420807.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428618
+base-commit: e1810deec801c2ac4137d7f298ad721a3c64dc0c
