@@ -1,15 +1,22 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nmh: adopt package
-Date: Sat, 26 Jul 2025 07:39:35 +0000
-Message-ID: <427926.merged.1753515575@nixpkgs.nixlore.dev>
-In-Reply-To: <427926@nixpkgs.nixlore.dev>
-References: <427926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lact: allow configuring declaratively
+Date: Sat, 26 Jul 2025 08:24:39 +0000
+Message-ID: <427876.rc2232791919@nixpkgs.nixlore.dev>
+In-Reply-To: <427876.patch.e2a516cf97ad@nixpkgs.nixlore.dev>
+References: <427876@nixpkgs.nixlore.dev> <427876.patch.e2a516cf97ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427876#discussion_r2232791919
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8af8b818b7238a198b0a74d638dd6464cfb0d836.
+> diff --git a/nixos/modules/services/hardware/lact.nix b/nixos/modules/services/hardware/lact.nix
+> @@ -7,6 +7,7 @@
+>  
+>  let
+>    cfg = config.services.lact;
+> +  configFile = pkgs.writers.writeJSON "lact-config.json" cfg.settings;
+
+Why it's yaml but we are not using `(formats.yaml {}).generate`?
