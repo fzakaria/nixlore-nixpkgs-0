@@ -1,26 +1,35 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apko: 0.29.3 -> 0.29.7
-Date: Sat, 26 Jul 2025 19:36:28 +0000
-Message-ID: <426026.rc2233218661@nixpkgs.nixlore.dev>
-In-Reply-To: <426026.rc2213401122@nixpkgs.nixlore.dev>
-References: <426026@nixpkgs.nixlore.dev> <426026.rc2213401122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ryujinx: remove; ryubing: remove
+Date: Sat, 26 Jul 2025 22:53:05 +0000
+Message-ID: <425950.c3123492347@nixpkgs.nixlore.dev>
+In-Reply-To: <425950@nixpkgs.nixlore.dev>
+References: <425950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426026#discussion_r2233218661
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425950#issuecomment-3123492347
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
-> @@ -1,23 +1,23 @@
->  {
->    lib,
->    stdenv,
-> -  buildGoModule,
-> +  buildGo125Module,
+Responding to @06kellyjac
 
-go 1.24.5 reached `master` (and `nixos-unstable-small`) as of ~two hours ago.
-can you remove your patch and also update to the newer apko versions that were released over the past few days?
+> It's still packaged in other repos/distros,
 
-thanks :)
+- https://repology.org/project/ryujinx/versions
+
+The other GNU/Linux distributions listed here are the AUR (which points to Ryubing) and Solus which points to the archived version we have. So to say it's still packaged in other repos is misleading. Comparing this with Dolphin Emulator is a night and day difference:
+
+- https://repology.org/project/dolphin-emu/versions
+
+Flathub also [lists](https://flathub.org/apps/io.github.ryubing.Ryujinx) Ryubing but it is an unverified flatpak and Flathub isn't the greatest legal model for app distribution (many proprietary applications are distributed there with unclear agreements/no consent from their copyright holders).
+
+> and Valve was hit with virtually the same DMCA notice
+
+- https://dolphin-emu.org/blog/2023/07/20/what-happened-to-dolphin-on-steam/
+
+The statement given to the dolphin folks was that they needed approval from Nintendo in order to proceed. This feels too different to our situation, where we (nixpkgs) hosted on GitHub are hosting scripts to obtain Ryujinx and also cache binaries in Hydra. AFAIK, we do not have any approval from Nintendo to distribute binaries of Ryujinx anyway.
+
+> Ryubing/Ryujinx require validation that you own a modded switch with access to "your own" unique prod keys before answering any support questions in their help channel on discord, which I consider to be a good method of combating piracy.
+
+Ryujinx sources were still removed off of GitHub. Even if the emulation project stays above aboard and discourages violating copyright law, that didn't seem to affect Nintendo in any way. Maybe if nixpkgs wasn't hosted on GitHub then I wouldn't be as worried about this issue but we are and we are under the whim of GitHub as its guest.
