@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-gei: 1.16.0 -> 1.17.0
-Date: Sat, 26 Jul 2025 19:16:13 +0000
-Message-ID: <426303.c3122598394@nixpkgs.nixlore.dev>
-In-Reply-To: <426303@nixpkgs.nixlore.dev>
-References: <426303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] depmod: add override option
+Date: Sat, 26 Jul 2025 20:09:28 +0000
+Message-ID: <426290.c3123132834@nixpkgs.nixlore.dev>
+In-Reply-To: <426290@nixpkgs.nixlore.dev>
+References: <426290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426303#issuecomment-3122598394
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426290#issuecomment-3123132834
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@flokli Could you have a look on this?
