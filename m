@@ -1,216 +1,165 @@
-From: "heichro" <76887148+heichro@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] epson-inkjet-printer-workforce-840-series: init at 1.0.0
-Date: Sat, 26 Jul 2025 19:19:41 +0000
-Message-ID: <428670.patch.19502c059b62@nixpkgs.nixlore.dev>
-In-Reply-To: <428670@nixpkgs.nixlore.dev>
-References: <428670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.18.7 -> 2.19.0
+Date: Sat, 26 Jul 2025 19:25:22 +0000
+Message-ID: <428656.c3122680936@nixpkgs.nixlore.dev>
+In-Reply-To: <428656@nixpkgs.nixlore.dev>
+References: <428656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428670/commits/19502c059b628d4cd2d4264f884d3043e55c1849
-X-GitHub-Login: heichro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428656#issuecomment-3122680936
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../eps_raster_print-cast.patch               |  21 +++
- .../include-raster-helper.patch               |  23 +++
- .../package.nix                               | 131 ++++++++++++++++++
- 3 files changed, 175 insertions(+)
- create mode 100644 pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/eps_raster_print-cast.patch
- create mode 100644 pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/include-raster-helper.patch
- create mode 100644 pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/eps_raster_print-cast.patch b/pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/eps_raster_print-cast.patch
-new file mode 100644
-index 000000000000..618ac1c91de9
---- /dev/null
-+++ b/pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/eps_raster_print-cast.patch
-@@ -0,0 +1,21 @@
-+diff --git a/src/raster_to_epson.c b/src/raster_to_epson.c
-+index 6e621c8..a5ca797 100644
-+--- a/src/raster_to_epson.c
-++++ b/src/raster_to_epson.c
-+@@ -438,14 +438,14 @@ static int print_page (void)
-+ 					break;
-+ 				}
-+ 
-+-				if (eps_raster_print(raster_h, image_raw, pageRegion.bytesPerLine, pageRegion.width, &nraster)) {
-++				if (eps_raster_print(raster_h, image_raw, pageRegion.bytesPerLine, pageRegion.width, (int *) &nraster)) {
-+ 					error  = 1;
-+ 					break;
-+ 				}
-+ 			}
-+ 
-+ 			// flushing page
-+-			eps_raster_print(raster_h, NULL, 0, 0, &nraster);
-++			eps_raster_print(raster_h, NULL, 0, 0, (int *) &nraster);
-+ 
-+ 			bAbort = (error) ? TRUE : FALSE;
-+ 			if (epcgEndPage (bAbort)) {
-diff --git a/pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/include-raster-helper.patch b/pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/include-raster-helper.patch
-new file mode 100644
-index 000000000000..de32b9e54381
---- /dev/null
-+++ b/pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/include-raster-helper.patch
-@@ -0,0 +1,23 @@
-+diff --git a/src/pagemanager/pagemanager.c b/src/pagemanager/pagemanager.c
-+index 029e6d3..2881585 100644
-+--- a/src/pagemanager/pagemanager.c
-++++ b/src/pagemanager/pagemanager.c
-+@@ -23,6 +23,7 @@
-+ #include "debuglog.h"
-+ #include "memory.h"
-+ #include "raster.h"
-++#include "raster-helper.h"
-+ #include "pagemanager.h"
-+
-+ extern int JobCanceled;
-+diff --git a/src/raster_to_epson.c b/src/raster_to_epson.c
-+index 6e621c8..6eea77c 100644
-+--- a/src/raster_to_epson.c
-++++ b/src/raster_to_epson.c
-+@@ -36,6 +36,7 @@
-+ #include "raster.h"
-+ #include "memory.h"
-+ #include "raster_to_epson.h"
-++#include "raster-helper.h"
-+ #include "pagemanager.h"
-+ #include "filter_option.h"
-diff --git a/pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/package.nix b/pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/package.nix
-new file mode 100644
-index 000000000000..fde1c9855b12
---- /dev/null
-+++ b/pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/package.nix
-@@ -0,0 +1,131 @@
-+{
-+  autoreconfHook,
-+  cups,
-+  libjpeg,
-+  rpmextract,
-+  fetchurl,
-+  lib,
-+  stdenv,
-+}:
-+
-+let
-+  srcdirs = {
-+    filter = "epson-inkjet-printer-filter-1.0.0";
-+    driver = "epson-inkjet-printer-workforce-840-series-1.0.0";
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "epson-inkjet-printer-workforce-840-series";
-+  version = "1.0.0";
-+
-+  # The Epson may be unreliable, and it has been since sometime in
-+  # 2024. Non-browser requests using commands like fetchurl receive a
-+  # 403 error, an access denied response -- last checked on
-+  # 2025-08-21.
-+  #
-+  # Therefore, an archive.org link has been added as a fallback
-+  # option just in case.
-+  src = fetchurl {
-+    # NOTE: Don't forget to update the webarchive link too!
-+    urls = [
-+      "https://download.ebz.epson.net/dsc/op/stable/SRPMS/epson-inkjet-printer-workforce-840-series-${finalAttrs.version}-1lsb3.2.src.rpm"
-+      "https://web.archive.org/web/https://download.ebz.epson.net/dsc/op/stable/SRPMS/epson-inkjet-printer-workforce-840-series-${finalAttrs.version}-1lsb3.2.src.rpm"
-+    ];
-+    hash = "sha256-rTYnEmgzqR/wOZYYIe2rO9x2cX8s2qDyTuRaTjzJjbg=";
-+  };
-+  sourceRoot = srcdirs.filter;
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    rpmextract
-+  ];
-+  buildInputs = [
-+    cups
-+    libjpeg
-+  ];
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+
-+    rpmextract "$src"
-+    for i in ${lib.concatStringsSep " " (builtins.attrValues srcdirs)}; do
-+        tar xvf "$i".tar.gz
-+    done
-+
-+    runHook postUnpack
-+  '';
-+
-+  # Both patches fix errors that occur when building with GCC 14.
-+  #
-+  # eps_raster_print-cast.patch fixes 'error: passing argument 5 of
-+  # ‘eps_raster_print’ from incompatible pointer type' in file
-+  # raster_to_epson.c
-+  #
-+  # include-raster-helper.patch fixes 'error: implicit declaration of
-+  # function' in files pagemanager.c and raster_to_epson.c
-+  patches = [
-+    ./eps_raster_print-cast.patch
-+    ./include-raster-helper.patch
-+  ];
-+
-+  installPhase =
-+    let
-+      filterdir = "$out/lib/cups/filter";
-+      docdir = "$out/share/doc/epson-inkjet-printer-workforce-840-series";
-+      ppddir = "$out/share/cups/model/epson-inkjet-printer-workforce-840-series";
-+      libdir =
-+        if stdenv.hostPlatform.isx86_64 then
-+          "lib64"
-+        else
-+          throw "Platforms other than x86_64-linux are not (yet) supported.";
-+    in
-+    ''
-+      runHook preInstall
-+
-+      mkdir -p "$out" "${docdir}" "${filterdir}" "${ppddir}"
-+      cp src/epson_inkjet_printer_filter "${filterdir}"
-+
-+      cp AUTHORS COPYING COPYING.EPSON COPYING.LIB "${docdir}"
-+
-+      cd ../${srcdirs.driver}
-+      cp Manual.txt README "${docdir}"
-+      for ppd in ppds/*; do
-+          substituteInPlace "$ppd" --replace-fail '/opt/epson-inkjet-printer-workforce-840-series/cups/lib' "$out/lib/cups"
-+          gzip -c "$ppd" > "${ppddir}/''${ppd#*/}"
-+      done
-+      cp -r resource watermark ${libdir} "$out"
-+
-+      runHook postInstall
-+    '';
-+
-+  meta = {
-+    description = "Proprietary CUPS drivers for Epson inkjet printers";
-+    longDescription = ''
-+      This software is a filter program used with the Common UNIX Printing
-+      System (CUPS) under Linux. It supplies high quality printing with
-+      Seiko Epson Color Ink Jet Printers.
-+
-+      This printer driver is supporting the following printers.
-+
-+      Epson Stylus Office BX925
-+      Epson WorkForce 840
-+
-+      To use the driver adjust your configuration.nix file:
-+      ```nix
-+      {
-+        services.printing = {
-+          enable = true;
-+          drivers = [ pkgs.epson-inkjet-printer-workforce-840-series ];
-+        };
-+      }
-+      ```
-+    '';
-+    downloadPage = "http://download.ebz.epson.net/dsc/du/02/DriverDownloadInfo.do?LG2=EN&CN2=&DSCMI=16839&DSCCHK=3d7bc6bdfca08006abfb859fb1967183156a7252";
-+    license = with lib.licenses; [
-+      lgpl21
-+      epson
-+    ];
-+    maintainers = with lib.maintainers; [ heichro ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428656`
+Commit: `23f9ff2436e16261c7e73aa430f8ec0984d721e0`
+
+---
+### `x86_64-linux`
+
+  :x: 14 packages failed to build:
+
+- ansible-navigator
+- ansible-navigator.dist
+- python312Packages.ansible-kernel
+- python312Packages.ansible-kernel.dist
+- python312Packages.ansible-runner
+- python312Packages.ansible-runner.dist
+- python312Packages.pytest-ansible
+- python312Packages.pytest-ansible.dist
+- python313Packages.ansible-kernel
+- python313Packages.ansible-kernel.dist
+- python313Packages.ansible-runner
+- python313Packages.ansible-runner.dist
+- python313Packages.pytest-ansible
+- python313Packages.pytest-ansible.dist
+
+  :white_check_mark: 30 packages built:
+
+- ansible (ansible_2_18, python313Packages.ansible-core)
+- ansible-doctor
+- ansible-doctor.dist
+- ansible-later
+- ansible-later.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible.dist (ansible_2_18.dist, python313Packages.ansible-core.dist)
+- molecule (python313Packages.molecule)
+- molecule.dist (python313Packages.molecule.dist)
+- python312Packages.ansible-compat
+- python312Packages.ansible-compat.dist
+- python312Packages.ansible-core
+- python312Packages.ansible-core.dist
+- python312Packages.ansible-vault-rw
+- python312Packages.ansible-vault-rw.dist
+- python312Packages.dynaconf
+- python312Packages.dynaconf.dist
+- python312Packages.molecule
+- python312Packages.molecule.dist
+- python312Packages.pytest-testinfra
+- python312Packages.pytest-testinfra.dist
+- python313Packages.ansible-compat
+- python313Packages.ansible-compat.dist
+- python313Packages.ansible-vault-rw
+- python313Packages.ansible-vault-rw.dist
+- python313Packages.dynaconf
+- python313Packages.dynaconf.dist
+- python313Packages.pytest-testinfra
+- python313Packages.pytest-testinfra.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python312Packages.ansible-runner
+<pre>test/integration/test_transmit_worker_process.py: 9 warnings
+  /nix/store/2i76abyx06asxr2k3rgsp8zx647qj38h-python3-3.12.11/lib/python3.12/pty.py:95: DeprecationWarning: This process (pid=308) is multi-threaded, use of forkpty() may lead to deadlocks in the child.
+    pid, fd = os.forkpty()
+
+test/integration/test___main__.py: 2 warnings
+test/integration/test_config.py: 3 warnings
+test/integration/test_display_callback.py: 16 warnings
+  /nix/store/2i76abyx06asxr2k3rgsp8zx647qj38h-python3-3.12.11/lib/python3.12/pty.py:95: DeprecationWarning: This process (pid=305) is multi-threaded, use of forkpty() may lead to deadlocks in the child.
+    pid, fd = os.forkpty()
+
+test/integration/test_main.py::test_role_start
+test/integration/test_main.py::test_playbook_start
+  /nix/store/2i76abyx06asxr2k3rgsp8zx647qj38h-python3-3.12.11/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=308) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/integration/test_display_callback.py::test_output_when_given_invalid_playbook - AssertionError: assert 'ERROR! the playbook:' in '\x1b[0;31m[ERROR]: the pl...
+FAILED test/integration/test_events.py::test_include_role_events - AssertionError: assert None == 'ansible.builtin.debug'
+===== 2 failed, 2033 passed, 56 skipped, 262 warnings in 126.75s (0:02:06) =====</pre>
+
+python312Packages.pytest-ansible
+<pre>FAILED tests/test_adhoc_result.py::test_getattr[True-yet_another_extra-hosts] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_getattr[False-another_host] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_getattr[False-localhost] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_getattr[False-yet_another_host] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_getattr[False-extra-hosts] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_getattr[False-extra-hosts_extra] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_getattr[False-yet_another_extra-hosts] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[True-none] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[True-all] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[True-glob] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[True-glob2] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[False-none] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[False-all] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[False-glob] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[False-glob2] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_fixtures.py::test_ansible_facts - assert <ExitCode.TESTS_FAILED: 1> == <ExitCode.OK: 0>
+FAILED tests/test_func.py::test_func - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_params.py::test_params_required_when_using_fixture[ansible_facts] - assert <ExitCode.TESTS_FAILED: 1> == <ExitCode.OK: 0>
+FAILED tests/test_params.py::test_param_override_with_marker - assert <ExitCode.TESTS_FAILED: 1> == <ExitCode.OK: 0>
+=========== 72 failed, 196 passed, 2 skipped, 2 deselected in 24.38s ===========</pre>
+
+python313Packages.ansible-runner
+<pre>  AttributeError: 'Base64IO' object has no attribute '_Base64IO__write_buffer'
+
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+test/integration/test___main__.py: 2 warnings
+test/integration/test_config.py: 3 warnings
+test/integration/test_display_callback.py: 16 warnings
+  /nix/store/9yh9ak97gn659bk4d3n411fx6c0ng7s2-python3-3.13.5/lib/python3.13/pty.py:95: DeprecationWarning: This process (pid=305) is multi-threaded, use of forkpty() may lead to deadlocks in the child.
+    pid, fd = os.forkpty()
+
+test/integration/test_main.py::test_role_start
+test/integration/test_main.py::test_playbook_start
+  /nix/store/9yh9ak97gn659bk4d3n411fx6c0ng7s2-python3-3.13.5/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=311) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/integration/test_display_callback.py::test_output_when_given_invalid_playbook - AssertionError: assert 'ERROR! the playbook:' in '\x1b[0;31m[ERROR]: the pl...
+FAILED test/integration/test_events.py::test_include_role_events - AssertionError: assert None == 'ansible.builtin.debug'
+===== 2 failed, 2033 passed, 56 skipped, 263 warnings in 124.22s (0:02:04) =====</pre>
+
+python313Packages.pytest-ansible
+<pre>FAILED tests/test_adhoc_result.py::test_getattr[True-yet_another_extra-hosts] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_getattr[False-another_host] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_getattr[False-localhost] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_getattr[False-yet_another_host] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_getattr[False-extra-hosts] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_getattr[False-extra-hosts_extra] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_getattr[False-yet_another_extra-hosts] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[True-none] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[True-all] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[True-glob] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[True-glob2] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[False-none] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[False-all] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[False-glob] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_adhoc_result.py::test_not_getattr[False-glob2] - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_fixtures.py::test_ansible_facts - assert <ExitCode.TESTS_FAILED: 1> == <ExitCode.OK: 0>
+FAILED tests/test_func.py::test_func - TypeError: TaskQueueManager.__init__() got an unexpected keyword argument '...
+FAILED tests/test_params.py::test_params_required_when_using_fixture[ansible_facts] - assert <ExitCode.TESTS_FAILED: 1> == <ExitCode.OK: 0>
+FAILED tests/test_params.py::test_param_override_with_marker - assert <ExitCode.TESTS_FAILED: 1> == <ExitCode.OK: 0>
+=========== 72 failed, 196 passed, 2 skipped, 2 deselected in 25.56s ===========</pre>
