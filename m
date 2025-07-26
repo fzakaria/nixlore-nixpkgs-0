@@ -1,54 +1,57 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "arikgrahl" <arikgrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin.libffi: backport automake-1.18 fix
-Date: Sat, 26 Jul 2025 20:45:20 +0000
-Message-ID: <428698.patch.73cfabbf2135@nixpkgs.nixlore.dev>
-In-Reply-To: <428698@nixpkgs.nixlore.dev>
-References: <428698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mixtool: init at 0-unstable-2025-07-07
+Date: Sat, 26 Jul 2025 20:51:03 +0000
+Message-ID: <428699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428698/commits/73cfabbf21355dd061859120bff172edb0bf1a78
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428699
+X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attempt to fix build failure reported at https://github.com/NixOS/nixpkgs/pull/340373#issuecomment-3122173611.
----
- .../apple-source-releases/libffi/package.nix       |  2 ++
- .../libffi/patches/automake-1.18.patch             | 14 ++++++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/libffi/patches/automake-1.18.patch
+Helper for easily working with jsonnet mixins as used in [Grafana's Jsonnet Libraries](https://github.com/grafana/jsonnet-libs).
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/libffi/package.nix b/pkgs/os-specific/darwin/apple-source-releases/libffi/package.nix
-index 4fe40e86aab9..942f0a26da43 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/libffi/package.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/libffi/package.nix
-@@ -27,6 +27,8 @@ mkAppleDerivation (finalAttrs: {
-     ./patches/llvm-18-compatibility.patch
-     # Fix a memory leak when using the trampoline dylib. See https://github.com/libffi/libffi/pull/621#discussion_r955298301.
-     ./patches/fix-tramponline-memory-leak.patch
-+    # Fix automake-18.18 compatibility, https://github.com/libffi/libffi/issues/853#issuecomment-2909994482
-+    ./patches/automake-1.18.patch
-   ];
- 
-   # Make sure libffi is using the trampolines dylib in this package not the system one.
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/libffi/patches/automake-1.18.patch b/pkgs/os-specific/darwin/apple-source-releases/libffi/patches/automake-1.18.patch
-new file mode 100644
-index 000000000000..148baa6d1e86
---- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/libffi/patches/automake-1.18.patch
-@@ -0,0 +1,14 @@
-+The hunk is used from https://github.com/libffi/libffi/issues/853#issuecomment-2909994482
-+--- a/Makefile.am
-++++ b/Makefile.am
-+@@ -4,6 +4,10 @@ AUTOMAKE_OPTIONS = foreign subdir-objects
-+ 
-+ ACLOCAL_AMFLAGS = -I m4
-+ 
-++# Alias required by AX_ENABLE_BUILDDIR / config-ml
-++.PHONY: all-configured
-++all-configured: all
-++
-+ SUBDIRS = include testsuite man
-+ if BUILD_DOCS
-+ ## This hack is needed because it doesn't seem possible to make a
+https://github.com/monitoring-mixins/mixtool
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428699
+base-commit: 58f3c8b331269776bf25b8725a2ea9c184bd6fe5
