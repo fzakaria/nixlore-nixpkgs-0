@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-spanner: 3.55.0 -> 3.56.0
-Date: Sat, 26 Jul 2025 18:02:48 +0000
-Message-ID: <428431.r3058335181@nixpkgs.nixlore.dev>
-In-Reply-To: <428431@nixpkgs.nixlore.dev>
-References: <428431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flang: init at 20.x
+Date: Sat, 26 Jul 2025 18:03:22 +0000
+Message-ID: <428306.c3122189466@nixpkgs.nixlore.dev>
+In-Reply-To: <428306@nixpkgs.nixlore.dev>
+References: <428306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428431#pullrequestreview-3058335181
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#issuecomment-3122189466
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+I can review sending the patch upstream too, FYI
