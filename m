@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtbase: backport fix for HTTP/2 stream corruption
-Date: Sat, 26 Jul 2025 07:10:42 +0000
-Message-ID: <428127.merged.1753513842@nixpkgs.nixlore.dev>
-In-Reply-To: <428127@nixpkgs.nixlore.dev>
-References: <428127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] slack: 4.44.65 -> 4.45.64
+Date: Sat, 26 Jul 2025 07:17:50 +0000
+Message-ID: <428536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428127
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428536
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5c41ddb7eec1198de3e0adc9e39e8b63d5fb2863.
+Bot-based backport to `release-25.05`, triggered by a label in #427650.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428536
+base-commit: 13e8d35b7d6028b7198f8186bc0347c6abaa2701
