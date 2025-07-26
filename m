@@ -1,25 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "VlaDexa" <VlaDexa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: warn on explicit useFetchCargoVendor
-Date: Sat, 26 Jul 2025 10:42:14 +0000
-Message-ID: <428565.rc2232840252@nixpkgs.nixlore.dev>
-In-Reply-To: <428565.patch.8e59ce1e26f7@nixpkgs.nixlore.dev>
-References: <428565@nixpkgs.nixlore.dev> <428565.patch.8e59ce1e26f7@nixpkgs.nixlore.dev>
+Subject: fetchzip: stripRoot = false still strips root
+Date: Sat, 26 Jul 2025 10:42:43 +0000
+Message-ID: <428567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428565#discussion_r2232840252
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428567
+X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-> @@ -72,7 +72,11 @@ lib.extendMkDerivation {
->      }@args:
->  
->      assert lib.assertMsg useFetchCargoVendor
-> -      "buildRustPackage: `useFetchCargoVendor` is non‐optional and enabled by default as of 25.05";
-> +      "buildRustPackage: `useFetchCargoVendor` is non‐optional and enabled by default as of 25.05, remove it";
-> +
-> +    assert lib.warnIf (args ? useFetchCargoVendor)
+In the example below, I would expect fetchzip to keep the root yt_dlp_plugins root directory, but it doesn't.
+```
+nix-repl> pkgs = import <nixpkgs> {}                                                                                                                                                                                                                 
 
-Why do we need two of them together?
+nix-repl> builtins.readDir (pkgs.fetchzip {stripRoot = false; url = "https://github.com/Brainicism/bgutil-ytdlp-pot-provider/releases/download/1.1.0/bgutil-ytdlp-pot-provider.zip"; hash = "sha256-dC4QT6g7re5bYlhwLFu5liu9VOTmAPC39NUK/8qE3DM=";})
+{ extractor = "directory"; }
+
+nix-repl> builtins.readDir (pkgs.fetchzip {stripRoot = true; url = "https://github.com/Brainicism/bgutil-ytdlp-pot-provider/releases/download/1.1.0/bgutil-ytdlp-pot-provider.zip"; hash = "sha256-dC4QT6g7re5bYlhwLFu5liu9VOTmAPC39NUK/8qE3DM=";})  
+{ extractor = "directory"; }
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/428567
