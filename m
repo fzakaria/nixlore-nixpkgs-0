@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "AucaCoyan" <AucaCoyan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.beanquery: 0.1.0-unstable-2025-01-10 -> 0.2.0, fava: 1.30.1 -> 1.30.5
-Date: Sat, 26 Jul 2025 11:51:07 +0000
-Message-ID: <427977.merged.1753530667@nixpkgs.nixlore.dev>
-In-Reply-To: <427977@nixpkgs.nixlore.dev>
-References: <427977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.105.1 -> 0.106.1
+Date: Sat, 26 Jul 2025 12:44:29 +0000
+Message-ID: <427953.c3121764082@nixpkgs.nixlore.dev>
+In-Reply-To: <427953@nixpkgs.nixlore.dev>
+References: <427953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427977
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427953#issuecomment-3121764082
+X-GitHub-Login: AucaCoyan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81e7916b4c5d38f821f1720b10f8c9537896c035.
+Hi! I'm very new to nixos. I don't see any failure in the CI. It says there is a conflict, but it is not maked, or I cannot see it.
+Is there anything I could do to help?
