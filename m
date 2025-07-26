@@ -1,19 +1,72 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] mesa.llvmpipeHook: fix GLX, add GBM, add comments
-Date: Sat, 26 Jul 2025 11:57:51 +0000
-Message-ID: <428569.c3121692468@nixpkgs.nixlore.dev>
-In-Reply-To: <428569@nixpkgs.nixlore.dev>
-References: <428569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages_6_12_hardened.dddvb: 0.9.38-pre.6 -> 0.9.40
+Date: Sat, 26 Jul 2025 11:58:04 +0000
+Message-ID: <428582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428569#issuecomment-3121692468
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428582
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact, python3Packages.pyopencl are doing check with pocl backend.
-https://github.com/NixOS/nixpkgs/blob/7fd36ee82c0275fb545775cc5e4d30542899511d/pkgs/by-name/po/pocl/setup-hook.sh#L1-L6
-python3Packages.loopy may also want a portable opencl backend doing check. See https://github.com/NixOS/nixpkgs/blob/7fd36ee82c0275fb545775cc5e4d30542899511d/pkgs/development/python-modules/loopy/default.nix#L76-L77 
-These packages' test should also work with mesa's llvmpipe backend. 
-I am seeking a new setuphook setting opencl backend for doing opencl related check, any suggestion.
+Update [dddvb](https://github.com/DigitalDevices/dddvb/) to 0.9.40, which fixes build issues.
+
+Builds on
+- 5.10
+- 5.15
+- 6.1
+- 6.6
+- 6.12
+
+both normal and hardened kernels.
+
+Does not build on 6.15 due to multiple issues.
+
+I did not test the functionality.
+
+Tracking:
+
+- https://github.com/NixOS/nixpkgs/issues/388196
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428582
+base-commit: cc92eb675742dc783b33cfaa6031f8025c2c0140
