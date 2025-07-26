@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ceph: arrow 19 compilation fix with protobuf 30; snappy: restore of RTTI patch
-Date: Sat, 26 Jul 2025 15:36:50 +0000
-Message-ID: <427905.closed.1753544210@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jul 2025 15:36:51 +0000
+Message-ID: <427905.reopened.1753544211@nixpkgs.nixlore.dev>
 In-Reply-To: <427905@nixpkgs.nixlore.dev>
 References: <427905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
