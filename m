@@ -1,15 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2025.1.1.12 -> 2025.1.2.10
-Date: Sat, 26 Jul 2025 08:10:47 +0000
-Message-ID: <428525.merged.1753517447@nixpkgs.nixlore.dev>
-In-Reply-To: <428525@nixpkgs.nixlore.dev>
-References: <428525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprsunset: 0.3.0 -> 0.3.1
+Date: Sat, 26 Jul 2025 08:11:03 +0000
+Message-ID: <428502.merged.1753517463@nixpkgs.nixlore.dev>
+In-Reply-To: <428502@nixpkgs.nixlore.dev>
+References: <428502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428502
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0422cbb3798c0278c7b4297f207821d2b246fa61.
+Merged into master as 38e13211101d789a8df8c037f9ff23d025021232.
