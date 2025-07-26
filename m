@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] elastic: 0.1.6 -> 0.1.9
-Date: Sat, 26 Jul 2025 07:59:51 +0000
-Message-ID: <428543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elastic: 0.1.6 -> 0.1.9
+Date: Sat, 26 Jul 2025 07:59:52 +0000
+Message-ID: <428246.c3121471049@nixpkgs.nixlore.dev>
+In-Reply-To: <428246@nixpkgs.nixlore.dev>
+References: <428246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428246#issuecomment-3121471049
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #428246.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428543
-base-commit: 13e8d35b7d6028b7198f8186bc0347c6abaa2701
+Successfully created backport PR for `release-25.05`:
+- #428543
