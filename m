@@ -1,40 +1,15 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elastic: 0.1.6 -> 0.1.9
-Date: Sat, 26 Jul 2025 07:59:52 +0000
-Message-ID: <428543.patch.a6dd04d237ac@nixpkgs.nixlore.dev>
-In-Reply-To: <428543@nixpkgs.nixlore.dev>
-References: <428543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/minecraft-server: revert typo
+Date: Sat, 26 Jul 2025 08:03:27 +0000
+Message-ID: <428487.merged.1753517007@nixpkgs.nixlore.dev>
+In-Reply-To: <428487@nixpkgs.nixlore.dev>
+References: <428487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428543/commits/a6dd04d237ac8bf079c86dc4eb02589b8fe02db1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428487
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9fbfdbaa40541b6630c25b00c60a4b408f27f4e0)
----
- pkgs/by-name/el/elastic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/el/elastic/package.nix b/pkgs/by-name/el/elastic/package.nix
-index 3795840d9884..7ef33ffac2cc 100644
---- a/pkgs/by-name/el/elastic/package.nix
-+++ b/pkgs/by-name/el/elastic/package.nix
-@@ -19,14 +19,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elastic";
--  version = "0.1.6";
-+  version = "0.1.9";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "elastic";
-     rev = version;
--    hash = "sha256-D7DqSBP0E0CzjTROh97JXhB8N8q0I2pDo4HbAK8vQ/Y=";
-+    hash = "sha256-jK9RcZ5U1Dwkpu1mlfq/l4347eRCd3Y/KDYYIIkGytk=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 4a915a2d6f17033a16893933de10d7793be42b74.
