@@ -1,15 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rapidraw: init at 1.2.12
-Date: Sat, 26 Jul 2025 07:24:05 +0000
-Message-ID: <425819.merged.1753514645@nixpkgs.nixlore.dev>
-In-Reply-To: <425819@nixpkgs.nixlore.dev>
-References: <425819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mods: 1.7.0 -> 1.8.1
+Date: Sat, 26 Jul 2025 07:41:53 +0000
+Message-ID: <425603.r3057951620@nixpkgs.nixlore.dev>
+In-Reply-To: <425603@nixpkgs.nixlore.dev>
+References: <425603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425819
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425603#pullrequestreview-3057951620
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 204f9b9e654341132b93d8cb988dbb1f515f3dea.
+Got a hash mismatch for the vendor hash.
+
+```
+error: hash mismatch in fixed-output derivation '/nix/store/7iwx3lr0dbws2dgrszyjdm7xd7r80p6r-mods-1.8.1-go-modules.drv':
+        likely URL: (unknown)
+         specified: sha256-jtSuSKy6GpWrJAXVN2Acmtj8klIQrgJjNwgyRZIyqyY=
+            got:    sha256-Io6aNX7z6UvEAIt4qrxF0DA7/yqc8XIMG/bRVlE3nQU=
+```
