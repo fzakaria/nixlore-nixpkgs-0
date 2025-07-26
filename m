@@ -1,48 +1,28 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s2n-tls: 1.5.22 -> 1.5.23
-Date: Sat, 26 Jul 2025 05:57:54 +0000
-Message-ID: <428526.patch.b532081b67d4@nixpkgs.nixlore.dev>
-In-Reply-To: <428526@nixpkgs.nixlore.dev>
-References: <428526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerfmt: init at 0.3.7
+Date: Sat, 26 Jul 2025 06:01:25 +0000
+Message-ID: <428515.rc2232591953@nixpkgs.nixlore.dev>
+In-Reply-To: <428515.rc2232583751@nixpkgs.nixlore.dev>
+References: <428515@nixpkgs.nixlore.dev> <428515.rc2232583751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428526/commits/b532081b67d441db401838e1e98a004a41f1e8e9
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428515#discussion_r2232591953
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/aws/s2n-tls/releases/tag/v1.5.23
----
- pkgs/by-name/s2/s2n-tls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/do/dockerfmt/package.nix b/pkgs/by-name/do/dockerfmt/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    owner = "reteps";
+> +    repo = "dockerfmt";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-cNxPe0LOZyUxyw43fmTQeoxvXcT9K+not/3SvChBSx4=";
+> +  };
+> +
+> +  vendorHash = "sha256-fLGgvAxSAiVSrsnF7r7EpPKCOOD9jzUsXxVQNWjYq80=";
+> +
 
-diff --git a/pkgs/by-name/s2/s2n-tls/package.nix b/pkgs/by-name/s2/s2n-tls/package.nix
-index 79155dfb0d82..175edbdd09cb 100644
---- a/pkgs/by-name/s2/s2n-tls/package.nix
-+++ b/pkgs/by-name/s2/s2n-tls/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "s2n-tls";
--  version = "1.5.22";
-+  version = "1.5.23";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "s2n-tls";
-     rev = "v${version}";
--    hash = "sha256-NIHtyoGjhAIiq9AsoKs3RtmMHePA4HIecPJTfkIin2Q=";
-+    hash = "sha256-gg8JrkZ9W93sEQ4uEqCh+oaAqtUH+xAz4FdS0GD4F90=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     # Glob for 'shared' or 'static' subdir
-     for f in $out/lib/s2n/cmake/*/s2n-targets.cmake; do
-       substituteInPlace "$f" \
--        --replace 'INTERFACE_INCLUDE_DIRECTORIES "''${_IMPORT_PREFIX}/include"' 'INTERFACE_INCLUDE_DIRECTORIES ""'
-+        --replace-fail 'INTERFACE_INCLUDE_DIRECTORIES "''${_IMPORT_PREFIX}/include"' 'INTERFACE_INCLUDE_DIRECTORIES ""'
-     done
-   '';
- 
+Interesting, is that for only for `buildGoModule` or for Rust platform too? I might have to update some of the other packages in that case, then.
+Also, how do I test that on my own system? I tried rebuilding with that line, but tabs aren't completing for me. There is the `dockerfmt completion` command, though... Is that related?
