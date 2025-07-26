@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renpy: pin to python 3.12; 8.3.7.25031702 -> 8.4.1.25072401; auto update version codename
-Date: Sat, 26 Jul 2025 18:21:02 +0000
-Message-ID: <428643.c3122198459@nixpkgs.nixlore.dev>
-In-Reply-To: <428643@nixpkgs.nixlore.dev>
-References: <428643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] phel: 0.18.0 -> 0.18.1
+Date: Sat, 26 Jul 2025 18:25:11 +0000
+Message-ID: <428651.merged.1753554311@nixpkgs.nixlore.dev>
+In-Reply-To: <428651@nixpkgs.nixlore.dev>
+References: <428651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428643#issuecomment-3122198459
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428651
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`katawa-shoujo-re-engineered` is also broken on master
+Merged into release-25.05 as f517190f0157ecf3756fe97d63c0268805395a89.
