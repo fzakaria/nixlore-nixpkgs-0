@@ -1,15 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.8.1 -> 0.8.2
-Date: Sat, 26 Jul 2025 18:08:25 +0000
-Message-ID: <426847.merged.1753553305@nixpkgs.nixlore.dev>
-In-Reply-To: <426847@nixpkgs.nixlore.dev>
-References: <426847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppman: init at 0.5.9
+Date: Sat, 26 Jul 2025 20:00:43 +0000
+Message-ID: <426830.rc2233240139@nixpkgs.nixlore.dev>
+In-Reply-To: <426830.rc2232924249@nixpkgs.nixlore.dev>
+References: <426830@nixpkgs.nixlore.dev> <426830.rc2232924249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426847
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426830#discussion_r2233240139
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6a1097d4c471237bc838f20de1385a3413fdf595.
+> diff --git a/pkgs/by-name/cp/cppman/package.nix b/pkgs/by-name/cp/cppman/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    python3Packages.soupsieve
+> +    python3Packages.typing-extensions
+> +    python3Packages.webencodings
+> +    groff
+> +  ];
+> +
+> +  # cppman pins all dependency versions via requirements.txt as install_requires, causing this check to fail.
+> +  dontCheckRuntimeDeps = true;
+
+You can just patch it in postPatch to beatifullsoup4
