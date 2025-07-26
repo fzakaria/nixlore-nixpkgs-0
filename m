@@ -1,113 +1,60 @@
-From: "Sofie" <sofie+git@mailbox.org>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flux-local: init at 7.7.0
-Date: Sat, 26 Jul 2025 18:56:18 +0000
-Message-ID: <428662.patch.93424c829e1f@nixpkgs.nixlore.dev>
-In-Reply-To: <428662@nixpkgs.nixlore.dev>
-References: <428662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustfinity: 0.2.13 -> 0.2.14
+Date: Sat, 26 Jul 2025 18:56:32 +0000
+Message-ID: <428663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428662/commits/93424c829e1f63f0c39a89d49a52ea2917c095e4
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428663
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flux-local/package.nix | 88 ++++++++++++++++++++++++++
- 1 file changed, 88 insertions(+)
- create mode 100644 pkgs/by-name/fl/flux-local/package.nix
+**Reopen as accident close it.#428450**
 
-diff --git a/pkgs/by-name/fl/flux-local/package.nix b/pkgs/by-name/fl/flux-local/package.nix
-new file mode 100644
-index 000000000000..f152ee1b4c6f
---- /dev/null
-+++ b/pkgs/by-name/fl/flux-local/package.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  kustomize,
-+  fluxcd,
-+  kubernetes-helm,
-+}:
-+python3Packages.buildPythonPackage rec {
-+  pname = "flux-local";
-+  version = "7.7.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "allenporter";
-+    repo = "flux-local";
-+    tag = version;
-+    hash = "sha256-/Lt0bl16GxmnWCQMf10ev/xjcDHi2b04uHy//Yz0zaY=";
-+    leaveDotGit = true; # Diff tests require exact git history to function.
-+  };
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    aiofiles
-+    nest-asyncio
-+    gitpython
-+    pyyaml
-+    mashumaro
-+    pytest # Used by `flux-local test` command, not just a test dependency.
-+    pytest-asyncio
-+    oras
-+    python-slugify
-+  ];
-+
-+  buildInputs = [
-+    kustomize
-+    fluxcd
-+    kubernetes-helm
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+    syrupy
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace flux_local/kustomize.py \
-+      --replace-fail 'KUSTOMIZE_BIN = "kustomize"' 'KUSTOMIZE_BIN = "${kustomize}/bin/kustomize"' \
-+      --replace-fail 'FLUX_BIN = "flux"' 'FLUX_BIN = "${fluxcd}/bin/flux"'
-+    substituteInPlace flux_local/helm.py \
-+      --replace-fail 'HELM_BIN = "helm"' 'HELM_BIN = "${kubernetes-helm}/bin/helm"'
-+    substituteInPlace tests/tool/__init__.py \
-+      --replace-fail 'FLUX_LOCAL_BIN = "flux-local"' "FLUX_LOCAL_BIN = \"$out/bin/flux-local\""
-+  '';
-+
-+  doCheck = true;
-+
-+  # Do not treat syrupy out-of-date snapshots as an error.
-+  pytestFlags = [ "--snapshot-warn-unused" ];
-+
-+  disabledTests = [
-+    # Requires network to pull OCI containers.
-+    "test_oci_repository[oci_repo_dir0-release_dir0]"
-+    "test_test_hr[cluster]"
-+    "test_test_hr[cluster2]"
-+    "test_test_hr[cluster3]"
-+    "test_test_hr[cluster9]"
-+    "test_template[helm_repo_dir0-release_dir0]"
-+    # Auto-generated test-data relying on relative paths we patched to /nix/store paths.
-+    # Serialization format is hard to patch, so these tests are skipped instead.
-+    "test_internal_commands"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/pytest-dev/pytest/releases/tag/${version}";
-+    description = "Set of tools and libraries for managing a local flux gitops repository";
-+    homepage = "https://github.com/allenporter/flux-local";
-+    mainProgram = "flux-local";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      soupglasses
-+    ];
-+  };
-+}
+Update rustfinity to new release version -- 0.2.14 . With the 0.2.13 version, it will only show the output below :
+```
+A new version of rustfinity (0.2.14) is available, please run the following command and try again:
+$ cargo install rustfinity
+```
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428663
+base-commit: 71e749fedf1b43380bc7cb321f31e956998b4c81
