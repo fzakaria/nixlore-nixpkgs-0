@@ -1,28 +1,19 @@
-From: "Ev357" <Ev357@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5: fix svg loading
-Date: Sat, 26 Jul 2025 21:01:32 +0000
-Message-ID: <428697.c3123378538@nixpkgs.nixlore.dev>
-In-Reply-To: <428697@nixpkgs.nixlore.dev>
-References: <428697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.banks: 2.1.3 -> 2.2.0
+Date: Sat, 26 Jul 2025 21:01:34 +0000
+Message-ID: <428603.r3058516059@nixpkgs.nixlore.dev>
+In-Reply-To: <428603@nixpkgs.nixlore.dev>
+References: <428603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428697#issuecomment-3123378538
-X-GitHub-Login: Ev357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428603#pullrequestreview-3058516059
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 428697`
-Commit: `ddc6508e611f16d12c4d89d4a8ceb777fa6cdf77`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- kdePackages.fcitx5-with-addons
-- libsForQt5.fcitx5-with-addons
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
