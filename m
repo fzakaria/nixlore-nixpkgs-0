@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caido: 0.49.0 -> 0.50.0
-Date: Sat, 26 Jul 2025 09:22:29 +0000
-Message-ID: <428422.merged.1753521749@nixpkgs.nixlore.dev>
-In-Reply-To: <428422@nixpkgs.nixlore.dev>
-References: <428422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.126 -> 0.0.128
+Date: Sat, 26 Jul 2025 09:25:08 +0000
+Message-ID: <428460.r3057988188@nixpkgs.nixlore.dev>
+In-Reply-To: <428460@nixpkgs.nixlore.dev>
+References: <428460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428422
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428460#pullrequestreview-3057988188
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11784b1b37a10134809eba4d06438ce878170faf.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
