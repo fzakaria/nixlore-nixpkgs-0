@@ -1,58 +1,54 @@
 From: "der-letzte" <der-letzte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubootRadxaZero3W: init
-Date: Sat, 26 Jul 2025 12:23:15 +0000
-Message-ID: <428588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubootRadxaZero3W: init
+Date: Sat, 26 Jul 2025 12:23:16 +0000
+Message-ID: <428588.patch.b264aa2a8edd@nixpkgs.nixlore.dev>
+In-Reply-To: <428588@nixpkgs.nixlore.dev>
+References: <428588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428588/commits/b264aa2a8eddabec4b7bd84b26f1b96062af10f3
 X-GitHub-Login: der-letzte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added u-boot build for Radxa ZERO 3W.
-
-Tested booting with u-boot on the on-board eMMC and different images on either a sd-card or an USB stick.
-Tested booting with a custom sd card with u-boot directly written to it.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/misc/uboot/default.nix     | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428588
-base-commit: 3a7b11adc59e602bde4c29dce42baa2183584f2e
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index a4dbe56da39d..b07a6feecc77 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -664,6 +664,18 @@ in
+     ];
+   };
+ 
++  ubootRadxaZero3W = buildUBoot {
++    defconfig = "radxa-zero-3-rk3566_defconfig";
++    extraMeta.platforms = [ "aarch64-linux" ];
++    BL31 = "${armTrustedFirmwareRK3568}/bl31.elf";
++    ROCKCHIP_TPL = rkbin.TPL_RK3566;
++    filesToInstall = [
++      "idbloader.img"
++      "u-boot.itb"
++      "u-boot-rockchip.bin"
++    ];
++  };
++
+   ubootRaspberryPi = buildUBoot {
+     defconfig = "rpi_defconfig";
+     extraMeta.platforms = [ "armv6l-linux" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bdbc642c239a..779e34e080d2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11344,6 +11344,7 @@ with pkgs;
+     ubootQemuX86
+     ubootQemuX86_64
+     ubootQuartz64B
++    ubootRadxaZero3W
+     ubootRaspberryPi
+     ubootRaspberryPi2
+     ubootRaspberryPi3_32bit
