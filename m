@@ -1,12 +1,12 @@
 From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cppman: init at 0.5.9
-Date: Sat, 26 Jul 2025 15:28:58 +0000
-Message-ID: <426830.rc2233033954@nixpkgs.nixlore.dev>
-In-Reply-To: <426830.rc2232924467@nixpkgs.nixlore.dev>
-References: <426830@nixpkgs.nixlore.dev> <426830.rc2232924467@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jul 2025 15:37:37 +0000
+Message-ID: <426830.rc2233047653@nixpkgs.nixlore.dev>
+In-Reply-To: <426830.rc2232924249@nixpkgs.nixlore.dev>
+References: <426830@nixpkgs.nixlore.dev> <426830.rc2232924249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426830#discussion_r2233033954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426830#discussion_r2233047653
 X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,30 +15,26 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cp/cppman/package.nix b/pkgs/by-name/cp/cppman/package.nix
 > @@ -0,0 +1,54 @@
 > [...]
-> +    repo = "cppman";
-> +    tag = version;
-> +    hash = "sha256-iPJR4XAjNrBhFHZVOATPi3WwTC1/Y6HK3qmKLqbaK98=";
-> +  };
+> +    python3Packages.soupsieve
+> +    python3Packages.typing-extensions
+> +    python3Packages.webencodings
+> +    groff
+> +  ];
 > +
-> +  build-system = with python3Packages; [
-> +    setuptools
-> +    wheel
+> +  # cppman pins all dependency versions via requirements.txt as install_requires, causing this check to fail.
+> +  dontCheckRuntimeDeps = true;
 
-Remove `distutils` will cause this error:
+Using `pythonRelaxDeps = true` will lead to this error:
+
 ```
-       > Running phase: buildPhase
-       > Executing pypaBuildPhase
-       > Creating a wheel...
-       > pypa build flags: --no-isolation --outdir dist/ --wheel
-       > * Getting build dependencies for wheel...
-       > * Building wheel...
-       > Traceback (most recent call last):
-       >   File "/build/tmpmz8dw1zy.py", line 1, in <module>
-       >     from distutils.util import byte_compile
-       > ModuleNotFoundError: No module named 'distutils'
-       > error: command '/nix/store/chgczp3c2zsr14bxkx9vfwsywajbgbgg-python3-3.13.5/bin/python3.13' failed with exit code 1
-       >
-       > ERROR Backend subprocess exited when trying to invoke build_wheel
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for cppman-0.5.9-py3-none-any.whl
+       >   - bs4 not installed
        For full logs, run:
-         nix log /nix/store/vr5vg3j484w90hv5pgq8d4jdx22dg3qi-cppman-0.5.9.drv
+         nix log /nix/store/m6654xib90mgblnr3gziqvapfjfs6yiw-cppman-0.5.9.drv
 ```
+
+[bs4](https://pypi.org/project/bs4/) is required in [cppman's requirements.txt](https://github.com/aitjcize/cppman/blob/0.5.9/requirements.txt#L2). However, this is merely a dummy package and is not included in Nixpkgs.
+
+I could submit a PR to `cppman` to remove it, but for now `dontCheckRuntimeDeps = true;` seems to be the sole workaround.
