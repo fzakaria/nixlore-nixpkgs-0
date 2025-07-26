@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-local: 0.24.0 -> 0.24.1
-Date: Sat, 26 Jul 2025 08:28:46 +0000
-Message-ID: <428547.patch.2c39b81d7a0b@nixpkgs.nixlore.dev>
-In-Reply-To: <428547@nixpkgs.nixlore.dev>
-References: <428547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] libadwaita: 1.7.4 -> 1.7.5
+Date: Sat, 26 Jul 2025 08:28:47 +0000
+Message-ID: <428548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428547/commits/2c39b81d7a0b4331f78a533a4eea2978005b0891
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terraform-local/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.05`, triggered by a label in #425687.
 
-diff --git a/pkgs/by-name/te/terraform-local/package.nix b/pkgs/by-name/te/terraform-local/package.nix
-index d5df70251297..1348c89ce956 100644
---- a/pkgs/by-name/te/terraform-local/package.nix
-+++ b/pkgs/by-name/te/terraform-local/package.nix
-@@ -5,12 +5,12 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "terraform_local";
--  version = "0.24.0";
-+  version = "0.24.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-w+Jd8OPA5XjLw5zp8AEwHlPT5Or4z+elaW9pFKMR9OA=";
-+    hash = "sha256-LPrrKDoXUwg/P1m+Gi4I0iUoaRNjNpTWlbBLupkTrpE=";
-   };
- 
-   build-system = with python3Packages; [ setuptools ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428548
+base-commit: 33f04a8f95e7bf915ef00eee0c155b7579037b9f
