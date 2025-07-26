@@ -1,22 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lact: allow configuring declaratively
-Date: Sat, 26 Jul 2025 08:24:39 +0000
-Message-ID: <427876.rc2232791919@nixpkgs.nixlore.dev>
-In-Reply-To: <427876.patch.e2a516cf97ad@nixpkgs.nixlore.dev>
-References: <427876@nixpkgs.nixlore.dev> <427876.patch.e2a516cf97ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xinit: fix sysserverrc and sysclientrc substitutions
+Date: Sat, 26 Jul 2025 08:27:48 +0000
+Message-ID: <427789.merged.1753518468@nixpkgs.nixlore.dev>
+In-Reply-To: <427789@nixpkgs.nixlore.dev>
+References: <427789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427876#discussion_r2232791919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427789
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/lact.nix b/nixos/modules/services/hardware/lact.nix
-> @@ -7,6 +7,7 @@
->  
->  let
->    cfg = config.services.lact;
-> +  configFile = pkgs.writers.writeJSON "lact-config.json" cfg.settings;
-
-Why it's yaml but we are not using `(formats.yaml {}).generate`?
+Merged into master as 224a52dda7e38da6838599bbbbc8492f5943085c.
