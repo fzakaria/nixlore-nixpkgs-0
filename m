@@ -1,97 +1,80 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "jakobkukla" <jakobkukla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich: 1.135.3 -> 1.136.0
-Date: Sat, 26 Jul 2025 08:46:55 +0000
-Message-ID: <428553.patch.42a17f8a4f77@nixpkgs.nixlore.dev>
-In-Reply-To: <428553@nixpkgs.nixlore.dev>
-References: <428553@nixpkgs.nixlore.dev>
+Subject: nixos/nscd: DNS leaks through namespaces
+Date: Sat, 26 Jul 2025 08:47:44 +0000
+Message-ID: <428554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428553/commits/42a17f8a4f77ea64e88b350fed39d42875a8b574
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428554
+X-GitHub-Login: jakobkukla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`canvas` was added as a dependency to server/package.json in
-https://github.com/immich-app/immich/commit/db0415bbcc7512e99013a6c310b64f51fd34a711
+### Nixpkgs version
 
-I am not sure if this was intentional as `canvas` is not ever imported
-in the server package. Perhaps we can raise a bug for this.
+- Unstable (25.11)
 
-https://github.com/immich-app/immich/releases/tag/v1.136.0
+### Describe the bug
 
-Note that the breaking change shouldn't affect NixOS users, as
-`IMMICH_MEDIA_LOCATION` is set to an absolute path by default.
+nscd is well known for leaking DNS requests even if an application is isolated in its own network namespace. glibc will connect to the nscd socket and resolve the DNS query within the normal namespace. This breaks a common use case: Isolating applications using a VPN in a network namespace.
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 785d183e69c0899387751928fbdcc316b9aac97e)
+### Steps to reproduce
+
+1. Create a new network namespace.
+2. Setup some kind of internet connection.
+3. Block all DNS requests (with iptables or nftables) in the new namespace.
+4. Run `ping google.com` from inside the namespace.
+5. Observe that the domain gets resolved.
+
+### Expected behaviour
+
+DNS requests should not leak. Traffic should never leave its network namespace.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Currently, the only way to work around this is to block the nscd socket inside the namespace. This is obviously not great as NixOS relies on nscd for NSS module lookup. Ideally, the nscd module (or nsncd) should be namespace aware.
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.12.31, NixOS, 25.11 (Xantusia), 25.11.20250708.9807714`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/bgl6ldj5ihbwcq8p42z3a0qzgqafgk2b-source`
+
+### Notify maintainers
+
+@flokli @picnoir 
+
 ---
- pkgs/by-name/im/immich/package.nix  | 11 ++++++++++-
- pkgs/by-name/im/immich/sources.json | 24 ++++++++++++------------
- 2 files changed, 22 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index cfbc9db35deb..9eefd4d2450f 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -218,7 +218,16 @@ buildNpmPackage' {
-     imagemagick
-     libraw
-     libheif
--    vips' # Required for sharp
-+    # https://github.com/Automattic/node-canvas/blob/master/Readme.md#compiling
-+    cairo
-+    giflib
-+    libjpeg
-+    libpng
-+    librsvg
-+    pango
-+    pixman
-+    # Required for sharp
-+    vips'
-   ];
- 
-   # Required because vips tries to write to the cache dir
-diff --git a/pkgs/by-name/im/immich/sources.json b/pkgs/by-name/im/immich/sources.json
-index 8c039477368e..36bcb1de67df 100644
---- a/pkgs/by-name/im/immich/sources.json
-+++ b/pkgs/by-name/im/immich/sources.json
-@@ -1,26 +1,26 @@
- {
--  "version": "1.135.3",
--  "hash": "sha256-CIYuDAWd0OH7jwV4XKIJDVlk1D/tYlDVW5V4uEDCwEE=",
-+  "version": "1.136.0",
-+  "hash": "sha256-IMog1lvitT1fNKlT4pv/5Qlg/2JNkBNZrBu65NRAgJ0=",
-   "components": {
-     "cli": {
--      "npmDepsHash": "sha256-43W9yKr1XuTLUi3RuZNR8CjcHIyhHaSl+azZKqDWBx0=",
--      "version": "2.2.72"
-+      "npmDepsHash": "sha256-+cMBzlvnSAwlutVm1F0Sa2LEAP6ppOvI9XjDb40xWW4=",
-+      "version": "2.2.73"
-     },
-     "server": {
--      "npmDepsHash": "sha256-Z5vRpSau9nxrlXe7QuxYhqpVkloVIz12o0hXKAl8Y6o=",
--      "version": "1.135.3"
-+      "npmDepsHash": "sha256-kVmoxOd7ErLmLKBkanb8IOUJ3ccpzUHBkaLgnvli0Uw=",
-+      "version": "1.136.0"
-     },
-     "web": {
--      "npmDepsHash": "sha256-M5TNLBJPl/9rue651XyyV5ZnPakq0wPgTmS7XhSbf0A=",
--      "version": "1.135.3"
-+      "npmDepsHash": "sha256-CxQQbqIhqhWqtlV4BWQDPkg0tm3wPXC6BcCFb/6mM+o=",
-+      "version": "1.136.0"
-     },
-     "open-api/typescript-sdk": {
--      "npmDepsHash": "sha256-HOQMbbLzxkw5U2MHJFGKiquvfFYdwCEjHhXWwrhCmng=",
--      "version": "1.135.3"
-+      "npmDepsHash": "sha256-z9W3YGqoUV90TXoyEnR069pLvirzDAisgQZdaJEOlSg=",
-+      "version": "1.136.0"
-     },
-     "geonames": {
--      "timestamp": "20250620153832",
--      "hash": "sha256-OJSQFjaYm1TVyA0JL7DiHy/dbhRd5HYoTPqIoPnBLss="
-+      "timestamp": "20250725064853",
-+      "hash": "sha256-UzP8JapHTCpk5/6X5usLLXQUfqEOUgkq76CTIBZoz08="
-     }
-   }
- }
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/428554
