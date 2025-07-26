@@ -1,37 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: 10.0.2 -> 10.0.3
-Date: Sat, 26 Jul 2025 06:01:51 +0000
-Message-ID: <428527.patch.00f391a43760@nixpkgs.nixlore.dev>
-In-Reply-To: <428527@nixpkgs.nixlore.dev>
-References: <428527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerfmt: init at 0.3.7
+Date: Sat, 26 Jul 2025 06:03:26 +0000
+Message-ID: <428515.rc2232594446@nixpkgs.nixlore.dev>
+In-Reply-To: <428515.rc2232583751@nixpkgs.nixlore.dev>
+References: <428515@nixpkgs.nixlore.dev> <428515.rc2232583751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428527/commits/00f391a43760f4fa3ba0c5bb2c6e74dc4d84a1f5
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428515#discussion_r2232594446
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.nongnu.org/archive/html/qemu-devel/2025-07/msg05540.html
----
- pkgs/applications/virtualization/qemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/do/dockerfmt/package.nix b/pkgs/by-name/do/dockerfmt/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    owner = "reteps";
+> +    repo = "dockerfmt";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-cNxPe0LOZyUxyw43fmTQeoxvXcT9K+not/3SvChBSx4=";
+> +  };
+> +
+> +  vendorHash = "sha256-fLGgvAxSAiVSrsnF7r7EpPKCOOD9jzUsXxVQNWjYq80=";
+> +
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index e37809a8e6f5..d8fc613e2f85 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -144,11 +144,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString nixosTestRunner "-for-vm-tests"
-     + lib.optionalString toolsOnly "-utils"
-     + lib.optionalString userOnly "-user";
--  version = "10.0.2";
-+  version = "10.0.3";
- 
-   src = fetchurl {
-     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
--    hash = "sha256-73hvI5jLUYRgD2mu9NXWke/URXajz/QSbTjUxv7Id1k=";
-+    hash = "sha256-XIkSZ7FTSndEZduLGg38sMXm1+y29xNFYlrfTgiJlFs=";
-   };
- 
-   depsBuildBuild = [
+The program itself must support completion generation first, or there are completion scripts in the repo.
