@@ -1,64 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lightning-utilities: 0.14.3 -> 0.15.0
-Date: Sat, 26 Jul 2025 11:25:17 +0000
-Message-ID: <428555.c3121648139@nixpkgs.nixlore.dev>
-In-Reply-To: <428555@nixpkgs.nixlore.dev>
-References: <428555@nixpkgs.nixlore.dev>
+Subject: Re: whisperx: ctranslate2 is not compiled with cuda support
+Date: Sat, 26 Jul 2025 11:43:04 +0000
+Message-ID: <428499.c3121675790@nixpkgs.nixlore.dev>
+In-Reply-To: <428499@nixpkgs.nixlore.dev>
+References: <428499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428555#issuecomment-3121648139
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428499#issuecomment-3121675790
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The `ctranslate2` package respects the `cudaSupport` flag to build with support for CUDA.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 428555`
-Commit: `a76501f2074499e55f5b3e2db6bf1e48d9f2d5ad`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 38 packages built:
-
-- python312Packages.fastmri
-- python312Packages.fastmri.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python312Packages.gluonts
-- python312Packages.gluonts.dist
-- python312Packages.lightning
-- python312Packages.lightning-utilities
-- python312Packages.lightning-utilities.dist
-- python312Packages.lightning.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-- python312Packages.whisperx
-- python312Packages.whisperx.dist
-- python313Packages.fastmri
-- python313Packages.fastmri.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
-- python313Packages.gluonts
-- python313Packages.gluonts.dist
-- python313Packages.lightning
-- python313Packages.lightning-utilities
-- python313Packages.lightning-utilities.dist
-- python313Packages.lightning.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pytorch-lightning
-- python313Packages.pytorch-lightning.dist
-- python313Packages.torchmetrics
-- python313Packages.torchmetrics.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+See https://wiki.nixos.org/wiki/CUDA for how to get started with CUDA.
