@@ -1,24 +1,52 @@
-From: "smaeul" <smaeul@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvino: Enable CPU plugin on other architectures
-Date: Sat, 26 Jul 2025 05:47:47 +0000
-Message-ID: <428463.rc2232587814@nixpkgs.nixlore.dev>
-In-Reply-To: <428463.rc2232282622@nixpkgs.nixlore.dev>
-References: <428463@nixpkgs.nixlore.dev> <428463.rc2232282622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2025-07-17 -> 0-unstable-2025-07-25
+Date: Sat, 26 Jul 2025 05:47:50 +0000
+Message-ID: <428519.r3057700834@nixpkgs.nixlore.dev>
+In-Reply-To: <428519@nixpkgs.nixlore.dev>
+References: <428519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428463#discussion_r2232587814
-X-GitHub-Login: smaeul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428519#pullrequestreview-3057700834
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-> @@ -93,6 +93,10 @@ stdenv.mkDerivation rec {
->    ];
->  
->    postPatch = ''
-> +    substituteInPlace src/plugins/intel_cpu/thirdparty/ComputeLibrary/SConstruct \
-> +      --replace-fail 'toolchain_prefix + "ar"' '"${stdenv.cc.cc}/bin/gcc-ar"' \
-> +      --replace-fail 'toolchain_prefix + "ranlib"' '"${stdenv.cc.cc}/bin/gcc-ranlib"'
+Approved.
 
-No, the GNU toolchain does not install the LTO plugin, so using the prefixed tools is required to understand LTO objects and generate a working static library. See also for example #188544 #384599. A `git grep -w gcc-ar` shows several packages doing the same thing. I suppose the right thing to do is gate the patch behind `stdenv.cc.isGNU`? (LLVM+binutils would need to use `llvm-ar` if that is a supported combination.)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428519`
+Commit: `1d4c717917059210864947b8aa8d279d865046f7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
