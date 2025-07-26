@@ -1,18 +1,27 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: arrow 19 compilation fix with protobuf 30; snappy: restore of RTTI patch
-Date: Sat, 26 Jul 2025 16:34:19 +0000
-Message-ID: <427905.c3122131903@nixpkgs.nixlore.dev>
-In-Reply-To: <427905@nixpkgs.nixlore.dev>
-References: <427905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygments: 2.19.1 -> 2.19.2
+Date: Sat, 26 Jul 2025 17:37:57 +0000
+Message-ID: <428030.rc2233114755@nixpkgs.nixlore.dev>
+In-Reply-To: <428030.rc2231747787@nixpkgs.nixlore.dev>
+References: <428030@nixpkgs.nixlore.dev> <428030.rc2231747787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427905#issuecomment-3122131903
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428030#discussion_r2233114755
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- changed the target to *staging* due to the number of rebuilds
-- as discussed in the associated issue the snappy patch was reintroduced without a downgrade
-- bump said patch to the current sidestream patch version
-- ~~I'll mark this as ready for review (and update the OP with the currently commented out "Resolves" and "Supersedes") statements after [the Hydra tests](https://hydra.cloud.bsocat.net/eval/432515) have succeeded~~ I have underestimated the resources required to build the *staging* based branch, I'll mark this as ready for review early
+> diff --git a/pkgs/development/python-modules/pygments/default.nix b/pkgs/development/python-modules/pygments/default.nix
+> @@ -15,14 +15,14 @@
+> [...]
+>  
+>      disabled = pythonOlder "3.8"; # 2.18.0 requirement
+>  
+>      src = fetchPypi {
+>        inherit pname version;
+> -      hash = "sha256-YcFtKoV23AZJ2fOeCJtfArzSf7oQ2PtNzCgXP3pFFR8=";
+> +      hash = "sha256-Y2yyR3zsf4lSU2lwvFM7xDdDVC9wOSrgJjdGAK3VuIc=";
+>      };
+
+sorry for my misunderstanding
