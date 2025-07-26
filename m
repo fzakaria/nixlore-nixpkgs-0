@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sogo: 5.12.1 -> 5.12.3
-Date: Sat, 26 Jul 2025 13:43:32 +0000
-Message-ID: <426246.merged.1753537412@nixpkgs.nixlore.dev>
-In-Reply-To: <426246@nixpkgs.nixlore.dev>
-References: <426246@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Sat, 26 Jul 2025 14:26:50 +0000
+Message-ID: <426401.c3121984726@nixpkgs.nixlore.dev>
+In-Reply-To: <426401@nixpkgs.nixlore.dev>
+References: <426401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426246
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426401#issuecomment-3121984726
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae32b9004a1534c8707feb6e88a9b3db1dc90192.
+@benaryorg Thanks for investigating! It really looks like the RTTI patch in `snappy` was accidentally removed; we should just add it back.
+
+Do you want to add that to your PR #427905 (keeping `snappy` at version 1.2.2 but adding back the RTTI patch)?
