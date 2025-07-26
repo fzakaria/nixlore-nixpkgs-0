@@ -1,27 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerfmt: init at 0.3.7
-Date: Sat, 26 Jul 2025 05:53:17 +0000
-Message-ID: <428515.rc2232589109@nixpkgs.nixlore.dev>
-In-Reply-To: <428515.rc2232583751@nixpkgs.nixlore.dev>
-References: <428515@nixpkgs.nixlore.dev> <428515.rc2232583751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] venator: init at 1.0.4
+Date: Sat, 26 Jul 2025 05:53:32 +0000
+Message-ID: <428403.rc2232589149@nixpkgs.nixlore.dev>
+In-Reply-To: <428403.patch.d734dad0af7c@nixpkgs.nixlore.dev>
+References: <428403@nixpkgs.nixlore.dev> <428403.patch.d734dad0af7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428515#discussion_r2232589109
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428403#discussion_r2232589149
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dockerfmt/package.nix b/pkgs/by-name/do/dockerfmt/package.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/by-name/ve/venator/package.nix b/pkgs/by-name/ve/venator/package.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +    owner = "reteps";
-> +    repo = "dockerfmt";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-cNxPe0LOZyUxyw43fmTQeoxvXcT9K+not/3SvChBSx4=";
-> +  };
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "venator";
+> +  version = "1.0.4";
 > +
-> +  vendorHash = "sha256-fLGgvAxSAiVSrsnF7r7EpPKCOOD9jzUsXxVQNWjYq80=";
-> +
+> +  src = fetchFromGitHub {
+> +    owner = "kmdreko";
+> +    repo = "venator";
+> +    rev = "v${finalAttrs.version}";
 
-generates tab completion script in shell
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
