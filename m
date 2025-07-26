@@ -1,43 +1,55 @@
-From: "Davis Schirmer" <git@djds.dev>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 3.4.4 -> 3.5.0
-Date: Sat, 26 Jul 2025 19:17:30 +0000
-Message-ID: <428667.patch.7b787be4ec86@nixpkgs.nixlore.dev>
-In-Reply-To: <428667@nixpkgs.nixlore.dev>
-References: <428667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmpdclient: fix cross compilation
+Date: Sat, 26 Jul 2025 19:18:18 +0000
+Message-ID: <428668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428667/commits/7b787be4ec86ec6e0a75e0f10ec19e218bf5d8e4
-X-GitHub-Login: djds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428668
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/traefik/traefik/releases/tag/v3.5.0
----
- pkgs/by-name/tr/traefik/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes https://github.com/NixOS/nixpkgs/pull/427605#issuecomment-3122576167
 
-diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
-index ab792f8f5b3e..4cd7576c6730 100644
---- a/pkgs/by-name/tr/traefik/package.nix
-+++ b/pkgs/by-name/tr/traefik/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGo124Module (finalAttrs: {
-   pname = "traefik";
--  version = "3.4.4";
-+  version = "3.5.0";
- 
-   # Archive with static assets for webui
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${finalAttrs.version}/traefik-v${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-v9czTMaNcl4Aov6w4+CAM6YQoyIEy90eBfwrnmQVmgQ=";
-+    hash = "sha256-xsTf6DASRUlV1dJooZQjIBmdtdeLYZwVTvznZ7LxoZ4=";
-     stripRoot = false;
-   };
- 
--  vendorHash = "sha256-y0RibDQF+iG3HCX2FkEqxxn8bsC7zc4rQyRyq8oRgQM=";
-+  vendorHash = "sha256-rs68UCXzi4JfZqdJpr4kPqmpfZU4CIC8AK2YCXy0i14=";
- 
-   subPackages = [ "cmd/traefik" ];
- 
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux (`pkgsCross.riscv64.libmpdclient`)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428668
+base-commit: bec36361e29d8512853ee488fbccc6874a395200
