@@ -1,27 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "Curious-r" <Curious-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pygments: 2.19.1 -> 2.19.2
-Date: Sat, 26 Jul 2025 17:37:57 +0000
-Message-ID: <428030.rc2233114755@nixpkgs.nixlore.dev>
-In-Reply-To: <428030.rc2231747787@nixpkgs.nixlore.dev>
-References: <428030@nixpkgs.nixlore.dev> <428030.rc2231747787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad-lsp: 1.2.5 -> 2.0.1
+Date: Sat, 26 Jul 2025 19:42:57 +0000
+Message-ID: <428026.closed.1753558977@nixpkgs.nixlore.dev>
+In-Reply-To: <428026@nixpkgs.nixlore.dev>
+References: <428026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428030#discussion_r2233114755
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428026
+X-GitHub-Login: Curious-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygments/default.nix b/pkgs/development/python-modules/pygments/default.nix
-> @@ -15,14 +15,14 @@
-> [...]
->  
->      disabled = pythonOlder "3.8"; # 2.18.0 requirement
->  
->      src = fetchPypi {
->        inherit pname version;
-> -      hash = "sha256-YcFtKoV23AZJ2fOeCJtfArzSf7oQ2PtNzCgXP3pFFR8=";
-> +      hash = "sha256-Y2yyR3zsf4lSU2lwvFM7xDdDVC9wOSrgJjdGAK3VuIc=";
->      };
-
-sorry for my misunderstanding
+Closed without merging.
