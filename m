@@ -1,60 +1,55 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_veloren_0.16.0_=E2=86=92_0.17.0?=
-Date: Sat, 26 Jul 2025 15:36:02 +0000
-Message-ID: <428622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyscf: 2.9.0 -> 2.10.0
+Date: Sat, 26 Jul 2025 15:39:15 +0000
+Message-ID: <428564.c3122060112@nixpkgs.nixlore.dev>
+In-Reply-To: <428564@nixpkgs.nixlore.dev>
+References: <428564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428622
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428564#issuecomment-3122060112
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 428564`
 
-veloren
-
-### Upstream version
-
-0.17.0
-
-### Nixpkgs version
-
-0.16.0
-
-### Changelog
-
-https://gitlab.com/veloren/veloren/-/releases/v0.17.0
-
-### Additional context
-
-PR exists: https://github.com/NixOS/nixpkgs/pull/368944
-
-### Notify maintainers
-
-@rnhmjoj @tomodachi94
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/16540571873
 
 ---
+### `x86_64-linux` (sandbox = true)
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 8 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python312Packages.pyscf
+- python312Packages.pyscf.dist
+- python312Packages.simple-dftd3
+- python312Packages.simple-dftd3.dist
+- python313Packages.pyscf
+- python313Packages.pyscf.dist
+- python313Packages.simple-dftd3
+- python313Packages.simple-dftd3.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/428622
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyscf
+- python312Packages.pyscf.dist
+- python313Packages.pyscf
+- python313Packages.pyscf.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyscf
+- python312Packages.pyscf.dist
+- python313Packages.pyscf
+- python313Packages.pyscf.dist
