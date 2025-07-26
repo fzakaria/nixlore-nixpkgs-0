@@ -1,15 +1,48 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.packages.linux*.v4l2loopback: 0.15.0 -> 0.15.1
-Date: Sat, 26 Jul 2025 10:52:16 +0000
-Message-ID: <428326.merged.1753527136@nixpkgs.nixlore.dev>
-In-Reply-To: <428326@nixpkgs.nixlore.dev>
-References: <428326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.683 -> 0.684
+Date: Sat, 26 Jul 2025 10:52:27 +0000
+Message-ID: <428498.c3121612635@nixpkgs.nixlore.dev>
+In-Reply-To: <428498@nixpkgs.nixlore.dev>
+References: <428498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428326
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428498#issuecomment-3121612635
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42aa9dfa12f73c0ad33d46df437bf51c928428a8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428498`
+Commit: `46f71edf2b9824ff6b288a713fc22e657b211e45`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- luau
