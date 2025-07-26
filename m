@@ -1,27 +1,27 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dockerfmt: init at 0.3.7
-Date: Sat, 26 Jul 2025 06:53:07 +0000
-Message-ID: <428515.rc2232679405@nixpkgs.nixlore.dev>
-In-Reply-To: <428515.rc2232583751@nixpkgs.nixlore.dev>
-References: <428515@nixpkgs.nixlore.dev> <428515.rc2232583751@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jul 2025 06:55:33 +0000
+Message-ID: <428515.rc2232683801@nixpkgs.nixlore.dev>
+In-Reply-To: <428515.patch.ea03f15d3eb1@nixpkgs.nixlore.dev>
+References: <428515@nixpkgs.nixlore.dev> <428515.patch.ea03f15d3eb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428515#discussion_r2232679405
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428515#discussion_r2232683801
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/do/dockerfmt/package.nix b/pkgs/by-name/do/dockerfmt/package.nix
-> @@ -0,0 +1,31 @@
+> @@ -0,0 +1,42 @@
 > [...]
-> +    owner = "reteps";
-> +    repo = "dockerfmt";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-cNxPe0LOZyUxyw43fmTQeoxvXcT9K+not/3SvChBSx4=";
-> +  };
 > +
 > +  vendorHash = "sha256-fLGgvAxSAiVSrsnF7r7EpPKCOOD9jzUsXxVQNWjYq80=";
 > +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "version";
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
 
-Added it!
+Could you move these two on top of doInstallCheck to correspond to their actual execution order?
