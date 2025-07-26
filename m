@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urn-timer: 0-unstable-2025-04-17 -> 0-unstable-2025-07-21
-Date: Sat, 26 Jul 2025 14:44:23 +0000
-Message-ID: <428469.merged.1753541063@nixpkgs.nixlore.dev>
-In-Reply-To: <428469@nixpkgs.nixlore.dev>
-References: <428469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kuzu: 0.11.0 -> 0.11.1
+Date: Sat, 26 Jul 2025 14:49:07 +0000
+Message-ID: <428539.r3058238020@nixpkgs.nixlore.dev>
+In-Reply-To: <428539@nixpkgs.nixlore.dev>
+References: <428539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428469
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428539#pullrequestreview-3058238020
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edf393346a8ca84c5de2b66058b3cc6da9436f66.
+Approved.
+
+Reviewed-by: sdht0 <sdht0@users.noreply.github.com>
