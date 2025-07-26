@@ -1,17 +1,17 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] bustle: 0.11.0 -> 0.12.0
-Date: Sat, 26 Jul 2025 12:23:09 +0000
-Message-ID: <428541.r3058042496@nixpkgs.nixlore.dev>
-In-Reply-To: <428541@nixpkgs.nixlore.dev>
-References: <428541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic: fix in combination with __structuredAttrs
+Date: Sat, 26 Jul 2025 12:27:13 +0000
+Message-ID: <428430.r3058044408@nixpkgs.nixlore.dev>
+In-Reply-To: <428430@nixpkgs.nixlore.dev>
+References: <428430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428541#pullrequestreview-3058042496
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428430#pullrequestreview-3058044408
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>
+Beside Jade's concern, this also breaks the `configureFlags` and `cmakeFlags` just below because the conditional has lower precedence than the attrset merge. (The bug was already there before, but only exposed with `env.NIX_CFLAGS_LINK` set while now `__structuredAttrs` is enough.)
