@@ -1,22 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucobol: Add missing enclosing end verbatim to texi docs
-Date: Sat, 26 Jul 2025 09:44:43 +0000
-Message-ID: <428408.rc2232827200@nixpkgs.nixlore.dev>
-In-Reply-To: <428408.patch.689fddd8abde@nixpkgs.nixlore.dev>
-References: <428408@nixpkgs.nixlore.dev> <428408.patch.689fddd8abde@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factoriolab: 3.16.3 -> 3.16.4
+Date: Sat, 26 Jul 2025 09:45:11 +0000
+Message-ID: <428531.c3121571563@nixpkgs.nixlore.dev>
+In-Reply-To: <428531@nixpkgs.nixlore.dev>
+References: <428531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428408#discussion_r2232827200
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428531#issuecomment-3121571563
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnucobol/package.nix b/pkgs/by-name/gn/gnucobol/package.nix
-> @@ -65,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    patches = [
->      ./fix-libxml2-include.patch
-> +    ./fix-verbatim.patch
+## `nixpkgs-review` result
 
-Is this issue reported upstream ? If that's the case, then it is better to use `fetchpatch` and retrieve the patch from upstream.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428531`
+Commit: `fcceefe35fc71f5108b2be2a2253a9e9c00d3734`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- factoriolab
