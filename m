@@ -1,17 +1,15 @@
-From: "averyvigolo" <averyvigolo@users.noreply.github.com>
+From: "me-it-is" <me-it-is@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pihole-ftl: macvendor.db is missing due to a typo.
-Date: Sat, 26 Jul 2025 20:28:27 +0000
-Message-ID: <428282.c3123346975@nixpkgs.nixlore.dev>
-In-Reply-To: <428282@nixpkgs.nixlore.dev>
-References: <428282@nixpkgs.nixlore.dev>
+Subject: Re: Add emscripten3 as a package
+Date: Sat, 26 Jul 2025 20:55:52 +0000
+Message-ID: <428524.c3123375096@nixpkgs.nixlore.dev>
+In-Reply-To: <428524@nixpkgs.nixlore.dev>
+References: <428524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428282#issuecomment-3123346975
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428524#issuecomment-3123375096
+X-GitHub-Login: me-it-is
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey thanks for raising this, sorry for the copypasta
-Raised https://github.com/NixOS/nixpkgs/pull/428690 to fix this.
-I also added a bit in the setup script to download the vendor file, since I noticed this wasn't present on my test system after the fix. Turns out this is explicitly downloaded by upstream's installation script rather than by the daemon itself.
+it turns out it was a fairly simple fix just some defaults changed in 4.0.7
