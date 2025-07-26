@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethernet8023" <ethernet8023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: 1.21.0 -> 1.21.3
-Date: Sat, 26 Jul 2025 00:18:20 +0000
-Message-ID: <427817.c3120767454@nixpkgs.nixlore.dev>
-In-Reply-To: <427817@nixpkgs.nixlore.dev>
-References: <427817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl: 2.26.2 -> 2.27.6
+Date: Sat, 26 Jul 2025 01:08:38 +0000
+Message-ID: <427804.c3120882435@nixpkgs.nixlore.dev>
+In-Reply-To: <427804@nixpkgs.nixlore.dev>
+References: <427804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427817#issuecomment-3120767454
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427804#issuecomment-3120882435
+X-GitHub-Login: ethernet8023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #428478
+I would expect an OOM - with 16 threads I needed > 64gb of ram at peak.
