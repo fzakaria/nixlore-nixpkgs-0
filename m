@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaldi: 0-unstable-2025-04-28 -> 0-unstable-2025-07-22
-Date: Sat, 26 Jul 2025 05:17:40 +0000
-Message-ID: <428517.patch.1ab2936a5448@nixpkgs.nixlore.dev>
-In-Reply-To: <428517@nixpkgs.nixlore.dev>
-References: <428517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerfmt: init at 0.3.7
+Date: Sat, 26 Jul 2025 05:19:26 +0000
+Message-ID: <428515.rc2232581874@nixpkgs.nixlore.dev>
+In-Reply-To: <428515.patch.ea03f15d3eb1@nixpkgs.nixlore.dev>
+References: <428515@nixpkgs.nixlore.dev> <428515.patch.ea03f15d3eb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428517/commits/1ab2936a54482b20f326ca275c655a5a651d6134
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428515#discussion_r2232581874
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kaldi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/do/dockerfmt/package.nix b/pkgs/by-name/do/dockerfmt/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-cNxPe0LOZyUxyw43fmTQeoxvXcT9K+not/3SvChBSx4=";
+> +  };
+> +
+> +  vendorHash = "sha256-fLGgvAxSAiVSrsnF7r7EpPKCOOD9jzUsXxVQNWjYq80=";
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "version";
 
-diff --git a/pkgs/by-name/ka/kaldi/package.nix b/pkgs/by-name/ka/kaldi/package.nix
-index fcc52fd518c8..02e1cf3a9c77 100644
---- a/pkgs/by-name/ka/kaldi/package.nix
-+++ b/pkgs/by-name/ka/kaldi/package.nix
-@@ -19,13 +19,13 @@
- assert blas.implementation == "openblas" && lapack.implementation == "openblas";
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kaldi";
--  version = "0-unstable-2025-04-28";
-+  version = "0-unstable-2025-07-22";
- 
-   src = fetchFromGitHub {
-     owner = "kaldi-asr";
-     repo = "kaldi";
--    rev = "4b2bce7ffbb5777c40056784f7b6296037cebf29";
--    sha256 = "sha256-51IY07zasifeCMpW5RZ5x97JComBEddILwGpz/osEDs=";
-+    rev = "f4007661023b98b8081fd875029f0dee62242fd1";
-+    sha256 = "sha256-DTXS+QUQOjfkus7lsjUfiQ6ScDkrBM8gaiLRP9yueTQ=";
-   };
- 
-   cmakeFlags = [
+You need to set `doInstallCheck = true;`.
