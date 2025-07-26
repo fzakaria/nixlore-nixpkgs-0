@@ -1,72 +1,85 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "Petr Zahradnik" <junior@zahradnik.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages_6_12_hardened.dddvb: 0.9.38-pre.6 -> 0.9.40
-Date: Sat, 26 Jul 2025 11:58:04 +0000
-Message-ID: <428582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages_6_12_hardened.dddvb: 0.9.38-pre.6 -> 0.9.40
+Date: Sat, 26 Jul 2025 11:58:05 +0000
+Message-ID: <428582.patch.ad568dbd2455@nixpkgs.nixlore.dev>
+In-Reply-To: <428582@nixpkgs.nixlore.dev>
+References: <428582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428582/commits/ad568dbd2455f09a2446b0b523cf79052f8054d5
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update [dddvb](https://github.com/DigitalDevices/dddvb/) to 0.9.40, which fixes build issues.
-
-Builds on
-- 5.10
-- 5.15
-- 6.1
-- 6.6
-- 6.12
-
-both normal and hardened kernels.
-
-Does not build on 6.15 due to multiple issues.
-
-I did not test the functionality.
-
-Tracking:
-
-- https://github.com/NixOS/nixpkgs/issues/388196
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/os-specific/linux/dddvb/default.nix | 33 ++++++++++--------------
+ 1 file changed, 13 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428582
-base-commit: cc92eb675742dc783b33cfaa6031f8025c2c0140
+diff --git a/pkgs/os-specific/linux/dddvb/default.nix b/pkgs/os-specific/linux/dddvb/default.nix
+index 961742e6d9f3..54d9ef2d74d5 100644
+--- a/pkgs/os-specific/linux/dddvb/default.nix
++++ b/pkgs/os-specific/linux/dddvb/default.nix
+@@ -2,49 +2,42 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   kernel,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "dddvb";
+-  version = "0.9.38-pre.6";
++  version = "0.9.40";
+ 
+   src = fetchFromGitHub {
+     owner = "DigitalDevices";
+     repo = "dddvb";
+-    tag = version;
+-    hash = "sha256-bt/vMnqRWDDChZ6R4JbCr77cz3nlSPkx6siC9KLSEqs=";
++    tag = finalAttrs.version;
++    hash = "sha256-6FDvgmZ6KHydy5CfrI/nHhKAJeG1HQ/aRUojFDSEzQY=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # pci_*_dma_mask no longer exists in 5.18
+-      url = "https://github.com/DigitalDevices/dddvb/commit/871821d6a0be147313bb52570591ce3853b3d370.patch";
+-      hash = "sha256-wY05HrsduvsIdp/KpS9NWfL3hR9IvGjuNCDljFn7dd0=";
+-    })
+-  ];
+-
+   postPatch = ''
+     sed -i '/depmod/d' Makefile
+   '';
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
++  # package requires -Wno-format which collides with -Wformat-security
++  env.NIX_CFLAGS_COMPILE = "-Wno-format-security";
++
+   makeFlags = [
+     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "MDIR=$(out)"
+   ];
+ 
+-  INSTALL_MOD_PATH = placeholder "out";
+-
+   enableParallelBuilding = true;
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/DigitalDevices/dddvb";
+     description = "Device driver for all Digital Devices DVB demodulator and modulator cards";
+-    license = licenses.gpl2Only;
++    license = lib.licenses.gpl2Only;
+     maintainers = [ ];
+-    platforms = platforms.linux;
+-    broken = lib.versionAtLeast kernel.version "6.2";
++    platforms = lib.platforms.linux;
++    broken = lib.versionAtLeast kernel.version "6.15";
+   };
+-}
++})
