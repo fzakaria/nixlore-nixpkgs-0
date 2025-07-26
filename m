@@ -1,46 +1,106 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/immich: only start after reaching postgres.target
-Date: Sat, 26 Jul 2025 10:48:49 +0000
-Message-ID: <428568.patch.1a244577826a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/immich: add enableVectorChord option
+Date: Sat, 26 Jul 2025 10:48:50 +0000
+Message-ID: <428568.patch.fd1994a8b7b2@nixpkgs.nixlore.dev>
 In-Reply-To: <428568@nixpkgs.nixlore.dev>
 References: <428568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428568/commits/1a244577826a5bb1aedcf2eb3350095320ccfb1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428568/commits/fd1994a8b7b262f57ba2d7647c32fd5fd23425b7
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this dependency, we may run into a race condition, especially in
-our tests.
+This enables VectorChord in the database (currently) alongside
+pgvecto.rs. Note that VectorChord requires pgvector, which is enabled as
+well by this option.
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- nixos/modules/services/web-apps/immich.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../manual/release-notes/rl-2511.section.md   |  2 +
+ nixos/modules/services/web-apps/immich.nix    | 39 ++++++++++++++-----
+ 2 files changed, 32 insertions(+), 9 deletions(-)
 
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 168b2d74b2f6..0eee7e9def6e 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -198,6 +198,8 @@
+ 
+ - `services.ntpd-rs` now performs configuration validation.
+ 
++- Immich now has support for [VectorChord](https://github.com/tensorchord/VectorChord) when using the PostgreSQL configuration provided by `services.immich.database.enable`, which replaces `pgvecto-rs`. VectorChord support can be toggled with the option `services.immich.database.enableVectorChord`.
++
+ - `services.postsrsd` now automatically integrates with the local Postfix instance, when enabled. This behavior can disabled using the [services.postsrsd.configurePostfix](#opt-services.postsrsd.configurePostfix) option.
+ 
+ - `services.pfix-srsd` now automatically integrates with the local Postfix instance, when enabled. This behavior can disabled using the [services.pfix-srsd.configurePostfix](#opt-services.pfix-srsd.configurePostfix) option.
 diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-index a31a2eeef048..70049fbf50ae 100644
+index 70049fbf50ae..d5f34a9ca83c 100644
 --- a/nixos/modules/services/web-apps/immich.nix
 +++ b/nixos/modules/services/web-apps/immich.nix
-@@ -335,7 +335,8 @@ in
+@@ -182,6 +182,11 @@ in
+         // {
+           default = true;
+         };
++      enableVectorChord =
++        mkEnableOption "the new VectorChord extension for full-text search in Postgres"
++        // {
++          default = true;
++        };
+       createDB = mkEnableOption "the automatic creation of the database for immich." // {
+         default = true;
+       };
+@@ -248,27 +253,43 @@ in
+           ensureClauses.login = true;
+         }
+       ];
+-      extensions = ps: with ps; [ pgvecto-rs ];
++      extensions =
++        ps:
++        [ ps.pgvecto-rs ]
++        ++ lib.optionals cfg.database.enableVectorChord [
++          ps.vectors
++          ps.vectorchord
++        ];
+       settings = {
+-        shared_preload_libraries = [ "vectors.so" ];
++        shared_preload_libraries = [
++          "vectors.so"
++        ]
++        ++ lib.optionals cfg.database.enableVectorChord [ "vchord.so" ];
+         search_path = "\"$user\", public, vectors";
+       };
+     };
+     systemd.services.postgresql-setup.serviceConfig.ExecStartPost =
+       let
++        extensions = [
++          "unaccent"
++          "uuid-ossp"
++          "vectors"
++          "cube"
++          "earthdistance"
++          "pg_trgm"
++        ]
++        ++ lib.optionals cfg.database.enableVectorChord [
++          "vector"
++          "vchord"
++        ];
+         sqlFile = pkgs.writeText "immich-pgvectors-setup.sql" ''
+-          CREATE EXTENSION IF NOT EXISTS unaccent;
+-          CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+-          CREATE EXTENSION IF NOT EXISTS vectors;
+-          CREATE EXTENSION IF NOT EXISTS cube;
+-          CREATE EXTENSION IF NOT EXISTS earthdistance;
+-          CREATE EXTENSION IF NOT EXISTS pg_trgm;
++          ${lib.concatMapStringsSep "\n" (ext: "CREATE EXTENSION IF NOT EXISTS \"${ext}\";") extensions}
  
-     systemd.services.immich-server = {
-       description = "Immich backend server (Self-hosted photo and video backup solution)";
--      after = [ "network.target" ];
-+      requires = lib.mkIf cfg.database.enable [ "postgresql.target" ];
-+      after = [ "network.target" ] ++ lib.optionals cfg.database.enable [ "postgresql.target" ];
-       wantedBy = [ "multi-user.target" ];
-       inherit (cfg) environment;
-       path = [
-@@ -362,7 +363,8 @@ in
+           ALTER SCHEMA public OWNER TO ${cfg.database.user};
+           ALTER SCHEMA vectors OWNER TO ${cfg.database.user};
+           GRANT SELECT ON TABLE pg_vector_index_stat TO ${cfg.database.user};
  
-     systemd.services.immich-machine-learning = mkIf cfg.machine-learning.enable {
-       description = "immich machine learning";
--      after = [ "network.target" ];
-+      requires = lib.mkIf cfg.database.enable [ "postgresql.target" ];
-+      after = [ "network.target" ] ++ lib.optionals cfg.database.enable [ "postgresql.target" ];
-       wantedBy = [ "multi-user.target" ];
-       inherit (cfg.machine-learning) environment;
-       serviceConfig = commonServiceConfig // {
+-          ALTER EXTENSION vectors UPDATE;
++          ${lib.concatMapStringsSep "\n" (ext: "ALTER EXTENSION \"${ext}\" UPDATE;") extensions}
+         '';
+       in
+       [
