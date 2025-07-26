@@ -1,17 +1,27 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: Fix dangling symlinks build failure
-Date: Sat, 26 Jul 2025 18:19:38 +0000
-Message-ID: <426971.c3122197846@nixpkgs.nixlore.dev>
-In-Reply-To: <426971@nixpkgs.nixlore.dev>
-References: <426971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python313Packages.lmfit: 1.3.3 -> 1.3.4
+Date: Sat, 26 Jul 2025 19:25:28 +0000
+Message-ID: <426868.rc2233207269@nixpkgs.nixlore.dev>
+In-Reply-To: <426868.rc2232923302@nixpkgs.nixlore.dev>
+References: <426868@nixpkgs.nixlore.dev> <426868.rc2232923302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426971#issuecomment-3122197846
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426868#discussion_r2233207269
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is future cleanup, not a blocker.
+> diff --git a/pkgs/development/python-modules/lmfit/default.nix b/pkgs/development/python-modules/lmfit/default.nix
+> @@ -50,21 +48,21 @@ buildPythonPackage rec {
+> [...]
+> +  meta = {
+>      description = "Least-Squares Minimization with Bounds and Constraints";
+>      homepage = "https://lmfit.github.io/lmfit-py/";
+>      changelog = "https://github.com/lmfit/lmfit-py/releases/tag/${version}";
+> -    license = licenses.bsd3;
+> -    maintainers = with maintainers; [ nomeata ];
+> +    license = lib.licenses.bsd3;
+> +    maintainers = with lib.maintainers; [ nomeata ];
 
-If this build failure had been noticed during review of #411775 (I assume it was missed because Vagrant is unfree), then this would have been a blocker for #411775. But now we have a package that doesn’t build and I’m just reverting it to the same state it was in when it was building and working. There shouldn’t be anything controversial about this.
+OK sounds fair to me.
