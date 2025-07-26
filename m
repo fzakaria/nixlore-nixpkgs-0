@@ -1,27 +1,19 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fosrl-newt: 1.3.2 -> 1.3.4
-Date: Sat, 26 Jul 2025 16:52:07 +0000
-Message-ID: <428593.c3122155345@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jul 2025 16:52:08 +0000
+Message-ID: <428593.r3058308834@nixpkgs.nixlore.dev>
 In-Reply-To: <428593@nixpkgs.nixlore.dev>
 References: <428593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428593#issuecomment-3122155345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428593#pullrequestreview-3058308834
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 428593`
-Commit: `cacfb3412327ebf93e7e4431975c9e8fe6e8bba2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fosrl-newt
+Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
