@@ -1,15 +1,20 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] qq: 3.2.18-2025-07-10 -> 3.2.18-2025-07-24
-Date: Sat, 26 Jul 2025 00:06:50 +0000
-Message-ID: <428473.c3120744150@nixpkgs.nixlore.dev>
-In-Reply-To: <428473@nixpkgs.nixlore.dev>
-References: <428473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] anubis: 1.21.0 -> 1.21.3
+Date: Sat, 26 Jul 2025 00:18:19 +0000
+Message-ID: <428478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428473#issuecomment-3120744150
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428478
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can verify it by checking diff from the master branch with this branch.
+Bot-based backport to `release-25.05`, triggered by a label in #427817.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428478
+base-commit: 87fdd550dde9ee89b9679216d4fb399b1c2c98e6
