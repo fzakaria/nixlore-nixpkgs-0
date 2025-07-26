@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ecorous" <Ecorous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_venera_1.4.5_=E2=86=92_1.4.6?=
-Date: Sat, 26 Jul 2025 08:29:36 +0000
-Message-ID: <428024.closed.1753518576@nixpkgs.nixlore.dev>
-In-Reply-To: <428024@nixpkgs.nixlore.dev>
-References: <428024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.105.1 -> 0.106.1
+Date: Sat, 26 Jul 2025 09:03:10 +0000
+Message-ID: <427953.r3057983556@nixpkgs.nixlore.dev>
+In-Reply-To: <427953@nixpkgs.nixlore.dev>
+References: <427953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428024
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427953#pullrequestreview-3057983556
+X-GitHub-Login: Ecorous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Ecorous <Ecorous@users.noreply.github.com>
