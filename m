@@ -1,57 +1,58 @@
-From: "arikgrahl" <arikgrahl@users.noreply.github.com>
+From: "Arik Grahl" <mail@arik-grahl.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mixtool: init at 0-unstable-2025-07-07
-Date: Sat, 26 Jul 2025 20:51:03 +0000
-Message-ID: <428699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mixtool: init at 0-unstable-2025-07-07
+Date: Sat, 26 Jul 2025 20:51:04 +0000
+Message-ID: <428699.patch.d54a67f53170@nixpkgs.nixlore.dev>
+In-Reply-To: <428699@nixpkgs.nixlore.dev>
+References: <428699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428699/commits/d54a67f5317098b588156adf67eae7180cd1fa56
 X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Helper for easily working with jsonnet mixins as used in [Grafana's Jsonnet Libraries](https://github.com/grafana/jsonnet-libs).
-
-https://github.com/monitoring-mixins/mixtool
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mi/mixtool/package.nix | 33 +++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/mi/mixtool/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428699
-base-commit: 58f3c8b331269776bf25b8725a2ea9c184bd6fe5
+diff --git a/pkgs/by-name/mi/mixtool/package.nix b/pkgs/by-name/mi/mixtool/package.nix
+new file mode 100644
+index 000000000000..9eb62ede641f
+--- /dev/null
++++ b/pkgs/by-name/mi/mixtool/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "mixtool";
++  version = "0-unstable-2025-07-07";
++
++  src = fetchFromGitHub {
++    owner = "monitoring-mixins";
++    repo = "mixtool";
++    rev = "1abe34c3187d53b795d0474535b476bc9b7500c3";
++    hash = "sha256-RRoz5Kp/IGkUD6XVK70+k4L05rYqhkqh6LpopihyEd8=";
++  };
++
++  vendorHash = "sha256-o9HNcq7XHXH/s6UthYADsktGh9NjgC1rVPbGP11Cfc0=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  meta = {
++    description = "Helper for easily working with jsonnet mixins";
++    homepage = "https://github.com/monitoring-mixins/mixtool";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ arikgrahl ];
++    mainProgram = "mixtool";
++  };
++})
