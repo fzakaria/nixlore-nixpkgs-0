@@ -1,33 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-128-unwrapped: 128.12.0esr -> 128.13.0esr
-Date: Sat, 26 Jul 2025 01:17:28 +0000
-Message-ID: <428488.patch.67e8b4cc7e65@nixpkgs.nixlore.dev>
-In-Reply-To: <428488@nixpkgs.nixlore.dev>
-References: <428488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.05] amazon-q-cli: 1.12.1 -> 1.13.1; add darwin to supported platforms
+Date: Sat, 26 Jul 2025 01:20:04 +0000
+Message-ID: <428466.c3120910187@nixpkgs.nixlore.dev>
+In-Reply-To: <428466@nixpkgs.nixlore.dev>
+References: <428466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428488/commits/67e8b4cc7e65881feab8670da492d4eb0d47bebb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428466#issuecomment-3120910187
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fails with sandbox=relaxed or true, but seems likely to be pre-existing.
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 3a77c7fd60c8..de69fec16b69 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -108,8 +108,8 @@ rec {
-   thunderbird-128 = common {
-     applicationName = "Thunderbird ESR";
- 
--    version = "128.12.0esr";
--    sha512 = "4566ae8347e959612a288524753416f5b730757f10a067b6eb11139055cc1fc5d63d49636e798e9b77588896c8dbc0f2acc189ebd29d95a5166e7bc8f2c35e30";
-+    version = "128.13.0esr";
-+    sha512 = "0439ff3bf8549c68778a2bf715da82b45a9e97c2ff4a8d06147d1b65c13031489a4126889a5a561484af385c428595f9d343fb6e266beeb923d4671665f2dbdc";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-128";
+## `nixpkgs-review` result for [#428466](https://github.com/NixOS/nixpkgs/pull/428466)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 428466 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16533717183
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- amazon-q-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- amazon-q-cli
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- amazon-q-cli
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- amazon-q-cli
