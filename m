@@ -1,56 +1,66 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lightning-utilities: 0.14.3 -> 0.15.0
-Date: Sat, 26 Jul 2025 08:54:36 +0000
-Message-ID: <428555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lightning-utilities: 0.14.3 -> 0.15.0
+Date: Sat, 26 Jul 2025 08:54:37 +0000
+Message-ID: <428555.patch.a76501f20744@nixpkgs.nixlore.dev>
+In-Reply-To: <428555@nixpkgs.nixlore.dev>
+References: <428555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428555/commits/a76501f2074499e55f5b3e2db6bf1e48d9f2d5ad
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/Lightning-AI/utilities/compare/refs/tags/v0.14.3...refs/tags/v0.15.0
+
 Changelog: https://github.com/Lightning-AI/utilities/releases/tag/v0.15.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/lightning-utilities/default.nix     | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428555
-base-commit: 22d20e8617821543679b2e8643853ca0e6c01092
+diff --git a/pkgs/development/python-modules/lightning-utilities/default.nix b/pkgs/development/python-modules/lightning-utilities/default.nix
+index 3b854baab5e7..07b5c05d3173 100644
+--- a/pkgs/development/python-modules/lightning-utilities/default.nix
++++ b/pkgs/development/python-modules/lightning-utilities/default.nix
+@@ -3,12 +3,13 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+-  # build
++  # build-system
+   setuptools,
+ 
+-  # runtime
++  # dependencies
+   looseversion,
+   packaging,
++  tomlkit,
+   typing-extensions,
+ 
+   # tests
+@@ -18,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "lightning-utilities";
+-  version = "0.14.3";
++  version = "0.15.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Lightning-AI";
+     repo = "utilities";
+     tag = "v${version}";
+-    hash = "sha256-MI2dhcxYZJw+EMO05m+W/yE5UlNBB2AHltb0XDamxMc=";
++    hash = "sha256-4WCsaprtAvrKFbPCa1bZJzT0Fo5F9sMYT2A+bolEmwk=";
+   };
+ 
+   postPatch = ''
+@@ -38,6 +39,7 @@ buildPythonPackage rec {
+   dependencies = [
+     looseversion
+     packaging
++    tomlkit
+     typing-extensions
+   ];
+ 
