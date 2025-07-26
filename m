@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geph: 0.2.61 -> 0.2.72
-Date: Sat, 26 Jul 2025 14:09:56 +0000
-Message-ID: <426932.c3121949180@nixpkgs.nixlore.dev>
-In-Reply-To: <426932@nixpkgs.nixlore.dev>
-References: <426932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: Fix dangling symlinks build failure
+Date: Sat, 26 Jul 2025 18:19:38 +0000
+Message-ID: <426971.c3122197846@nixpkgs.nixlore.dev>
+In-Reply-To: <426971@nixpkgs.nixlore.dev>
+References: <426971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426932#issuecomment-3121949180
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426971#issuecomment-3122197846
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #428611
+That is future cleanup, not a blocker.
+
+If this build failure had been noticed during review of #411775 (I assume it was missed because Vagrant is unfree), then this would have been a blocker for #411775. But now we have a package that doesn’t build and I’m just reverting it to the same state it was in when it was building and working. There shouldn’t be anything controversial about this.
