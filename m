@@ -1,59 +1,38 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] _64gram: 1.1.58 -> 1.1.77
-Date: Sat, 26 Jul 2025 00:00:50 +0000
-Message-ID: <428474.patch.9aef52d30a08@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] materialgram: 5.16.4.1 -> 6.0.0.1
+Date: Sat, 26 Jul 2025 00:00:51 +0000
+Message-ID: <428474.patch.80da1a606cf5@nixpkgs.nixlore.dev>
 In-Reply-To: <428474@nixpkgs.nixlore.dev>
 References: <428474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428474/commits/9aef52d30a089919e2c55b4a32f0efc5c5206fe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428474/commits/80da1a606cf5993528be591384e23fb23979c932
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/_6/_64gram/package.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ pkgs/by-name/ma/materialgram/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index 159e3c743907..ea21b2742187 100644
---- a/pkgs/by-name/_6/_64gram/package.nix
-+++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   telegram-desktop,
-   alsa-lib,
-   jemalloc,
-@@ -16,26 +15,16 @@ telegram-desktop.override {
-   inherit withWebkit;
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: rec {
-     pname = "64gram-unwrapped";
--    version = "1.1.58";
-+    version = "1.1.77";
+diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
+index 2d328a62fd1a..e9865ed65295 100644
+--- a/pkgs/by-name/ma/materialgram/package.nix
++++ b/pkgs/by-name/ma/materialgram/package.nix
+@@ -11,13 +11,13 @@ telegram-desktop.override {
+   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
+     finalAttrs: previousAttrs: {
+       pname = "materialgram-unwrapped";
+-      version = "5.16.4.1";
++      version = "6.0.0.1";
  
-     src = fetchFromGitHub {
-       owner = "TDesktop-x64";
-       repo = "tdesktop";
-       tag = "v${version}";
--      hash = "sha256-RHybrvm5p8BUt5StT/NuR76f2y1CCICirTMjdeRLtkY=";
-+      hash = "sha256-qpL/OCcFi9WRfFhfDLbaHzybTBG5WmcV1I+jsFJISYM=";
-       fetchSubmodules = true;
-     };
+       src = fetchFromGitHub {
+         owner = "kukuruzka165";
+         repo = "materialgram";
+         rev = "refs/tags/v${finalAttrs.version}";
+-        hash = "sha256-sN+Asoy9oZ08wZv9y454HqBxkEK7Zt0ynmfyuzk/SBc=";
++        hash = "sha256-MXIXYwYuILm/bAShH9tZWOndDFOsp9oVYonX+BPPK4M=";
+         fetchSubmodules = true;
+       };
  
--    patches = [
--      (fetchpatch {
--        # https://github.com/desktop-app/lib_base/pull/268
--        url = "https://github.com/desktop-app/lib_base/commit/c952da37294b958e896b27528e7834f0892faa0a.patch";
--        extraPrefix = "Telegram/lib_base/";
--        stripLen = 1;
--        hash = "sha256-xiq8WLAiSZwpvdyK5JbRAdQ9us93+9oMmeMBqVb1TbI=";
--      })
--    ];
--
-     buildInputs = (old.buildInputs or [ ]) ++ [
-       alsa-lib
-       jemalloc
