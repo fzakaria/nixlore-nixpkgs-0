@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostunnel: conditional systemd
-Date: Sat, 26 Jul 2025 09:01:50 +0000
-Message-ID: <428551.merged.1753520510@nixpkgs.nixlore.dev>
-In-Reply-To: <428551@nixpkgs.nixlore.dev>
-References: <428551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: accept originUrls following rfc8252
+Date: Sat, 26 Jul 2025 09:05:32 +0000
+Message-ID: <428204.c3121543024@nixpkgs.nixlore.dev>
+In-Reply-To: <428204@nixpkgs.nixlore.dev>
+References: <428204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428551
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428204#issuecomment-3121543024
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44c708de5b914400bf3c2ac1df265f5870d7d25a.
+Yes, but only if 25.05 already has the fix for the program itself
