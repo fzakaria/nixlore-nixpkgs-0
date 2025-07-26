@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-crev: 0.26.4 -> 0.26.5
-Date: Sat, 26 Jul 2025 08:41:02 +0000
-Message-ID: <428448.c3121508776@nixpkgs.nixlore.dev>
-In-Reply-To: <428448@nixpkgs.nixlore.dev>
-References: <428448@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_alsa-utils:_1.2.13_=E2=86=92_1.2.14;_cleanup_&_?= =?utf-8?q?precise_licence_info?=
+Date: Sat, 26 Jul 2025 08:41:21 +0000
+Message-ID: <428312.r3057968992@nixpkgs.nixlore.dev>
+In-Reply-To: <428312@nixpkgs.nixlore.dev>
+References: <428312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428448#issuecomment-3121508776
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428312#pullrequestreview-3057968992
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: elfenermarcell <elfenermarcell@users.noreply.github.com>
