@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phel: 0.18.0 -> 0.18.1
-Date: Sat, 26 Jul 2025 18:11:47 +0000
-Message-ID: <428651.patch.1d86f62edf80@nixpkgs.nixlore.dev>
-In-Reply-To: <428651@nixpkgs.nixlore.dev>
-References: <428651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsremote: init at 0-unstable-2025-07-07
+Date: Sat, 26 Jul 2025 18:14:40 +0000
+Message-ID: <428628.r3058339218@nixpkgs.nixlore.dev>
+In-Reply-To: <428628@nixpkgs.nixlore.dev>
+References: <428628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428651/commits/1d86f62edf801b01f1f2e0d05448ab86058783bc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428628#pullrequestreview-3058339218
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit acdb7d4da2c206ee9afebfd4b6ce84fc9f02581c)
----
- pkgs/by-name/ph/phel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ph/phel/package.nix b/pkgs/by-name/ph/phel/package.nix
-index 83cd031815b2..9d14d111067c 100644
---- a/pkgs/by-name/ph/phel/package.nix
-+++ b/pkgs/by-name/ph/phel/package.nix
-@@ -7,16 +7,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phel";
--  version = "0.18.0";
-+  version = "0.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "phel-lang";
-     repo = "phel-lang";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5FwYBt1v1zhOnv4Q4zvWUxnVnOeV6rpdSW9i8ptVpW4=";
-+    hash = "sha256-YwmDTj1uc71rpp5Iq/7cDq0gLLy8Bh96bu0RaYqi5J0=";
-   };
- 
--  vendorHash = "sha256-mLSxlPzS/uSNEu7BnQR9yaj3OCSqMe5DHqkLI8dG6SQ=";
-+  vendorHash = "sha256-zZK4v9IncoOurf2yUeFqwmAkqsMBlLfuZTUm9cWQBCA=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+diff lgtm
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
