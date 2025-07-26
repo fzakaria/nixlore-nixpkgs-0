@@ -1,39 +1,103 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.netbox-reorder-rack: 1.1.3 -> 1.1.4
-Date: Sat, 26 Jul 2025 00:24:51 +0000
-Message-ID: <428479.patch.3f5d7d413434@nixpkgs.nixlore.dev>
-In-Reply-To: <428479@nixpkgs.nixlore.dev>
-References: <428479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litestar: 2.13.0 -> 2.16.0
+Date: Sat, 26 Jul 2025 00:26:25 +0000
+Message-ID: <428287.c3120782915@nixpkgs.nixlore.dev>
+In-Reply-To: <428287@nixpkgs.nixlore.dev>
+References: <428287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428479/commits/3f5d7d413434f815598485ef94d794dfe65069c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428287#issuecomment-3120782915
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/netbox-reorder-rack/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
 
-diff --git a/pkgs/development/python-modules/netbox-reorder-rack/default.nix b/pkgs/development/python-modules/netbox-reorder-rack/default.nix
-index 56e8f2ab6969..91923acc031f 100644
---- a/pkgs/development/python-modules/netbox-reorder-rack/default.nix
-+++ b/pkgs/development/python-modules/netbox-reorder-rack/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "netbox-reorder-rack";
--  version = "1.1.3";
-+  version = "1.1.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "netbox-community";
-     repo = "netbox-reorder-rack";
-     tag = "v${version}";
--    hash = "sha256-G1WGmEsKfz9HT6D6cCWJADm7pFaIV/jKYkYudEmUWJk=";
-+    hash = "sha256-lWC+Br66POJe3M8L+Pt5D1pWBr9qSpRLn2TcVMXKje4=";
-   };
- 
-   build-system = [
+**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/16533626182
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428287`
+Commit: `1305ab12b1bbc834d17f466e7d2859bf4e9b6384`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  :white_check_mark: 8 packages built:
+
+- litestar (python313Packages.litestar)
+- litestar.dist (python313Packages.litestar.dist)
+- python312Packages.litestar
+- python312Packages.litestar.dist
+- python312Packages.weaviate-client
+- python312Packages.weaviate-client.dist
+- python313Packages.weaviate-client
+- python313Packages.weaviate-client.dist
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428287`
+Commit: `1305ab12b1bbc834d17f466e7d2859bf4e9b6384`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- litestar (python313Packages.litestar)
+- litestar.dist (python313Packages.litestar.dist)
+- python312Packages.litestar
+- python312Packages.litestar.dist
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428287`
+Commit: `1305ab12b1bbc834d17f466e7d2859bf4e9b6384`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- litestar (python313Packages.litestar)
+- litestar.dist (python313Packages.litestar.dist)
+- python312Packages.litestar
+- python312Packages.litestar.dist
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428287`
+Commit: `1305ab12b1bbc834d17f466e7d2859bf4e9b6384`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  :white_check_mark: 8 packages built:
+
+- litestar (python313Packages.litestar)
+- litestar.dist (python313Packages.litestar.dist)
+- python312Packages.litestar
+- python312Packages.litestar.dist
+- python312Packages.weaviate-client
+- python312Packages.weaviate-client.dist
+- python313Packages.weaviate-client
+- python313Packages.weaviate-client.dist
