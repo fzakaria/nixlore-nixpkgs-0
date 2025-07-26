@@ -1,17 +1,17 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "Bricklou" <Bricklou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_alsa-utils:_1.2.13_=E2=86=92_1.2.14;_cleanup_&_?= =?utf-8?q?precise_licence_info?=
-Date: Sat, 26 Jul 2025 08:41:21 +0000
-Message-ID: <428312.r3057968992@nixpkgs.nixlore.dev>
-In-Reply-To: <428312@nixpkgs.nixlore.dev>
-References: <428312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 138.0.3351.95 -> 138.0.3351.109
+Date: Sat, 26 Jul 2025 08:41:33 +0000
+Message-ID: <428550.r3057969373@nixpkgs.nixlore.dev>
+In-Reply-To: <428550@nixpkgs.nixlore.dev>
+References: <428550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428312#pullrequestreview-3057968992
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428550#pullrequestreview-3057969373
+X-GitHub-Login: Bricklou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: elfenermarcell <elfenermarcell@users.noreply.github.com>
+Reviewed-by: Bricklou <Bricklou@users.noreply.github.com>
