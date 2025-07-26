@@ -1,17 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nooneknowspeter" <nooneknowspeter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 10.0.2 -> 10.0.3
-Date: Sat, 26 Jul 2025 10:36:17 +0000
-Message-ID: <428527.r3058000838@nixpkgs.nixlore.dev>
-In-Reply-To: <428527@nixpkgs.nixlore.dev>
-References: <428527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] talculate: init at 0.2.0
+Date: Sat, 26 Jul 2025 10:36:24 +0000
+Message-ID: <428421.c3121603156@nixpkgs.nixlore.dev>
+In-Reply-To: <428421@nixpkgs.nixlore.dev>
+References: <428421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428527#pullrequestreview-3058000838
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428421#issuecomment-3121603156
+X-GitHub-Login: nooneknowspeter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package
+> 
+> Sorry, homemade newly out-of-box programs that have no clue of adoption may not fit here. You can consider submitting to [NUR](https://nur.nix-community.org/).
+> 
+> Also, since it's your own project, consider making a release before packaging in other distros.
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Thanks, I'll submit there.
