@@ -1,63 +1,89 @@
 From: "averyv" <avery@averyv.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pihole-ftl: Download macvendor.db in setup service
-Date: Sat, 26 Jul 2025 20:26:27 +0000
-Message-ID: <428690.patch.155cdfb0f9f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pihole: Link packages to NixOS tests
+Date: Sat, 26 Jul 2025 20:26:28 +0000
+Message-ID: <428690.patch.8b2f0577b73e@nixpkgs.nixlore.dev>
 In-Reply-To: <428690@nixpkgs.nixlore.dev>
 References: <428690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428690/commits/155cdfb0f9f63f508db92904464d03bb7ca5eabc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428690/commits/8b2f0577b73e222b8d131f66eb9816b99cfaa9cf
 X-GitHub-Login: averyvigolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As done in the update script https://github.com/pi-hole/pi-hole/blob/cef7fd4b02c9ae4314e7478c0d542379bfce7f65/automated install/basic-install.sh#L1791-L1792
 ---
- .../services/networking/pihole-ftl-setup-script.nix       | 5 ++++-
- nixos/modules/services/networking/pihole-ftl.nix          | 8 ++++++++
- 2 files changed, 12 insertions(+), 1 deletion(-)
+ pkgs/by-name/pi/pihole-ftl/package.nix | 3 ++-
+ pkgs/by-name/pi/pihole-web/package.nix | 3 +++
+ pkgs/by-name/pi/pihole/package.nix     | 3 +++
+ 3 files changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/pihole-ftl-setup-script.nix b/nixos/modules/services/networking/pihole-ftl-setup-script.nix
-index 96c0c224aeb1..692d9fc2b050 100644
---- a/nixos/modules/services/networking/pihole-ftl-setup-script.nix
-+++ b/nixos/modules/services/networking/pihole-ftl-setup-script.nix
-@@ -15,6 +15,7 @@ let
-       comment = list.description;
-     };
-   payloads = map makePayload cfg.lists;
-+  macvendorURL = lib.strings.escapeShellArg cfg.macvendorURL;
- in
- ''
-   # Can't use -u (unset) because api.sh uses API_URL before it is set
-@@ -22,8 +23,10 @@ in
-   pihole="${lib.getExe pihole}"
-   jq="${lib.getExe pkgs.jq}"
+diff --git a/pkgs/by-name/pi/pihole-ftl/package.nix b/pkgs/by-name/pi/pihole-ftl/package.nix
+index 6999dc989e1b..3e7d48e7393b 100644
+--- a/pkgs/by-name/pi/pihole-ftl/package.nix
++++ b/pkgs/by-name/pi/pihole-ftl/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  nixosTests,
+   fetchFromGitHub,
+   cmake,
+   gmp,
+@@ -12,7 +13,6 @@
+   readline,
+   xxd,
+   iproute2,
+-  ...
+ }:
  
-+  ${lib.getExe pkgs.curl} --retry 3 --retry-delay 5 "${macvendorURL}" -o "${cfg.settings.files.macvendor}" || echo "Failed to download MAC database from ${macvendorURL}"
-+
-   # If the database doesn't exist, it needs to be created with gravity.sh
--  if [ ! -f '${cfg.stateDirectory}'/gravity.db ]; then
-+  if [ ! -f '${cfg.settings.files.gravity}' ]; then
-     $pihole -g
-     # Send SIGRTMIN to FTL, which makes it reload the database, opening the newly created one
-     ${lib.getExe' pkgs.procps "kill"} -s SIGRTMIN $(systemctl show --property MainPID --value ${config.systemd.services.pihole-ftl.name})
-diff --git a/nixos/modules/services/networking/pihole-ftl.nix b/nixos/modules/services/networking/pihole-ftl.nix
-index afc8ad4507f7..25c3634d145e 100644
---- a/nixos/modules/services/networking/pihole-ftl.nix
-+++ b/nixos/modules/services/networking/pihole-ftl.nix
-@@ -118,6 +118,14 @@ in
-       '';
-     };
+ stdenv.mkDerivation (finalAttrs: {
+@@ -78,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
-+    macvendorURL = mkOption {
-+      type = types.str;
-+      default = "https://ftl.pi-hole.net/macvendor.db";
-+      description = ''
-+        URL from which to download the macvendor.db file.
-+      '';
-+    };
+   passthru.settingsTemplate = ./pihole.toml;
++  passthru.tests = nixosTests.pihole-ftl;
+ 
+   meta = {
+     description = "Pi-hole FTL engine";
+diff --git a/pkgs/by-name/pi/pihole-web/package.nix b/pkgs/by-name/pi/pihole-web/package.nix
+index bb578b18c10e..1cbd09116d0e 100644
+--- a/pkgs/by-name/pi/pihole-web/package.nix
++++ b/pkgs/by-name/pi/pihole-web/package.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   lib,
++  nixosTests,
+   fetchFromGitHub,
+   pihole,
+   pihole-ftl,
+@@ -36,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru.tests = nixosTests.pihole-ftl;
 +
-     pihole = mkOption {
-       type = types.package;
-       default = piholeScript;
+   meta = {
+     description = "Pi-hole web dashboard displaying stats and more";
+     homepage = "https://github.com/pi-hole/web";
+diff --git a/pkgs/by-name/pi/pihole/package.nix b/pkgs/by-name/pi/pihole/package.nix
+index 5a816b3623f9..73362403c25f 100644
+--- a/pkgs/by-name/pi/pihole/package.nix
++++ b/pkgs/by-name/pi/pihole/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  nixosTests,
+   fetchFromGitHub,
+   makeBinaryWrapper,
+   installShellFiles,
+@@ -238,6 +239,8 @@
+     mainProgram = "pihole";
+   };
+ 
++  passthru.tests = nixosTests.pihole-ftl;
++
+   passthru = {
+     inherit stateDir;
+   };
