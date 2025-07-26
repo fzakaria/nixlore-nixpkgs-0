@@ -1,27 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nmh: adopt package
-Date: Sat, 26 Jul 2025 07:38:50 +0000
-Message-ID: <427926.rc2232774834@nixpkgs.nixlore.dev>
-In-Reply-To: <427926.rc2231118801@nixpkgs.nixlore.dev>
-References: <427926@nixpkgs.nixlore.dev> <427926.rc2231118801@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jul 2025 07:39:35 +0000
+Message-ID: <427926.merged.1753515575@nixpkgs.nixlore.dev>
+In-Reply-To: <427926@nixpkgs.nixlore.dev>
+References: <427926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427926#discussion_r2232774834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427926
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nm/nmh/package.nix b/pkgs/by-name/nm/nmh/package.nix
-> @@ -20,24 +19,28 @@
-> [...]
-> -  src = fetchFromSavannah {
-> -    repo = "nmh";
-> -    rev = finalAttrs.version;
-> -    hash = "sha256-ShAdinvBA7guVBhjqTelBRiUzyo5KqHcawlQS9kXtqs=";
-> +
-> +  src = fetchurl {
-> +    url = "mirror://savannah/${finalAttrs.pname}/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
-> +    sha256 = "sha256-Nmzgzj+URzAvVWcAkmnIuziC2AjzPu+shbo2fodchhU=";
-
-Yes
+Merged into master as 8af8b818b7238a198b0a74d638dd6464cfb0d836.
