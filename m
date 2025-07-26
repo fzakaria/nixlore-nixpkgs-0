@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flang: init at 20.x
-Date: Sat, 26 Jul 2025 10:45:23 +0000
-Message-ID: <428306.r3058001475@nixpkgs.nixlore.dev>
-In-Reply-To: <428306@nixpkgs.nixlore.dev>
-References: <428306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.advanced-scene-switcher: 1.30.2 -> 1.31.0
+Date: Sat, 26 Jul 2025 10:47:35 +0000
+Message-ID: <428401.merged.1753526855@nixpkgs.nixlore.dev>
+In-Reply-To: <428401@nixpkgs.nixlore.dev>
+References: <428401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#pullrequestreview-3058001475
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428401
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we should add all these old flangs.  Flang was only stabilised in LLVM 20, and it seems a bit weird to be adding a new package with a bunch of old versions that are already obsolete.
+Merged into master as 2b78bc0e62b6c161f9ff8d8a739eaf8daad8822d.
