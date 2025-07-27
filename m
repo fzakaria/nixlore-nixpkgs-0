@@ -1,27 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metapac: init at 0.9.3
-Date: Sun, 27 Jul 2025 02:07:35 +0000
-Message-ID: <428745.rc2233594798@nixpkgs.nixlore.dev>
-In-Reply-To: <428745.patch.591fc655cb60@nixpkgs.nixlore.dev>
-References: <428745@nixpkgs.nixlore.dev> <428745.patch.591fc655cb60@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] zeromq: Fix cross-compilation
+Date: Sun, 27 Jul 2025 02:18:02 +0000
+Message-ID: <428746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428745#discussion_r2233594798
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428746
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/metapac/package.nix b/pkgs/by-name/me/metapac/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    owner = "ripytide";
-> +    repo = "metapac";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-n+wWCgRyht3XKqka/u1WMTrPOCW2V03gW9YQunr2jrI=";
-> +  };
-> +
-> +  cargoHash = "sha256-CThJbRt4k8nIBsSKDYKs3DlWISbkpjP+Jols215UPMw=";
-> +
+Bot-based backport to `staging-25.05`, triggered by a label in #428281.
 
-Would it be possible to add https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428746
+base-commit: 4a9a2abebaa87e3474b96a50eb6dc9952645d02d
