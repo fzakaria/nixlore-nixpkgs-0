@@ -1,13 +1,13 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tattoy: init at 0.1.8
-Date: Sun, 27 Jul 2025 13:03:10 +0000
-Message-ID: <428828.rc2233973982@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jul 2025 13:04:14 +0000
+Message-ID: <428828.rc2233974275@nixpkgs.nixlore.dev>
 In-Reply-To: <428828.rc2233972719@nixpkgs.nixlore.dev>
 References: <428828@nixpkgs.nixlore.dev> <428828.rc2233972719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428828#discussion_r2233973982
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428828#discussion_r2233974275
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "tattoy";
 > +    tag = attrs.version;
 
-Is the idea to change the commit message to: `tattoy: init at 0.1.7` ?
+Yes
