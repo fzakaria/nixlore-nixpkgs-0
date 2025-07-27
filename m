@@ -1,29 +1,49 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] merchant: init at 1.0.5
-Date: Sun, 27 Jul 2025 02:52:14 +0000
-Message-ID: <428749.rc2233611253@nixpkgs.nixlore.dev>
-In-Reply-To: <428749.patch.b2176d402452@nixpkgs.nixlore.dev>
-References: <428749@nixpkgs.nixlore.dev> <428749.patch.b2176d402452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vue-language-server: rewrite package to fix the automatic package upgrades
+Date: Sun, 27 Jul 2025 02:52:41 +0000
+Message-ID: <428590.c3123803062@nixpkgs.nixlore.dev>
+In-Reply-To: <428590@nixpkgs.nixlore.dev>
+References: <428590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428749#discussion_r2233611253
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428590#issuecomment-3123803062
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/merchant/package.nix b/pkgs/by-name/me/merchant/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-OlpOFjRQ1ifi8/dwuTbtRbjzI3v6egEuW3iB2zQN9LU=";
-> +  };
-> +
-> +  cargoHash = "sha256-J55RDe92XsR1gJf0cM6EmL4BfMotyHwesP7UMac7uM0=";
-> +
-> +  meta = {
-> +    description = "A clone of the classic terminal UI game Drug Wars";
+## `nixpkgs-review` result
 
-```suggestion
-    description = "Clone of the classic terminal UI game Drug Wars";
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 428590`
+
+Logs: https://github.com/brianmcgillion/nixpkgs-review-gha/actions/runs/16546437371
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- vue-language-server
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- vue-language-server
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- vue-language-server
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- vue-language-server
