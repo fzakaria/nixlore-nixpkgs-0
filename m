@@ -1,32 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "LovingMelody" <LovingMelody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webfontkitgenerator: 1.2.0 -> 1.3.0
-Date: Sun, 27 Jul 2025 17:32:22 +0000
-Message-ID: <428595.c3124557562@nixpkgs.nixlore.dev>
-In-Reply-To: <428595@nixpkgs.nixlore.dev>
-References: <428595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: rework Steam-shaped fhsenv building
+Date: Sun, 27 Jul 2025 17:32:25 +0000
+Message-ID: <428815.r3059628030@nixpkgs.nixlore.dev>
+In-Reply-To: <428815@nixpkgs.nixlore.dev>
+References: <428815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428595#issuecomment-3124557562
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428815#pullrequestreview-3059628030
+X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428595`
-Commit: `445accfd92308ace5f081396138ce0d34323dfe4`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- webfont-bundler
+Reviewed-by: LovingMelody <LovingMelody@users.noreply.github.com>
