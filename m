@@ -1,15 +1,30 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkik: init at 0.5.0
-Date: Sun, 27 Jul 2025 08:32:51 +0000
-Message-ID: <428757.c3124231837@nixpkgs.nixlore.dev>
-In-Reply-To: <428757@nixpkgs.nixlore.dev>
-References: <428757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quasar: init at 0-unstable-2024-12-23
+Date: Sun, 27 Jul 2025 08:36:36 +0000
+Message-ID: <428784.rc2233866046@nixpkgs.nixlore.dev>
+In-Reply-To: <428784.patch.50a6b54f416e@nixpkgs.nixlore.dev>
+References: <428784@nixpkgs.nixlore.dev> <428784.patch.50a6b54f416e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428757#issuecomment-3124231837
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428784#discussion_r2233866046
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder where did you get these tools from and whether you are really using it?
+> diff --git a/pkgs/by-name/qu/quasar/package.nix b/pkgs/by-name/qu/quasar/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +  python3,
+> +  pkg-config,
+> +  jack1,
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "quasar";
+> +  version = "unstable-20241223";
+
+```suggestion
+  version = "0-unstable-2024-12-23";
+```
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
