@@ -1,35 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanban-bash: init at 0-unstable-2025-09-16
-Date: Sun, 27 Jul 2025 19:35:11 +0000
-Message-ID: <428701.c3124682592@nixpkgs.nixlore.dev>
-In-Reply-To: <428701@nixpkgs.nixlore.dev>
-References: <428701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github-desktop: 3.4.13 -> 3.5.7, package from source, add dtomvan as a maintainer
+Date: Sun, 27 Jul 2025 19:35:17 +0000
+Message-ID: <428742.c3124682642@nixpkgs.nixlore.dev>
+In-Reply-To: <428742@nixpkgs.nixlore.dev>
+References: <428742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428701#issuecomment-3124682592
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428742#issuecomment-3124682642
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 428701`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/16554733566
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kanban-bash
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kanban-bash
+As it happens, no... I guess some `mimeapps.list` tomfoolery? We might be able to solve this through a NixOS module. Not ideal, but it would help.
