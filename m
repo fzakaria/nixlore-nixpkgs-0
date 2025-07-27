@@ -1,73 +1,55 @@
-From: "Matias Zwinger" <matias@zwinger.fi>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] posy-cursors-hyprcursor: init at 1.3
-Date: Sun, 27 Jul 2025 14:02:47 +0000
-Message-ID: <428842.patch.37056151a93a@nixpkgs.nixlore.dev>
-In-Reply-To: <428842@nixpkgs.nixlore.dev>
-References: <428842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] epsonscan2: move qt5 out of toplevel
+Date: Sun, 27 Jul 2025 14:03:15 +0000
+Message-ID: <428843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428842/commits/37056151a93aaa063ceb72d4979ea784b86ac03a
-X-GitHub-Login: mk3z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428843
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../po/posy-cursors-hyprcursor/package.nix    | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/po/posy-cursors-hyprcursor/package.nix
+move qt5 inherit into package.nix
 
-diff --git a/pkgs/by-name/po/posy-cursors-hyprcursor/package.nix b/pkgs/by-name/po/posy-cursors-hyprcursor/package.nix
-new file mode 100644
-index 000000000000..f083851ffebf
---- /dev/null
-+++ b/pkgs/by-name/po/posy-cursors-hyprcursor/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  hyprcursor,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "posy-cursors-hyprcursor";
-+  version = "1.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "Morxemplum";
-+    repo = "posys-cursor-scalable";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-tbNMFTam2msn3z+COLr/CWXEVIuLR/6o/uaNF3kzs38=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ hyprcursor ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    hyprcursor-util --create hyprcursor_themes/white
-+    hyprcursor-util --create hyprcursor_themes/black
-+    hyprcursor-util --create hyprcursor_themes/mono
-+    hyprcursor-util --create hyprcursor_themes/mono_black
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/icons
-+    cp -r hyprcursor_themes/theme_* $out/share/icons
-+    cd $out/share/icons
-+    for dir in theme_*; do mv "$dir" "''${dir#theme_}"; done
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Posy's Improved Cursors for Hyprcursor";
-+    homepage = "https://github.com/Morxemplum/posys-cursor-scalable";
-+    platforms = lib.platforms.unix;
-+    license = lib.licenses.cc-by-nc-40;
-+    maintainers = with lib.maintainers; [ mkez ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428843
+base-commit: 8076a02620d34016ae2d4c3ec7aadc9213d81fed
