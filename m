@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] ustreamer: 6.31 -> 6.39
-Date: Sun, 27 Jul 2025 19:38:42 +0000
-Message-ID: <428917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ustreamer: 6.31 -> 6.39
+Date: Sun, 27 Jul 2025 19:38:43 +0000
+Message-ID: <428705.c3124684435@nixpkgs.nixlore.dev>
+In-Reply-To: <428705@nixpkgs.nixlore.dev>
+References: <428705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428705#issuecomment-3124684435
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #428705.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428917
-base-commit: 613ea8c1cfcf8fd760b9557426889e4483d6496f
+Successfully created backport PR for `release-25.05`:
+- #428917
