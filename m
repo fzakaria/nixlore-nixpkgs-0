@@ -1,53 +1,66 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rkik: init at 0.5.0
-Date: Sun, 27 Jul 2025 04:00:10 +0000
-Message-ID: <428757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rkik: init at 0.5.0
+Date: Sun, 27 Jul 2025 04:00:11 +0000
+Message-ID: <428757.patch.66c87bfce218@nixpkgs.nixlore.dev>
+In-Reply-To: <428757@nixpkgs.nixlore.dev>
+References: <428757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428757/commits/66c87bfce21887703785f0e96937a8b6b4fb640a
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- ~~Nixpkgs Release Notes~~
-  - [ ] ~~Package update: when the change is major or breaking.~~
-- ~~NixOS Release Notes~~
-  - [ ] ~~Module addition: when adding a new NixOS module.~~
-  - [ ] ~~Module update: when the change is significant.~~
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/rk/rkik/package.nix | 41 ++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/rk/rkik/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428757
-base-commit: 8331663fa9a74927136758a930d278b594cf615d
+diff --git a/pkgs/by-name/rk/rkik/package.nix b/pkgs/by-name/rk/rkik/package.nix
+new file mode 100644
+index 000000000000..49caaa95ef36
+--- /dev/null
++++ b/pkgs/by-name/rk/rkik/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rkik";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "aguacero7";
++    repo = "rkik";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-MVNqc0IHFZTi3Vz1OeKeRrKbk4kcM3GvfTPajs+FHew=";
++  };
++
++  cargoHash = "sha256-CuFQFHN9O/bnZ32sQoj4aduLECpKmBXfJt5n0IH/5Tc=";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Command-line tool for querying NTP servers and comparing clock offsets";
++    longDescription = ''
++      Most systems rely on a daemon (like chronyd or ntpd) to
++      synchronize time. But what if you just want to inspect the
++      current offset between your system clock and one or more NTP
++      servers — without root, without sync, and without installing
++      anything heavyweight?
++
++      RKIK is a Rust-based CLI tool designed for stateless and passive
++      NTP inspection, just as dig or ping are for DNS and ICMP.
++    '';
++    homepage = "https://github.com/aguacero7/rkik";
++    changelog = "https://github.com/aguacero7/rkik/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "rkik";
++  };
++})
