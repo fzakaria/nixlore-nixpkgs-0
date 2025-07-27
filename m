@@ -1,41 +1,58 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop `anatolypopov`
-Date: Sun, 27 Jul 2025 07:18:53 +0000
-Message-ID: <428793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop `anatolypopov`
+Date: Sun, 27 Jul 2025 07:18:54 +0000
+Message-ID: <428793.patch.27128e1cbc40@nixpkgs.nixlore.dev>
+In-Reply-To: <428793@nixpkgs.nixlore.dev>
+References: <428793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428793/commits/27128e1cbc40886c7efde1e62716aa4485a35e54
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since [May 2024](https://github.com/NixOS/nixpkgs/issues?q=author%3Aanatolypopov), has not reviewed anything since [Mars 2023](https://github.com/NixOS/nixpkgs/pulls?q=reviewed-by%3Aanatolypopov+), not maintaining anything since [#417617](https://github.com/NixOS/nixpkgs/pull/417617) where we did not get any reply at the time.
-
-In accordance with https://github.com/NixOS/nixpkgs/tree/master/maintainers#how-to-lose-maintainer-status, I will wait a week before merging. @anatolypopov, if you'd like to stay a maintainer, please speak up.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix                   | 6 ------
+ pkgs/applications/editors/jetbrains/bin/ides.json | 4 ++--
+ 2 files changed, 2 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428793
-base-commit: 9659930c2a1640dbd5f5fd5c52e134a1a306d51b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 39f8ece163fa..d61841665307 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1488,12 +1488,6 @@
+     name = "Anas Elgarhy";
+     keys = [ { fingerprint = "E10B D192 9231 08C7 3C35 7EC3 83E0 3DC6 F383 4086"; } ];
+   };
+-  AnatolyPopov = {
+-    email = "aipopov@live.ru";
+-    github = "AnatolyPopov";
+-    githubId = 2312534;
+-    name = "Anatolii Popov";
+-  };
+   andehen = {
+     email = "git@andehen.net";
+     github = "andehen";
+diff --git a/pkgs/applications/editors/jetbrains/bin/ides.json b/pkgs/applications/editors/jetbrains/bin/ides.json
+index 2d5495d68b69..2c17995dfa3b 100644
+--- a/pkgs/applications/editors/jetbrains/bin/ides.json
++++ b/pkgs/applications/editors/jetbrains/bin/ides.json
+@@ -73,7 +73,7 @@
+     "meta": {
+       "isOpenSource": true,
+       "description": "Free Java, Kotlin, Groovy and Scala IDE from jetbrains",
+-      "maintainers": [ "edwtjo", "gytis-ivaskevicius", "steinybot", "AnatolyPopov", "tymscar" ],
++      "maintainers": [ "edwtjo", "gytis-ivaskevicius", "steinybot", "tymscar" ],
+       "longDescription": "IDE for Java SE, Groovy & Scala development Powerful environment for building Google Android apps Integration with JUnit, TestNG, popular SCMs, Ant & Maven. Also known as IntelliJ.",
+       "homepage": "https://www.jetbrains.com/idea/"
+     }
+@@ -85,7 +85,7 @@
+     "meta": {
+       "isOpenSource": false,
+       "description": "Paid-for Java, Kotlin, Groovy and Scala IDE from jetbrains",
+-      "maintainers": [ "edwtjo", "gytis-ivaskevicius", "steinybot", "AnatolyPopov", "tymscar" ],
++      "maintainers": [ "edwtjo", "gytis-ivaskevicius", "steinybot", "tymscar" ],
+       "longDescription": "IDE for Java SE, Groovy & Scala development Powerful environment for building Google Android apps Integration with JUnit, TestNG, popular SCMs, Ant & Maven. Also known as IntelliJ.",
+       "homepage": "https://www.jetbrains.com/idea/"
+     }
