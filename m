@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] codex: 0.4.0 -> 0.10.0
-Date: Sun, 27 Jul 2025 21:59:48 +0000
-Message-ID: <428916.rc2234147803@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jul 2025 22:00:23 +0000
+Message-ID: <428916.rc2234147918@nixpkgs.nixlore.dev>
 In-Reply-To: <428916.patch.2dfd443beb8f@nixpkgs.nixlore.dev>
 References: <428916@nixpkgs.nixlore.dev> <428916.patch.2dfd443beb8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428916#discussion_r2234147803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428916#discussion_r2234147918
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +14,7 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
 > @@ -6,37 +6,73 @@
->    pkg-config,
+> [...]
 >    openssl,
 >    versionCheckHook,
 > +  stdenv,
@@ -22,7 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  installShellCompletions ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
 > +  git,
 > +  makeWrapper,
+> +  python3,
 
-```suggestion
-  makeBinaryWrapper,
-```
+Why is python3 required?
