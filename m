@@ -1,40 +1,35 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] koboldcpp: 1.96 -> 1.96.2
-Date: Sun, 27 Jul 2025 20:26:16 +0000
-Message-ID: <428922.patch.560547479b61@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] koboldcpp: remove `env.NIX_C{XX,}FLAGS_COMPILE`
+Date: Sun, 27 Jul 2025 20:26:17 +0000
+Message-ID: <428922.patch.f1e584bca043@nixpkgs.nixlore.dev>
 In-Reply-To: <428922@nixpkgs.nixlore.dev>
 References: <428922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428922/commits/560547479b6126e63e52023d0f3cc9d7dea22429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428922/commits/f1e584bca043d2962cae468e968987c3ee3fb355
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/LostRuins/koboldcpp/releases/tag/v1.96.2
-Diff: https://github.com/LostRuins/koboldcpp/compare/v1.96...v1.96.2
 ---
- pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ko/koboldcpp/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
 diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index 773bc43ed13d..06e3363e98ff 100644
+index 06e3363e98ff..02111ec70a3f 100644
 --- a/pkgs/by-name/ko/koboldcpp/package.nix
 +++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -41,13 +41,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "koboldcpp";
--  version = "1.96";
-+  version = "1.96.2";
+@@ -89,12 +89,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     (lib.optionals cublasSupport "CUDA_DOCKER_ARCH=${builtins.head cudaArches}")
+   ];
  
-   src = fetchFromGitHub {
-     owner = "LostRuins";
-     repo = "koboldcpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/kHx2v9g0o5eh38d9hlhc724vQNTXVpaX1GeQouJPhk=";
-+    hash = "sha256-OSAFJ2z6vSTTOovgcF/TZvug51uydmZmkjamN/xv2dc=";
-   };
+-  env = {
+-    # Fixes an issue where "fprintf" is being called with a format string that isn't a string literal
+-    NIX_CFLAGS_COMPILE = lib.optionalString vulkanSupport "-Wno-error=format-security";
+-    NIX_CXXFLAGS_COMPILE = lib.optionalString vulkanSupport "-Wno-error=format-security";
+-  };
+-
+   installPhase = ''
+     runHook preInstall
  
-   enableParallelBuilding = true;
