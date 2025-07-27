@@ -1,68 +1,54 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbootxyz-efi: 2.0.82 -> 2.0.87; modernize
-Date: Sun, 27 Jul 2025 18:11:08 +0000
-Message-ID: <428898.patch.ffc901364b48@nixpkgs.nixlore.dev>
-In-Reply-To: <428898@nixpkgs.nixlore.dev>
-References: <428898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.otr: init at 2.1.0
+Date: Sun, 27 Jul 2025 18:11:18 +0000
+Message-ID: <428899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428898/commits/ffc901364b4825dacbfabe95a1db01e41c3a6bf8
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428899
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release adds support for nixos 24.11 boot. (25.05 release is not
-cut by upstream yet.)
----
- pkgs/by-name/ne/netbootxyz-efi/package.nix | 32 ++++++++++++++--------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ne/netbootxyz-efi/package.nix b/pkgs/by-name/ne/netbootxyz-efi/package.nix
-index 63ce75a494cb..52503b1f04ab 100644
---- a/pkgs/by-name/ne/netbootxyz-efi/package.nix
-+++ b/pkgs/by-name/ne/netbootxyz-efi/package.nix
-@@ -1,23 +1,31 @@
- {
-   lib,
-+  stdenv,
-   fetchurl,
-+  nix-update-script,
- }:
- 
--let
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "netboot.xyz-efi";
--  version = "2.0.82";
--in
--fetchurl {
--  name = "${pname}-${version}";
-+  version = "2.0.87";
- 
--  url = "https://github.com/netbootxyz/netboot.xyz/releases/download/${version}/netboot.xyz.efi";
--  sha256 = "sha256-cO8MCkroQ0s/j8wnwwIWfnxEvChLeOZw+gD4wrYBAog=";
-+  src = fetchurl {
-+    url = "https://github.com/netbootxyz/netboot.xyz/releases/download/${finalAttrs.version}/netboot.xyz.efi";
-+    hash = "sha256-8kd17ChqLuVH5/OdPc2rVDKEDWHl9ZWLh8k+EBrCGH8=";
-+  };
-+
-+  dontUnpack = true;
-+
-+  postInstall = ''
-+    cp $src $out
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://netboot.xyz/";
-     description = "Tool to boot OS installers and utilities over the network, to be run from a bootloader";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ pinpox ];
--    platforms = platforms.linux;
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ pinpox ];
-   };
--}
-+})
+Closes: https://github.com/ngi-nix/projects/issues/1745
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428899
+base-commit: 4bf617675f043c4a47b0ca811a70c81ae6eb8e91
