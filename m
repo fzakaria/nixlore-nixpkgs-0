@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.digitalocean: 2.60.0 -> 2.61.0
-Date: Sun, 27 Jul 2025 16:21:17 +0000
-Message-ID: <428844.merged.1753633277@nixpkgs.nixlore.dev>
-In-Reply-To: <428844@nixpkgs.nixlore.dev>
-References: <428844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-ucm-conf: 1.2.12 -> 1.2.14
+Date: Sun, 27 Jul 2025 16:22:10 +0000
+Message-ID: <428744.closed.1753633330@nixpkgs.nixlore.dev>
+In-Reply-To: <428744@nixpkgs.nixlore.dev>
+References: <428744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428844
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428744
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e64302995fd5a321e660c77c69f794b4eb8b866b.
+Closed without merging.
