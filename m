@@ -1,23 +1,17 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
-Date: Sun, 27 Jul 2025 17:42:31 +0000
-Message-ID: <428733.c3124562118@nixpkgs.nixlore.dev>
-In-Reply-To: <428733@nixpkgs.nixlore.dev>
-References: <428733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] rustfinity: 0.2.13 -> 0.2.14
+Date: Sun, 27 Jul 2025 17:46:21 +0000
+Message-ID: <428835.r3059631559@nixpkgs.nixlore.dev>
+In-Reply-To: <428835@nixpkgs.nixlore.dev>
+References: <428835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#issuecomment-3124562118
-X-GitHub-Login: bryanhonof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428835#pullrequestreview-3059631559
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I had opened up #427011, but I haven't had time to review the other dependent failures. 
+Approved.
 
-Right, I should make it a habit to first check for other PRs. Sorry about that. 😅
-I've adopted your changes to the disabledTests list and the removal of the unused stdenv input.
-
-> @bryanhonof are you interested in joining the maintainer list with me? 😄
-
-Sure, sounds like fun. I was going to spend a little time looking through some of those dependent failures
-Although I'm getting the feeling it's due to some API changes in the library.
+Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>
