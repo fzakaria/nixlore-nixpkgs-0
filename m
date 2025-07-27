@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wineasio: 1.2.0 -> 1.3.0
-Date: Sun, 27 Jul 2025 13:51:21 +0000
-Message-ID: <428840.patch.429be34fbe19@nixpkgs.nixlore.dev>
-In-Reply-To: <428840@nixpkgs.nixlore.dev>
-References: <428840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: allow use with other WM/DE
+Date: Sun, 27 Jul 2025 13:55:34 +0000
+Message-ID: <428803.c3124435032@nixpkgs.nixlore.dev>
+In-Reply-To: <428803@nixpkgs.nixlore.dev>
+References: <428803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428840/commits/429be34fbe196d888de1a7f77ee81505ba3bae4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428803#issuecomment-3124435032
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wineasio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't think I'm configuring it correctly. I tried the standard login first but it keeps skipping the login and goes straight to a barebones/default hyprland session.
+```
+{ pkgs, lib, config, ...}:
+{
+  services.gnome.gnome-keyring.enable = true;
+  programs.seahorse.enable = true; # enable the graphical frontend for managing
 
-diff --git a/pkgs/by-name/wi/wineasio/package.nix b/pkgs/by-name/wi/wineasio/package.nix
-index 955951318877..21ddf7083b35 100644
---- a/pkgs/by-name/wi/wineasio/package.nix
-+++ b/pkgs/by-name/wi/wineasio/package.nix
-@@ -10,13 +10,13 @@
- 
- multiStdenv.mkDerivation rec {
-   pname = "wineasio";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "wineasio";
-     repo = "wineasio";
-     tag = "v${version}";
--    hash = "sha256-d5BGJAkaM5XZXyqm6K/UzFE4sD6QVHHGnLi1bcHxiaM=";
-+    hash = "sha256-Yw07XBzllbZ7l1XZcCvEaxZieaHLVxM5cmBM+HAjtQ4=";
-     fetchSubmodules = true;
-   };
- 
+  security.pam.services = {
+    greetd.enableGnomeKeyring = true;
+    greetd-password.enableGnomeKeyring = true;
+    login.enableGnomeKeyring = true;
+  };
+
+  services.displayManager = {
+    cosmic-greeter.enable = true;
+    autoLogin.enable = false;
+    cosmic-greeter.loginSessionCommand = ''
+        ${lib.getExe' pkgs.coreutils "env"} XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" systemd-cat -t cosmic-session ${lib.getExe' pkgs.cosmic-session "Hyprland  > /dev/null"}
+    '';
+  };
+
+  # Run XDG autostart, this is needed for a DE-less setup like Hyprland
+  services.xserver.desktopManager.runXdgAutostartIfNone = true;
+}
+```
+Also tried:
+```
+    cosmic-greeter.loginSessionCommand = "Hyprland  > /dev/null";
+```
