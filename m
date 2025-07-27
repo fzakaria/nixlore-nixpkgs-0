@@ -1,35 +1,55 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] config-lsp: init at 0.3.4
-Date: Sun, 27 Jul 2025 07:21:48 +0000
-Message-ID: <428713.rc2233821119@nixpkgs.nixlore.dev>
-In-Reply-To: <428713.patch.aee3fb3085fc@nixpkgs.nixlore.dev>
-References: <428713@nixpkgs.nixlore.dev> <428713.patch.aee3fb3085fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] palettum: init at 0.6.1
+Date: Sun, 27 Jul 2025 07:23:27 +0000
+Message-ID: <428795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428713#discussion_r2233821119
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428795
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/config-lsp/package.nix b/pkgs/by-name/co/config-lsp/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Finally a LSP for your config files: gitconfig, fstab, aliases, hosts, wireguard, ssh_config, sshd_config, and more to come!";
-> +    homepage = "https://git.myzel394.app/Myzel394/config-lsp";
-> +    platforms = lib.platforms.all;
-> +    maintainers = with maintainers; [ myzel394 ];
-> +    mainProgram = "config-lsp";
-> +  };
+[Palettum](https://github.com/arrowpc/palettum) is a web app and CLI tool that lets you recolor images, GIFs, and videos with any custom palette of your choosing.  It lets you apply any custom palette by either snapping each pixel to its closest color (ideal for pixel-art styles), or blending the palette as a filter for a smoother effect.
 
-```suggestion
-  meta = {
-    description = "Finally an LSP for your config files";
-    homepage = "https://git.myzel394.app/Myzel394/config-lsp";
-    platforms = lib.platforms.all;
-    maintainers = with lib.maintainers; [ myzel394 ];
-    mainProgram = "config-lsp";
-  };
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- ~~Nixpkgs Release Notes~~
+  - [ ] ~~Package update: when the change is major or breaking.~~
+- ~~NixOS Release Notes~~
+  - [ ] ~~Module addition: when adding a new NixOS module.~~
+  - [ ] ~~Module update: when the change is significant.~~
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428795
+base-commit: 96814bd9fedb14c9a35369dcf9ef2b0813baa5d7
