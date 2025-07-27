@@ -1,379 +1,188 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] steam: refactor and expose fhsenv building
-Date: Sun, 27 Jul 2025 10:33:25 +0000
-Message-ID: <428815.patch.55432fae0e46@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] heroic: use steam.buildRuntimeEnv
+Date: Sun, 27 Jul 2025 10:33:26 +0000
+Message-ID: <428815.patch.bcc93336cb6c@nixpkgs.nixlore.dev>
 In-Reply-To: <428815@nixpkgs.nixlore.dev>
 References: <428815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428815/commits/55432fae0e465683ea71bc18bd43334471ca0e0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428815/commits/bcc93336cb6cab56ae758bdee3dff4b1691da893
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have things that want a Steam Runtime-friendly fhsenv,
-for example umu-launcher and others. Expose that directly
-from the Steam package.
 ---
- pkgs/by-name/st/steam/package.nix | 318 ++++++++++++++++--------------
- pkgs/top-level/all-packages.nix   |   6 +-
- 2 files changed, 175 insertions(+), 149 deletions(-)
+ pkgs/by-name/he/heroic/package.nix | 148 +----------------------------
+ 1 file changed, 5 insertions(+), 143 deletions(-)
 
-diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
-index 57af5f00af64..06c08f7490ef 100644
---- a/pkgs/by-name/st/steam/package.nix
-+++ b/pkgs/by-name/st/steam/package.nix
-@@ -13,161 +13,191 @@
-   privateTmp ? true, # if the steam bubblewrap should isolate /tmp
+diff --git a/pkgs/by-name/he/heroic/package.nix b/pkgs/by-name/he/heroic/package.nix
+index d9410e5d606f..77dc9a494db8 100644
+--- a/pkgs/by-name/he/heroic/package.nix
++++ b/pkgs/by-name/he/heroic/package.nix
+@@ -1,160 +1,22 @@
+ {
+-  buildFHSEnv,
++  steam,
+   heroic-unwrapped,
+   extraPkgs ? pkgs: [ ],
+   extraLibraries ? pkgs: [ ],
  }:
- let
--  steamEnv =
-+  buildRuntimeEnv =
-     {
--      name,
--      runScript,
--      passthru ? { },
--      meta ? { },
--    }:
--    buildFHSEnv {
--      inherit
--        name
--        runScript
--        passthru
--        meta
--        privateTmp
--        ;
--
--      multiArch = true;
--      includeClosures = true;
--
--      # https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/distro-assumptions.md#command-line-tools
--      targetPkgs =
--        pkgs:
--        with pkgs;
--        [
--          steam-unwrapped
--
--          bash
--          coreutils
--          file
--          lsb-release # not documented, called from Big Picture
--          pciutils # not documented, complains about lspci on startup
--          glibc_multi.bin
--          xdg-utils # calls xdg-open occasionally
--          xz
--          zenity
--
--          # Steam expects it to be /sbin specifically
--          (pkgs.runCommand "sbin-ldconfig" { } ''
--            mkdir -p $out/sbin
--            ln -s /bin/ldconfig $out/sbin/ldconfig
--          '')
--
--          # crashes on startup if it can't find libX11 locale files
--          (pkgs.runCommand "xorg-locale" { } ''
--            mkdir -p $out
--            ln -s ${xorg.libX11}/share $out/share
--          '')
--        ]
--        ++ extraPkgs pkgs;
--
--      # https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/distro-assumptions.md#shared-libraries
--      multiPkgs =
--        pkgs:
--        with pkgs;
--        [
--          glibc
--          libxcrypt
--          libGL
--
--          libdrm
--          libgbm
--          udev
--          libudev0-shim
--          libva
--          vulkan-loader
--
--          networkmanager
--          # not documented, used for network status things in Big Picture
--          # FIXME: figure out how to only build libnm?
--          libcap # not documented, required by srt-bwrap
--        ]
--        ++ extraLibraries pkgs;
--
--      extraInstallCommands = lib.optionalString (steam-unwrapped != null) ''
--        ln -s ${steam-unwrapped}/share $out/share
--      '';
--
--      profile = ''
--        # prevents log spam from SteamRT GTK trying to load host GIO modules
--        unset GIO_EXTRA_MODULES
--
--        # udev event notifications don't work reliably inside containers.
--        # SDL2 already tries to automatically detect flatpak and pressure-vessel
--        # and falls back to inotify-based discovery [1]. We make SDL2 do the
--        # same by telling it explicitly.
--        #
--        # [1] <https://github.com/libsdl-org/SDL/commit/8e2746cfb6e1f1a1da5088241a1440fd2535e321>
--        export SDL_JOYSTICK_DISABLE_UDEV=1
--
--        # This is needed for IME (e.g. iBus, fcitx5) to function correctly on non-CJK locales
--        # https://github.com/ValveSoftware/steam-for-linux/issues/781#issuecomment-2004757379
--        export GTK_IM_MODULE='xim'
--
--        # See https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/distro-assumptions.md#graphics-driver
--        export LIBGL_DRIVERS_PATH=/run/opengl-driver/lib/dri:/run/opengl-driver-32/lib/dri
--        export __EGL_VENDOR_LIBRARY_DIRS=/run/opengl-driver/share/glvnd/egl_vendor.d:/run/opengl-driver-32/share/glvnd/egl_vendor.d
--        export LIBVA_DRIVERS_PATH=/run/opengl-driver/lib/dri:/run/opengl-driver-32/lib/dri
--        export VDPAU_DRIVER_PATH=/run/opengl-driver/lib/vdpau:/run/opengl-driver-32/lib/vdpau
--
--        # Steam gets confused by the symlinks to bind mounts to symlinks /etc/localtime ends up being, so help it out.
--        # See also: https://github.com/flathub/com.valvesoftware.Steam/blob/28481f09f33c12b6ac7421d13af9ed1523c54ec4/steam_wrapper/steam_wrapper.py#L160
--        if [ -z ''${TZ+x} ]; then
--          new_TZ="$(readlink -f /etc/localtime | grep -P -o '(?<=/zoneinfo/).*$')"
--          if [ $? -eq 0 ]; then
--            export TZ="$new_TZ"
-+      extraPkgs ? pkgs: [ ],
-+      extraLibraries ? pkgs: [ ],
-+      extraProfile ? "",
-+      extraPreBwrapCmds ? "",
-+      extraBwrapArgs ? [ ],
-+      extraEnv ? { },
-+      ...
-+    }@args:
-+    buildFHSEnv (
-+      (builtins.removeAttrs args [
-+        "extraPkgs"
-+        "extraLibraries"
-+        "extraProfile"
-+        "extraPreBwrapCmds"
-+        "extraBwrapArgs"
-+        "extraArgs"
-+        "extraEnv"
-+      ])
-+      // {
-+        inherit privateTmp;
-+
-+        multiArch = true;
-+        includeClosures = true;
-+
-+        # https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/distro-assumptions.md#command-line-tools
-+        targetPkgs =
-+          pkgs:
-+          with pkgs;
-+          [
-+            bash
-+            coreutils
-+            file
-+            lsb-release # not documented, called from Big Picture
-+            pciutils # not documented, complains about lspci on startup
-+            glibc_multi.bin
-+            xdg-utils # calls xdg-open occasionally
-+            xz
-+            zenity
-+
-+            # Steam expects it to be /sbin specifically
-+            (pkgs.runCommand "sbin-ldconfig" { } ''
-+              mkdir -p $out/sbin
-+              ln -s /bin/ldconfig $out/sbin/ldconfig
-+            '')
-+
-+            # crashes on startup if it can't find libX11 locale files
-+            (pkgs.runCommand "xorg-locale" { } ''
-+              mkdir -p $out
-+              ln -s ${xorg.libX11}/share $out/share
-+            '')
-+          ]
-+          ++ extraPkgs pkgs;
-+
-+        # https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/distro-assumptions.md#shared-libraries
-+        multiPkgs =
-+          pkgs:
-+          with pkgs;
-+          [
-+            glibc
-+            libxcrypt
-+            libGL
-+
-+            libdrm
-+            libgbm
-+            udev
-+            libudev0-shim
-+            libva
-+            vulkan-loader
-+
-+            networkmanager
-+            # not documented, used for network status things in Big Picture
-+            # FIXME: figure out how to only build libnm?
-+            libcap # not documented, required by srt-bwrap
-+          ]
-+          ++ extraLibraries pkgs;
-+
-+        profile = ''
-+          # prevents log spam from SteamRT GTK trying to load host GIO modules
-+          unset GIO_EXTRA_MODULES
-+
-+          # udev event notifications don't work reliably inside containers.
-+          # SDL2 already tries to automatically detect flatpak and pressure-vessel
-+          # and falls back to inotify-based discovery [1]. We make SDL2 do the
-+          # same by telling it explicitly.
-+          #
-+          # [1] <https://github.com/libsdl-org/SDL/commit/8e2746cfb6e1f1a1da5088241a1440fd2535e321>
-+          export SDL_JOYSTICK_DISABLE_UDEV=1
-+
-+          # This is needed for IME (e.g. iBus, fcitx5) to function correctly on non-CJK locales
-+          # https://github.com/ValveSoftware/steam-for-linux/issues/781#issuecomment-2004757379
-+          export GTK_IM_MODULE='xim'
-+
-+          # See https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/distro-assumptions.md#graphics-driver
-+          export LIBGL_DRIVERS_PATH=/run/opengl-driver/lib/dri:/run/opengl-driver-32/lib/dri
-+          export __EGL_VENDOR_LIBRARY_DIRS=/run/opengl-driver/share/glvnd/egl_vendor.d:/run/opengl-driver-32/share/glvnd/egl_vendor.d
-+          export LIBVA_DRIVERS_PATH=/run/opengl-driver/lib/dri:/run/opengl-driver-32/lib/dri
-+          export VDPAU_DRIVER_PATH=/run/opengl-driver/lib/vdpau:/run/opengl-driver-32/lib/vdpau
-+
-+          # Steam gets confused by the symlinks to bind mounts to symlinks /etc/localtime ends up being, so help it out.
-+          # See also: https://github.com/flathub/com.valvesoftware.Steam/blob/28481f09f33c12b6ac7421d13af9ed1523c54ec4/steam_wrapper/steam_wrapper.py#L160
-+          if [ -z ''${TZ+x} ]; then
-+            new_TZ="$(readlink -f /etc/localtime | grep -P -o '(?<=/zoneinfo/).*$')"
-+            if [ $? -eq 0 ]; then
-+              export TZ="$new_TZ"
-+            fi
-           fi
--        fi
  
--        set -a
--        ${lib.toShellVars extraEnv}
--        set +a
-+          set -a
-+          ${lib.toShellVars extraEnv}
-+          set +a
+-buildFHSEnv {
++steam.buildRuntimeEnv {
+   pname = "heroic";
+-  inherit (heroic-unwrapped) version;
++  inherit (heroic-unwrapped) version meta;
  
--        ${extraProfile}
--      '';
-+          ${extraProfile}
-+        '';
+   runScript = "heroic";
  
--      inherit extraPreBwrapCmds;
-+        inherit extraPreBwrapCmds;
+-  # Many Wine and native games need 32-bit libraries.
+-  multiArch = true;
+-
+-  # required by Electron
+-  unshareIpc = false;
+-
+-  targetPkgs =
+-    pkgs:
+-    with pkgs;
+-    [
+-      heroic-unwrapped
+-      gamemode
+-      curl
+-      gawk
+-      zenity
+-      kdePackages.kdialog
+-      mangohud
+-      net-tools
+-      opencl-headers
+-      p7zip
+-      pciutils
+-      perl
+-      psmisc
+-      python3
+-      umu-launcher
+-      unzip
+-      which
+-      xorg.xrandr
+-      zstd
+-    ]
+-    ++ extraPkgs pkgs;
+-
+-  multiPkgs =
+-    let
+-      xorgDeps =
+-        pkgs: with pkgs.xorg; [
+-          libICE
+-          libpthreadstubs
+-          libSM
+-          libX11
+-          libXaw
+-          libxcb
+-          libXcomposite
+-          libXcursor
+-          libXdmcp
+-          libXext
+-          libXfixes
+-          libXi
+-          libXinerama
+-          libXmu
+-          libXrandr
+-          libXrender
+-          libXScrnSaver
+-          libXt
+-          libXtst
+-          libXv
+-          libXxf86vm
+-        ];
+-      gstreamerDeps =
+-        pkgs: with pkgs.gst_all_1; [
+-          gstreamer
+-          gst-plugins-base
+-          gst-plugins-good
+-          gst-plugins-ugly
+-          gst-plugins-bad
+-          gst-libav
+-        ];
+-    in
+-    pkgs:
+-    with pkgs;
+-    [
+-      alsa-lib
+-      alsa-plugins
+-      bash
+-      cabextract
+-      cairo
+-      coreutils
+-      cups
+-      dbus
+-      freealut
+-      freetype
+-      fribidi
+-      giflib
+-      glib
+-      gnutls
+-      gtk3
+-      icu
+-      lcms2
+-      libevdev
+-      libgcrypt
+-      libGLU
+-      libglvnd
+-      libgpg-error
+-      libgudev
+-      libjpeg
+-      libkrb5
+-      libmpeg2
+-      libogg
+-      libopus
+-      libpng
+-      libpulseaudio
+-      libselinux
+-      libsndfile
+-      libtheora
+-      libtiff
+-      libunwind
+-      libusb1
+-      libv4l
+-      libva
+-      libvdpau
+-      libvorbis
+-      libvpx
+-      libwebp
+-      libxkbcommon
+-      libxml2
+-      mpg123
+-      ncurses
+-      ocl-icd
+-      openal
+-      openldap
+-      openssl
+-      pango
+-      pipewire
+-      samba4
+-      sane-backends
+-      SDL2
+-      speex
+-      sqlite
+-      udev
+-      unixODBC
+-      util-linux
+-      vulkan-loader
+-      wayland
+-      zlib
+-    ]
+-    ++ xorgDeps pkgs
+-    ++ gstreamerDeps pkgs
+-    ++ extraLibraries pkgs;
++  extraPkgs = pkgs: [ heroic-unwrapped ] ++ extraPkgs pkgs;
++  inherit extraLibraries;
  
--      extraBwrapArgs = [
--        # Steam will dump crash reports here, make those more accessible
--        "--bind-try /tmp/dumps /tmp/dumps"
--      ]
--      ++ extraBwrapArgs;
--    };
-+        extraBwrapArgs = [
-+          # Steam will dump crash reports here, make those more accessible
-+          "--bind-try /tmp/dumps /tmp/dumps"
-+        ]
-+        ++ extraBwrapArgs;
-+      }
-+    );
- in
--steamEnv {
--  name = "steam";
-+buildRuntimeEnv {
-+  pname = "steam";
-+  inherit (steam-unwrapped) version meta;
-+
-+  extraPkgs = pkgs: [ steam-unwrapped ] ++ extraPkgs pkgs;
-+  inherit
-+    extraLibraries
-+    extraProfile
-+    extraPreBwrapCmds
-+    extraBwrapArgs
-+    extraEnv
-+    ;
- 
-   runScript = writeShellScript "steam-wrapped" ''
-     exec steam ${extraArgs} "$@"
+   extraInstallCommands = ''
+     mkdir -p $out/share
+     ln -s ${heroic-unwrapped}/share/applications $out/share
+     ln -s ${heroic-unwrapped}/share/icons $out/share
    '';
- 
--  passthru.run = steamEnv {
--    name = "steam-run";
 -
--    runScript = writeShellScript "steam-run" ''
--      if [ $# -eq 0 ]; then
--        echo "Usage: steam-run command-to-run args..." >&2
--        exit 1
--      fi
--
--      exec "$@"
--    '';
--
--    meta = (steam-unwrapped.meta or { }) // {
--      description = "Run commands in the same FHS environment that is used for Steam";
--      mainProgram = "steam-run";
--      name = "steam-run";
--      # steam-run itself is just a script that lives in nixpkgs (which is licensed under MIT).
--      # steam is a dependency and already unfree, so normal steam-run will not install without
--      # allowing unfree packages or appropriate `allowUnfreePredicate` rules.
--      license = lib.licenses.mit;
--    };
--  };
-+  extraInstallCommands = ''
-+    ln -s ${steam-unwrapped}/share $out/share
-+  '';
-+
-+  passthru =
-+    let
-+      makeSteamRun =
-+        package:
-+        buildRuntimeEnv {
-+          name = "steam-run";
-+
-+          extraPkgs = pkgs: package ++ extraPkgs pkgs;
-+
-+          inherit
-+            extraLibraries
-+            extraProfile
-+            extraPreBwrapCmds
-+            extraBwrapArgs
-+            extraEnv
-+            ;
-+
-+          runScript = writeShellScript "steam-run" ''
-+            if [ $# -eq 0 ]; then
-+              echo "Usage: steam-run command-to-run args..." >&2
-+              exit 1
-+            fi
-+
-+            exec "$@"
-+          '';
-+
-+          meta = {
-+            description = "Run commands in the same FHS environment that is used for Steam";
-+            mainProgram = "steam-run";
-+            name = "steam-run";
-+            license = lib.licenses.mit;
-+          };
-+        };
-+    in
-+    {
-+      inherit buildRuntimeEnv;
- 
--  meta = (steam-unwrapped.meta or { }) // {
--    description = "Steam dependencies (dummy package, do not use)";
--  };
-+      run = makeSteamRun [ steam-unwrapped ];
-+      run-free = makeSteamRun [ ];
-+    };
+-  meta = heroic-unwrapped.meta;
  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index affa0ae81764..6a374f0ce565 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14922,11 +14922,7 @@ with pkgs;
-   springLobby = callPackage ../games/spring/springlobby.nix { };
- 
-   steam-run = steam.run;
--
--  # This exists so Hydra tries to build all of Steam's dependencies.
--  steam-fhsenv-without-steam = steam.override { steam-unwrapped = null; };
--
--  steam-run-free = steam-fhsenv-without-steam.run;
-+  steam-run-free = steam.run-free;
- 
-   steamback = python3.pkgs.callPackage ../tools/games/steamback { };
- 
