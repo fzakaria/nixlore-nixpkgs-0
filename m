@@ -1,25 +1,48 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtgreet: 2.0.3.95 -> 2.0.4
-Date: Sun, 27 Jul 2025 13:26:42 +0000
-Message-ID: <428664.rc2233983278@nixpkgs.nixlore.dev>
-In-Reply-To: <428664.rc2233877663@nixpkgs.nixlore.dev>
-References: <428664@nixpkgs.nixlore.dev> <428664.rc2233877663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown-oxide: 0.25.4 -> 0.25.5
+Date: Sun, 27 Jul 2025 13:29:24 +0000
+Message-ID: <428715.c3124414996@nixpkgs.nixlore.dev>
+In-Reply-To: <428715@nixpkgs.nixlore.dev>
+References: <428715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428664#discussion_r2233983278
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428715#issuecomment-3124414996
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/greetd/qtgreet.nix b/pkgs/applications/display-managers/greetd/qtgreet.nix
-> @@ -17,7 +17,7 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "qtgreet";
-> -  version = "2.0.3.95";
-> +  version = "2.0.4";
+## `nixpkgs-review` result
 
-On second look, there doesn't even seem to be a 2.0.4 tag on the upstream repo?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Edit: never mind, I was confused by the GitHub repo, the tag does exist on GitLab
+Command: `nixpkgs-review pr 428715`
+Commit: `fd2c65eb8fa56c8324fdab0d9709c9cf2cf181f5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- markdown-oxide
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- markdown-oxide
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- markdown-oxide
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- markdown-oxide
