@@ -1,41 +1,19 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kora-icon-theme: migrate to by-name
-Date: Sun, 27 Jul 2025 14:54:23 +0000
-Message-ID: <428855.c3124471907@nixpkgs.nixlore.dev>
-In-Reply-To: <428855@nixpkgs.nixlore.dev>
-References: <428855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nats-py: 2.10.0 -> 2.11.0
+Date: Sun, 27 Jul 2025 14:54:25 +0000
+Message-ID: <428727.r3059582549@nixpkgs.nixlore.dev>
+In-Reply-To: <428727@nixpkgs.nixlore.dev>
+References: <428727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428855#issuecomment-3124471907
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428727#pullrequestreview-3059582549
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Change looks good to me.
 
-Command: `nixpkgs-review pr 428855`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16552350196
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
