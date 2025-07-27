@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-deepseek: 0.1.3 -> 0.1.4
-Date: Sun, 27 Jul 2025 22:53:01 +0000
-Message-ID: <428817.r3059709197@nixpkgs.nixlore.dev>
-In-Reply-To: <428817@nixpkgs.nixlore.dev>
-References: <428817@nixpkgs.nixlore.dev>
+Subject: Re: nixos/syncthing: does not accept key and cert per sops
+Date: Sun, 27 Jul 2025 22:54:56 +0000
+Message-ID: <428930.reopened.1753656896@nixpkgs.nixlore.dev>
+In-Reply-To: <428930@nixpkgs.nixlore.dev>
+References: <428930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428817#pullrequestreview-3059709197
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428930
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Reopened.
