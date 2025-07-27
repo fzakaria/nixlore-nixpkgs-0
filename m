@@ -1,29 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsign: init at 0.7
-Date: Sun, 27 Jul 2025 07:35:51 +0000
-Message-ID: <428702.rc2233830165@nixpkgs.nixlore.dev>
-In-Reply-To: <428702.patch.cfb99f1c895b@nixpkgs.nixlore.dev>
-References: <428702@nixpkgs.nixlore.dev> <428702.patch.cfb99f1c895b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/opengist: init module
+Date: Sun, 27 Jul 2025 07:37:14 +0000
+Message-ID: <428674.rc2233830570@nixpkgs.nixlore.dev>
+In-Reply-To: <428674.patch.5973dd62eb11@nixpkgs.nixlore.dev>
+References: <428674@nixpkgs.nixlore.dev> <428674.patch.5973dd62eb11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428702#discussion_r2233830165
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428674#discussion_r2233830570
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zs/zsign/package.nix b/pkgs/by-name/zs/zsign/package.nix
-> @@ -0,0 +1,62 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  stdenv,
-> +  openssl,
-> +  pkg-config,
-> +  minizip,
-> +  zlib,
+> diff --git a/nixos/modules/services/development/opengist.nix b/nixos/modules/services/development/opengist.nix
+> @@ -0,0 +1,194 @@
+> [...]
+> +      ]
+> +      ++ lib.optionals cfg.settings."ssh.git-enabled" [
+> +        pkgs.openssh
+> +      ];
+> +
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        ExecStart = "${cfg.package}/bin/opengist --config ${configurationFile}";
 
-```suggestion
-  zlib,
-  versionCheckHook,
-```
+Can we use `lib.getExe` here?
