@@ -1,74 +1,58 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] umu-launcher: use steam.buildRuntimeEnv
-Date: Sun, 27 Jul 2025 10:33:27 +0000
-Message-ID: <428815.patch.3f94560d8672@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] buildFHSEnv: skip other fhsenvs for includeClosures
+Date: Sun, 27 Jul 2025 10:33:28 +0000
+Message-ID: <428815.patch.246199e41161@nixpkgs.nixlore.dev>
 In-Reply-To: <428815@nixpkgs.nixlore.dev>
 References: <428815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428815/commits/3f94560d867213e66db219417d906e4790387823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428815/commits/246199e41161f534cfcc558f7f0cde92633bb121
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/um/umu-launcher/package.nix | 31 ++++++------------------
- 1 file changed, 7 insertions(+), 24 deletions(-)
+ .../rootfs-builder/src/main.rs                    | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/by-name/um/umu-launcher/package.nix b/pkgs/by-name/um/umu-launcher/package.nix
-index 8c1c23d66d8e..6fcdd81b0036 100644
---- a/pkgs/by-name/um/umu-launcher/package.nix
-+++ b/pkgs/by-name/um/umu-launcher/package.nix
-@@ -1,5 +1,4 @@
- {
--  buildFHSEnv,
-   lib,
-   steam,
-   umu-launcher-unwrapped,
-@@ -7,27 +6,17 @@
-   extraLibraries ? pkgs: [ ],
-   extraProfile ? "", # string to append to shell profile
-   extraEnv ? { }, # Environment variables to include in shell profile
--  withMultiArch ? true, # Many Wine games need 32-bit libraries.
- }:
--let
--  # Steam is not a dependency, but we re-use some of its implementation
--  steam' = steam.override {
--    inherit extraEnv extraProfile;
--  };
--in
--buildFHSEnv {
-+steam.buildRuntimeEnv {
-   pname = "umu-launcher";
-   inherit (umu-launcher-unwrapped) version meta;
- 
--  targetPkgs =
--    pkgs:
--    [
--      # Use umu-launcher-unwrapped from the package args, to support overriding
--      umu-launcher-unwrapped
--    ]
--    ++ extraPkgs pkgs;
--  multiPkgs = extraLibraries;
--  multiArch = withMultiArch;
-+  extraPkgs = pkgs: [ umu-launcher-unwrapped ] ++ extraPkgs pkgs;
-+  inherit
-+    extraLibraries
-+    extraProfile
-+    extraEnv
-+    ;
- 
-   executableName = umu-launcher-unwrapped.meta.mainProgram;
-   runScript = lib.getExe umu-launcher-unwrapped;
-@@ -41,10 +30,4 @@ buildFHSEnv {
-     ln -s ${umu-launcher-unwrapped}/lib $out/lib
-     ln -s ${umu-launcher-unwrapped}/share $out/share
-   '';
--
--  # For umu & proton, we need roughly the same environment as Steam.
--  # For simplicity, we use Steam's `profile` implementation.
--  # See https://github.com/NixOS/nixpkgs/pull/381047
--  # And https://github.com/NixOS/nixpkgs/issues/297662#issuecomment-2647656699
--  inherit (steam'.args) profile;
+diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs b/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
+index 4aebfe276520..bb323e71bd55 100644
+--- a/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
++++ b/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
+@@ -43,6 +43,8 @@ struct PriorityKey {
+     root_index: usize,
  }
+ 
++const FHSENV_MARKER_FILE: &str = "nix-support/is-fhsenv";
++
+ fn build_reference_map(refs: Vec<RefGraphNode>) -> HashMap<PathBuf, Vec<PathBuf>> {
+     refs.into_iter()
+         .map(|mut gn| {
+@@ -119,6 +121,11 @@ fn collect_candidate_paths(
+     let mut candidates: HashMap<_, Vec<_>> = HashMap::new();
+ 
+     for (path, priority) in paths {
++        if path.join(FHSENV_MARKER_FILE).exists() {
++            // is another fhsenv, skip it
++            continue;
++        }
++
+         for entry in WalkDir::new(&path).follow_links(true) {
+             let entry: PathBuf = match entry {
+                 Ok(ent) => {
+@@ -264,6 +271,14 @@ fn build_env(out: &Path, plan: HashMap<PathBuf, PathBuf>) -> anyhow::Result<()>
+             .with_context(|| format!("When symlinking {src:?} to {full_dest:?}"))?;
+     }
+ 
++    let marker = out.join(FHSENV_MARKER_FILE);
++    fs::create_dir_all(
++        marker
++            .parent()
++            .ok_or(anyhow!("marker file is in root, this should never happen"))?,
++    )?;
++    fs::write(marker, [])?;
++
+     Ok(())
+ }
+ 
