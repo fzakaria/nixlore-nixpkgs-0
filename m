@@ -1,31 +1,20 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pymonoprice: init at 0.5
-Date: Sun, 27 Jul 2025 04:35:25 +0000
-Message-ID: <428764.c3123896671@nixpkgs.nixlore.dev>
-In-Reply-To: <428764@nixpkgs.nixlore.dev>
-References: <428764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] installer/nixos-generate-config: remove broadcom_sta
+Date: Sun, 27 Jul 2025 04:36:23 +0000
+Message-ID: <428765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428764#issuecomment-3123896671
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428765
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #426831.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428764`
-Commit: `42fa475614da6c990bca1a1f40182dab9eefa0e9`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.monoprice
-- python312Packages.pymonoprice
-- python312Packages.pymonoprice.dist
-- python313Packages.pymonoprice
-- python313Packages.pymonoprice.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/428765
+base-commit: 3fae474b46b914cd3f5d43e7af0e2e3defda5b90
