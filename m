@@ -1,15 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon-tweaks: 2.3.0 -> 2.4.0
-Date: Sun, 27 Jul 2025 09:17:34 +0000
-Message-ID: <428748.merged.1753607854@nixpkgs.nixlore.dev>
-In-Reply-To: <428748@nixpkgs.nixlore.dev>
-References: <428748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] koka: 3.1.2 -> 3.2.2
+Date: Sun, 27 Jul 2025 09:18:04 +0000
+Message-ID: <428791.c3124255149@nixpkgs.nixlore.dev>
+In-Reply-To: <428791@nixpkgs.nixlore.dev>
+References: <428791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428748
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428791#issuecomment-3124255149
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8c5a1dbfc7f161e58bf08546945a54a88b22294.
+I have:
+
+1. Fixed the build failure and upgraded to version 3.2.2　(db203fff5ecbcb528c03770ce0bfde09749df1e3)
+2. Migrated to `pkgs/by-name` (e0bac290b98c92037c6fb7737557cf45be72325a)
+3. Aligned dependencies with [koka/koka.cabal](https://github.com/koka-lang/koka/blob/v3.2.2/koka.cabal) (0b5647dabd4a17cd03f43dc73143d63c13957cce)
+
+@siraben, @sternenseemann, please review!
