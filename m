@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owi: 0.2-unstable-2025-07-11 -> 0.2-unstable-2025-07-23
-Date: Sun, 27 Jul 2025 12:39:08 +0000
-Message-ID: <428381.merged.1753619948@nixpkgs.nixlore.dev>
-In-Reply-To: <428381@nixpkgs.nixlore.dev>
-References: <428381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immersed: 10.6.0 -> 10.9.0
+Date: Sun, 27 Jul 2025 13:54:40 +0000
+Message-ID: <428373.c3124434480@nixpkgs.nixlore.dev>
+In-Reply-To: <428373@nixpkgs.nixlore.dev>
+References: <428373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428381
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428373#issuecomment-3124434480
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8f693dd21adba8aa267f019f617e789ff2c1c68.
+> I sold meta quest2 a few months ago for money. Therefore, I would like to stop being the maintainer, is that a problem? So... If I can stop, do you know what the workflow would be for this?
+
+Just open a PR and ping me. This should be accepted pretty much immediately. 
+
+Unfortunately, I _also_ will lose access to my Quest when going back to college, but I at least will try to keep it up to date.
