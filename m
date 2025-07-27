@@ -1,90 +1,88 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] github-desktop: 3.4.13 -> 3.5.7
-Date: Sun, 27 Jul 2025 01:35:29 +0000
-Message-ID: <428742.patch.4304e214d08f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] github-desktop: add update script
+Date: Sun, 27 Jul 2025 01:35:30 +0000
+Message-ID: <428742.patch.93a1818f1be1@nixpkgs.nixlore.dev>
 In-Reply-To: <428742@nixpkgs.nixlore.dev>
 References: <428742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428742/commits/4304e214d08f35aa2304030762bc99bfb9a65998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428742/commits/93a1818f1be1ea45b0a53cbdb1f212424214a1ce
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/github-desktop/package.nix | 31 +++++++++++++++++-----
- 1 file changed, 25 insertions(+), 6 deletions(-)
+ pkgs/by-name/gi/github-desktop/package.nix    | 17 ++++++++++++
+ .../gi/github-desktop/update-yarn-caches.sh   | 27 +++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+ create mode 100755 pkgs/by-name/gi/github-desktop/update-yarn-caches.sh
 
 diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
-index 06e539a1257f..13789c630c27 100644
+index 13789c630c27..da9ad0ae1bdc 100644
 --- a/pkgs/by-name/gi/github-desktop/package.nix
 +++ b/pkgs/by-name/gi/github-desktop/package.nix
-@@ -27,17 +27,19 @@
+@@ -23,6 +23,9 @@
+   gnome-keyring,
+   libsecret,
+   curl,
++
++  _experimental-update-script-combinators,
++  nix-update-script,
+ }:
  
  let
-   inherit (stdenv.hostPlatform.node) arch platform;
-+  cacheRootHash = "sha256-mR5geiPPAv+oK1efT3pMfnUT1keOxB8Ge1yiq4hLtj0=";
-+  cacheAppHash = "sha256-y8brlXwBur2RqJD8xlpA9ivg09xIDBuAtolhyzYkRx4=";
- in
+@@ -177,6 +180,20 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "github-desktop";
--  version = "3.4.13";
-+  version = "3.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "desktop";
-     repo = "desktop";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-srXX49sXJnxa/7GQzP1pdJ77qeZbK1Ge8OPfrq3s5m8=";
-+    hash = "sha256-H6FPMp+Y3PmRtuaOVX+8Yd3a5JA+zvLeGeLp99X1+y0=";
-     fetchSubmodules = true;
-     postCheckout = "git -C $out rev-parse HEAD > $out/.gitrev";
-   };
-@@ -75,13 +77,13 @@ stdenv.mkDerivation (finalAttrs: {
-   cacheRoot = fetchYarnDeps {
-     name = "${finalAttrs.pname}-cache-root";
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-PhjMY4bAt+Prx8tmgGCZ7fhAyKhOUudrJO9K8yr7F18=";
-+    hash = cacheRootHash;
-   };
- 
-   cacheApp = fetchYarnDeps {
-     name = "${finalAttrs.pname}-cache-app";
-     yarnLock = finalAttrs.src + "/app/yarn.lock";
--    hash = "sha256-eW3G4saTbjRUexgg+n0z4EU1YtAgvSoW+uU0rNZZ1l0=";
-+    hash = cacheAppHash;
-   };
- 
-   dontYarnInstallDeps = true;
-@@ -100,10 +102,27 @@ stdenv.mkDerivation (finalAttrs: {
-       --prefix PATH : ${lib.makeBinPath [ git-lfs ]}
- 
- 
--    for native in fs-admin keytar desktop-trampoline windows-argv-parser; do
--      yarn --offline --cwd app/node_modules/$native build
-+    # exception: printenvz needs `node-gyp` configure first for some reason
-+    pushd node_modules/printenvz
-+    node node_modules/.bin/node-gyp configure
-+    popd
++  passthru = {
++    inherit (finalAttrs) cacheRoot cacheApp;
++    updateScript = _experimental-update-script-combinators.sequence [
++      (nix-update-script {
++        extraArgs = [
++          "--version-regex"
++          ''^release-(\d\.\d\.\d)$''
++        ];
++      })
++      # TODO: in the future, use `nix-update --custom-dep`.
++      ./update-yarn-caches.sh
++    ];
++  };
 +
-+    declare -a natives=(
-+      app/node_modules/fs-admin
-+      app/node_modules/keytar
-+      app/node_modules/desktop-trampoline
-+      app/node_modules/windows-argv-parser
-+      node_modules/printenvz
-+    )
-+    for native in "''${natives[@]}"; do
-+      yarn --offline --cwd $native build
-     done
- 
-+    # exception: desktop-trampoline doesn't include `node-gyp rebuild` in its build script anymore
-+    pushd app/node_modules/desktop-trampoline
-+    node-gyp rebuild
-+    popd
+   meta = {
+     description = "GUI for managing Git and GitHub";
+     homepage = "https://desktop.github.com";
+diff --git a/pkgs/by-name/gi/github-desktop/update-yarn-caches.sh b/pkgs/by-name/gi/github-desktop/update-yarn-caches.sh
+new file mode 100755
+index 000000000000..21909d82c06e
+--- /dev/null
++++ b/pkgs/by-name/gi/github-desktop/update-yarn-caches.sh
+@@ -0,0 +1,27 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix gnused common-updater-scripts
 +
-     yarn compile:script
- 
-     touch electron
++set -euxo pipefail
++
++cd "$(dirname $0)"
++
++setKV() {
++  sed -i "s|$1 = \".*\"|$1 = \"${2:-}\"|" package.nix
++}
++
++for cache in cacheApp cacheRoot; do
++  hashKey="${cache}Hash"
++  setKV "$hashKey" sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
++
++  pushd ../../../..
++  set +e
++  newHash="$(nix-build --no-out-link -A github-desktop.$cache 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g')"
++  set -e
++  popd
++
++  if [ -z "$newHash" ]; then
++    echo Failed to update hash for $cache
++    exit 1
++  fi
++  setKV "$hashKey" "$newHash"
++done
