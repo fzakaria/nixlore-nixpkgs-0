@@ -1,54 +1,89 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.otr: init at 2.1.0
-Date: Sun, 27 Jul 2025 18:11:18 +0000
-Message-ID: <428899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.otr: init at 2.1.0
+Date: Sun, 27 Jul 2025 18:11:19 +0000
+Message-ID: <428899.patch.e8f1900e2a62@nixpkgs.nixlore.dev>
+In-Reply-To: <428899@nixpkgs.nixlore.dev>
+References: <428899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428899/commits/e8f1900e2a62079abbb86145716a9828b9cdafed
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Closes: https://github.com/ngi-nix/projects/issues/1745
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ .../python-modules/otr/default.nix            | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/otr/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428899
-base-commit: 4bf617675f043c4a47b0ca811a70c81ae6eb8e91
+diff --git a/pkgs/development/python-modules/otr/default.nix b/pkgs/development/python-modules/otr/default.nix
+new file mode 100644
+index 000000000000..38e1927c129b
+--- /dev/null
++++ b/pkgs/development/python-modules/otr/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  cryptography,
++  gmpy2,
++  python3-application,
++}:
++
++buildPythonPackage rec {
++  pname = "otr";
++  version = "2.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "AGProjects";
++    repo = "python3-otr";
++    tag = version;
++    hash = "sha256-jCyPEdWDEW1x0Id//yM67SvKvYpdyIfPmcCWiRgwvb0=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    cryptography
++    gmpy2
++    python3-application
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    python3 test.py
++
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "otr" ];
++
++  meta = {
++    description = "Off-The-Record Messaging protocol implementation for Python";
++    homepage = "https://github.com/AGProjects/python3-otr";
++    license = lib.licenses.lgpl21Plus;
++    teams = [
++      lib.teams.ngi
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c85cb1d2f56b..bcb63858c9a7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11081,6 +11081,8 @@ self: super: with self; {
+ 
+   otpauth = callPackage ../development/python-modules/otpauth { };
+ 
++  otr = callPackage ../development/python-modules/otr { };
++
+   ots-python = callPackage ../development/python-modules/ots-python { };
+ 
+   ourgroceries = callPackage ../development/python-modules/ourgroceries { };
