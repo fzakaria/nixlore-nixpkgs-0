@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gorched: 1.6 -> 1.7
-Date: Sun, 27 Jul 2025 16:12:09 +0000
-Message-ID: <428758.r3059604870@nixpkgs.nixlore.dev>
-In-Reply-To: <428758@nixpkgs.nixlore.dev>
-References: <428758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openfreebuds: init at 0.17.1
+Date: Sun, 27 Jul 2025 16:12:15 +0000
+Message-ID: <428681.rc2234045473@nixpkgs.nixlore.dev>
+In-Reply-To: <428681.rc2234039547@nixpkgs.nixlore.dev>
+References: <428681@nixpkgs.nixlore.dev> <428681.rc2234039547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428758#pullrequestreview-3059604870
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428681#discussion_r2234045473
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/aiocmd/default.nix b/pkgs/development/python-modules/aiocmd/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +  format = "setuptools";
+> +
+> +  meta = {
+> +    description = "Asyncio-based automatic CLI creation tool using prompt-toolkit";
+> +    homepage = "https://github.com/KimiNewt/aiocmd";
+> +    license = lib.licenses.mit;
+> +    maintainers = [ ];
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Done.
