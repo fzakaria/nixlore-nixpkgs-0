@@ -1,31 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanban-bash: init at 0-unstable-2025-09-16
-Date: Sun, 27 Jul 2025 16:50:51 +0000
-Message-ID: <428701.rc2234057559@nixpkgs.nixlore.dev>
-In-Reply-To: <428701.patch.20f6ac96dcd5@nixpkgs.nixlore.dev>
-References: <428701@nixpkgs.nixlore.dev> <428701.patch.20f6ac96dcd5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zaparoo: init at 2.5.1
+Date: Sun, 27 Jul 2025 16:51:06 +0000
+Message-ID: <428880.c3124535952@nixpkgs.nixlore.dev>
+In-Reply-To: <428880@nixpkgs.nixlore.dev>
+References: <428880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428701#discussion_r2234057559
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428880#issuecomment-3124535952
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kanban-bash/package.nix b/pkgs/by-name/ka/kanban-bash/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +      ]}
-> +    runHook postInstall
-> +  '';
-> +  meta = {
-> +    homepage = "https://github.com/coderofsalvation/kanban.bash";
-> +    platforms = lib.platforms.unix;
-> +    mainProgram = "kanban";
-> +    maintainers = with lib.maintainers; [ phanirithvij ];
-
-```suggestion
-    maintainers = with lib.maintainers; [ phanirithvij ];
-    license = lib.licenses.gpl3Plus;
-```
-https://github.com/coderofsalvation/kanban.bash/blob/325e2c0c3e75f6bb2106d15107559bc1eea6fd5d/kanban#L49-L52
+https://github.com/user-attachments/assets/08b81216-d4b4-4207-81fe-9483b2e98dce
