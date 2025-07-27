@@ -1,34 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openfreebuds: init at 0.17.1
-Date: Sun, 27 Jul 2025 08:17:41 +0000
-Message-ID: <428681.rc2233858288@nixpkgs.nixlore.dev>
-In-Reply-To: <428681@nixpkgs.nixlore.dev>
-References: <428681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashunit: 0.22.2 -> 0.22.3
+Date: Sun, 27 Jul 2025 08:19:54 +0000
+Message-ID: <428781.merged.1753604394@nixpkgs.nixlore.dev>
+In-Reply-To: <428781@nixpkgs.nixlore.dev>
+References: <428781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428681#discussion_r2233858288
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428781
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/open-freebuds/package.nix b/pkgs/by-name/op/open-freebuds/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    pdm-backend
-> +    pillow
-> +    psutil
-> +    pynput
-> +    pyqt6
-> +    qasync
-> +    qt6.qtbase
-> +  ];
-
-```suggestion
-    qasync
-  ];
-  
-  buildInputs = [
-    qt6.qtbase
-  ];
-```
+Merged into master as 921d2fe699d1adbd06a71e928d85f9b29fbae578.
