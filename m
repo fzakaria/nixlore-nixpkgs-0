@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 1.14.1 -> 1.14.2
-Date: Sun, 27 Jul 2025 04:12:13 +0000
-Message-ID: <428761.patch.676c5d37e1a9@nixpkgs.nixlore.dev>
-In-Reply-To: <428761@nixpkgs.nixlore.dev>
-References: <428761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.python-join-api: init at 0.0.9
+Date: Sun, 27 Jul 2025 04:12:20 +0000
+Message-ID: <428760.c3123863469@nixpkgs.nixlore.dev>
+In-Reply-To: <428760@nixpkgs.nixlore.dev>
+References: <428760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428761/commits/676c5d37e1a9fc4bf7f91e31725b0e0411184770
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428760#issuecomment-3123863469
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-binstall/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-binstall/package.nix b/pkgs/by-name/ca/cargo-binstall/package.nix
-index f7bc180dff10..88d9d565bdc7 100644
---- a/pkgs/by-name/ca/cargo-binstall/package.nix
-+++ b/pkgs/by-name/ca/cargo-binstall/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "1.14.1";
-+  version = "1.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-E+Vyup0HNDbHVQ43Dq5U77TxXqDRSPAs0Kw0RsvEggs=";
-+    hash = "sha256-elpTBFt9w6J4xLY+ykzhQnj+4MF5bVgzerxTTpevTxk=";
-   };
- 
--  cargoHash = "sha256-VsgiD/k6Kd02t3HnXax9GdvPsymTOBjvdJivpoGxrXc=";
-+  cargoHash = "sha256-9VERKo5GU1gK0rLNx+wq+mnKrwY1DVsmdH+aRSzIOew=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428760`
+Commit: `a3f9467efd39bcea25520b24b079ac84249ba2d1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.python-join-api
+- python312Packages.python-join-api.dist
+- python313Packages.python-join-api
+- python313Packages.python-join-api.dist
