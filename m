@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh: Add option to have zsh-newuser-install script removed
-Date: Sun, 27 Jul 2025 13:12:58 +0000
-Message-ID: <428832.c3124404729@nixpkgs.nixlore.dev>
-In-Reply-To: <428832@nixpkgs.nixlore.dev>
-References: <428832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] rustfinity: 0.2.13 -> 0.2.14
+Date: Sun, 27 Jul 2025 13:15:57 +0000
+Message-ID: <428835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428832#issuecomment-3124404729
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428835
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Manual backport of #428663 (and part of a treewide) to `release-25.05`.
 
-https://discourse.nixos.org/t/zsh-configuration-for-new-users-keeps-recurring/40123/5
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428835
+base-commit: 89b59646e8af9a79277a9c9e2225d9af3541ca48
