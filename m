@@ -1,53 +1,33 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cppman: init at 0.5.9
-Date: Sun, 27 Jul 2025 21:55:53 +0000
-Message-ID: <426830.c3124748423@nixpkgs.nixlore.dev>
-In-Reply-To: <426830@nixpkgs.nixlore.dev>
-References: <426830@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jul 2025 22:16:02 +0000
+Message-ID: <426830.rc2234151927@nixpkgs.nixlore.dev>
+In-Reply-To: <426830.patch.6b78cd27f2ec@nixpkgs.nixlore.dev>
+References: <426830@nixpkgs.nixlore.dev> <426830.patch.6b78cd27f2ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426830#issuecomment-3124748423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426830#discussion_r2234151927
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cp/cppman/package.nix b/pkgs/by-name/cp/cppman/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  ];
+> +
+> +  # cppman pins all dependency versions via requirements.txt as install_requires
+> +  pythonRelaxDeps = true;
+> +
+> +  # bs4 is merely a dummy package and can be safely removed
+> +  postPatch = ''
+> +    sed -i '/bs4==/d' requirements.txt
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 426830`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16555838221
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cppman
-- cppman.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cppman
-- cppman.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- cppman
-- cppman.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- cppman
-- cppman.dist
+```suggestion
+  postPatch = ''
+    substituteInPlace requirements.txt \
+      --replace-fail "bs4" ""
+  '';
+```
+NIT: I would better use `substituteInPlace` rather than `sed` here.
