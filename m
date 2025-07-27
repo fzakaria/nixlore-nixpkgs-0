@@ -1,27 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sipsimple: init at 5.3.3.2
-Date: Sun, 27 Jul 2025 19:00:22 +0000
-Message-ID: <428896.rc2234101127@nixpkgs.nixlore.dev>
-In-Reply-To: <428896.rc2234087947@nixpkgs.nixlore.dev>
-References: <428896@nixpkgs.nixlore.dev> <428896.rc2234087947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egctl: init at 1.5.1
+Date: Sun, 27 Jul 2025 19:00:25 +0000
+Message-ID: <428636.c3124663598@nixpkgs.nixlore.dev>
+In-Reply-To: <428636@nixpkgs.nixlore.dev>
+References: <428636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428896#discussion_r2234101127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428636#issuecomment-3124663598
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sipsimple/default.nix b/pkgs/development/python-modules/sipsimple/default.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +  extDeps = {
-> +    pjsip = rec {
-> +      # Hardcoded in get_dependencies.sh, checked at buildtime
-> +      version = "2.10";
-> +      src = fetchurl {
-> +        url = "https://github.com/pjsip/pjproject/archive/${version}.tar.gz";
-> +        hash = "sha256-k2pMW5hgG1IyVGOjl93xGrQQbGp7BPjcfN03fvu1l94=";
-> +      };
+## `nixpkgs-review` result
 
-I need the tarball specifically for the buildscript to work.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428636`
+Commit: `da70a682aa8cdf5604517f0924cd7d899186fba1`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- egctl
