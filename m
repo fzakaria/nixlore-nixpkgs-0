@@ -1,41 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydra: 0-unstable-2025-06-15 -> 0-unstable-2025-07-17
-Date: Sun, 27 Jul 2025 02:58:42 +0000
-Message-ID: <428750.patch.4c0adc4dccd5@nixpkgs.nixlore.dev>
-In-Reply-To: <428750@nixpkgs.nixlore.dev>
-References: <428750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] merchant: init at 1.0.5
+Date: Sun, 27 Jul 2025 03:01:06 +0000
+Message-ID: <428749.rc2233615748@nixpkgs.nixlore.dev>
+In-Reply-To: <428749.patch.b2176d402452@nixpkgs.nixlore.dev>
+References: <428749@nixpkgs.nixlore.dev> <428749.patch.b2176d402452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428750/commits/4c0adc4dccd56bbfc49ec40b38cef1d6ea0c5510
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428749#discussion_r2233615748
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/hydra/compare/ed500ca4345f7edaa6c3d84027a7599d38b15a29...b812bb5017cac055fa56ffeac5440b6365830d67
----
- pkgs/by-name/hy/hydra/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/me/merchant/package.nix b/pkgs/by-name/me/merchant/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  meta = {
+> +    description = "Clone of the classic terminal UI game Drug Wars";
+> +    longDescription = ''
+> +      A clone of the classic terminal UI game Drug Wars, but now set
+> +      on a merchant ship in the 18th century.
+> +    '';
+> +    homepage = "https://github.com/samgqroberts/merchant";
+> +    license = lib.licenses.unfree;
 
-diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
-index 1e5c1d91ab9b..5ec48a6624b0 100644
---- a/pkgs/by-name/hy/hydra/package.nix
-+++ b/pkgs/by-name/hy/hydra/package.nix
-@@ -130,14 +130,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hydra";
--  version = "0-unstable-2025-06-15";
-+  version = "0-unstable-2025-07-17";
-   # nixpkgs-update: no auto update
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "hydra";
--    rev = "ed500ca4345f7edaa6c3d84027a7599d38b15a29";
--    hash = "sha256-Mxz4n40VKxA2ILtIHX6fObgcy2WlgsM+ERfpjuVJ0BU=";
-+    rev = "b812bb5017cac055fa56ffeac5440b6365830d67";
-+    hash = "sha256-XmoecWRUvUX8jf0U0cGyP4AfLHb0D2D4Ec69jqwrWVI=";
-   };
- 
-   outputs = [
+Ask upstream to specify a license
