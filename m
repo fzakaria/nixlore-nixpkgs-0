@@ -1,30 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/waydroid-script: init
-Date: Sun, 27 Jul 2025 15:26:21 +0000
-Message-ID: <428862.rc2234030361@nixpkgs.nixlore.dev>
-In-Reply-To: <428862.patch.2061ae346971@nixpkgs.nixlore.dev>
-References: <428862@nixpkgs.nixlore.dev> <428862.patch.2061ae346971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cliff: 2.9.1 -> 2.10.0
+Date: Sun, 27 Jul 2025 15:27:07 +0000
+Message-ID: <428846.r3059592709@nixpkgs.nixlore.dev>
+In-Reply-To: <428846@nixpkgs.nixlore.dev>
+References: <428846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428862#discussion_r2234030361
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428846#pullrequestreview-3059592709
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waydroid-script/package.nix b/pkgs/by-name/wa/waydroid-script/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  fetchFromGitHub,
-> +  stdenv,
-> +  lib,
-> +  makeWrapper,
-> +}:
-> +stdenv.mkDerivation rec {
-> +  name = "waydroid-script";
+Approved.
 
-```suggestion
-  pname = "waydroid-script";
-```
-`name` is an implicit attr, normally constructed as `"${pname}-${version}"`, do not set it explicitly
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
