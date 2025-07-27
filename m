@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blosc2: 3.5.1 -> 3.6.1
-Date: Sun, 27 Jul 2025 12:11:20 +0000
-Message-ID: <428387.merged.1753618280@nixpkgs.nixlore.dev>
-In-Reply-To: <428387@nixpkgs.nixlore.dev>
-References: <428387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysql80: 8.0.42 -> 8.0.43, mysql84: 8.4.5 -> 8.4.6
+Date: Sun, 27 Jul 2025 12:20:53 +0000
+Message-ID: <428270.r3059502759@nixpkgs.nixlore.dev>
+In-Reply-To: <428270@nixpkgs.nixlore.dev>
+References: <428270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428387
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428270#pullrequestreview-3059502759
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e418c614c905e78847ef68da9d5b24a5a81d853.
+Approved.
+
+Reviewed-by: shyim <shyim@users.noreply.github.com>
