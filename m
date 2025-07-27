@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.itables: 2.4.3 -> 2.4.4
-Date: Sat, 26 Jul 2025 18:26:38 +0000
-Message-ID: <425822.merged.1753554398@nixpkgs.nixlore.dev>
-In-Reply-To: <425822@nixpkgs.nixlore.dev>
-References: <425822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jdk{8,11,17,23,24}: always enable __structuredAttrs; cleanup
+Date: Sun, 27 Jul 2025 09:31:49 +0000
+Message-ID: <425773.merged.1753608709@nixpkgs.nixlore.dev>
+In-Reply-To: <425773@nixpkgs.nixlore.dev>
+References: <425773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425822
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425773
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3145c9f21a75ad5d3406f776c77bf19c5a71e34.
+Merged into staging as 29c0b0f126ac14c0bcc133424f3f2ca18e05766d.
