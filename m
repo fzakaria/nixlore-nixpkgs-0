@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uid_wrapper: 1.3.1 -> 1.3.2
-Date: Sun, 27 Jul 2025 14:46:20 +0000
-Message-ID: <428318.merged.1753627580@nixpkgs.nixlore.dev>
-In-Reply-To: <428318@nixpkgs.nixlore.dev>
-References: <428318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic: fix in combination with __structuredAttrs
+Date: Sun, 27 Jul 2025 14:47:20 +0000
+Message-ID: <428430.c3124466990@nixpkgs.nixlore.dev>
+In-Reply-To: <428430@nixpkgs.nixlore.dev>
+References: <428430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428318
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428430#issuecomment-3124466990
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 476c3437948721661cbf35839b94a4b192889b47.
+On behalf of Lix, thank you so much @symphorien!
