@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scancode-toolkit: 32.4.0 -> 32.4.1
-Date: Sun, 27 Jul 2025 14:30:39 +0000
-Message-ID: <428285.merged.1753626639@nixpkgs.nixlore.dev>
-In-Reply-To: <428285@nixpkgs.nixlore.dev>
-References: <428285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xk6: 1.1.1 -> 1.1.2
+Date: Sun, 27 Jul 2025 14:34:08 +0000
+Message-ID: <428278.r3059574950@nixpkgs.nixlore.dev>
+In-Reply-To: <428278@nixpkgs.nixlore.dev>
+References: <428278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428278#pullrequestreview-3059574950
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7e0a746e1514347179846367dcd6e17e1f02a83.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
