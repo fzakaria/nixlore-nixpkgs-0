@@ -1,98 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tlsrpt: fix permissions to execute postdrop
-Date: Sun, 27 Jul 2025 15:42:58 +0000
-Message-ID: <428869.patch.b438f32b2a8d@nixpkgs.nixlore.dev>
-In-Reply-To: <428869@nixpkgs.nixlore.dev>
-References: <428869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-nixos: init at 1.0.0
+Date: Sun, 27 Jul 2025 15:46:16 +0000
+Message-ID: <428868.c3124502624@nixpkgs.nixlore.dev>
+In-Reply-To: <428868@nixpkgs.nixlore.dev>
+References: <428868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428869/commits/b438f32b2a8d2b9374644289725ffaf05101970c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428868#issuecomment-3124502624
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Calling to sendmail without AF_NETLINK causes:
+## `nixpkgs-review` result
 
-> sendmail: fatal: inet_addr_local[getifaddrs]: getifaddrs: Address family not supported by protocol
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-and without AF_INET/AF_INET6:
+Command: `nixpkgs-review pr 428868`
 
-> sendmail: warning: inet_protocols: disabling IPv6 name/address support: Address family not supported by protocol
-> sendmail: warning: inet_protocols: disabling IPv4 name/address support: Address family not supported by protocol
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/16552806107
 
-Move the configurePostfix option one level up, since it now also
-reconfigures the reportd systemd unit.
 ---
- nixos/modules/services/mail/tlsrpt.nix | 29 ++++++++++++++------------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/mail/tlsrpt.nix b/nixos/modules/services/mail/tlsrpt.nix
-index 05d8377514c0..309ce400462c 100644
---- a/nixos/modules/services/mail/tlsrpt.nix
-+++ b/nixos/modules/services/mail/tlsrpt.nix
-@@ -59,6 +59,8 @@ let
-   reportdConfigFile = format.generate "tlsrpt-reportd.cfg" {
-     tlsrpt_reportd = dropNullValues cfg.reportd.settings;
-   };
-+
-+  withPostfix = config.services.postfix.enable && cfg.configurePostfix;
- in
- 
- {
-@@ -126,14 +128,6 @@ in
-           See {manpage}`tlsrpt-collectd(1)` for possible flags.
-         '';
-       };
--
--      configurePostfix = mkOption {
--        type = types.bool;
--        default = true;
--        description = ''
--          Whether to modify the local Postfix service to grant access to the collectd socket.
--        '';
--      };
-     };
- 
-     fetcher = {
-@@ -271,6 +265,14 @@ in
-         '';
-       };
-     };
-+
-+    configurePostfix = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = ''
-+        Whether to configure permissions to allow integration with Postfix.
-+      '';
-+    };
-   };
- 
-   config = mkIf cfg.enable {
-@@ -286,11 +288,9 @@ in
-     };
-     users.groups.tlsrpt = { };
- 
--    users.users.postfix.extraGroups =
--      lib.mkIf (config.services.postfix.enable && cfg.collectd.configurePostfix)
--        [
--          "tlsrpt"
--        ];
-+    users.users.postfix.extraGroups = lib.mkIf withPostfix [
-+      "tlsrpt"
-+    ];
- 
-     systemd.services.tlsrpt-collectd = {
-       description = "TLSRPT datagram collector";
-@@ -334,7 +334,10 @@ in
-         RestrictAddressFamilies = [
-           "AF_INET"
-           "AF_INET6"
-+          "AF_NETLINK"
-         ];
-+        ReadWritePaths = lib.optionals withPostfix [ "/var/lib/postfix/queue/maildrop" ];
-+        SupplementaryGroups = lib.optionals withPostfix [ "postdrop" ];
-         UMask = "0077";
-       };
-     };
+  :white_check_mark: 2 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
