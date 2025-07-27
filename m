@@ -1,92 +1,103 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixosTests.nixseparatedebuginfod: fix test
-Date: Sun, 27 Jul 2025 14:08:06 +0000
-Message-ID: <428845.patch.4a2c2ca55317@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos: make it possible for several modules to provide a debuginfod server
+Date: Sun, 27 Jul 2025 14:08:07 +0000
+Message-ID: <428845.patch.ca548d4da903@nixpkgs.nixlore.dev>
 In-Reply-To: <428845@nixpkgs.nixlore.dev>
 References: <428845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428845/commits/4a2c2ca55317b8ae7682e5747651eb474341485e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428845/commits/ca548d4da9036c1de4ebef87c29dad5405777728
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix is not built with separateDebuginfo set to true anymore. Let's use
-gnumake instead.
+by introducing a `environment.debuginfodServers` option.
 ---
- nixos/tests/nixseparatedebuginfod.nix | 25 +++++++++++++------------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+ nixos/modules/config/debug-info.nix           | 43 +++++++++++++++----
+ .../development/nixseparatedebuginfod.nix     | 10 +----
+ 2 files changed, 36 insertions(+), 17 deletions(-)
 
-diff --git a/nixos/tests/nixseparatedebuginfod.nix b/nixos/tests/nixseparatedebuginfod.nix
-index 39fd6356340d..7399cb405c07 100644
---- a/nixos/tests/nixseparatedebuginfod.nix
-+++ b/nixos/tests/nixseparatedebuginfod.nix
-@@ -5,7 +5,7 @@ let
- in
+diff --git a/nixos/modules/config/debug-info.nix b/nixos/modules/config/debug-info.nix
+index 1a2bbd319e57..6119f1202af3 100644
+--- a/nixos/modules/config/debug-info.nix
++++ b/nixos/modules/config/debug-info.nix
+@@ -1,4 +1,9 @@
+-{ config, lib, ... }:
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
  {
-   name = "nixseparatedebuginfod";
--  # A binary cache with debug info and source for nix
-+  # A binary cache with debug info and source for gnumake
-   nodes.cache =
-     { pkgs, ... }:
-     {
-@@ -15,8 +15,8 @@ in
-         openFirewall = true;
-       };
-       system.extraDependencies = [
--        pkgs.nix.debug
--        pkgs.nix.src
-+        pkgs.gnumake.debug
-+        pkgs.gnumake.src
-         pkgs.sl
-       ];
+ 
+   options = {
+@@ -23,18 +28,40 @@
+       '';
      };
-@@ -33,9 +33,10 @@ in
-     environment.systemPackages = [
-       pkgs.valgrind
-       pkgs.gdb
-+      pkgs.gnumake
-       (pkgs.writeShellScriptBin "wait_for_indexation" ''
-         set -x
--        while debuginfod-find debuginfo /run/current-system/sw/bin/nix |& grep 'File too large'; do
-+        while debuginfod-find debuginfo /run/current-system/sw/bin/make |& grep 'File too large'; do
-           sleep 1;
-         done
-       '')
-@@ -56,27 +57,27 @@ in
  
-     # nixseparatedebuginfod needs .drv to associate executable -> source
-     # on regular systems this would be provided by nixos-rebuild
--    machine.succeed("nix-instantiate '<nixpkgs>' -A nix")
-+    machine.succeed("nix-instantiate '<nixpkgs>' -A gnumake")
++    environment.debuginfodServers = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
++      default = [ ];
++      description = ''
++        List of urls of debuginfod servers for tools like {command}`gdb` and {command}`valgrind` to use.
++
++        Unrelated to {option}`environment.enableDebugInfo`.
++      '';
++    };
++
+   };
  
-     machine.succeed("timeout 600 wait_for_indexation")
+-  config = lib.mkIf config.environment.enableDebugInfo {
++  config = lib.mkMerge [
++    (lib.mkIf config.environment.enableDebugInfo {
  
-     # test debuginfod-find
--    machine.succeed("debuginfod-find debuginfo /run/current-system/sw/bin/nix")
-+    machine.succeed("debuginfod-find debuginfo /run/current-system/sw/bin/make")
+-    # FIXME: currently disabled because /lib is already in
+-    # environment.pathsToLink, and we can't have both.
+-    #environment.pathsToLink = [ "/lib/debug/.build-id" ];
++      # FIXME: currently disabled because /lib is already in
++      # environment.pathsToLink, and we can't have both.
++      #environment.pathsToLink = [ "/lib/debug/.build-id" ];
  
-     # test that gdb can fetch source
--    out = machine.succeed("gdb /run/current-system/sw/bin/nix --batch -x ${builtins.toFile "commands" ''
-+    out = machine.succeed("gdb /run/current-system/sw/bin/make --batch -x ${builtins.toFile "commands" ''
-       start
-       l
-     ''}")
-     print(out)
--    assert 'int main(' in out
-+    assert 'main (int argc, char **argv, char **envp)' in out
+-    environment.extraOutputsToInstall = [ "debug" ];
++      environment.extraOutputsToInstall = [ "debug" ];
  
-     # test that valgrind can display location information
--    # this relies on the fact that valgrind complains about nix
--    # libgc helps in this regard, and we also ask valgrind to show leak kinds
-+    # this relies on the fact that valgrind complains about gnumake
-+    # because we also ask valgrind to show leak kinds
-     # which are usually false positives.
--    out = machine.succeed("valgrind --leak-check=full --show-leak-kinds=all nix-env --version 2>&1")
-+    out = machine.succeed("valgrind --leak-check=full --show-leak-kinds=all make --version 2>&1")
-     print(out)
--    assert 'main.cc' in out
-+    assert 'main.c' in out
-   '';
+-    environment.variables.NIX_DEBUG_INFO_DIRS = [ "/run/current-system/sw/lib/debug" ];
++      environment.variables.NIX_DEBUG_INFO_DIRS = [ "/run/current-system/sw/lib/debug" ];
+ 
+-  };
++    })
++    (lib.mkIf (config.environment.debuginfodServers != [ ]) {
++      environment.variables.DEBUGINFOD_URLS = lib.strings.concatStringsSep " " config.environment.debuginfodServers;
++
++      environment.systemPackages = [
++        # valgrind support requires debuginfod-find on PATH
++        (lib.getBin pkgs.elfutils)
++      ];
++
++      environment.etc."gdb/gdbinit.d/nixseparatedebuginfod2.gdb".text = "set debuginfod enabled on";
++    })
++  ];
+ 
+ }
+diff --git a/nixos/modules/services/development/nixseparatedebuginfod.nix b/nixos/modules/services/development/nixseparatedebuginfod.nix
+index 63474272ccf0..db16b052c65f 100644
+--- a/nixos/modules/services/development/nixseparatedebuginfod.nix
++++ b/nixos/modules/services/development/nixseparatedebuginfod.nix
+@@ -101,14 +101,6 @@ in
+       extra-allowed-users = [ "nixseparatedebuginfod" ];
+     };
+ 
+-    environment.variables.DEBUGINFOD_URLS = "http://${url}";
+-
+-    environment.systemPackages = [
+-      # valgrind support requires debuginfod-find on PATH
+-      (lib.getBin pkgs.elfutils)
+-    ];
+-
+-    environment.etc."gdb/gdbinit.d/nixseparatedebuginfod.gdb".text = "set debuginfod enabled on";
+-
++    environment.debuginfodServers = [ "http://${url}" ];
+   };
  }
