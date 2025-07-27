@@ -1,29 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "arikgrahl" <arikgrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkik: init at 0.5.0
-Date: Sun, 27 Jul 2025 10:54:48 +0000
-Message-ID: <428757.rc2233911022@nixpkgs.nixlore.dev>
-In-Reply-To: <428757.patch.66c87bfce218@nixpkgs.nixlore.dev>
-References: <428757@nixpkgs.nixlore.dev> <428757.patch.66c87bfce218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixtool: init at 0-unstable-2025-07-07
+Date: Sun, 27 Jul 2025 10:58:02 +0000
+Message-ID: <428699.rc2233912004@nixpkgs.nixlore.dev>
+In-Reply-To: <428699.rc2233834906@nixpkgs.nixlore.dev>
+References: <428699@nixpkgs.nixlore.dev> <428699.rc2233834906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428757#discussion_r2233911022
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428699#discussion_r2233912004
+X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rk/rkik/package.nix b/pkgs/by-name/rk/rkik/package.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/by-name/mi/mixtool/package.nix b/pkgs/by-name/mi/mixtool/package.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-MVNqc0IHFZTi3Vz1OeKeRrKbk4kcM3GvfTPajs+FHew=";
-> +  };
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
 > +
-> +  cargoHash = "sha256-CuFQFHN9O/bnZ32sQoj4aduLECpKmBXfJt5n0IH/5Tc=";
-> +
-> +  meta = {
-> +    description = "Rusty Klock Inspection Kit";
+> +buildGoModule rec {
+> +  pname = "mixtool";
+> +  version = "unstable-2025-07-07";
 
-```suggestion
-    description = "Command-line tool for querying NTP servers and comparing clock offsets";
-```
+Thank you for pointing me to the respective documentation!
