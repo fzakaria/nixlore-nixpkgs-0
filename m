@@ -1,30 +1,59 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tailwindcss_4: build from source
-Date: Sun, 27 Jul 2025 09:40:33 +0000
-Message-ID: <428572.c3124267190@nixpkgs.nixlore.dev>
-In-Reply-To: <428572@nixpkgs.nixlore.dev>
-References: <428572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build-support/meson: Correct cpu_family values for POWER
+Date: Sun, 27 Jul 2025 09:40:45 +0000
+Message-ID: <428810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428572#issuecomment-3124267190
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428810
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 when trying to build the package compilation fails at one step with
+Endianness is not included in the value.
 
-```
-       >    Compiling build_helper v0.1.0 (/build/rustc-1.88.0-src/src/build_helper)
-       >     Finished `dev` profile [unoptimized] target(s) in 24.78s
-       > WARNING: The `change-id` is missing in the `bootstrap.toml`. This means that you will not be able to track the major changes made to the bootstrap configurations.
-       > NOTE: to silence this warning, add `change-id = 140732` or `change-id = "ignore"` at the top of `bootstrap.toml`
-       >
-       > thread 'main' panicked at src/bootstrap/src/core/build_steps/compile.rs:423:13:
-       > Target "wasm32-wasip1-threads" does not have a "wasi-root" key in bootstrap.toml or `$WASI_SDK_PATH` set
-       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-       > Build completed unsuccessfully in 0:00:41
-       > make: *** [Makefile:19: all] Error 1
-```
+https://mesonbuild.com/Reference-tables.html#cpu-families
 
-so I added the target `wasm32-wasip1-threads` to rustc but where do I have to set wasi-root or WASI_SDK_PATH? do we have to package wasi-sdk or would wasilibc also work?
+See https://github.com/NixOS/nix/pull/13514#issuecomment-3100141699.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428810
+base-commit: daaa22f563e4dc53cd1350efc83cafddcd03ed55
