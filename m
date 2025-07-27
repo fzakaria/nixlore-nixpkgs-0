@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixseparatedebuginfod2: init package and module
-Date: Sun, 27 Jul 2025 18:20:47 +0000
-Message-ID: <428845.r3059636814@nixpkgs.nixlore.dev>
-In-Reply-To: <428845@nixpkgs.nixlore.dev>
-References: <428845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ustreamer: 6.31 -> 6.39
+Date: Sun, 27 Jul 2025 18:22:42 +0000
+Message-ID: <428705.r3059642748@nixpkgs.nixlore.dev>
+In-Reply-To: <428705@nixpkgs.nixlore.dev>
+References: <428705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428845#pullrequestreview-3059636814
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428705#pullrequestreview-3059642748
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! What is the plan for the other version?
+Approved.
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>
