@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.3.18-3 -> 0.3.20-4
-Date: Sun, 27 Jul 2025 05:46:18 +0000
-Message-ID: <428490.c3124015135@nixpkgs.nixlore.dev>
-In-Reply-To: <428490@nixpkgs.nixlore.dev>
-References: <428490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] headlessDisplayHook: init
+Date: Sun, 27 Jul 2025 05:59:31 +0000
+Message-ID: <428552.closed.1753595971@nixpkgs.nixlore.dev>
+In-Reply-To: <428552@nixpkgs.nixlore.dev>
+References: <428552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428490#issuecomment-3124015135
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428552
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Welcome to the Nix family :)
+Closed without merging.
