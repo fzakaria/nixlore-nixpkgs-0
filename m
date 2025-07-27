@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lasuite-meet: 0.1.30 -> 0.1.33
-Date: Sun, 27 Jul 2025 19:20:30 +0000
-Message-ID: <428337.merged.1753644030@nixpkgs.nixlore.dev>
-In-Reply-To: <428337@nixpkgs.nixlore.dev>
-References: <428337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haven: 1.0.5 -> 1.0.6
+Date: Sun, 27 Jul 2025 19:45:50 +0000
+Message-ID: <428200.merged.1753645550@nixpkgs.nixlore.dev>
+In-Reply-To: <428200@nixpkgs.nixlore.dev>
+References: <428200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428337
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428200
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3adc5d0fff448ae75f1d74c155b979927fc80a06.
+Merged into master as 6fc92be47e571aa1b6dacdd6fc3a68ab859cc8f0.
