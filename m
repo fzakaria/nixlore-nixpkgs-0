@@ -1,17 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update guyonvarch
-Date: Sun, 27 Jul 2025 21:56:42 +0000
-Message-ID: <428836.r3059695552@nixpkgs.nixlore.dev>
-In-Reply-To: <428836@nixpkgs.nixlore.dev>
-References: <428836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codex: 0.4.0 -> 0.10.0
+Date: Sun, 27 Jul 2025 21:59:16 +0000
+Message-ID: <428916.rc2234147692@nixpkgs.nixlore.dev>
+In-Reply-To: <428916.patch.2dfd443beb8f@nixpkgs.nixlore.dev>
+References: <428916@nixpkgs.nixlore.dev> <428916.patch.2dfd443beb8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428836#pullrequestreview-3059695552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428916#discussion_r2234147692
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+> @@ -6,37 +6,73 @@
+>    pkg-config,
+>    openssl,
+>    versionCheckHook,
+> +  stdenv,
+> +  installShellFiles,
+> +  installShellCompletions ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+> +  git,
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+```suggestion
+  gitMinimal,
+```
