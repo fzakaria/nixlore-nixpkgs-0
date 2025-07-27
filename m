@@ -1,30 +1,27 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quasar: init at 0-unstable-2024-12-23
-Date: Sun, 27 Jul 2025 08:36:36 +0000
-Message-ID: <428784.rc2233866046@nixpkgs.nixlore.dev>
-In-Reply-To: <428784.patch.50a6b54f416e@nixpkgs.nixlore.dev>
-References: <428784@nixpkgs.nixlore.dev> <428784.patch.50a6b54f416e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsign: init at 0.7
+Date: Sun, 27 Jul 2025 08:39:22 +0000
+Message-ID: <428702.rc2233866859@nixpkgs.nixlore.dev>
+In-Reply-To: <428702.rc2233849229@nixpkgs.nixlore.dev>
+References: <428702@nixpkgs.nixlore.dev> <428702.rc2233849229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428784#discussion_r2233866046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428702#discussion_r2233866859
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quasar/package.nix b/pkgs/by-name/qu/quasar/package.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/pkgs/by-name/zs/zsign/package.nix b/pkgs/by-name/zs/zsign/package.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> +  python3,
-> +  pkg-config,
-> +  jack1,
-> +}:
+> +  installPhase = ''
+> +    runHook preInstall
 > +
-> +stdenv.mkDerivation {
-> +  pname = "quasar";
-> +  version = "unstable-20241223";
+> +    mkdir -p $out/bin/
+> +    cp $TMPDIR/zsign $out/bin/
+> +
+> +    runHook postInstall
+> +  '';
 
-```suggestion
-  version = "0-unstable-2024-12-23";
-```
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
+The makefile doesn't have an install target and compiles binaries directly to BINDIR. The OP did a good job of separating build and installation
