@@ -1,29 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kea: 2.6.3 -> 3.0.0
-Date: Sun, 27 Jul 2025 17:06:25 +0000
-Message-ID: <428872.rc2234062566@nixpkgs.nixlore.dev>
-In-Reply-To: <428872.rc2234055884@nixpkgs.nixlore.dev>
-References: <428872@nixpkgs.nixlore.dev> <428872.rc2234055884@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jul 2025 17:07:44 +0000
+Message-ID: <428872.rc2234062962@nixpkgs.nixlore.dev>
+In-Reply-To: <428872.rc2234055510@nixpkgs.nixlore.dev>
+References: <428872@nixpkgs.nixlore.dev> <428872.rc2234055510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428872#discussion_r2234062566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428872#discussion_r2234062962
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/kea/package.nix b/pkgs/by-name/ke/kea/package.nix
-> @@ -4,87 +4,109 @@
+> diff --git a/pkgs/by-name/ke/kea/dont-create-system-paths.patch b/pkgs/by-name/ke/kea/dont-create-system-paths.patch
+> @@ -0,0 +1,15 @@
 > [...]
-> +      scripts/grabber.py \
-> +      doc/sphinx/*.sh.in
->    '';
->  
->    outputs = [
->      "out"
->      "doc"
-> -    "man"
+> ++++ b/meson.build
+> +@@ -1118,10 +1118,6 @@ top_docs = [
+> + ]
+> + install_data(top_docs, install_dir: DATADIR / 'doc/kea')
+> + 
+> +-install_emptydir(LOGDIR)
+> +-install_emptydir(RUNSTATEDIR)
+> +-install_emptydir(SHAREDSTATEDIR)
 
-Once a man output is configured the meson setup-hook  will automatically set mandir, so you can't set it. It believe that will result in a conflict.
-
-Edit: the conflict apparently only comes up when you set `-Dmandir=...`.
+Easier to manage, less noise in the package. It comes down to preference here.
