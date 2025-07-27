@@ -1,29 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/waydroid-script: init
-Date: Sun, 27 Jul 2025 15:21:45 +0000
-Message-ID: <428862.rc2234028744@nixpkgs.nixlore.dev>
-In-Reply-To: <428862.patch.2061ae346971@nixpkgs.nixlore.dev>
-References: <428862@nixpkgs.nixlore.dev> <428862.patch.2061ae346971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: allow use with other WM/DE
+Date: Sun, 27 Jul 2025 15:25:43 +0000
+Message-ID: <428803.c3124491850@nixpkgs.nixlore.dev>
+In-Reply-To: <428803@nixpkgs.nixlore.dev>
+References: <428803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428862#discussion_r2234028744
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428803#issuecomment-3124491850
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waydroid-script/package.nix b/pkgs/by-name/wa/waydroid-script/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +      ps:
-> +      (with ps; [
-> +        tqdm
-> +        requests
-> +        inquirerpy
-> +      ])
-> +    ))
-> +    waydroid
+@guttermonk the correct configurations (as of now) are as following:
 
-```suggestion
 ```
-It's not used by Make or patchShebangs, no need to add it here
+  # normal login config:
+  services.displayManager.autoLogin.enable = false;
+  services.displayManager.cosmic-greeter.loginSessionCommand = "${lib.getExe config.programs.hyprland}";
+
+  # automatic login config:
+  services.displayManager.autoLogin.enable = true;
+  services.displayManager.cosmic-greeter.autologinSessionCommand = "${lib.getExe config.programs.hyprland}";
+```
+
+Also, can you please share the output of `tail -n +1 $(systemctl cat display-manager.service | grep -o ' /nix/store.*-greetd.toml')`?
