@@ -1,17 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mrtrix: 3.0.6 -> 3.0.7
-Date: Sun, 27 Jul 2025 01:39:56 +0000
-Message-ID: <428673.r3058870887@nixpkgs.nixlore.dev>
-In-Reply-To: <428673@nixpkgs.nixlore.dev>
-References: <428673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
+Date: Sun, 27 Jul 2025 01:42:40 +0000
+Message-ID: <428733.c3123733922@nixpkgs.nixlore.dev>
+In-Reply-To: <428733@nixpkgs.nixlore.dev>
+References: <428733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428673#pullrequestreview-3058870887
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#issuecomment-3123733922
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+I had opened up #427011, but I haven't had time to review the other dependent failures. @bryanhonof are you interested in joining the maintainer list with me? 😄
