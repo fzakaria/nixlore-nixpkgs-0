@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustical: 0.6.0 -> 0.8.1
-Date: Sun, 27 Jul 2025 14:31:51 +0000
-Message-ID: <428850.patch.57a143d29e8a@nixpkgs.nixlore.dev>
-In-Reply-To: <428850@nixpkgs.nixlore.dev>
-References: <428850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonicradio: init at 0.7.4
+Date: Sun, 27 Jul 2025 14:33:53 +0000
+Message-ID: <428849.rc2234011894@nixpkgs.nixlore.dev>
+In-Reply-To: <428849.patch.3ee9c6410590@nixpkgs.nixlore.dev>
+References: <428849@nixpkgs.nixlore.dev> <428849.patch.3ee9c6410590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428850/commits/57a143d29e8ab8043c0116c632e5a1f36f0dd5ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428849#discussion_r2234011894
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustical/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/so/sonicradio/package.nix b/pkgs/by-name/so/sonicradio/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    owner = "dancnb";
+> +    repo = "sonicradio";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-O1t96KvWW5n8fjtpxSD6OvEgq5i7/AzVaoY5ZEmGGLs=";
+> +  };
+> +
+> +  vendorHash = "sha256-qjaOUXS8bolwlEJXk8xr8wVf7hru1apjTsr2U6tFb0U=";
+> +
 
-diff --git a/pkgs/by-name/ru/rustical/package.nix b/pkgs/by-name/ru/rustical/package.nix
-index 40f3f31400d1..44805d96bafa 100644
---- a/pkgs/by-name/ru/rustical/package.nix
-+++ b/pkgs/by-name/ru/rustical/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustical";
--  version = "0.6.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "lennart-k";
-     repo = "rustical";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0QpzJt5Jz1s4Ax9p4AyCwkrqi0HGf65VPbYy17WdYh8=";
-+    hash = "sha256-TkgkgPQEj0SA9MjfWtOUu6rHKYCIs5jVieYL1N+XLk8=";
-   };
- 
--  cargoHash = "sha256-Iylek8vY4lvKRQ/4LTalg0WMgopnvNKO7splZDrSjHE=";
-+  cargoHash = "sha256-X+8G2H3wszKJmn7p8n0b6z3xZ/ylGzwc99oUnIGKpTA=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
+add main.Version to ldflags and then add versionCheckHook
