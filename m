@@ -1,15 +1,26 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: allow use with other WM/DE
-Date: Sun, 27 Jul 2025 09:03:43 +0000
-Message-ID: <428803.c3124246857@nixpkgs.nixlore.dev>
-In-Reply-To: <428803@nixpkgs.nixlore.dev>
-References: <428803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmpdclient: fix cross compilation
+Date: Sun, 27 Jul 2025 09:08:29 +0000
+Message-ID: <428668.rc2233876119@nixpkgs.nixlore.dev>
+In-Reply-To: <428668.patch.2ad3a9394075@nixpkgs.nixlore.dev>
+References: <428668@nixpkgs.nixlore.dev> <428668.patch.2ad3a9394075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428803#issuecomment-3124246857
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428668#discussion_r2233876119
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor @guttermonk Could one of you test functionality with Hyprland for `loginSessionCommand` and `autologinSessionCommand`?
+> diff --git a/pkgs/by-name/li/libmpdclient/package.nix b/pkgs/by-name/li/libmpdclient/package.nix
+> @@ -33,9 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      check
+>    ];
+>  
+> -  mesonFlags = lib.optional finalAttrs.doCheck (lib.strings.mesonBool "test" true);
+> +  mesonFlags = [ (lib.strings.mesonBool "test" finalAttrs.doCheck) ];
+>  
+> -  doCheck = true;
+> +  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+
+This can be removed
