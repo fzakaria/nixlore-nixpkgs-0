@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [WIP] nixos/olm: init; nixos/{olm,newt,pangolin,gerbil}: add documentation chapters
-Date: Sun, 27 Jul 2025 09:45:35 +0000
-Message-ID: <428592.rc2233888613@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jul 2025 09:47:36 +0000
+Message-ID: <428592.rc2233889186@nixpkgs.nixlore.dev>
 In-Reply-To: <428592.rc2233829818@nixpkgs.nixlore.dev>
 References: <428592@nixpkgs.nixlore.dev> <428592.rc2233829818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428592#discussion_r2233888613
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428592#discussion_r2233889186
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +To set it up, create a file owned by `root` with permissions `700` to store the `NEWT_SECRET` environment variable. This file may contain other environment variables, like `NEWT_ID` or `PANGOLIN_ENDPOINT`. This removes the need for {option}`services.newt.id` and {option}`services.newt.endpoint` to be defined in your NixOS configuration, and keeps them out of the Nix Store. Below is an example of the environment file's syntax:
 
-Oh, didn't know that was a thing.
+Yea I just found out too lol :)
