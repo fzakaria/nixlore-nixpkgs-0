@@ -1,27 +1,24 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-jsonschema: init at 0.20.0
-Date: Sun, 27 Jul 2025 14:39:48 +0000
-Message-ID: <428694.c3124461466@nixpkgs.nixlore.dev>
-In-Reply-To: <428694@nixpkgs.nixlore.dev>
-References: <428694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: skip test too dependent on go version
+Date: Sun, 27 Jul 2025 14:40:48 +0000
+Message-ID: <428831.r3059577343@nixpkgs.nixlore.dev>
+In-Reply-To: <428831@nixpkgs.nixlore.dev>
+References: <428831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428694#issuecomment-3124461466
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428831#pullrequestreview-3059577343
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for the PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I can see how if OPA updates the test to depend on a metric exposed in n+1 release of go and we're on n the package could be a problem. I'd see it blocking auto updates from the bot, but I wouldn't be against manually disabling it with a comment to switch it back next release if I was updating it by hand.
 
-Command: `nixpkgs-review pr 428694`
-Commit: `04eefc0c3a855a1181815acea96af244e5a8aef8`
+IMO I'd turn it off completely if it was a regular blocker but I don't think I've really noticed it much.
 
----
-### `aarch64-darwin`
+Is this more to assist with people overriding the go version?
+Or maybe it's more beneficial for when backporting updates to the stable branch? This is probably the reason that has me most interested.
 
-  :white_check_mark: 1 package built:
-
-- go-jsonschema
+It's certainly not a "no", I'd just like to discuss this a tiny bit further before approving it. 🙂
