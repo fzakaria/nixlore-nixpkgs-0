@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] ibus-engines.table-others: 1.3.20 -> 1.3.21
-Date: Sun, 27 Jul 2025 16:30:30 +0000
-Message-ID: <428873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibus-engines.table-others: 1.3.20 -> 1.3.21
+Date: Sun, 27 Jul 2025 16:30:31 +0000
+Message-ID: <428873.patch.f61b38a6d05e@nixpkgs.nixlore.dev>
+In-Reply-To: <428873@nixpkgs.nixlore.dev>
+References: <428873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428873/commits/f61b38a6d05e281c9328bbbabfbf425493969db6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #426950.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ff82dbd1d7029548dec594ec0183ad2c690a381a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/428873
-base-commit: d6c6299a1075db94b4c42e04995eb7519b33adf4
+ .../inputmethods/ibus-engines/ibus-table-others/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-table-others/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-table-others/default.nix
+index 134a6602f23d..fca8239debde 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-table-others/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-table-others/default.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ibus-table-others";
+-  version = "1.3.20";
++  version = "1.3.21";
+ 
+   src = fetchurl {
+     url = "https://github.com/moebiuscurve/ibus-table-others/releases/download/${version}/${pname}-${version}.tar.gz";
+-    hash = "sha256-mi2vF+OH3c9lgWFxswzCbENCleTWLHNE8clzZcdcwfM=";
++    hash = "sha256-/3ZDQCc/u2HKlL0+kZ0g4Gbjrkk++l3lSrWQz7CvwaQ=";
+   };
+ 
+   nativeBuildInputs = [
