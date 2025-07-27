@@ -1,55 +1,66 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] epsonscan2: move qt5 out of toplevel
-Date: Sun, 27 Jul 2025 14:03:15 +0000
-Message-ID: <428843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epsonscan2: move qt5 out of toplevel
+Date: Sun, 27 Jul 2025 14:03:16 +0000
+Message-ID: <428843.patch.750c1642441a@nixpkgs.nixlore.dev>
+In-Reply-To: <428843@nixpkgs.nixlore.dev>
+References: <428843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428843/commits/750c1642441a28a3e734d4623c2d226c55ce0998
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-move qt5 inherit into package.nix
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ep/epsonscan2/package.nix | 7 +++----
+ pkgs/top-level/all-packages.nix        | 4 ----
+ 2 files changed, 3 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428843
-base-commit: 8076a02620d34016ae2d4c3ec7aadc9213d81fed
+diff --git a/pkgs/by-name/ep/epsonscan2/package.nix b/pkgs/by-name/ep/epsonscan2/package.nix
+index db914a676625..5c491a50f523 100644
+--- a/pkgs/by-name/ep/epsonscan2/package.nix
++++ b/pkgs/by-name/ep/epsonscan2/package.nix
+@@ -15,8 +15,7 @@
+   libtool,
+   libusb1,
+   makeDesktopItem,
+-  qtbase,
+-  wrapQtAppsHook,
++  qt5,
+ 
+   withGui ? true,
+   withNonFreePlugins ? false,
+@@ -81,7 +80,7 @@ stdenv.mkDerivation {
+   ]
+   ++ lib.optionals withGui [
+     imagemagick # to make icons
+-    wrapQtAppsHook
++    qt5.wrapQtAppsHook
+   ]
+   ++ lib.optionals withNonFreePlugins [
+     autoPatchelfHook
+@@ -96,7 +95,7 @@ stdenv.mkDerivation {
+   ]
+   ++ lib.optionals withGui [
+     copyDesktopItems
+-    qtbase
++    qt5.qtbase
+   ]
+   ++ lib.optionals withNonFreePlugins [
+     libtool.lib
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 03782cbb11c6..5210f66fed48 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15764,10 +15764,6 @@ with pkgs;
+ 
+   cups-pk-helper = callPackage ../misc/cups/cups-pk-helper.nix { };
+ 
+-  epsonscan2 = callPackage ../by-name/ep/epsonscan2/package.nix {
+-    inherit (qt5) wrapQtAppsHook qtbase;
+-  };
+-
+   foomatic-db-ppds-withNonfreeDb = callPackage ../by-name/fo/foomatic-db-ppds/package.nix {
+     withNonfreeDb = true;
+   };
