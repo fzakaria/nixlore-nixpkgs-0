@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv: 1.9.31 -> 1.9.34
-Date: Sun, 27 Jul 2025 07:11:33 +0000
-Message-ID: <428738.c3124141674@nixpkgs.nixlore.dev>
-In-Reply-To: <428738@nixpkgs.nixlore.dev>
-References: <428738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] koka: 3.1.2 -> 3.2.2
+Date: Sun, 27 Jul 2025 07:14:37 +0000
+Message-ID: <428791.c3124144464@nixpkgs.nixlore.dev>
+In-Reply-To: <428791@nixpkgs.nixlore.dev>
+References: <428791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428738#issuecomment-3124141674
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428791#issuecomment-3124144464
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2478
+@ryota2357 yes please migrate to by-name
