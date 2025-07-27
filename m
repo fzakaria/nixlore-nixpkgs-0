@@ -1,22 +1,29 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: arrow 19 compilation fix with protobuf 30; snappy: restore of RTTI patch
-Date: Sun, 27 Jul 2025 16:46:29 +0000
-Message-ID: <427905.c3124533735@nixpkgs.nixlore.dev>
-In-Reply-To: <427905@nixpkgs.nixlore.dev>
-References: <427905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware.fw-fanctrl: add package option and refactor using lib.attrsets.recursiveUpdate
+Date: Sun, 27 Jul 2025 17:17:59 +0000
+Message-ID: <428029.rc2234065809@nixpkgs.nixlore.dev>
+In-Reply-To: <428029.rc2232139682@nixpkgs.nixlore.dev>
+References: <428029@nixpkgs.nixlore.dev> <428029.rc2232139682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427905#issuecomment-3124533735
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428029#discussion_r2234065809
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But to address longer term maintainability health it would be nice if `ceph` would not require patched source of `snappy`.
+> diff --git a/nixos/modules/hardware/fw-fanctrl.nix b/nixos/modules/hardware/fw-fanctrl.nix
+> @@ -98,30 +93,36 @@ in
+> [...]
+> +      # Create suspend config
+> +      environment.etc."systemd/system-sleep/fw-fanctrl-suspend.sh".source =
+> +        "${cfg.package}/share/fw-fanctrl/fw-fanctrl-suspend";
+> +    };
+>  
+>    meta = {
+> -    maintainers = pkgs.fw-fanctrl.meta.maintainers;
+> +    maintainers = cfg.package.meta.maintainers;
 
-As far *as I understand* (which may well be wrong), any application using *dlopen* but still requiring to extend a certain class does require that patch, and upstream has rejected that patch on grounds that they want to use the same compilation environment as Google Chrome regardless of breaking other software.
-My impression is that Ceph's usage is legitimate and absolutely within what software normally does (given that Ceph uses a lot of Python the *dlopen* part does make sense).
-
-grumble
-I do not see a future where the patch is not needed, and also given that [Google is a very small startup](https://www.nasdaq.com/market-activity/stocks/goog) with limited resources and [barely any involvement with build systems or CI](https://en.wikipedia.org/wiki/Bazel_(software)) I fully understand why they simply cannot afford the maintenance burden of a change which removes code actively messing with provided compile options.
-If upstream [provided those options at compile time externally](https://github.com/NixOS/nixpkgs/blob/63ba1c64e697b6dc48754ea62aeaa8c33d04c0f5/pkgs/by-name/c2/c2ffi/package.nix#L52) (i.e. within their own build) instead of literally search and replacing them within cmake, none of this would be required in the first place but – again – such [a small company sometimes has to cut corners](https://www.trueup.io/co/google#layoffs) lest they [lose out to bigger competitors](https://searchengineland.com/google-search-market-share-drops-2024-450497) on the market.
+Fair enough. My thought behind this was that it would just fetch the default package and set the maintainers correctly.
+I opted maybe to explicitly set the maintains, since maintaining the package, doesn't mean the person wants to maintain the service and vice versa.
+Would that would be fine with you too @Svenum? Maybe set it as an explicit commit? (the content isn't changed, just how it is set)
