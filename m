@@ -1,37 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] libopenmpt: 0.7.14 -> 0.7.15
-Date: Sun, 27 Jul 2025 05:28:58 +0000
-Message-ID: <428247.r3059075694@nixpkgs.nixlore.dev>
-In-Reply-To: <428247@nixpkgs.nixlore.dev>
-References: <428247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
+Date: Sun, 27 Jul 2025 05:31:50 +0000
+Message-ID: <428076.c3123983805@nixpkgs.nixlore.dev>
+In-Reply-To: <428076@nixpkgs.nixlore.dev>
+References: <428076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428247#pullrequestreview-3059075694
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#issuecomment-3123983805
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> So if we see Nix 2.3 simply as a "evaluation reference", discourage 2.3 usage on live systems by piping in a warn, and maybe build without AWS support to make the expression easier to maintain, what's the remaining language features that bumping minver would give us? Is it only path interpolation support?
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428247 --package libopenmpt`
-Commit: `da627fded43188c56e508fdd382af4b3b07fd0a1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- libopenmpt
-- libopenmpt.bin (libopenmpt.bin.bin, libopenmpt.bin.dev)
-- libopenmpt.dev (libopenmpt.dev.bin, libopenmpt.dev.dev)
-
----
-
-Playback works, LGTM. Thanks!
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+For now this is an acceptable solution, but long term the Nix language absolutely needs to evolve, and at the very least this requires the ability to add new features to the language. We'll need a long-term plan for checking compatibility once that happens
