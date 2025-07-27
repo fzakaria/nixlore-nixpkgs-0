@@ -1,31 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openfreebuds: init at 0.17.1
-Date: Sun, 27 Jul 2025 15:52:33 +0000
-Message-ID: <428681.rc2234039235@nixpkgs.nixlore.dev>
-In-Reply-To: <428681.patch.fbae6414248d@nixpkgs.nixlore.dev>
-References: <428681@nixpkgs.nixlore.dev> <428681.patch.fbae6414248d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20250718 -> 20250726
+Date: Sun, 27 Jul 2025 15:52:36 +0000
+Message-ID: <428624.r3059599811@nixpkgs.nixlore.dev>
+In-Reply-To: <428624@nixpkgs.nixlore.dev>
+References: <428624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428681#discussion_r2234039235
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428624#pullrequestreview-3059599811
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiocmd/default.nix b/pkgs/development/python-modules/aiocmd/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  version = "v0.1.5";
-> +  src = fetchFromGitHub {
-> +    owner = "KimiNewt";
-> +    repo = "aiocmd";
-> +    rev = version;
-> +    hash = "sha256-C8dpeMTaoOMgfNP19JUYKUf+Vyw36Ry6dHkhaSm/QNk=";
-> +  };
-> +  format = "setuptools";
+Approved.
 
-```suggestion
-  pyproject = true;
-  
-  build-system = [setuptools];
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
