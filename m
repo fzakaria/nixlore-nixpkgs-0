@@ -1,29 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kea: 2.6.3 -> 3.0.0
-Date: Sun, 27 Jul 2025 17:08:25 +0000
-Message-ID: <428872.rc2234063147@nixpkgs.nixlore.dev>
-In-Reply-To: <428872.rc2234060917@nixpkgs.nixlore.dev>
-References: <428872@nixpkgs.nixlore.dev> <428872.rc2234060917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zaparoo: init at 2.5.1
+Date: Sun, 27 Jul 2025 17:09:06 +0000
+Message-ID: <428880.c3124546879@nixpkgs.nixlore.dev>
+In-Reply-To: <428880@nixpkgs.nixlore.dev>
+References: <428880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428872#discussion_r2234063147
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428880#issuecomment-3124546879
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/kea/package.nix b/pkgs/by-name/ke/kea/package.nix
-> @@ -4,87 +4,109 @@
-> [...]
-> -  ++ lib.optional withMysql "--with-mysql=${lib.getDev libmysqlclient}/bin/mysql_config";
-> +  mesonFlags = [
-> +    (lib.mesonOption "crypto" "openssl")
-> +    (lib.mesonEnable "krb5" withKrb5)
-> +    (lib.mesonEnable "mysql" withMysql)
-> +    (lib.mesonEnable "netconf" false) # missing libyang-cpp, sysinfo, libsysrepo-cpp
-> +    (lib.mesonEnable "postgresql" withPostgresql)
-> +    (lib.mesonOption "runstatedir" "/run")
+## `nixpkgs-review` result
 
-That means it will use the /var/run indirection, no?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-So we should likely set both.
+Command: `nixpkgs-review pr 428880`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16553494682
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zaparoo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zaparoo
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- zaparoo
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- zaparoo
