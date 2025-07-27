@@ -1,36 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.albumentations: use substituteInPlace instead of patch to disable updates
-Date: Sun, 27 Jul 2025 14:36:13 +0000
-Message-ID: <428847.c3124458733@nixpkgs.nixlore.dev>
-In-Reply-To: <428847@nixpkgs.nixlore.dev>
-References: <428847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkik: init at 0.5.0
+Date: Sun, 27 Jul 2025 14:36:26 +0000
+Message-ID: <428757.rc2234012667@nixpkgs.nixlore.dev>
+In-Reply-To: <428757.patch.66c87bfce218@nixpkgs.nixlore.dev>
+References: <428757@nixpkgs.nixlore.dev> <428757.patch.66c87bfce218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428847#issuecomment-3124458733
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428757#discussion_r2234012667
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/rk/rkik/package.nix b/pkgs/by-name/rk/rkik/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    owner = "aguacero7";
+> +    repo = "rkik";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-MVNqc0IHFZTi3Vz1OeKeRrKbk4kcM3GvfTPajs+FHew=";
+> +  };
+> +
+> +  cargoHash = "sha256-CuFQFHN9O/bnZ32sQoj4aduLECpKmBXfJt5n0IH/5Tc=";
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428847`
-Commit: `2272e0e5d7c90b99e82e11805b9d31ec0b90b2c3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- immich-machine-learning
-- immich-machine-learning.dist
-- python312Packages.albumentations
-- python312Packages.albumentations.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
-- python313Packages.albumentations
-- python313Packages.albumentations.dist
-- python313Packages.insightface
-- python313Packages.insightface.dist
+add nix-update-script
