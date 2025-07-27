@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.banks: 2.1.3 -> 2.2.0
-Date: Sun, 27 Jul 2025 16:24:24 +0000
-Message-ID: <428136.c3124522972@nixpkgs.nixlore.dev>
-In-Reply-To: <428136@nixpkgs.nixlore.dev>
-References: <428136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.95.1 -> 1.96.2
+Date: Sun, 27 Jul 2025 16:28:28 +0000
+Message-ID: <428273.c3124525066@nixpkgs.nixlore.dev>
+In-Reply-To: <428273@nixpkgs.nixlore.dev>
+References: <428273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428136#issuecomment-3124522972
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428273#issuecomment-3124525066
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,163 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 428136`
-Commit: `bb51f7022cef0427493e1262396a23fec89189e1`
+Command: `nixpkgs-review pr 428273`
+Commit: `8f269b20cececc26f9fc4b966b6bbc4ff271da13`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :x: 145 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- newelle
-- private-gpt
-- private-gpt.dist
-- python312Packages.llama-cloud-services
-- python312Packages.llama-cloud-services.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-agent-openai
-- python312Packages.llama-index-agent-openai.dist
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-core
-- python312Packages.llama-index-core.dist
-- python312Packages.llama-index-embeddings-gemini
-- python312Packages.llama-index-embeddings-gemini.dist
-- python312Packages.llama-index-embeddings-google
-- python312Packages.llama-index-embeddings-google.dist
-- python312Packages.llama-index-embeddings-huggingface
-- python312Packages.llama-index-embeddings-huggingface.dist
-- python312Packages.llama-index-embeddings-ollama
-- python312Packages.llama-index-embeddings-ollama.dist
-- python312Packages.llama-index-embeddings-openai
-- python312Packages.llama-index-embeddings-openai.dist
-- python312Packages.llama-index-graph-stores-nebula
-- python312Packages.llama-index-graph-stores-nebula.dist
-- python312Packages.llama-index-graph-stores-neo4j
-- python312Packages.llama-index-graph-stores-neo4j.dist
-- python312Packages.llama-index-graph-stores-neptune
-- python312Packages.llama-index-graph-stores-neptune.dist
-- python312Packages.llama-index-indices-managed-llama-cloud
-- python312Packages.llama-index-indices-managed-llama-cloud.dist
-- python312Packages.llama-index-legacy
-- python312Packages.llama-index-legacy.dist
-- python312Packages.llama-index-llms-ollama
-- python312Packages.llama-index-llms-ollama.dist
-- python312Packages.llama-index-llms-openai
-- python312Packages.llama-index-llms-openai-like
-- python312Packages.llama-index-llms-openai-like.dist
-- python312Packages.llama-index-llms-openai.dist
-- python312Packages.llama-index-multi-modal-llms-openai
-- python312Packages.llama-index-multi-modal-llms-openai.dist
-- python312Packages.llama-index-program-openai
-- python312Packages.llama-index-program-openai.dist
-- python312Packages.llama-index-question-gen-openai
-- python312Packages.llama-index-question-gen-openai.dist
-- python312Packages.llama-index-readers-database
-- python312Packages.llama-index-readers-database.dist
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-json
-- python312Packages.llama-index-readers-json.dist
-- python312Packages.llama-index-readers-llama-parse
-- python312Packages.llama-index-readers-llama-parse.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index-readers-twitter
-- python312Packages.llama-index-readers-twitter.dist
-- python312Packages.llama-index-readers-txtai
-- python312Packages.llama-index-readers-txtai.dist
-- python312Packages.llama-index-readers-weather
-- python312Packages.llama-index-readers-weather.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index-vector-stores-google
-- python312Packages.llama-index-vector-stores-google.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
-- python312Packages.llama-index-vector-stores-qdrant
-- python312Packages.llama-index-vector-stores-qdrant.dist
-- python312Packages.llama-index.dist
-- python312Packages.llama-parse
-- python312Packages.llama-parse.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python313Packages.llama-cloud-services
-- python313Packages.llama-cloud-services.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-agent-openai
-- python313Packages.llama-index-agent-openai.dist
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
-- python313Packages.llama-index-core
-- python313Packages.llama-index-core.dist
-- python313Packages.llama-index-embeddings-gemini
-- python313Packages.llama-index-embeddings-gemini.dist
-- python313Packages.llama-index-embeddings-google
-- python313Packages.llama-index-embeddings-google.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
-- python313Packages.llama-index-embeddings-ollama
-- python313Packages.llama-index-embeddings-ollama.dist
-- python313Packages.llama-index-embeddings-openai
-- python313Packages.llama-index-embeddings-openai.dist
-- python313Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neo4j.dist
-- python313Packages.llama-index-graph-stores-neptune
-- python313Packages.llama-index-graph-stores-neptune.dist
-- python313Packages.llama-index-indices-managed-llama-cloud
-- python313Packages.llama-index-indices-managed-llama-cloud.dist
-- python313Packages.llama-index-legacy
-- python313Packages.llama-index-legacy.dist
-- python313Packages.llama-index-llms-ollama
-- python313Packages.llama-index-llms-ollama.dist
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-llms-openai-like.dist
-- python313Packages.llama-index-llms-openai.dist
-- python313Packages.llama-index-multi-modal-llms-openai
-- python313Packages.llama-index-multi-modal-llms-openai.dist
-- python313Packages.llama-index-program-openai
-- python313Packages.llama-index-program-openai.dist
-- python313Packages.llama-index-question-gen-openai
-- python313Packages.llama-index-question-gen-openai.dist
-- python313Packages.llama-index-readers-database
-- python313Packages.llama-index-readers-database.dist
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-file.dist
-- python313Packages.llama-index-readers-json
-- python313Packages.llama-index-readers-json.dist
-- python313Packages.llama-index-readers-llama-parse
-- python313Packages.llama-index-readers-llama-parse.dist
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-s3.dist
-- python313Packages.llama-index-readers-twitter
-- python313Packages.llama-index-readers-twitter.dist
-- python313Packages.llama-index-readers-txtai
-- python313Packages.llama-index-readers-txtai.dist
-- python313Packages.llama-index-readers-weather
-- python313Packages.llama-index-readers-weather.dist
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index-vector-stores-google
-- python313Packages.llama-index-vector-stores-google.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
-- python313Packages.llama-index-vector-stores-qdrant
-- python313Packages.llama-index-vector-stores-qdrant.dist
-- python313Packages.llama-index.dist
-- python313Packages.llama-parse
-- python313Packages.llama-parse.dist
-- python313Packages.private-gpt
-- python313Packages.private-gpt.dist
+- koboldcpp
 
-  :white_check_mark: 4 packages built:
+---
+### `aarch64-darwin`
 
-- python312Packages.banks
-- python312Packages.banks.dist
-- python313Packages.banks
-- python313Packages.banks.dist
+  :white_check_mark: 1 package built:
+
+- koboldcpp
