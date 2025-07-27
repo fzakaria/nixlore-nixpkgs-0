@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tootik: 0.17.1 -> 0.18.0
-Date: Sun, 27 Jul 2025 19:19:02 +0000
-Message-ID: <428892.c3124674219@nixpkgs.nixlore.dev>
-In-Reply-To: <428892@nixpkgs.nixlore.dev>
-References: <428892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbootxyz-efi: 2.0.82 -> 2.0.87; modernize
+Date: Sun, 27 Jul 2025 19:25:32 +0000
+Message-ID: <428898.c3124677595@nixpkgs.nixlore.dev>
+In-Reply-To: <428898@nixpkgs.nixlore.dev>
+References: <428898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428892#issuecomment-3124674219
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428898#issuecomment-3124677595
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 428892`
-Commit: `6a11d2fbc4348c83304a79a7bb2d8ec0ef7105c3`
+Command: `nixpkgs-review pr 428898`
+Commit: `ffc901364b4825dacbfabe95a1db01e41c3a6bf8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netbootxyz-efi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netbootxyz-efi
 
 ---
 ### `x86_64-darwin`
 
   :white_check_mark: 1 package built:
 
-- tootik
+- netbootxyz-efi
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- netbootxyz-efi
