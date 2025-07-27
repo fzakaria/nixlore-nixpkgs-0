@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-07-17 -> 0.4.0-unstable-2025-07-25
-Date: Sun, 27 Jul 2025 14:54:57 +0000
-Message-ID: <428854.c3124472219@nixpkgs.nixlore.dev>
-In-Reply-To: <428854@nixpkgs.nixlore.dev>
-References: <428854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] buffer: 0.10.0 -> 0.10.1
+Date: Sun, 27 Jul 2025 14:55:19 +0000
+Message-ID: <428852.r3059582892@nixpkgs.nixlore.dev>
+In-Reply-To: <428852@nixpkgs.nixlore.dev>
+References: <428852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428854#issuecomment-3124472219
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428852#pullrequestreview-3059582892
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>
