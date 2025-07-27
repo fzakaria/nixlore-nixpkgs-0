@@ -1,15 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "tuxy" <tuxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_30: 2.30.1 -> 2.30.2
-Date: Sun, 27 Jul 2025 23:40:58 +0000
-Message-ID: <428772.merged.1753659658@nixpkgs.nixlore.dev>
-In-Reply-To: <428772@nixpkgs.nixlore.dev>
-References: <428772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-07-07 -> 0-unstable-2025-07-27
+Date: Sun, 27 Jul 2025 23:47:42 +0000
+Message-ID: <428823.rc2234179128@nixpkgs.nixlore.dev>
+In-Reply-To: <428823.rc2233986157@nixpkgs.nixlore.dev>
+References: <428823@nixpkgs.nixlore.dev> <428823.rc2233986157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428772
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428823#discussion_r2234179128
+X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0933eb736ed0e9ac5bf20506751ff65790f471f7.
+> diff --git a/pkgs/by-name/xe/xenia-canary/package.nix b/pkgs/by-name/xe/xenia-canary/package.nix
+> @@ -42,6 +42,10 @@ llvmPackages_20.stdenv.mkDerivation {
+>      libuuid
+>    ];
+>  
+> +  postPatch = ''
+> +    sed -i '/cdialect("C17")/d' premake5.lua
+
+I think it should be fixed now
