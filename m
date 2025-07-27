@@ -1,57 +1,65 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cosmic-greeter: allow use with other WM/DE
-Date: Sun, 27 Jul 2025 09:02:52 +0000
-Message-ID: <428803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cosmic-greeter: allow use with other WM/DE
+Date: Sun, 27 Jul 2025 09:02:53 +0000
+Message-ID: <428803.patch.f4d06754ed08@nixpkgs.nixlore.dev>
+In-Reply-To: <428803@nixpkgs.nixlore.dev>
+References: <428803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428803/commits/f4d06754ed08360c12cc88d1780b2f41f644ba6a
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Tested the `nixosTests` locally and they don't require building (i.e. no changes for the COSMIC _DE_).
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwinMake cosmic greeter modular
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This commit allows users to use `cosmic-greeter` as their display
+manager with their choice of window manager/desktop environment.
 ---
+ .../display-managers/cosmic-greeter.nix         | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-cc: @NixOS/cosmic
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428803
-base-commit: 369c7fde764b2a3151d9a12a439da72bd11aba4e
+diff --git a/nixos/modules/services/display-managers/cosmic-greeter.nix b/nixos/modules/services/display-managers/cosmic-greeter.nix
+index fa8c6835bd49..2bac5ffb2600 100644
+--- a/nixos/modules/services/display-managers/cosmic-greeter.nix
++++ b/nixos/modules/services/display-managers/cosmic-greeter.nix
+@@ -12,6 +12,7 @@
+ 
+ let
+   cfg = config.services.displayManager.cosmic-greeter;
++  cfgCosmic = config.services.desktopManager.cosmic;
+   cfgAutoLogin = config.services.displayManager.autoLogin;
+ in
+ 
+@@ -21,6 +22,18 @@ in
+   options.services.displayManager.cosmic-greeter = {
+     enable = lib.mkEnableOption "COSMIC greeter";
+     package = lib.mkPackageOption pkgs "cosmic-greeter" { };
++
++    loginSessionCommand = lib.mkOption {
++      type = lib.types.str;
++      default = lib.optionalString cfgCosmic.enable ''${lib.getExe' pkgs.coreutils "env"} XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" systemd-cat -t cosmic-greeter ${lib.getExe pkgs.cosmic-comp} ${lib.getExe cfg.package}'';
++      example = lib.literalExpression ''"${lib.getExe config.programs.hyprland.package}"'';
++    };
++
++    autologinSessionCommand = lib.mkOption {
++      type = lib.types.str;
++      default = lib.optionalString cfgCosmic.enable ''${lib.getExe' pkgs.coreutils "env"} XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" systemd-cat -t cosmic-session ${lib.getExe' pkgs.cosmic-session "start-cosmic"}'';
++      example = lib.literalExpression ''"${lib.getExe config.programs.hyprland.package}"'';
++    };
+   };
+ 
+   config = lib.mkIf cfg.enable {
+@@ -29,11 +42,11 @@ in
+       settings = {
+         default_session = {
+           user = "cosmic-greeter";
+-          command = ''${lib.getExe' pkgs.coreutils "env"} XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" systemd-cat -t cosmic-greeter ${lib.getExe pkgs.cosmic-comp} ${lib.getExe cfg.package}'';
++          command = cfg.loginSessionCommand;
+         };
+         initial_session = lib.mkIf (cfgAutoLogin.enable && (cfgAutoLogin.user != null)) {
+           user = cfgAutoLogin.user;
+-          command = ''${lib.getExe' pkgs.coreutils "env"} XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" systemd-cat -t cosmic-session ${lib.getExe' pkgs.cosmic-session "start-cosmic"}'';
++          command = cfg.autologinSessionCommand;
+         };
+       };
+     };
