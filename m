@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.05] zeromq: Fix cross-compilation
-Date: Sun, 27 Jul 2025 09:28:51 +0000
-Message-ID: <428746.merged.1753608531@nixpkgs.nixlore.dev>
-In-Reply-To: <428746@nixpkgs.nixlore.dev>
-References: <428746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palettum: init at 0.6.1
+Date: Sun, 27 Jul 2025 09:29:04 +0000
+Message-ID: <428795.rc2233883657@nixpkgs.nixlore.dev>
+In-Reply-To: <428795.rc2233883239@nixpkgs.nixlore.dev>
+References: <428795@nixpkgs.nixlore.dev> <428795.rc2233883239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428746
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428795#discussion_r2233883657
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as d3527aeb01514483206e3a378e89cd8f4c5bb756.
+> diff --git a/pkgs/by-name/pa/palettum/package.nix b/pkgs/by-name/pa/palettum/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "arrowpc";
+> +    repo = "palettum";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-xJGXLJPsfrU/BiS2GuEoJNbXaQZbbkZaArf4otiUqqA=";
+> +  };
+> +
+> +  cargoHash = "";
+
+Yes, I understood that.  Just haven't done it yet.
