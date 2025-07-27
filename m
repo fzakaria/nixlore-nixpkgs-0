@@ -1,53 +1,172 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acd-cli: migrate to by-name
-Date: Sun, 27 Jul 2025 15:06:41 +0000
-Message-ID: <428863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acd_cli: migrate to by-name
+Date: Sun, 27 Jul 2025 15:06:42 +0000
+Message-ID: <428863.patch.b440e5978659@nixpkgs.nixlore.dev>
+In-Reply-To: <428863@nixpkgs.nixlore.dev>
+References: <428863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428863/commits/b440e5978659b91d54d546be0835fdb76d82eccd
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+acd_cli: refactor package definitions
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+acd_cli: fix accidental rename of acd-cli
 ---
+ .../networking/sync/acd_cli/default.nix       | 59 -------------------
+ pkgs/by-name/ac/acd-cli/package.nix           | 51 ++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 14 -----
+ 3 files changed, 51 insertions(+), 73 deletions(-)
+ delete mode 100644 pkgs/applications/networking/sync/acd_cli/default.nix
+ create mode 100644 pkgs/by-name/ac/acd-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/428863
-base-commit: e960e6e1dc689e2b5fe9e3ee824fc12860d9f27c
+diff --git a/pkgs/applications/networking/sync/acd_cli/default.nix b/pkgs/applications/networking/sync/acd_cli/default.nix
+deleted file mode 100644
+index 4124fe379d1c..000000000000
+--- a/pkgs/applications/networking/sync/acd_cli/default.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  buildPythonApplication,
+-  fuse,
+-  appdirs,
+-  colorama,
+-  python-dateutil,
+-  requests,
+-  requests-toolbelt,
+-  fusepy,
+-  sqlalchemy,
+-  setuptools,
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "acd_cli";
+-  version = "0.3.2";
+-  format = "setuptools";
+-
+-  doCheck = false;
+-
+-  src = fetchFromGitHub {
+-    owner = "yadayada";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "0a0fr632l24a3jmgla3b1vcm50ayfa9hdbp677ch1chwj5dq4zfp";
+-  };
+-
+-  propagatedBuildInputs = [
+-    appdirs
+-    colorama
+-    python-dateutil
+-    fusepy
+-    requests
+-    requests-toolbelt
+-    setuptools
+-    sqlalchemy
+-  ];
+-
+-  makeWrapperArgs = [ "--prefix LIBFUSE_PATH : ${lib.getLib fuse}/lib/libfuse.so" ];
+-
+-  postFixup = ''
+-    function lnOverBin() {
+-      rm -f $out/bin/{$2,.$2-wrapped}
+-      ln -s $out/bin/$1 $out/bin/$2
+-    }
+-    lnOverBin acd_cli.py acd-cli
+-    lnOverBin acd_cli.py acd_cli
+-    lnOverBin acd_cli.py acdcli
+-  '';
+-
+-  meta = with lib; {
+-    description = "Command line interface and FUSE filesystem for Amazon Cloud Drive";
+-    homepage = "https://github.com/yadayada/acd_cli";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ edwtjo ];
+-  };
+-}
+diff --git a/pkgs/by-name/ac/acd-cli/package.nix b/pkgs/by-name/ac/acd-cli/package.nix
+new file mode 100644
+index 000000000000..54f2e51368ad
+--- /dev/null
++++ b/pkgs/by-name/ac/acd-cli/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  fetchFromGitHub,
++  fuse,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "acd-cli";
++  version = "0.3.2";
++  format = "setuptools";
++
++  doCheck = false;
++
++  src = fetchFromGitHub {
++    owner = "yadayada";
++    repo = "acd_cli";
++    tag = version;
++    hash = "sha256-132CW5EcsgDZOeauBpNyXoFS2Q5rKPqqHIoIKobJDig=";
++  };
++
++  dependencies = with python3Packages; [
++    appdirs
++    colorama
++    python-dateutil
++    fusepy
++    requests
++    requests-toolbelt
++    setuptools
++    sqlalchemy
++  ];
++
++  makeWrapperArgs = [ "--prefix LIBFUSE_PATH : ${lib.getLib fuse}/lib/libfuse.so" ];
++
++  postFixup = ''
++    function lnOverBin() {
++      rm -f $out/bin/{$2,.$2-wrapped}
++      ln -s $out/bin/$1 $out/bin/$2
++    }
++    lnOverBin acd_cli.py acd-cli
++    lnOverBin acd_cli.py acd_cli
++    lnOverBin acd_cli.py acdcli
++  '';
++
++  meta = {
++    description = "Command line interface and FUSE filesystem for Amazon Cloud Drive";
++    homepage = "https://github.com/yadayada/acd_cli";
++    license = lib.licenses.gpl2;
++    maintainers = with lib.maintainers; [ edwtjo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6c0ce59e7cf5..17ffb898ddcb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11640,20 +11640,6 @@ with pkgs;
+     patches = config."2bwm".patches or [ ];
+   };
+ 
+-  acd-cli = callPackage ../applications/networking/sync/acd_cli {
+-    inherit (python3Packages)
+-      buildPythonApplication
+-      appdirs
+-      colorama
+-      python-dateutil
+-      requests
+-      requests-toolbelt
+-      setuptools
+-      sqlalchemy
+-      fusepy
+-      ;
+-  };
+-
+   inherit (qt6Packages.callPackage ../applications/office/activitywatch { })
+     aw-qt
+     aw-notify
