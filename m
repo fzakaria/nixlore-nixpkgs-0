@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dmcardle" <dmcardle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.acme: 2.34.0 -> 2.35.0
-Date: Sun, 27 Jul 2025 22:10:11 +0000
-Message-ID: <428939.patch.ef9448f13d6f@nixpkgs.nixlore.dev>
-In-Reply-To: <428939@nixpkgs.nixlore.dev>
-References: <428939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vaultwarden: Start after network-online.target
+Date: Sun, 27 Jul 2025 22:12:16 +0000
+Message-ID: <428935.c3124755959@nixpkgs.nixlore.dev>
+In-Reply-To: <428935@nixpkgs.nixlore.dev>
+References: <428935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428939/commits/ef9448f13d6fb8cd7e69631e3443be73b3a7ade8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428935#issuecomment-3124755959
+X-GitHub-Login: dmcardle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4861dc40bf33..2fa0e34ca6a5 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -18,13 +18,13 @@
-     "vendorHash": null
-   },
-   "acme": {
--    "hash": "sha256-GHS8CRu89cd6RMMbEB8ct27w2w4lWdKTbvoihaVpexQ=",
-+    "hash": "sha256-69oNqBonJ22Jf27NYGpY31NVwdv8YDwxUyRyMeln8LY=",
-     "homepage": "https://registry.terraform.io/providers/vancluever/acme",
-     "owner": "vancluever",
-     "repo": "terraform-provider-acme",
--    "rev": "v2.34.0",
-+    "rev": "v2.35.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-tGfA5LMXECGsu5BIIeMb1+ze7T84Gyrn4h+IzcI79OA="
-+    "vendorHash": "sha256-7SXAAJwIkdt96lWhkKKmbP6Fqkcn8puPUrTy1pXnI1c="
-   },
-   "age": {
-     "hash": "sha256-bJrzjvkrCX93bNqCA+FdRibHnAw6cb61StqtwUY5ok4=",
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428935`
+Commit: `04d17561186dc7a7e8a8fa4fd87e3e5b6220a68f`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
