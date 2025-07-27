@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.albumentations: use substituteInPlace instead of patch to disable updates
-Date: Sun, 27 Jul 2025 14:26:00 +0000
-Message-ID: <428847.patch.2272e0e5d7c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.albumentations_1: init at 1.4.24
+Date: Sun, 27 Jul 2025 14:26:01 +0000
+Message-ID: <428847.patch.3948dd31eb53@nixpkgs.nixlore.dev>
 In-Reply-To: <428847@nixpkgs.nixlore.dev>
 References: <428847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428847/commits/2272e0e5d7c90b99e82e11805b9d31ec0b90b2c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428847/commits/3948dd31eb534aad8ee508277b6af4d32e3a3851
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,44 +14,81 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../python-modules/albumentations/default.nix        |  7 ++++---
- .../albumentations/dont-check-for-updates.patch      | 12 ------------
- 2 files changed, 4 insertions(+), 15 deletions(-)
- delete mode 100644 pkgs/development/python-modules/albumentations/dont-check-for-updates.patch
+ .../python-modules/albumentations/default.nix | 37 ++++++++++++++-----
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 28 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/python-modules/albumentations/default.nix b/pkgs/development/python-modules/albumentations/default.nix
-index 114da34aae8c..b5df0a8a36dd 100644
+index b5df0a8a36dd..ca26f8cee864 100644
 --- a/pkgs/development/python-modules/albumentations/default.nix
 +++ b/pkgs/development/python-modules/albumentations/default.nix
-@@ -43,9 +43,10 @@ buildPythonPackage rec {
-     hash = "sha256-8vUipdkIelRtKwMw63oUBDN/GUI0gegMGQaqDyXAOTQ=";
+@@ -27,22 +27,39 @@
+   scikit-image,
+   scikit-learn,
+   torchvision,
++
++  # arguments
++  version2 ? true
+ }:
+ 
+-buildPythonPackage rec {
++let
++  versions = if version2 then rec {
++    version = "2.0.8";
++    src = fetchFromGitHub {
++      owner = "albumentations-team";
++      repo = "albumentations";
++      tag = version;
++      hash = "sha256-8vUipdkIelRtKwMw63oUBDN/GUI0gegMGQaqDyXAOTQ=";
++    };
++  } else rec {
++    version = "1.4.24";
++ 
++    src = fetchFromGitHub {
++      owner = "albumentations-team";
++      repo = "albumentations";
++      tag = version;
++      hash = "sha256-2bZSuVECfJiAJRwVd0G93bjDdWlyVOpqf3AazQXTiJw=";
++    };
++  };
++in
++
++buildPythonPackage {
+   pname = "albumentations";
+-  version = "2.0.8";
++  inherit (versions) version src;
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+ 
+-  src = fetchFromGitHub {
+-    owner = "albumentations-team";
+-    repo = "albumentations";
+-    tag = version;
+-    hash = "sha256-8vUipdkIelRtKwMw63oUBDN/GUI0gegMGQaqDyXAOTQ=";
+-  };
+-
+   postPatch = ''
+     substituteInPlace albumentations/__init__.py \
+       --replace-fail 'os.getenv("NO_ALBUMENTATIONS_UPDATE", "")' 'os.getenv("NO_ALBUMENTATIONS_UPDATE", "1")'
+@@ -89,7 +106,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Fast image augmentation library and easy to use wrapper around other libraries";
+     homepage = "https://github.com/albumentations-team/albumentations";
+-    changelog = "https://github.com/albumentations-team/albumentations/releases/tag/${src.tag}";
++    changelog = "https://github.com/albumentations-team/albumentations/releases/tag/${versions.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ natsukium ];
    };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2d3c984bebaf..c73967fd82d5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -573,6 +573,7 @@ self: super: with self; {
+   albucore = callPackage ../development/python-modules/albucore { };
  
--  patches = [
--    ./dont-check-for-updates.patch
--  ];
-+  postPatch = ''
-+    substituteInPlace albumentations/__init__.py \
-+      --replace-fail 'os.getenv("NO_ALBUMENTATIONS_UPDATE", "")' 'os.getenv("NO_ALBUMENTATIONS_UPDATE", "1")'
-+  '';
+   albumentations = callPackage ../development/python-modules/albumentations { };
++  albumentations_1 = callPackage ../development/python-modules/albumentations { version2 = false; };
  
-   pythonRelaxDeps = [ "opencv-python" ];
+   ale-py = callPackage ../development/python-modules/ale-py { };
  
-diff --git a/pkgs/development/python-modules/albumentations/dont-check-for-updates.patch b/pkgs/development/python-modules/albumentations/dont-check-for-updates.patch
-deleted file mode 100644
-index 6f9214e02f70..000000000000
---- a/pkgs/development/python-modules/albumentations/dont-check-for-updates.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/albumentations/__init__.py b/albumentations/__init__.py
--index 44ee9b9..ea3bc50 100644
----- a/albumentations/__init__.py
--+++ b/albumentations/__init__.py
--@@ -22,7 +22,3 @@ from .core.transforms_interface import *
-- 
-- with suppress(ImportError):
--     from .pytorch import *
---
---# Perform the version check after all other initializations
---if os.getenv("NO_ALBUMENTATIONS_UPDATE", "").lower() not in {"true", "1"}:
---    check_for_updates()
