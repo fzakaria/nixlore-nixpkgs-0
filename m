@@ -1,27 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sipsimple: init at 5.3.3.2
-Date: Sun, 27 Jul 2025 19:36:15 +0000
-Message-ID: <428896.rc2234110651@nixpkgs.nixlore.dev>
-In-Reply-To: <428896.rc2234087947@nixpkgs.nixlore.dev>
-References: <428896@nixpkgs.nixlore.dev> <428896.rc2234087947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ustreamer: 6.31 -> 6.39
+Date: Sun, 27 Jul 2025 19:38:42 +0000
+Message-ID: <428917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428896#discussion_r2234110651
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sipsimple/default.nix b/pkgs/development/python-modules/sipsimple/default.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +  extDeps = {
-> +    pjsip = rec {
-> +      # Hardcoded in get_dependencies.sh, checked at buildtime
-> +      version = "2.10";
-> +      src = fetchurl {
-> +        url = "https://github.com/pjsip/pjproject/archive/${version}.tar.gz";
-> +        hash = "sha256-k2pMW5hgG1IyVGOjl93xGrQQbGp7BPjcfN03fvu1l94=";
-> +      };
+Bot-based backport to `release-25.05`, triggered by a label in #428705.
 
-Ah, because fetchFromGitHub falls back to fetchzip and thus unpacks the tarball? i see now
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428917
+base-commit: 613ea8c1cfcf8fd760b9557426889e4483d6496f
