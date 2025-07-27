@@ -1,59 +1,27 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alsa-ucm-conf: 1.2.12 -> 1.2.14
-Date: Sun, 27 Jul 2025 01:51:14 +0000
-Message-ID: <428744.patch.f9ae1e929106@nixpkgs.nixlore.dev>
-In-Reply-To: <428744@nixpkgs.nixlore.dev>
-References: <428744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github-desktop: 3.4.13 -> 3.5.7, package from source, add dtomvan as a maintainer
+Date: Sun, 27 Jul 2025 01:59:29 +0000
+Message-ID: <428742.rc2233591979@nixpkgs.nixlore.dev>
+In-Reply-To: <428742.patch.93a1818f1be1@nixpkgs.nixlore.dev>
+References: <428742@nixpkgs.nixlore.dev> <428742.patch.93a1818f1be1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428744/commits/f9ae1e929106bca3bafb8adc69f6ddf97261291f
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428742#discussion_r2233591979
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alsa-ucm-conf/package.nix | 18 ++++--------------
- 1 file changed, 4 insertions(+), 14 deletions(-)
+> diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
+> @@ -91,6 +96,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> +    # This is insanely hacky, I don't even really understand why this has to be
+> +    # the way it is...
+> +    pushd app/node_modules/desktop-notifications
+> +    yarnOfflineCache="$cacheDesktopNotifications" yarnConfigHook
+> +    npm_config_nodedir="${nodejs}" yarn --offline install
+> +    popd
+> +
 
-diff --git a/pkgs/by-name/al/alsa-ucm-conf/package.nix b/pkgs/by-name/al/alsa-ucm-conf/package.nix
-index 9827a1d2839f..2777ad3407e9 100644
---- a/pkgs/by-name/al/alsa-ucm-conf/package.nix
-+++ b/pkgs/by-name/al/alsa-ucm-conf/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "alsa-ucm-conf";
--  version = "1.2.12";
-+  version = "1.2.14";
- 
-   src = fetchurl {
-     url = "mirror://alsa/lib/alsa-ucm-conf-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-Fo58BUm3v4mRCS+iv7kDYx33edxMQ+6PQnf8t3LYwDU=";
-+    hash = "sha256-MumAn1ktkrl4qhAy41KTwzuNDx7Edfk3Aiw+6aMGnCE=";
-   };
- 
-   dontBuild = true;
-@@ -25,20 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "/bin/rm" "${coreutils}/bin/rm" \
-       --replace-fail "/bin/mkdir" "${coreutils}/bin/mkdir"
- 
--    files=(
--        "ucm2/HDA/HDA.conf"
--        "ucm2/codecs/rt715/init.conf"
--        "ucm2/codecs/rt715-sdca/init.conf"
--        "ucm2/Intel/cht-bsw-rt5672/cht-bsw-rt5672.conf"
--        "ucm2/Intel/bytcr-rt5640/bytcr-rt5640.conf"
--    )
--
-   ''
-   + lib.optionalString stdenv.hostPlatform.isLinux ''
--    for file in "''${files[@]}"; do
--        substituteInPlace "$file" \
--            --replace-fail '/sbin/modprobe' '${kmod}/bin/modprobe'
--    done
-+    substituteInPlace ucm2/common/ctl/led.conf \
-+        --replace-fail '/sbin/modprobe' '${kmod}/bin/modprobe'
-   ''
-   + ''
- 
+Uhh, I think the way I did it before the version bump would also work just fine... Going to bed first 😅
