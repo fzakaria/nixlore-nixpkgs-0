@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tootik: 0.17.1 -> 0.18.0
-Date: Sun, 27 Jul 2025 17:35:46 +0000
-Message-ID: <428892.patch.6a11d2fbc434@nixpkgs.nixlore.dev>
-In-Reply-To: <428892@nixpkgs.nixlore.dev>
-References: <428892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
+Date: Sun, 27 Jul 2025 17:42:31 +0000
+Message-ID: <428733.c3124562118@nixpkgs.nixlore.dev>
+In-Reply-To: <428733@nixpkgs.nixlore.dev>
+References: <428733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428892/commits/6a11d2fbc4348c83304a79a7bb2d8ec0ef7105c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#issuecomment-3124562118
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tootik/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I had opened up #427011, but I haven't had time to review the other dependent failures. 
 
-diff --git a/pkgs/by-name/to/tootik/package.nix b/pkgs/by-name/to/tootik/package.nix
-index 647d7a48d30f..6083d60a618c 100644
---- a/pkgs/by-name/to/tootik/package.nix
-+++ b/pkgs/by-name/to/tootik/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "tootik";
--  version = "0.17.1";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "dimkr";
-     repo = "tootik";
-     tag = version;
--    hash = "sha256-C3jljz1ftpSlgmwY5ktTJSiZ2DVxbctFT7LZXBow73s=";
-+    hash = "sha256-j+1oMfeuE4gZjhWsDORsDhF+EUcNeCv0EDz6Q7DNPzQ=";
-   };
- 
--  vendorHash = "sha256-Imnh/f+6pybALRnefxaTyZ95orhAQfLWdMsIIkOOurc=";
-+  vendorHash = "sha256-dQcmpYaSWvgF3B/rMs36+Snxh24JTPmkKGamkzcqqeM=";
- 
-   nativeBuildInputs = [ openssl ];
- 
+Right, I should make it a habit to first check for other PRs. Sorry about that. 😅
+I've adopted your changes to the disabledTests list and the removal of the unused stdenv input.
+
+> @bryanhonof are you interested in joining the maintainer list with me? 😄
+
+Sure, sounds like fun. I was going to spend a little time looking through some of those dependent failures
+Although I'm getting the feeling it's due to some API changes in the library.
