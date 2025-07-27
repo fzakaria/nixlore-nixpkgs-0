@@ -1,27 +1,29 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] config-lsp: init at 0.3.4
-Date: Sun, 27 Jul 2025 07:28:02 +0000
-Message-ID: <428713.rc2233827916@nixpkgs.nixlore.dev>
-In-Reply-To: <428713.rc2233815377@nixpkgs.nixlore.dev>
-References: <428713@nixpkgs.nixlore.dev> <428713.rc2233815377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/opengist: init module
+Date: Sun, 27 Jul 2025 07:29:01 +0000
+Message-ID: <428674.rc2233828231@nixpkgs.nixlore.dev>
+In-Reply-To: <428674.patch.5973dd62eb11@nixpkgs.nixlore.dev>
+References: <428674@nixpkgs.nixlore.dev> <428674.patch.5973dd62eb11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428713#discussion_r2233827916
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428674#discussion_r2233828231
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/config-lsp/package.nix b/pkgs/by-name/co/config-lsp/package.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/nixos/modules/services/development/opengist.nix b/nixos/modules/services/development/opengist.nix
+> @@ -0,0 +1,194 @@
 > [...]
-> +    fetchFromGitea {
-> +      domain = "git.myzel394.app";
-> +      owner = "Myzel394";
-> +      repo = "config-lsp";
-> +      tag = "v${version}";
-> +      hash = "sha256-CwE/nOPZjG2QNo9+1NCI+tkVC5wdpZS05a8vy5LfXkY=";
-> +    }
-> +    + "/server";
+> +              description = "The host on which the SSH server should bind.";
+> +              type = lib.types.str;
+> +              example = "0.0.0.0";
+> +            };
+> +            "ssh.port" = lib.mkOption {
+> +              default = 2222;
+> +              description = "The port on which the SSH server should listen.";
+> +              type = lib.types.int;
 
-Btw, this doesn't change the hashes (tested locally)
+```suggestion
+              type = lib.types.port;
+```
