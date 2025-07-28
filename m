@@ -1,19 +1,19 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-jobkit: 1.1.1 -> 1.2.0
-Date: Mon, 28 Jul 2025 17:00:33 +0000
-Message-ID: <429124.r3063808393@nixpkgs.nixlore.dev>
-In-Reply-To: <429124@nixpkgs.nixlore.dev>
-References: <429124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nest-cli: 10.4.9 -> 11.0.8
+Date: Mon, 28 Jul 2025 17:01:28 +0000
+Message-ID: <429134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429124#pullrequestreview-3063808393
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429134
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Manual backport of #429092 to `release-25.05`.
+* [ ]  Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md?rgh-link-date=2025-07-28T14%3A38%3A38Z#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Build passes. CI failure caused by github api throttle (429 too many requests).
-
-Reviewed-by: codgician <codgician@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429134
+base-commit: 7235262e359b710ab0b4025a4932ce3dd12d784b
