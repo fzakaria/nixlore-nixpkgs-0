@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustical: 0.6.0 -> 0.8.1
-Date: Mon, 28 Jul 2025 00:44:13 +0000
-Message-ID: <428850.c3124857241@nixpkgs.nixlore.dev>
-In-Reply-To: <428850@nixpkgs.nixlore.dev>
-References: <428850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.15.51 -> 2.15.61
+Date: Mon, 28 Jul 2025 00:46:45 +0000
+Message-ID: <428897.c3124860181@nixpkgs.nixlore.dev>
+In-Reply-To: <428897@nixpkgs.nixlore.dev>
+References: <428897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428850#issuecomment-3124857241
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428897#issuecomment-3124860181
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge
