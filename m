@@ -1,15 +1,23 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] telegram-desktop: 5.16.4 -> 6.0.2, update forks
-Date: Mon, 28 Jul 2025 19:10:17 +0000
-Message-ID: <428474.c3128735456@nixpkgs.nixlore.dev>
-In-Reply-To: <428474@nixpkgs.nixlore.dev>
-References: <428474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/drupal: config extend
+Date: Mon, 28 Jul 2025 19:10:31 +0000
+Message-ID: <428153.rc2237621614@nixpkgs.nixlore.dev>
+In-Reply-To: <428153.rc2237395999@nixpkgs.nixlore.dev>
+References: <428153@nixpkgs.nixlore.dev> <428153.rc2237395999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428474#issuecomment-3128735456
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428153#discussion_r2237621614
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built them, just not through `nixpkgs-review` but I guess it's ready now.
+> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
+> @@ -58,6 +58,24 @@ let
+>        '';
+>      });
+>  
+> +  drupalSettings =
+> +    hostName: cfg:
+
+OK, I agree. I'll see if I can find something in nixpkgs that fits the bill. And I'll see about limiting the call to drupalSettings.
