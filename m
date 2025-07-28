@@ -1,37 +1,55 @@
-From: "lpulley" <lpulley@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rsa: 4.9 -> 4.9.1
-Date: Mon, 28 Jul 2025 01:22:26 +0000
-Message-ID: <428959.c3124907770@nixpkgs.nixlore.dev>
-In-Reply-To: <428959@nixpkgs.nixlore.dev>
-References: <428959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mattermost: disable another S3 test
+Date: Mon, 28 Jul 2025 01:23:38 +0000
+Message-ID: <428962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428959#issuecomment-3124907770
-X-GitHub-Login: lpulley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428962
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extracting the 4.9 wheel to `rsa-4.9` and the 4.9.1 wheel to `rsa-4.9.1` reveals only:
+This new test requires S3, so get rid of it.
 
-`diff --strip-trailing-cr -U0 -r rsa-4.9 rsa-4.9.1`
+## Things done
 
-```diff
-diff --strip-trailing-cr -U0 -r rsa-4.9/rsa/__init__.py rsa-4.9.1/rsa/__init__.py
---- rsa-4.9/rsa/__init__.py	1980-01-01 00:00:00.000000000 -0600
-+++ rsa-4.9.1/rsa/__init__.py	2016-01-01 00:00:00.000000000 -0600
-@@ -38,2 +38,2 @@
--__date__ = "2022-07-20"
--__version__ = "4.9"
-+__date__ = "2025-04-16"
-+__version__ = "4.9.1"
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-and (for completeness)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```
-Only in rsa-4.9.1: rsa-4.9.1.dist-info
-Only in rsa-4.9: rsa-4.9.dist-info
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-so I think this should be pretty straightforward...
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/428962
+base-commit: c2d1b64c11f698bca497bde51b227f9f086041fa
