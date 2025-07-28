@@ -1,96 +1,57 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/lastlog: init
-Date: Mon, 28 Jul 2025 22:00:21 +0000
-Message-ID: <429203.patch.0efdf36544bf@nixpkgs.nixlore.dev>
-In-Reply-To: <429203@nixpkgs.nixlore.dev>
-References: <429203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vimPlugins.ethersync: init at 0.7.0
+Date: Mon, 28 Jul 2025 22:03:24 +0000
+Message-ID: <429204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429203/commits/0efdf36544bf6a2863a3fe6b8b383a3d01cb8db0
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429204
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix              |  1 +
- nixos/tests/pam/pam-lastlog.nix        | 21 +++++++++++++++++++++
- pkgs/by-name/li/linux-pam/package.nix  |  1 +
- pkgs/by-name/ut/util-linux/package.nix |  5 +++++
- 4 files changed, 28 insertions(+)
- create mode 100644 nixos/tests/pam/pam-lastlog.nix
+## Things done
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index b24bc4d7d7af..2032e5ae051e 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1115,6 +1115,7 @@ in
-   packagekit = runTest ./packagekit.nix;
-   paisa = runTest ./paisa.nix;
-   pam-file-contents = runTest ./pam/pam-file-contents.nix;
-+  pam-lastlog = runTest ./pam/pam-lastlog.nix;
-   pam-oath-login = runTest ./pam/pam-oath-login.nix;
-   pam-u2f = runTest ./pam/pam-u2f.nix;
-   pam-ussh = runTest ./pam/pam-ussh.nix;
-diff --git a/nixos/tests/pam/pam-lastlog.nix b/nixos/tests/pam/pam-lastlog.nix
-new file mode 100644
-index 000000000000..837c84e1e601
---- /dev/null
-+++ b/nixos/tests/pam/pam-lastlog.nix
-@@ -0,0 +1,21 @@
-+{ ... }:
-+
-+{
-+  name = "pam-lastlog";
-+
-+  nodes.machine =
-+    { ... }:
-+    {
-+      # we abuse run0 for a quick login as root as to not require setting up accounts and passwords
-+      security.pam.services.systemd-run0 = {
-+        updateWtmp = true; # enable lastlog
-+      };
-+    };
-+
-+  testScript = ''
-+    machine.wait_for_unit("multi-user.target")
-+    machine.succeed("run0 --pty true") # perform full login
-+    print(machine.succeed("lastlog2 --active --user root"))
-+    machine.succeed("stat /var/lib/lastlog/lastlog2.db")
-+  '';
-+}
-diff --git a/pkgs/by-name/li/linux-pam/package.nix b/pkgs/by-name/li/linux-pam/package.nix
-index 1078aaebbba2..97b67d2131bf 100644
---- a/pkgs/by-name/li/linux-pam/package.nix
-+++ b/pkgs/by-name/li/linux-pam/package.nix
-@@ -84,6 +84,7 @@ stdenv.mkDerivation rec {
-     inherit (nixosTests)
-       pam-oath-login
-       pam-u2f
-+      pam-lastlog
-       shadow
-       sssd-ldap
-       ;
-diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-index 03a2a82098cd..6451e9f4834b 100644
---- a/pkgs/by-name/ut/util-linux/package.nix
-+++ b/pkgs/by-name/ut/util-linux/package.nix
-@@ -31,6 +31,7 @@
-   # Doesn't build on Darwin, also doesn't really make sense on Darwin
-   withLastlog ? !stdenv.hostPlatform.isDarwin,
-   gitUpdater,
-+  nixosTests,
- }:
- 
- let
-@@ -227,6 +228,10 @@ stdenv.mkDerivation (finalPackage: rec {
-     # encode upstream assumption to be used in man-db
-     # https://github.com/util-linux/util-linux/commit/8886d84e25a457702b45194d69a47313f76dc6bc
-     hasCol = stdenv.hostPlatform.libc == "glibc";
-+
-+    tests = {
-+      inherit (nixosTests) pam-lastlog;
-+    };
-   };
- 
-   meta = {
+I bumped ethersync so that the plugin is exposed under `nvim-plugin`
+
+Closes: https://github.com/ngi-nix/projects/issues/1742
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429204
+base-commit: de5e499ddf5a3f417b1b31ba02537c36a652bd76
