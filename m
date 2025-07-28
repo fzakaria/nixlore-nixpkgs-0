@@ -1,20 +1,17 @@
-From: "TheCataliasTNT2k" <TheCataliasTNT2k@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/syncthing: does not accept key and cert per sops
-Date: Mon, 28 Jul 2025 16:32:42 +0000
-Message-ID: <428930.c3128061329@nixpkgs.nixlore.dev>
-In-Reply-To: <428930@nixpkgs.nixlore.dev>
-References: <428930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
+Date: Mon, 28 Jul 2025 16:33:47 +0000
+Message-ID: <428972.c3128065476@nixpkgs.nixlore.dev>
+In-Reply-To: <428972@nixpkgs.nixlore.dev>
+References: <428972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428930#issuecomment-3128061329
-X-GitHub-Login: TheCataliasTNT2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972#issuecomment-3128065476
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can not reproduce this stuff anymore.
-I might have mixed up cert and key during deployment, and syncthing could then obviously not load the key.
-I used [this](https://github.com/NixOS/nixpkgs/issues/428930#issuecomment-3124772097) as a base and it works.
-Thank you for your help and sorry for causing so much trouble 😭
+> However I also don’t know if this is really worth upstreaming/building on Hydra; it’s good for verification but seems unlikely to regress in future.
 
-Now I go back to waiting for the other syncthing issue in nixpkgs I opened, which is not a layer 8 problem (at least I hope)...
+Yea, that's kinda why I didn't bother trying to find a real solution. It doesn't seem very important to have this long-term.
