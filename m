@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] journald-notify-nu: init at 0.1.0
-Date: Mon, 28 Jul 2025 14:25:41 +0000
-Message-ID: <429102.rc2236717272@nixpkgs.nixlore.dev>
-In-Reply-To: <429102.patch.6b3c1c3f5abb@nixpkgs.nixlore.dev>
-References: <429102@nixpkgs.nixlore.dev> <429102.patch.6b3c1c3f5abb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.tardis-nvim: init at 2025-07-28
+Date: Mon, 28 Jul 2025 14:25:49 +0000
+Message-ID: <429087.merged.1753712749@nixpkgs.nixlore.dev>
+In-Reply-To: <429087@nixpkgs.nixlore.dev>
+References: <429087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429102#discussion_r2236717272
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429087
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jo/journald-notify-nu/package.nix b/pkgs/by-name/jo/journald-notify-nu/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "journald-notify-nu";
-> +  version = "0.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "wvhulle";
-> +    repo = "journald-notify-nu";
-> +    rev = "6d8356a040c4406caf253925fc0cc24e82af0963";
-
-As a maintainer, you might wanna set a 0.1.0 tag for easier source tracking
+Merged into master as 284e255cc66f65f37eced008e630d2e6287dd0f9.
