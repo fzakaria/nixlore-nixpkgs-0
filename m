@@ -1,31 +1,28 @@
-From: "Logan Pulley" <logan@pulley.host>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rsa: 4.9 -> 4.9.1
-Date: Mon, 28 Jul 2025 00:56:15 +0000
-Message-ID: <428959.patch.160234a205cb@nixpkgs.nixlore.dev>
-In-Reply-To: <428959@nixpkgs.nixlore.dev>
-References: <428959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 2.8.0 -> 2.8.1
+Date: Mon, 28 Jul 2025 01:11:35 +0000
+Message-ID: <428806.c3124889555@nixpkgs.nixlore.dev>
+In-Reply-To: <428806@nixpkgs.nixlore.dev>
+References: <428806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428959/commits/160234a205cbe60cd801c68c67a22dd9b3a11ac3
-X-GitHub-Login: lpulley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428806#issuecomment-3124889555
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rsa/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/rsa/default.nix b/pkgs/development/python-modules/rsa/default.nix
-index e6ae0e7fd61e..95f40baefaec 100644
---- a/pkgs/development/python-modules/rsa/default.nix
-+++ b/pkgs/development/python-modules/rsa/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "rsa";
--  version = "4.9";
-+  version = "4.9.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428806`
+Commit: `b8be189950104629b19ead24b9a58ec38e896793`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- bruno
+- bruno-cli
