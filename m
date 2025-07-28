@@ -1,15 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kora-icon-theme: migrate to by-name
-Date: Mon, 28 Jul 2025 00:19:00 +0000
-Message-ID: <428855.closed.1753661940@nixpkgs.nixlore.dev>
-In-Reply-To: <428855@nixpkgs.nixlore.dev>
-References: <428855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duckdb: disable known bad test
+Date: Mon, 28 Jul 2025 00:22:20 +0000
+Message-ID: <428654.merged.1753662140@nixpkgs.nixlore.dev>
+In-Reply-To: <428654@nixpkgs.nixlore.dev>
+References: <428654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428855
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428654
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 222ccbb72a2b324067d9e9ddc16f6814b7963807.
