@@ -1,17 +1,52 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: fix build with arrow 20
-Date: Mon, 28 Jul 2025 14:16:28 +0000
-Message-ID: <426609.c3127447348@nixpkgs.nixlore.dev>
-In-Reply-To: <426609@nixpkgs.nixlore.dev>
-References: <426609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppman: init at 0.5.9
+Date: Mon, 28 Jul 2025 14:32:07 +0000
+Message-ID: <426830.c3127518511@nixpkgs.nixlore.dev>
+In-Reply-To: <426830@nixpkgs.nixlore.dev>
+References: <426830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426609#issuecomment-3127447348
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426830#issuecomment-3127518511
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, yes, thanks for the PR from my side too.
-Given that we're not forced to bump to arrow 20 yet, we'll likely stay on 19 just to make sure that we're not introducing breakage, especially since arrow seems to be tied to some cryptography code from what I remember.
-If the next major release of Ceph hasn't baked in the patch for arrow 20 I might just cherry-pick this commit at that point tho ^^
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426830`
+Commit: `6b78cd27f2ec95105ede09217ad2708ea5d564ea`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cppman
+- cppman.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cppman
+- cppman.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- cppman
+- cppman.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- cppman
+- cppman.dist
