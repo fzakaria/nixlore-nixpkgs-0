@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tev: 1.29 -> 2.5.2
-Date: Mon, 28 Jul 2025 17:17:56 +0000
-Message-ID: <428032.c3128226404@nixpkgs.nixlore.dev>
-In-Reply-To: <428032@nixpkgs.nixlore.dev>
-References: <428032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.105.1 -> 0.106.1
+Date: Mon, 28 Jul 2025 17:32:12 +0000
+Message-ID: <427953.c3128278892@nixpkgs.nixlore.dev>
+In-Reply-To: <427953@nixpkgs.nixlore.dev>
+References: <427953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428032#issuecomment-3128226404
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427953#issuecomment-3128278892
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2480
+IIRC there is no policy on this but I prefer having `__darwinAllowLocalNetworking` just to make it easier for folks who do have sandbox enabled
