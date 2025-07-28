@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.anthropic: 0.55.0 -> 0.59.0
-Date: Mon, 28 Jul 2025 20:33:03 +0000
-Message-ID: <428948.c3129630555@nixpkgs.nixlore.dev>
-In-Reply-To: <428948@nixpkgs.nixlore.dev>
-References: <428948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corsix-th: 0.68.0 -> 0.69.0
+Date: Mon, 28 Jul 2025 20:38:24 +0000
+Message-ID: <428802.r3064562549@nixpkgs.nixlore.dev>
+In-Reply-To: <428802@nixpkgs.nixlore.dev>
+References: <428802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428948#issuecomment-3129630555
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428802#pullrequestreview-3064562549
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged it so we can move on.
+Approved.
+
+Reviewed-by: hughobrien <hughobrien@users.noreply.github.com>
