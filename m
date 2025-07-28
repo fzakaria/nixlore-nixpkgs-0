@@ -1,27 +1,17 @@
-From: "jetjinser" <jetjinser@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s7: support MinGW build
-Date: Mon, 28 Jul 2025 04:56:10 +0000
-Message-ID: <428980.c3125480881@nixpkgs.nixlore.dev>
-In-Reply-To: <428980@nixpkgs.nixlore.dev>
-References: <428980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeek: 7.2.1 -> 7.2.2
+Date: Mon, 28 Jul 2025 04:58:45 +0000
+Message-ID: <428800.r3060385950@nixpkgs.nixlore.dev>
+In-Reply-To: <428800@nixpkgs.nixlore.dev>
+References: <428800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428980#issuecomment-3125480881
-X-GitHub-Login: jetjinser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428800#pullrequestreview-3060385950
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428980`
-Commit: `166c7224ce9956ed247cf25f1a30cfe93eed6fcd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- s7
+Reviewed-by: tobim <tobim@users.noreply.github.com>
