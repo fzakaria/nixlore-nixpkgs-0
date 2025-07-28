@@ -1,123 +1,62 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.105.1 -> 0.106.1
-Date: Mon, 28 Jul 2025 16:38:02 +0000
-Message-ID: <427953.c3128081830@nixpkgs.nixlore.dev>
-In-Reply-To: <427953@nixpkgs.nixlore.dev>
-References: <427953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.chromadb: disable flaky tests
+Date: Mon, 28 Jul 2025 16:42:40 +0000
+Message-ID: <427892.c3128098622@nixpkgs.nixlore.dev>
+In-Reply-To: <427892@nixpkgs.nixlore.dev>
+References: <427892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427953#issuecomment-3128081830
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427892#issuecomment-3128098622
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 427953`
-
-Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/16572078269
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- nushell
-- nushellPlugins.formats
-- nushellPlugins.gstat
-- nushellPlugins.polars
-- nushellPlugins.query
-- tests.writers.simple.nu
+Command: `nixpkgs-review pr 427892`
+Commit: `241d34f5111b0807e583f3af17ed27c2ddca521f`
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 6 packages built:
+  :x: 18 packages failed to build:
 
-- nushell
-- nushellPlugins.formats
-- nushellPlugins.gstat
-- nushellPlugins.polars
-- nushellPlugins.query
-- tests.writers.simple.nu
+- private-gpt
+- private-gpt.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+- python313Packages.private-gpt
+- python313Packages.private-gpt.dist
 
----
-### `x86_64-darwin` (sandbox = true)
+  :white_check_mark: 15 packages built:
 
-  :x: 2 packages failed to build:
-
-- nushell
-- tests.writers.simple.nu
-
-  :white_check_mark: 4 packages built:
-
-- nushellPlugins.formats
-- nushellPlugins.gstat
-- nushellPlugins.polars
-- nushellPlugins.query
-
----
-
-Error logs: `x86_64-darwin`
-
-nushell
-<pre>=== stderr
-stress_internals: args: ["/nix/build/nix-build-nushell-0.106.0.drv-4678-1789344911/source/target/debug/nu_plugin_stress_internals", "--stdio"]
-stress_internals: args: ["/nix/build/nix-build-nushell-0.106.0.drv-4678-1789344911/source/target/debug/nu_plugin_stress_internals", "--stdio"]
-
-thread 'plugins::stress_internals::test_failing_local_socket_fallback' panicked at tests/plugins/stress_internals.rs:72:5:
-assertion `left == right` failed: count of --local-socket
-  left: 1
- right: 0
-
-failures:
-    plugins::config::some
-    plugins::stress_internals::test_exit_early_local_socket
-    plugins::stress_internals::test_failing_local_socket_fallback
-    plugins::stress_internals::test_local_socket
-
-test result: FAILED. 1476 passed; 4 failed; 25 ignored; 0 measured; 4 filtered out; finished in 577.66s
-
-error: test failed, to rerun pass `--test main`</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- nushell
-- tests.writers.simple.nu
-
-  :white_check_mark: 4 packages built:
-
-- nushellPlugins.formats
-- nushellPlugins.gstat
-- nushellPlugins.polars
-- nushellPlugins.query
-
----
-
-Error logs: `aarch64-darwin`
-
-nushell
-<pre>
----- plugins::stress_internals::test_local_socket stdout ----
-=== stderr
-stress_internals: args: ["/nix/build/nix-build-nushell-0.106.0.drv-4644-3355037443/source/target/debug/nu_plugin_stress_internals", "--stdio"]
-stress_internals: args: ["/nix/build/nix-build-nushell-0.106.0.drv-4644-3355037443/source/target/debug/nu_plugin_stress_internals", "--stdio"]
-
-thread 'plugins::stress_internals::test_local_socket' panicked at tests/plugins/stress_internals.rs:40:5:
-assertion failed: result.err.contains("--local-socket")
-
-failures:
-    plugins::config::some
-    plugins::stress_internals::test_exit_early_local_socket
-    plugins::stress_internals::test_failing_local_socket_fallback
-    plugins::stress_internals::test_local_socket
-
-test result: FAILED. 1476 passed; 4 failed; 25 ignored; 0 measured; 4 filtered out; finished in 183.68s
-
-error: test failed, to rerun pass `--test main`</pre>
+- open-webui
+- open-webui.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- seagoat
+- seagoat.dist
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
