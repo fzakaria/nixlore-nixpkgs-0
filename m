@@ -1,15 +1,30 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-town: 21.2.0 -> 21.3.0
-Date: Mon, 28 Jul 2025 12:51:29 +0000
-Message-ID: <425913.merged.1753707089@nixpkgs.nixlore.dev>
-In-Reply-To: <425913@nixpkgs.nixlore.dev>
-References: <425913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] analyze-build, intercept-build, scan-build: init at 19.1.7
+Date: Mon, 28 Jul 2025 15:12:42 +0000
+Message-ID: <425936.rc2236897220@nixpkgs.nixlore.dev>
+In-Reply-To: <425936.patch.2e8ddbf7f359@nixpkgs.nixlore.dev>
+References: <425936@nixpkgs.nixlore.dev> <425936.patch.2e8ddbf7f359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425913
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425936#discussion_r2236897220
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98336bb4d94b21d3b6ed2bc0c3f4914ce13a8c7d.
+> diff --git a/pkgs/development/python-modules/libear/default.nix b/pkgs/development/python-modules/libear/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    install -t "$LIBPATH" $src/*
+> +  '';
+> +
+> +  pythonImportsCheck = [ "libear" ];
+> +
+> +  meta = {
+> +    description = "captures all child process creation and log information about it";
+> +    homepage = "https://github.com/llvm/llvm-project/tree/llvmorg-${version}/clang/tools/scan-build-py/lib";
+
+```suggestion
+    homepage = "https://github.com/llvm/llvm-project/tree/llvmorg-${version}/clang/tools/scan-build-py/lib/libear";
+```
+maybe?
