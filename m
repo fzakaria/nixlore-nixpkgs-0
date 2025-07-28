@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci2git: 0.2.0 -> 0.2.1
-Date: Mon, 28 Jul 2025 16:49:49 +0000
-Message-ID: <427119.c3128124655@nixpkgs.nixlore.dev>
-In-Reply-To: <427119@nixpkgs.nixlore.dev>
-References: <427119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.0.821 -> 4.1.1
+Date: Mon, 28 Jul 2025 20:48:58 +0000
+Message-ID: <427278.r3064584938@nixpkgs.nixlore.dev>
+In-Reply-To: <427278@nixpkgs.nixlore.dev>
+References: <427278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427119#issuecomment-3128124655
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427278#pullrequestreview-3064584938
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+:+1:
+
+Reviewed-by: zh4ngx <zh4ngx@users.noreply.github.com>
