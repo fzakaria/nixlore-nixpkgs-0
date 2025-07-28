@@ -1,57 +1,54 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tauon: 8.0.1 -> 8.1.4
-Date: Mon, 28 Jul 2025 14:56:10 +0000
-Message-ID: <429112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pysdl3: 0.9.8b1 -> 0.9.8b9
+Date: Mon, 28 Jul 2025 14:56:11 +0000
+Message-ID: <429112.patch.299b23c0e130@nixpkgs.nixlore.dev>
+In-Reply-To: <429112@nixpkgs.nixlore.dev>
+References: <429112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429112/commits/299b23c0e130ea890dad51533eeaab52082d6026
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not backwards compatible as per upstream release notes: https://github.com/Taiko2k/Tauon/releases/tag/v8.1.0
-
-Also bumps PySDL3 - not opening a separate PR for that since tauon is the only user so far.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/pysdl3/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429112
-base-commit: 4abfb5d48e29bdc05c2946925ebb5e22b2d82697
+diff --git a/pkgs/development/python-modules/pysdl3/default.nix b/pkgs/development/python-modules/pysdl3/default.nix
+index 747458a05187..3df4aab1fd9d 100644
+--- a/pkgs/development/python-modules/pysdl3/default.nix
++++ b/pkgs/development/python-modules/pysdl3/default.nix
+@@ -19,18 +19,18 @@
+ let
+   dochash =
+     if stdenv.hostPlatform.isLinux then
+-      "sha256-+1zLd308zL+m68kLMeOWWxT0wYDgCd6g9cc2hEtaeUs="
++      "sha256-d2YQUBWRlDROwiDMJ5mQAR9o+cYsbv1jiulsr1SAaik="
+     else if stdenv.hostPlatform.isDarwin then
+-      "sha256-2uB9+ABgv5O376LyHb0ShGjM4LHYzMRMxk/k+1LBmv0="
++      "sha256-eIzTsn4wYz7TEyWN8QssM7fxpMfz/ENlxDVUMz0Cm4c="
+     else if stdenv.hostPlatform.isWindows then
+-      "sha256-46bQSPYctycizf2GXichd5V74LjxwIAPhBmklXAJ/Jg="
++      "sha256-+iagR5jvpHi8WDh4/DO+GDP6jajEpZ6G1ROhM+zkSiw="
+     else
+       throw "PySDL3 does not support ${stdenv.hostPlatform.uname.system}";
+   lib_ext = stdenv.hostPlatform.extensions.sharedLibrary;
+ in
+ buildPythonPackage rec {
+   pname = "pysdl3";
+-  version = "0.9.8b1";
++  version = "0.9.8b9";
+   pyproject = true;
+ 
+   pythonImportsCheck = [ "sdl3" ];
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     owner = "Aermoss";
+     repo = "PySDL3";
+     tag = "v${version}";
+-    hash = "sha256-FVUCcqKTq6qdNkYHTYFiUxt2HIaNC5LK0BEUfz8Mue8=";
++    hash = "sha256-TpfMpp8CGb8lYALCWlMtyucxObDg1VYEvBW+mVHN9JM=";
+   };
+ 
+   docfile = fetchurl {
