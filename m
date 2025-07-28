@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "elf-pavlik" <elf-pavlik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: Fix dangling symlinks build failure
-Date: Mon, 28 Jul 2025 13:56:21 +0000
-Message-ID: <426971.r3062897889@nixpkgs.nixlore.dev>
-In-Reply-To: <426971@nixpkgs.nixlore.dev>
-References: <426971@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/uisp
+Date: Mon, 28 Jul 2025 15:31:45 +0000
+Message-ID: <426965.c3127781847@nixpkgs.nixlore.dev>
+In-Reply-To: <426965@nixpkgs.nixlore.dev>
+References: <426965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426971#pullrequestreview-3062897889
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426965#issuecomment-3127781847
+X-GitHub-Login: elf-pavlik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for fixing the failure, I agree it would be better to fix the root cause of the broken symlink, but this is still much better than keeping the package in a failing state.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+I see `unifi-controller` package by @globin, and @Patryk27. Maybe they would consider helping with UISP Controller package as well
