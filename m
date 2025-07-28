@@ -1,78 +1,100 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tlsrpt: fix restart trigger
-Date: Mon, 28 Jul 2025 14:17:03 +0000
-Message-ID: <429105.patch.c3246b01ba25@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tlsrpt: fix permissions to execute postdrop
+Date: Mon, 28 Jul 2025 14:17:04 +0000
+Message-ID: <429105.patch.007eb35d9123@nixpkgs.nixlore.dev>
 In-Reply-To: <429105@nixpkgs.nixlore.dev>
 References: <429105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429105/commits/c3246b01ba25b06c94ef946467af2203f59a381b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429105/commits/007eb35d91234f06047a627e74025cc93abf12ea
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Triggering on a symlink target does not work.
+Calling to sendmail without AF_NETLINK causes:
 
-(cherry picked from commit c3c5a3bfd080e898b92f2f4b30326ba72439a703)
+> sendmail: fatal: inet_addr_local[getifaddrs]: getifaddrs: Address family not supported by protocol
+
+and without AF_INET/AF_INET6:
+
+> sendmail: warning: inet_protocols: disabling IPv6 name/address support: Address family not supported by protocol
+> sendmail: warning: inet_protocols: disabling IPv4 name/address support: Address family not supported by protocol
+
+Move the configurePostfix option one level up, since it now also
+reconfigures the reportd systemd unit.
+
+(cherry picked from commit b438f32b2a8d2b9374644289725ffaf05101970c)
 ---
- nixos/modules/services/mail/tlsrpt.nix | 25 ++++++++++++++-----------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+ nixos/modules/services/mail/tlsrpt.nix | 29 ++++++++++++++------------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
 diff --git a/nixos/modules/services/mail/tlsrpt.nix b/nixos/modules/services/mail/tlsrpt.nix
-index 4692f0cdd2ff..05d8377514c0 100644
+index 05d8377514c0..309ce400462c 100644
 --- a/nixos/modules/services/mail/tlsrpt.nix
 +++ b/nixos/modules/services/mail/tlsrpt.nix
-@@ -50,6 +50,15 @@ let
-     ];
+@@ -59,6 +59,8 @@ let
+   reportdConfigFile = format.generate "tlsrpt-reportd.cfg" {
+     tlsrpt_reportd = dropNullValues cfg.reportd.settings;
    };
- 
-+  collectdConfigFile = format.generate "tlsrpt-collectd.cfg" {
-+    tlsrpt_collectd = dropNullValues cfg.collectd.settings;
-+  };
-+  fetcherConfigFile = format.generate "tlsrpt-fetcher.cfg" {
-+    tlsrpt_fetcher = dropNullValues cfg.fetcher.settings;
-+  };
-+  reportdConfigFile = format.generate "tlsrpt-reportd.cfg" {
-+    tlsrpt_reportd = dropNullValues cfg.reportd.settings;
-+  };
++
++  withPostfix = config.services.postfix.enable && cfg.configurePostfix;
  in
  
  {
-@@ -266,15 +275,9 @@ in
- 
-   config = mkIf cfg.enable {
-     environment.etc = {
--      "tlsrpt/collectd.cfg".source = format.generate "tlsrpt-collectd.cfg" {
--        tlsrpt_collectd = dropNullValues cfg.collectd.settings;
+@@ -126,14 +128,6 @@ in
+           See {manpage}`tlsrpt-collectd(1)` for possible flags.
+         '';
+       };
+-
+-      configurePostfix = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          Whether to modify the local Postfix service to grant access to the collectd socket.
+-        '';
 -      };
--      "tlsrpt/fetcher.cfg".source = format.generate "tlsrpt-fetcher.cfg" {
--        tlsrpt_fetcher = dropNullValues cfg.fetcher.settings;
--      };
--      "tlsrpt/reportd.cfg".source = format.generate "tlsrpt-reportd.cfg" {
--        tlsrpt_reportd = dropNullValues cfg.reportd.settings;
--      };
-+      "tlsrpt/collectd.cfg".source = collectdConfigFile;
-+      "tlsrpt/fetcher.cfg".source = fetcherConfigFile;
-+      "tlsrpt/reportd.cfg".source = reportdConfigFile;
      };
  
-     users.users.tlsrpt = {
-@@ -295,7 +298,7 @@ in
+     fetcher = {
+@@ -271,6 +265,14 @@ in
+         '';
+       };
+     };
++
++    configurePostfix = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Whether to configure permissions to allow integration with Postfix.
++      '';
++    };
+   };
  
-       wantedBy = [ "multi-user.target" ];
+   config = mkIf cfg.enable {
+@@ -286,11 +288,9 @@ in
+     };
+     users.groups.tlsrpt = { };
  
--      restartTriggers = [ "/etc/tlsrpt/collectd.cfg" ];
-+      restartTriggers = [ collectdConfigFile ];
+-    users.users.postfix.extraGroups =
+-      lib.mkIf (config.services.postfix.enable && cfg.collectd.configurePostfix)
+-        [
+-          "tlsrpt"
+-        ];
++    users.users.postfix.extraGroups = lib.mkIf withPostfix [
++      "tlsrpt"
++    ];
  
-       serviceConfig = commonServiceSettings // {
-         ExecStart = toString (
-@@ -319,7 +322,7 @@ in
- 
-       wantedBy = [ "multi-user.target" ];
- 
--      restartTriggers = [ "/etc/tlsrpt/reportd.cfg" ];
-+      restartTriggers = [ reportdConfigFile ];
- 
-       serviceConfig = commonServiceSettings // {
-         ExecStart = toString (
+     systemd.services.tlsrpt-collectd = {
+       description = "TLSRPT datagram collector";
+@@ -334,7 +334,10 @@ in
+         RestrictAddressFamilies = [
+           "AF_INET"
+           "AF_INET6"
++          "AF_NETLINK"
+         ];
++        ReadWritePaths = lib.optionals withPostfix [ "/var/lib/postfix/queue/maildrop" ];
++        SupplementaryGroups = lib.optionals withPostfix [ "postdrop" ];
+         UMask = "0077";
+       };
+     };
