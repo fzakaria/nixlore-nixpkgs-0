@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "dmcardle" <dmcardle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tenant-schemas-celery: 4.0.1 -> 4.0.2
-Date: Mon, 28 Jul 2025 15:08:11 +0000
-Message-ID: <429031.merged.1753715291@nixpkgs.nixlore.dev>
-In-Reply-To: <429031@nixpkgs.nixlore.dev>
-References: <429031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vaultwarden: Start after network-online.target
+Date: Mon, 28 Jul 2025 15:13:59 +0000
+Message-ID: <428935.c3127700654@nixpkgs.nixlore.dev>
+In-Reply-To: <428935@nixpkgs.nixlore.dev>
+References: <428935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429031
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428935#issuecomment-3127700654
+X-GitHub-Login: dmcardle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d331854fe7e46843902d5f668a6ec655383f015.
+@SuperSandro2000 PTAL :)
+
+Apologies if I was supposed to wait for someone to triage and pick a maintainer -- I'm not familiar with the workflow.
