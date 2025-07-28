@@ -1,16 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmctl: 10.5.8 -> 10.5.9
+Subject: [PATCH 1/1] mmctl: 10.5.8 -> 10.5.9
 Date: Mon, 28 Jul 2025 01:31:08 +0000
-Message-ID: <428888.c3124923972@nixpkgs.nixlore.dev>
-In-Reply-To: <428888@nixpkgs.nixlore.dev>
-References: <428888@nixpkgs.nixlore.dev>
+Message-ID: <428965.patch.161d9aef5a82@nixpkgs.nixlore.dev>
+In-Reply-To: <428965@nixpkgs.nixlore.dev>
+References: <428965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428888#issuecomment-3124923972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428965/commits/161d9aef5a82d6142423e89aa916d85e3221833d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #428965
+(cherry picked from commit 42d7d8f51b443f4fd18ea2f4b33168a44047b1cb)
+---
+ pkgs/by-name/ma/mattermost/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+index 55114a5c9a2a..aae23999cc15 100644
+--- a/pkgs/by-name/ma/mattermost/package.nix
++++ b/pkgs/by-name/ma/mattermost/package.nix
+@@ -19,8 +19,8 @@
+     #
+     # Ensure you also check ../mattermostLatest/package.nix.
+     regex = "^v(10\\.5\\.[0-9]+)$";
+-    version = "10.5.8";
+-    srcHash = "sha256-yzC+QyGs8bynEOyZejMElh/gRKakUhw21eiqiah0K5s=";
++    version = "10.5.9";
++    srcHash = "sha256-Jnm6M9d5vkYGX357QiOvCRDPGFpvRrsWqk8+SV0PtBs=";
+     vendorHash = "sha256-uryErnXPVd/gmiAk0F2DVaqz368H6j97nBn0eNW7DFk=";
+     npmDepsHash = "sha256-tIeuDUZbqgqooDm5TRfViiTT5OIyN0BPwvJdI+wf7p0=";
+     lockfileOverlay = ''
