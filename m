@@ -1,48 +1,45 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] haskellPackages.optparse-applicative: fix for QuickCheck >= 2.15
-Date: Mon, 28 Jul 2025 23:02:08 +0000
-Message-ID: <429212.patch.1fe1e3aec953@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] haskellPackages.vector: fix build with doctest >= 0.24
+Date: Mon, 28 Jul 2025 23:02:09 +0000
+Message-ID: <429212.patch.3eb24aa59121@nixpkgs.nixlore.dev>
 In-Reply-To: <429212@nixpkgs.nixlore.dev>
 References: <429212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429212/commits/1fe1e3aec953e90fc9ecd18127eac88e1af866cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429212/commits/3eb24aa59121e636aca79f84ecc188ce6d987244
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix     | 3 +++
+ pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix | 1 -
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8beaa354918a..269176e8ffbc 100644
+index 269176e8ffbc..d815109f5251 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1759,6 +1759,25 @@ with haskellLib;
-   # Break infinite recursion via optparse-applicative (alternatively, dontCheck syb)
-   prettyprinter-ansi-terminal = dontCheck super.prettyprinter-ansi-terminal;
+@@ -258,6 +258,9 @@ with haskellLib;
+       "vector-tests-O0"
+       "vector-tests-O2"
+     ];
++    # Ironically, we still need to build the doctest suite.
++    # vector-0.13.2.0 has a doctest < 0.24 constraint
++    jailbreak = true;
+   }) super.vector;
  
-+  # Released version prohibits QuickCheck >= 2.15 at the moment
-+  optparse-applicative =
-+    appendPatches
-+      [
-+        (pkgs.fetchpatch2 {
-+          name = "optparse-applicative-0.18.1-allow-QuickCheck-2.15.patch";
-+          url = "https://github.com/pcapriotti/optparse-applicative/commit/2c2a39ed53e6339d8dc717efeb7d44f4c2b69cab.patch";
-+          hash = "sha256-198TfBUR3ygPpvKPvtH69UmbMmoRagmzr9UURPr6Kj4=";
-+        })
-+      ]
-+      (
-+        overrideCabal (drv: {
-+          prePatch = ''
-+            ${drv.prePatch or ""}
-+            ${lib.getExe' pkgs.buildPackages.dos2unix "dos2unix"} *.cabal
-+          '';
-+        }) super.optparse-applicative
-+      );
-+
-   # Tests rely on `Int` being 64-bit: https://github.com/hspec/hspec/issues/431.
-   # Also, we need QuickCheck-2.14.x to build the test suite, which isn't easy in LTS-16.x.
-   # So let's not go there and just disable the tests altogether.
+   # https://github.com/lspitzner/data-tree-print/issues/4
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+index 47f34dc38683..50cd0186f25e 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+@@ -102,7 +102,6 @@ with haskellLib;
+       sed -i 's/time >=1.5 \&\& <1.13/time >=1.5 \&\& <=1.14/g' cpphs.cabal
+     '';
+   }) super.cpphs;
+-  vector = doJailbreak super.vector; # doctest >=0.15 && <0.24
+   cabal-install-parsers = doJailbreak super.cabal-install-parsers; # base, Cabal-syntax, etc.
+   ghc-exactprint_1_12_0_0 = addBuildDepends [
+     # somehow buildDepends was missing
