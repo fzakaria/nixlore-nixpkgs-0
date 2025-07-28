@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.pyschlage: 2025.7.0 -> 2025.7.3
-Date: Mon, 28 Jul 2025 13:27:17 +0000
-Message-ID: <429090.patch.47acefa3ca34@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.pysuez: 2.0.5 -> 2.0.7
+Date: Mon, 28 Jul 2025 13:27:18 +0000
+Message-ID: <429090.patch.1a3b943a6641@nixpkgs.nixlore.dev>
 In-Reply-To: <429090@nixpkgs.nixlore.dev>
 References: <429090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429090/commits/47acefa3ca34367c6c9436a3f2297fa0dde570ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429090/commits/1a3b943a664165fa006c0165117eeb020e0e56fc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dknowles2/pyschlage/releases/tag/2025.7.3
+https://github.com/jb101010-2/pySuez/releases/tag/2.0.7
 ---
- pkgs/development/python-modules/pyschlage/default.nix | 4 ++--
+ pkgs/development/python-modules/pysuezv2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyschlage/default.nix b/pkgs/development/python-modules/pyschlage/default.nix
-index a78aa21f368c..460b4f99f271 100644
---- a/pkgs/development/python-modules/pyschlage/default.nix
-+++ b/pkgs/development/python-modules/pyschlage/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/pysuezv2/default.nix b/pkgs/development/python-modules/pysuezv2/default.nix
+index 347a212e9446..9e6cc7f54987 100644
+--- a/pkgs/development/python-modules/pysuezv2/default.nix
++++ b/pkgs/development/python-modules/pysuezv2/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "pyschlage";
--  version = "2025.7.0";
-+  version = "2025.7.3";
+   pname = "pysuezv2";
+-  version = "2.0.5";
++  version = "2.0.7";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "dknowles2";
-     repo = "pyschlage";
+   disabled = pythonOlder "3.8";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "jb101010-2";
+     repo = "pySuez";
      tag = version;
--    hash = "sha256-XfYoui3xo8l3wi8nqvyzfYhsHsY8T1t/iYS4ZHNjGUE=";
-+    hash = "sha256-6IY+rCz/tMaj+c2ME8g9KzdYcakW2rcgM9DFHJSF3Jc=";
+-    hash = "sha256-U5INSk3tcEgDJyRx17YaSDjPWgNwGeHIs2VB87E0l44=";
++    hash = "sha256-nPRHpT5j/AAxhCJen4mFzoyUWi/+0hIWK2dnpfhP/Gk=";
    };
  
-   build-system = [
+   build-system = [ hatchling ];
