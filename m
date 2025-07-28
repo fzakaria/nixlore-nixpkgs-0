@@ -1,17 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "71zenith" <71zenith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-07-07 -> 0-unstable-2025-07-27
-Date: Mon, 28 Jul 2025 13:21:11 +0000
-Message-ID: <428823.r3062694977@nixpkgs.nixlore.dev>
-In-Reply-To: <428823@nixpkgs.nixlore.dev>
-References: <428823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-player: 0.20.6 -> 0.20.7
+Date: Mon, 28 Jul 2025 13:25:10 +0000
+Message-ID: <429054.r3062715753@nixpkgs.nixlore.dev>
+In-Reply-To: <429054@nixpkgs.nixlore.dev>
+References: <429054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428823#pullrequestreview-3062694977
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429054#pullrequestreview-3062715753
+X-GitHub-Login: 71zenith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Reviewed-by: 71zenith <71zenith@users.noreply.github.com>
