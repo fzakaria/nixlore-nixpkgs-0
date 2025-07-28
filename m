@@ -1,15 +1,29 @@
-From: "Abdillah" <Abdillah@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpactor: use supplied php package for runtime basis (add enabled extension)
-Date: Mon, 28 Jul 2025 04:33:15 +0000
-Message-ID: <427672.closed.1753677195@nixpkgs.nixlore.dev>
-In-Reply-To: <427672@nixpkgs.nixlore.dev>
-References: <427672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/p2pool: init module
+Date: Mon, 28 Jul 2025 09:08:51 +0000
+Message-ID: <427723.rc2235473192@nixpkgs.nixlore.dev>
+In-Reply-To: <427723.patch.9a0604e2c4c2@nixpkgs.nixlore.dev>
+References: <427723@nixpkgs.nixlore.dev> <427723.patch.9a0604e2c4c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427672
-X-GitHub-Login: Abdillah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#discussion_r2235473192
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/networking/p2pool.nix b/nixos/modules/services/networking/p2pool.nix
+> @@ -0,0 +1,212 @@
+> [...]
+> +        default = "127.0.0.1";
+> +        description = ''
+> +          The IP address of your Monero node.
+> +        '';
+> +      };
+> +
+> +      logLevel = lib.mkOption {
+> +        type = lib.types.int;
+
+```suggestion
+        type = lib.types.ints.between 0 6
+```
