@@ -1,45 +1,46 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/lemurs: Fix test
-Date: Mon, 28 Jul 2025 02:32:04 +0000
-Message-ID: <428972.patch.45f261041539@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/autovt: Pull in autovt@tty1 in Nix, not generateUnits
+Date: Mon, 28 Jul 2025 02:32:05 +0000
+Message-ID: <428972.patch.570ae8423df2@nixpkgs.nixlore.dev>
 In-Reply-To: <428972@nixpkgs.nixlore.dev>
 References: <428972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972/commits/45f261041539785076258319a62216737f6c44e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972/commits/570ae8423df2865a8c7a4c0af3a37daf27c7dd56
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> machine.wait_until_succeeds("pgrep -f 'lemurs.*tty1'")
-
-This was guaranteed to succeed whether the desired process existed or
-not, because it was matching the 'bach -c ...' command the test driver
-uses to run the command. Let's wait for evidence on screen instead.
 ---
- nixos/tests/lemurs/lemurs.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/lib/systemd-lib.nix             | 3 ---
+ nixos/modules/services/ttys/getty.nix | 2 ++
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/lemurs/lemurs.nix b/nixos/tests/lemurs/lemurs.nix
-index 803f74bfc681..e1b4ef40f983 100644
---- a/nixos/tests/lemurs/lemurs.nix
-+++ b/nixos/tests/lemurs/lemurs.nix
-@@ -11,6 +11,8 @@
+diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+index 3b68d56d4541..97a797b47b0f 100644
+--- a/nixos/lib/systemd-lib.nix
++++ b/nixos/lib/systemd-lib.nix
+@@ -526,9 +526,6 @@ rec {
+           ln -s ${cfg.ctrlAltDelUnit} $out/ctrl-alt-del.target
+           ln -s rescue.target $out/kbrequest.target
+ 
+-          mkdir -p $out/getty.target.wants/
+-          ln -s ../autovt@tty1.service $out/getty.target.wants/
+-
+           ln -s ../remote-fs.target $out/multi-user.target.wants/
+         ''}
+       ''; # */
+diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
+index 709bbff233d6..8fed34e73932 100644
+--- a/nixos/modules/services/ttys/getty.nix
++++ b/nixos/modules/services/ttys/getty.nix
+@@ -148,6 +148,8 @@ in
+       "container-getty@.service"
      ];
-   };
  
-+  enableOCR = true;
++    systemd.targets.getty.wants = [ "autovt@tty1.service" ];
 +
-   nodes.machine = _: {
-     imports = [ ../common/user-account.nix ];
-     services.displayManager.lemurs.enable = true;
-@@ -20,7 +22,7 @@
-     machine.start()
- 
-     machine.wait_for_unit("multi-user.target")
--    machine.wait_until_succeeds("pgrep -f 'lemurs.*tty1'")
-+    machine.wait_for_text("Login")
-     machine.screenshot("postboot")
- 
-     with subtest("Log in as alice on a virtual console"):
+     systemd.services."getty@" = {
+       serviceConfig.ExecStart = [
+         # override upstream default with an empty ExecStart
