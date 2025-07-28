@@ -1,17 +1,16 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "KainAlive" <KainAlive@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir-ls: force local installation
-Date: Mon, 28 Jul 2025 08:38:38 +0000
-Message-ID: <427805.c3126152412@nixpkgs.nixlore.dev>
-In-Reply-To: <427805@nixpkgs.nixlore.dev>
-References: <427805@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_COSMIC_Desktop:_Panel_and_Bar_do_not_show_some_icons_when_u?= =?utf-8?q?sing_the_COSMIC_icon_pack=E2=80=94no_icons_for_COSMIC_apps_appe?= =?utf-8?q?ar_when_using_another_icon_pack?=
+Date: Mon, 28 Jul 2025 08:46:40 +0000
+Message-ID: <428005.c3126189399@nixpkgs.nixlore.dev>
+In-Reply-To: <428005@nixpkgs.nixlore.dev>
+References: <428005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427805#issuecomment-3126152412
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428005#issuecomment-3126189399
+X-GitHub-Login: KainAlive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stupid question @adamcstephens ...I'm setting up a dev environment in a flake using the "normal" method from the wiki ([here](https://nixos.wiki/wiki/Visual_Studio_Code#Extensions)). It seems like at startup the elixir-ls extension is still not using this patched version...am I doing something wrong?
-
-(The extension grinds a few times and then self-immolates and pouts, and I get syntax highlighting and nothing else.)
+Sure:
+[cosmic-session-dump.txt](https://github.com/user-attachments/files/21465301/cosmic-session-dump.txt)
