@@ -1,17 +1,24 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/opengist: init module
-Date: Mon, 28 Jul 2025 02:51:16 +0000
-Message-ID: <428674.c3125139203@nixpkgs.nixlore.dev>
-In-Reply-To: <428674@nixpkgs.nixlore.dev>
-References: <428674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
+Date: Mon, 28 Jul 2025 02:52:00 +0000
+Message-ID: <428972.rc2234487505@nixpkgs.nixlore.dev>
+In-Reply-To: <428972.patch.431a97618296@nixpkgs.nixlore.dev>
+References: <428972@nixpkgs.nixlore.dev> <428972.patch.431a97618296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428674#issuecomment-3125139203
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972#discussion_r2234487505
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Mostly small things, looks good overall, nice PR!
+> diff --git a/nixos/modules/services/display-managers/default.nix b/nixos/modules/services/display-managers/default.nix
+> @@ -267,12 +267,22 @@ in
+>        in
+>        lib.mkIf noDmUsed (lib.mkDefault false);
+>  
+> +    # We can't just rely on 'Conflicts=autovt@tty1.service' because
+> +    # 'switch-to-configuration switch' will start 'autovt@tty1.service'
+> +    # and kill us.
 
-Thank you for the review!  I updated the PR to address your feedback.
+Hope we can get this fixed at some point later…
