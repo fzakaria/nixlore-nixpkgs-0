@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ustreamer: 6.31 -> 6.39
-Date: Mon, 28 Jul 2025 14:46:34 +0000
-Message-ID: <428917.merged.1753713994@nixpkgs.nixlore.dev>
-In-Reply-To: <428917@nixpkgs.nixlore.dev>
-References: <428917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgt-puzzles: 20250714.880288c -> 20250722.dbe6378
+Date: Mon, 28 Jul 2025 14:48:20 +0000
+Message-ID: <429045.merged.1753714100@nixpkgs.nixlore.dev>
+In-Reply-To: <429045@nixpkgs.nixlore.dev>
+References: <429045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428917
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429045
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 418a60cb6ada49b355abc28f83b2b08d994c98a6.
+Merged into master as f2fac7ab9a8291c4879e6dd67af4f75db850d0c0.
