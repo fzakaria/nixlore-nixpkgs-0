@@ -1,31 +1,27 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.spacy: allow local networking on Darwin
-Date: Mon, 28 Jul 2025 18:34:03 +0000
-Message-ID: <429160.patch.913b9abf0222@nixpkgs.nixlore.dev>
-In-Reply-To: <429160@nixpkgs.nixlore.dev>
-References: <429160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anarch-re: init at z2
+Date: Mon, 28 Jul 2025 18:34:45 +0000
+Message-ID: <429114.rc2237534050@nixpkgs.nixlore.dev>
+In-Reply-To: <429114.rc2237464353@nixpkgs.nixlore.dev>
+References: <429114@nixpkgs.nixlore.dev> <429114.rc2237464353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429160/commits/913b9abf02226efc75feaf88e7d05a9e5716ba69
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429114#discussion_r2237534050
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spacy/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/an/anarch-re/package.nix b/pkgs/by-name/an/anarch-re/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://git.sr.ht/~marcin-serwin/anarch-re";
+> +    description = "A fork of a suckless FPS";
+> +    maintainers = with lib.maintainers; [ dvn0 ];
+> +    license = lib.licenses.cc0;
+> +    platforms = lib.platforms.unix;
 
-diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-index a3730425ef92..fef2482b2661 100644
---- a/pkgs/development/python-modules/spacy/default.nix
-+++ b/pkgs/development/python-modules/spacy/default.nix
-@@ -142,6 +142,8 @@ buildPythonPackage rec {
-     tests.annotation = callPackage ./annotation-test { };
-   };
- 
-+  __darwinAllowLocalNetworking = true; # needed for test_find_available_port
-+
-   meta = {
-     description = "Industrial-strength Natural Language Processing (NLP)";
-     homepage = "https://github.com/explosion/spaCy";
+I added you as another maintainer and switched it to all platforms.
