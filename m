@@ -1,33 +1,19 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncmpcpp: fix finding boost
-Date: Mon, 28 Jul 2025 17:49:55 +0000
-Message-ID: <429146.patch.353d0c5434c9@nixpkgs.nixlore.dev>
-In-Reply-To: <429146@nixpkgs.nixlore.dev>
-References: <429146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] journald-notify-nu: init at 0.1.0
+Date: Mon, 28 Jul 2025 17:50:03 +0000
+Message-ID: <429102.c3128349245@nixpkgs.nixlore.dev>
+In-Reply-To: <429102@nixpkgs.nixlore.dev>
+References: <429102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429146/commits/353d0c5434c9dc7a4b76ed1924913bbb3e482ade
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429102#issuecomment-3128349245
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See other commits with the same message.
+Nah, I don't get notified of new stuff, just browsing through unreviewed stuff when i'm bored yet enthusiastic enough.
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/nc/ncmpcpp/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> is it customary to review draft PRs?
 
-diff --git a/pkgs/by-name/nc/ncmpcpp/package.nix b/pkgs/by-name/nc/ncmpcpp/package.nix
-index d9343c17ccc7..af22c8f658be 100644
---- a/pkgs/by-name/nc/ncmpcpp/package.nix
-+++ b/pkgs/by-name/nc/ncmpcpp/package.nix
-@@ -43,6 +43,7 @@ stdenv.mkDerivation rec {
-     (lib.withFeature visualizerSupport "fftw")
-     (lib.enableFeature clockSupport "clock")
-     (lib.withFeature taglibSupport "taglib")
-+    (lib.withFeatureAs true "boost" boost.dev)
-   ];
- 
-   nativeBuildInputs = [
+i don't think so, draft status can have different reasons (not ready, ready but waiting for some new convention, ready but needs a rebase to resolve potential conflicts, etc). Your PR didn't look like it wasn't ready for review, nor stated/implied that in the description, so I came here anyway
