@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immersed: 10.6.0 -> 10.9.0
-Date: Mon, 28 Jul 2025 13:22:10 +0000
-Message-ID: <428373.c3127223111@nixpkgs.nixlore.dev>
-In-Reply-To: <428373@nixpkgs.nixlore.dev>
-References: <428373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nextcloud-spreed-signaling: init at 2.0.3
+Date: Mon, 28 Jul 2025 13:37:49 +0000
+Message-ID: <428325.r3062795515@nixpkgs.nixlore.dev>
+In-Reply-To: <428325@nixpkgs.nixlore.dev>
+References: <428325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428373#issuecomment-3127223111
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428325#pullrequestreview-3062795515
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2479
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
