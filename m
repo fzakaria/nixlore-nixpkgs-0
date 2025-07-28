@@ -1,92 +1,47 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] util-linux: split lastlog into dedicated output
-Date: Mon, 28 Jul 2025 22:00:19 +0000
-Message-ID: <429203.patch.025e6374343d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/pam: switch to lastlog2
+Date: Mon, 28 Jul 2025 22:00:20 +0000
+Message-ID: <429203.patch.d30eeb3ef4fe@nixpkgs.nixlore.dev>
 In-Reply-To: <429203@nixpkgs.nixlore.dev>
 References: <429203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429203/commits/025e6374343d4729e4c70ef5a4eb0200ddfdecb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429203/commits/d30eeb3ef4fe4830c11c3fea27e1476f69f56f22
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ut/util-linux/package.nix | 28 +++++++++++++++++++++-----
- pkgs/top-level/all-packages.nix        |  1 +
- 2 files changed, 24 insertions(+), 5 deletions(-)
+Adaptation of #282337 to use `util-linux` as `lastlog2` provider
 
-diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-index fb957238eaad..03a2a82098cd 100644
---- a/pkgs/by-name/ut/util-linux/package.nix
-+++ b/pkgs/by-name/ut/util-linux/package.nix
-@@ -28,6 +28,8 @@
-   installShellFiles,
-   writeSupport ? stdenv.hostPlatform.isLinux,
-   shadowSupport ? stdenv.hostPlatform.isLinux,
-+  # Doesn't build on Darwin, also doesn't really make sense on Darwin
-+  withLastlog ? !stdenv.hostPlatform.isDarwin,
-   gitUpdater,
- }:
+Co-Authored-By: Maxine Aubrey <35892750+amaxine@users.noreply.github.com>
+---
+ nixos/modules/security/pam.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 3eba6d4b519e..e5e8d09a4f57 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -1311,7 +1311,7 @@ let
+                 name = "lastlog";
+                 enable = cfg.updateWtmp;
+                 control = "required";
+-                modulePath = "${package}/lib/security/pam_lastlog.so";
++                modulePath = "${pkgs.util-linux.lastlog}/lib/security/pam_lastlog2.so";
+                 settings = {
+                   silent = true;
+                 };
+@@ -2311,6 +2311,12 @@ in
  
-@@ -72,10 +74,15 @@ stdenv.mkDerivation (finalPackage: rec {
-     "out"
-     "lib"
-     "man"
-+    "login"
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [ "mount" ]
--  ++ [ "login" ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [ "swap" ];
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    "mount"
-+    "swap"
-+  ]
-+  ++ lib.optionals withLastlog [
-+    "lastlog"
-+  ];
-   separateDebugInfo = true;
+     environment.etc = lib.mapAttrs' makePAMService enabledServices;
  
-   postPatch = ''
-@@ -129,8 +136,7 @@ stdenv.mkDerivation (finalPackage: rec {
-     "--disable-ipcrm"
-     "--disable-ipcs"
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # Doesn't build on Darwin, also doesn't really make sense on Darwin
-+  ++ lib.optionals (!withLastlog) [
-     "--disable-liblastlog2"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isStatic [
-@@ -183,6 +189,18 @@ stdenv.mkDerivation (finalPackage: rec {
-       prefix=$login _moveSbin
-       ln -svf "$login/bin/"* $bin/bin/
-     ''
-+    + lib.optionalString withLastlog ''
-+      # moveToOutput "lib/liblastlog2*" "$lastlog"
-+      ${lib.optionalString (!stdenv.hostPlatform.isStatic) ''moveToOutput "lib/security" "$lastlog"''}
-+      moveToOutput "lib/tmpfiles.d/lastlog2-tmpfiles.conf" "$lastlog"
++    systemd = lib.optionalAttrs config.security.pam.services.login.updateWtmp {
++      tmpfiles.packages = [ pkgs.util-linux.lastlog ]; # /lib/tmpfiles.d/lastlog2-tmpfiles.conf
++      services.lastlog2-import.enable = true;
++      packages = [ pkgs.util-linux.lastlog ]; # lib/systemd/system/lastlog2-import.service
++    };
 +
-+      moveToOutput "lib/systemd/system/lastlog2-import.service" "$lastlog"
-+      substituteInPlace $lastlog/lib/systemd/system/lastlog2-import.service \
-+        --replace-fail "$bin/bin/lastlog2" "$lastlog/bin/lastlog2"
-+
-+      moveToOutput "bin/lastlog2" "$lastlog"
-+      ln -svf "$lastlog/bin/"* $bin/bin/
-+    ''
-     + lib.optionalString stdenv.hostPlatform.isLinux ''
- 
-       moveToOutput sbin/swapon "$swap"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c0e953a8d19e..dc785cce91a0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11387,6 +11387,7 @@ with pkgs;
-     shadowSupport = false;
-     systemdSupport = false;
-     translateManpages = false;
-+    withLastlog = false;
-   };
- 
-   v4l-utils = qt6.callPackage ../os-specific/linux/v4l-utils { };
+     security.pam.services = {
+       other.text = ''
+         auth     required pam_warn.so
