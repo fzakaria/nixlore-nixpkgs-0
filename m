@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-mcp-server: 0.8.0 -> 0.9.0
-Date: Mon, 28 Jul 2025 02:29:06 +0000
-Message-ID: <428971.patch.932607871a90@nixpkgs.nixlore.dev>
-In-Reply-To: <428971@nixpkgs.nixlore.dev>
-References: <428971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
+Date: Mon, 28 Jul 2025 02:29:15 +0000
+Message-ID: <428733.rc2234420272@nixpkgs.nixlore.dev>
+In-Reply-To: <428733.patch.084630f0e9a9@nixpkgs.nixlore.dev>
+References: <428733@nixpkgs.nixlore.dev> <428733.patch.084630f0e9a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428971/commits/932607871a90c813c2e72d9eb29af6782f71d3eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#discussion_r2234420272
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-mcp-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
+> @@ -129,6 +115,9 @@ buildPythonPackage rec {
+>      description = "Official Python SDK for Model Context Protocol servers and clients";
+>      homepage = "https://github.com/modelcontextprotocol/python-sdk";
+>      license = lib.licenses.mit;
+> -    maintainers = with lib.maintainers; [ josh ];
+> +    maintainers = with lib.maintainers; [
+> +      bryanhonof
 
-diff --git a/pkgs/by-name/gi/github-mcp-server/package.nix b/pkgs/by-name/gi/github-mcp-server/package.nix
-index 05a6938b9ced..cac1727ac5e9 100644
---- a/pkgs/by-name/gi/github-mcp-server/package.nix
-+++ b/pkgs/by-name/gi/github-mcp-server/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "github-mcp-server";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "github";
-     repo = "github-mcp-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4OdDTis4vRPqzAVYm8TuFHlW1+1FdQbIdjNNeTVuuMw=";
-+    hash = "sha256-Eqo3ZUfELSXzRQOcz0JGMhve6drznZv17XmpP0e5HtI=";
-   };
- 
-   vendorHash = "sha256-DeojCgMBwVclvoiEs462FoxIf3700XUjXvPbvRZE3CI=";
+🙏🏻
