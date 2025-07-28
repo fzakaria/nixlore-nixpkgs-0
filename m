@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tui-journal: 0.16.0 -> 0.16.1
-Date: Mon, 28 Jul 2025 16:31:44 +0000
-Message-ID: <429129.patch.b45665ef20c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tui-journal: Remove openssl dependency
+Date: Mon, 28 Jul 2025 16:31:45 +0000
+Message-ID: <429129.patch.f463fe307113@nixpkgs.nixlore.dev>
 In-Reply-To: <429129@nixpkgs.nixlore.dev>
 References: <429129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429129/commits/b45665ef20c4101a4d5f0a9b95bee9e14a213b25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429129/commits/f463fe3071138d58c06a06e2cad38044d08acbea
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/tu/tui-journal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tu/tui-journal/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/by-name/tu/tui-journal/package.nix b/pkgs/by-name/tu/tui-journal/package.nix
-index 6311b8b6a84f..c2014418fbae 100644
+index c2014418fbae..57b72915a3fc 100644
 --- a/pkgs/by-name/tu/tui-journal/package.nix
 +++ b/pkgs/by-name/tu/tui-journal/package.nix
-@@ -10,16 +10,16 @@
+@@ -4,7 +4,6 @@
+   fetchFromGitHub,
+   pkg-config,
+   libgit2,
+-  openssl,
+   zlib,
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "tui-journal";
--  version = "0.16.0";
-+  version = "0.16.1";
+@@ -27,7 +26,6 @@ rustPlatform.buildRustPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "AmmarAbouZor";
-     repo = "tui-journal";
-     rev = "v${version}";
--    hash = "sha256-hZpS0r3ky18XtDj4x8croKAZ+css1NmVy98NUuhtR/s=";
-+    hash = "sha256-crrh7lV5ZMKaxsrFmhXsUgBMbN5nmbf8wQ6croTqUKI=";
-   };
+   buildInputs = [
+     libgit2
+-    openssl
+     zlib
+   ];
  
--  cargoHash = "sha256-XsrHNzTiYWqTDV9+soY5oC4UoE5OBC7Ow7qir2dKV/A=";
-+  cargoHash = "sha256-PmQDLGOXvI0OJ+gMsYa/XLc0WgSH6++23X/b1+iU3JQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
