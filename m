@@ -1,47 +1,81 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vaultwarden: 1.33.2 -> 1.34.1
-Date: Mon, 28 Jul 2025 19:28:08 +0000
-Message-ID: <429174.patch.76cdfaba3cb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vaultwarden.webvault: 2025.1.1 -> 2025.5.0
+Date: Mon, 28 Jul 2025 19:28:09 +0000
+Message-ID: <429174.patch.6da142c361aa@nixpkgs.nixlore.dev>
 In-Reply-To: <429174@nixpkgs.nixlore.dev>
 References: <429174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429174/commits/76cdfaba3cb837ae033ac8112e40e7a1368682ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429174/commits/6da142c361aa7c28aa3ee36191f58834f493c377
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dani-garcia/vaultwarden/compare/1.33.2...1.34.1
-
-Changelog: https://github.com/dani-garcia/vaultwarden/releases/tag/1.34.1
-(cherry picked from commit 5e4eddb2f276552a6049499d87e8897a0bd127e0)
+(cherry picked from commit 88fdea3a79e4b2edea6b6c1abc7a4c70890aad18)
 ---
- pkgs/by-name/va/vaultwarden/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/va/vaultwarden/webvault.nix | 33 +++++-------------------
+ 1 file changed, 6 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/by-name/va/vaultwarden/package.nix b/pkgs/by-name/va/vaultwarden/package.nix
-index 0283496d0352..31006bfe6df5 100644
---- a/pkgs/by-name/va/vaultwarden/package.nix
-+++ b/pkgs/by-name/va/vaultwarden/package.nix
-@@ -19,17 +19,17 @@ in
+diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
+index 9779d63b25b8..5e306c9860b0 100644
+--- a/pkgs/by-name/va/vaultwarden/webvault.nix
++++ b/pkgs/by-name/va/vaultwarden/webvault.nix
+@@ -2,43 +2,23 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
+-  git,
+   nixosTests,
+   python3,
+   vaultwarden,
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
--  version = "1.33.2";
-+  version = "1.34.1";
+-let
+-  version = "2025.1.1";
+-
+-  suffix = lib.head (lib.match "[0-9.]*([a-z]*)" version);
+-
+-  bw_web_builds = fetchFromGitHub {
+-    owner = "dani-garcia";
+-    repo = "bw_web_builds";
+-    rev = "v${version}";
+-    hash = "sha256-wQGpl7N0D83FrrV4T+LFe9h3n5Q/MqLbGGO2F5R9k2g=";
+-  };
+-
+-in
+ buildNpmPackage rec {
+   pname = "vaultwarden-webvault";
+-  inherit version;
++  version = "2025.5.0.0";
  
    src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = "vaultwarden";
-     rev = version;
--    hash = "sha256-Lu3/qVTi5Eedcm+3XlHAAJ1nPHm9hW4HZncQKmzDdoo=";
-+    hash = "sha256-SVEQX+uAYb4/qFQZRm2khOi8ti76v3F5lRnUgoHk8wA=";
+-    owner = "bitwarden";
+-    repo = "clients";
+-    rev = "web-v${lib.removeSuffix suffix version}";
+-    hash = "sha256-Bq133V8CsDMnLeaKrW5JmLTGRaZVLRbp+tTgG725tqE=";
++    owner = "vaultwarden";
++    repo = "vw_web_builds";
++    tag = "v${version}";
++    hash = "sha256-Z3QPKeo7+QV3XnECvLXz2Upv41h579WoVH0Vev0fixk=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-T/ehLSPJmEuQYhotK12iqXQSe5Ke8+dkr9PVDe4Kmis=";
-+  cargoHash = "sha256-Or259iQP89Ptf/XHpkHD08VDyCk/nQcFlyoKRUUQKt0=";
+-  npmDepsHash = "sha256-bWcp3VJI2bObLH/XBx3cdxXQY9Cw+IFpeNA2TXVTtFg=";
+-
+-  postPatch = ''
+-    ln -s ${bw_web_builds}/{patches,resources} ..
+-    PATH="${git}/bin:$PATH" VAULT_VERSION="${lib.removePrefix "web-" src.rev}" \
+-      bash ${bw_web_builds}/scripts/apply_patches.sh
+-  '';
++  npmDepsHash = "sha256-FC3x7H0MQDVGajtaMA2PUK5+soG6kD9AaDbq/s1pOnY=";
  
-   # used for "Server Installed" version in admin panel
-   env.VW_VERSION = version;
+   nativeBuildInputs = [
+     python3
+@@ -73,7 +53,6 @@ buildNpmPackage rec {
+   '';
+ 
+   passthru = {
+-    inherit bw_web_builds;
+     tests = nixosTests.vaultwarden;
+   };
+ 
