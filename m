@@ -1,25 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
-Date: Mon, 28 Jul 2025 16:12:18 +0000
-Message-ID: <428733.rc2237124894@nixpkgs.nixlore.dev>
-In-Reply-To: <428733.patch.54999b7afdcc@nixpkgs.nixlore.dev>
-References: <428733@nixpkgs.nixlore.dev> <428733.patch.54999b7afdcc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libraw: cleanup and modernize
+Date: Mon, 28 Jul 2025 16:12:24 +0000
+Message-ID: <428584.c3127971980@nixpkgs.nixlore.dev>
+In-Reply-To: <428584@nixpkgs.nixlore.dev>
+References: <428584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#discussion_r2237124894
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428584#issuecomment-3127971980
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fastapi-mcp/default.nix b/pkgs/development/python-modules/fastapi-mcp/default.nix
-> @@ -64,6 +64,11 @@ buildPythonPackage rec {
->      pytestCheckHook
->    ];
->  
-> +  disabledTestPaths = [
-> +    # Flakey, would try to allocate a port on Darwin
+I'm not sure how I should interpret your comment, sorry. Is this something I should fix or just a comment?
 
-```suggestion
-    # Flaky, would try to allocate a port on Darwin
-```
+If it's about fixing, I'm not sure how to prevent this rebuilt. Other than probably reverting the "`rev` -> `tag`" change, which I don't think is preferred either.
