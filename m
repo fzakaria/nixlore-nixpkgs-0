@@ -1,34 +1,20 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmctl: 10.5.8 -> 10.5.9
-Date: Mon, 28 Jul 2025 01:19:18 +0000
-Message-ID: <428888.r3059816311@nixpkgs.nixlore.dev>
-In-Reply-To: <428888@nixpkgs.nixlore.dev>
-References: <428888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nebula: 1.9.5 -> 1.9.6
+Date: Mon, 28 Jul 2025 01:20:12 +0000
+Message-ID: <428960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428888#pullrequestreview-3059816311
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428960
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #426388.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428888`
-Commit: `42d7d8f51b443f4fd18ea2f4b33168a44047b1cb`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mattermost
-- mmctl
-
-Package tests and NixOS tests pass.
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/428960
+base-commit: 613ea8c1cfcf8fd760b9557426889e4483d6496f
