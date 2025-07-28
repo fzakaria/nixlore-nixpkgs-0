@@ -1,77 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyopencl: 2025.2.5 -> 2025.2.6
-Date: Mon, 28 Jul 2025 00:14:17 +0000
-Message-ID: <428936.c3124820356@nixpkgs.nixlore.dev>
-In-Reply-To: <428936@nixpkgs.nixlore.dev>
-References: <428936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kora-icon-theme: migrate to by-name
+Date: Mon, 28 Jul 2025 00:19:00 +0000
+Message-ID: <428855.closed.1753661940@nixpkgs.nixlore.dev>
+In-Reply-To: <428855@nixpkgs.nixlore.dev>
+References: <428855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428936#issuecomment-3124820356
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428855
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 428936`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16556037057
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.pyopencl
-- python312Packages.pyopencl.dist
-- python312Packages.reikna
-- python312Packages.reikna.dist
-- python313Packages.pyopencl
-- python313Packages.pyopencl.dist
-- python313Packages.reikna
-- python313Packages.reikna.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.pyopencl
-- python312Packages.pyopencl.dist
-- python312Packages.reikna
-- python312Packages.reikna.dist
-- python313Packages.pyopencl
-- python313Packages.pyopencl.dist
-- python313Packages.reikna
-- python313Packages.reikna.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.pyopencl
-- python312Packages.pyopencl.dist
-- python312Packages.reikna
-- python312Packages.reikna.dist
-- python313Packages.pyopencl
-- python313Packages.pyopencl.dist
-- python313Packages.reikna
-- python313Packages.reikna.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.pyopencl
-- python312Packages.pyopencl.dist
-- python312Packages.reikna
-- python312Packages.reikna.dist
-- python313Packages.pyopencl
-- python313Packages.pyopencl.dist
-- python313Packages.reikna
-- python313Packages.reikna.dist
+Closed without merging.
