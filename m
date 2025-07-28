@@ -1,109 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "3442" <3442@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.orbax-checkpoint: 0.11.19 -> 0.11.20
-Date: Mon, 28 Jul 2025 20:05:39 +0000
-Message-ID: <429169.c3129292441@nixpkgs.nixlore.dev>
-In-Reply-To: <429169@nixpkgs.nixlore.dev>
-References: <429169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] force-riscv: init at 0.9.0-unstable-2023-10-17
+Date: Mon, 28 Jul 2025 20:06:43 +0000
+Message-ID: <429179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429169#issuecomment-3129292441
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429179
+X-GitHub-Login: 3442
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+FORCE-RISCV is an instruction sequence generator (ISG) for the RISC-V instruction set architecture. It can be used to generate tests for design verification of RISC-V processors. FORCE-RISCV uses randomization to choose instructions, registers, addresses and data for the tests, and can generate valid test sequences with very little input from the user. However, FORCE-RISCV provides a set of APIs with extensive capabilities which gives the user a high level of control over how the instruction generation takes place.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/openhwgroup/force-riscv
 
-Command: `nixpkgs-review pr 429169`
-Commit: `48039e02fd0cb45538b303829b69d4e7b40382dd`
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :x: 4 packages failed to build:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-
-  :white_check_mark: 50 packages built:
-
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowjax
-- python312Packages.flowjax.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-python312Packages.brax
-<pre>brax/training/agents/ars/train_test.py::ARSTest::testModelEncoding0
-  /nix/store/vykmvfkq865382rhcljdsbbvrx236jcz-python3.12-jax-0.6.2/lib/python3.12/site-packages/jax/_src/numpy/reductions.py:1250: DeprecationWarning: jnp.std: where must be None or a boolean array; got dtype=int32.
-    where = check_where("std", where)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-brax/mjx/pipeline_test.py::PipelineTest::test_pipeline_init_with_ctrl
-brax/mjx/perf_test.py::PerfTest::test_pipeline_ant
-brax/mjx/pipeline_test.py::PipelineTest::test_pendulum
-  /build/source/brax/mjx/pipeline.py:77: DeprecationWarning: Accessing `contact` directly from `Data` is deprecated. Access it via `data._impl.contact` instead.
-    brax_contact = _reformat_contact(sys, data.contact)
-
-brax/mjx/perf_test.py::PerfTest::test_pipeline_ant
-brax/mjx/pipeline_test.py::PipelineTest::test_pendulum
-  /build/source/brax/mjx/pipeline.py:112: DeprecationWarning: Accessing `ncon` directly from `Data` is deprecated. Access it via `data._impl.ncon` instead.
-    if data.ncon > 0:
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED brax/training/agents/sac/checkpoint_test.py::CheckpointTest::test_save_and_load_checkpoint - FileNotFoundError: Metadata file (named _METADATA) does not exist at /build...
-FAILED brax/training/agents/ppo/checkpoint_test.py::CheckpointTest::test_save_and_load_checkpoint - FileNotFoundError: [Errno 2] No such file or directory: '/build/absl_testin...
-=========== 2 failed, 328 passed, 382 warnings in 220.10s (0:03:40) ============</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429179
+base-commit: d9da6cda4e5eed60e8c5489789d092be51a565be
