@@ -1,15 +1,17 @@
-From: "KainAlive" <KainAlive@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_COSMIC_Desktop:_Panel_and_Bar_do_not_show_some_icons_when_u?= =?utf-8?q?sing_the_COSMIC_icon_pack=E2=80=94no_icons_for_COSMIC_apps_appe?= =?utf-8?q?ar_when_using_another_icon_pack?=
-Date: Mon, 28 Jul 2025 08:48:09 +0000
-Message-ID: <428005.c3126195636@nixpkgs.nixlore.dev>
-In-Reply-To: <428005@nixpkgs.nixlore.dev>
-References: <428005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prctl: init at 1.7
+Date: Mon, 28 Jul 2025 09:37:35 +0000
+Message-ID: <427837.r3061568379@nixpkgs.nixlore.dev>
+In-Reply-To: <427837@nixpkgs.nixlore.dev>
+References: <427837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428005#issuecomment-3126195636
-X-GitHub-Login: KainAlive
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427837#pullrequestreview-3061568379
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I think is even more interesting than the gray icons are the **non-existing** icons for the applets and the app-drawer, workspaces, etc.
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
