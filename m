@@ -1,18 +1,15 @@
-From: "witchof0x20" <witchof0x20@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us: silently fails to launch, possibly related to audio/pipewire
-Date: Mon, 28 Jul 2025 16:34:19 +0000
-Message-ID: <428434.c3128067552@nixpkgs.nixlore.dev>
-In-Reply-To: <428434@nixpkgs.nixlore.dev>
-References: <428434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_535: 535.216.01 -> 535.261.03
+Date: Mon, 28 Jul 2025 17:07:55 +0000
+Message-ID: <428379.c3128187795@nixpkgs.nixlore.dev>
+In-Reply-To: <428379@nixpkgs.nixlore.dev>
+References: <428379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428434#issuecomment-3128067552
-X-GitHub-Login: witchof0x20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428379#issuecomment-3128187795
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran through the commits and
-`rm -r ~/.zoom; NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:nixos/nixpkgs/5fbda4f2fc2e23b3d65d569f0499b1fb437dac47#zoom-us#zoom-us` is the first to fail to start for me
-
-https://github.com/NixOS/nixpkgs/commit/5fbda4f2fc2e23b3d65d569f0499b1fb437dac47
+Thanks for the update. I'll have to test run my daily driver with this patch for a few days to make sure it works for me, and I'll only have time to start next week, so I'll keep you updated!
