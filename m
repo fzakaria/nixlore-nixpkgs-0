@@ -1,19 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
-Date: Mon, 28 Jul 2025 04:08:24 +0000
-Message-ID: <428972.r3060274044@nixpkgs.nixlore.dev>
-In-Reply-To: <428972@nixpkgs.nixlore.dev>
-References: <428972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-mcp-server: 0.8.0 -> 0.9.0
+Date: Mon, 28 Jul 2025 04:17:21 +0000
+Message-ID: <428971.merged.1753676241@nixpkgs.nixlore.dev>
+In-Reply-To: <428971@nixpkgs.nixlore.dev>
+References: <428971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972#pullrequestreview-3060274044
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428971
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-sickos_yes.jpg
-
-Reviewed-by: K900 <K900@users.noreply.github.com>
+Merged into master as 03ab0dccd21d6460923084482603d09f6e19a321.
