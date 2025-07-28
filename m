@@ -1,81 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/vaultwarden: fix
-Date: Mon, 28 Jul 2025 19:33:30 +0000
-Message-ID: <429175.patch.8de58e555ddd@nixpkgs.nixlore.dev>
-In-Reply-To: <429175@nixpkgs.nixlore.dev>
-References: <429175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams/systemd: add grimmauld
+Date: Mon, 28 Jul 2025 19:34:20 +0000
+Message-ID: <429176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429175/commits/8de58e555ddd3e6e8cc7f1000ba68c1a93ba8a69
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429176
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d624852d0cd426d4bfe311390463ccc7250585a6)
----
- nixos/tests/vaultwarden.nix | 31 ++++++++++++-------------------
- 1 file changed, 12 insertions(+), 19 deletions(-)
+## Things done
 
-diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
-index b5e850ec4609..c4aa8ba1a323 100644
---- a/nixos/tests/vaultwarden.nix
-+++ b/nixos/tests/vaultwarden.nix
-@@ -53,45 +53,38 @@ let
-               driver = Firefox(options=options)
- 
-               driver.implicitly_wait(20)
--              driver.get('http://localhost:8080/#/register')
-+              driver.get('http://localhost:8080/#/signup')
- 
-               wait = WebDriverWait(driver, 10)
- 
-               wait.until(EC.title_contains("Vaultwarden Web"))
- 
--              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_email').send_keys(
-+              driver.find_element(By.CSS_SELECTOR, 'input#register-start_form_input_email').send_keys(
-                   '${userEmail}'
-               )
--              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_name').send_keys(
-+              driver.find_element(By.CSS_SELECTOR, 'input#register-start_form_input_name').send_keys(
-                   'A Cat'
-               )
--              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_master-password').send_keys(
-+              driver.find_element(By.XPATH, "//button[contains(., 'Continue')]").click()
-+              driver.find_element(By.CSS_SELECTOR, 'input#input-password-form_new-password').send_keys(
-                   '${userPassword}'
-               )
--              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_confirm-master-password').send_keys(
-+              driver.find_element(By.CSS_SELECTOR, 'input#input-password-form_confirm-new-password').send_keys(
-                   '${userPassword}'
-               )
--              if driver.find_element(By.CSS_SELECTOR, 'input#checkForBreaches').is_selected():
--                  driver.find_element(By.CSS_SELECTOR, 'input#checkForBreaches').click()
-+              if driver.find_element(By.XPATH, '//input[@formcontrolname="checkForBreaches"]').is_selected():
-+                  driver.find_element(By.XPATH, '//input[@formcontrolname="checkForBreaches"]').click()
- 
-               driver.find_element(By.XPATH, "//button[contains(., 'Create account')]").click()
- 
--              wait.until_not(EC.title_contains("Create account"))
--
--              driver.find_element(By.XPATH, "//button[contains(., 'Continue')]").click()
--
--              driver.find_element(By.XPATH, '//input[@type="password"]').send_keys(
--                  '${userPassword}'
--              )
--              driver.find_element(By.XPATH, "//button[contains(., 'Log in with master password')]").click()
-+              wait.until_not(EC.title_contains("Set a strong password"))
- 
--              click_when_unobstructed((By.CSS_SELECTOR, 'button#newItemDropdown'))
--              driver.find_element(By.XPATH, "//button[contains(., 'Item')]").click()
-+              click_when_unobstructed((By.XPATH, "//button[contains(., 'New item')]"))
- 
--              driver.find_element(By.CSS_SELECTOR, 'input#name').send_keys(
-+              driver.find_element(By.XPATH, '//input[@formcontrolname="name"]').send_keys(
-                   'secrets'
-               )
--              driver.find_element(By.CSS_SELECTOR, 'input#loginPassword').send_keys(
-+              driver.find_element(By.XPATH, '//input[@formcontrolname="password"]').send_keys(
-                   '${storedPassword}'
-               )
- 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429176
+base-commit: 8845a9ba586fe957904ef5a2b3f68dc7b06c4774
