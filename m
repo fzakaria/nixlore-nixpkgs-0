@@ -1,54 +1,61 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] libhsts: update preload list
-Date: Mon, 28 Jul 2025 19:08:29 +0000
-Message-ID: <429170.patch.04cc8be59e36@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] libhsts: fix build with gettext 0.25.0
+Date: Mon, 28 Jul 2025 19:08:30 +0000
+Message-ID: <429170.patch.b260cd9e7cbe@nixpkgs.nixlore.dev>
 In-Reply-To: <429170@nixpkgs.nixlore.dev>
 References: <429170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429170/commits/04cc8be59e3622c825b5255f00319e795d887ea9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429170/commits/b260cd9e7cbe132b04cb43c332886058e0de38de
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libhsts/package.nix | 4 ++--
- pkgs/by-name/li/libhsts/update.sh   | 5 +++--
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/li/libhsts/gettext-0.25.patch | 20 ++++++++++++++++++++
+ pkgs/by-name/li/libhsts/package.nix        |  4 ++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/li/libhsts/gettext-0.25.patch
 
+diff --git a/pkgs/by-name/li/libhsts/gettext-0.25.patch b/pkgs/by-name/li/libhsts/gettext-0.25.patch
+new file mode 100644
+index 000000000000..3f99e164624b
+--- /dev/null
++++ b/pkgs/by-name/li/libhsts/gettext-0.25.patch
+@@ -0,0 +1,20 @@
++diff --git a/configure.ac b/configure.ac
++index 4d443c1..42c3568 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -31,13 +31,8 @@ AC_CONFIG_FILES([include/libhsts.h])
++ #
++ # Gettext
++ #
++-m4_ifdef([AM_GNU_GETTEXT], [
++-  AM_GNU_GETTEXT([external],[need-ngettext])
++-])
++-m4_ifdef([AM_GNU_GETTEXT_VERSION], [
++-#do not indent here
++-AM_GNU_GETTEXT_VERSION([0.18.2])
++-])
+++AM_GNU_GETTEXT([external],[need-ngettext])
+++AM_GNU_GETTEXT_VERSION([0.19.8])
++ 
++ #
++ # check for doxygen and pandoc
 diff --git a/pkgs/by-name/li/libhsts/package.nix b/pkgs/by-name/li/libhsts/package.nix
-index 7bf3f36b5773..f5fbbb164385 100644
+index f5fbbb164385..df8fa7c011ce 100644
 --- a/pkgs/by-name/li/libhsts/package.nix
 +++ b/pkgs/by-name/li/libhsts/package.nix
-@@ -9,11 +9,11 @@
-   python3,
- }:
- let
--  chromium_version = "90.0.4417.1";
-+  chromium_version = "140.0.7324.1";
- 
-   hsts_list = fetchurl {
-     url = "https://raw.github.com/chromium/chromium/${chromium_version}/net/http/transport_security_state_static.json";
--    sha256 = "09f24n30x5dmqk8zk7k2glcilgr27832a3304wj1yp97158sqsfx";
-+    hash = "sha256-XV3yZA3Ai4It7S/y4V0h+UtKm8SXm6x1hlITD7jGY9I=";
+@@ -28,6 +28,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0gbchzf0f4xzb6zjc56dk74hqrmdgyirmgxvvsqp9vqn9wb5kkx4";
    };
  
- in
-diff --git a/pkgs/by-name/li/libhsts/update.sh b/pkgs/by-name/li/libhsts/update.sh
-index f80966e08c9a..911f91918332 100755
---- a/pkgs/by-name/li/libhsts/update.sh
-+++ b/pkgs/by-name/li/libhsts/update.sh
-@@ -5,9 +5,10 @@ set -euo pipefail -x
- 
- cd "$(dirname "$0")"
- 
--chromium_version=$(curl -s "https://api.github.com/repos/chromium/chromium/tags" | jq -r 'map(select(.prerelease | not)) | .[1].name')
-+chromium_version=$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/chromium/chromium/tags" | jq -r 'map(select(.prerelease | not)) | .[1].name')
- sha256=$(nix-prefetch-url "https://raw.github.com/chromium/chromium/$chromium_version/net/http/transport_security_state_static.json")
-+hash=$(nix hash convert --to sri "$sha256")
- 
- sed -e "0,/chromium_version/s/chromium_version = \".*\"/chromium_version = \"$chromium_version\"/" \
--    -e "0,/sha256/s/sha256 = \".*\"/sha256 = \"$sha256\"/" \
-+    -e "0,/hash/s/hash = \".*\"/sha256 = \"$hash\"/" \
-   --in-place ./default.nix
++  patches = [
++    ./gettext-0.25.patch
++  ];
++
+   postPatch = ''
+     pushd tests
+     cp ${hsts_list} transport_security_state_static.json
