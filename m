@@ -1,43 +1,20 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] euphonica: 0.94.1-alpha -> 0.96.1-beta
-Date: Mon, 28 Jul 2025 08:57:29 +0000
-Message-ID: <429036.c3126238031@nixpkgs.nixlore.dev>
-In-Reply-To: <429036@nixpkgs.nixlore.dev>
-References: <429036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/lib/test-driver: try using XDG_RUNTIME_DIR if available
+Date: Mon, 28 Jul 2025 09:03:15 +0000
+Message-ID: <429041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429036#issuecomment-3126238031
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429041
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #414231.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 429036`
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16564465799
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- euphonica
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- euphonica
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/429041
+base-commit: bf24477582d543e5deb2b2459baf2dbff88c964d
