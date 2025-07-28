@@ -1,21 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ERR_PNPM_NO_OFFLINE_TARBALL for various PNPM packages
-Date: Mon, 28 Jul 2025 19:20:30 +0000
-Message-ID: <426636.c3128846912@nixpkgs.nixlore.dev>
-In-Reply-To: <426636@nixpkgs.nixlore.dev>
-References: <426636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] nixos/systemd: convert extraConfig to rfc 42
+Date: Mon, 28 Jul 2025 20:05:28 +0000
+Message-ID: <426692.rc2237755911@nixpkgs.nixlore.dev>
+In-Reply-To: <426692.rc2229017890@nixpkgs.nixlore.dev>
+References: <426692@nixpkgs.nixlore.dev> <426692.rc2229017890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426636#issuecomment-3128846912
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426692#discussion_r2237755911
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have tried to compare the outputs by trimming everything away except the node_modules, but couldn't spot any difference, but I have been juggling a lot, so might have done the comparison wrong. This is where I'm currently at.
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -406,20 +407,16 @@ in
+> [...]
+> -      '';
+> -    };
+> -
+> -    extraConfig = mkOption {
+> -      default = "";
+> -      type = types.lines;
+> -      example = "DefaultLimitCORE=infinity";
+> +    settings.Manager = mkOption {
 
-Great find, thanks for your research!
-
-> So something with the refactoring caused the patchShebangs call to produce a different output that caused pnpm to fail for only some dependencies.
-
-(I know I already mentioned this, but) It doesn't fail for only some dependencies, but also on only some machines: building `renovate` works on my main machine, but fails on my testing VM (which runs on a simplified config of my main machine) and it fails on Hydra
+Ah, yes. I forgot about that annoying detail.
