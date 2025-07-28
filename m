@@ -1,41 +1,27 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: refactor package definitions in by-name/ws folder.
-Date: Mon, 28 Jul 2025 19:09:49 +0000
-Message-ID: <429166.c3128730153@nixpkgs.nixlore.dev>
-In-Reply-To: <429166@nixpkgs.nixlore.dev>
-References: <429166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.spacy: fixes
+Date: Mon, 28 Jul 2025 19:11:29 +0000
+Message-ID: <429160.rc2237624007@nixpkgs.nixlore.dev>
+In-Reply-To: <429160.rc2237599554@nixpkgs.nixlore.dev>
+References: <429160@nixpkgs.nixlore.dev> <429160.rc2237599554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429166#issuecomment-3128730153
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429160#discussion_r2237624007
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+> @@ -137,12 +142,14 @@ buildPythonPackage rec {
+> [...]
+> +
+>    meta = {
+>      description = "Industrial-strength Natural Language Processing (NLP)";
+>      homepage = "https://github.com/explosion/spaCy";
+>      changelog = "https://github.com/explosion/spaCy/releases/tag/release-v${version}";
+>      license = lib.licenses.mit;
+> -    maintainers = [ ];
+> +    maintainers = [ lib.maintainers.sarahec ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 429166`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16577868544
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Done.
