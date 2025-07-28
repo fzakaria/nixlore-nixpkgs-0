@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify-player: 0.20.6 -> 0.20.7
-Date: Mon, 28 Jul 2025 10:45:58 +0000
-Message-ID: <429054.patch.b9d040912222@nixpkgs.nixlore.dev>
-In-Reply-To: <429054@nixpkgs.nixlore.dev>
-References: <429054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: fix eval
+Date: Mon, 28 Jul 2025 10:48:21 +0000
+Message-ID: <428709.rc2235837472@nixpkgs.nixlore.dev>
+In-Reply-To: <428709.rc2235808819@nixpkgs.nixlore.dev>
+References: <428709@nixpkgs.nixlore.dev> <428709.rc2235808819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429054/commits/b9d04091222217474d3ee6c58696be638ca0bffc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428709#discussion_r2235837472
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spotify-player/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -1058,24 +1058,22 @@ in
+> [...]
+> -        lib.mkDefault (
+> -          if pkgs ? nextcloud then
+> -            throw ''
+> -              The `pkgs.nextcloud`-attribute has been removed. If it's supposed to be the default
+> -              nextcloud defined in an overlay, please set `services.nextcloud.package` to
+> -              `pkgs.nextcloud`.
+> -            ''
+> -          else if versionOlder stateVersion "24.05" then
 
-diff --git a/pkgs/by-name/sp/spotify-player/package.nix b/pkgs/by-name/sp/spotify-player/package.nix
-index b3f6949b1ec9..0f8b7ffd3cf2 100644
---- a/pkgs/by-name/sp/spotify-player/package.nix
-+++ b/pkgs/by-name/sp/spotify-player/package.nix
-@@ -49,16 +49,16 @@ assert lib.assertOneOf "withAudioBackend" withAudioBackend [
- 
- rustPlatform.buildRustPackage rec {
-   pname = "spotify-player";
--  version = "0.20.6";
-+  version = "0.20.7";
- 
-   src = fetchFromGitHub {
-     owner = "aome510";
-     repo = "spotify-player";
-     tag = "v${version}";
--    hash = "sha256-PYf8Ms0hmG4EWDjb+er6YvY/UFiQbIF6dtCL87O4rOs=";
-+    hash = "sha256-g+SU6qDnafLiNOzZ75HUPgifuC8A+rb+KoqJoMHBJ04=";
-   };
- 
--  cargoHash = "sha256-ec4rIYZsIvYIezDm956aYSM75e/GEoNilVjm40691Ys=";
-+  cargoHash = "sha256-rwWSKJMI/4fY60m+vGqTqrTijJN6d0PfQH417Ku9+0E=";
- 
-   nativeBuildInputs = [
-     pkg-config
+ah thanks!
