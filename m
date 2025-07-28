@@ -1,43 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] juju: 3.6.6 -> 3.6.7
+Subject: [PATCH 1/1] python313Packages.jsonargparse: 4.40.0 -> 4.40.1
 Date: Mon, 28 Jul 2025 07:50:22 +0000
-Message-ID: <429024.patch.fd93dc16abd6@nixpkgs.nixlore.dev>
-In-Reply-To: <429024@nixpkgs.nixlore.dev>
-References: <429024@nixpkgs.nixlore.dev>
+Message-ID: <429025.patch.b796153ac0a4@nixpkgs.nixlore.dev>
+In-Reply-To: <429025@nixpkgs.nixlore.dev>
+References: <429025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429024/commits/fd93dc16abd63afaddc16f68303ef594e91ba93c
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429025/commits/b796153ac0a4b90061e07db42a949aa6421cc0e3
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9ef039f3edda7dffc905539891329a78e3c8c870)
----
- pkgs/by-name/ju/juju/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/omni-us/jsonargparse/compare/refs/tags/v4.40.0...refs/tags/v4.40.1
 
-diff --git a/pkgs/by-name/ju/juju/package.nix b/pkgs/by-name/ju/juju/package.nix
-index 4ec26bd4d5fc..352c49a86c62 100644
---- a/pkgs/by-name/ju/juju/package.nix
-+++ b/pkgs/by-name/ju/juju/package.nix
-@@ -9,16 +9,16 @@
+Changelog: https://github.com/omni-us/jsonargparse/blob/v4.40.1/CHANGELOG.rst
+---
+ pkgs/development/python-modules/jsonargparse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jsonargparse/default.nix b/pkgs/development/python-modules/jsonargparse/default.nix
+index 12f8b6267dee..90588f7b6864 100644
+--- a/pkgs/development/python-modules/jsonargparse/default.nix
++++ b/pkgs/development/python-modules/jsonargparse/default.nix
+@@ -24,7 +24,7 @@
  
- buildGoModule rec {
-   pname = "juju";
--  version = "3.6.6";
-+  version = "3.6.7";
+ buildPythonPackage rec {
+   pname = "jsonargparse";
+-  version = "4.40.0";
++  version = "4.40.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "juju";
-     repo = "juju";
-     rev = "v${version}";
--    hash = "sha256-6LMeeWusowwN1Afma+oRrWIYi7BeEH8NRquE8GAx+iQ=";
-+    hash = "sha256-FJ6LZcsokno+VTj+mXO0YD8Q9qC5qG3CgXqnrPNokRY=";
+   disabled = pythonOlder "3.11";
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+     owner = "omni-us";
+     repo = "jsonargparse";
+     tag = "v${version}";
+-    hash = "sha256-2FEFAFEi+IRvFbFwto0YKJ/1JdSjb4kbTm1n9t/Ix4Y=";
++    hash = "sha256-GxltSN1o7vAZQXrejpBp5YMqOQaln8pqKxmGNa0vA/Q=";
    };
  
--  vendorHash = "sha256-/BejA4Wn+SbKQHDqA7hanVaTKzaInLNOMSlesy714VI=";
-+  vendorHash = "sha256-blzjN9UknamoffR5Kpd1HmGhB+bWb+zL0SnzelW40M0=";
- 
-   subPackages = [
-     "cmd/juju"
+   build-system = [ setuptools ];
