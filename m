@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 301 -> 302
-Date: Mon, 28 Jul 2025 08:38:20 +0000
-Message-ID: <428895.merged.1753691900@nixpkgs.nixlore.dev>
-In-Reply-To: <428895@nixpkgs.nixlore.dev>
-References: <428895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] vscode-extensions.apollographql.vscode-apollo: 2.5.6 -> 2.6.2
+Date: Mon, 28 Jul 2025 08:43:36 +0000
+Message-ID: <429037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428895
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429037
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cf79f967f8ac0b04d64b206e89c95d853e69320.
+Bot-based backport to `release-25.05`, triggered by a label in #426132.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429037
+base-commit: bf24477582d543e5deb2b2459baf2dbff88c964d
