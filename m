@@ -1,17 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: skip test too dependent on go version
-Date: Mon, 28 Jul 2025 11:34:06 +0000
-Message-ID: <428831.r3062119905@nixpkgs.nixlore.dev>
-In-Reply-To: <428831@nixpkgs.nixlore.dev>
-References: <428831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "invidious: 2.20250504.0 -> 2.20250517.0"
+Date: Mon, 28 Jul 2025 11:38:28 +0000
+Message-ID: <428833.c3126824022@nixpkgs.nixlore.dev>
+In-Reply-To: <428833@nixpkgs.nixlore.dev>
+References: <428833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428831#pullrequestreview-3062119905
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428833#issuecomment-3126824022
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xanderio <xanderio@users.noreply.github.com>
+You mean add a comment in the commit message or the versions.json itself?
