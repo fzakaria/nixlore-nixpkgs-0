@@ -1,18 +1,22 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ida-free on OpenSUSE 15.5
-Date: Mon, 28 Jul 2025 13:58:23 +0000
-Message-ID: <428958.c3127370385@nixpkgs.nixlore.dev>
-In-Reply-To: <428958@nixpkgs.nixlore.dev>
-References: <428958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
+Date: Mon, 28 Jul 2025 14:01:02 +0000
+Message-ID: <428733.c3127381125@nixpkgs.nixlore.dev>
+In-Reply-To: <428733@nixpkgs.nixlore.dev>
+References: <428733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428958#issuecomment-3127370385
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#issuecomment-3127381125
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are too many stdenv packages (for example the gcc15Stdenv), however all of them don't have any mainteners. Could you give me some hints?
+> Also moved over to the finalAttrs approach of doing this, since I liked it better than having a recursive attribute set.
 
-Sorry! It's quite annoying to trace it back, as I just found out.. :D 
-I'd tag the people listed [here](https://github.com/NixOS/nixpkgs/blob/8f2561f533db835ac6ae97830b959b6deb5fe048/maintainers/team-list.nix#L460) in the report. And don't forget to make the coredump available. :)
+I'm not too keen on having such an unusual layout. I would recommend you to take the same approach as for the other python modules.
+Of course, this is a subjective opinion, so feel free to ignore it.
+
+> Also got rid of nix-update-script, since it didn't seem to be doing anything?
+
+Yes, it's not needed for python packages.
