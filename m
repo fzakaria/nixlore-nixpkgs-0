@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.spacy: fixes
-Date: Mon, 28 Jul 2025 18:55:58 +0000
-Message-ID: <429160.c3128583396@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 18:57:38 +0000
+Message-ID: <429160.c3128600496@nixpkgs.nixlore.dev>
 In-Reply-To: <429160@nixpkgs.nixlore.dev>
 References: <429160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429160#issuecomment-3128583396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429160#issuecomment-3128600496
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,21 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 429160`
-Commit: `8ba2355e4e6b31e85e05b6934e3ba1ef5b099805`
+Commit: `3b780e1a4a50f574afd773647d42ed9da00faa90`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 175 packages built:
+  :white_check_mark: 170 packages built:
 
 - aider-chat-full
 - aider-chat-full.dist
 - aider-chat-with-help
 - aider-chat-with-help.dist
-- newelle
 - private-gpt
 - private-gpt.dist
 - python312Packages.fastai
 - python312Packages.fastai.dist
-- python312Packages.kokoro
-- python312Packages.kokoro.dist
 - python312Packages.llama-cloud-services
 - python312Packages.llama-cloud-services.dist
 - python312Packages.llama-index
@@ -119,8 +116,6 @@ Commit: `8ba2355e4e6b31e85e05b6934e3ba1ef5b099805`
 - python312Packages.textnets.dist
 - python313Packages.fastai
 - python313Packages.fastai.dist
-- python313Packages.kokoro
-- python313Packages.kokoro.dist
 - python313Packages.llama-cloud-services
 - python313Packages.llama-cloud-services.dist
 - python313Packages.llama-index
