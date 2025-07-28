@@ -1,17 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flang: init at 20.x
-Date: Mon, 28 Jul 2025 12:16:07 +0000
-Message-ID: <428306.c3126962241@nixpkgs.nixlore.dev>
-In-Reply-To: <428306@nixpkgs.nixlore.dev>
-References: <428306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nextcloud-spreed-signaling: init at 2.0.3
+Date: Mon, 28 Jul 2025 12:25:57 +0000
+Message-ID: <428325.c3126997426@nixpkgs.nixlore.dev>
+In-Reply-To: <428325@nixpkgs.nixlore.dev>
+References: <428325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#issuecomment-3126962241
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428325#issuecomment-3126997426
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Older versions were included just in case someone really needs them for compatibility or testing. That being said, I’m happy to remove them if minimalism is preferred.
+## `nixpkgs-review` result
 
-Yes, please do.  There's no point adding them in anticipation of _possible_ demand. If somebody does turn out to need them and have a compelling reason they can open a PR at that point.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 428325`
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/16568892542
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nextcloud-spreed-signaling
