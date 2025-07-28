@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.habiticalib: 0.4.0 -> 0.4.1
-Date: Mon, 28 Jul 2025 13:27:16 +0000
-Message-ID: <429090.patch.9dbf044145cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.pyschlage: 2025.7.0 -> 2025.7.3
+Date: Mon, 28 Jul 2025 13:27:17 +0000
+Message-ID: <429090.patch.47acefa3ca34@nixpkgs.nixlore.dev>
 In-Reply-To: <429090@nixpkgs.nixlore.dev>
 References: <429090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429090/commits/9dbf044145cfd153cbc76d563de270ceddc53aa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429090/commits/47acefa3ca34367c6c9436a3f2297fa0dde570ec
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tr4nt0r/habiticalib/releases/tag/v0.4.1
+https://github.com/dknowles2/pyschlage/releases/tag/2025.7.3
 ---
- pkgs/development/python-modules/habiticalib/default.nix | 4 ++--
+ pkgs/development/python-modules/pyschlage/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/habiticalib/default.nix b/pkgs/development/python-modules/habiticalib/default.nix
-index 3bfca8a69883..3272bec51ecf 100644
---- a/pkgs/development/python-modules/habiticalib/default.nix
-+++ b/pkgs/development/python-modules/habiticalib/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/pyschlage/default.nix b/pkgs/development/python-modules/pyschlage/default.nix
+index a78aa21f368c..460b4f99f271 100644
+--- a/pkgs/development/python-modules/pyschlage/default.nix
++++ b/pkgs/development/python-modules/pyschlage/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "habiticalib";
--  version = "0.4.0";
-+  version = "0.4.1";
+   pname = "pyschlage";
+-  version = "2025.7.0";
++  version = "2025.7.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "tr4nt0r";
-     repo = "habiticalib";
-     tag = "v${version}";
--    hash = "sha256-RYtTJavfw5gQTo0m/Dgkv/6ghv+T5SSaaweiI370OOA=";
-+    hash = "sha256-RHR7kXZkzv7wZ0napAT7Ukb4tJ2TiwmeZHiw20YpNkM=";
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "dknowles2";
+     repo = "pyschlage";
+     tag = version;
+-    hash = "sha256-XfYoui3xo8l3wi8nqvyzfYhsHsY8T1t/iYS4ZHNjGUE=";
++    hash = "sha256-6IY+rCz/tMaj+c2ME8g9KzdYcakW2rcgM9DFHJSF3Jc=";
    };
  
    build-system = [
