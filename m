@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "invidious: 2.20250504.0 -> 2.20250517.0"
-Date: Mon, 28 Jul 2025 10:34:56 +0000
-Message-ID: <428833.c3126606074@nixpkgs.nixlore.dev>
-In-Reply-To: <428833@nixpkgs.nixlore.dev>
-References: <428833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: fix eval
+Date: Mon, 28 Jul 2025 10:39:44 +0000
+Message-ID: <428709.rc2235808819@nixpkgs.nixlore.dev>
+In-Reply-To: <428709.patch.58def163c0d1@nixpkgs.nixlore.dev>
+References: <428709@nixpkgs.nixlore.dev> <428709.patch.58def163c0d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428833#issuecomment-3126606074
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428709#discussion_r2235808819
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should also somehow add a comment/note about why this version is bad, in case r-ryantm makes a new bump PR
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -1058,24 +1058,22 @@ in
+> [...]
+> -        lib.mkDefault (
+> -          if pkgs ? nextcloud then
+> -            throw ''
+> -              The `pkgs.nextcloud`-attribute has been removed. If it's supposed to be the default
+> -              nextcloud defined in an overlay, please set `services.nextcloud.package` to
+> -              `pkgs.nextcloud`.
+> -            ''
+> -          else if versionOlder stateVersion "24.05" then
+
+It wanted to versionOlder from the with pkgs, so pkgs.versionOlder which does not exist @6543
