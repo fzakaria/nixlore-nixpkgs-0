@@ -1,22 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
-Date: Mon, 28 Jul 2025 18:19:29 +0000
-Message-ID: <428972.rc2237506080@nixpkgs.nixlore.dev>
-In-Reply-To: <428972.rc2237379355@nixpkgs.nixlore.dev>
-References: <428972@nixpkgs.nixlore.dev> <428972.rc2237379355@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ncmpcpp
+Date: Mon, 28 Jul 2025 18:33:50 +0000
+Message-ID: <429044.closed.1753727630@nixpkgs.nixlore.dev>
+In-Reply-To: <429044@nixpkgs.nixlore.dev>
+References: <429044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972#discussion_r2237506080
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429044
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -693,6 +696,8 @@ in
->  
->      services.dbus.enable = true;
->  
-> +    systemd.targets.multi-user.wants = [ "autovt@tty1.service" ];
-
-Well, that's one of the differences between `Wants` and `Requires`. A `Requires` dependency will cause a failure if the dependency is missing and a `Wants` won't.
+Closed.
