@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chrisheib" <chrisheib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdcc-cli: init at 0.1.0
-Date: Mon, 28 Jul 2025 19:43:25 +0000
-Message-ID: <427799.merged.1753731805@nixpkgs.nixlore.dev>
-In-Reply-To: <427799@nixpkgs.nixlore.dev>
-References: <427799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsoup_2_4: mark vulnerable
+Date: Mon, 28 Jul 2025 22:27:47 +0000
+Message-ID: <427813.c3130038202@nixpkgs.nixlore.dev>
+In-Reply-To: <427813@nixpkgs.nixlore.dev>
+References: <427813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427799
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427813#issuecomment-3130038202
+X-GitHub-Login: chrisheib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f457fed7768b348fa7ba13770495cb82037695a1.
+I got unexpectedly hit by this today on nixos unstable on rebuilding the config (no flakes, no home manager):
+`error: Package ‘libsoup-2.74.3’ in /nix/store/n8dygvqyyysa9ymvz4fc08d0l3ks7nk6-nixos/nixos/pkgs/development/libraries/libsoup/default.nix:134 is marked as insecure, refusing to evaluate.`
+
+I don't include any of the above mentioned packages directly, so I guess its a dependency of something. Is there an easy way to find out which of my included packages depends on it?
