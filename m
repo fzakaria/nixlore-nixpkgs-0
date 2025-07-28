@@ -1,42 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio-client: 2025-07-16T15-35-03Z -> 2025-07-21T05-28-08Z
-Date: Mon, 28 Jul 2025 02:11:39 +0000
-Message-ID: <428969.patch.8e426a0133d4@nixpkgs.nixlore.dev>
-In-Reply-To: <428969@nixpkgs.nixlore.dev>
-References: <428969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyopencl: 2025.2.5 -> 2025.2.6
+Date: Mon, 28 Jul 2025 02:15:06 +0000
+Message-ID: <428936.c3125028862@nixpkgs.nixlore.dev>
+In-Reply-To: <428936@nixpkgs.nixlore.dev>
+References: <428936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428969/commits/8e426a0133d4b6db59836c4b238ea43373bfe20e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428936#issuecomment-3125028862
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minio-client/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/minio-client/package.nix b/pkgs/by-name/mi/minio-client/package.nix
-index 14ae2563da76..01f3eacb7e85 100644
---- a/pkgs/by-name/mi/minio-client/package.nix
-+++ b/pkgs/by-name/mi/minio-client/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "minio-client";
--  version = "2025-07-16T15-35-03Z";
-+  version = "2025-07-21T05-28-08Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "mc";
-     rev = "RELEASE.${version}";
--    sha256 = "sha256-U5bKSew/qqbBs/VR0mSserH/0jdzZsztDJiJ02BHFIY=";
-+    sha256 = "sha256-qKlUWppr2zuFkMFoqo1x7xB6PnRYXnkN+31xZKlvuho=";
-   };
- 
--  vendorHash = "sha256-MpLQZFrf2sBAweXtYeFi5j6p6GaXuN99x+r4UK8D9xM=";
-+  vendorHash = "sha256-0ERiUx114EyoooPIVMCjiDkPb4/D0ZC/YuG14+30NPw=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 428936`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16555961167
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
