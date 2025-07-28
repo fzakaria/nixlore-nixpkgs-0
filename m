@@ -1,12 +1,12 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kubevpn: 2.8.0 -> 2.8.1
-Date: Mon, 28 Jul 2025 13:57:44 +0000
-Message-ID: <425740.c3127367781@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 14:42:32 +0000
+Message-ID: <425740.c3127562125@nixpkgs.nixlore.dev>
 In-Reply-To: <425740@nixpkgs.nixlore.dev>
 References: <425740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425740#issuecomment-3127367781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425740#issuecomment-3127562125
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-
 
 Command: `nixpkgs-review pr 425740`
 
-Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/16570516102
+Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/16571639226
 
 ---
 ### `x86_64-linux`
@@ -46,25 +46,25 @@ Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/16570516102
 Error logs: `x86_64-darwin`
 
 kubevpn
-<pre>    util_test.go:104: listen ip4:icmp: lookup localhost: no such host
-panic: runtime error: invalid memory address or nil pointer dereference [recovered]
-	panic: runtime error: invalid memory address or nil pointer dereference
-[signal SIGSEGV: segmentation violation code=0x1 addr=0x48 pc=0x104802d34]
-
-goroutine 26 [running]:
-testing.tRunner.func1.2({0x105091ae0, 0x106a8b990})
-	/nix/store/b72n20ixzl5ja9vciwahkr30bhmsn5jc-go-1.24.5/share/go/src/testing/testing.go:1734 +0x21c
-testing.tRunner.func1()
-	/nix/store/b72n20ixzl5ja9vciwahkr30bhmsn5jc-go-1.24.5/share/go/src/testing/testing.go:1737 +0x35e
-panic({0x105091ae0?, 0x106a8b990?})
-	/nix/store/b72n20ixzl5ja9vciwahkr30bhmsn5jc-go-1.24.5/share/go/src/runtime/panic.go:792 +0x132
-github.com/wencaiwulue/kubevpn/v2/pkg/util.TestPing(0xc000103500)
-	/nix/build/nix-build-kubevpn-2.8.1.drv-8298-1866512855/source/pkg/util/util_test.go:108 +0x534
-testing.tRunner(0xc000103500, 0x1054819c8)
-	/nix/store/b72n20ixzl5ja9vciwahkr30bhmsn5jc-go-1.24.5/share/go/src/testing/testing.go:1792 +0xf4
-created by testing.(*T).Run in goroutine 1
-	/nix/store/b72n20ixzl5ja9vciwahkr30bhmsn5jc-go-1.24.5/share/go/src/testing/testing.go:1851 +0x413
-FAIL	github.com/wencaiwulue/kubevpn/v2/pkg/util	7.661s
+<pre>Building subPackage ./pkg/syncthing/auto
+Building subPackage ./pkg/tun
+Building subPackage ./pkg/upgrade
+Building subPackage ./pkg/util
+Building subPackage ./pkg/util/krew
+Building subPackage ./pkg/util/regctl
+Building subPackage ./pkg/util/regctl/ascii
+Building subPackage ./pkg/webhook
+buildPhase completed in 8 minutes 37 seconds
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }
+ok  	github.com/wencaiwulue/kubevpn/v2/cmd/kubevpn/cmds	4.447s
+--- FAIL: TestHttpOverUnix (2.01s)
+    unix_socket_test.go:45: listen unix /nix/build/nix-build-kubevpn-2.8.1.drv-7346-3263022412/kubevpn.socks4129784652: bind: operation not permitted
+    unix_socket_test.go:64: Get "http://test/ws": dial unix /nix/build/nix-build-kubevpn-2.8.1.drv-7346-3263022412/kubevpn.socks4129784652: connect: no such file or directory
+--- FAIL: TestConnectionRefuse (0.00s)
+    unix_socket_test.go:82: Failed to listen on unix socket /nix/build/nix-build-kubevpn-2.8.1.drv-7346-3263022412/1790506731.sock: listen unix /nix/build/nix-build-kubevpn-2.8.1.drv-7346-3263022412/1790506731.sock: bind: operation not permitted
+FAIL
+FAIL	github.com/wencaiwulue/kubevpn/v2/pkg/daemon	6.273s
 FAIL</pre>
 
 ---
@@ -79,23 +79,23 @@ FAIL</pre>
 Error logs: `aarch64-darwin`
 
 kubevpn
-<pre>    util_test.go:104: listen ip4:icmp: lookup localhost: no such host
-panic: runtime error: invalid memory address or nil pointer dereference [recovered]
-	panic: runtime error: invalid memory address or nil pointer dereference
-[signal SIGSEGV: segmentation violation code=0x2 addr=0x48 pc=0x1047d68a4]
-
-goroutine 61 [running]:
-testing.tRunner.func1.2({0x1050442e0, 0x1069e1af0})
-	/nix/store/kw1vd98s15vj700m3gx2x2xca2z477i3-go-1.24.5/share/go/src/testing/testing.go:1734 +0x1ac
-testing.tRunner.func1()
-	/nix/store/kw1vd98s15vj700m3gx2x2xca2z477i3-go-1.24.5/share/go/src/testing/testing.go:1737 +0x334
-panic({0x1050442e0?, 0x1069e1af0?})
-	/nix/store/kw1vd98s15vj700m3gx2x2xca2z477i3-go-1.24.5/share/go/src/runtime/panic.go:792 +0x124
-github.com/wencaiwulue/kubevpn/v2/pkg/util.TestPing(0x14000603340)
-	/nix/build/nix-build-kubevpn-2.8.1.drv-7665-2203106852/source/pkg/util/util_test.go:108 +0x474
-testing.tRunner(0x14000603340, 0x105434b48)
-	/nix/store/kw1vd98s15vj700m3gx2x2xca2z477i3-go-1.24.5/share/go/src/testing/testing.go:1792 +0xe4
-created by testing.(*T).Run in goroutine 1
-	/nix/store/kw1vd98s15vj700m3gx2x2xca2z477i3-go-1.24.5/share/go/src/testing/testing.go:1851 +0x374
-FAIL	github.com/wencaiwulue/kubevpn/v2/pkg/util	3.865s
+<pre>Building subPackage ./pkg/syncthing/auto
+Building subPackage ./pkg/tun
+Building subPackage ./pkg/upgrade
+Building subPackage ./pkg/util
+Building subPackage ./pkg/util/krew
+Building subPackage ./pkg/util/regctl
+Building subPackage ./pkg/util/regctl/ascii
+Building subPackage ./pkg/webhook
+buildPhase completed in 2 minutes 27 seconds
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }
+ok  	github.com/wencaiwulue/kubevpn/v2/cmd/kubevpn/cmds	0.058s
+--- FAIL: TestHttpOverUnix (2.00s)
+    unix_socket_test.go:45: listen unix /nix/build/nix-build-kubevpn-2.8.1.drv-7774-1325441309/kubevpn.socks776241610: bind: operation not permitted
+    unix_socket_test.go:64: Get "http://test/ws": dial unix /nix/build/nix-build-kubevpn-2.8.1.drv-7774-1325441309/kubevpn.socks776241610: connect: no such file or directory
+--- FAIL: TestConnectionRefuse (0.00s)
+    unix_socket_test.go:82: Failed to listen on unix socket /nix/build/nix-build-kubevpn-2.8.1.drv-7774-1325441309/3011230669.sock: listen unix /nix/build/nix-build-kubevpn-2.8.1.drv-7774-1325441309/3011230669.sock: bind: operation not permitted
+FAIL
+FAIL	github.com/wencaiwulue/kubevpn/v2/pkg/daemon	2.060s
 FAIL</pre>
