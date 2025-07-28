@@ -1,20 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] vaultwarden: 1.33.2 -> 1.34.1
-Date: Mon, 28 Jul 2025 19:28:07 +0000
-Message-ID: <429174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vaultwarden: 1.33.2 -> 1.34.1
+Date: Mon, 28 Jul 2025 19:28:08 +0000
+Message-ID: <429174.patch.76cdfaba3cb8@nixpkgs.nixlore.dev>
+In-Reply-To: <429174@nixpkgs.nixlore.dev>
+References: <429174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429174/commits/76cdfaba3cb837ae033ac8112e40e7a1368682ec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #411444.
+Diff: https://github.com/dani-garcia/vaultwarden/compare/1.33.2...1.34.1
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/dani-garcia/vaultwarden/releases/tag/1.34.1
+(cherry picked from commit 5e4eddb2f276552a6049499d87e8897a0bd127e0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/429174
-base-commit: 4f6c9b790b5bf035aabab556b6be1042c9d426c2
+ pkgs/by-name/va/vaultwarden/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/va/vaultwarden/package.nix b/pkgs/by-name/va/vaultwarden/package.nix
+index 0283496d0352..31006bfe6df5 100644
+--- a/pkgs/by-name/va/vaultwarden/package.nix
++++ b/pkgs/by-name/va/vaultwarden/package.nix
+@@ -19,17 +19,17 @@ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "vaultwarden";
+-  version = "1.33.2";
++  version = "1.34.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dani-garcia";
+     repo = "vaultwarden";
+     rev = version;
+-    hash = "sha256-Lu3/qVTi5Eedcm+3XlHAAJ1nPHm9hW4HZncQKmzDdoo=";
++    hash = "sha256-SVEQX+uAYb4/qFQZRm2khOi8ti76v3F5lRnUgoHk8wA=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-T/ehLSPJmEuQYhotK12iqXQSe5Ke8+dkr9PVDe4Kmis=";
++  cargoHash = "sha256-Or259iQP89Ptf/XHpkHD08VDyCk/nQcFlyoKRUUQKt0=";
+ 
+   # used for "Server Installed" version in admin panel
+   env.VW_VERSION = version;
