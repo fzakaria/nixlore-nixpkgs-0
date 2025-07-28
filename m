@@ -1,44 +1,57 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "TimNiedermeier" <TimNiedermeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-curl: fix build with gettext
-Date: Mon, 28 Jul 2025 22:57:25 +0000
-Message-ID: <429208.c3130079830@nixpkgs.nixlore.dev>
-In-Reply-To: <429208@nixpkgs.nixlore.dev>
-References: <429208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] franz: Add `pipewire` and `libpulseaudio` as dependencies for Franz
+Date: Mon, 28 Jul 2025 22:57:42 +0000
+Message-ID: <429210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429208#issuecomment-3130079830
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429210
+X-GitHub-Login: TimNiedermeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This update introduces PipeWire and PulseAudio dependencies to Franz and its derivatives. Previously, the application was defaulting to ALSA as the audio backend. This limitation affected audio settings and caused screensharing issues under Wayland for me.  
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I primarily use Ferdium and have tested these changes in that context, but as the dependencies are managed within the mkFranzDerivation function, this will appy to all its derivatives aswell.
 
-Command: `nixpkgs-review pr 429208`
+## Things done
 
-Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/16581958370
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-429208-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/91998gmija36b99b5b2v37s064g5q929-guile-curl-0.9
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- guile-curl
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/429210
+base-commit: cd6431a5ede4b5770785e1445368d5228020b036
