@@ -1,15 +1,16 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddev: 1.24.6 -> 1.24.7
-Date: Mon, 28 Jul 2025 08:14:05 +0000
-Message-ID: <426539.c3126063000@nixpkgs.nixlore.dev>
-In-Reply-To: <426539@nixpkgs.nixlore.dev>
-References: <426539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.apollographql.vscode-apollo: 2.5.6 -> 2.6.2
+Date: Mon, 28 Jul 2025 08:43:37 +0000
+Message-ID: <426132.c3126171743@nixpkgs.nixlore.dev>
+In-Reply-To: <426132@nixpkgs.nixlore.dev>
+References: <426132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426539#issuecomment-3126063000
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426132#issuecomment-3126171743
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Successfully created backport PR for `release-25.05`:
+- #429037
