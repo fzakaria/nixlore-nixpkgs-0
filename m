@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] sqlite3: apply patch for CVE-2025-6965
-Date: Mon, 28 Jul 2025 09:11:07 +0000
-Message-ID: <428301.merged.1753693867@nixpkgs.nixlore.dev>
-In-Reply-To: <428301@nixpkgs.nixlore.dev>
-References: <428301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lightning-utilities: 0.14.3 -> 0.15.0
+Date: Mon, 28 Jul 2025 09:13:32 +0000
+Message-ID: <428555.merged.1753694012@nixpkgs.nixlore.dev>
+In-Reply-To: <428555@nixpkgs.nixlore.dev>
+References: <428555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428301
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428555
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as 10fd5bb3c5bb03ee6974867669ed58d7bf10f4a2.
+Merged into master as 7bebaaf2050e340e6f2ed8216690ac090971cfd9.
