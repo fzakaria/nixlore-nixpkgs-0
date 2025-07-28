@@ -1,48 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.weasyprint: 65.1 -> 66.0
-Date: Mon, 28 Jul 2025 18:50:42 +0000
-Message-ID: <429163.patch.aff46d194332@nixpkgs.nixlore.dev>
-In-Reply-To: <429163@nixpkgs.nixlore.dev>
-References: <429163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon-rs: 0.6.6 -> 0.7.1
+Date: Mon, 28 Jul 2025 18:51:26 +0000
+Message-ID: <429103.r3064205102@nixpkgs.nixlore.dev>
+In-Reply-To: <429103@nixpkgs.nixlore.dev>
+References: <429103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429163/commits/aff46d194332bf063d149ef1010c29b5ca1fe2dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429103#pullrequestreview-3064205102
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weasyprint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-index fce0a2c3baca..7ac5822e6b5d 100644
---- a/pkgs/development/python-modules/weasyprint/default.nix
-+++ b/pkgs/development/python-modules/weasyprint/default.nix
-@@ -32,14 +32,14 @@
- 
- buildPythonPackage rec {
-   pname = "weasyprint";
--  version = "65.1";
-+  version = "66.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Kozea";
-     repo = "WeasyPrint";
-     tag = "v${version}";
--    hash = "sha256-iSeuRX1dnnrGZbcb1yTxOJPD5kgIWY6oz/0v02QJqSs=";
-+    hash = "sha256-wmEDVEbikBpOQ5394IBPWQRjWZOLfMzEGxTtq4tt2Tw=";
-   };
- 
-   patches = [
-@@ -106,7 +106,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "weasyprint" ];
- 
-   meta = {
--    changelog = "https://github.com/Kozea/WeasyPrint/releases/tag/v${version}";
-+    changelog = "https://github.com/Kozea/WeasyPrint/releases/tag/${src.tag}";
-     description = "Converts web documents to PDF";
-     mainProgram = "weasyprint";
-     homepage = "https://weasyprint.org/";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 429103`
+Commit: `5952931b04b582f0484a85792ba7885c1fe9bbda`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- conmon-rs
+
+Reviewed-by: dstremur <dstremur@users.noreply.github.com>
