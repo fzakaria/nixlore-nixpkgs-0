@@ -1,19 +1,49 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
-Date: Mon, 28 Jul 2025 03:02:55 +0000
-Message-ID: <428972.c3125165057@nixpkgs.nixlore.dev>
-In-Reply-To: <428972@nixpkgs.nixlore.dev>
-References: <428972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 1.8 -> 1.8.1
+Date: Mon, 28 Jul 2025 03:03:09 +0000
+Message-ID: <428966.c3125165688@nixpkgs.nixlore.dev>
+In-Reply-To: <428966@nixpkgs.nixlore.dev>
+References: <428966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972#issuecomment-3125165057
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428966#issuecomment-3125165688
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I haven’t tested all the DMs here personally but I know they were checked over.
+## `nixpkgs-review` result
 
-I tested them manually and also wrote this test for them: https://gist.github.com/ElvishJerricco/7a435a0061ccd2db6002f64a03d38d93
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-The reason that test isn't in this PR is because `sleep 10` is not an acceptable way to wait for the DM to show up. If anyone has a better idea we can try to get that in here.
+Command: `nixpkgs-review pr 428966`
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/16558727603
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- devenv
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- devenv
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- devenv
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- devenv
