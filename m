@@ -1,36 +1,68 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_git: 22.0.0-unstable-2025-07-20 -> 22.0.0-unstable-2025-07-28
-Date: Mon, 28 Jul 2025 12:02:56 +0000
-Message-ID: <429066.patch.e9eb79900e75@nixpkgs.nixlore.dev>
-In-Reply-To: <429066@nixpkgs.nixlore.dev>
-References: <429066@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.awslambdaric
+Date: Mon, 28 Jul 2025 12:10:50 +0000
+Message-ID: <429067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429066/commits/e9eb79900e75255da5473835562fdd31db351451
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429067
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 42bb8f84f159b086367756a8dec6282fa3e6516d)
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index 2721bf24f56f..0652049e66ad 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -34,9 +34,9 @@ let
-     "20.1.6".officialRelease.sha256 = "sha256-PfCzECiCM+k0hHqEUSr1TSpnII5nqIxg+Z8ICjmMj0Y=";
-     "21.1.0-rc1".officialRelease.sha256 = "sha256-EZMG3kNqGTvKSuvslbrtNnyqBCG5C2gN9Y2qHbiuh8Q=";
-     "22.0.0-git".gitRelease = {
--      rev = "f3a3270dbca3649b7d56aaa42cb8481fb34e2d67";
--      rev-version = "22.0.0-unstable-2025-07-20";
--      sha256 = "sha256-rMiPa8T2n0IWtOv0SYb+eWWHRfPTBGEb4yCp11gVzRE=";
-+      rev = "90de4a4ac96ef314e3af9c43c516d5aaf105777a";
-+      rev-version = "22.0.0-unstable-2025-07-28";
-+      sha256 = "sha256-zTxqMegoqoXHFLXZijWsTXny5y2WLdXTwMtiPnY9KLs=";
-     };
-   }
-   // llvmVersions;
+- Unstable (25.11)
+
+### Steps to reproduce
+
+`nix-build -a python3Packages.awslambdaric`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for awslambdaric-3.0.0-cp313-cp313-linux_x86_64.whl
+  - snapshot-restore-py not installed
+```
+
+### Additional context
+
+Got broken by https://github.com/NixOS/nixpkgs/pull/375144 and seems to have never worked.
+
+### System metadata
+
+x
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/429067
