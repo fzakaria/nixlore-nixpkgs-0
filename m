@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
-Date: Mon, 28 Jul 2025 15:59:03 +0000
-Message-ID: <428733.rc2237077191@nixpkgs.nixlore.dev>
-In-Reply-To: <428733.patch.3a5dafdc823c@nixpkgs.nixlore.dev>
-References: <428733@nixpkgs.nixlore.dev> <428733.patch.3a5dafdc823c@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 16:11:01 +0000
+Message-ID: <428733.rc2237120588@nixpkgs.nixlore.dev>
+In-Reply-To: <428733.rc2237077191@nixpkgs.nixlore.dev>
+References: <428733@nixpkgs.nixlore.dev> <428733.rc2237077191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#discussion_r2237077191
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#discussion_r2237120588
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-Have you tried just adding it to `pythonRelaxDeps` below?
+I have not, and I'm surprised I didn't see that list and didn't know about `pythonRelaxDeps `.
+Thanks for pointing that out.
