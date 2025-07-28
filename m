@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vaultwarden: 1.34.1 -> 1.34.3; vaultwarden.webvault: 2025.5.0.0 -> 2025.7.0.0
-Date: Mon, 28 Jul 2025 19:28:52 +0000
-Message-ID: <429138.c3128933771@nixpkgs.nixlore.dev>
-In-Reply-To: <429138@nixpkgs.nixlore.dev>
-References: <429138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/tests/vaultwarden: fix
+Date: Mon, 28 Jul 2025 19:33:29 +0000
+Message-ID: <429175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429138#issuecomment-3128933771
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429175
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the backport we also need https://github.com/NixOS/nixpkgs/pull/429174 and https://github.com/NixOS/nixpkgs/pull/429175
+Bot-based backport to `release-25.05`, triggered by a label in #413759.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429175
+base-commit: 4f6c9b790b5bf035aabab556b6be1042c9d426c2
