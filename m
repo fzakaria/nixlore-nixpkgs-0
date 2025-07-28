@@ -1,25 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.vllm: 0.9.1 -> 0.10.1.1
-Date: Mon, 28 Jul 2025 23:26:52 +0000
-Message-ID: <429117.rc2238022178@nixpkgs.nixlore.dev>
-In-Reply-To: <429117.patch.5f2dd6539df6@nixpkgs.nixlore.dev>
-References: <429117@nixpkgs.nixlore.dev> <429117.patch.5f2dd6539df6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.smolagents: temporary fix for transformers compat
+Date: Mon, 28 Jul 2025 23:28:39 +0000
+Message-ID: <429115.rc2238023627@nixpkgs.nixlore.dev>
+In-Reply-To: <429115.rc2238018554@nixpkgs.nixlore.dev>
+References: <429115@nixpkgs.nixlore.dev> <429115.rc2238018554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429117#discussion_r2238022178
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429115#discussion_r2238023627
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-> @@ -138,8 +139,8 @@ let
->      src = fetchFromGitHub {
->        owner = "vllm-project";
->        repo = "flash-attention";
-> -      rev = "8798f27777fb57f447070301bf33a9f9c607f491";
-> -      hash = "sha256-UTUvATGN1NU/Bc8qo078q6bEgILLmlrjL7Yk2iAJhg4=";
-> +      rev = "1c2624e53c078854e0637ee566c72fe2107e75f4";
-> +      hash = "";
+> diff --git a/pkgs/development/python-modules/smolagents/default.nix b/pkgs/development/python-modules/smolagents/default.nix
+> @@ -62,6 +62,15 @@ buildPythonPackage rec {
+> [...]
+>  
+> +  # TODO: remove at the next release
+> +  # ImportError: cannot import name 'require_soundfile' from 'transformers.testing_utils'
+> +  # Caused by: https://github.com/huggingface/transformers/commit/1ecd52e50a31e7c344c32564e0484d7e9a0f2256
+> +  # Fixed in: https://github.com/huggingface/smolagents/pull/1625
+> +  postPatch = ''
+> +    substituteInPlace tests/test_types.py \
+> +      --replace-fail "require_soundfile" "require_torchcodec"
 
-Same.
+I copied what they have done in https://github.com/huggingface/transformers/pull/39156/commits/e207f35e8c8bdfe9f085f76ee3f37a9830d5def2#diff-1063ef75ba73fe97fec48faf71f5020152ca85811784caaef74d4ca18fc6049f.
