@@ -1,57 +1,42 @@
-From: "axelsimon" <axelsimon@users.noreply.github.com>
+From: "axel simon" <git@axelsimon.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update vikunja.nix
-Date: Mon, 28 Jul 2025 12:39:30 +0000
-Message-ID: <429076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update vikunja.nix
+Date: Mon, 28 Jul 2025 12:39:31 +0000
+Message-ID: <429076.patch.25da73b4f256@nixpkgs.nixlore.dev>
+In-Reply-To: <429076@nixpkgs.nixlore.dev>
+References: <429076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429076/commits/25da73b4f256fb932aaf6a8f8f9b052e0106b353
 X-GitHub-Login: axelsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Improve vikunja.settings example, to clarify that the options should be set as an Nix attribute set, not literal YAML.
-
-This is my first attempt at and a quick contribution to nixpkgs, i hope i got it works.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Improve vikunja.settings example, to clarify that the options should be set as an nix attribute set, not literal YAML.
 ---
+ nixos/modules/services/web-apps/vikunja.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429076
-base-commit: 154ac3a913be5f591e615973c1772d5a36b62f30
+diff --git a/nixos/modules/services/web-apps/vikunja.nix b/nixos/modules/services/web-apps/vikunja.nix
+index c273cccff1e5..e4c60c75bac5 100644
+--- a/nixos/modules/services/web-apps/vikunja.nix
++++ b/nixos/modules/services/web-apps/vikunja.nix
+@@ -55,10 +55,16 @@ in
+       type = format.type;
+       default = { };
+       description = ''
+-        Vikunja configuration. Refer to
+-        <https://vikunja.io/docs/config-options/>
++        Vikunja configuration, as a Nix attribute set. 
++        Refer to <https://vikunja.io/docs/config-options/>
+         for details on supported values.
+       '';
++      example = lib.literalExpression
++        "{
++          service.timezone = "GMT";
++          service.enablecaldav = true;
++          sentry.enable = true;
++        }";
+     };
+     database = {
+       type = mkOption {
