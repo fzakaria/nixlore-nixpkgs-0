@@ -1,15 +1,25 @@
-From: "norpol" <norpol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: `v0.1.31` -> `v0.1.32`, stalwart-mail-webadmin: `v0.13.1` -> `v0.13.2`
-Date: Mon, 28 Jul 2025 23:42:44 +0000
-Message-ID: <429218.c3130137567@nixpkgs.nixlore.dev>
-In-Reply-To: <429218@nixpkgs.nixlore.dev>
-References: <429218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.vllm: 0.9.1 -> 0.10.1.1
+Date: Mon, 28 Jul 2025 23:42:47 +0000
+Message-ID: <429117.rc2238035364@nixpkgs.nixlore.dev>
+In-Reply-To: <429117.rc2238022128@nixpkgs.nixlore.dev>
+References: <429117@nixpkgs.nixlore.dev> <429117.rc2238022128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429218#issuecomment-3130137567
-X-GitHub-Login: norpol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429117#discussion_r2238035364
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems CI is failing because of GitHub rate limits. Not sure how I can retry besides rebasing to newer commits on `master`.  😆
+> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+> @@ -97,8 +98,8 @@ let
+>    cutlass = fetchFromGitHub {
+>      owner = "NVIDIA";
+>      repo = "cutlass";
+> -    tag = "v3.9.2";
+> -    hash = "sha256-teziPNA9csYvhkG5t2ht8W8x5+1YGGbHm8VKx4JoxgI=";
+> +    tag = "v4.0.0";
+> +    hash = "";
+
+Oops. They are only used when building with CUDA support. Fixed.
