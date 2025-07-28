@@ -1,57 +1,42 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "Felix Uhl" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/transmission: always create required dirs
-Date: Mon, 28 Jul 2025 20:13:14 +0000
-Message-ID: <429181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transmission: always create required dirs
+Date: Mon, 28 Jul 2025 20:13:15 +0000
+Message-ID: <429181.patch.3f0d1909eceb@nixpkgs.nixlore.dev>
+In-Reply-To: <429181@nixpkgs.nixlore.dev>
+References: <429181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429181/commits/3f0d1909ecebfefefccc010da2818d95d15c3204
 X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #183429
-
-This change pretty much just makes the workaround described in https://github.com/NixOS/nixpkgs/issues/183429#issuecomment-1648371683 the default behavior.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/torrent/transmission.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429181
-base-commit: 794afd21d9f203c5c32dc011cbb8be43f6cdc9f5
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+index 8454910654bf..e3113e046745 100644
+--- a/nixos/modules/services/torrent/transmission.nix
++++ b/nixos/modules/services/torrent/transmission.nix
+@@ -230,7 +230,7 @@ in
+ 
+       downloadDirPermissions = mkOption {
+         type = with types; nullOr str;
+-        default = null;
++        default = "700";
+         example = "770";
+         description = ''
+           If not `null`, is used as the permissions
+@@ -341,8 +341,7 @@ in
+     # because BindPaths= needs these directories before.
+     system.activationScripts.transmission-daemon = ''
+       install -d -m 700 -o '${cfg.user}' -g '${cfg.group}' '${cfg.home}/${settingsDir}'
+-    ''
+-    + optionalString (cfg.downloadDirPermissions != null) ''
++
+       install -d -m '${cfg.downloadDirPermissions}' -o '${cfg.user}' -g '${cfg.group}' '${cfg.settings.download-dir}'
+ 
+       ${optionalString cfg.settings.incomplete-dir-enabled ''
