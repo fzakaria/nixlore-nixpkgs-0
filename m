@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krillinai: 1.3.0 -> 1.3.1
-Date: Mon, 28 Jul 2025 12:30:11 +0000
-Message-ID: <429074.patch.76e61bc403c7@nixpkgs.nixlore.dev>
-In-Reply-To: <429074@nixpkgs.nixlore.dev>
-References: <429074@nixpkgs.nixlore.dev>
+Subject: nixos/pam: replace deprecated lastlog with lastlog2
+Date: Mon, 28 Jul 2025 12:39:23 +0000
+Message-ID: <429075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429074/commits/76e61bc403c7fb69bf35dc5ec951e8e1050d4ba1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429075
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/krillinai/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As of pam 1.5.3, lastlog is considered deprecated (see also https://github.com/NixOS/nixpkgs/pull/267447 and https://github.com/NixOS/nixpkgs/pull/281182).
 
-diff --git a/pkgs/by-name/kr/krillinai/package.nix b/pkgs/by-name/kr/krillinai/package.nix
-index 271507158b53..27345bd188c0 100644
---- a/pkgs/by-name/kr/krillinai/package.nix
-+++ b/pkgs/by-name/kr/krillinai/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "krillinai";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "krillinai";
-     repo = "KlicStudio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Cd+MrKXezcBKRSwmoRaD/2jiNT7r8R7IGweXHDZFhWE=";
-+    hash = "sha256-LLVm5L8usGoMBbeU/eQMNv/+WMQcdyiOQmj3NM/D9TU=";
-   };
- 
-   vendorHash = "sha256-bAKLNpt0K06egScyn7ImHV0csDsMQGUm92kU1PVQK+I=";
+PR https://github.com/NixOS/nixpkgs/pull/282337 attempted to make this switch, but was ultimately closed as `lastlog2` was being integrated into `util-linux`. Our `util-linux` is now at version 2.41, and the `lastlog` deprecation resurfaced in https://github.com/NixOS/nixpkgs/pull/418255#discussion_r2236166968.
+
+We should consider doing this switch, potentially using the old PR as a base (but using `util-linux` package instead of a dedicated `lastlog2` package).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/429075
