@@ -1,86 +1,58 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/21] haskellPackages.commonmark-pandoc: 0.2.23 -> 0.2.3
-Date: Mon, 28 Jul 2025 23:02:12 +0000
-Message-ID: <429212.patch.8685c242e002@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/21] haskellPackages.pandoc: drop released patches and re-enable tests
+Date: Mon, 28 Jul 2025 23:02:13 +0000
+Message-ID: <429212.patch.889550ec90da@nixpkgs.nixlore.dev>
 In-Reply-To: <429212@nixpkgs.nixlore.dev>
 References: <429212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429212/commits/8685c242e002752e8276a9167c1854f9c5aa7d65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429212/commits/889550ec90da8e0e37569c4996fc681e27aaa96c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stackage now tracks the version of this package and we have upgraded to
-pandoc >= 3.7.
 ---
- .../haskell-modules/configuration-common.nix  |  4 ---
- .../configuration-hackage2nix/main.yaml       |  1 -
- .../haskell-modules/hackage-packages.nix      | 26 -------------------
- 3 files changed, 31 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 23 -------------------
+ 1 file changed, 23 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7051a577a1e0..a148957b80c5 100644
+index a148957b80c5..2f7523de8941 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3010,10 +3010,6 @@ with haskellLib;
+@@ -3010,35 +3010,12 @@ with haskellLib;
    # jailbreak to allow deepseq >= 1.5, https://github.com/jumper149/blucontrol/issues/3
    blucontrol = doJailbreak super.blucontrol;
  
--  # Needs to match pandoc, see:
--  # https://github.com/jgm/pandoc/commit/97b36ecb7703b434ed4325cc128402a9eb32418d
--  commonmark-pandoc = doDistribute self.commonmark-pandoc_0_2_2_3;
+-  pandoc = lib.pipe super.pandoc [
+-    dontCheck # test errors in "jats-writer" possibly fixed in newer release
+-    # Test output changes with newer version of texmath
+-    (appendPatch (fetchpatch {
+-      name = "jats:update-for-texmath";
+-      url = "https://github.com/jgm/pandoc/commit/e2a0cc9ddaf9e7d35cbd3c76f37e39737a79c2bf.patch";
+-      sha256 = "sha256-qA9mfYS/VhWwYbB9yu7wbHwozz3cqequ361PxkbAt08=";
+-      includes = [ "test/*" ];
+-    }))
+-    (appendPatch (fetchpatch {
+-      name = "jats:update-for-mathml";
+-      url = "https://github.com/jgm/pandoc/commit/4ba0bac5c118da4da1d44e3bbb38d7c7aef19e3b.patch";
+-      sha256 = "sha256-ayRKeCqYKgZVA826xgAXxGhttm0Gx4ZrIRJlFlXPKhw=";
+-    }))
+-    (appendPatch (fetchpatch {
+-      name = "jats:use-texmath-0.12.10.1";
+-      url = "https://github.com/jgm/pandoc/commit/d3d5366e5197330e035f9f1700929c9b5a24d532.patch";
+-      sha256 = "sha256-skG7LbKl4ypVnEYA9xMtDbUmHrjuXWfuchV8iMn8Yy0=";
+-      includes = [ "test/*" ];
+-    }))
+-  ];
 -
-   pandoc = lib.pipe super.pandoc [
-     dontCheck # test errors in "jats-writer" possibly fixed in newer release
-     # Test output changes with newer version of texmath
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 9a4d5af4380b..cdc142711bce 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -63,7 +63,6 @@ extra-packages:
-   - Cabal-syntax == 3.12.*
-   - Cabal-syntax == 3.14.*
-   - Cabal-syntax == 3.16.*              # version required for cabal-install and other packages
--  - commonmark-pandoc < 0.2.3           # 2025-04-06: Needed for pandoc 3.6
-   - extensions == 0.1.0.2               # 2024-10-20: for GHC 9.10/Cabal 3.12
-   - fourmolu == 0.14.0.0                # 2023-11-13: for ghc-lib-parser 9.6 compat
-   - fourmolu == 0.16.0.0                # 2025-01-27: for ghc 9.10 compat
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index a831f28040d8..29e6a1812e79 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -151021,32 +151021,6 @@ self: {
-     }
-   ) { };
+   HList = lib.pipe super.HList [
+     # Fixes syntax error in tests
+     (appendPatch (fetchpatch {
+       url = "https://bitbucket.org/HList/hlist/commits/e688f11d7432c812c2b238464401a86f588f81e1/raw";
+       sha256 = "sha256-XIBIrR2MFmhKaocZJ4p57CgmAaFmMU5Z5a0rk2CjIcM=";
+     }))
+-
+   ];
  
--  "commonmark-pandoc_0_2_2_3" = callPackage (
--    {
--      mkDerivation,
--      base,
--      commonmark,
--      commonmark-extensions,
--      pandoc-types,
--      text,
--    }:
--    mkDerivation {
--      pname = "commonmark-pandoc";
--      version = "0.2.2.3";
--      sha256 = "1jjsagf4gcbvzn89abwrczr8xprqnp0mn7bjw3m5lf34nbnd2dza";
--      libraryHaskellDepends = [
--        base
--        commonmark
--        commonmark-extensions
--        pandoc-types
--        text
--      ];
--      description = "Bridge between commonmark and pandoc AST";
--      license = lib.licenses.bsd3;
--      hydraPlatforms = lib.platforms.none;
--    }
--  ) { };
--
-   "commonmark-pandoc" = callPackage (
-     {
-       mkDerivation,
+   # 2025-04-09: jailbreak to allow hedgehog >= 1.5
