@@ -1,29 +1,38 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] nixos/systemd: convert extraConfig to rfc 42
-Date: Mon, 28 Jul 2025 17:26:41 +0000
-Message-ID: <426692.rc2237370635@nixpkgs.nixlore.dev>
-In-Reply-To: <426692.rc2229017890@nixpkgs.nixlore.dev>
-References: <426692@nixpkgs.nixlore.dev> <426692.rc2229017890@nixpkgs.nixlore.dev>
+Subject: Re: ERR_PNPM_NO_OFFLINE_TARBALL for various PNPM packages
+Date: Mon, 28 Jul 2025 18:42:45 +0000
+Message-ID: <426636.c3128502680@nixpkgs.nixlore.dev>
+In-Reply-To: <426636@nixpkgs.nixlore.dev>
+References: <426636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426692#discussion_r2237370635
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426636#issuecomment-3128502680
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -406,20 +407,16 @@ in
-> [...]
-> -      '';
-> -    };
-> -
-> -    extraConfig = mkOption {
-> -      default = "";
-> -      type = types.lines;
-> -      example = "DefaultLimitCORE=infinity";
-> +    settings.Manager = mkOption {
+I have found out that this is a fix that works as well, so it is specifically the call to patchShebangs on the node_modules that break things:
+```
+〉git diff @ pkgs/development/tools/pnpm/fetch-deps/pnpm-config-hook.sh
+diff --git a/pkgs/development/tools/pnpm/fetch-deps/pnpm-config-hook.sh b/pkgs/development/tools/pnpm/fetch-deps/pnpm-config-hook.sh
+index a9fc3050435b..cf07f74831b2 100644
+--- a/pkgs/development/tools/pnpm/fetch-deps/pnpm-config-hook.sh
++++ b/pkgs/development/tools/pnpm/fetch-deps/pnpm-config-hook.sh
+@@ -69,11 +69,6 @@ pnpmConfigHook() {
+         exit 1
+     fi
 
-> I forget, is there a reason we can’t just set the defaults in `default` now? (Merging weirdness?)
+-
+-    echo "Patching scripts"
+-
+-    patchShebangs node_modules/{*,.*}
+-
+     if [ -n "${pnpmRoot-}" ]; then
+       popd
+     fi
+```
 
-With `default = { Foo = "bar"; };`, if any user sets `settings.Manager = /* literally anything */;` it will overwrite the defaults entirely and remove them.
+I have tried to compare the outputs by trimming everything away except the node_modules, but couldn't spot any difference, but I have been juggling a lot, so might have done the comparison wrong. This is where I'm currently at.
+
+So something with the refactoring caused the patchShebangs call to produce a different output that caused pnpm to fail for only some dependencies.
