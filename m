@@ -1,20 +1,106 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] python3Packages.buildstream-plugins: init at 2.4.0
-Date: Mon, 28 Jul 2025 14:38:38 +0000
-Message-ID: <429108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.buildstream-plugins: init at 2.4.0
+Date: Mon, 28 Jul 2025 14:38:39 +0000
+Message-ID: <429108.patch.dcc198185311@nixpkgs.nixlore.dev>
+In-Reply-To: <429108@nixpkgs.nixlore.dev>
+References: <429108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429108/commits/dcc198185311f430de40750c6c35ec8aa8cb1326
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #398620.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e449c6cd90b605264499aa2c20d78b3478d1f33b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/429108
-base-commit: 53d82b3ce1ea8dcf02b1a6a116e4d47439e32d4a
+ pkgs/by-name/bu/buildstream/package.nix       |  8 +++-
+ .../buildstream-plugins/default.nix           | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 48 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/buildstream-plugins/default.nix
+
+diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
+index c78558047149..2ea655ec4a66 100644
+--- a/pkgs/by-name/bu/buildstream/package.nix
++++ b/pkgs/by-name/bu/buildstream/package.nix
+@@ -13,6 +13,9 @@
+   addBinToPathHook,
+   gitMinimal,
+   versionCheckHook,
++
++  # Optional features
++  enableBuildstreamPlugins ? true,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -53,7 +56,10 @@ python3Packages.buildPythonApplication rec {
+     ruamel-yaml-clib
+     tomlkit
+     ujson
+-  ]);
++  ])
++  ++ lib.optionals enableBuildstreamPlugins [
++    python3Packages.buildstream-plugins
++  ];
+ 
+   buildInputs = [
+     fuse3
+diff --git a/pkgs/development/python-modules/buildstream-plugins/default.nix b/pkgs/development/python-modules/buildstream-plugins/default.nix
+new file mode 100644
+index 000000000000..a96957161333
+--- /dev/null
++++ b/pkgs/development/python-modules/buildstream-plugins/default.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  cython,
++}:
++
++buildPythonPackage rec {
++  pname = "buildstream-plugins";
++  version = "2.4.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "apache";
++    repo = "buildstream-plugins";
++    tag = version;
++    hash = "sha256-VAHDMy4DvNneWP1jhrIZzogZ5Gz5PS/GcFpOg2cGYvs=";
++  };
++
++  build-system = [
++    cython
++    setuptools
++  ];
++
++  # Do not run pyTest, causes infinite recursion as `buildstream-plugins`
++  # depends on `Buildstream`, and vice-versa for tests.
++  # May be fixable by skipping certain tests? TODO.
++
++  pythonImportsCheck = [ "buildstream_plugins" ];
++
++  meta = {
++    description = "BuildStream plugins";
++    homepage = "https://github.com/apache/buildstream-plugins";
++    platforms = lib.platforms.linux;
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ shymega ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b7baa5a0713c..3c5361b6589c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2129,6 +2129,8 @@ self: super: with self; {
+ 
+   buildcatrust = callPackage ../development/python-modules/buildcatrust { };
+ 
++  buildstream-plugins = callPackage ../development/python-modules/buildstream-plugins { };
++
+   bump-my-version = callPackage ../development/python-modules/bump-my-version { };
+ 
+   bump2version = callPackage ../development/python-modules/bump2version { };
