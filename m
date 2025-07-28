@@ -1,15 +1,22 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tscli: 0.0.13 -> 0.0.15
-Date: Mon, 28 Jul 2025 18:19:05 +0000
-Message-ID: <428900.merged.1753726745@nixpkgs.nixlore.dev>
-In-Reply-To: <428900@nixpkgs.nixlore.dev>
-References: <428900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
+Date: Mon, 28 Jul 2025 18:19:29 +0000
+Message-ID: <428972.rc2237506080@nixpkgs.nixlore.dev>
+In-Reply-To: <428972.rc2237379355@nixpkgs.nixlore.dev>
+References: <428972@nixpkgs.nixlore.dev> <428972.rc2237379355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428900
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972#discussion_r2237506080
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9eefda8fd322ca7faecfe7a0254d8f16db3f80c1.
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -693,6 +696,8 @@ in
+>  
+>      services.dbus.enable = true;
+>  
+> +    systemd.targets.multi-user.wants = [ "autovt@tty1.service" ];
+
+Well, that's one of the differences between `Wants` and `Requires`. A `Requires` dependency will cause a failure if the dependency is missing and a `Wants` won't.
