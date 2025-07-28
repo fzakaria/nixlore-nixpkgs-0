@@ -1,35 +1,24 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustc: un-mark broken for LLVM stdenv
-Date: Mon, 28 Jul 2025 07:00:45 +0000
-Message-ID: <429009.patch.9093a19b61f3@nixpkgs.nixlore.dev>
-In-Reply-To: <429009@nixpkgs.nixlore.dev>
-References: <429009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
+Date: Mon, 28 Jul 2025 07:04:11 +0000
+Message-ID: <428972.rc2234978614@nixpkgs.nixlore.dev>
+In-Reply-To: <428972.rc2234487505@nixpkgs.nixlore.dev>
+References: <428972@nixpkgs.nixlore.dev> <428972.rc2234487505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429009/commits/9093a19b61f317e812a124fa651cb58fc499245a
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972#discussion_r2234978614
+X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Essentially reverts ebbcb003f9082e54f68d02c5da596811e56a142d since
-6814b2f572ca851a9142b2f2f34db0a14838ee49 fixes it.
----
- pkgs/development/compilers/rust/rustc.nix | 5 -----
- 1 file changed, 5 deletions(-)
+> diff --git a/nixos/modules/services/display-managers/default.nix b/nixos/modules/services/display-managers/default.nix
+> @@ -267,12 +267,22 @@ in
+>        in
+>        lib.mkIf noDmUsed (lib.mkDefault false);
+>  
+> +    # We can't just rely on 'Conflicts=autovt@tty1.service' because
+> +    # 'switch-to-configuration switch' will start 'autovt@tty1.service'
+> +    # and kill us.
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 9b09dddad71b..5b6db40575c3 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -461,10 +461,5 @@ stdenv.mkDerivation (finalAttrs: {
-     # If rustc can't target a platform, we also can't build rustc for
-     # that platform.
-     badPlatforms = rustc.badTargetPlatforms;
--    # Builds, but can't actually compile anything
--    # https://github.com/NixOS/nixpkgs/issues/311930
--    # https://github.com/rust-lang/rust/issues/55120
--    # https://github.com/rust-lang/rust/issues/82521
--    broken = stdenv.hostPlatform.useLLVM;
-   };
- })
+Should [display-managers/greetd.nix:L75](https://github.com/NixOS/nixpkgs/pull/428972/files#diff-d9f4fd39f5b38a75adbedf0b3f6aac8e2e4e6dbdbd55ad59f49581f821ddb007L75) be replaced?
