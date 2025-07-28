@@ -1,28 +1,27 @@
-From: "Dominic" <email@dwrege.de>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] documentation: how to update librewolf-unwrapped
-Date: Mon, 28 Jul 2025 18:10:21 +0000
-Message-ID: <429151.patch.99a3bc9ce833@nixpkgs.nixlore.dev>
-In-Reply-To: <429151@nixpkgs.nixlore.dev>
-References: <429151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anarch-re: init at z2
+Date: Mon, 28 Jul 2025 18:10:23 +0000
+Message-ID: <429114.rc2237488414@nixpkgs.nixlore.dev>
+In-Reply-To: <429114.rc2237457742@nixpkgs.nixlore.dev>
+References: <429114@nixpkgs.nixlore.dev> <429114.rc2237457742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429151/commits/99a3bc9ce8334f69514b576bbb520d22a81fab3b
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429114#discussion_r2237488414
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/librewolf/update.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/an/anarch-re/package.nix b/pkgs/by-name/an/anarch-re/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +      name = finalAttrs.pname;
+> +      exec = finalAttrs.pname;
+> +      icon = finalAttrs.pname;
+> +      desktopName = finalAttrs.pname;
+> +      genericName = finalAttrs.meta.description;
+> +      categories = [ "Game" ];
+> +    })
+> +  ];
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/update.nix b/pkgs/applications/networking/browsers/librewolf/update.nix
-index 88c5a7e49fc7..8833c2bcf1db 100644
---- a/pkgs/applications/networking/browsers/librewolf/update.nix
-+++ b/pkgs/applications/networking/browsers/librewolf/update.nix
-@@ -1,3 +1,5 @@
-+# how to use
-+# nix-update -u librewolf-unwrapped
- {
-   writeScript,
-   lib,
+Oh, I didn't notice that
