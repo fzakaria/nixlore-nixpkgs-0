@@ -1,53 +1,49 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] floorp: 11.28.0 -> 11.29.0
-Date: Mon, 28 Jul 2025 16:02:22 +0000
-Message-ID: <429123.patch.43e3a3e85f81@nixpkgs.nixlore.dev>
-In-Reply-To: <429123@nixpkgs.nixlore.dev>
-References: <429123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nest-cli: 11.0.7 -> 11.0.8
+Date: Mon, 28 Jul 2025 16:06:04 +0000
+Message-ID: <429092.c3127944990@nixpkgs.nixlore.dev>
+In-Reply-To: <429092@nixpkgs.nixlore.dev>
+References: <429092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429123/commits/43e3a3e85f81f9374195512955bdc499d3dae805
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429092#issuecomment-3127944990
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git changelog: https://github.com/Floorp-Projects/Floorp/compare/v11.28.0...v11.29.0
-Release notes: https://blog.floorp.app/en/release/11.29.0.html
+## `nixpkgs-review` result
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
-(cherry picked from commit aa408b15e26b14086453d52a97d0e69b97e98646)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 429092`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/16573974500
+
 ---
- pkgs/applications/networking/browsers/floorp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index a27fde9b1d01..c4392c792b82 100644
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -9,7 +9,7 @@
- (
-   (buildMozillaMach rec {
-     pname = "floorp";
--    packageVersion = "11.28.0";
-+    packageVersion = "11.29.0";
-     applicationName = "Floorp";
-     binaryName = "floorp";
-     branding = "browser/branding/official";
-@@ -17,14 +17,14 @@
-     allowAddonSideload = true;
- 
-     # Must match the contents of `browser/config/version.txt` in the source tree
--    version = "128.12.0";
-+    version = "128.13.0";
- 
-     src = fetchFromGitHub {
-       owner = "Floorp-Projects";
-       repo = "Floorp";
-       fetchSubmodules = true;
-       rev = "v${packageVersion}";
--      hash = "sha256-2BSl7RHhqFAYSpshBYxuVWwLlVXdOT3xgH4tva5ShY4=";
-+      hash = "sha256-uTTI9n99P4hHDf849lR7oiNGLbCa03ivjE1xF0gyT4Y=";
-     };
- 
-     extraConfigureFlags = [
+  :white_check_mark: 1 package built:
+
+- nest-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nest-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nest-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nest-cli
