@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-gemini: 0.23 -> 0.24
-Date: Mon, 28 Jul 2025 20:12:40 +0000
-Message-ID: <428976.merged.1753733560@nixpkgs.nixlore.dev>
-In-Reply-To: <428976@nixpkgs.nixlore.dev>
-References: <428976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findomain: 9.0.4 -> 10.0.1
+Date: Mon, 28 Jul 2025 20:14:24 +0000
+Message-ID: <428964.r3064503778@nixpkgs.nixlore.dev>
+In-Reply-To: <428964@nixpkgs.nixlore.dev>
+References: <428964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428964#pullrequestreview-3064503778
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 794afd21d9f203c5c32dc011cbb8be43f6cdc9f5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
