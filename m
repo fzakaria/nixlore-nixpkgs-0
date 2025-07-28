@@ -1,28 +1,17 @@
 From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bruno: 2.8.0 -> 2.8.1
-Date: Mon, 28 Jul 2025 01:11:35 +0000
-Message-ID: <428806.c3124889555@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 01:11:42 +0000
+Message-ID: <428806.r3059802675@nixpkgs.nixlore.dev>
 In-Reply-To: <428806@nixpkgs.nixlore.dev>
 References: <428806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428806#issuecomment-3124889555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428806#pullrequestreview-3059802675
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428806`
-Commit: `b8be189950104629b19ead24b9a58ec38e896793`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- bruno
-- bruno-cli
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
