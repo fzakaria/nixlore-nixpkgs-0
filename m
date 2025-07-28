@@ -1,12 +1,12 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] journald-notify-nu: init at 0.1.0
-Date: Mon, 28 Jul 2025 14:22:50 +0000
-Message-ID: <429102.rc2236705232@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 14:23:37 +0000
+Message-ID: <429102.rc2236708100@nixpkgs.nixlore.dev>
 In-Reply-To: <429102.patch.6b3c1c3f5abb@nixpkgs.nixlore.dev>
 References: <429102@nixpkgs.nixlore.dev> <429102.patch.6b3c1c3f5abb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429102#discussion_r2236705232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429102#discussion_r2236708100
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/jo/journald-notify-nu/package.nix b/pkgs/by-name/jo/journald-notify-nu/package.nix
 > @@ -0,0 +1,81 @@
 > [...]
-> +    EOF
-> +        chmod +x $out/bin/journald-notify-test
+> +  fetchFromGitHub,
+> +  nushell,
+> +  makeWrapper,
+> +  libnotify,
+> +  systemd,
+> +}:
 > +
-> +        runHook postInstall
-> +  '';
-> +
-> +  passthru = {
-> +    nixosModules.journald-notify-nu = import "${placeholder "out"}/share/nixos/modules/journald-notify-nu.nix";
+> +stdenv.mkDerivation rec {
 
-No, NixOS modules belong in `nixos/modules`
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+This allows better recursion in some places
