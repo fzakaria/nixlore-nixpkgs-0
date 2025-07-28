@@ -1,47 +1,57 @@
-From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sauerbraten: fix build
-Date: Mon, 28 Jul 2025 13:04:20 +0000
-Message-ID: <429083.patch.1f8c34b250fa@nixpkgs.nixlore.dev>
-In-Reply-To: <429083@nixpkgs.nixlore.dev>
-References: <429083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixVersions.latest: nix_2_29 -> nix_2_30
+Date: Mon, 28 Jul 2025 13:10:18 +0000
+Message-ID: <429084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429083/commits/1f8c34b250fadc1c2b45ce38cac367a759f6b9d6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429084
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8b1388d74fa5feb210dbf4999930c2388f4dbc1e)
----
- pkgs/by-name/sa/sauerbraten/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+TODO
+- [ ] nixpkgs-review
+- [ ] nix-build nixVersions.nix_$version.tests
 
-diff --git a/pkgs/by-name/sa/sauerbraten/package.nix b/pkgs/by-name/sa/sauerbraten/package.nix
-index 49925da52112..93e8af7faf7a 100644
---- a/pkgs/by-name/sa/sauerbraten/package.nix
-+++ b/pkgs/by-name/sa/sauerbraten/package.nix
-@@ -8,9 +8,11 @@
-   copyDesktopItems,
- 
-   # buildInputs
-+  libGL,
-   SDL2,
-   SDL2_image,
-   SDL2_mixer,
-+  xorg,
-   zlib,
- 
-   makeDesktopItem,
-@@ -33,9 +35,11 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    libGL
-     SDL2
-     SDL2_image
-     SDL2_mixer
-+    xorg.libX11
-     zlib
-   ];
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429084
+base-commit: 52c24f184dc4f2980f29e7821063998505d48d56
