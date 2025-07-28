@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] changie: 1.22.0 -> 1.22.1
-Date: Mon, 28 Jul 2025 06:17:54 +0000
-Message-ID: <428925.c3125696658@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 06:17:58 +0000
+Message-ID: <428925.c3125696786@nixpkgs.nixlore.dev>
 In-Reply-To: <428925@nixpkgs.nixlore.dev>
 References: <428925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428925#issuecomment-3125696658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428925#issuecomment-3125696786
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
