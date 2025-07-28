@@ -1,31 +1,43 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "wvhulle" <wvhulle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.latest: nix_2_29 -> nix_2_30
-Date: Mon, 28 Jul 2025 13:10:19 +0000
-Message-ID: <429084.patch.884794e7769c@nixpkgs.nixlore.dev>
-In-Reply-To: <429084@nixpkgs.nixlore.dev>
-References: <429084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] probe-rs-udev-rules: init at 1.0.0
+Date: Mon, 28 Jul 2025 13:14:07 +0000
+Message-ID: <429085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429084/commits/884794e7769cbcc56531c7abbccc3b15a7aad9d3
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429085
+X-GitHub-Login: wvhulle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 66cb191ed063..19e86764f900 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -231,7 +231,7 @@ lib.makeExtensible (
- 
-       git = addTests "git" self.nixComponents_git.nix-everything;
- 
--      latest = self.nix_2_29;
-+      latest = self.nix_2_30;
- 
-       # The minimum Nix version supported by Nixpkgs
-       # Note that some functionality *might* have been backported into this Nix version,
+Adds udev rules for debugging probes used with probe-rs, including ST-LINK, SEGGER J-Link, FTDI-based devices, Espressif USB JTAG, CMSIS-DAP compatible adapters, and WCH Link adapters.
+
+## Things done
+
+- [x] Built on platform(s)
+  - [x] x86_64-linux
+- [x] For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - N/A (Linux-only package)
+- [x] Tested, as applicable:
+  - [x] Built and tested with `nix-build -A probe-rs-udev-rules`
+  - [x] udev rules validation passes with `udevCheckHook`
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
+  - N/A (new package, no dependents)
+- [x] Tested basic functionality of the resulting program
+- [x] Added myself as package maintainer 
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md)
+
+## Technical details
+
+- Fetches official udev rules directly from upstream (https://probe.rs/files/69-probe-rs.rules)
+- Uses modern `TAG+="uaccess"` for systemd-logind based access control
+- Includes `udevCheckHook` for build-time rule validation
+- Properly licensed under GPL-2.0+ per upstream
+
+This eliminates the need for users to manually configure group membership, as `TAG+="uaccess"` automatically grants access to locally logged-in users via systemd-logind.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429085
+base-commit: 52c24f184dc4f2980f29e7821063998505d48d56
