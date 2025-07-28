@@ -1,58 +1,49 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "Cathal Mullan" <contact@cathal.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] infracost: 0.10.38 -> 0.10.42
-Date: Mon, 28 Jul 2025 18:28:09 +0000
-Message-ID: <429158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] infracost: 0.10.38 -> 0.10.42
+Date: Mon, 28 Jul 2025 18:28:10 +0000
+Message-ID: <429158.patch.e5840043dff9@nixpkgs.nixlore.dev>
+In-Reply-To: <429158@nixpkgs.nixlore.dev>
+References: <429158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429158/commits/e5840043dff949bb983cdf56e6811ba39a22fb60
 X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixpkgs bot was failing to update due to a newly added test:
-https://nixpkgs-update-logs.nix-community.org/infracost/2025-07-20.log
-
-The test tries to `git clone` a Terraform provider, so decided to skip it, like the other network dependent tests.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/in/infracost/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429158
-base-commit: 9eefda8fd322ca7faecfe7a0254d8f16db3f80c1
+diff --git a/pkgs/by-name/in/infracost/package.nix b/pkgs/by-name/in/infracost/package.nix
+index c318fbf8dae0..1ecac7d6c471 100644
+--- a/pkgs/by-name/in/infracost/package.nix
++++ b/pkgs/by-name/in/infracost/package.nix
+@@ -7,15 +7,15 @@
+ 
+ buildGoModule rec {
+   pname = "infracost";
+-  version = "0.10.38";
++  version = "0.10.42";
+ 
+   src = fetchFromGitHub {
+     owner = "infracost";
+     rev = "v${version}";
+     repo = "infracost";
+-    sha256 = "sha256-cnZ7ASYm1IhlqskWMEWzaAG6XKEex7P3akjmYUjHSzc=";
++    sha256 = "sha256-o6QVD6zZUs8eGTavxBhlcdiiBgG8w5fiYsb3ohHh+Vg=";
+   };
+-  vendorHash = "sha256-bLSj4/+7h0uHdR956VL4iLqRddKV5Ac+FIL1zJxPCW8=";
++  vendorHash = "sha256-So2D6FNX0SETgC1B0tKVDy0JlImHokJWB2roklonuMY=";
+ 
+   ldflags = [
+     "-s"
+@@ -36,6 +36,7 @@ buildGoModule rec {
+     # remove tests that require networking
+     rm cmd/infracost/{breakdown,comment,diff,hcl,run,upload}_test.go
+     rm cmd/infracost/comment_{azure_repos,bitbucket,github,gitlab}_test.go
++    rm internal/providers/terraform/hcl_provider_test.go
+   '';
+ 
+   checkFlags = [
