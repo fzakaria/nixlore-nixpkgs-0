@@ -1,17 +1,17 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passExtensions.pass-tail: init at 1.2.0
-Date: Mon, 28 Jul 2025 19:55:23 +0000
-Message-ID: <429152.r3064434090@nixpkgs.nixlore.dev>
-In-Reply-To: <429152@nixpkgs.nixlore.dev>
-References: <429152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exodus: 25.9.2 -> 25.28.4
+Date: Mon, 28 Jul 2025 19:57:09 +0000
+Message-ID: <429148.c3129210184@nixpkgs.nixlore.dev>
+In-Reply-To: <429148@nixpkgs.nixlore.dev>
+References: <429148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429152#pullrequestreview-3064434090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429148#issuecomment-3129210184
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Related issue: #400985
 
-Once again (i started from another PR of yours and hope that my order won't confuse you): separate the maintainer addition
+Instead, add `closes #400985` or `fixes #400985` to the PR description, so that the issue closes automatically when your PR is merged
