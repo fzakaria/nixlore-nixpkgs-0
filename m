@@ -1,20 +1,81 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nixos/tests/vaultwarden: fix
-Date: Mon, 28 Jul 2025 19:33:29 +0000
-Message-ID: <429175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/vaultwarden: fix
+Date: Mon, 28 Jul 2025 19:33:30 +0000
+Message-ID: <429175.patch.8de58e555ddd@nixpkgs.nixlore.dev>
+In-Reply-To: <429175@nixpkgs.nixlore.dev>
+References: <429175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429175/commits/8de58e555ddd3e6e8cc7f1000ba68c1a93ba8a69
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #413759.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d624852d0cd426d4bfe311390463ccc7250585a6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/429175
-base-commit: 4f6c9b790b5bf035aabab556b6be1042c9d426c2
+ nixos/tests/vaultwarden.nix | 31 ++++++++++++-------------------
+ 1 file changed, 12 insertions(+), 19 deletions(-)
+
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index b5e850ec4609..c4aa8ba1a323 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -53,45 +53,38 @@ let
+               driver = Firefox(options=options)
+ 
+               driver.implicitly_wait(20)
+-              driver.get('http://localhost:8080/#/register')
++              driver.get('http://localhost:8080/#/signup')
+ 
+               wait = WebDriverWait(driver, 10)
+ 
+               wait.until(EC.title_contains("Vaultwarden Web"))
+ 
+-              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_email').send_keys(
++              driver.find_element(By.CSS_SELECTOR, 'input#register-start_form_input_email').send_keys(
+                   '${userEmail}'
+               )
+-              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_name').send_keys(
++              driver.find_element(By.CSS_SELECTOR, 'input#register-start_form_input_name').send_keys(
+                   'A Cat'
+               )
+-              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_master-password').send_keys(
++              driver.find_element(By.XPATH, "//button[contains(., 'Continue')]").click()
++              driver.find_element(By.CSS_SELECTOR, 'input#input-password-form_new-password').send_keys(
+                   '${userPassword}'
+               )
+-              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_confirm-master-password').send_keys(
++              driver.find_element(By.CSS_SELECTOR, 'input#input-password-form_confirm-new-password').send_keys(
+                   '${userPassword}'
+               )
+-              if driver.find_element(By.CSS_SELECTOR, 'input#checkForBreaches').is_selected():
+-                  driver.find_element(By.CSS_SELECTOR, 'input#checkForBreaches').click()
++              if driver.find_element(By.XPATH, '//input[@formcontrolname="checkForBreaches"]').is_selected():
++                  driver.find_element(By.XPATH, '//input[@formcontrolname="checkForBreaches"]').click()
+ 
+               driver.find_element(By.XPATH, "//button[contains(., 'Create account')]").click()
+ 
+-              wait.until_not(EC.title_contains("Create account"))
+-
+-              driver.find_element(By.XPATH, "//button[contains(., 'Continue')]").click()
+-
+-              driver.find_element(By.XPATH, '//input[@type="password"]').send_keys(
+-                  '${userPassword}'
+-              )
+-              driver.find_element(By.XPATH, "//button[contains(., 'Log in with master password')]").click()
++              wait.until_not(EC.title_contains("Set a strong password"))
+ 
+-              click_when_unobstructed((By.CSS_SELECTOR, 'button#newItemDropdown'))
+-              driver.find_element(By.XPATH, "//button[contains(., 'Item')]").click()
++              click_when_unobstructed((By.XPATH, "//button[contains(., 'New item')]"))
+ 
+-              driver.find_element(By.CSS_SELECTOR, 'input#name').send_keys(
++              driver.find_element(By.XPATH, '//input[@formcontrolname="name"]').send_keys(
+                   'secrets'
+               )
+-              driver.find_element(By.CSS_SELECTOR, 'input#loginPassword').send_keys(
++              driver.find_element(By.XPATH, '//input[@formcontrolname="password"]').send_keys(
+                   '${storedPassword}'
+               )
+ 
