@@ -1,108 +1,74 @@
 From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] dftd4: add option to build with cmake in addition to meson
-Date: Mon, 28 Jul 2025 14:35:12 +0000
-Message-ID: <429106.patch.8baef2b0a492@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] sirius: 7.6.2 -> unstable-2025-07-23
+Date: Mon, 28 Jul 2025 14:35:13 +0000
+Message-ID: <429106.patch.a997ac0dc22d@nixpkgs.nixlore.dev>
 In-Reply-To: <429106@nixpkgs.nixlore.dev>
 References: <429106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429106/commits/8baef2b0a492a23f47bd6f2dacec0109ea04395c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429106/commits/a997ac0dc22d4b06565f5cba8bc2fa488cac7375
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/df/dftd4/cmake.patch | 13 +++++++++++++
- pkgs/by-name/df/dftd4/package.nix | 28 +++++++++++++++++++++++++---
- 2 files changed, 38 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/df/dftd4/cmake.patch
+ pkgs/by-name/si/sirius/package.nix | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/df/dftd4/cmake.patch b/pkgs/by-name/df/dftd4/cmake.patch
-new file mode 100644
-index 000000000000..00c7e907733b
---- /dev/null
-+++ b/pkgs/by-name/df/dftd4/cmake.patch
-@@ -0,0 +1,13 @@
-+diff --git a/config/template.pc b/config/template.pc
-+index 3d6efbb..e338a42 100644
-+--- a/config/template.pc
-++++ b/config/template.pc
-+@@ -1,6 +1,6 @@
-+ prefix=@CMAKE_INSTALL_PREFIX@
-+-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
-+-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
-++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
-++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
-+ 
-+ Name: @PROJECT_NAME@
-+ Description: @PROJECT_DESCRIPTION@
-diff --git a/pkgs/by-name/df/dftd4/package.nix b/pkgs/by-name/df/dftd4/package.nix
-index e3e54eba9c6b..e77583857422 100644
---- a/pkgs/by-name/df/dftd4/package.nix
-+++ b/pkgs/by-name/df/dftd4/package.nix
-@@ -2,7 +2,10 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-   gfortran,
-+  buildType ? "meson",
-+  cmake,
-   meson,
-   ninja,
-   pkg-config,
-@@ -15,6 +18,12 @@
- }:
- 
- assert !blas.isILP64 && !lapack.isILP64;
-+assert (
-+  builtins.elem buildType [
-+    "meson"
-+    "cmake"
-+  ]
-+);
+diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
+index 826e1638dfaa..a7636abc3483 100644
+--- a/pkgs/by-name/si/sirius/package.nix
++++ b/pkgs/by-name/si/sirius/package.nix
+@@ -22,6 +22,12 @@
+   boost,
+   eigen,
+   libvdwxc,
++  dftd4,
++  simple-dftd3,
++  mctc-lib,
++  jonquil,
++  toml-f,
++  multicharge,
+   enablePython ? false,
+   pythonPackages ? null,
+   llvmPackages,
+@@ -47,13 +53,13 @@ assert enablePython -> pythonPackages != null;
  
  stdenv.mkDerivation rec {
-   pname = "dftd4";
-@@ -30,24 +39,37 @@ stdenv.mkDerivation rec {
-   patches = [
-     # Make sure fortran headers are installed directly in /include
-     ./fortran-module-dir.patch
-+
-+    # Fix wrong generation of package config include paths
-+    ./cmake.patch
-   ];
+   pname = "SIRIUS";
+-  version = "7.6.2";
++  version = "7.8.0-unstable-2025-07-23";
  
-   nativeBuildInputs = [
-     gfortran
--    meson
--    ninja
-     pkg-config
-     python3
--  ];
-+  ]
-+  ++ lib.optionals (buildType == "meson") [
-+    meson
-+    ninja
-+  ]
-+  ++ lib.optional (buildType == "cmake") cmake;
+   src = fetchFromGitHub {
+     owner = "electronic-structure";
+     repo = "SIRIUS";
+-    rev = "v${version}";
+-    hash = "sha256-A3WiEzo2ianxdF9HMZN9cT0lFosToGEHh0o6uBSAYqU=";
++    rev = "258c8c6543af0350ac002a52fbe18221ea275590";
++    hash = "sha256-HHt3iw3muIGz86NmI9p6yuv7jrXoiz/83qTTueU7Lpk=";
+   };
  
-   buildInputs = [
-     blas
-     lapack
-+  ];
-+
-+  propagatedBuildInputs = [
-     mctc-lib
-     mstore
-     multicharge
-   ];
- 
-+  cmakeFlags = [
-+    (lib.strings.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+  ];
-+
    outputs = [
-     "out"
-     "dev"
+@@ -84,6 +90,12 @@ stdenv.mkDerivation rec {
+     boost
+     eigen
+     libvdwxc
++    jonquil
++    simple-dftd3
++    dftd4
++    mctc-lib
++    toml-f
++    multicharge
+   ]
+   ++ lib.optionals (gpuBackend == "cuda") [
+     cudaPackages.cuda_cudart
+@@ -131,6 +143,8 @@ stdenv.mkDerivation rec {
+     "-DSIRIUS_USE_VDWXC=ON"
+     "-DSIRIUS_CREATE_FORTRAN_BINDINGS=ON"
+     "-DSIRIUS_USE_OPENMP=ON"
++    "-DSIRIUS_USE_DFTD3=ON"
++    "-DSIRIUS_USE_DFTD4=ON"
+     "-DBUILD_TESTING=ON"
+   ]
+   ++ lib.optionals (gpuBackend == "cuda") [
