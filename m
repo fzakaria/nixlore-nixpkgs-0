@@ -1,30 +1,26 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams/systemd: add grimmauld
-Date: Mon, 28 Jul 2025 19:34:21 +0000
-Message-ID: <429176.patch.92bb5cb2261c@nixpkgs.nixlore.dev>
-In-Reply-To: <429176@nixpkgs.nixlore.dev>
-References: <429176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: refactor package definitions in by-name/ws folder.
+Date: Mon, 28 Jul 2025 19:45:04 +0000
+Message-ID: <429166.rc2237707311@nixpkgs.nixlore.dev>
+In-Reply-To: <429166.patch.8e8f937c7620@nixpkgs.nixlore.dev>
+References: <429166@nixpkgs.nixlore.dev> <429166.patch.8e8f937c7620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429176/commits/92bb5cb2261cfba09c977078e2ede7ddbf70487b
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429166#discussion_r2237707311
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ws/wsjtz/package.nix b/pkgs/by-name/ws/wsjtz/package.nix
+> @@ -4,28 +4,30 @@
+>    wsjtx,
+>  }:
+>  
+> -wsjtx.overrideAttrs (old: rec {
+> -  pname = "wsjtz";
+> -  version = "2.7.0-rc7-1.48";
+> +wsjtx.overrideAttrs (
+> +  old: finalAttrs: {
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 8e1dac52dfd2..fd3302b291d1 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -1230,6 +1230,7 @@ with lib.maintainers;
-       arianvp
-       elvishjerricco
-       aanderse
-+      grimmauld
-     ];
-     githubTeams = [ "systemd" ];
-     scope = "Maintain systemd for NixOS.";
+Actually the order is opposite: final, then prev
