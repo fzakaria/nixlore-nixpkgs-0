@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wvhulle" <wvhulle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdfried: 0.12.2 -> 0.12.4
-Date: Mon, 28 Jul 2025 13:45:30 +0000
-Message-ID: <429094.patch.3158037749dc@nixpkgs.nixlore.dev>
-In-Reply-To: <429094@nixpkgs.nixlore.dev>
-References: <429094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] konsole-theme-nu, journald-notify-nu: init at 0.1.0
+Date: Mon, 28 Jul 2025 13:46:29 +0000
+Message-ID: <429095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429094/commits/3158037749dc4119365886fa2a43b7494e797b08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429095
+X-GitHub-Login: wvhulle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdfried/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Summary
+- Add `konsole-theme-nu`: A nushell package for switching Konsole color profiles
+- Add `journald-notify-nu`: A nushell package for converting systemd journal entries to desktop notifications
 
-diff --git a/pkgs/by-name/md/mdfried/package.nix b/pkgs/by-name/md/mdfried/package.nix
-index 3e11f614926c..d248affdcfb3 100644
---- a/pkgs/by-name/md/mdfried/package.nix
-+++ b/pkgs/by-name/md/mdfried/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdfried";
--  version = "0.12.2";
-+  version = "0.12.4";
- 
-   src = fetchFromGitHub {
-     owner = "benjajaja";
-     repo = "mdfried";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-k40Ir/GQeJ08h11b8u/VEx89lPFQ0sLNGG1Bmx+tKPI=";
-+    hash = "sha256-V4mSMBvezkIp7+95W3DiGYIFiNPC3g535j3gnske3eU=";
-   };
- 
--  cargoHash = "sha256-IUmPQozLjaaFlcmEjZQ9IyvSRUlIZUxQDPWrpvaDArk=";
-+  cargoHash = "sha256-xAoe6IeI9VBnofC/yuOAbKjsWyHV5AG4KwmyptQzRsQ=";
- 
-   doCheck = true;
- 
+Both packages follow nixpkgs by-name structure and include proper metadata with maintainer information.
+
+## Test plan
+- [x] Built packages successfully with `nix-build -A konsole-theme-nu`
+- [x] Packages follow nixpkgs naming conventions
+- [x] Code formatted with `nix fmt`
+- [x] Proper license and maintainer metadata included
+- [x] Linux platforms specified appropriately
+
+🤖 Generated with [Claude Code](https://claude.ai/code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429095
+base-commit: 8f2561f533db835ac6ae97830b959b6deb5fe048
