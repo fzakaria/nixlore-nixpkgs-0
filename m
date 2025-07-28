@@ -1,34 +1,55 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zsnes: switch to modern platforms list
-Date: Mon, 28 Jul 2025 13:21:12 +0000
-Message-ID: <429088.patch.c7a02b75f8b7@nixpkgs.nixlore.dev>
-In-Reply-To: <429088@nixpkgs.nixlore.dev>
-References: <429088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mfcl2740dwlpr: refactor package definitions
+Date: Mon, 28 Jul 2025 13:25:12 +0000
+Message-ID: <429089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429088/commits/c7a02b75f8b766a874d5bfaecd2007da2c3af6bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429089
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsnes/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Refactor meta, hash, and switch to finalAttrs.
 
-diff --git a/pkgs/by-name/zs/zsnes/package.nix b/pkgs/by-name/zs/zsnes/package.nix
-index 837a275421c4..6e227599cc70 100644
---- a/pkgs/by-name/zs/zsnes/package.nix
-+++ b/pkgs/by-name/zs/zsnes/package.nix
-@@ -83,10 +83,7 @@ pkgsi686Linux.stdenv.mkDerivation {
-     description = "Super Nintendo Entertainment System Emulator";
-     license = lib.licenses.gpl2Plus;
-     homepage = "https://www.zsnes.com";
--    platforms = [
--      "i686-linux"
--      "x86_64-linux"
--    ];
-+    platforms = lib.intersectLists lib.platforms.linux lib.platforms.x86;
-     mainProgram = "zsnes";
-   };
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429089
+base-commit: 52c24f184dc4f2980f29e7821063998505d48d56
