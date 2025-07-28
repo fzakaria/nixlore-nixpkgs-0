@@ -1,27 +1,27 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "he-la" <he-la@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
-Date: Mon, 28 Jul 2025 22:10:25 +0000
-Message-ID: <428733.rc2237949282@nixpkgs.nixlore.dev>
-In-Reply-To: <428733.rc2237126687@nixpkgs.nixlore.dev>
-References: <428733@nixpkgs.nixlore.dev> <428733.rc2237126687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codex: 0.4.0 -> 0.10.0
+Date: Mon, 28 Jul 2025 22:16:51 +0000
+Message-ID: <428916.rc2237956196@nixpkgs.nixlore.dev>
+In-Reply-To: <428916.rc2234147918@nixpkgs.nixlore.dev>
+References: <428916@nixpkgs.nixlore.dev> <428916.rc2234147918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#discussion_r2237949282
-X-GitHub-Login: bryanhonof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428916#discussion_r2237956196
+X-GitHub-Login: he-la
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
-> @@ -64,16 +70,22 @@ buildPythonPackage rec {
+> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+> @@ -6,37 +6,73 @@
 > [...]
->      # AssertionError: assert 'INFO' == 'DEBUG'
->      "test_temporary_settings"
->    ];
->  
-> -  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-> +  disabledTestPaths = [
-> +    "tests/client/test_stdio.py"
-> +    "tests/utilities/test_mcp_config.py"
+>    openssl,
+>    versionCheckHook,
+> +  stdenv,
+> +  installShellFiles,
+> +  installShellCompletions ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+> +  git,
+> +  makeWrapper,
+> +  python3,
 
-I'm also not sure if this is a Darwin-only problem. I don't have access to a Linux box currently to test on, sorry.
+`codex` tries to call into python3 when you run `codex login`, and fails with `os error 2` if python is not on the path. I confirmed this by running `strace -f` and added python accordingly.
