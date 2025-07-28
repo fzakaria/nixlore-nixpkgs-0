@@ -1,74 +1,110 @@
 From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] sirius: 7.6.2 -> unstable-2025-07-23
-Date: Mon, 28 Jul 2025 14:35:13 +0000
-Message-ID: <429106.patch.a997ac0dc22d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] tblite: add option to build with cmake in addition to meson
+Date: Mon, 28 Jul 2025 14:35:14 +0000
+Message-ID: <429106.patch.a125985c79e7@nixpkgs.nixlore.dev>
 In-Reply-To: <429106@nixpkgs.nixlore.dev>
 References: <429106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429106/commits/a997ac0dc22d4b06565f5cba8bc2fa488cac7375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429106/commits/a125985c79e7af80f6af755ea7d565930892f99d
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/sirius/package.nix | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ .../science/chemistry/tblite/default.nix      | 33 +++++++++++++++++--
+ .../science/chemistry/tblite/pkgconfig.patch  | 13 ++++++++
+ 2 files changed, 44 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/science/chemistry/tblite/pkgconfig.patch
 
-diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
-index 826e1638dfaa..a7636abc3483 100644
---- a/pkgs/by-name/si/sirius/package.nix
-+++ b/pkgs/by-name/si/sirius/package.nix
-@@ -22,6 +22,12 @@
-   boost,
-   eigen,
-   libvdwxc,
-+  dftd4,
-+  simple-dftd3,
-+  mctc-lib,
-+  jonquil,
-+  toml-f,
-+  multicharge,
-   enablePython ? false,
-   pythonPackages ? null,
-   llvmPackages,
-@@ -47,13 +53,13 @@ assert enablePython -> pythonPackages != null;
+diff --git a/pkgs/development/libraries/science/chemistry/tblite/default.nix b/pkgs/development/libraries/science/chemistry/tblite/default.nix
+index 860a9f55d42f..9058a36df8a8 100644
+--- a/pkgs/development/libraries/science/chemistry/tblite/default.nix
++++ b/pkgs/development/libraries/science/chemistry/tblite/default.nix
+@@ -3,8 +3,10 @@
+   lib,
+   fetchFromGitHub,
+   gfortran,
++  buildType ? "meson",
+   meson,
+   ninja,
++  cmake,
+   pkg-config,
+   blas,
+   lapack,
+@@ -17,6 +19,12 @@
+ }:
+ 
+ assert !blas.isILP64 && !lapack.isILP64;
++assert (
++  builtins.elem buildType [
++    "meson"
++    "cmake"
++  ]
++);
  
  stdenv.mkDerivation rec {
-   pname = "SIRIUS";
--  version = "7.6.2";
-+  version = "7.8.0-unstable-2025-07-23";
- 
-   src = fetchFromGitHub {
-     owner = "electronic-structure";
-     repo = "SIRIUS";
--    rev = "v${version}";
--    hash = "sha256-A3WiEzo2ianxdF9HMZN9cT0lFosToGEHh0o6uBSAYqU=";
-+    rev = "258c8c6543af0350ac002a52fbe18221ea275590";
-+    hash = "sha256-HHt3iw3muIGz86NmI9p6yuv7jrXoiz/83qTTueU7Lpk=";
+   pname = "tblite";
+@@ -29,11 +37,23 @@ stdenv.mkDerivation rec {
+     hash = "sha256-KV2fxB+SF4LilN/87YCvxUt4wsY4YyIV4tqnn+3/0oI=";
    };
  
-   outputs = [
-@@ -84,6 +90,12 @@ stdenv.mkDerivation rec {
-     boost
-     eigen
-     libvdwxc
-+    jonquil
-+    simple-dftd3
-+    dftd4
-+    mctc-lib
-+    toml-f
-+    multicharge
-   ]
-   ++ lib.optionals (gpuBackend == "cuda") [
-     cudaPackages.cuda_cudart
-@@ -131,6 +143,8 @@ stdenv.mkDerivation rec {
-     "-DSIRIUS_USE_VDWXC=ON"
-     "-DSIRIUS_CREATE_FORTRAN_BINDINGS=ON"
-     "-DSIRIUS_USE_OPENMP=ON"
-+    "-DSIRIUS_USE_DFTD3=ON"
-+    "-DSIRIUS_USE_DFTD4=ON"
-     "-DBUILD_TESTING=ON"
-   ]
-   ++ lib.optionals (gpuBackend == "cuda") [
++  patches = [
++    ./0001-fix-multicharge-dep-needed-for-static-compilation.patch
++
++    # Fix wrong paths in pkg-config file
++    ./pkgconfig.patch
++  ];
++
+   nativeBuildInputs = [
+     gfortran
++    pkg-config
++  ]
++  ++ lib.optionals (buildType == "meson") [
+     meson
+     ninja
+-    pkg-config
++  ]
++  ++ lib.optionals (buildType == "cmake") [
++    cmake
+   ];
+ 
+   buildInputs = [
+@@ -52,7 +72,16 @@ stdenv.mkDerivation rec {
+     "dev"
+   ];
+ 
+-  doCheck = true;
++  checkInputs = [
++    python3
++  ];
++
++  checkFlags = [
++    "-j1" # Tests hang when multiple are run in parallel
++  ];
++
++  doCheck = buildType == "meson";
++
+   preCheck = ''
+     export OMP_NUM_THREADS=2
+   '';
+diff --git a/pkgs/development/libraries/science/chemistry/tblite/pkgconfig.patch b/pkgs/development/libraries/science/chemistry/tblite/pkgconfig.patch
+new file mode 100644
+index 000000000000..00c7e907733b
+--- /dev/null
++++ b/pkgs/development/libraries/science/chemistry/tblite/pkgconfig.patch
+@@ -0,0 +1,13 @@
++diff --git a/config/template.pc b/config/template.pc
++index 3d6efbb..e338a42 100644
++--- a/config/template.pc
+++++ b/config/template.pc
++@@ -1,6 +1,6 @@
++ prefix=@CMAKE_INSTALL_PREFIX@
++-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
++-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
++ 
++ Name: @PROJECT_NAME@
++ Description: @PROJECT_DESCRIPTION@
