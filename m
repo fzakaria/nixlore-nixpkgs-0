@@ -1,57 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.jsonargparse: 4.40.0 -> 4.40.1
-Date: Mon, 28 Jul 2025 07:50:21 +0000
-Message-ID: <429025@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] juju: 3.6.6 -> 3.6.7
+Date: Mon, 28 Jul 2025 07:50:22 +0000
+Message-ID: <429024.patch.fd93dc16abd6@nixpkgs.nixlore.dev>
+In-Reply-To: <429024@nixpkgs.nixlore.dev>
+References: <429024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429025
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429024/commits/fd93dc16abd63afaddc16f68303ef594e91ba93c
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/omni-us/jsonargparse/compare/refs/tags/v4.40.0...refs/tags/v4.40.1
-
-Changelog: https://github.com/omni-us/jsonargparse/blob/v4.40.1/CHANGELOG.rst
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 9ef039f3edda7dffc905539891329a78e3c8c870)
 ---
+ pkgs/by-name/ju/juju/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429025
-base-commit: 6525cb56d4b5a467f8ad7c55267072d72f26fc19
+diff --git a/pkgs/by-name/ju/juju/package.nix b/pkgs/by-name/ju/juju/package.nix
+index 4ec26bd4d5fc..352c49a86c62 100644
+--- a/pkgs/by-name/ju/juju/package.nix
++++ b/pkgs/by-name/ju/juju/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule rec {
+   pname = "juju";
+-  version = "3.6.6";
++  version = "3.6.7";
+ 
+   src = fetchFromGitHub {
+     owner = "juju";
+     repo = "juju";
+     rev = "v${version}";
+-    hash = "sha256-6LMeeWusowwN1Afma+oRrWIYi7BeEH8NRquE8GAx+iQ=";
++    hash = "sha256-FJ6LZcsokno+VTj+mXO0YD8Q9qC5qG3CgXqnrPNokRY=";
+   };
+ 
+-  vendorHash = "sha256-/BejA4Wn+SbKQHDqA7hanVaTKzaInLNOMSlesy714VI=";
++  vendorHash = "sha256-blzjN9UknamoffR5Kpd1HmGhB+bWb+zL0SnzelW40M0=";
+ 
+   subPackages = [
+     "cmd/juju"
