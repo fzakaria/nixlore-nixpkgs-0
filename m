@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuclei-templates: 10.2.5 -> 10.2.6
-Date: Tue, 29 Jul 2025 03:50:48 +0000
-Message-ID: <429253.patch.59314d382d19@nixpkgs.nixlore.dev>
-In-Reply-To: <429253@nixpkgs.nixlore.dev>
-References: <429253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kbuild-standalone: init at 6.9
+Date: Tue, 29 Jul 2025 03:50:59 +0000
+Message-ID: <429183.rc2238358773@nixpkgs.nixlore.dev>
+In-Reply-To: <429183.patch.3ee5d4c974aa@nixpkgs.nixlore.dev>
+References: <429183@nixpkgs.nixlore.dev> <429183.patch.3ee5d4c974aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429253/commits/59314d382d19788f20a510062795edb2add1c437
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429183#discussion_r2238358773
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nuclei-templates/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/kb/kbuild-standalone/package.nix b/pkgs/by-name/kb/kbuild-standalone/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    export PKG_CONFIG_PATH="$PKG_CONFIG_PATH:$out/lib/pkgconfig"
+> +
+> +    cp -r kbuild/ $out/share/kbuild-standalone/
+> +  '';
+> +
+> +  meta = {
+> +    description = "Standalone kconfig and kbuild";
+> +
 
-diff --git a/pkgs/by-name/nu/nuclei-templates/package.nix b/pkgs/by-name/nu/nuclei-templates/package.nix
-index 179385cb77fe..13c6cdd72f8f 100644
---- a/pkgs/by-name/nu/nuclei-templates/package.nix
-+++ b/pkgs/by-name/nu/nuclei-templates/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "nuclei-templates";
--  version = "10.2.5";
-+  version = "10.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "nuclei-templates";
-     tag = "v${version}";
--    hash = "sha256-fJykVJHfuSmnSuR/Sxup8pr+KKwqQoYqLeNLoXMau4E=";
-+    hash = "sha256-76PtEYXvZxKEBky0fqdWmjWxrKHfYLBWe+3nqqXUNOw=";
-   };
- 
-   installPhase = ''
+```suggestion
+```
