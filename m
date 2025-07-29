@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rabbitmq-server
-Date: Tue, 29 Jul 2025 16:12:47 +0000
-Message-ID: <427232.closed.1753805567@nixpkgs.nixlore.dev>
-In-Reply-To: <427232@nixpkgs.nixlore.dev>
-References: <427232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/lib/testing: add separate configuration option for composability
+Date: Tue, 29 Jul 2025 17:05:43 +0000
+Message-ID: <427207.c3133358694@nixpkgs.nixlore.dev>
+In-Reply-To: <427207@nixpkgs.nixlore.dev>
+References: <427207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427232
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427207#issuecomment-3133358694
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@JulienMalka  for reference, this is what we'll be pairing on during our meeting this Thursday.
