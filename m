@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jdk17: 17.0.15+6 -> 17.0.16+8
-Date: Tue, 29 Jul 2025 13:12:32 +0000
-Message-ID: <429349.patch.ee9f747726b3@nixpkgs.nixlore.dev>
-In-Reply-To: <429349@nixpkgs.nixlore.dev>
-References: <429349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anarch-re: init at z2
+Date: Tue, 29 Jul 2025 13:13:00 +0000
+Message-ID: <429114.rc2239796914@nixpkgs.nixlore.dev>
+In-Reply-To: <429114.rc2237858004@nixpkgs.nixlore.dev>
+References: <429114@nixpkgs.nixlore.dev> <429114.rc2237858004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429349/commits/ee9f747726b3ab760aaf8298471fd40e9278f701
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429114#discussion_r2239796914
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/17/source.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/an/anarch-re/package.nix b/pkgs/by-name/an/anarch-re/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "anarch-re";
+> +  version = "2";
+> +
+> +  src = fetchFromSourcehut {
+> +    owner = "~marcin-serwin";
+> +    repo = "anarch-re";
+> +    rev = "z${finalAttrs.version}";
 
-diff --git a/pkgs/development/compilers/openjdk/17/source.json b/pkgs/development/compilers/openjdk/17/source.json
-index 0b1c639927ac..5a27a56c4714 100644
---- a/pkgs/development/compilers/openjdk/17/source.json
-+++ b/pkgs/development/compilers/openjdk/17/source.json
-@@ -1,6 +1,6 @@
- {
--  "hash": "sha256-4fpph2tOLh3Ml8pm2a1ZqLS7R84hQnKCLM4tdg628SI=",
-+  "hash": "sha256-YN9mPfi3oMGjeRIren2cdWWySpYXsIcOnP29Zh3ym8c=",
-   "owner": "openjdk",
-   "repo": "jdk17u",
--  "rev": "refs/tags/jdk-17.0.15+6"
-+  "rev": "refs/tags/jdk-17.0.16+8"
- }
+Strange. TIL. Thanks.
