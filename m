@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] audit: 4.1.0 -> 4.1.1, enable uring support and bash completions
-Date: Tue, 29 Jul 2025 19:16:42 +0000
-Message-ID: <429438.closed.1753816602@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jul 2025 19:16:43 +0000
+Message-ID: <429438.reopened.1753816603@nixpkgs.nixlore.dev>
 In-Reply-To: <429438@nixpkgs.nixlore.dev>
 References: <429438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
