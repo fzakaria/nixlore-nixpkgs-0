@@ -1,15 +1,22 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "rstefanic" <rstefanic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] journald-notify-nu: init at 0.1.0
-Date: Tue, 29 Jul 2025 15:00:12 +0000
-Message-ID: <429102.r3067985423@nixpkgs.nixlore.dev>
-In-Reply-To: <429102@nixpkgs.nixlore.dev>
-References: <429102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: Fix arm64-apple-darwin builds
+Date: Tue, 29 Jul 2025 15:00:25 +0000
+Message-ID: <429353.rc2240148296@nixpkgs.nixlore.dev>
+In-Reply-To: <429353.rc2240108788@nixpkgs.nixlore.dev>
+References: <429353@nixpkgs.nixlore.dev> <429353.rc2240108788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429102#pullrequestreview-3067985423
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429353#discussion_r2240148296
+X-GitHub-Login: rstefanic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wvhulle Instead of using claude for a nix package, I recommend using [`nix-init`](https://github.com/nix-community/nix-init) to generate a package definition. It uses good practices and generally gets you very close if your project isn't very complicated. Since this is your first contribution, I'd also recommend that you limit scope to just the package at first, the NixOS module can come later.
+> diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
+> @@ -5,6 +5,7 @@
+>    makeBinaryWrapper,
+>    which,
+>    nix-update-script,
+> +  system ? builtins.currentSystem,
+
+I've removed it, but why would it break on flake evaluation?
