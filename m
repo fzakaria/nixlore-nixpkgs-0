@@ -1,29 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caesium-image-compressor: init at 2.8.5
-Date: Tue, 29 Jul 2025 15:56:12 +0000
-Message-ID: <429347.rc2240296719@nixpkgs.nixlore.dev>
-In-Reply-To: <429347.rc2239869483@nixpkgs.nixlore.dev>
-References: <429347@nixpkgs.nixlore.dev> <429347.rc2239869483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.27.50 -> 2.27.61
+Date: Tue, 29 Jul 2025 15:56:27 +0000
+Message-ID: <429384.r3068208199@nixpkgs.nixlore.dev>
+In-Reply-To: <429384@nixpkgs.nixlore.dev>
+References: <429384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429347#discussion_r2240296719
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429384#pullrequestreview-3068208199
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/caesium-image-compressor/package.nix b/pkgs/by-name/ca/caesium-image-compressor/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    libcaesium
-> +    qt6.qtbase
-> +    qt6.qtsvg
-> +    qt6.qttools
-> +  ];
-> +
+Approved.
 
-I may need to make a joint update script, because https://github.com/Lymphatus/caesium-image-compressor/blob/main/libcaesium.conf requires a specific version of libcaesium.
-
-Not sure how well it bodes with r-ryantm infra
+Reviewed-by: devusb <devusb@users.noreply.github.com>
