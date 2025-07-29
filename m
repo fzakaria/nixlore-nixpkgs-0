@@ -1,83 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openlist: 4.0.8 -> 4.0.9
-Date: Tue, 29 Jul 2025 15:20:59 +0000
-Message-ID: <429391.patch.94864a7d9801@nixpkgs.nixlore.dev>
-In-Reply-To: <429391@nixpkgs.nixlore.dev>
-References: <429391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchFromSourcehut: add tag as an alternative for rev
+Date: Tue, 29 Jul 2025 15:21:31 +0000
+Message-ID: <429392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429391/commits/94864a7d9801f7e0b887ab3d6435640e363da961
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429392
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openlist/frontend.nix | 8 ++++----
- pkgs/by-name/op/openlist/package.nix  | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+This is just for consistency with fetchFromGitHub and fetchFromGitLab since the URLs used are the same.
 
-diff --git a/pkgs/by-name/op/openlist/frontend.nix b/pkgs/by-name/op/openlist/frontend.nix
-index 6f0ac2f559c4..59afc5d372e3 100644
---- a/pkgs/by-name/op/openlist/frontend.nix
-+++ b/pkgs/by-name/op/openlist/frontend.nix
-@@ -10,18 +10,18 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "openlist-frontend";
--  version = "4.0.8";
-+  version = "4.0.9";
- 
-   src = fetchFromGitHub {
-     owner = "OpenListTeam";
-     repo = "OpenList-Frontend";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-q/FZ9SMdNDPHmZlNeh8GcyRE6iwvI7X+Ic8InerjOps=";
-+    hash = "sha256-QR5Rh09pO7j9ecmHTbm64Om/rhqX8XaczNqAHMO1XiU=";
-   };
- 
-   i18n = fetchzip {
-     url = "https://github.com/OpenListTeam/OpenList-Frontend/releases/download/v${finalAttrs.version}/i18n.tar.gz";
--    hash = "sha256-Doomu3ZkHuUI2V4rRKo8XiOgzS4c35ealOb3iMI/RMg=";
-+    hash = "sha256-hBo9fUctSuQG5dP2e3VCNOnT7Koxkdk0olSef0vjR6I=";
-     stripRoot = false;
-   };
- 
-@@ -33,7 +33,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-PTZ+Vhg3hNnORnulkzuVg6TF/jY0PvUWYja9z7S4GdM=";
-+    hash = "sha256-ty9mElTSiDbXHm9vgguzszY/F+YP8hPfbAlQnjdAaJE=";
-   };
- 
-   buildPhase = ''
-diff --git a/pkgs/by-name/op/openlist/package.nix b/pkgs/by-name/op/openlist/package.nix
-index 12d2ed62d956..706d65f3344c 100644
---- a/pkgs/by-name/op/openlist/package.nix
-+++ b/pkgs/by-name/op/openlist/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openlist";
--  version = "4.0.8";
-+  version = "4.0.9";
- 
-   src = fetchFromGitHub {
-     owner = "OpenListTeam";
-     repo = "OpenList";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pihGG9vm0wyny9DuN110Nb6cwxvG5oP2RqcoWSOWRes=";
-+    hash = "sha256-RsTcaq5w5EY+zddjTI5BJuDqmbFmZwxq4ng9NUXZvIk=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
-   frontend = callPackage ./frontend.nix { };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-WnA5iDXCdBlBhnCxvD0PQYfu3bePAv9tJ3WNUTFNURo=";
-+  vendorHash = "sha256-zDN2sw3oYVDTlP5qqe+RkcZ2Lup/vlB4jnluiA/wLLU=";
- 
-   buildInputs = [ fuse ];
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429392
+base-commit: f1ae8a06cc60c25cc66545a2cd63babc6a89f27c
