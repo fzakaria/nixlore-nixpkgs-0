@@ -1,12 +1,12 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacsPackages.eaf: init at 0-unstable-2025-07-26
-Date: Tue, 29 Jul 2025 06:15:07 +0000
-Message-ID: <426156.rc2238643138@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jul 2025 06:22:09 +0000
+Message-ID: <426156.rc2238655033@nixpkgs.nixlore.dev>
 In-Reply-To: <426156@nixpkgs.nixlore.dev>
 References: <426156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426156#discussion_r2238643138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426156#discussion_r2238655033
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,35 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf/default.nix
 > @@ -0,0 +1,124 @@
 > [...]
-> +    repo = "emacs-application-framework";
-> +    rev = "6ff4e0fd24dc014737bee502058860c56cc7d8b2";
-> +    hash = "sha256-Tc8VzTMy8Gn0aDkL8Ja0Xh3w7YGjsvJ6YikFCnTGUGw=";
-> +  };
+> +    for item in ${depsBin}/bin/*; do
+> +        ln -s $(readlink -mn $item) \
+> +              $out/bin/$(basename $item)
+> +    done
+> +  '';
 > +
-> +  postPatch = ''
-> +    substituteInPlace eaf.el \
-> +      --replace-fail "\"python3\"" \
+> +  # Workaround: some lisp files failed to compile
+> +  ignoreCompilationError = true;
 
-Please be more specific.  Currently, there are [two][2] matched `"python3"` but we only want to patch [one][1] of them.
+It would be good to remove this.
 
-[2]: https://github.com/emacs-eaf/emacs-application-framework/blob/b7d3f90eee680a414925dd5a25f5f97ce6cfe7ce/eaf.el#L1102
-[1]: https://github.com/emacs-eaf/emacs-application-framework/blob/b7d3f90eee680a414925dd5a25f5f97ce6cfe7ce/eaf.el#L362C1-L362C105
+There are two kinds of errors.
+
+```
+eaf.el:168:11: Error: Cannot open load file: No such file or directory, eaf-epc
+extension/eaf-all-the-icons.el:33:11: Error: Cannot open load file: No such file or directory, all-the-icons
+```
+
+For this kind of errors, we should fix them in Nixpkgs by adding needed files to `EMACSLOADPATH` before compilation.
+
+```
+eaf.el:660:11: Error: `add-to-list' can't use lexical var `environments'; use `push' or `cl-pushnew'
+Error: void-function ("/nix/store/g9rrwk69jzqqkn3nabawkw8aaqc5iy47-emacs-eaf-0-unstable-2025-06-28/share/emacs/site-lisp/elpa/eaf-20250628.0/eaf.el" eaf-emacs-not-use-reparent-technology)
+/nix/store/g9rrwk69jzqqkn3nabawkw8aaqc5iy47-emacs-eaf-0-unstable-2025-06-28/share/emacs/site-lisp/elpa/eaf-20250628.0/extension/eaf-mail.el:96:21: Warning: the function `mm-handle-type' is not known t>  signal(void-function ("/nix/store/g9rrwk69jzqqkn3nabawkw8aaqc5iy47-emacs-eaf-0-unstable-2025-06-28/share/emacs/site-lisp/elpa/eaf-20250628.0/eaf.el" eaf-emacs-not-use-reparent-technology))
+  comp--native-compile("/nix/store/g9rrwk69jzqqkn3nabawkw8aaqc5iy47-emacs-eaf-0-unstable-2025-06-28/share/emacs/site-lisp/elpa/eaf-20250628.0/eaf.el")
+  batch-native-compile()
+  command-line-1(("-f" "package-activate-all" "--eval" "(setq native-comp-eln-load-path (cdr native-comp-eln-load-path))" "--eval" "(let ((default-directory \"/nix/store/g9rrwk69jzqqkn3nabawkw8aaqc5iy>  command-line()
+  normal-top-level()
+Symbol's function definition is void: "/nix/store/g9rrwk69jzqqkn3nabawkw8aaqc5iy47-emacs-eaf-0-unstable-2025-06-28/share/emacs/site-lisp/elpa/eaf-20250628.0/eaf.el", eaf-emacs-not-use-reparent-technol>
+```
+
+For this kind of errors, we should report it to upstream or make PRs to upstream.  The fixes should be simple.
