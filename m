@@ -1,23 +1,21 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/crowdsec: init module
-Date: Tue, 29 Jul 2025 22:44:19 +0000
-Message-ID: <426875.c3134284162@nixpkgs.nixlore.dev>
-In-Reply-To: <426875@nixpkgs.nixlore.dev>
-References: <426875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-containers: actually eliminate costs if no containers are used
+Date: Tue, 29 Jul 2025 23:46:00 +0000
+Message-ID: <427001.c3134404408@nixpkgs.nixlore.dev>
+In-Reply-To: <427001@nixpkgs.nixlore.dev>
+References: <427001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875#issuecomment-3134284162
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427001#issuecomment-3134404408
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm currently having the problem that after `nix-shell -p treefmt`
+This would break the workflow of people using imperative NixOS containers as this module is pulling it into `systemPackages`.
 
-I assume you mean `nix-shell --run treefmt`?
+I'm not against changing this default, but it would at least require:
+- Guarding it by `stateVersion` to not break existing setups
+- Adding release notes
 
-Using `-p` would enter a shell with the unwrapped treefmt package installed; but we want to use the treefmt wrapped with nixpkgs' config, so we enter the current directory's shell and run `treefmt`.
-
-As @piegamesde said, the shell's pinned version was recently bumped, so your branch is likely using a different version of nixfmt to CI.
-
-Rebasing, then re-running treefmt should help.
+And also be posted to https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574.
