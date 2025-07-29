@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jqfmt: 0-unstable-2024-08-15 -> 0-unstable-2025-07-28
-Date: Tue, 29 Jul 2025 14:44:46 +0000
-Message-ID: <429375.patch.f0bf50c97687@nixpkgs.nixlore.dev>
-In-Reply-To: <429375@nixpkgs.nixlore.dev>
-References: <429375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vhost-device-sound: init at 0.2.0
+Date: Tue, 29 Jul 2025 14:45:16 +0000
+Message-ID: <429376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429375/commits/f0bf50c97687c333d48c11ee0b5cdc952d57b8cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429376
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jq/jqfmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+All the vhost-device programs are in a single repository and Cargo workspace, but they do separate release tags for each one.  From this, I'm inferring that it makes the most sense to package them separately.
 
-diff --git a/pkgs/by-name/jq/jqfmt/package.nix b/pkgs/by-name/jq/jqfmt/package.nix
-index 066b72db67c3..2b061f39d9d1 100644
---- a/pkgs/by-name/jq/jqfmt/package.nix
-+++ b/pkgs/by-name/jq/jqfmt/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule {
-   pname = "jqfmt";
--  version = "0-unstable-2024-08-15";
-+  version = "0-unstable-2025-07-28";
- 
-   src = fetchFromGitHub {
-     owner = "noperator";
-     repo = "jqfmt";
--    rev = "8fc6f864c295e6bd6b08f36f503b3d809270da61";
--    hash = "sha256-tvFp1SJeosJdCHs3c+vceBfacypJc/aFYSj55mBfkB8=";
-+    rev = "74b59e03caff3ac5a8c061088d2c228a5c27b171";
-+    hash = "sha256-3PYIyjZm265atBAfuj5aHmWoAv4H29I7gN4/rjl1d0o=";
-   };
- 
-   vendorHash = "sha256-avpZSgQKFZxLmYGj+2Gi+wSDHnAgF0/hyp4HtoQ0ZCo=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429376
+base-commit: 78b607647ce677829580cc8f9bf5cba842c816a0
