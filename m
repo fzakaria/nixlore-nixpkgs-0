@@ -1,25 +1,23 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcu: init at 1.1.119
-Date: Tue, 29 Jul 2025 21:18:11 +0000
-Message-ID: <427032.rc2241038569@nixpkgs.nixlore.dev>
-In-Reply-To: <427032.rc2221378960@nixpkgs.nixlore.dev>
-References: <427032@nixpkgs.nixlore.dev> <427032.rc2221378960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec: init module
+Date: Tue, 29 Jul 2025 22:44:19 +0000
+Message-ID: <426875.c3134284162@nixpkgs.nixlore.dev>
+In-Reply-To: <426875@nixpkgs.nixlore.dev>
+References: <426875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427032#discussion_r2241038569
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875#issuecomment-3134284162
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libftdi1/package.nix b/pkgs/by-name/li/libftdi1/package.nix
-> @@ -90,6 +90,10 @@ stdenv.mkDerivation {
->        cp -r doc/html "$out/share/doc/libftdi1/"
->      '';
->  
-> +  preFixup = ''
-> +    substituteInPlace $out/lib/pkgconfig/libftdi1.pc --replace-fail "libdir=${placeholder "out"}/${placeholder "out"}/lib" "libdir=${placeholder "out"}/lib"
-> +  '';
-> +
+> I'm currently having the problem that after `nix-shell -p treefmt`
 
-@bjornfor do you have any desired changes to make for the libftdi1 change or are you ok with the state of it for now (pending the resolution of that cmake nixpkgs issue)?
+I assume you mean `nix-shell --run treefmt`?
+
+Using `-p` would enter a shell with the unwrapped treefmt package installed; but we want to use the treefmt wrapped with nixpkgs' config, so we enter the current directory's shell and run `treefmt`.
+
+As @piegamesde said, the shell's pinned version was recently bumped, so your branch is likely using a different version of nixfmt to CI.
+
+Rebasing, then re-running treefmt should help.
