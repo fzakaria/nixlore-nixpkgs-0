@@ -1,35 +1,41 @@
-From: "Emily" <vcs@emily.moe>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenvNoCC: fix `extraBuildInputs` on Darwin
-Date: Tue, 29 Jul 2025 15:05:44 +0000
-Message-ID: <429386.patch.731391c2b9e7@nixpkgs.nixlore.dev>
-In-Reply-To: <429386@nixpkgs.nixlore.dev>
-References: <429386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zafiro-icons: migrate to by-name
+Date: Tue, 29 Jul 2025 15:06:06 +0000
+Message-ID: <429383.c3132962828@nixpkgs.nixlore.dev>
+In-Reply-To: <429383@nixpkgs.nixlore.dev>
+References: <429383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429386/commits/731391c2b9e7b638eafe13799bfa2315895c2b66
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429383#issuecomment-3132962828
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #371465
-Fixes: 4928668e21d1efb681434c1caa95c449db9dd599
----
- pkgs/top-level/stage.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index bfc2ee8f664c..90e842703417 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -54,8 +54,8 @@ in
- 
-   # `stdenv` without a C compiler. Passing in this helps avoid infinite
-   # recursions, and may eventually replace passing in the full stdenv.
--  stdenvNoCC ? (
--    stdenv.override {
-+  stdenvNoCC ? stdenv.override (
-+    {
-       cc = null;
-       hasCC = false;
-     }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 429383`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16599817479
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
