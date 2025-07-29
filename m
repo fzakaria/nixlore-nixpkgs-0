@@ -1,55 +1,60 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacity: unbreak
-Date: Tue, 29 Jul 2025 12:03:51 +0000
-Message-ID: <429334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacity: unbreak
+Date: Tue, 29 Jul 2025 12:03:52 +0000
+Message-ID: <429334.patch.4965a358b196@nixpkgs.nixlore.dev>
+In-Reply-To: <429334@nixpkgs.nixlore.dev>
+References: <429334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429334/commits/4965a358b19647194580c09da7fbf1ae3d017217
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #428792
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/au/audacity/package.nix     |  5 +++++
+ pkgs/by-name/au/audacity/rapidjson.patch | 18 ++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/au/audacity/rapidjson.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429334
-base-commit: a1f49393943deb9c6cdb05cbf3fe037cbe4d9da7
+diff --git a/pkgs/by-name/au/audacity/package.nix b/pkgs/by-name/au/audacity/package.nix
+index 563324bd94c4..60a0ce057c2a 100644
+--- a/pkgs/by-name/au/audacity/package.nix
++++ b/pkgs/by-name/au/audacity/package.nix
+@@ -70,6 +70,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-kESKpIke9Xi4A55i3mUu1JkDjp8voBJBixiAK8pUkKA=";
+   };
+ 
++  patches = [
++    # Introduced by https://github.com/Tencent/rapidjson/commit/b1c0c2843fcb2aca9ecc650fc035c57ffc13697c#diff-2f1bcf2729ff7c408adb0c2cc2cfa01602bd5646b05b3e4bc7e46b606035d249R21
++    ./rapidjson.patch
++  ];
++
+   postPatch = ''
+     mkdir src/private
+     substituteInPlace scripts/build/macOS/fix_bundle.py \
+diff --git a/pkgs/by-name/au/audacity/rapidjson.patch b/pkgs/by-name/au/audacity/rapidjson.patch
+new file mode 100644
+index 000000000000..66a64088e014
+--- /dev/null
++++ b/pkgs/by-name/au/audacity/rapidjson.patch
+@@ -0,0 +1,18 @@
++diff --git a/cmake-proxies/cmake-modules/dependencies/rapidjson.cmake b/cmake-proxies/cmake-modules/dependencies/rapidjson.cmake
++index ba95962..66a96a8 100644
++--- a/cmake-proxies/cmake-modules/dependencies/rapidjson.cmake
+++++ b/cmake-proxies/cmake-modules/dependencies/rapidjson.cmake
++@@ -2,8 +2,11 @@
++ 
++ if(NOT ${_OPT}use_rapidjson STREQUAL "off")
++    if(NOT TARGET rapidjson::rapidjson)
++-      if(TARGET rapidjson)
++-         add_library( rapidjson::rapidjson ALIAS rapidjson )
+++      if(TARGET RapidJSON)
+++         if(NOT TARGET rapidjson)
+++            add_library(rapidjson ALIAS RapidJSON)
+++         endif()
+++         add_library( rapidjson::rapidjson ALIAS RapidJSON )
++       else()
++          # At least on Arch RapidJSONConfig.cmake does not define a target at all
++          # so we have to do it ourselves
