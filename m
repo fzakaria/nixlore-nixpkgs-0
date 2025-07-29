@@ -1,25 +1,31 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Ceph 19.2.3
-Date: Tue, 29 Jul 2025 21:36:47 +0000
-Message-ID: <429445.r3069273662@nixpkgs.nixlore.dev>
-In-Reply-To: <429445@nixpkgs.nixlore.dev>
-References: <429445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tu: init at 0.4.0
+Date: Tue, 29 Jul 2025 21:38:21 +0000
+Message-ID: <429457.rc2241070928@nixpkgs.nixlore.dev>
+In-Reply-To: <429457.patch.e48861432974@nixpkgs.nixlore.dev>
+References: <429457@nixpkgs.nixlore.dev> <429457.patch.e48861432974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429445#pullrequestreview-3069273662
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429457#discussion_r2241070928
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/tu/tu/package.nix b/pkgs/by-name/tu/tu/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  cargoHash = "sha256-tZilaezZfpIrN/aU/hN1i7lgeI98U/H9rgEny8PthY0=";
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "CLI tool to convert a natural language date/time string to UTC";
+> +    homepage = "https://github.com/ad-si/tu";
+> +    changelog = "https://github.com/ad-si/tu/blob/${finalAttrs.src.tag}/changelog.md";
 
-lgtm from a fairly surface look at the diff and a more in-depth scrolling through the changelog
+```suggestion
+    changelog = "https://github.com/ad-si/tu/blob/v${finalAttrs.version}/changelog.md";
+```
 
-Since it'll hit *staging* anyway, and you confirmed it to build, I think we can merge this.
-
-> I tested it on the patches from #427905 rebased onto `nixos-unstable`.
-
-Credit where credit is due; that'd be way too much rebuilding for me right now, tip of the hat to you.
-
-Reviewed-by: benaryorg <benaryorg@users.noreply.github.com>
+Do reference `src`, as it may not be available if it is overridden.
