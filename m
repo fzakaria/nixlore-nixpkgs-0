@@ -1,57 +1,27 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-statuses: install shell completion
-Date: Tue, 29 Jul 2025 10:58:23 +0000
-Message-ID: <429319.patch.607ab00371f5@nixpkgs.nixlore.dev>
-In-Reply-To: <429319@nixpkgs.nixlore.dev>
-References: <429319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tui-journal: 0.16.0 -> 0.16.1
+Date: Tue, 29 Jul 2025 11:03:01 +0000
+Message-ID: <429129.c3131936536@nixpkgs.nixlore.dev>
+In-Reply-To: <429129@nixpkgs.nixlore.dev>
+References: <429129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429319/commits/607ab00371f5617e81b0e7c6054c7c2946f28432
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429129#issuecomment-3131936536
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-statuses/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/git-statuses/package.nix b/pkgs/by-name/gi/git-statuses/package.nix
-index 36166268e368..c9b95e545902 100644
---- a/pkgs/by-name/gi/git-statuses/package.nix
-+++ b/pkgs/by-name/gi/git-statuses/package.nix
-@@ -2,10 +2,12 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
-+  installShellFiles,
-   pkg-config,
-   openssl,
-   git,
-   versionCheckHook,
-+  stdenv,
-   nix-update-script,
- }:
- 
-@@ -26,6 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   env.OPENSSL_NO_VENDOR = 1;
- 
-   nativeBuildInputs = [
-+    installShellFiles
-     pkg-config
-   ];
-   buildInputs = [
-@@ -37,6 +40,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
-   doInstallCheck = true;
- 
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd git-statuses \
-+      --bash <($out/bin/git-statuses --completions bash) \
-+      --fish <($out/bin/git-statuses --completions fish) \
-+      --zsh <($out/bin/git-statuses --completions zsh)
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 429129`
+Commit: `f463fe3071138d58c06a06e2cad38044d08acbea`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tui-journal
