@@ -1,39 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "muni-corn" <muni-corn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] re2: 2025-07-17 -> 2025-07-22
-Date: Tue, 29 Jul 2025 17:22:12 +0000
-Message-ID: <429414.patch.2fc95bd982f7@nixpkgs.nixlore.dev>
-In-Reply-To: <429414@nixpkgs.nixlore.dev>
-References: <429414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.3.58 -> 0.3.80
+Date: Tue, 29 Jul 2025 17:22:39 +0000
+Message-ID: <429273.c3133407026@nixpkgs.nixlore.dev>
+In-Reply-To: <429273@nixpkgs.nixlore.dev>
+References: <429273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429414/commits/2fc95bd982f7f1f74e96c1ac13f72c0aba2c0dda
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429273#issuecomment-3133407026
+X-GitHub-Login: muni-corn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/google/re2/compare/2025-07-17...2025-07-22
----
- pkgs/by-name/re/re2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+great catch!
 
-diff --git a/pkgs/by-name/re/re2/package.nix b/pkgs/by-name/re/re2/package.nix
-index f7bd6fa4ceec..5a02e01fb94f 100644
---- a/pkgs/by-name/re/re2/package.nix
-+++ b/pkgs/by-name/re/re2/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "re2";
--  version = "2025-07-17";
-+  version = "2025-07-22";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "re2";
-     rev = finalAttrs.version;
--    hash = "sha256-8wxAFu013Nc67vikwXt5+A/5odEk62yHpRbeH6zHrlY=";
-+    hash = "sha256-e1PvcpZFl1lGOjwaK2ocBsQEQCYtCusdWM3b1KpHHnQ=";
-   };
- 
-   outputs = [
+i can confirm adding `@octokit/rest` to the dependencies of `packages/opencode/` (and updating the hash of the `node_modules` package correctly... i always forget) fixes the missing dependency issue and the build overall :grin: i just made an easy patch to fix things for now:
+
+https://github.com/muni-corn/dotfiles/commit/6869bda78c90944068aa1dceca37f1688787bc0a#diff-cf44ced9a671f3d813573d208cb36c50b1fdd31b0f538612427c058f4ceeff72
