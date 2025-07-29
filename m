@@ -1,41 +1,26 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydle: init at 1.1.0
-Date: Tue, 29 Jul 2025 15:03:18 +0000
-Message-ID: <429343.c3132953056@nixpkgs.nixlore.dev>
-In-Reply-To: <429343@nixpkgs.nixlore.dev>
-References: <429343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unity-test: use normal python
+Date: Tue, 29 Jul 2025 15:04:04 +0000
+Message-ID: <429380.c3132955734@nixpkgs.nixlore.dev>
+In-Reply-To: <429380@nixpkgs.nixlore.dev>
+References: <429380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429343#issuecomment-3132953056
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429380#issuecomment-3132955734
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Makes sense. I don't think I can approve via email, but when I'm back at my computer I will.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Jul 29, 2025 11:01:18 nix-owners[bot] ***@***.***>:
 
-Command: `nixpkgs-review pr 429343`
-
-Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16599624628
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pydle
-- python312Packages.pydle.dist
-- python313Packages.pydle
-- python313Packages.pydle.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pydle
-- python312Packages.pydle.dist
-- python313Packages.pydle
-- python313Packages.pydle.dist
+> 
+> @nix-owners[bot] requested your review on: #429380[https://github.com/NixOS/nixpkgs/pull/429380] unity-test: use normal python.
+> 
+> —
+> Reply to this email directly, view it on GitHub[https://github.com/NixOS/nixpkgs/pull/429380#event-18880871203], or unsubscribe[https://github.com/notifications/unsubscribe-auth/AELSM7NZQVMP3VARAKPYSRD3K6ED5AVCNFSM6AAAAACCUGHYFCVHI2DSMVQWIX3LMV45UABCJFZXG5LFIV3GK3TUJZXXI2LGNFRWC5DJN5XDWMJYHA4DAOBXGEZDAMY].
+> You are receiving this because your review was requested.
+> [Tracking image][https://github.com/notifications/beacon/AELSM7KXN5FIPYXP3HNDRZ33K6ED5A5CNFSM6AAAAACCUGHYFCWGG33NNVSW45C7OR4XAZNWJFZXG5LFIV3GK3TUJZXXI2LGNFRWC5DJN5XKUY3PNVWWK3TUL5UWJTYAAAAAIZLDHMRQ.gif]
+>
