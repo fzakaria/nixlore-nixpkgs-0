@@ -1,15 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] Merge staging-next-25.05 into staging-25.05
-Date: Tue, 29 Jul 2025 06:04:15 +0000
-Message-ID: <429274.patch.2cacc6e4ce89@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.watchdog: remove ineffective test deselection
+Date: Tue, 29 Jul 2025 06:04:16 +0000
+Message-ID: <429274.patch.01265f2bc2ba@nixpkgs.nixlore.dev>
 In-Reply-To: <429274@nixpkgs.nixlore.dev>
 References: <429274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/2cacc6e4ce899ceb1bf82fdbc8d767c56c3abdd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/01265f2bc2baa225b39cab781ccb56cec9ce1ba7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2cacc6e4ce899ceb1bf82fdbc8d767c56c3abdd0 is a merge and has no patch of its own.]
+(cherry picked from commit 45b0175c7865e31bb1c1ffa2afc925c3a2acdd89)
+---
+ pkgs/development/python-modules/watchdog/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
+index a577eb617c0b..5742b9049bff 100644
+--- a/pkgs/development/python-modules/watchdog/default.nix
++++ b/pkgs/development/python-modules/watchdog/default.nix
+@@ -76,8 +76,6 @@ buildPythonPackage rec {
+       "--deselect=tests/test_fsevents.py::test_watchdog_recursive"
+       # SystemError: Cannot start fsevents stream. Use a kqueue or polling observer...
+       "--deselect=tests/test_fsevents.py::test_add_watch_twice"
+-      # fsevents:fsevents.py:318 Unhandled exception in FSEventsEmitter
+-      "--deselect=ests/test_fsevents.py::test_recursive_check_accepts_relative_paths"
+       # gets stuck
+       "--deselect=tests/test_fsevents.py::test_converting_cfstring_to_pyunicode"
+     ];
