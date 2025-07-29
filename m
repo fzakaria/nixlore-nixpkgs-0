@@ -1,15 +1,29 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalingo: 1.35.1 -> 1.36.0
-Date: Tue, 29 Jul 2025 09:55:55 +0000
-Message-ID: <428378.merged.1753782955@nixpkgs.nixlore.dev>
-In-Reply-To: <428378@nixpkgs.nixlore.dev>
-References: <428378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flang: init at 20.x
+Date: Tue, 29 Jul 2025 11:59:37 +0000
+Message-ID: <428306.rc2239573117@nixpkgs.nixlore.dev>
+In-Reply-To: <428306.patch.0075e5fa7952@nixpkgs.nixlore.dev>
+References: <428306@nixpkgs.nixlore.dev> <428306.patch.0075e5fa7952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428378
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#discussion_r2239573117
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8777ce52598e01c8c761113f657a7a26b47f336f.
+> diff --git a/pkgs/development/compilers/llvm/common/flang/default.nix b/pkgs/development/compilers/llvm/common/flang/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    cp -r ${monorepoSrc}/llvm "$out"
+> +    cp -r ${monorepoSrc}/clang "$out"
+> +    cp -r ${monorepoSrc}/mlir "$out"
+> +    cp -r ${monorepoSrc}/third-party "$out"
+> +    chmod -R +w $out/llvm
+> +  '';
+> +
+> +  patches = lib.optionals (lib.versionAtLeast release_version "19") [
+
+```suggestion
+  patches = [
+```
