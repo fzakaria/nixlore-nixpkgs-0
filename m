@@ -1,22 +1,15 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfaview: add xcb-util-cursor dependency
-Date: Tue, 29 Jul 2025 13:42:57 +0000
-Message-ID: <429348.rc2239880318@nixpkgs.nixlore.dev>
-In-Reply-To: <429348.rc2239864553@nixpkgs.nixlore.dev>
-References: <429348@nixpkgs.nixlore.dev> <429348.rc2239864553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.dbaeumer.vscode-eslint: 3.0.13 -> 3.0.15
+Date: Tue, 29 Jul 2025 13:46:34 +0000
+Message-ID: <429351.merged.1753796794@nixpkgs.nixlore.dev>
+In-Reply-To: <429351@nixpkgs.nixlore.dev>
+References: <429351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429348#discussion_r2239880318
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429351
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alfaview/package.nix b/pkgs/by-name/al/alfaview/package.nix
-> @@ -21,6 +21,7 @@
->    libgbm,
->    openssl,
->    systemd,
-> +  xcb-util-cursor,
-
-Looks like it. https://nixos.org/manual/nixpkgs/stable/#var-stdenv-buildInputs
+Merged into master as 37455cf5a7def950a784292d5e49302bc11be7da.
