@@ -1,49 +1,17 @@
-From: "Defelo" <mail@defelo.de>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tokei: 13.0.0-alpha.8 -> 13.0.0-alpha.9
-Date: Tue, 29 Jul 2025 14:36:12 +0000
-Message-ID: <429373.patch.d70497532e84@nixpkgs.nixlore.dev>
-In-Reply-To: <429373@nixpkgs.nixlore.dev>
-References: <429373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] gruvbox-gtk-theme: 0-unstable-2025-04-24 -> 0-unstable-2025-07-21
+Date: Tue, 29 Jul 2025 14:37:24 +0000
+Message-ID: <429193.r3067904625@nixpkgs.nixlore.dev>
+In-Reply-To: <429193@nixpkgs.nixlore.dev>
+References: <429193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429373/commits/d70497532e84c469d0a74a50691e5bcb76209b73
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429193#pullrequestreview-3067904625
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/XAMPPRocky/tokei/blob/v13.0.0-alpha.9/CHANGELOG.md
-Diff: https://github.com/XAMPPRocky/tokei/compare/v13.0.0-alpha.8...v13.0.0-alpha.9
----
- pkgs/by-name/to/tokei/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/to/tokei/package.nix b/pkgs/by-name/to/tokei/package.nix
-index 5be24a13671d..dc6d97745131 100644
---- a/pkgs/by-name/to/tokei/package.nix
-+++ b/pkgs/by-name/to/tokei/package.nix
-@@ -12,13 +12,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tokei";
--  version = "13.0.0-alpha.8";
-+  version = "13.0.0-alpha.9";
- 
-   src = fetchFromGitHub {
-     owner = "XAMPPRocky";
-     repo = "tokei";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jCI9VM3y76RI65E5UGuAPuPkDRTMyi+ydx64JWHcGfE=";
-+    hash = "sha256-OSIJYSUwc8SvszEOMgt+d/ljCW2jtBkPw6buof4JpUc=";
-   };
- 
-   patches = [
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     })
-   ];
- 
--  cargoHash = "sha256-LzlyrKaRjUo6JnVLQnHidtI4OWa+GrhAc4D8RkL+nmQ=";
-+  cargoHash = "sha256-FIT+c2YzGxJEvLB5uqkdVLWkQ/wlrbCrAkSQEoS4kJw=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
- 
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
