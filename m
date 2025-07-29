@@ -1,107 +1,76 @@
-From: "evilbulgarian" <evilbulgarian@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pihole-ftl: configFile access of dnsmasq broken
-Date: Tue, 29 Jul 2025 15:28:37 +0000
-Message-ID: <429395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kguiaddons: fix darwin build
+Date: Tue, 29 Jul 2025 15:29:04 +0000
+Message-ID: <429372.c3133041322@nixpkgs.nixlore.dev>
+In-Reply-To: <429372@nixpkgs.nixlore.dev>
+References: <429372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429395
-X-GitHub-Login: evilbulgarian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429372#issuecomment-3133041322
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
+Command: `nixpkgs-review pr 429372`
+Commit: `0001599a04fca66c18487900460cf2ee8b4059a4`
 
-After recent commit by @rhoriguchi to dnsmasq module breaks pihole accessing the config file
+---
+### `aarch64-darwin`
 
-### Steps to reproduce
+  :x: 1 package failed to build:
 
-1) nix build with:
-```
-  services.pihole-ftl = {
-    enable = true;
-    useDnsmasqConfig = true;
-    settings = {
-      webserver.port = "9077";
-    };
-  };
-```
+- kdbg
 
-### Expected behaviour
+  :white_check_mark: 20 packages built:
 
-build success
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-… while evaluating the option `system.build.toplevel':
-
-       … while evaluating definitions from `/nix/store/wkdwg3b7858jvv53vp7qzbrskg3hrkvc-source/nixos/modules/system/activation/top-level.nix':
-
-       … while evaluating the option `system.systemBuilderArgs':
-
-       … while evaluating definitions from `/nix/store/wkdwg3b7858jvv53vp7qzbrskg3hrkvc-source/nixos/modules/system/activation/activatable-system.nix':
-
-       … while evaluating the option `system.activationScripts.etc.text':
-
-       … while evaluating definitions from `/nix/store/wkdwg3b7858jvv53vp7qzbrskg3hrkvc-source/nixos/modules/system/etc/etc-activation.nix':
-
-       … while evaluating definitions from `/nix/store/wkdwg3b7858jvv53vp7qzbrskg3hrkvc-source/nixos/modules/system/etc/etc.nix':
-
-       … while evaluating the option `environment.etc."pihole/pihole.toml".source':
-
-       … while evaluating definitions from `/nix/store/87g4h52cky11p0y4w3d8n4b4fb64pg4l-source/nixos/modules/services/networking/pihole-ftl.nix':
-
-       … while evaluating the option `services.dnsmasq.configFile':
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: The option `services.dnsmasq.configFile' was accessed but has no value defined. Try setting the option.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.15.5, NixOS, 25.05 (Warbler), 25.05.20250713.dfcd5b9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - channels(root): `"nixos-24.11"`
- - nixpkgs: `/nix/store/zk8v61cpk1wprp9ld5ayc1g5fq4pdkwv-source`
-
-### Notify maintainers
-
-@rhoriguchi 
+- flameshot
+- ktextaddons
+- libsForQt5.kbookmarks (plasma5Packages.kbookmarks)
+- libsForQt5.kbookmarks.dev (plasma5Packages.kbookmarks.dev)
+- libsForQt5.kconfigwidgets (plasma5Packages.kconfigwidgets)
+- libsForQt5.kconfigwidgets.dev (plasma5Packages.kconfigwidgets.dev)
+- libsForQt5.kguiaddons (plasma5Packages.kguiaddons)
+- libsForQt5.kguiaddons.dev (plasma5Packages.kguiaddons.dev)
+- libsForQt5.kiconthemes (plasma5Packages.kiconthemes)
+- libsForQt5.kiconthemes.bin (plasma5Packages.kiconthemes.bin)
+- libsForQt5.kiconthemes.dev (plasma5Packages.kiconthemes.dev)
+- libsForQt5.ktextwidgets (plasma5Packages.ktextwidgets)
+- libsForQt5.ktextwidgets.bin (plasma5Packages.ktextwidgets.bin)
+- libsForQt5.ktextwidgets.dev (plasma5Packages.ktextwidgets.dev)
+- libsForQt5.kxmlgui (plasma5Packages.kxmlgui)
+- libsForQt5.kxmlgui.bin (plasma5Packages.kxmlgui.bin)
+- libsForQt5.kxmlgui.dev (plasma5Packages.kxmlgui.dev)
+- libsForQt5.qqc2-desktop-style (plasma5Packages.qqc2-desktop-style)
+- libsForQt5.qqc2-desktop-style.bin (plasma5Packages.qqc2-desktop-style.bin)
+- libsForQt5.qqc2-desktop-style.dev (plasma5Packages.qqc2-desktop-style.dev)
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `aarch64-darwin`
 
+kdbg
+<pre>-- Installing: /nix/store/ygmnnrsczjihg17nshzpmcsvj69ja66r-kdbg-3.1.0/share/locale/sk/LC_MESSAGES/kdbg.mo
+-- Installing: /nix/store/ygmnnrsczjihg17nshzpmcsvj69ja66r-kdbg-3.1.0/share/locale/sr/LC_MESSAGES/kdbg.mo
+-- Installing: /nix/store/ygmnnrsczjihg17nshzpmcsvj69ja66r-kdbg-3.1.0/share/locale/sv/LC_MESSAGES/kdbg.mo
+-- Installing: /nix/store/ygmnnrsczjihg17nshzpmcsvj69ja66r-kdbg-3.1.0/share/locale/tr/LC_MESSAGES/kdbg.mo
+-- Installing: /nix/store/ygmnnrsczjihg17nshzpmcsvj69ja66r-kdbg-3.1.0/share/locale/zh_CN/LC_MESSAGES/kdbg.mo
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/429395
+Builder called die: Cannot wrap '/nix/store/ygmnnrsczjihg17nshzpmcsvj69ja66r-kdbg-3.1.0/bin/kdbg' because it is not an executable file
+Backtrace:
+7 assertExecutable /nix/store/hj476081b108i8q198hslnyahlcxxh89-make-shell-wrapper-hook/nix-support/setup-hook
+227 wrapProgramShell /nix/store/hj476081b108i8q198hslnyahlcxxh89-make-shell-wrapper-hook/nix-support/setup-hook
+222 wrapProgram /nix/store/hj476081b108i8q198hslnyahlcxxh89-make-shell-wrapper-hook/nix-support/setup-hook
+277 _callImplicitHook /nix/store/wh4pfajrrg24pziy70g6q1zsc2s4dpb4-stdenv-darwin/setup
+294 _eval /nix/store/wh4pfajrrg24pziy70g6q1zsc2s4dpb4-stdenv-darwin/setup
+233 runHook /nix/store/wh4pfajrrg24pziy70g6q1zsc2s4dpb4-stdenv-darwin/setup
+1616 installPhase /nix/store/wh4pfajrrg24pziy70g6q1zsc2s4dpb4-stdenv-darwin/setup
+1776 runPhase /nix/store/wh4pfajrrg24pziy70g6q1zsc2s4dpb4-stdenv-darwin/setup
+1817 genericBuild /nix/store/wh4pfajrrg24pziy70g6q1zsc2s4dpb4-stdenv-darwin/setup
+1 source /nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh
+3 main /nix/store/vj1c3wf9c11a0qs6p3ymfvrnsdgsdcbq-source-stdenv.sh
+</pre>
