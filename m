@@ -1,68 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-eval-jobs: 2.29.0 -> 2.30.0
-Date: Tue, 29 Jul 2025 11:53:28 +0000
-Message-ID: <425954.c3132126428@nixpkgs.nixlore.dev>
-In-Reply-To: <425954@nixpkgs.nixlore.dev>
-References: <425954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ryujinx: remove; ryubing: remove
+Date: Tue, 29 Jul 2025 15:55:15 +0000
+Message-ID: <425950.c3133129999@nixpkgs.nixlore.dev>
+In-Reply-To: <425950@nixpkgs.nixlore.dev>
+References: <425950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425954#issuecomment-3132126428
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425950#issuecomment-3133129999
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> 1. Removal of ryujinx with an alias to ryubing on grounds of non-maintenance
+> 2. Preventing the source and build of ryubing from being cached [...]
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I can agree to these changes. The grounds for `2.` would only be for our convenience or a gesture of good faith.
 
-Command: `nixpkgs-review pr 425954`
-Commit: `77679ee1f223fa8d27ae89ba0423dde6e17a332f`
+> Providing links to download copyright infringing material (as decided by Nintendo) should also be a concern.
 
----
-### `x86_64-linux`
+There is no legal determination on Nintendo's claim. If Nintendo's _opinion_ was the only thing that mattered we'd also have to remove dolphin because they hold an identical position against dolphin.
 
-  :white_check_mark: 7 packages built:
+I hold the same opinion as Dolphin and their legal council (from the article you linked):
 
-- colmena
-- hydra
-- hydra.doc
-- nix-eval-jobs
-- nix-eval-jobs.dev
-- nix-fast-build
-- nix-fast-build.dist
+> We have a very strong argument that Dolphin is **not** primarily designed or produced for the purpose of circumventing protection. Dolphin is designed to recreate the GameCube and Wii hardware as software, and to provide the means for a user to interact with this emulated environment. Only an incredibly tiny portion of our code is actually related to circumvention.
+> ...
+> ...
+> Considering that only a small fraction of what we do involves circumvention, we think that the claim that we are "primarily for circumvention" is a reach. We do not believe this angle would be successful in a US courtroom, if it were ever to come to that. ... Of particular note for Dolphin is the reverse engineering exemption in [17 U.S.C. § 1201(f)](https://www.law.cornell.edu/uscode/text/17/1201#e) ...
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- colmena
-- hydra
-- hydra.doc
-- nix-eval-jobs
-- nix-eval-jobs.dev
-- nix-fast-build
-- nix-fast-build.dist
+Until either Nintendo validates their opinion in a court of law, or directly file a DMCA notice with the NixOS Foundation/nixpkgs we don't **have** to do anything.
+The latter is very unlikely when they'd DMCA google to get the website & vcs removed from search results long before bothering with nixpkgs.
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 5 packages built:
+> I have sent an email to admins [at] flathub [dot] org requesting the removal of Ryubing.
 
-- colmena
-- nix-eval-jobs
-- nix-eval-jobs.dev
-- nix-fast-build
-- nix-fast-build.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- colmena
-- nix-eval-jobs
-- nix-eval-jobs.dev
-- nix-fast-build
-- nix-fast-build.dist
+I mostly meant to reach out to flathub regarding other cases you're aware of. I'm not aware of any major differences in nixpkgs or flathub's approaches in "app distribution".
