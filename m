@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] [Backport staging-25.05] go_1_24: 1.24.4 -> 1.24.5 (#423709)
-Date: Tue, 29 Jul 2025 06:04:04 +0000
-Message-ID: <429274.patch.8214c678c184@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] Merge release-25.05 into staging-next-25.05
+Date: Tue, 29 Jul 2025 06:04:05 +0000
+Message-ID: <429274.patch.4b150c876e05@nixpkgs.nixlore.dev>
 In-Reply-To: <429274@nixpkgs.nixlore.dev>
 References: <429274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/8214c678c18483f646419b3eab9aa1d917ce511c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/4b150c876e054cdb9090fe897b2f60507d4bae87
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8214c678c18483f646419b3eab9aa1d917ce511c is a merge and has no patch of its own.]
+[nixlore: commit 4b150c876e054cdb9090fe897b2f60507d4bae87 is a merge and has no patch of its own.]
