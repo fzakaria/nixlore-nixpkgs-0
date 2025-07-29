@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-curl: fix build with gettext
-Date: Tue, 29 Jul 2025 15:40:46 +0000
-Message-ID: <429208.c3133080074@nixpkgs.nixlore.dev>
-In-Reply-To: <429208@nixpkgs.nixlore.dev>
-References: <429208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.3.58 -> 0.3.80
+Date: Tue, 29 Jul 2025 15:40:57 +0000
+Message-ID: <429273.c3133080632@nixpkgs.nixlore.dev>
+In-Reply-To: <429273@nixpkgs.nixlore.dev>
+References: <429273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429208#issuecomment-3133080074
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429273#issuecomment-3133080632
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 429208`
-Commit: `9e3c9602a0494101ea6de35fd873f49d7bf9a74b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- guile-curl
+I have identified the root cause of the issue. About four days ago, the file `packages/opencode/src/cli/cmd/github.ts` was added, which uses `@octokit/rest`. However, `@octokit/rest` was not added to `packages/opencode/package.json`. Instead, it is only listed in `packages/function/package.json`, which allows the project to build successfully when node_modules are installed without the `--filter=opencode` flag. I will open an upstream issue to address this.
