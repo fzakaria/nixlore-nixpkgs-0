@@ -1,163 +1,154 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] audit: 4.0.5 -> 4.1.0
-Date: Tue, 29 Jul 2025 06:04:26 +0000
-Message-ID: <429274.patch.0b55cdb96d2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] gcc14: 14.2.1.20250322 -> 14.3.0
+Date: Tue, 29 Jul 2025 06:04:27 +0000
+Message-ID: <429274.patch.178fa1bf7b25@nixpkgs.nixlore.dev>
 In-Reply-To: <429274@nixpkgs.nixlore.dev>
 References: <429274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/0b55cdb96d2b57258e37fc682e4b350626c4dfa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/178fa1bf7b25a2bc7730587faf714126d34c754b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/linux-audit/audit-userspace/releases/tag/v4.1.0
-(cherry picked from commit 8e3888242d2d88094893251c5bdd36b2bfc828f8)
+Changes: https://lists.gnu.org/archive/html/info-gnu/2025-05/msg00004.html
+(cherry picked from commit dc2e7bea50cdb1df16cf2218d729667760dbb082)
 ---
- pkgs/by-name/au/audit/musl.patch  | 76 +++++++++++++++++++++++++++++++
- pkgs/by-name/au/audit/package.nix | 26 ++++-------
- 2 files changed, 84 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/by-name/au/audit/musl.patch
+ .../patches/14/aarch64-fix-ice-subreg.patch   | 87 -------------------
+ .../compilers/gcc/patches/default.nix         |  5 --
+ pkgs/development/compilers/gcc/versions.nix   |  4 +-
+ 3 files changed, 2 insertions(+), 94 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc/patches/14/aarch64-fix-ice-subreg.patch
 
-diff --git a/pkgs/by-name/au/audit/musl.patch b/pkgs/by-name/au/audit/musl.patch
-new file mode 100644
-index 000000000000..8485a0759548
---- /dev/null
-+++ b/pkgs/by-name/au/audit/musl.patch
-@@ -0,0 +1,76 @@
-+From 87c782153deb10bd8c3345723a8bcee343826e78 Mon Sep 17 00:00:00 2001
-+From: Grimmauld <Grimmauld@grimmauld.de>
-+Date: Thu, 10 Jul 2025 18:58:31 +0200
-+Subject: [PATCH 1/2] lib/audit_logging.h: fix includes for musl
-+
-+`sys/types.h` is indirectly included with `glibc`,
-+but needs to be specified explicitly on musl.
-+---
-+ lib/audit_logging.h | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/lib/audit_logging.h b/lib/audit_logging.h
-+index 9082a2720..c58861b1e 100644
-+--- a/lib/audit_logging.h
-++++ b/lib/audit_logging.h
-+@@ -25,6 +25,7 @@
-+ 
-+ // Next include is to pick up the function attribute macros
-+ #include <features.h>
-++#include <sys/types.h>
-+ #include <audit-records.h>
-+ 
-+ #ifdef __cplusplus
-+
-+From 98adfcc4bfa66ac25db0b609d7172d7d40c4f85f Mon Sep 17 00:00:00 2001
-+From: Grimmauld <Grimmauld@grimmauld.de>
-+Date: Fri, 11 Jul 2025 08:11:21 +0200
-+Subject: [PATCH 2/2] Guard __attr_dealloc_free seperately from __attr_dealloc
-+
-+Otherwise, header include order matters when building against a libc that
-+does not itself define __attr_dealloc_free, such as musl.
-+---
-+ auparse/auparse.h   | 2 ++
-+ lib/audit_logging.h | 2 ++
-+ lib/libaudit.h      | 2 ++
-+ 3 files changed, 6 insertions(+)
-+
-+diff --git a/auparse/auparse.h b/auparse/auparse.h
-+index 48375e2c7..ba5139625 100644
-+--- a/auparse/auparse.h
-++++ b/auparse/auparse.h
-+@@ -31,6 +31,8 @@
-+ #endif
-+ #ifndef __attr_dealloc
-+ # define __attr_dealloc(dealloc, argno)
-++#endif
-++#ifndef __attr_dealloc_free
-+ # define __attr_dealloc_free
-+ #endif
-+ #ifndef __attribute_malloc__
-+diff --git a/lib/audit_logging.h b/lib/audit_logging.h
-+index c58861b1e..fab7e75d1 100644
-+--- a/lib/audit_logging.h
-++++ b/lib/audit_logging.h
-+@@ -40,6 +40,8 @@ extern "C" {
-+ #endif
-+ #ifndef __attr_dealloc
-+ # define __attr_dealloc(dealloc, argno)
-++#endif
-++#ifndef __attr_dealloc_free
-+ # define __attr_dealloc_free
-+ #endif
-+ // Warn unused result
-+diff --git a/lib/libaudit.h b/lib/libaudit.h
-+index 2c51853b7..cce5dc493 100644
-+--- a/lib/libaudit.h
-++++ b/lib/libaudit.h
-+@@ -43,6 +43,8 @@
-+ // malloc and free assignments
-+ #ifndef __attr_dealloc
-+ # define __attr_dealloc(dealloc, argno)
-++#endif
-++#ifndef __attr_dealloc_free
-+ # define __attr_dealloc_free
-+ #endif
-+ #ifndef __attribute_malloc__
-diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
-index 62732842d66a..0f8f600251da 100644
---- a/pkgs/by-name/au/audit/package.nix
-+++ b/pkgs/by-name/au/audit/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   autoreconfHook,
-   bash,
-   buildPackages,
-@@ -21,31 +20,18 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "audit";
--  version = "4.0.5";
-+  version = "4.1.0";
+diff --git a/pkgs/development/compilers/gcc/patches/14/aarch64-fix-ice-subreg.patch b/pkgs/development/compilers/gcc/patches/14/aarch64-fix-ice-subreg.patch
+deleted file mode 100644
+index a8783ddbfa27..000000000000
+--- a/pkgs/development/compilers/gcc/patches/14/aarch64-fix-ice-subreg.patch
++++ /dev/null
+@@ -1,87 +0,0 @@
+-diff --git a/gcc/config/aarch64/aarch64.md b/gcc/config/aarch64/aarch64.md
+-index d3c381e82ce..6a481059bf0 100644
+---- a/gcc/config/aarch64/aarch64.md
+-+++ b/gcc/config/aarch64/aarch64.md
+-@@ -6161,8 +6161,8 @@
+- 			  (match_dup 1))
+- 	(match_dup 2))]
+-   {
+--    operands[2] = lowpart_subreg (<GPI:MODE>mode, operands[2],
+--				  <ALLX:MODE>mode);
+-+    operands[2] = force_lowpart_subreg (<GPI:MODE>mode, operands[2],
+-+					<ALLX:MODE>mode);
+-   }
+-   [(set_attr "type" "bfm,neon_ins_q,neon_ins_q")
+-    (set_attr "arch" "*,simd,simd")]
+-@@ -7210,7 +7210,7 @@
+- 
+-       emit_insn (gen_iorv2<v_int_equiv>3 (
+- 	lowpart_subreg (V2<V_INT_EQUIV>mode, operands[0], <MODE>mode),
+--	lowpart_subreg (V2<V_INT_EQUIV>mode, operands[1], <MODE>mode),
+-+	force_lowpart_subreg (V2<V_INT_EQUIV>mode, operands[1], <MODE>mode),
+- 	v_bitmask));
+-       DONE;
+-     }
+-@@ -7255,8 +7255,8 @@
+-   "TARGET_SIMD"
+- {
+-   rtx tmp = gen_reg_rtx (<VCONQ>mode);
+--  rtx op1 = lowpart_subreg (<VCONQ>mode, operands[1], <MODE>mode);
+--  rtx op2 = lowpart_subreg (<VCONQ>mode, operands[2], <MODE>mode);
+-+  rtx op1 = force_lowpart_subreg (<VCONQ>mode, operands[1], <MODE>mode);
+-+  rtx op2 = force_lowpart_subreg (<VCONQ>mode, operands[2], <MODE>mode);
+-   emit_insn (gen_xorsign3 (<VCONQ>mode, tmp, op1, op2));
+-   emit_move_insn (operands[0],
+- 		  lowpart_subreg (<MODE>mode, tmp, <VCONQ>mode));
+-diff --git a/gcc/explow.cc b/gcc/explow.cc
+-index f6843398c4b..80f59418bca 100644
+---- a/gcc/explow.cc
+-+++ b/gcc/explow.cc
+-@@ -760,6 +760,34 @@ force_subreg (machine_mode outermode, rtx op,
+-   return simplify_gen_subreg (outermode, op, innermode, byte);
+- }
+- 
+-+/* Try to return an rvalue expression for the OUTERMODE lowpart of OP,
+-+   which has mode INNERMODE.  Allow OP to be forced into a new register
+-+   if necessary.
+-+
+-+   Return null on failure.  */
+-+
+-+rtx
+-+force_lowpart_subreg (machine_mode outermode, rtx op,
+-+		      machine_mode innermode)
+-+{
+-+  auto byte = subreg_lowpart_offset (outermode, innermode);
+-+  return force_subreg (outermode, op, innermode, byte);
+-+}
+-+
+-+/* Try to return an rvalue expression for the OUTERMODE highpart of OP,
+-+   which has mode INNERMODE.  Allow OP to be forced into a new register
+-+   if necessary.
+-+
+-+   Return null on failure.  */
+-+
+-+rtx
+-+force_highpart_subreg (machine_mode outermode, rtx op,
+-+		       machine_mode innermode)
+-+{
+-+  auto byte = subreg_highpart_offset (outermode, innermode);
+-+  return force_subreg (outermode, op, innermode, byte);
+-+}
+-+
+- /* If X is a memory ref, copy its contents to a new temp reg and return
+-    that reg.  Otherwise, return X.  */
+- 
+-diff --git a/gcc/explow.h b/gcc/explow.h
+-index cbd1fcb7eb3..de89e9e2933 100644
+---- a/gcc/explow.h
+-+++ b/gcc/explow.h
+-@@ -43,6 +43,8 @@ extern rtx copy_to_suggested_reg (rtx, rtx, machine_mode);
+- extern rtx force_reg (machine_mode, rtx);
+- 
+- extern rtx force_subreg (machine_mode, rtx, machine_mode, poly_uint64);
+-+extern rtx force_lowpart_subreg (machine_mode, rtx, machine_mode);
+-+extern rtx force_highpart_subreg (machine_mode, rtx, machine_mode);
+- 
+- /* Return given rtx, copied into a new temp reg if it was in memory.  */
+- extern rtx force_not_mem (rtx);
+diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+index 709d35caff38..bb68f2cc4146 100644
+--- a/pkgs/development/compilers/gcc/patches/default.nix
++++ b/pkgs/development/compilers/gcc/patches/default.nix
+@@ -100,11 +100,6 @@ in
+ ++ optional langD ./libphobos.patch
+ ++ optional (!atLeast14) ./cfi_startproc-reorder-label-09-1.diff
+ ++ optional (atLeast14 && !canApplyIainsDarwinPatches) ./cfi_startproc-reorder-label-14-1.diff
+-# backports of https://gcc.gnu.org/bugzilla/show_bug.cgi?id=118501
+-#          and https://gcc.gnu.org/bugzilla/show_bug.cgi?id=118892
+-#          and https://gcc.gnu.org/bugzilla/show_bug.cgi?id=119133
+-# (hopefully all three will be included in the upcoming 14.3.0 release)
+-++ optional is14 ./14/aarch64-fix-ice-subreg.patch
  
-   src = fetchFromGitHub {
-     owner = "linux-audit";
-     repo = "audit-userspace";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SgMt1MmcH7r7O6bmJCetRg3IdoZXAXjVJyeu0HRfyf8=";
-+    hash = "sha256-MWlHaGue7Ca8ks34KNg74n4Rfj8ivqAhLOJHeyE2Q04=";
-   };
+ ## 2. Patches relevant to gcc>=12 on specific platforms ####################################
  
-   patches = [
--    # nix configures most stuff by symlinks, e.g. in /etc
--    # thus, for plugins to be picked up, symlinks must be allowed
--    # https://github.com/linux-audit/audit-userspace/pull/467
--    (fetchpatch {
--      url = "https://github.com/linux-audit/audit-userspace/pull/467/commits/dbefc642b3bd0cafe599fcd18c6c88cb672397ee.patch?full_index=1";
--      hash = "sha256-Ksn/qKBQYFAjvs1OVuWhgWCdf4Bdp9/a+MrhyJAT+Bw=";
--    })
--    (fetchpatch {
--      url = "https://github.com/linux-audit/audit-userspace/pull/467/commits/50094f56fefc0b9033ef65e8c4f108ed52ef5de5.patch?full_index=1";
--      hash = "sha256-CJKDLdlpsCd+bG6j5agcnxY1+vMCImHwHGN6BXURa4c=";
--    })
--    (fetchpatch {
--      url = "https://github.com/linux-audit/audit-userspace/pull/467/commits/5e75091abd297807b71b3cfe54345c2ef223939a.patch?full_index=1";
--      hash = "sha256-LPpO4PH/3MyCJq2xhmhhcnFeK3yh7LK6Mjypuvhacu4=";
--    })
-+    # https://github.com/linux-audit/audit-userspace/pull/476
-+    ./musl.patch
-   ];
- 
-   postPatch = ''
-@@ -54,6 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
-                      "${linuxHeaders}/include/linux/audit.h"
-   '';
- 
-+  # https://github.com/linux-audit/audit-userspace/issues/474
-+  # building databuf_test fails otherwise, as that uses hidden symbols only available in the static builds
-+  dontDisableStatic = true;
-+
-   outputs = [
-     "bin"
-     "lib"
+diff --git a/pkgs/development/compilers/gcc/versions.nix b/pkgs/development/compilers/gcc/versions.nix
+index 3f9debb2d742..63921abef84d 100644
+--- a/pkgs/development/compilers/gcc/versions.nix
++++ b/pkgs/development/compilers/gcc/versions.nix
+@@ -1,7 +1,7 @@
+ let
+   majorMinorToVersionMap = {
+     "15" = "15.1.0";
+-    "14" = "14.2.1.20250322";
++    "14" = "14.3.0";
+     "13" = "13.3.0";
+     "12" = "12.4.0";
+     "11" = "11.5.0";
+@@ -18,7 +18,7 @@ let
+       # 3 digits: releases (14.2.0)
+       # 4 digits: snapshots (14.2.1.20250322)
+       "15.1.0" = "sha256-4rCewhZg8B/s/7cV4BICZSFpQ/A40OSKmGhxPlTwbOo=";
+-      "14.2.1.20250322" = "sha256-I3ROhiU4jYaB2aci2Z3B/mvLLTjBBoCF1CL7uiHTmUM=";
++      "14.3.0" = "sha256-4Nx3KXYlYxrI5Q+pL//v6Jmk63AlktpcMu8E4ik6yjo=";
+       "13.3.0" = "sha256-CEXpYhyVQ6E/SE6UWEpJ/8ASmXDpkUYkI1/B0GGgwIM=";
+       "12.4.0" = "sha256-cE9lJgTMvMsUvavzR4yVEciXiLEss7v/3tNzQZFqkXU=";
+       "11.5.0" = "sha256-puIYaOrVRc+H8MAfhCduS1KB1nIJhZHByJYkHwk2NHg=";
