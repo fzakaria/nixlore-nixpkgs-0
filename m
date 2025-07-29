@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpthread-stubs: set platforms back to unix
-Date: Tue, 29 Jul 2025 19:06:39 +0000
-Message-ID: <429338.merged.1753815999@nixpkgs.nixlore.dev>
-In-Reply-To: <429338@nixpkgs.nixlore.dev>
-References: <429338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libhsts: fix build with gettext 0.25.0, adopt; wget2: fix build with gettext 0.25.0
+Date: Tue, 29 Jul 2025 19:09:19 +0000
+Message-ID: <429170.rc2240719391@nixpkgs.nixlore.dev>
+In-Reply-To: <429170.rc2240657816@nixpkgs.nixlore.dev>
+References: <429170@nixpkgs.nixlore.dev> <429170.rc2240657816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429338
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429170#discussion_r2240719391
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9136a4946103d408c18c3fc4b41ad06437b66fcd.
+> diff --git a/pkgs/by-name/li/libhsts/package.nix b/pkgs/by-name/li/libhsts/package.nix
+> @@ -2,37 +2,48 @@
+> [...]
+> -
+> +  hsts_list =
+> +    runCommand "transport_security_state_static.json"
+> +      {
+> +        nativeBuildInputs = [ zstd ];
+> +      }
+> +      ''
+> +        tar -xvf ${chromium.passthru.browser.chromiumDeps.src} ./net/http/transport_security_state_static.json
+
+And the library didn't have a release in all that time. I think it is just done.
