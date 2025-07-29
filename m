@@ -1,40 +1,19 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komikku: 1.82.0 -> 1.83.0
-Date: Tue, 29 Jul 2025 14:50:46 +0000
-Message-ID: <429379.patch.b41c142c6305@nixpkgs.nixlore.dev>
-In-Reply-To: <429379@nixpkgs.nixlore.dev>
-References: <429379@nixpkgs.nixlore.dev>
+Subject: Re: darktable: depends on insecure libsoup_2_4
+Date: Tue, 29 Jul 2025 14:52:38 +0000
+Message-ID: <429268.c3132913126@nixpkgs.nixlore.dev>
+In-Reply-To: <429268@nixpkgs.nixlore.dev>
+References: <429268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429379/commits/b41c142c6305e5fb49c898e56b80c5ba3ebe51d9
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429268#issuecomment-3132913126
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komikku/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`osm-gps-map` hasn't had a release since 2021, although they've moved to `libsoup` 3 in the development branch. Since it's unclear when they'll have a new release, and since darktable (apparently?) depends not on a specific version but on whatever is in the package repos where it's being built, is it possible to update the nixpkgs `osm-gps-map` to a use newer (non-release) commit instead of using the 2021 release?
 
-diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
-index 30755a5ecfb2..83603a29bb42 100644
---- a/pkgs/by-name/ko/komikku/package.nix
-+++ b/pkgs/by-name/ko/komikku/package.nix
-@@ -23,7 +23,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.82.0";
-+  version = "1.83.0";
-   pyproject = false;
- 
-   src = fetchFromGitea {
-@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     tag = "v${version}";
--    hash = "sha256-F+RlfnKnMqlPTk1iv79ah/UaEjd7Og+gV1YVsZqkIBk=";
-+    hash = "sha256-cwNSjzCy4lv71O3XAcDXVF+75MhQ6gMrMz/IuePCdak=";
-   };
- 
-   nativeBuildInputs = [
+Or would it be better to patch darktable to remove the dependency? Or leave it insecure? And/or encourage darktable to remove or replace the dependency? I don't know if it's viable or reasonable to ask `osm-gps-map` to speed up development:
+
+https://github.com/user-attachments/assets/9dba483b-87bd-4887-a1a9-2cf393464919
