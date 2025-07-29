@@ -1,60 +1,27 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audacity: unbreak
-Date: Tue, 29 Jul 2025 12:03:52 +0000
-Message-ID: <429334.patch.4965a358b196@nixpkgs.nixlore.dev>
-In-Reply-To: <429334@nixpkgs.nixlore.dev>
-References: <429334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oniux: 0.5.0 -> 0.6.0
+Date: Tue, 29 Jul 2025 12:04:05 +0000
+Message-ID: <429327.c3132165799@nixpkgs.nixlore.dev>
+In-Reply-To: <429327@nixpkgs.nixlore.dev>
+References: <429327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429334/commits/4965a358b19647194580c09da7fbf1ae3d017217
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429327#issuecomment-3132165799
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/audacity/package.nix     |  5 +++++
- pkgs/by-name/au/audacity/rapidjson.patch | 18 ++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/au/audacity/rapidjson.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/au/audacity/package.nix b/pkgs/by-name/au/audacity/package.nix
-index 563324bd94c4..60a0ce057c2a 100644
---- a/pkgs/by-name/au/audacity/package.nix
-+++ b/pkgs/by-name/au/audacity/package.nix
-@@ -70,6 +70,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-kESKpIke9Xi4A55i3mUu1JkDjp8voBJBixiAK8pUkKA=";
-   };
- 
-+  patches = [
-+    # Introduced by https://github.com/Tencent/rapidjson/commit/b1c0c2843fcb2aca9ecc650fc035c57ffc13697c#diff-2f1bcf2729ff7c408adb0c2cc2cfa01602bd5646b05b3e4bc7e46b606035d249R21
-+    ./rapidjson.patch
-+  ];
-+
-   postPatch = ''
-     mkdir src/private
-     substituteInPlace scripts/build/macOS/fix_bundle.py \
-diff --git a/pkgs/by-name/au/audacity/rapidjson.patch b/pkgs/by-name/au/audacity/rapidjson.patch
-new file mode 100644
-index 000000000000..66a64088e014
---- /dev/null
-+++ b/pkgs/by-name/au/audacity/rapidjson.patch
-@@ -0,0 +1,18 @@
-+diff --git a/cmake-proxies/cmake-modules/dependencies/rapidjson.cmake b/cmake-proxies/cmake-modules/dependencies/rapidjson.cmake
-+index ba95962..66a96a8 100644
-+--- a/cmake-proxies/cmake-modules/dependencies/rapidjson.cmake
-++++ b/cmake-proxies/cmake-modules/dependencies/rapidjson.cmake
-+@@ -2,8 +2,11 @@
-+ 
-+ if(NOT ${_OPT}use_rapidjson STREQUAL "off")
-+    if(NOT TARGET rapidjson::rapidjson)
-+-      if(TARGET rapidjson)
-+-         add_library( rapidjson::rapidjson ALIAS rapidjson )
-++      if(TARGET RapidJSON)
-++         if(NOT TARGET rapidjson)
-++            add_library(rapidjson ALIAS RapidJSON)
-++         endif()
-++         add_library( rapidjson::rapidjson ALIAS RapidJSON )
-+       else()
-+          # At least on Arch RapidJSONConfig.cmake does not define a target at all
-+          # so we have to do it ourselves
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 429327`
+Commit: `e2d1a15821708917aab469c04661de5a7667fbcb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oniux
