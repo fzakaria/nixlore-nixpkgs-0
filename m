@@ -1,29 +1,107 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "evilbulgarian" <evilbulgarian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfaview: add xcb-util-cursor dependency
-Date: Tue, 29 Jul 2025 15:28:04 +0000
-Message-ID: <429348.c3133038121@nixpkgs.nixlore.dev>
-In-Reply-To: <429348@nixpkgs.nixlore.dev>
-References: <429348@nixpkgs.nixlore.dev>
+Subject: pihole-ftl: configFile access of dnsmasq broken
+Date: Tue, 29 Jul 2025 15:28:37 +0000
+Message-ID: <429395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429348#issuecomment-3133038121
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429395
+X-GitHub-Login: evilbulgarian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The purpose of this PR is to allow `nixpkgs-review` to succeed.
+### Nixpkgs version
 
-This package builds, because it does not build anything.
-It takes a precompiled binary and puts it in the output folder.
+- Unstable (25.11)
 
-The problem is, the binary is linked against `libxcb-cursor.so.0`.
-While it can't affect your build, it might still impose runtime problems.
+### Describe the bug
 
-Which is why `nixpkgs-review` fails without this patch.
-You can verify this by running it on the PR I opened this morning, before I knew `nixpkgs-review`.
+After recent commit by @rhoriguchi to dnsmasq module breaks pihole accessing the config file
 
-There's another approach we might take.
-If we knew that `libxcb-cursor.so.0` was unused and only linked by mistake, we could add it to the respective ignore list of `autoPatchelf`.
+### Steps to reproduce
 
-But as I do not have access to the sources, I cannot guarantee that :)
+1) nix build with:
+```
+  services.pihole-ftl = {
+    enable = true;
+    useDnsmasqConfig = true;
+    settings = {
+      webserver.port = "9077";
+    };
+  };
+```
+
+### Expected behaviour
+
+build success
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+… while evaluating the option `system.build.toplevel':
+
+       … while evaluating definitions from `/nix/store/wkdwg3b7858jvv53vp7qzbrskg3hrkvc-source/nixos/modules/system/activation/top-level.nix':
+
+       … while evaluating the option `system.systemBuilderArgs':
+
+       … while evaluating definitions from `/nix/store/wkdwg3b7858jvv53vp7qzbrskg3hrkvc-source/nixos/modules/system/activation/activatable-system.nix':
+
+       … while evaluating the option `system.activationScripts.etc.text':
+
+       … while evaluating definitions from `/nix/store/wkdwg3b7858jvv53vp7qzbrskg3hrkvc-source/nixos/modules/system/etc/etc-activation.nix':
+
+       … while evaluating definitions from `/nix/store/wkdwg3b7858jvv53vp7qzbrskg3hrkvc-source/nixos/modules/system/etc/etc.nix':
+
+       … while evaluating the option `environment.etc."pihole/pihole.toml".source':
+
+       … while evaluating definitions from `/nix/store/87g4h52cky11p0y4w3d8n4b4fb64pg4l-source/nixos/modules/services/networking/pihole-ftl.nix':
+
+       … while evaluating the option `services.dnsmasq.configFile':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: The option `services.dnsmasq.configFile' was accessed but has no value defined. Try setting the option.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.5, NixOS, 25.05 (Warbler), 25.05.20250713.dfcd5b9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/store/zk8v61cpk1wprp9ld5ayc1g5fq4pdkwv-source`
+
+### Notify maintainers
+
+@rhoriguchi 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/429395
