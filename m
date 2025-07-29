@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-eval-jobs: 2.29.0 -> 2.30.0
-Date: Tue, 29 Jul 2025 03:26:40 +0000
-Message-ID: <425954.merged.1753759600@nixpkgs.nixlore.dev>
-In-Reply-To: <425954@nixpkgs.nixlore.dev>
-References: <425954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.3.0 -> 1.6.0
+Date: Tue, 29 Jul 2025 04:19:12 +0000
+Message-ID: <425906.merged.1753762752@nixpkgs.nixlore.dev>
+In-Reply-To: <425906@nixpkgs.nixlore.dev>
+References: <425906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425954
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425906
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a1bee7a29c5b1f5c3f4c33505ef5a06e706c6f0.
+Merged into master as 46da9ea777d50545ab3ab372b77397bc7677457c.
