@@ -1,18 +1,17 @@
-From: "chrisheib" <chrisheib@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsoup_2_4: mark vulnerable
-Date: Mon, 28 Jul 2025 22:27:47 +0000
-Message-ID: <427813.c3130038202@nixpkgs.nixlore.dev>
-In-Reply-To: <427813@nixpkgs.nixlore.dev>
-References: <427813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: arrow 19 compilation fix with protobuf 30; snappy: restore of RTTI patch
+Date: Tue, 29 Jul 2025 00:32:53 +0000
+Message-ID: <427905.r3064876467@nixpkgs.nixlore.dev>
+In-Reply-To: <427905@nixpkgs.nixlore.dev>
+References: <427905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427813#issuecomment-3130038202
-X-GitHub-Login: chrisheib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427905#pullrequestreview-3064876467
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got unexpectedly hit by this today on nixos unstable on rebuilding the config (no flakes, no home manager):
-`error: Package ‘libsoup-2.74.3’ in /nix/store/n8dygvqyyysa9ymvz4fc08d0l3ks7nk6-nixos/nixos/pkgs/development/libraries/libsoup/default.nix:134 is marked as insecure, refusing to evaluate.`
+Approved.
 
-I don't include any of the above mentioned packages directly, so I guess its a dependency of something. Is there an easy way to find out which of my included packages depends on it?
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
