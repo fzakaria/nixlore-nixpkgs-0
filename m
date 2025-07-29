@@ -1,15 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] Merge staging-next-25.05 into staging-25.05
-Date: Tue, 29 Jul 2025 06:03:50 +0000
-Message-ID: <429274.patch.d3f95e66d434@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] libopenmpt: 0.7.13 -> 0.7.14
+Date: Tue, 29 Jul 2025 06:03:51 +0000
+Message-ID: <429274.patch.39f644b954fc@nixpkgs.nixlore.dev>
 In-Reply-To: <429274@nixpkgs.nixlore.dev>
 References: <429274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/d3f95e66d4345f05384d908de89570cd0f9f3ec5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/39f644b954fcb15a520bbd677fa736b9aa43d47c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d3f95e66d4345f05384d908de89570cd0f9f3ec5 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/li/libopenmpt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libopenmpt/package.nix b/pkgs/by-name/li/libopenmpt/package.nix
+index b9a7c8fd31b5..751bda912407 100644
+--- a/pkgs/by-name/li/libopenmpt/package.nix
++++ b/pkgs/by-name/li/libopenmpt/package.nix
+@@ -17,7 +17,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libopenmpt";
+-  version = "0.7.13";
++  version = "0.7.14";
+ 
+   outputs = [
+     "out"
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
+-    hash = "sha256-3NfN5PnEmOtJbEVW4cG4E1Pip0dH6CcKQlZRF+pC4fE=";
++    hash = "sha256-riGP7KwHSUeP6e23FZqzKkkEc2rRxaEQNXfRjmic09k=";
+   };
+ 
+   enableParallelBuilding = true;
