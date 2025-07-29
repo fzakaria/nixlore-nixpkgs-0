@@ -1,117 +1,53 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ntpd-rs: hardening
-Date: Tue, 29 Jul 2025 16:29:44 +0000
-Message-ID: <429403.patch.c404e243be64@nixpkgs.nixlore.dev>
-In-Reply-To: <429403@nixpkgs.nixlore.dev>
-References: <429403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-committer: init at 0-unstable-2024-07-09
+Date: Tue, 29 Jul 2025 16:32:21 +0000
+Message-ID: <429404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429403/commits/c404e243be642c0c2bf2f4fbc7f35ae819ca5d07
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429404
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/networking/ntp/ntpd-rs.nix       | 81 +++++++++++++++++++
- 1 file changed, 81 insertions(+)
+## Things done
 
-diff --git a/nixos/modules/services/networking/ntp/ntpd-rs.nix b/nixos/modules/services/networking/ntp/ntpd-rs.nix
-index f80ffa2d82cb..89735696616c 100644
---- a/nixos/modules/services/networking/ntp/ntpd-rs.nix
-+++ b/nixos/modules/services/networking/ntp/ntpd-rs.nix
-@@ -90,6 +90,49 @@ in
-           ""
-           "${lib.makeBinPath [ cfg.package ]}/ntp-daemon --config=${validateConfig configFile}"
-         ];
-+
-+        CapabilityBoundingSet = [
-+          "CAP_SYS_TIME"
-+          "CAP_NET_BIND_SERVICE"
-+        ];
-+        AmbientCapabilities = [
-+          "CAP_SYS_TIME"
-+          "CAP_NET_BIND_SERVICE"
-+        ];
-+        LimitCORE = 0;
-+        LimitNOFILE = 65535;
-+        LockPersonality = true;
-+        MemorySwapMax = 0;
-+        MemoryZSwapMax = 0;
-+        PrivateTmp = true;
-+        ProcSubset = "pid";
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        Restart = "on-failure";
-+        RestartSec = "10s";
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+          "AF_NETLINK"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "@resources"
-+          "@network-io"
-+          "@clock"
-+        ];
-+        NoNewPrivileges = true;
-+        UMask = "0077";
-       };
-     };
- 
-@@ -103,6 +146,44 @@ in
-           ""
-           "${lib.makeBinPath [ cfg.package ]}/ntp-metrics-exporter --config=${validateConfig configFile}"
-         ];
-+
-+        CapabilityBoundingSet = [ ];
-+        LimitCORE = 0;
-+        LimitNOFILE = 65535;
-+        LockPersonality = true;
-+        MemorySwapMax = 0;
-+        MemoryZSwapMax = 0;
-+        PrivateTmp = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        PrivateDevices = true;
-+        RestrictSUIDSGID = true;
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "@network-io"
-+          "~@privileged"
-+          "~@resources"
-+          "~@mount"
-+        ];
-+        NoNewPrivileges = true;
-+        UMask = "0077";
-       };
-     };
-   };
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429404
+base-commit: c4d5ad04f949c1c0b22f48c3917bc2f8a969b729
