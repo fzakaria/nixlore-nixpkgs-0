@@ -1,46 +1,42 @@
 From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] kopia: 0.20.1 -> 0.21.1
-Date: Tue, 29 Jul 2025 11:28:24 +0000
-Message-ID: <429323.patch.f0449a4887ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] kopia: replace gitUpdater with nix-update script
+Date: Tue, 29 Jul 2025 11:28:25 +0000
+Message-ID: <429323.patch.2442167ed1e1@nixpkgs.nixlore.dev>
 In-Reply-To: <429323@nixpkgs.nixlore.dev>
 References: <429323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429323/commits/f0449a4887ce1dda54b41553fce56385f5a1d50e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429323/commits/2442167ed1e1bf1901bede42c6cee2bd767b849d
 X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-
-  - https://github.com/kopia/kopia/releases/tag/v0.21.0
-  - https://github.com/kopia/kopia/releases/tag/v0.21.1
+gitUpdater does not update vendorHash and thus seems to prevent
+auto-updates via r-ryantm.
 ---
- pkgs/by-name/ko/kopia/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ko/kopia/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ko/kopia/package.nix b/pkgs/by-name/ko/kopia/package.nix
-index bc59cc327368..871ebd9a1dc4 100644
+index 871ebd9a1dc4..23ece9ef3d16 100644
 --- a/pkgs/by-name/ko/kopia/package.nix
 +++ b/pkgs/by-name/ko/kopia/package.nix
-@@ -11,16 +11,16 @@
+@@ -2,7 +2,7 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  gitUpdater,
++  nix-update-script,
+   installShellFiles,
+   stdenv,
+   testers,
+@@ -38,7 +38,7 @@ buildGoModule rec {
+   '';
  
- buildGoModule rec {
-   pname = "kopia";
--  version = "0.20.1";
-+  version = "0.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "kopia";
-     repo = "kopia";
-     tag = "v${version}";
--    hash = "sha256-hKtrHv7MQjA/AQ/frjP2tPT6zqVPPGnBxYuhWtUgIl0=";
-+    hash = "sha256-0i8bKah3a7MrgzATysgFCsmDZxK9qH+4hmBMW+GR9/4=";
-   };
- 
--  vendorHash = "sha256-npNSNlS8gvbxtB4KeaiSsCUzxwJ0kwvnzDda/CZRVmM=";
-+  vendorHash = "sha256-x5WIwYvQtbR72jqdD+O4Wg+4/qs24aqNeBuron/0ztk=";
- 
-   subPackages = [ "." ];
- 
+   passthru = {
+-    updateScript = gitUpdater { rev-prefix = "v"; };
++    updateScript = nix-update-script { };
+     tests = {
+       kopia-version = testers.testVersion {
+         package = kopia;
