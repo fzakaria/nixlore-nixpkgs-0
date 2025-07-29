@@ -1,19 +1,49 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_20.llvm: fix test failure on riscv64
-Date: Tue, 29 Jul 2025 07:07:56 +0000
-Message-ID: <429279.r3065858525@nixpkgs.nixlore.dev>
-In-Reply-To: <429279@nixpkgs.nixlore.dev>
-References: <429279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dash-mpd-cli: deprecate phases
+Date: Tue, 29 Jul 2025 07:08:17 +0000
+Message-ID: <429185.c3131000287@nixpkgs.nixlore.dev>
+In-Reply-To: <429185@nixpkgs.nixlore.dev>
+References: <429185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429279#pullrequestreview-3065858525
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429185#issuecomment-3131000287
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks fine, but LLVM 20 is still supported, right? Can we ask upstream to backport this to 20?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Command: `nixpkgs-review pr 429185`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/16588938163
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dash-mpd-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dash-mpd-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dash-mpd-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dash-mpd-cli
