@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NixOS test framework: Add macOS VMs
-Date: Tue, 29 Jul 2025 08:05:06 +0000
-Message-ID: <429189.rc2238903625@nixpkgs.nixlore.dev>
-In-Reply-To: <429189.patch.e71cdb2426f0@nixpkgs.nixlore.dev>
-References: <429189@nixpkgs.nixlore.dev> <429189.patch.e71cdb2426f0@nixpkgs.nixlore.dev>
+Subject: Re: freecad: segfault when opening file
+Date: Tue, 29 Jul 2025 08:06:18 +0000
+Message-ID: <429237.c3131178380@nixpkgs.nixlore.dev>
+In-Reply-To: <429237@nixpkgs.nixlore.dev>
+References: <429237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429189#discussion_r2238903625
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429237#issuecomment-3131178380
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixos-test-driver/multi-os.nix b/nixos/tests/nixos-test-driver/multi-os.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  };
-> +  nodes = {
-> +    # A NixOS VM
-> +    rose = { };
-> +    # A macOS VM
-> +    daisy = {
-> +      system.stateVersion = 6;
-> +      virtualisation.diskImage = "${nixThePlanet.packages.${hostPkgs.stdenv.hostPlatform.system}.macos-ventura-image}";
+You want an overlay, something like this:
+```nix
+nixpkgs.overlays = [
+  (final: prev: {
+    coin3d = prev.coin3d.overrideAttrs {
+      src = fetchFromGitHub {
+        owner = "coin3d";
+        repo = "coin";
+        rev = "v4.0.3";
+        hash = "sha256-dUFmcUOdNc3ZFtr+Hnh3Q3OY/JA/WxmiRJiU2RFSSus=";
+      };
+    };
+  })
+];
+```
 
-Could this be an FOD?
+You can additionally override the `version` field, but that alone wouldn't suffice as it'd cause a hash mismatch on the fetcher. Overriding the `src` will work, but report the wrong version number if you don't also override the `version` (which is usually completely fine).
