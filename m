@@ -1,85 +1,59 @@
-From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pymol: modernize
-Date: Tue, 29 Jul 2025 19:47:12 +0000
-Message-ID: <429447.patch.b46ff3e4a747@nixpkgs.nixlore.dev>
-In-Reply-To: <429447@nixpkgs.nixlore.dev>
-References: <429447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ml-dtypes: 0.5.2 -> 0.5.3
+Date: Tue, 29 Jul 2025 19:47:31 +0000
+Message-ID: <429448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429447/commits/b46ff3e4a7478a5fc9427f33d603c5f7988bb675
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429448
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pymol/package.nix | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/py/pymol/package.nix b/pkgs/by-name/py/pymol/package.nix
-index 057016017578..fe5527d589ac 100644
---- a/pkgs/by-name/py/pymol/package.nix
-+++ b/pkgs/by-name/py/pymol/package.nix
-@@ -58,21 +58,21 @@ python3Packages.buildPythonApplication rec {
- 
-   # A script is already created by the `[project.scripts]` directive
-   # in `pyproject.toml`.
--  patches = [ 
-+  patches = [
-     ./script-already-exists.patch
- 
-     # Fix python3.13 and numpy 2 compatibility
-     (fetchpatch {
--      url="https://github.com/schrodinger/pymol-open-source/commit/fef4a026425d195185e84d46ab88b2bbd6d96cf8.patch";
-+      url = "https://github.com/schrodinger/pymol-open-source/commit/fef4a026425d195185e84d46ab88b2bbd6d96cf8.patch";
-       hash = "sha256-F/5UcYwgHgcMQ+zeigedc1rr3WkN9rhxAxH+gQfWKIY=";
-     })
-     (fetchpatch {
--      url="https://github.com/schrodinger/pymol-open-source/commit/97cc1797695ee0850621762491e93dc611b04165.patch";
-+      url = "https://github.com/schrodinger/pymol-open-source/commit/97cc1797695ee0850621762491e93dc611b04165.patch";
-       hash = "sha256-H2PsRFn7brYTtLff/iMvJbZ+RZr7GYElMSINa4RDYdA=";
-     })
-     # Fixes failing test testLoadPWG
-     (fetchpatch {
--      url="https://github.com/schrodinger/pymol-open-source/commit/17c6cbd96d52e9692fd298daec6c9bda273a8aad.patch";
-+      url = "https://github.com/schrodinger/pymol-open-source/commit/17c6cbd96d52e9692fd298daec6c9bda273a8aad.patch";
-       hash = "sha256-dcYRzUhiaGlR3CjQ0BktA5L+8lFyVdw0+hIz3Li7gDQ=";
-     })
-   ];
-@@ -95,8 +95,6 @@ python3Packages.buildPythonApplication rec {
-   ];
- 
-   buildInputs = [
--    python3Packages.numpy
--    python3Packages.pyqt5
-     qt5.qtbase
-     glew
-     glm
-@@ -110,6 +108,11 @@ python3Packages.buildPythonApplication rec {
-     msgpack
-   ];
- 
-+  dependencies = with python3Packages; [
-+    numpy
-+    pyqt5
-+  ];
-+
-   env.NIX_CFLAGS_COMPILE = "-I ${libxml2.dev}/include/libxml2";
- 
-   postInstall =
-@@ -173,12 +176,12 @@ python3Packages.buildPythonApplication rec {
-     wrapQtApp "$out/bin/pymol"
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     inherit description;
-     mainProgram = "pymol";
-     homepage = "https://www.pymol.org/";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-       natsukium
-       samlich
-     ];
+## Things done
+
+Diff: https://github.com/jax-ml/ml_dtypes/compare/refs/tags/v0.5.2...refs/tags/v0.5.3
+Changelog: https://github.com/jax-ml/ml_dtypes/releases/tag/v0.5.3
+
+cc @samuela
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429448
+base-commit: 1c1ef2b4493c419f8a410715939d050d3bb6b596
