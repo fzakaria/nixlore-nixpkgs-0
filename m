@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomplate: 4.3.2 -> 4.3.3
-Date: Tue, 29 Jul 2025 12:04:10 +0000
-Message-ID: <429335.patch.2d20d6e765b1@nixpkgs.nixlore.dev>
-In-Reply-To: <429335@nixpkgs.nixlore.dev>
-References: <429335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_20.llvm: fix test failure on riscv64
+Date: Tue, 29 Jul 2025 12:04:28 +0000
+Message-ID: <429279.rc2239584517@nixpkgs.nixlore.dev>
+In-Reply-To: <429279.patch.91c5721b41c7@nixpkgs.nixlore.dev>
+References: <429279@nixpkgs.nixlore.dev> <429279.patch.91c5721b41c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429335/commits/2d20d6e765b1ddf4cfe0f0e0036022bd06b1badb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429279#discussion_r2239584517
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gomplate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -294,7 +294,18 @@ stdenv.mkDerivation (
+>        ++
+>          lib.optional (lib.versionAtLeast release_version "15")
+>            # Just like the `llvm-lit-cfg` patch, but for `polly`.
+> -          (getVersionFile "llvm/polly-lit-cfg-add-libs-to-dylib-path.patch");
+> +          (getVersionFile "llvm/polly-lit-cfg-add-libs-to-dylib-path.patch")
+> +      ++
+> +        lib.optional (lib.versions.major release_version == "20" && stdenv.hostPlatform.isRiscV)
 
-diff --git a/pkgs/by-name/go/gomplate/package.nix b/pkgs/by-name/go/gomplate/package.nix
-index f8baaa8bff23..f04bc2fa8f89 100644
---- a/pkgs/by-name/go/gomplate/package.nix
-+++ b/pkgs/by-name/go/gomplate/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gomplate";
--  version = "4.3.2";
-+  version = "4.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "hairyhenderson";
-     repo = "gomplate";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-94zZuig/AN/UzZx66YbrkBX2Nq+/gPLXlcOz1ar8weE=";
-+    hash = "sha256-LhCOpXptsZLoVXYH2u+YIXPlqNTMQ3tQt+KY8c54oA0=";
-   };
- 
--  vendorHash = "sha256-AS69mXZ5Faedj1cv7bfOfBfvdMQrCH1o9p6UN/O8ZLs=";
-+  vendorHash = "sha256-lesPZAnN7K6hWYqAB69pGo4fVQAQH0VTh4DBtl2yhg8=";
- 
-   ldflags = [
-     "-s"
+Oh, I missed that this was platform-conditional — we generally avoid that because it makes it difficult to notice when it no longer applies or otherwise doesn't work when building for other platforms.  If you feel like opening a PR in a few hours to staging once this change shows up there to drop the `isRiscV` check, that would be nice.
