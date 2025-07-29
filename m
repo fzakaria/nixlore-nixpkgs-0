@@ -1,19 +1,27 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitmux: 0.11.2 -> 0.11.3
-Date: Tue, 29 Jul 2025 11:12:42 +0000
-Message-ID: <429194.r3066935549@nixpkgs.nixlore.dev>
-In-Reply-To: <429194@nixpkgs.nixlore.dev>
-References: <429194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tui-journal: 0.16.0 -> 0.16.1
+Date: Tue, 29 Jul 2025 11:13:05 +0000
+Message-ID: <429129.c3131974357@nixpkgs.nixlore.dev>
+In-Reply-To: <429129@nixpkgs.nixlore.dev>
+References: <429129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429194#pullrequestreview-3066935549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429129#issuecomment-3131974357
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Command: `nixpkgs-review pr 429129`
+Commit: `f463fe3071138d58c06a06e2cad38044d08acbea`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tui-journal
