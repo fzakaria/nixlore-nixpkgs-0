@@ -1,15 +1,49 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.dbaeumer.vscode-eslint: 3.0.13 -> 3.0.15
-Date: Tue, 29 Jul 2025 13:46:34 +0000
-Message-ID: <429351.merged.1753796794@nixpkgs.nixlore.dev>
-In-Reply-To: <429351@nixpkgs.nixlore.dev>
-References: <429351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-statuses: 0.4.0 -> 0.5.1
+Date: Tue, 29 Jul 2025 13:46:52 +0000
+Message-ID: <429319.c3132614903@nixpkgs.nixlore.dev>
+In-Reply-To: <429319@nixpkgs.nixlore.dev>
+References: <429319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429351
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429319#issuecomment-3132614903
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37455cf5a7def950a784292d5e49302bc11be7da.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 429319`
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16597667188
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-statuses
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-statuses
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- git-statuses
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- git-statuses
