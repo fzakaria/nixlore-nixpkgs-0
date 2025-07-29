@@ -1,41 +1,27 @@
-From: "Jan-Niklas Burfeind" <git@aiyionpri.me>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alfaview: add xcb-util-cursor dependency
-Date: Tue, 29 Jul 2025 13:11:37 +0000
-Message-ID: <429348.patch.0f3f6a9df50f@nixpkgs.nixlore.dev>
-In-Reply-To: <429348@nixpkgs.nixlore.dev>
-References: <429348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anarch-re: init at z2
+Date: Tue, 29 Jul 2025 13:11:42 +0000
+Message-ID: <429114.rc2239792515@nixpkgs.nixlore.dev>
+In-Reply-To: <429114.rc2237858004@nixpkgs.nixlore.dev>
+References: <429114@nixpkgs.nixlore.dev> <429114.rc2237858004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429348/commits/0f3f6a9df50fe02bbe76df2e16cc76d5a88bfca5
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429114#discussion_r2239792515
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in order to provide libxcb-cursor.so.0
+> diff --git a/pkgs/by-name/an/anarch-re/package.nix b/pkgs/by-name/an/anarch-re/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "anarch-re";
+> +  version = "2";
+> +
+> +  src = fetchFromSourcehut {
+> +    owner = "~marcin-serwin";
+> +    repo = "anarch-re";
+> +    rev = "z${finalAttrs.version}";
 
-Signed-off-by: Jan-Niklas Burfeind <git@aiyionpri.me>
----
- pkgs/by-name/al/alfaview/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/al/alfaview/package.nix b/pkgs/by-name/al/alfaview/package.nix
-index 69b9f0873523..d84bb83bec68 100644
---- a/pkgs/by-name/al/alfaview/package.nix
-+++ b/pkgs/by-name/al/alfaview/package.nix
-@@ -21,6 +21,7 @@
-   libgbm,
-   openssl,
-   systemd,
-+  xcb-util-cursor,
-   xorg,
- }:
- 
-@@ -59,6 +60,7 @@ stdenv.mkDerivation rec {
-     openssl
-     stdenv.cc.cc
-     systemd
-+    xcb-util-cursor
-     xorg.libX11
-     xorg.xcbutilwm
-     xorg.xcbutilimage
+That does not work. See: https://nixos.org/manual/nixpkgs/stable/#fetchfromsourcehut
