@@ -1,57 +1,71 @@
-From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
+From: "Kieran Klukas" <me@dunkirk.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rapidraw: 1.2.12 -> 1.3.2
-Date: Tue, 29 Jul 2025 23:51:31 +0000
-Message-ID: <429489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rapidraw: 1.2.12 to 1.3.2
+Date: Tue, 29 Jul 2025 23:51:32 +0000
+Message-ID: <429489.patch.ab65ee3bfe88@nixpkgs.nixlore.dev>
+In-Reply-To: <429489@nixpkgs.nixlore.dev>
+References: <429489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429489/commits/ab65ee3bfe88d16b8b0c72b4d844351dd5a9dc07
 X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated rapidraw to new minor version `1.3.1` from `1.2.12`. Also moved the removal of the bundled `onnxruntime` to postInstall and symlinked the onnxruntime `libonnxruntime.so` as well as fixing the `Category` section being blank in the desktop file.
-
 https://github.com/CyberTimon/RapidRAW/releases/tag/v1.3.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ra/rapidraw/package.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429489
-base-commit: 4edcaa1606718d60da19493212dd677fe2405a04
+diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+index 79d0837f218b..bafcc3aea287 100644
+--- a/pkgs/by-name/ra/rapidraw/package.nix
++++ b/pkgs/by-name/ra/rapidraw/package.nix
+@@ -34,16 +34,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rapidraw";
+-  version = "1.2.12";
++  version = "1.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "CyberTimon";
+     repo = "RapidRAW";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KF7HXkR6Iuwxh/S3M3BojzAau/tVE+3Lycp4SYI1GG4=";
++    hash = "sha256-j9Mpg3o90/PdKlSpJEePcnXZoO2BfnGtJEielM/5/uQ=";
+   };
+ 
+-  cargoHash = "sha256-3YeAK7FaBs70DqAoQQlCoqakgPUehE83+bedCwFGFVk=";
++  cargoHash = "sha256-emwlK16NgeTYyQevWD4baHUxMP5xWJsKpQp/q5krAhQ=";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+@@ -109,13 +109,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # needs to be declared twice annoyingly
+   ORT_STRATEGY = "system";
+ 
++  postInstall = ''
++    # Patch the .desktop file to set the Categories field
++    sed -i '/^Categories=/c\Categories=Graphics;Photography' "$out/share/applications/RapidRAW.desktop"
++
++    # Ensure the resources directory exists before linking
++    mkdir -p $out/lib/RapidRAW/resources
++
++    # link the .so file
++    ln -sf ${onnxruntime}/lib/libonnxruntime.so $out/lib/RapidRAW/resources/libonnxruntime.so
++
++    # remove the .dylib file
++    rm -rf $out/lib/RapidRAW/resources/libonnxruntime.dylib
++  '';
++
+   postFixup = ''
+     wrapGApp $out/bin/rapidraw \
+       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs} \
+       --set ORT_STRATEGY "system" \
+       --set ORT_DYLIB_PATH "${onnxruntime}/lib/libonnxruntime.so"
+-
+-    rm -rf $out/lib/RapidRAW/resources
+   '';
+ 
+   meta = {
