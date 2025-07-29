@@ -1,49 +1,21 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dash-mpd-cli: deprecate phases
-Date: Tue, 29 Jul 2025 07:08:17 +0000
-Message-ID: <429185.c3131000287@nixpkgs.nixlore.dev>
-In-Reply-To: <429185@nixpkgs.nixlore.dev>
-References: <429185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: fix deselected test paths
+Date: Tue, 29 Jul 2025 07:15:50 +0000
+Message-ID: <429157.c3131023601@nixpkgs.nixlore.dev>
+In-Reply-To: <429157@nixpkgs.nixlore.dev>
+References: <429157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429185#issuecomment-3131000287
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429157#issuecomment-3131023601
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @ShamrockLee it broke because of the commit [6248978](https://github.com/NixOS/nixpkgs/commit/624897829bf52e44f4d1277200357e2ae7244a55)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Sorry for making the mistake and changing the semantics.
 
-Command: `nixpkgs-review pr 429185`
+> is there maybe similar errors in other packages?
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/16588938163
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dash-mpd-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dash-mpd-cli
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- dash-mpd-cli
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- dash-mpd-cli
+I implemented every change in #424782 manually.  Searching with the keyword "map" across the diff of PR #424782, it seems that similar mistake didn't occur to other packages.
