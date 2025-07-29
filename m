@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "danihek" <danihek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.13.14 -> 0.13.16
-Date: Tue, 29 Jul 2025 09:00:31 +0000
-Message-ID: <429290.r3066363914@nixpkgs.nixlore.dev>
-In-Reply-To: <429290@nixpkgs.nixlore.dev>
-References: <429290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hellwal: 1.0.4 -> 1.0.5
+Date: Tue, 29 Jul 2025 09:01:44 +0000
+Message-ID: <429241.c3131399535@nixpkgs.nixlore.dev>
+In-Reply-To: <429241@nixpkgs.nixlore.dev>
+References: <429241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429290#pullrequestreview-3066363914
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429241#issuecomment-3131399535
+X-GitHub-Login: danihek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
