@@ -1,15 +1,15 @@
-From: "miallo" <miallo@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim/plugins/vim-plugin-names: use development branch for nvim-treesitter
-Date: Tue, 29 Jul 2025 16:03:41 +0000
-Message-ID: <429397.closed.1753805021@nixpkgs.nixlore.dev>
-In-Reply-To: <429397@nixpkgs.nixlore.dev>
-References: <429397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.3.58 -> 0.3.80
+Date: Tue, 29 Jul 2025 16:04:49 +0000
+Message-ID: <429273.c3133165142@nixpkgs.nixlore.dev>
+In-Reply-To: <429273@nixpkgs.nixlore.dev>
+References: <429273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429397
-X-GitHub-Login: miallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429273#issuecomment-3133165142
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sadly, we need `--filter=opencode`. I openened an issue upstream (see https://github.com/sst/opencode/issues/1392).
