@@ -1,17 +1,19 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anarch-re: init at z2
-Date: Tue, 29 Jul 2025 15:30:38 +0000
-Message-ID: <429114.r3068108483@nixpkgs.nixlore.dev>
-In-Reply-To: <429114@nixpkgs.nixlore.dev>
-References: <429114@nixpkgs.nixlore.dev>
+Subject: Re: darktable: depends on insecure libsoup_2_4
+Date: Tue, 29 Jul 2025 15:32:09 +0000
+Message-ID: <429268.c3133051760@nixpkgs.nixlore.dev>
+In-Reply-To: <429268@nixpkgs.nixlore.dev>
+References: <429268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429114#pullrequestreview-3068108483
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429268#issuecomment-3133051760
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ok valid.
 
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+The current darktable depends on osm-gps-map (latest release 2021) which depends on the vulnerable libsoup yes.
+
+I suggested using dev because they upgraded to libsoup 3 but haven't had a release since.
