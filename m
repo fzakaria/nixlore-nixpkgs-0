@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
-Date: Tue, 29 Jul 2025 04:32:42 +0000
-Message-ID: <428972.merged.1753763562@nixpkgs.nixlore.dev>
-In-Reply-To: <428972@nixpkgs.nixlore.dev>
-References: <428972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] koka: 3.1.2 -> 3.2.2
+Date: Tue, 29 Jul 2025 05:16:44 +0000
+Message-ID: <428791.c3130725480@nixpkgs.nixlore.dev>
+In-Reply-To: <428791@nixpkgs.nixlore.dev>
+References: <428791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428791#issuecomment-3130725480
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae766afdc2310c4131492a2017a0c2aa8eea117b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428791`
+Commit: `0b5647dabd4a17cd03f43dc73143d63c13957cce`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- koka
