@@ -1,20 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] python3Packages.mechanize: add patch for python 3.13
-Date: Tue, 29 Jul 2025 17:48:16 +0000
-Message-ID: <429420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mechanize: add patch for python 3.13
+Date: Tue, 29 Jul 2025 17:48:17 +0000
+Message-ID: <429420.patch.fdfedd21bfa0@nixpkgs.nixlore.dev>
+In-Reply-To: <429420@nixpkgs.nixlore.dev>
+References: <429420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429420/commits/fdfedd21bfa00fc1c159b3e8aa807520f5208ada
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #416299.
+Hydra Failure: https://hydra.nixos.org/build/299849713
+Ref: https://github.com/python-mechanize/mechanize/pull/102
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 3eead8e782add3f11e9469ac370cd96b904c5dbb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/429420
-base-commit: e0edf257cee4b8eac64df41fba8a5f6bda13a225
+ pkgs/development/python-modules/mechanize/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/mechanize/default.nix b/pkgs/development/python-modules/mechanize/default.nix
+index 97fa01697e49..ae9aca2c360a 100644
+--- a/pkgs/development/python-modules/mechanize/default.nix
++++ b/pkgs/development/python-modules/mechanize/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
++  fetchpatch,
+   fetchPypi,
+   html5lib,
+   pytestCheckHook,
+@@ -20,6 +21,14 @@ buildPythonPackage rec {
+     hash = "sha256-HeqUf5vn6gq2EPe7xKTja0XWv9/O6imtPTiaiKGVfd8=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix-cookietests-python3.13.patch";
++      url = "https://github.com/python-mechanize/mechanize/commit/0c1cd4b65697dee4e4192902c9a2965d94700502.patch";
++      hash = "sha256-Xlx8ZwHkFbJqeWs+/fllYZt3CZRu9rD8bMHHPuUlRv4=";
++    })
++  ];
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [ html5lib ];
