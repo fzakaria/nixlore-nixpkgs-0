@@ -1,15 +1,50 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] Merge staging-next-25.05 into staging-25.05
-Date: Tue, 29 Jul 2025 06:03:46 +0000
-Message-ID: <429274.patch.e3e4c49f6d14@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] {hdr10plus,wezterm}: don't inherit useFetchCargoVendor
+Date: Tue, 29 Jul 2025 06:03:47 +0000
+Message-ID: <429274.patch.ff4d47b4bf2d@nixpkgs.nixlore.dev>
 In-Reply-To: <429274@nixpkgs.nixlore.dev>
 References: <429274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/e3e4c49f6d14a1f07d440f4fe98c8baa48509303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/ff4d47b4bf2dd49765fce082c8fce8565df0a19b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e3e4c49f6d14a1f07d440f4fe98c8baa48509303 is a merge and has no patch of its own.]
+(cherry picked from commit 90f01acc6c78709c8fbe62ac8169f9e21cfda124)
+---
+ pkgs/by-name/hd/hdr10plus/package.nix | 7 +------
+ pkgs/by-name/we/wezterm/headless.nix  | 1 -
+ 2 files changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/hd/hdr10plus/package.nix b/pkgs/by-name/hd/hdr10plus/package.nix
+index 675e5247256b..c17c963e3097 100644
+--- a/pkgs/by-name/hd/hdr10plus/package.nix
++++ b/pkgs/by-name/hd/hdr10plus/package.nix
+@@ -23,12 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "dev"
+   ];
+ 
+-  inherit (hdr10plus_tool)
+-    src
+-    useFetchCargoVendor
+-    cargoDeps
+-    cargoHash
+-    ;
++  inherit (hdr10plus_tool) src cargoDeps cargoHash;
+ 
+   nativeBuildInputs = [ cargo-c ];
+   buildInputs = [ fontconfig ];
+diff --git a/pkgs/by-name/we/wezterm/headless.nix b/pkgs/by-name/we/wezterm/headless.nix
+index dd2a4a0b8c03..96d0f6fcaf46 100644
+--- a/pkgs/by-name/we/wezterm/headless.nix
++++ b/pkgs/by-name/we/wezterm/headless.nix
+@@ -12,7 +12,6 @@ rustPlatform.buildRustPackage {
+     src
+     postPatch
+     cargoHash
+-    useFetchCargoVendor
+     meta
+     ;
+ 
