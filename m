@@ -1,27 +1,30 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caesium-image-compressor: init at 2.8.5
-Date: Tue, 29 Jul 2025 14:46:56 +0000
-Message-ID: <429347.rc2240110267@nixpkgs.nixlore.dev>
-In-Reply-To: <429347.rc2239865979@nixpkgs.nixlore.dev>
-References: <429347@nixpkgs.nixlore.dev> <429347.rc2239865979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: Fix arm64-apple-darwin builds
+Date: Tue, 29 Jul 2025 14:46:59 +0000
+Message-ID: <429353.rc2240110393@nixpkgs.nixlore.dev>
+In-Reply-To: <429353.patch.ec50b11d4f54@nixpkgs.nixlore.dev>
+References: <429353@nixpkgs.nixlore.dev> <429353.patch.ec50b11d4f54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429347#discussion_r2240110267
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429353#discussion_r2240110393
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libcaesium/package.nix b/pkgs/by-name/li/libcaesium/package.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
+> @@ -29,11 +30,22 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  };
-> +
-> +  cargoLock.lockFile = ./Cargo.lock;
-> +
-> +  postPatch = ''
-> +    ln -s ${./Cargo.lock} Cargo.lock
-> +  '';
-> +
+>    ];
+> -  postPatch = ''
+> -    rm -r vendor/raylib/{linux,macos,macos-arm64,wasm,windows}
+>  
+> -    patchShebangs --build build_odin.sh
+> -  '';
+> +  postPatch =
+> +    lib.optionalString (system == "aarch64-darwin") ''
 
-Oh, hm. Good question. Probably not. Yet another reason to file an issue upstream.
+```suggestion
+    lib.optionalString (stdenv.hostPlatform.system == "aarch64-darwin") ''
+```
+This is purer and safer
