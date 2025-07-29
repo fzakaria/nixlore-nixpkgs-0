@@ -1,31 +1,20 @@
-From: "ayanbanrj" <ayanbanrj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilator: 5.034 -> 5.038
-Date: Tue, 29 Jul 2025 12:17:05 +0000
-Message-ID: <429321.c3132217679@nixpkgs.nixlore.dev>
-In-Reply-To: <429321@nixpkgs.nixlore.dev>
-References: <429321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: add update script
+Date: Tue, 29 Jul 2025 12:18:49 +0000
+Message-ID: <429339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429321#issuecomment-3132217679
-X-GitHub-Login: ayanbanrj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429339
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #401636.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 429321`
-Commit: `e420df203cfda2f197902c495e0280c92e54f773`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- fusesoc
-- fusesoc.dist
-- hal-hardware-analyzer
-- veridian
-- verilator
+GitHub: https://github.com/NixOS/nixpkgs/pull/429339
+base-commit: 056a5cfcfabba23b6393dd228a81d8a95e0fbc92
