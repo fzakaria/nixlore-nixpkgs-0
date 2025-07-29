@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.gambatte: 0-unstable-2025-06-27 -> 0-unstable-2025-07-25
-Date: Tue, 29 Jul 2025 08:02:16 +0000
-Message-ID: <429289.r3066087576@nixpkgs.nixlore.dev>
-In-Reply-To: <429289@nixpkgs.nixlore.dev>
-References: <429289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NixOS test framework: Add macOS VMs
+Date: Tue, 29 Jul 2025 08:02:18 +0000
+Message-ID: <429189.rc2238896011@nixpkgs.nixlore.dev>
+In-Reply-To: <429189.patch.e71cdb2426f0@nixpkgs.nixlore.dev>
+References: <429189@nixpkgs.nixlore.dev> <429189.patch.e71cdb2426f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429289#pullrequestreview-3066087576
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429189#discussion_r2238896011
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/nixos-test-driver/multi-os/qemu-vm.nix b/nixos/tests/nixos-test-driver/multi-os/qemu-vm.nix
+> @@ -0,0 +1,352 @@
+> [...]
+> +        }
+> +        ''
+> +          mkdir -p $out/bin
+> +          ln -s ${config.system.build.toplevel} $out/system
+> +          ln -s ${hostPkgs.writeScript "run-nixos-vm" startVM} $out/bin/run-${config.system.name}-vm
+> +        '';
+> +    virtualisation.qemu.options = [
+> +      "-enable-kvm" # ??
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Is this intended to run on Linux or on macOS? There is no such thing as kvm on macOS.
