@@ -1,46 +1,55 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopls: 0.19.1 -> 0.20.0
-Date: Tue, 29 Jul 2025 12:12:06 +0000
-Message-ID: <429336.patch.9f811040ea0c@nixpkgs.nixlore.dev>
-In-Reply-To: <429336@nixpkgs.nixlore.dev>
-References: <429336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_20.llvm: always apply riscv64-specific patch
+Date: Tue, 29 Jul 2025 12:12:41 +0000
+Message-ID: <429337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429336/commits/9f811040ea0c0da839716556ce42fcb7c6d79085
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429337
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/golang/tools/compare/refs/tags/gopls/v0.19.1...gopls/v0.20.0
+See https://github.com/NixOS/nixpkgs/pull/429279#discussion_r2239584517
 
-Changelog: https://github.com/golang/tools/releases/tag/gopls/v0.20.0
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/go/gopls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/gopls/package.nix b/pkgs/by-name/go/gopls/package.nix
-index bf31ed9b5e94..989467a30011 100644
---- a/pkgs/by-name/go/gopls/package.nix
-+++ b/pkgs/by-name/go/gopls/package.nix
-@@ -11,17 +11,17 @@
- 
- buildGoLatestModule (finalAttrs: {
-   pname = "gopls";
--  version = "0.19.1";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "tools";
-     tag = "gopls/v${finalAttrs.version}";
--    hash = "sha256-QJnLJNgFtc/MmJ5WWooKcavnPPTYuM4XhUHcbwlvMLY=";
-+    hash = "sha256-DYYitsrdH4nujDFJgdkObEpgElhXI7Yk2IpA/EVVLVo=";
-   };
- 
-   modRoot = "gopls";
--  vendorHash = "sha256-P5wUGXmVvaRUpzmv/SPX8OpCXOCOg6nBI544puNOWCE=";
-+  vendorHash = "sha256-J6QcefSs4XtnktlzG+/+aY6fqkHGd9MMZqi24jAwcd0=";
- 
-   # https://github.com/golang/tools/blob/9ed98faa/gopls/main.go#L27-L30
-   ldflags = [ "-X main.version=v${finalAttrs.version}" ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429337
+base-commit: 0350489535d38cb0ca95d2d3355c772dd0f0855d
