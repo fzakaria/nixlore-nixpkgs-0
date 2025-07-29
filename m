@@ -1,48 +1,55 @@
-From: "vik" <vik@vidh.net>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filebot: fix mediainfo
-Date: Tue, 29 Jul 2025 17:21:33 +0000
-Message-ID: <429413.patch.13266e265f63@nixpkgs.nixlore.dev>
-In-Reply-To: <429413@nixpkgs.nixlore.dev>
-References: <429413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] re2: 2025-07-17 -> 2025-07-22
+Date: Tue, 29 Jul 2025 17:22:11 +0000
+Message-ID: <429414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429413/commits/13266e265f638f8aa9e01cea85675afd3d3d7f20
-X-GitHub-Login: vikrtd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429414
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-force filebot to use libmediainfo.so from nix
----
- pkgs/by-name/fi/filebot/package.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+Changes: https://github.com/google/re2/compare/2025-07-17...2025-07-22
 
-diff --git a/pkgs/by-name/fi/filebot/package.nix b/pkgs/by-name/fi/filebot/package.nix
-index ec542be40f16..51fda20db0df 100644
---- a/pkgs/by-name/fi/filebot/package.nix
-+++ b/pkgs/by-name/fi/filebot/package.nix
-@@ -56,7 +56,23 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     mkdir -p $out/opt $out/bin
-     # Since FileBot has dependencies on relative paths between files, all required files are copied to the same location as is.
--    cp -r filebot.sh lib/ jar/ $out/opt/
-+    cp -r filebot.sh jar/ $out/opt/
-+    # Copy lib based on platform and force filebot to use libmediainfo.so from nix
-+    local platformDir
-+    case "${stdenv.hostPlatform.system}" in
-+      "x86_64-linux")
-+        platformDir="Linux-x86_64"
-+        ;;
-+      "aarch64-linux")
-+        platformDir="Linux-aarch64"
-+        ;;
-+    esac
-+    if [ -n "$platformDir" ]; then
-+      mkdir -p "$out/opt/lib"
-+      cp -r "lib/$platformDir" "$out/opt/lib/"
-+      rm "$out/opt/lib/$platformDir/libmediainfo.so"
-+      ln -s "${libmediainfo}/lib/libmediainfo.so" "$out/opt/lib/$platformDir/"
-+    fi
-     # Filebot writes to $APP_DATA, which fails due to read-only filesystem. Using current user .local directory instead.
-     substituteInPlace $out/opt/filebot.sh \
-       --replace 'APP_DATA="$FILEBOT_HOME/data/$(id -u)"' 'APP_DATA=''${XDG_DATA_HOME:-$HOME/.local/share}/filebot/data' \
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429414
+base-commit: f03dd8ba7f2aa3ae489204b1aed97fe087c4d110
