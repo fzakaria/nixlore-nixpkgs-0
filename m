@@ -1,47 +1,51 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] psitransfer: add updateScript
-Date: Tue, 29 Jul 2025 00:25:33 +0000
-Message-ID: <429226.patch.640d1f3005fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] psitransfer: 2.2.0 -> 2.3.0
+Date: Tue, 29 Jul 2025 00:25:34 +0000
+Message-ID: <429226.patch.61a2aa95f771@nixpkgs.nixlore.dev>
 In-Reply-To: <429226@nixpkgs.nixlore.dev>
 References: <429226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429226/commits/640d1f3005fcb34e762a5f675685efd8c87b9157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429226/commits/61a2aa95f771d7b01ddc1c38a9910bdd5771845a
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/psi-4ward/psitransfer/releases/tag/v2.3.0
+Diff: https://github.com/psi-4ward/psitransfer/compare/v2.2.0...v2.3.0
 ---
- pkgs/by-name/ps/psitransfer/package.nix | 2 ++
- pkgs/by-name/ps/psitransfer/update.sh   | 8 ++++++++
- 2 files changed, 10 insertions(+)
- create mode 100755 pkgs/by-name/ps/psitransfer/update.sh
+ pkgs/by-name/ps/psitransfer/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ps/psitransfer/package.nix b/pkgs/by-name/ps/psitransfer/package.nix
-index 3d2acae9149c..529d71891438 100644
+index 529d71891438..64779298eaca 100644
 --- a/pkgs/by-name/ps/psitransfer/package.nix
 +++ b/pkgs/by-name/ps/psitransfer/package.nix
-@@ -48,6 +48,8 @@ buildNpmPackage (finalAttrs: {
+@@ -8,22 +8,22 @@
  
-   dontBuild = true;
+ buildNpmPackage (finalAttrs: {
+   pname = "psitransfer";
+-  version = "2.2.0";
++  version = "2.3.0";
  
-+  passthru.updateScript = ./update.sh;
-+
-   meta = {
-     description = "Simple open source self-hosted file sharing solution";
-     homepage = "https://github.com/psi-4ward/psitransfer";
-diff --git a/pkgs/by-name/ps/psitransfer/update.sh b/pkgs/by-name/ps/psitransfer/update.sh
-new file mode 100755
-index 000000000000..c4d410c717bf
---- /dev/null
-+++ b/pkgs/by-name/ps/psitransfer/update.sh
-@@ -0,0 +1,8 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p nix-update
-+
-+set -euo pipefail
-+
-+nix-update psitransfer --src-only --version-regex='^v(\d+\.\d+\.\d+)$'
-+nix-update psitransfer.app --version=skip
-+nix-update psitransfer --version=skip
+   src = fetchFromGitHub {
+     owner = "psi-4ward";
+     repo = "psitransfer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5o4QliAXgSZekIy0CNWfEuOxNl0uetL8C8RKUJ8HsNA=";
++    hash = "sha256-XUEvR8dWwFBbZdwVM8PQnYBc17SvGF5uO04vb/nAR2A=";
+   };
+ 
+-  npmDepsHash = "sha256-EW/Fej58LE/nbJomPtWvEjDveAUdo0jIWwC+ziN0gy0=";
++  npmDepsHash = "sha256-BZpd/fsuV77uj2bGZcqBpIuOq3YlUw2bxovOfu8b9iE=";
+ 
+   app = buildNpmPackage {
+     pname = "psitransfer-app";
+     inherit (finalAttrs) version src;
+ 
+-    npmDepsHash = "sha256-q7E+osWIf6VZ3JvxCXoZYeF28aMgmKP6EzQkksUUjeY=";
++    npmDepsHash = "sha256-zEGYv6TaHzgPCB3mHP2UMh8VkFqSBdrLuP5KjuEU0p8=";
+ 
+     postPatch = ''
+       # https://github.com/psi-4ward/psitransfer/pull/284
