@@ -1,70 +1,49 @@
-From: "djmaze" <djmaze@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?nvidia-x11:_CVE=E2=80=912025=E2=80=9123277_/_CVE=E2=80=912025?= =?utf-8?q?=E2=80=9123278_/_CVE=E2=80=912025=E2=80=9123279_/_CVE=E2=80=912?= =?utf-8?q?025=E2=80=9123286?=
-Date: Tue, 29 Jul 2025 06:21:11 +0000
-Message-ID: <429277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons.anki-quizlet-importer-extended: init at 2025.03.13
+Date: Tue, 29 Jul 2025 06:25:14 +0000
+Message-ID: <429258.c3130866134@nixpkgs.nixlore.dev>
+In-Reply-To: <429258@nixpkgs.nixlore.dev>
+References: <429258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429277
-X-GitHub-Login: djmaze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429258#issuecomment-3130866134
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 429258`
 
-linuxPackages.nvidiaPackages.production still is 570.153.02 on 25.05, which is vulnerable to several high severity CVEs. See [NVidia's announcement](https://nvidia.custhelp.com/app/answers/detail/a_id/5670).
-
-### Steps to reproduce
-
--
-
-### Expected behaviour
-
-no CVE
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-25.05
-
-### Notify maintainers
-
-@Kiskae @edwtjo
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16588279760
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- ankiAddons.anki-quizlet-importer-extended
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/429277
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ankiAddons.anki-quizlet-importer-extended
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ankiAddons.anki-quizlet-importer-extended
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ankiAddons.anki-quizlet-importer-extended
