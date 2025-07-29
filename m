@@ -1,26 +1,27 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfaview: add xcb-util-cursor dependency
-Date: Tue, 29 Jul 2025 13:41:32 +0000
-Message-ID: <429348.rc2239876498@nixpkgs.nixlore.dev>
-In-Reply-To: <429348.rc2239864553@nixpkgs.nixlore.dev>
-References: <429348@nixpkgs.nixlore.dev> <429348.rc2239864553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paq: init at 1.1.1
+Date: Tue, 29 Jul 2025 13:41:54 +0000
+Message-ID: <429234.rc2239877466@nixpkgs.nixlore.dev>
+In-Reply-To: <429234.patch.37b3b2616ff5@nixpkgs.nixlore.dev>
+References: <429234@nixpkgs.nixlore.dev> <429234.patch.37b3b2616ff5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429348#discussion_r2239876498
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429234#discussion_r2239877466
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alfaview/package.nix b/pkgs/by-name/al/alfaview/package.nix
-> @@ -21,6 +21,7 @@
->    libgbm,
->    openssl,
->    systemd,
-> +  xcb-util-cursor,
+> diff --git a/pkgs/by-name/pa/paq/package.nix b/pkgs/by-name/pa/paq/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    owner = "gregl83";
+> +    repo = "paq";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-oB805M37oLLV2Nttchwzd6V2AUqCo8JFhj6Mfg/JfH0=";
+> +  };
+> +
+> +  cargoHash = "sha256-ziYcaUGYxp+gR5v/yxQElNGLugo3bJtjVwCaHiFkMpw=";
+> +
 
-The build-warning is gone, as soon as I add it as dependency.
-I'm unsure, as this is effectively a repackage of a binary from a deb file;
-I do not need `xcb-util-cursor` during build, but only during runtime.
-
-Do I need to add it to `buildInputs` nevertheless?
+add versionCheckHook, nix-update-script
