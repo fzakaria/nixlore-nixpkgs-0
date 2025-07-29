@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.anthropic: 0.55.0 -> 0.59.0
-Date: Tue, 29 Jul 2025 18:36:15 +0000
-Message-ID: <428948.c3133624841@nixpkgs.nixlore.dev>
-In-Reply-To: <428948@nixpkgs.nixlore.dev>
-References: <428948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
+Date: Tue, 29 Jul 2025 18:39:33 +0000
+Message-ID: <428733.c3133633271@nixpkgs.nixlore.dev>
+In-Reply-To: <428733@nixpkgs.nixlore.dev>
+References: <428733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428948#issuecomment-3133624841
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#issuecomment-3133633271
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#429424 should clean up most of the review (I hope)
+Not quite sure what's up with the `gradio` package... Could use some help debugging that one.
