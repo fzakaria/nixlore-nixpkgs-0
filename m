@@ -1,47 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gareth-Rouse" <Gareth-Rouse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snx-rs: 4.4.5 -> 4.5.0
-Date: Tue, 29 Jul 2025 05:49:58 +0000
-Message-ID: <429272.patch.d4eef99f3929@nixpkgs.nixlore.dev>
-In-Reply-To: <429272@nixpkgs.nixlore.dev>
-References: <429272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: 0.3.58 -> 0.3.80
+Date: Tue, 29 Jul 2025 05:52:28 +0000
+Message-ID: <429273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429272/commits/d4eef99f392956a3355afc590e0fecc0fca67e97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429273
+X-GitHub-Login: Gareth-Rouse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snx-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Summary
+- Update opencode from 0.3.58 to 0.3.80
+- Fix missing @octokit/rest and @octokit/graphql dependencies that were causing build failures
+- Update all necessary hashes (source, vendor, node_modules)
 
-diff --git a/pkgs/by-name/sn/snx-rs/package.nix b/pkgs/by-name/sn/snx-rs/package.nix
-index ded856bd4795..f4da1773fcc4 100644
---- a/pkgs/by-name/sn/snx-rs/package.nix
-+++ b/pkgs/by-name/sn/snx-rs/package.nix
-@@ -14,13 +14,13 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "snx-rs";
--  version = "4.4.5";
-+  version = "4.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "ancwrd1";
-     repo = "snx-rs";
-     tag = "v${version}";
--    hash = "sha256-iJAeZj1tnd03qF3vvr+VKC5El0sVAFvl901biNvaAp4=";
-+    hash = "sha256-24zklkFczsp7fhvka3T3Nz3bL61Owyrs8eHt7F9CQM8=";
-   };
- 
-   passthru.updateScript = nix-update-script { };
-@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage rec {
-     versionCheckHook
-   ];
- 
--  cargoHash = "sha256-XBiwLpmqm1QgdTkaTJ7R+llRpTM7Wf8NX2Ar+//5l5w=";
-+  cargoHash = "sha256-uDQzUl1q6mlDzs5D3b1/Q53Sz//BFeJZrE88HfMrXIk=";
- 
-   doInstallCheck = true;
-   versionCheckProgram = "${placeholder "out"}/bin/snx-rs";
+## Changes
+- Updated version and source hash
+- Updated vendorHash for Go dependencies
+- Added @octokit/rest and @octokit/graphql to package.json via patch
+- Removed `--frozen-lockfile` flag to allow installing the new dependencies
+- Updated node_modules hash for x86_64-linux
+
+## Test plan
+- [x] Built successfully on x86_64-linux
+- [x] Binary runs and reports correct version (0.3.80)
+- [ ] Needs testing on other platforms (darwin, aarch64)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429273
+base-commit: 793af424c60e9e8f0b4a67134869f4a8c7fc93f2
