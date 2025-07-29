@@ -1,19 +1,20 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildMozillaMach: migrate into build-support
+Subject: [PATCH 0/1] [Backport release-25.05] python3Packages.mechanize: add patch for python 3.13
 Date: Tue, 29 Jul 2025 17:48:16 +0000
-Message-ID: <429410.r3068581566@nixpkgs.nixlore.dev>
-In-Reply-To: <429410@nixpkgs.nixlore.dev>
-References: <429410@nixpkgs.nixlore.dev>
+Message-ID: <429420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429410#pullrequestreview-3068581566
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429420
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #416299.
 
-LGTM aside from the question of whether the patch actually works on Darwin for the current 142 builds (which I don't have the hardware to test).
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: rhendric <rhendric@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429420
+base-commit: e0edf257cee4b8eac64df41fba8a5f6bda13a225
