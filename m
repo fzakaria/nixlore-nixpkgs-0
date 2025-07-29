@@ -1,17 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-manual: Handle scripts/kernel-doc.py
-Date: Tue, 29 Jul 2025 22:27:17 +0000
-Message-ID: <429461.r3069373104@nixpkgs.nixlore.dev>
-In-Reply-To: <429461@nixpkgs.nixlore.dev>
-References: <429461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tu: init at 0.4.0
+Date: Tue, 29 Jul 2025 22:28:15 +0000
+Message-ID: <429457.r3069374440@nixpkgs.nixlore.dev>
+In-Reply-To: <429457@nixpkgs.nixlore.dev>
+References: <429457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429461#pullrequestreview-3069373104
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429457#pullrequestreview-3069374440
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+Reviewed-by: JuliusFreudenberger <JuliusFreudenberger@users.noreply.github.com>
