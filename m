@@ -1,10 +1,12 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] privatebin: 1.7.8 -> 2.0.0
-Date: Tue, 29 Jul 2025 00:39:20 +0000
-Message-ID: <429227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] privatebin: 1.7.8 -> 2.0.0
+Date: Tue, 29 Jul 2025 00:39:21 +0000
+Message-ID: <429227.patch.e04e700f987c@nixpkgs.nixlore.dev>
+In-Reply-To: <429227@nixpkgs.nixlore.dev>
+References: <429227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429227/commits/e04e700f987ce8d6737218c5f3b840f484df80a7
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/PrivateBin/PrivateBin/releases/tag/2.0.0
 Diff: https://github.com/PrivateBin/PrivateBin/compare/1.7.8...2.0.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ doc/release-notes/rl-2511.section.md   | 2 ++
+ pkgs/by-name/pr/privatebin/package.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429227
-base-commit: 8396333ef1a401dcae99728e73eab5afe831699e
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index 69b3a708c8f0..99ebeee7e03d 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -58,6 +58,8 @@
+   of the [4.3 release](https://github.com/netbox-community/netbox/releases/tag/v4.2.0),
+   make the required changes to your database, if needed, then upgrade by setting `services.netbox.package = pkgs.netbox_4_3;` in your configuration.
+ 
++- `privatebin` has been updated to `2.0.0`. This release changes configuration defaults including switching the template and removing legacy features. See the [v2.0.0 changelog entry](https://github.com/PrivateBin/PrivateBin/releases/tag/2.0.0) for details on how to upgrade.
++
+ - `go-mockery` has been updated to v3. For migration instructions see the [upstream documentation](https://vektra.github.io/mockery/latest/v3/). If v2 is still required `go-mockery_v2` has been added but will be removed on or before 2029-12-31 in-line with it's [upstream support lifecycle](https://vektra.github.io/mockery/
+ 
+ ## Other Notable Changes {#sec-nixpkgs-release-25.11-notable-changes}
+diff --git a/pkgs/by-name/pr/privatebin/package.nix b/pkgs/by-name/pr/privatebin/package.nix
+index caa8fb582a4a..ea7452917453 100644
+--- a/pkgs/by-name/pr/privatebin/package.nix
++++ b/pkgs/by-name/pr/privatebin/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "privatebin";
+-  version = "1.7.8";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "PrivateBin";
+     repo = "PrivateBin";
+     tag = finalAttrs.version;
+-    hash = "sha256-/28uzEDVEn7uy8c6/oCMFjKDJFPyHH50f890cc6fmjg=";
++    hash = "sha256-qAGCpxOWJ+hF8/KV8E8xB30nL3c2JhbQmhFiQsoHQ68=";
+   };
+ 
+   installPhase = ''
