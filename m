@@ -1,25 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_20.llvm: fix test failure on riscv64
-Date: Tue, 29 Jul 2025 12:12:58 +0000
-Message-ID: <429279.rc2239607547@nixpkgs.nixlore.dev>
-In-Reply-To: <429279.rc2239584517@nixpkgs.nixlore.dev>
-References: <429279@nixpkgs.nixlore.dev> <429279.rc2239584517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] formats.xml: fix cross compilation
+Date: Tue, 29 Jul 2025 12:13:05 +0000
+Message-ID: <429332.r3067212349@nixpkgs.nixlore.dev>
+In-Reply-To: <429332@nixpkgs.nixlore.dev>
+References: <429332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429279#discussion_r2239607547
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429332#pullrequestreview-3067212349
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-> @@ -294,7 +294,18 @@ stdenv.mkDerivation (
->        ++
->          lib.optional (lib.versionAtLeast release_version "15")
->            # Just like the `llvm-lit-cfg` patch, but for `polly`.
-> -          (getVersionFile "llvm/polly-lit-cfg-add-libs-to-dylib-path.patch");
-> +          (getVersionFile "llvm/polly-lit-cfg-add-libs-to-dylib-path.patch")
-> +      ++
-> +        lib.optional (lib.versions.major release_version == "20" && stdenv.hostPlatform.isRiscV)
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/429337
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
