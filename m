@@ -1,40 +1,15 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] libopenmpt: 0.7.13 -> 0.7.14
-Date: Tue, 29 Jul 2025 06:03:51 +0000
-Message-ID: <429274.patch.39f644b954fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] [Backport staging-25.05] psqlodbc: 17.00.0002 -> 17.00.0006 (#422925)
+Date: Tue, 29 Jul 2025 06:03:52 +0000
+Message-ID: <429274.patch.16fca2cb8c17@nixpkgs.nixlore.dev>
 In-Reply-To: <429274@nixpkgs.nixlore.dev>
 References: <429274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/39f644b954fcb15a520bbd677fa736b9aa43d47c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/16fca2cb8c171f6246877f4a7c646f81127f09b3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libopenmpt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libopenmpt/package.nix b/pkgs/by-name/li/libopenmpt/package.nix
-index b9a7c8fd31b5..751bda912407 100644
---- a/pkgs/by-name/li/libopenmpt/package.nix
-+++ b/pkgs/by-name/li/libopenmpt/package.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libopenmpt";
--  version = "0.7.13";
-+  version = "0.7.14";
- 
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
--    hash = "sha256-3NfN5PnEmOtJbEVW4cG4E1Pip0dH6CcKQlZRF+pC4fE=";
-+    hash = "sha256-riGP7KwHSUeP6e23FZqzKkkEc2rRxaEQNXfRjmic09k=";
-   };
- 
-   enableParallelBuilding = true;
+[nixlore: commit 16fca2cb8c171f6246877f4a7c646f81127f09b3 is a merge and has no patch of its own.]
