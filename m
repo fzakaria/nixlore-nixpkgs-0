@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zafiro-icons: migrate to by-name
-Date: Tue, 29 Jul 2025 15:22:52 +0000
-Message-ID: <429383.r3068080351@nixpkgs.nixlore.dev>
-In-Reply-To: <429383@nixpkgs.nixlore.dev>
-References: <429383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wofi-power-menu: 0.2.9 -> 0.3.0
+Date: Tue, 29 Jul 2025 15:23:14 +0000
+Message-ID: <429369.merged.1753802594@nixpkgs.nixlore.dev>
+In-Reply-To: <429369@nixpkgs.nixlore.dev>
+References: <429369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429383#pullrequestreview-3068080351
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429369
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, it seems that my remark in https://github.com/NixOS/nixpkgs/pull/427772#issuecomment-3111455428 still holds: the first commit breaks eval. The same applies to #429365, #429342, #429088, #428863, #428855, #428607, #428597, #428359, #428075.
+Merged into master as 3cb7102148e385fbc5d42d113a402f83916ea534.
