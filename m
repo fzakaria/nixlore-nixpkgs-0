@@ -1,15 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Acture" <Acture@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] hayabusa-sec: init at 3.3.0-unstable-2025-07-17
-Date: Tue, 29 Jul 2025 09:44:41 +0000
-Message-ID: <428063.c3131592150@nixpkgs.nixlore.dev>
-In-Reply-To: <428063@nixpkgs.nixlore.dev>
-References: <428063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flang: init at 20.x
+Date: Tue, 29 Jul 2025 09:45:27 +0000
+Message-ID: <428306.c3131595373@nixpkgs.nixlore.dev>
+In-Reply-To: <428306@nixpkgs.nixlore.dev>
+References: <428306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428063#issuecomment-3131592150
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#issuecomment-3131595373
+X-GitHub-Login: Acture
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah. Do we know if rustc 1.87.0 is getting backported? If not I guess we can close this
+> Please order the commits as follows:
+> 
+> * One commit adding maintainer
+> * One commit adding the new package
+> 
+> There's no point having an intermediate state where the old versions are packaged, only to be immediately removed again.
+
+Done, I’ve fixed and reordered them as per your suggestion. Let me know if further changes are needed.
