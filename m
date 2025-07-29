@@ -1,39 +1,27 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] terminal-toys: run nix-update-script
-Date: Tue, 29 Jul 2025 22:33:38 +0000
-Message-ID: <429480.patch.80a0c113b2c0@nixpkgs.nixlore.dev>
-In-Reply-To: <429480@nixpkgs.nixlore.dev>
-References: <429480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.semver: 0.11.5 -> 0.11.6
+Date: Tue, 29 Jul 2025 22:34:42 +0000
+Message-ID: <429248.c3134260517@nixpkgs.nixlore.dev>
+In-Reply-To: <429248@nixpkgs.nixlore.dev>
+References: <429248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429480/commits/80a0c113b2c066cc9f79b7f1c9fdd7ce7caf6ae1
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429248#issuecomment-3134260517
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terminal-toys/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/terminal-toys/package.nix b/pkgs/by-name/te/terminal-toys/package.nix
-index 9d93e9802d36..56594e17941d 100644
---- a/pkgs/by-name/te/terminal-toys/package.nix
-+++ b/pkgs/by-name/te/terminal-toys/package.nix
-@@ -3,6 +3,7 @@
-   rustPlatform,
-   fetchFromGitHub,
-   versionCheckHook,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -21,6 +22,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Screensavers for your terminal";
-     homepage = "https://github.com/Seebass22/terminal-toys";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 429248`
+Commit: `7da659fab7394d076e414377e35d0f471ae4cc85`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nushellPlugins.semver
