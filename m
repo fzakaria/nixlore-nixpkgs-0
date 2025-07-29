@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vue-language-server: rewrite package to fix the automatic package upgrades
-Date: Tue, 29 Jul 2025 18:28:35 +0000
-Message-ID: <428590.merged.1753813715@nixpkgs.nixlore.dev>
-In-Reply-To: <428590@nixpkgs.nixlore.dev>
-References: <428590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.anthropic: 0.55.0 -> 0.59.0
+Date: Tue, 29 Jul 2025 18:36:15 +0000
+Message-ID: <428948.c3133624841@nixpkgs.nixlore.dev>
+In-Reply-To: <428948@nixpkgs.nixlore.dev>
+References: <428948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428590
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428948#issuecomment-3133624841
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca1ed6f43ac3638c164e721977cc82964584337c.
+#429424 should clean up most of the review (I hope)
