@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blanket: 0.7.0 -> 0.8.0
-Date: Tue, 29 Jul 2025 14:45:42 +0000
-Message-ID: <429004.c3132889012@nixpkgs.nixlore.dev>
-In-Reply-To: <429004@nixpkgs.nixlore.dev>
-References: <429004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.05] tailscale: disable flaky tests; misc. cleanup
+Date: Tue, 29 Jul 2025 15:05:19 +0000
+Message-ID: <428837.r3068016165@nixpkgs.nixlore.dev>
+In-Reply-To: <428837@nixpkgs.nixlore.dev>
+References: <428837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429004#issuecomment-3132889012
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428837#pullrequestreview-3068016165
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #429377
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
