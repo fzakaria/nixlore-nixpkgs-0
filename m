@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] Merge staging-next-25.05 into staging-25.05
-Date: Tue, 29 Jul 2025 06:02:48 +0000
-Message-ID: <429274.patch.4989d367b993@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] libvpx: 1.15.0 -> 1.15.2
+Date: Tue, 29 Jul 2025 06:02:49 +0000
+Message-ID: <429274.patch.2d6bf8fb8fa3@nixpkgs.nixlore.dev>
 In-Reply-To: <429274@nixpkgs.nixlore.dev>
 References: <429274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/4989d367b993c92569a575826ccee77c8308d340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/2d6bf8fb8fa3d87da9aba898a9009b20e467bb88
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4989d367b993c92569a575826ccee77c8308d340 is a merge and has no patch of its own.]
+(cherry picked from commit d5cb9997a42ce8169ceac130179ed1323668e3cf)
+---
+ pkgs/by-name/li/libvpx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libvpx/package.nix b/pkgs/by-name/li/libvpx/package.nix
+index dc33fa0bef67..7e1bc93701d6 100644
+--- a/pkgs/by-name/li/libvpx/package.nix
++++ b/pkgs/by-name/li/libvpx/package.nix
+@@ -131,13 +131,13 @@ assert isCygwin -> unitTestsSupport && webmIOSupport && libyuvSupport;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libvpx";
+-  version = "1.15.0";
++  version = "1.15.2";
+ 
+   src = fetchFromGitHub {
+     owner = "webmproject";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-ewkx1okhpa05jn4DyN8pkl6UJoz4Ymw4jRe6GN1lWuA=";
++    hash = "sha256-1F5Zlue2DY1yJXwfDfGeh3KcFTQVo9voHcGkgItKgh0=";
+   };
+ 
+   postPatch = ''
