@@ -1,17 +1,26 @@
-From: "skoove" <skoove@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freecad: segfault when opening file
-Date: Tue, 29 Jul 2025 08:04:05 +0000
-Message-ID: <429237.c3131172227@nixpkgs.nixlore.dev>
-In-Reply-To: <429237@nixpkgs.nixlore.dev>
-References: <429237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NixOS test framework: Add macOS VMs
+Date: Tue, 29 Jul 2025 08:04:30 +0000
+Message-ID: <429189.rc2238902173@nixpkgs.nixlore.dev>
+In-Reply-To: <429189.patch.e71cdb2426f0@nixpkgs.nixlore.dev>
+References: <429189@nixpkgs.nixlore.dev> <429189.patch.e71cdb2426f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429237#issuecomment-3131172227
-X-GitHub-Login: skoove
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429189#discussion_r2238902173
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can confirm that downgrading coin3d makes the segfault go away.
+> diff --git a/nixos/tests/nixos-test-driver/multi-os.nix b/nixos/tests/nixos-test-driver/multi-os.nix
+> @@ -0,0 +1,79 @@
+> +{ lib, hostPkgs, ... }:
+> +
+> +let
+> +
+> +  nixThePlanet = builtins.getFlake "github:MatthewCroughan/NixThePlanet/c9d159dc2e0049e7b250a767a3a01def52c3412b";
+> +
+> +   # no specific commit in particular
+> +  nix-darwin = builtins.getFlake "github:nix-darwin/nix-darwin/e04a388232d9a6ba56967ce5b53a8a6f713cdfcf";
 
-just wondering how people generally do this? atm i just replace my nixpkgs input with the pull request
+I am wondering if the correct place of this test framework would be nix-darwin itself? Afaik all the module system of the test framework should be accessible from there as well.
