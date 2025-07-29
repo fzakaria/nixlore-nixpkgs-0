@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] [Backport staging-25.05] libvpx: 1.15.0 -> 1.15.2 (#418856)
-Date: Tue, 29 Jul 2025 06:02:54 +0000
-Message-ID: <429274.patch.1f6e38c308bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] Merge staging-next-25.05 into staging-25.05
+Date: Tue, 29 Jul 2025 06:02:55 +0000
+Message-ID: <429274.patch.18a579f4f3e7@nixpkgs.nixlore.dev>
 In-Reply-To: <429274@nixpkgs.nixlore.dev>
 References: <429274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/1f6e38c308bc1d4d5a284067b3e847b617c7efa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429274/commits/18a579f4f3e7be68e3d897602375ef59cedc6a91
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1f6e38c308bc1d4d5a284067b3e847b617c7efa2 is a merge and has no patch of its own.]
+[nixlore: commit 18a579f4f3e7be68e3d897602375ef59cedc6a91 is a merge and has no patch of its own.]
