@@ -1,28 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qtpbfimageplugin: 4.2 -> 4.4
-Date: Tue, 29 Jul 2025 15:25:13 +0000
-Message-ID: <429350.c3133028845@nixpkgs.nixlore.dev>
-In-Reply-To: <429350@nixpkgs.nixlore.dev>
-References: <429350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] waydroid-helper: various fixes
+Date: Tue, 29 Jul 2025 15:26:13 +0000
+Message-ID: <429140.c3133032113@nixpkgs.nixlore.dev>
+In-Reply-To: <429140@nixpkgs.nixlore.dev>
+References: <429140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429350#issuecomment-3133028845
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429140#issuecomment-3133032113
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/SamLukeYes/nixos/blob/ce0cdd8e8ff65a0e6650809191c08e44e190bb3d/common/virtualisation/waydroid.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/user-attachments/assets/c95cb1da-ea24-4119-bd15-691bfc46eceb
 
-Command: `nixpkgs-review pr 429350`
-Commit: `a2ce27db35b24322b4d7170c9ae877f5df370c32`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- kdePackages.qtpbfimageplugin
-- libsForQt5.qtpbfimageplugin
+I tried with configuration like this, but shared folders still fail to apply silently :confused:
