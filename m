@@ -1,27 +1,56 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnunet-messenger-cli: init at 0.3.1
-Date: Tue, 29 Jul 2025 18:15:33 +0000
-Message-ID: <429400.rc2240609625@nixpkgs.nixlore.dev>
-In-Reply-To: <429400.rc2240595801@nixpkgs.nixlore.dev>
-References: <429400@nixpkgs.nixlore.dev> <429400.rc2240595801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-openai: disable test failing Pydantic validation
+Date: Tue, 29 Jul 2025 18:16:51 +0000
+Message-ID: <429424.c3133564174@nixpkgs.nixlore.dev>
+In-Reply-To: <429424@nixpkgs.nixlore.dev>
+References: <429424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429400#discussion_r2240609625
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429424#issuecomment-3133564174
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnunet-messenger-cli/package.nix b/pkgs/by-name/gn/gnunet-messenger-cli/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Decentralized, privacy-preserving networking framework for secure peer-to-peer communication";
-> +    homepage = "https://git.gnunet.org/messenger-cli.git";
-> +    license = lib.licenses.gpl3Plus;
-> +    platforms = lib.platforms.all;
-> +    teams = with lib.teams; [ ngi ];
-> +    maintainers = [ lib.maintainers.ethancedwards8 ];
+## `nixpkgs-review` result
 
-Good point. Will add.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 429424`
+Commit: `bcfa1a10fbb4c092160e17ea6fd79987f87cd210`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 30 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-deepseek
+- python312Packages.langchain-deepseek.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-xai
+- python312Packages.langchain-xai.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
