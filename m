@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20250726 -> 20250729
-Date: Tue, 29 Jul 2025 18:00:57 +0000
-Message-ID: <429145.merged.1753812057@nixpkgs.nixlore.dev>
-In-Reply-To: <429145@nixpkgs.nixlore.dev>
-References: <429145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deezer-desktop: init at 7.0.120
+Date: Tue, 29 Jul 2025 18:02:18 +0000
+Message-ID: <429417.r3068614087@nixpkgs.nixlore.dev>
+In-Reply-To: <429417@nixpkgs.nixlore.dev>
+References: <429417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429145
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429417#pullrequestreview-3068614087
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e8f965e4e89332e299d6863fbd44a7224485ffd.
+Changes requested.
+
+Evening and welcome to Nixpkgs. Here's a couple notes to consider. Make sure to amend your edits to the `init` commit (except the maintainer addition ofc) -- new content elements are added in a single step **each**
