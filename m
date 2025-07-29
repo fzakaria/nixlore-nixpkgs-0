@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.anthropic: 0.55.0 -> 0.59.0
-Date: Tue, 29 Jul 2025 20:49:31 +0000
-Message-ID: <428948.merged.1753822171@nixpkgs.nixlore.dev>
-In-Reply-To: <428948@nixpkgs.nixlore.dev>
-References: <428948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
+Date: Tue, 29 Jul 2025 20:55:33 +0000
+Message-ID: <428972.c3134047650@nixpkgs.nixlore.dev>
+In-Reply-To: <428972@nixpkgs.nixlore.dev>
+References: <428972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428948
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972#issuecomment-3134047650
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22bfea9e4fc6f4ed8e8e915f0187f0cd42373695.
+ik this has already been merged, and it's probably too little too late, but I actually like having stuff on tty7 as that way I can see the boot screen info if anything goes wrong. Sure you can just use journalctl, but the graphic on the boot up screen isn't the same.
