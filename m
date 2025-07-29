@@ -1,60 +1,39 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] element-desktop: 1.11.106 -> 1.11.108
-Date: Tue, 29 Jul 2025 17:58:01 +0000
-Message-ID: <429422.patch.0bee0a8d0ade@nixpkgs.nixlore.dev>
-In-Reply-To: <429422@nixpkgs.nixlore.dev>
-References: <429422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deezer-desktop: init at 7.0.120
+Date: Tue, 29 Jul 2025 17:58:03 +0000
+Message-ID: <429417.rc2240568242@nixpkgs.nixlore.dev>
+In-Reply-To: <429417.patch.e26807b374d5@nixpkgs.nixlore.dev>
+References: <429417@nixpkgs.nixlore.dev> <429417.patch.e26807b374d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429422/commits/0bee0a8d0ade7a72ee6bfbabf1a64a4e4333bd54
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429417#discussion_r2240568242
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-  - https://github.com/element-hq/element-desktop/releases/tag/v1.11.107
-  - https://github.com/element-hq/element-desktop/releases/tag/v1.11.108
-Full changelog: https://github.com/element-hq/element-desktop/compare/v1.11.106...v1.11.108
----
- pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
- pkgs/by-name/el/element-desktop/package.nix             | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/de/deezer-desktop/package.nix b/pkgs/by-name/de/deezer-desktop/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    description = "Next generation notepad-based calculator, built with extendibility and privacy in mind";
+> +    homepage = "https://github.com/aunetx/deezer-linux/";
+> +    downloadPage = "https://github.com/aunetx/deezer-linux/releases";
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ aunetx ];
+> +    platforms = platforms.linux;
+> +    mainProgram = "deezer-desktop";
+> +  };
 
-diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-index 754871a92f37..862c871763c6 100644
---- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-+++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-@@ -1,7 +1,7 @@
- {
--  "version" = "1.11.106";
-+  "version" = "1.11.108";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-uQUd84MtwMTGhhw83pQk9jI79pNKBVTWJLz8dyT/SE4=";
--    "desktopYarnHash" = "sha256-WZYRPU3ZswAtUAZDJnlELLU1JImO3uFaYHQl+kJOeqk=";
-+    "desktopSrcHash" = "sha256-7qG2QyOgq2ATyXsr5jLxngxXvVaw52GYOD1LiUCGNNo=";
-+    "desktopYarnHash" = "sha256-QLsKY0tDeY5dp6VLiPZhawa54SI2/A0W6UE0NoJ5dng=";
-   };
- }
-diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
-index a0f9eb7b35fe..4a17b35338c6 100644
---- a/pkgs/by-name/el/element-desktop/package.nix
-+++ b/pkgs/by-name/el/element-desktop/package.nix
-@@ -7,7 +7,7 @@
-   yarn,
-   nodejs,
-   jq,
--  electron_36,
-+  electron_37,
-   element-web,
-   sqlcipher,
-   callPackage,
-@@ -22,7 +22,7 @@ let
-   pinData = import ./element-desktop-pin.nix;
-   inherit (pinData.hashes) desktopSrcHash desktopYarnHash;
-   executableName = "element-desktop";
--  electron = electron_36;
-+  electron = electron_37;
-   keytar = callPackage ./keytar {
-     inherit electron;
-   };
+```suggestion
+  meta = {
+    description = "Next generation notepad-based calculator, built with extendibility and privacy in mind";
+    homepage = "https://github.com/aunetx/deezer-linux/";
+    downloadPage = "https://github.com/aunetx/deezer-linux/releases";
+    license = lib.licenses.unfree;
+    maintainers = with lib.maintainers; [ aunetx ];
+    platforms = lib.platforms.linux;
+    mainProgram = "deezer-desktop";
+  };
+```
+1. `with lib` was abused as hell in the past and is now heavily frowned upon (one of the reasons: static check breaks in `with`-ed scopes). It's still fine to use it before single lists, like `with pkgs; []` or `with lib.maintainers; []`.
+2. Speaking of maintainers: you can't automagically set yourself as a maintainer like that. `lib.maintainers` attributes are variables that are populated **manually**. You must do it in a separate commit (within this PR, not in a separate one!) that **precedes** the new content
