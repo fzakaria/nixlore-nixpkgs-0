@@ -1,17 +1,15 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-valgrind: add rustc-1.88 suppressions
-Date: Tue, 29 Jul 2025 11:51:04 +0000
-Message-ID: <429035.c3132117658@nixpkgs.nixlore.dev>
-In-Reply-To: <429035@nixpkgs.nixlore.dev>
-References: <429035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] windows.sdk: init at 17.14.9+36310.24.-july.2025-
+Date: Tue, 29 Jul 2025 11:54:05 +0000
+Message-ID: <429005.c3132128547@nixpkgs.nixlore.dev>
+In-Reply-To: <429005@nixpkgs.nixlore.dev>
+References: <429005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429035#issuecomment-3132117658
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429005#issuecomment-3132128547
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I never worked with "supressions" (don't even know what it is), so I do not have an opinion on this.
-
-As far as I understand, this suppresses memory leaks valgrind finds in a given location. At least that is the effect here, the memory leak in the rust std library is not being reported after adding the supression file to `cargo-valgrind`.
+I would have to test manually via mingw I assume.
