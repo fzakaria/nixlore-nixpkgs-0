@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
-Date: Tue, 29 Jul 2025 21:53:25 +0000
-Message-ID: <428733.c3134181897@nixpkgs.nixlore.dev>
-In-Reply-To: <428733@nixpkgs.nixlore.dev>
-References: <428733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.105.1 -> 0.106.0
+Date: Tue, 29 Jul 2025 22:27:30 +0000
+Message-ID: <428914.c3134247685@nixpkgs.nixlore.dev>
+In-Reply-To: <428914@nixpkgs.nixlore.dev>
+References: <428914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#issuecomment-3134181897
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428914#issuecomment-3134247685
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python313Packages.mcp` fails with:
-```
-Executing pytestCheckPhase
-Disabled tests path glob "tests/server/test_sse_security.py" does not match any paths. Aborting
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428914`
+Commit: `c627125a0c35a57b1ab0504bd84ac784ebeb10c1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nushellPlugins.hcl
