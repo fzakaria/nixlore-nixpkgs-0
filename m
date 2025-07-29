@@ -1,31 +1,31 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libgnunetchat: init at 0.5.3
-Date: Tue, 29 Jul 2025 15:58:16 +0000
-Message-ID: <429400.patch.e10444995e16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnunet-messenger-cli: init at 0.3.1
+Date: Tue, 29 Jul 2025 15:58:17 +0000
+Message-ID: <429400.patch.be8feef3aef7@nixpkgs.nixlore.dev>
 In-Reply-To: <429400@nixpkgs.nixlore.dev>
 References: <429400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429400/commits/e10444995e167215c67912298aa629cd3471e388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429400/commits/be8feef3aef7601102a66c7f17bd530dce0fca94
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NLNet/NGI project.
+NLNet/ngi project.
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/li/libgnunetchat/package.nix | 59 +++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/li/libgnunetchat/package.nix
+ .../gn/gnunet-messenger-cli/package.nix       | 56 +++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/gn/gnunet-messenger-cli/package.nix
 
-diff --git a/pkgs/by-name/li/libgnunetchat/package.nix b/pkgs/by-name/li/libgnunetchat/package.nix
+diff --git a/pkgs/by-name/gn/gnunet-messenger-cli/package.nix b/pkgs/by-name/gn/gnunet-messenger-cli/package.nix
 new file mode 100644
-index 000000000000..f5803786bb60
+index 000000000000..9db6de9f2a34
 --- /dev/null
-+++ b/pkgs/by-name/li/libgnunetchat/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/gn/gnunet-messenger-cli/package.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  stdenv,
@@ -33,24 +33,24 @@ index 000000000000..f5803786bb60
 +  meson,
 +  ninja,
 +  pkg-config,
-+  validatePkgConfig,
-+  testers,
-+  check,
 +  gnunet,
 +  libsodium,
 +  libgcrypt,
-+  libextractor,
++  libgnunetchat,
++  ncurses,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  name = "libgnunetchat";
-+  version = "0.5.3";
++  pname = "gnunet-messenger-cli";
++  version = "0.3.1";
 +
 +  src = fetchgit {
-+    url = "https://git.gnunet.org/libgnunetchat.git";
++    url = "https://git.gnunet.org/messenger-cli.git";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-DhXPYa8ya9cEbwa4btQTrpjfoTGhzBInWXXH4gmDAQw=";
++    hash = "sha256-8Iby3IZXEZJ1dqVV62xDzXx/qq7JKhVtn6ZLb697ZSw=";
 +  };
++
++  env.INSTALL_DIR = (placeholder "out") + "/";
 +
 +  strictDeps = true;
 +
@@ -58,30 +58,27 @@ index 000000000000..f5803786bb60
 +    meson
 +    ninja
 +    pkg-config
-+    validatePkgConfig
 +  ];
 +
 +  buildInputs = [
-+    check
 +    gnunet
-+    libextractor
 +    libgcrypt
++    libgnunetchat
 +    libsodium
++    ncurses
 +  ];
 +
-+  env.INSTALL_DIR = (placeholder "out") + "/";
++  preInstall = "mkdir -p $out/bin";
 +
-+  prePatch = "mkdir -p $out/lib";
-+
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  preFixup = "mv $out/bin/messenger-cli $out/bin/gnunet-messenger-cli";
 +
 +  meta = {
-+    pkgConfigModules = [ "gnunetchat" ];
-+    description = "Library for secure, decentralized chat using GNUnet network services";
-+    homepage = "https://git.gnunet.org/libgnunetchat.git";
++    description = "Decentralized, privacy-preserving networking framework for secure peer-to-peer communication";
++    homepage = "https://git.gnunet.org/messenger-cli.git";
 +    license = lib.licenses.gpl3Plus;
 +    platforms = lib.platforms.all;
 +    teams = with lib.teams; [ ngi ];
 +    maintainers = [ lib.maintainers.ethancedwards8 ];
++    mainProgram = "gnunet-messenger-cli";
 +  };
 +})
