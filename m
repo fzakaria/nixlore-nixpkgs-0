@@ -1,15 +1,15 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] formats.xml: fix cross compilation
-Date: Tue, 29 Jul 2025 23:19:12 +0000
-Message-ID: <429332.merged.1753831152@nixpkgs.nixlore.dev>
-In-Reply-To: <429332@nixpkgs.nixlore.dev>
-References: <429332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dash-mpd-cli: deprecate phases
+Date: Tue, 29 Jul 2025 23:19:30 +0000
+Message-ID: <429185.merged.1753831170@nixpkgs.nixlore.dev>
+In-Reply-To: <429185@nixpkgs.nixlore.dev>
+References: <429185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429185
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as a8cdf49e219969f25fdfda5a5e0b0b59f3fa3ca7.
+Merged into master as eaa9fd315faf44750c40885f36776f699309756e.
