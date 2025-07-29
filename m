@@ -1,36 +1,28 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-openai: disable text that fails Pydantic validation
-Date: Tue, 29 Jul 2025 18:07:55 +0000
-Message-ID: <429424.patch.bcfa1a10fbb4@nixpkgs.nixlore.dev>
-In-Reply-To: <429424@nixpkgs.nixlore.dev>
-References: <429424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnunet-messenger-cli: init at 0.3.1
+Date: Tue, 29 Jul 2025 18:08:26 +0000
+Message-ID: <429400.rc2240594232@nixpkgs.nixlore.dev>
+In-Reply-To: <429400.patch.be8feef3aef7@nixpkgs.nixlore.dev>
+References: <429400@nixpkgs.nixlore.dev> <429400.patch.be8feef3aef7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429424/commits/bcfa1a10fbb4c092160e17ea6fd79987f87cd210
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429400#discussion_r2240594232
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Langchain is rewriting their pydantic-related code an it's still a WIP. This disables a flaky test.
----
- .../development/python-modules/langchain-openai/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/gn/gnunet-messenger-cli/package.nix b/pkgs/by-name/gn/gnunet-messenger-cli/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  pname = "gnunet-messenger-cli";
+> +  version = "0.3.1";
+> +
+> +  src = fetchgit {
+> +    url = "https://git.gnunet.org/messenger-cli.git";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-8Iby3IZXEZJ1dqVV62xDzXx/qq7JKhVtn6ZLb697ZSw=";
+> +  };
 
-diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
-index 1cd8a116515b..fa62fad8522c 100644
---- a/pkgs/development/python-modules/langchain-openai/default.nix
-+++ b/pkgs/development/python-modules/langchain-openai/default.nix
-@@ -94,6 +94,12 @@ buildPythonPackage rec {
-     "test_openai_get_num_tokens"
-   ];
- 
-+  disabledTestPaths = [
-+    # TODO recheck on next update. Langchain has been working on Pydantic errors.
-+    # ValidationError from pydantic
-+    "tests/unit_tests/chat_models/test_responses_stream.py"
-+  ];
-+
-   pythonImportsCheck = [ "langchain_openai" ];
- 
-   passthru.updateScript = gitUpdater {
+The page literally provides you the tarballs
+https://github.com/user-attachments/assets/5104f7d5-1edb-45fb-a254-1d69c49b519e
