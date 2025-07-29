@@ -1,15 +1,29 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakatime-cli: 1.118.0 -> 1.124.1
-Date: Tue, 29 Jul 2025 11:57:50 +0000
-Message-ID: <428747.merged.1753790270@nixpkgs.nixlore.dev>
-In-Reply-To: <428747@nixpkgs.nixlore.dev>
-References: <428747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openfreebuds: init at 0.17.1
+Date: Tue, 29 Jul 2025 11:57:57 +0000
+Message-ID: <428681.rc2239569096@nixpkgs.nixlore.dev>
+In-Reply-To: <428681.patch.800e12d84865@nixpkgs.nixlore.dev>
+References: <428681@nixpkgs.nixlore.dev> <428681.patch.800e12d84865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428747
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428681#discussion_r2239569096
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d3f2569a2446f0c43e86d5ea8be7326560ead60.
+> diff --git a/pkgs/by-name/op/openfreebuds/package.nix b/pkgs/by-name/op/openfreebuds/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  };
+> +
+> +  pyproject = true;
+> +
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace "psutil<7.0.0,>=6.1.0" "psutil<=7.0.0,>=6.1.0"
+> +  '';
+
+```suggestion
+  pythonRelaxDeps = [ "psutil" ];
+```
