@@ -1,15 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] [haskell-updates] ghc: 9.8.4 -> 9.10.2 / stackage LTS 23.27 -> LTS 24.2
-Date: Tue, 29 Jul 2025 11:45:46 +0000
-Message-ID: <429212.c3132098212@nixpkgs.nixlore.dev>
-In-Reply-To: <429212@nixpkgs.nixlore.dev>
-References: <429212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iperf3: 3.19 -> 3.19.1
+Date: Tue, 29 Jul 2025 11:47:52 +0000
+Message-ID: <429259.c3132105755@nixpkgs.nixlore.dev>
+In-Reply-To: <429259@nixpkgs.nixlore.dev>
+References: <429259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429212#issuecomment-3132098212
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429259#issuecomment-3132105755
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`haskell.packages.ghc910` (i.e. `haskellPackages`) fully evaluates now on x86_64-linux, so this should be a good starting point.
+Fixes CVE-2025-54349, CVE-2025-54350, CVE-2025-54351
+See https://github.com/esnet/iperf/releases/tag/3.19.1
