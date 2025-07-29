@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hasura-cli: 2.48.1 -> 2.48.3
-Date: Tue, 29 Jul 2025 14:09:24 +0000
-Message-ID: <429358.patch.d2bc4bae0f28@nixpkgs.nixlore.dev>
-In-Reply-To: <429358@nixpkgs.nixlore.dev>
-References: <429358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boost188: fix cmake file
+Date: Tue, 29 Jul 2025 14:09:40 +0000
+Message-ID: <429359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429358/commits/d2bc4bae0f28977b81ddb3c4d56ad8c62a5b6ffe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429359
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/hasura/cli.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Boost 1.88 still needs to patch cmake file to make it works with nix.
 
-diff --git a/pkgs/servers/hasura/cli.nix b/pkgs/servers/hasura/cli.nix
-index 1b9591db4775..2403cbcf9433 100644
---- a/pkgs/servers/hasura/cli.nix
-+++ b/pkgs/servers/hasura/cli.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "hasura";
--  version = "2.48.1";
-+  version = "2.48.3";
- 
-   src = fetchFromGitHub {
-     owner = "hasura";
-     repo = "graphql-engine";
-     rev = "v${version}";
--    sha256 = "sha256-Bj9gaQc7zCy4M8apXdVJhEDClB2n75rzBiVq+PmNP4k=";
-+    sha256 = "sha256-HFikSDueHqmfilyPKszQO9pfucGPkOqJ+rd/VbJecZQ=";
-   };
-   modRoot = "./cli";
- 
+To reproduce the issue, run the following example build: `nix build github:CHN-beta/boost-cmake-bug#without-fix`, you will get:
+```
+make[2]: *** No rule to make target '/nix/store/g158rrd24shbvsl7axd2w66fwzbz4aa2-boost-1.88.0-dev/lib/libboost_iostreams.so.1.88.0', needed by 'test'.  Stop.
+```
+After applying the patch to boost, the build success. You could try it yourself by running `nix build github:CHN-beta/boost-cmake-bug#with-fix`.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429359
+base-commit: a70576d5ce53994278f85749d3d58dd305b34fce
