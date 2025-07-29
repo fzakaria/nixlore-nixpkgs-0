@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.strawberry-graphql: 0.275.5 -> 0.278.0
-Date: Tue, 29 Jul 2025 10:21:48 +0000
-Message-ID: <429315.patch.556f0c22bfd0@nixpkgs.nixlore.dev>
-In-Reply-To: <429315@nixpkgs.nixlore.dev>
-References: <429315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-esr-bin-unwrapped: 140.0.1esr -> 140.1.0esr
+Date: Tue, 29 Jul 2025 10:26:08 +0000
+Message-ID: <429135.r3066772112@nixpkgs.nixlore.dev>
+In-Reply-To: <429135@nixpkgs.nixlore.dev>
+References: <429135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429315/commits/556f0c22bfd0cbd276a87e8a63df95e31976176f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429135#pullrequestreview-3066772112
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/strawberry-graphql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
-index 8db811e095b9..7378ba44d71b 100644
---- a/pkgs/development/python-modules/strawberry-graphql/default.nix
-+++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
-@@ -44,7 +44,7 @@
- 
- buildPythonPackage rec {
-   pname = "strawberry-graphql";
--  version = "0.275.5";
-+  version = "0.278.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-     owner = "strawberry-graphql";
-     repo = "strawberry";
-     tag = version;
--    hash = "sha256-bgKxZuk0cp43oyPbgTdx5aG5l1HSCz0JOVNeaCJRhdo=";
-+    hash = "sha256-GNjjSD40fhbMqfvuYSuP3tU8lfOqBGJIsoGWZCfj6C4=";
-   };
- 
-   postPatch = ''
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
