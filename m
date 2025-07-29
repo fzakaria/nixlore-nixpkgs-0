@@ -1,68 +1,61 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "Yahatix" <Yahatix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pgsrip: 0.1.11 -> 0.1.12
-Date: Tue, 29 Jul 2025 07:05:55 +0000
-Message-ID: <429285.patch.cd90bc775ec6@nixpkgs.nixlore.dev>
-In-Reply-To: <429285@nixpkgs.nixlore.dev>
-References: <429285@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_beeper_4.0.821_=E2=86=92_4.1.20?=
+Date: Tue, 29 Jul 2025 07:06:49 +0000
+Message-ID: <429286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429285/commits/cd90bc775ec6979badd7ab3b4ebc52fcb5dadffc
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429286
+X-GitHub-Login: Yahatix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgsrip/package.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pg/pgsrip/package.nix b/pkgs/by-name/pg/pgsrip/package.nix
-index 6f85b5878b2d..bc69531b1729 100644
---- a/pkgs/by-name/pg/pgsrip/package.nix
-+++ b/pkgs/by-name/pg/pgsrip/package.nix
-@@ -2,21 +2,20 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
--  nix-update-script,
- }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pgsrip";
--  version = "0.1.11";
-+  version = "0.1.12";
-   pyproject = true;
- 
--  disabled = python3Packages.pythonOlder "3.9";
-+  disabled = python3Packages.pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "ratoaq2";
-     repo = "pgsrip";
--    rev = version;
--    hash = "sha256-H9gZXge+m/bCq25Fv91oFZ8Cq2SRNrKhOaDrLZkjazg=";
-+    tag = version;
-+    hash = "sha256-8UzElhMdhjZERdogtAbkcfw67blk9lOTQ09vjF5SXm4=";
-   };
- 
-   build-system = [ python3Packages.poetry-core ];
-@@ -34,16 +33,15 @@ python3Packages.buildPythonApplication rec {
-   ];
- 
-   pythonRelaxDeps = [
--    "numpy"
-+    "click"
-+    "opencv-python"
-     "setuptools"
-   ];
- 
--  passthru.updateScript = nix-update-script { };
--
-   meta = {
-     description = "Rip your PGS subtitles";
-     homepage = "https://github.com/ratoaq2/pgsrip";
--    changelog = "https://github.com/ratoaq2/pgsrip/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/ratoaq2/pgsrip/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ eljamm ];
-     mainProgram = "pgsrip";
+- Stable (25.05)
+
+### Package name
+
+beeper
+
+### Upstream version
+
+4.1.20
+
+### Nixpkgs version
+
+4.0.821
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@jshcmpbll 
+@edmundmiller
+@zh4ngx
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/429286
