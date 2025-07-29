@@ -1,59 +1,67 @@
-From: "faukah" <fau@faukah.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] basalt: init at 0.9.0
-Date: Tue, 29 Jul 2025 18:33:35 +0000
-Message-ID: <429432.patch.7999bd11a9db@nixpkgs.nixlore.dev>
-In-Reply-To: <429432@nixpkgs.nixlore.dev>
-References: <429432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] wofi-power-menu: 0.2.9 -> 0.3.0
+Date: Tue, 29 Jul 2025 18:34:01 +0000
+Message-ID: <429428.c3133617700@nixpkgs.nixlore.dev>
+In-Reply-To: <429428@nixpkgs.nixlore.dev>
+References: <429428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429432/commits/7999bd11a9db0d9da20df9c419dc9caa13b35bbb
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429428#issuecomment-3133617700
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/basalt/package.nix | 34 ++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/ba/basalt/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/basalt/package.nix b/pkgs/by-name/ba/basalt/package.nix
-new file mode 100644
-index 000000000000..cc2ba0960497
---- /dev/null
-+++ b/pkgs/by-name/ba/basalt/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "basalt";
-+  version = "0.9.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "erikjuhani";
-+    repo = "basalt";
-+    tag = "basalt/v${finalAttrs.version}";
-+    hash = "sha256-r34MlNSLZAHqNWlFMGNxT6zTSX+IKKQmJ4klEB4kjek=";
-+  };
-+
-+  cargoHash = "sha256-TpbJ1HCBocgLAXGb5dBbZNMlOYXR9IGBRtfShgwlMIo=";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "TUI Application to manage Obsidian notes directly from the terminal";
-+    homepage = "https://github.com/erikjuhani/basalt";
-+    changelog = "https://github.com/erikjuhani/basalt/blob/${finalAttrs.src.tag}/basalt/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ faukah ];
-+    mainProgram = "basalt";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 429428`
+Commit: [`04e4bcd5da34e8c06abb8912184d3815d20bd990`](https://github.com/NixOS/nixpkgs/commit/04e4bcd5da34e8c06abb8912184d3815d20bd990) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/04e4bcd5da34e8c06abb8912184d3815d20bd990..pull/429428/head))
+Merge: [`86533df9bc9ff28b25b2ae0277d2a6b1bc2addf3`](https://github.com/NixOS/nixpkgs/commit/86533df9bc9ff28b25b2ae0277d2a6b1bc2addf3)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16604281505
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-429428-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/4pndfc0hl1zyjfpxdhqk35d6c2k0lhbg-wofi-power-menu-0.3.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-429428-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/2595qcgjiy52y8avr7j5i06fk7n84w61-wofi-power-menu-0.3.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wofi-power-menu
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wofi-power-menu
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
