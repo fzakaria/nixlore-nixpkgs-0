@@ -1,17 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nightfox-gtk-theme: 0-unstable-2025-04-24 -> 0-unstable-2025-07-21
-Date: Tue, 29 Jul 2025 14:37:39 +0000
-Message-ID: <429192.r3067905687@nixpkgs.nixlore.dev>
-In-Reply-To: <429192@nixpkgs.nixlore.dev>
-References: <429192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.semver: 0.11.5 -> 0.11.6
+Date: Tue, 29 Jul 2025 14:38:01 +0000
+Message-ID: <429248.c3132857956@nixpkgs.nixlore.dev>
+In-Reply-To: <429248@nixpkgs.nixlore.dev>
+References: <429248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429192#pullrequestreview-3067905687
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429248#issuecomment-3132857956
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
+Waiting for https://github.com/NixOS/nixpkgs/pull/427953
