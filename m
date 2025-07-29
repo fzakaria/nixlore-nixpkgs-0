@@ -1,28 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bash/git-ps1: init
-Date: Tue, 29 Jul 2025 05:15:57 +0000
-Message-ID: <429233.rc2238550035@nixpkgs.nixlore.dev>
-In-Reply-To: <429233.patch.e2dcac721ceb@nixpkgs.nixlore.dev>
-References: <429233@nixpkgs.nixlore.dev> <429233.patch.e2dcac721ceb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.esbenp.prettier-vscode: don't block local module
+Date: Tue, 29 Jul 2025 05:15:58 +0000
+Message-ID: <429239.c3130724234@nixpkgs.nixlore.dev>
+In-Reply-To: <429239@nixpkgs.nixlore.dev>
+References: <429239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429233#discussion_r2238550035
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429239#issuecomment-3130724234
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/bash/git-ps1.nix b/nixos/modules/programs/bash/git-ps1.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +let
-> +  cfg = config.programs.bash;
-> +in
-> +{
-> +  options.programs.bash.gitPS1 = {
-> +    enable = lib.mkEnableOption "Git branch indication for all interactive bash shells' PS1" // {
-> +      default = false;
+Thanks for the contribution, but I have to give a strong “no” on this one.
 
-```suggestion
-```
+This approach doesn’t align with how things are expected to work in nixpkgs. Extensions must work out of the box without requiring additional configuration. Merging this PR would likely break the setup for many users.
+
+If you need to override the default behaviour, the recommended way is to use a project-specific `.vscode/settings.json` and point it to your local prettier path there. That way, your setup remains customisable without impacting others.
