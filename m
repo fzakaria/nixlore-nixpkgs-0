@@ -1,27 +1,19 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-desktop: 1.7.11 -> 1.7.14
-Date: Tue, 29 Jul 2025 08:19:34 +0000
-Message-ID: <427695.c3131227481@nixpkgs.nixlore.dev>
-In-Reply-To: <427695@nixpkgs.nixlore.dev>
-References: <427695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 3.44.0 -> 3.44.1
+Date: Tue, 29 Jul 2025 09:09:42 +0000
+Message-ID: <427601.r3066407189@nixpkgs.nixlore.dev>
+In-Reply-To: <427601@nixpkgs.nixlore.dev>
+References: <427601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427695#issuecomment-3131227481
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427601#pullrequestreview-3066407189
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff is good, `nix-build -A qgis.tests` is failing on CI due to timeout but is passing on my machine.
 
-Command: `nixpkgs-review pr 427695`
-Commit: `9ae3e43aba1038ff3460fca66885988ef0992476`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ente-desktop
+Reviewed-by: imincik <imincik@users.noreply.github.com>
