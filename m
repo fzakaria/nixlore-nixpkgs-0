@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] saga: 9.7.2 -> 9.9.1
-Date: Tue, 29 Jul 2025 09:50:42 +0000
-Message-ID: <428465.c3131621139@nixpkgs.nixlore.dev>
-In-Reply-To: <428465@nixpkgs.nixlore.dev>
-References: <428465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalingo: 1.35.1 -> 1.36.0
+Date: Tue, 29 Jul 2025 09:55:55 +0000
+Message-ID: <428378.merged.1753782955@nixpkgs.nixlore.dev>
+In-Reply-To: <428378@nixpkgs.nixlore.dev>
+References: <428378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428465#issuecomment-3131621139
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428378
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaniels5757 , thank you very much for PR. I would be very happy to have the latest saga in stable, but I am not sure [if we can](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+Merged into master as 8777ce52598e01c8c761113f657a7a26b47f336f.
