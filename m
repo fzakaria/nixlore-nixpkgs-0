@@ -1,67 +1,176 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] wofi-power-menu: 0.2.9 -> 0.3.0
-Date: Tue, 29 Jul 2025 18:34:01 +0000
-Message-ID: <429428.c3133617700@nixpkgs.nixlore.dev>
-In-Reply-To: <429428@nixpkgs.nixlore.dev>
-References: <429428@nixpkgs.nixlore.dev>
+Subject: orca-slicer: can't install due to dependency on insecure package
+Date: Tue, 29 Jul 2025 18:34:12 +0000
+Message-ID: <429433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429428#issuecomment-3133617700
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429433
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 429428`
-Commit: [`04e4bcd5da34e8c06abb8912184d3815d20bd990`](https://github.com/NixOS/nixpkgs/commit/04e4bcd5da34e8c06abb8912184d3815d20bd990) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/04e4bcd5da34e8c06abb8912184d3815d20bd990..pull/429428/head))
-Merge: [`86533df9bc9ff28b25b2ae0277d2a6b1bc2addf3`](https://github.com/NixOS/nixpkgs/commit/86533df9bc9ff28b25b2ae0277d2a6b1bc2addf3)
+### Describe the bug
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16604281505
+When I try to include orca-slicer to my packages, it pulls libsoup-2.74.3 which is flagged as an insecure package:
 
-Download packages from cache:
+```console
+❯ nixos-rebuild build --flake .
+building the system configuration...
+error:
+       … while calling the 'head' builtin
+         at /nix/store/drmc93qxnzzk5cp3b03ppkk95zw0fanb-source/lib/attrsets.nix:1534:13:
+         1533|           if length values == 1 || pred here (elemAt values 1) (head values) then
+         1534|             head values
+             |             ^
+         1535|           else
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-429428-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/4pndfc0hl1zyjfpxdhqk35d6c2k0lhbg-wofi-power-menu-0.3.0
+       … while evaluating the attribute 'value'
+         at /nix/store/drmc93qxnzzk5cp3b03ppkk95zw0fanb-source/lib/modules.nix:1085:7:
+         1084|     // {
+         1085|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |       ^
+         1086|       inherit (res.defsFinal') highestPrio;
+
+       … while evaluating the option `system.build.toplevel':
+
+       … while evaluating definitions from `/nix/store/drmc93qxnzzk5cp3b03ppkk95zw0fanb-source/nixos/modules/system/activation/top-level.nix':
+
+       … while evaluating the option `system.systemBuilderArgs':
+
+       … while evaluating definitions from `/nix/store/drmc93qxnzzk5cp3b03ppkk95zw0fanb-source/nixos/modules/system/activation/activatable-system.nix':
+
+       … while evaluating the option `system.activationScripts.etc.text':
+
+       … while evaluating definitions from `/nix/store/drmc93qxnzzk5cp3b03ppkk95zw0fanb-source/nixos/modules/system/etc/etc-activation.nix':
+
+       … while evaluating definitions from `/nix/store/drmc93qxnzzk5cp3b03ppkk95zw0fanb-source/nixos/modules/system/etc/etc.nix':
+
+       … while evaluating the option `environment.etc.dbus-1.source':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Package ‘libsoup-2.74.3’ in /nix/store/drmc93qxnzzk5cp3b03ppkk95zw0fanb-source/pkgs/development/libraries/libsoup/default.nix:134 is marked as insecure, refusing to evaluate.
+
+
+       Known issues:
+        - libsoup 2 is EOL, with many known unfixed CVEs.
+       The last release happened 2023-10-11,
+       with few security backports since and no stable release.
+
+       Vulnerabilities likely include (incomplete list):
+       - CVE-2025-4948: https://gitlab.gnome.org/GNOME/libsoup/-/issues/449
+       - CVE-2025-46421: https://gitlab.gnome.org/GNOME/libsoup/-/issues/439
+       - CVE-2025-32914: https://gitlab.gnome.org/GNOME/libsoup/-/issues/436
+       - CVE-2025-32913: https://gitlab.gnome.org/GNOME/libsoup/-/issues/435
+       - CVE-2025-32912: https://gitlab.gnome.org/GNOME/libsoup/-/issues/434
+       - CVE-2025-32911: https://gitlab.gnome.org/GNOME/libsoup/-/issues/433
+       - CVE-2025-32910: https://gitlab.gnome.org/GNOME/libsoup/-/issues/432
+       - CVE-2025-32909: https://gitlab.gnome.org/GNOME/libsoup/-/issues/431
+       - CVE-2025-32907: https://gitlab.gnome.org/GNOME/libsoup/-/issues/428
+       - CVE-2025-32053: https://gitlab.gnome.org/GNOME/libsoup/-/issues/426
+       - CVE-2025-32052: https://gitlab.gnome.org/GNOME/libsoup/-/issues/425
+       - CVE-2025-32050: https://gitlab.gnome.org/GNOME/libsoup/-/issues/424
+       - CVE-2024-52531: https://gitlab.gnome.org/GNOME/libsoup/-/issues/423
+       - CVE-2025-2784: https://gitlab.gnome.org/GNOME/libsoup/-/issues/422
+
+       These vulnerabilities were fixed in libsoup 3,
+       with the vulnerable code present in libsoup 2 versions.
+
+
+       You can install it anyway by allowing this package, using the
+       following methods:
+
+       a) To temporarily allow all insecure packages, you can use an environment
+          variable for a single invocation of the nix tools:
+
+            $ export NIXPKGS_ALLOW_INSECURE=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) for `nixos-rebuild` you can add ‘libsoup-2.74.3’ to
+          `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
+          like so:
+
+            {
+              nixpkgs.config.permittedInsecurePackages = [
+                "libsoup-2.74.3"
+              ];
+            }
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+          ‘libsoup-2.74.3’ to `permittedInsecurePackages` in
+          ~/.config/nixpkgs/config.nix, like so:
+
+            {
+              permittedInsecurePackages = [
+                "libsoup-2.74.3"
+              ];
+            }
+Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '.#nixosConfigurations."L14".config.system.build.toplevel'' returned non-zero exit status 1.
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-429428-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/2595qcgjiy52y8avr7j5i06fk7n84w61-wofi-power-menu-0.3.0
+
+
+### Steps to reproduce
+
+- add `orca-slicer` to the list of installed packages
+
+### Expected behaviour
+
+I expect to have `orca-slicer` installed
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
 ```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.39, NixOS, 25.11 (Xantusia), 25.11.20250723.fc02ee7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/8797hshpb8qqgfqnyqm8af2rd17lhrva-source`
+```
+
+### Notify maintainers
+
+@zhaofengli @ovlach @pinpox @liberodark 
+
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- wofi-power-menu
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wofi-power-menu
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/issues/429433
