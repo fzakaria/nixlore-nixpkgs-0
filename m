@@ -1,10 +1,12 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] olivetin: 2025.7.19 -> 2025.7.28
-Date: Tue, 29 Jul 2025 14:35:02 +0000
-Message-ID: <429370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] olivetin: 2025.7.19 -> 2025.7.28
+Date: Tue, 29 Jul 2025 14:35:03 +0000
+Message-ID: <429370.patch.67b8572515cf@nixpkgs.nixlore.dev>
+In-Reply-To: <429370@nixpkgs.nixlore.dev>
+References: <429370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429370/commits/67b8572515cf7de49923fc551d3879d8a616b520
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/OliveTin/OliveTin/releases/tag/2025.7.28
 Diff: https://github.com/OliveTin/OliveTin/compare/2025.7.19...2025.7.28
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ol/olivetin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429370
-base-commit: 33a8ce8caa59274ad12e9e02494707b28f8525fe
+diff --git a/pkgs/by-name/ol/olivetin/package.nix b/pkgs/by-name/ol/olivetin/package.nix
+index 1b08eb5882b8..b2a4d4eca800 100644
+--- a/pkgs/by-name/ol/olivetin/package.nix
++++ b/pkgs/by-name/ol/olivetin/package.nix
+@@ -81,13 +81,13 @@ buildGoModule (
+ 
+   {
+     pname = "olivetin";
+-    version = "2025.7.19";
++    version = "2025.7.28";
+ 
+     src = fetchFromGitHub {
+       owner = "OliveTin";
+       repo = "OliveTin";
+       tag = finalAttrs.version;
+-      hash = "sha256-F1AJ4kbFx+L/t1TSsjbDM761LtA2M9exfjWd9VwRZuE=";
++      hash = "sha256-gh0Nc7h2Z+Nz7TixmHihFAHI0X0Y2ZeA4OMv3jOYlh4=";
+     };
+ 
+     modRoot = "service";
