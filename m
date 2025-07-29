@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.fmt: 0.10.0 -> 0.11.0
-Date: Tue, 29 Jul 2025 03:39:09 +0000
-Message-ID: <429250.patch.4fcfcfd14286@nixpkgs.nixlore.dev>
-In-Reply-To: <429250@nixpkgs.nixlore.dev>
-References: <429250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdcm: remove unused patch
+Date: Tue, 29 Jul 2025 03:41:15 +0000
+Message-ID: <429249.merged.1753760475@nixpkgs.nixlore.dev>
+In-Reply-To: <429249@nixpkgs.nixlore.dev>
+References: <429249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429250/commits/4fcfcfd1428690dd80e768034f4a78ddec21516b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429249
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/fmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/fmt/default.nix b/pkgs/development/ocaml-modules/fmt/default.nix
-index b46f9acd8800..d33e709f731a 100644
---- a/pkgs/development/ocaml-modules/fmt/default.nix
-+++ b/pkgs/development/ocaml-modules/fmt/default.nix
-@@ -14,12 +14,12 @@ if lib.versionOlder ocaml.version "4.08" then
- else
- 
-   stdenv.mkDerivation rec {
--    version = "0.10.0";
-+    version = "0.11.0";
-     pname = "ocaml${ocaml.version}-fmt";
- 
-     src = fetchurl {
-       url = "https://erratique.ch/software/fmt/releases/fmt-${version}.tbz";
--      sha256 = "sha256-eDgec+FW2F85LzfkKFqsmYd3MWWZsBIXMhlXT3xdKZc=";
-+      sha256 = "sha256-hXz9R6VLUkKc2bPiZl5EFzzRvTtDW+znFy+YStU3ahs=";
-     };
- 
-     nativeBuildInputs = [
+Merged into master as 252396f795e3806fce93568909ea773f9233246b.
