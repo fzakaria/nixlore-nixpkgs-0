@@ -1,40 +1,15 @@
-From: "blackzeshi" <105582686+zeshi09@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caido: 0.50.0 -> 0.50.1
-Date: Tue, 29 Jul 2025 19:21:44 +0000
-Message-ID: <429443.patch.149109083df6@nixpkgs.nixlore.dev>
-In-Reply-To: <429443@nixpkgs.nixlore.dev>
-References: <429443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kguiaddons: fix darwin build
+Date: Tue, 29 Jul 2025 19:22:26 +0000
+Message-ID: <429372.c3133759160@nixpkgs.nixlore.dev>
+In-Reply-To: <429372@nixpkgs.nixlore.dev>
+References: <429372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429443/commits/149109083df6011b797290a3f6148df4099d7f6a
-X-GitHub-Login: zeshi09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429372#issuecomment-3133759160
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/caido/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ca/caido/package.nix b/pkgs/by-name/ca/caido/package.nix
-index 310c3913605f..ebc0bce399ce 100644
---- a/pkgs/by-name/ca/caido/package.nix
-+++ b/pkgs/by-name/ca/caido/package.nix
-@@ -15,14 +15,14 @@ let
-     "cli"
-     "desktop"
-   ];
--  version = "0.50.0";
-+  version = "0.50.1";
-   cli = fetchurl {
-     url = "https://caido.download/releases/v${version}/caido-cli-v${version}-linux-x86_64.tar.gz";
--    hash = "sha256-Hb+Ul/DAK+ciay4N56r/lX4q43u0gWrJv5o03rmoqhk=";
-+    hash = "sha256-mHB0nyU0nQg7duPcQf3NNz5vcnIfZcPLkAc+LoWdH58=";
-   };
-   desktop = fetchurl {
-     url = "https://caido.download/releases/v${version}/caido-desktop-v${version}-linux-x86_64.AppImage";
--    hash = "sha256-GLEtAm2XQCYjgYeZpQUTd46sPbsxdDoanLBYNpHT1Do=";
-+    hash = "sha256-mVK/valleYH3qZdxRBCbmC7MTEE/Cn6MJwZviMgHL08=";
-   };
-   appimageContents = appimageTools.extractType2 {
-     inherit pname version;
+https://github.com/user-attachments/assets/6ec59ee6-edc7-438f-a9e8-ed89bc46fbc1
