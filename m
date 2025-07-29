@@ -1,54 +1,61 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/systemd: Reuse intentional settings, not the entire Manager section
-Date: Tue, 29 Jul 2025 06:29:09 +0000
-Message-ID: <429278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/systemd: Reuse intentional settings, not the entire Manager section
+Date: Tue, 29 Jul 2025 06:29:10 +0000
+Message-ID: <429278.patch.fa11c3e9d0bc@nixpkgs.nixlore.dev>
+In-Reply-To: <429278@nixpkgs.nixlore.dev>
+References: <429278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429278/commits/fa11c3e9d0bca9bc547888553e393aca1910c463
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/testing/test-instrumentation.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429278
-base-commit: 23296a5649db3ae810cdc41ecd5055d131a82b11
+diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
+index 89d3b9d5277c..5afdcc868a3f 100644
+--- a/nixos/modules/testing/test-instrumentation.nix
++++ b/nixos/modules/testing/test-instrumentation.nix
+@@ -72,6 +72,14 @@ let
+     serviceConfig.KillSignal = "SIGHUP";
+   };
+ 
++  managerSettings = {
++    # Don't clobber the console with duplicate systemd messages.
++    ShowStatus = false;
++    # Allow very slow start
++    DefaultTimeoutStartSec = 300;
++    DefaultDeviceTimeoutSec = 300;
++  };
++
+ in
+ 
+ {
+@@ -115,7 +123,7 @@ in
+           MaxLevelConsole=debug
+         '';
+ 
+-        settings.Manager = config.systemd.settings.Manager;
++        settings.Manager = managerSettings;
+       }
+ 
+       (lib.mkIf cfg.initrdBackdoor {
+@@ -210,13 +218,7 @@ in
+       MaxLevelConsole=debug
+     '';
+ 
+-    systemd.settings.Manager = {
+-      # Don't clobber the console with duplicate systemd messages.
+-      ShowStatus = false;
+-      # Allow very slow start
+-      DefaultTimeoutStartSec = 300;
+-      DefaultDeviceTimeoutSec = 300;
+-    };
++    systemd.settings.Manager = managerSettings;
+     systemd.user.extraConfig = ''
+       # Allow very slow start
+       DefaultTimeoutStartSec=300
