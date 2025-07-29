@@ -1,17 +1,27 @@
-From: "Gareth-Rouse" <Gareth-Rouse@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.3.58 -> 0.3.80
-Date: Tue, 29 Jul 2025 06:08:06 +0000
-Message-ID: <429273.c3130828754@nixpkgs.nixlore.dev>
-In-Reply-To: <429273@nixpkgs.nixlore.dev>
-References: <429273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kawa: init at 3.1.1
+Date: Tue, 29 Jul 2025 06:08:29 +0000
+Message-ID: <429133.c3130829538@nixpkgs.nixlore.dev>
+In-Reply-To: <429133@nixpkgs.nixlore.dev>
+References: <429133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429273#issuecomment-3130828754
-X-GitHub-Login: Gareth-Rouse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429133#issuecomment-3130829538
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hello 👀 did you mean to close this so soon? is there a problem? i'm here because of the frozen lockfile issue
+## `nixpkgs-review` result
 
-Sorry, first time doing a pull request here ... panicked when I saw so many CI tests go red. Reopened.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 429133`
+Commit: `0e74810f472d28ac6e9c505a05403d7ee7e14817`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kawa
