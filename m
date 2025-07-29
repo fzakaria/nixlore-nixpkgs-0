@@ -1,19 +1,30 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darktable: depends on insecure libsoup_2_4
-Date: Tue, 29 Jul 2025 14:52:38 +0000
-Message-ID: <429268.c3132913126@nixpkgs.nixlore.dev>
-In-Reply-To: <429268@nixpkgs.nixlore.dev>
-References: <429268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydle: init at 1.1.0
+Date: Tue, 29 Jul 2025 14:52:42 +0000
+Message-ID: <429343.c3132913344@nixpkgs.nixlore.dev>
+In-Reply-To: <429343@nixpkgs.nixlore.dev>
+References: <429343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429268#issuecomment-3132913126
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429343#issuecomment-3132913344
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`osm-gps-map` hasn't had a release since 2021, although they've moved to `libsoup` 3 in the development branch. Since it's unclear when they'll have a new release, and since darktable (apparently?) depends not on a specific version but on whatever is in the package repos where it's being built, is it possible to update the nixpkgs `osm-gps-map` to a use newer (non-release) commit instead of using the 2021 release?
+## `nixpkgs-review` result
 
-Or would it be better to patch darktable to remove the dependency? Or leave it insecure? And/or encourage darktable to remove or replace the dependency? I don't know if it's viable or reasonable to ask `osm-gps-map` to speed up development:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/user-attachments/assets/9dba483b-87bd-4887-a1a9-2cf393464919
+Command: `nixpkgs-review pr 429343`
+Commit: `4935352dba3954f27aa9a85ac06436a84c77acdb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pydle
+- python312Packages.pydle.dist
+- python313Packages.pydle
+- python313Packages.pydle.dist
