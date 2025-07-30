@@ -1,45 +1,51 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/release-notes: Move display manager note to NixOS manual
-Date: Wed, 30 Jul 2025 20:31:42 +0000
-Message-ID: <429677.patch.dd1cd545b923@nixpkgs.nixlore.dev>
-In-Reply-To: <429677@nixpkgs.nixlore.dev>
-References: <429677@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_6_16.nvidia_x11_latest_open
+Date: Wed, 30 Jul 2025 20:31:47 +0000
+Message-ID: <429624.c3137737952@nixpkgs.nixlore.dev>
+In-Reply-To: <429624@nixpkgs.nixlore.dev>
+References: <429624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429677/commits/dd1cd545b92303df74cf3787b603e274d602ee83
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429624#issuecomment-3137737952
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2511.section.md              | 2 --
- nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
- 2 files changed, 2 insertions(+), 2 deletions(-)
+I have exactly this error when I comment out, `hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.beta;` -- which I needed to support my 5080.
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index b9ef6a141299..9213159a4d05 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -60,8 +60,6 @@
- 
- - `go-mockery` has been updated to v3. For migration instructions see the [upstream documentation](https://vektra.github.io/mockery/latest/v3/). If v2 is still required `go-mockery_v2` has been added but will be removed on or before 2029-12-31 in-line with it's [upstream support lifecycle](https://vektra.github.io/mockery/
- 
--- NixOS display manager modules now strictly use tty1, where many of them previously used tty7. Options to configure display managers' VT have been dropped. A configuration with a display manager enabled will not start `getty@tty1.service`, even if the system is forced to boot into `multi-user.target` instead of `graphical.target`.
--
- - [private-gpt](https://github.com/zylon-ai/private-gpt) service has been removed by lack of maintenance upstream.
- 
- ## Other Notable Changes {#sec-nixpkgs-release-25.11-notable-changes}
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index eefc6d7f4cdd..dce9eed1f083 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -133,6 +133,8 @@
- 
- - [private-gpt](https://github.com/zylon-ai/private-gpt) service has been removed by lack of maintenance upstream.
- 
-+- NixOS display manager modules now strictly use tty1, where many of them previously used tty7. Options to configure display managers' VT have been dropped. A configuration with a display manager enabled will not start `getty@tty1.service`, even if the system is forced to boot into `multi-user.target` instead of `graphical.target`.
-+
- ## Other Notable Changes {#sec-release-25.11-notable-changes}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+With it uncommented, I have a different set of errors now:
+
+```
+error: builder for '/nix/store/kh6v1aplm269ngyadwc0q29d9m7wl0yv-nvidia-x11-575.51.02-6.16.drv' failed with exit code 2;
+       last 25 log lines:
+       >    30 | #include "nv-firmware.h"
+       >       |          ^~~~~~~~~~~~~~~
+       > compilation terminated.
+       > nvidia/nv-platform.c:32:10: fatal error: nv-platform.h: No such file or directory
+       >    32 | #include "nv-platform.h"
+       >       |          ^~~~~~~~~~~~~~~
+       > compilation terminated.
+       > make[4]: *** [/nix/store/l837ccxwg988mx8nsgy54x35w79v5f3q-linux-6.16-dev/lib/modules/6.16.0/source/scripts/Makefile.build:287: nvidia/nv.o] Error 1
+       > make[4]: *** [/nix/store/l837ccxwg988mx8nsgy54x35w79v5f3q-linux-6.16-dev/lib/modules/6.16.0/source/scripts/Makefile.build:287: nvidia/nv-platform.o] Error 1
+       > nvidia/nv-pci.c:25:10: fatal error: nv-pci-types.h: No such file or directory
+       >    25 | #include "nv-pci-types.h"
+       >       |          ^~~~~~~~~~~~~~~~
+       > compilation terminated.
+       > make[4]: *** [/nix/store/l837ccxwg988mx8nsgy54x35w79v5f3q-linux-6.16-dev/lib/modules/6.16.0/source/scripts/Makefile.build:287: nvidia/nv-pci.o] Error 1
+       > nvidia/nv-backlight.c:28:10: fatal error: os-interface.h: No such file or directory
+       >    28 | #include "os-interface.h"
+       >       |          ^~~~~~~~~~~~~~~~
+       > compilation terminated.
+       > make[4]: *** [/nix/store/l837ccxwg988mx8nsgy54x35w79v5f3q-linux-6.16-dev/lib/modules/6.16.0/source/scripts/Makefile.build:287: nvidia/nv-backlight.o] Error 1
+       > make[3]: *** [/nix/store/l837ccxwg988mx8nsgy54x35w79v5f3q-linux-6.16-dev/lib/modules/6.16.0/source/Makefile:2003: .] Error 2
+       > make[2]: *** [/nix/store/l837ccxwg988mx8nsgy54x35w79v5f3q-linux-6.16-dev/lib/modules/6.16.0/source/Makefile:248: __sub-make] Error 2
+       > make[2]: Leaving directory '/build/NVIDIA-Linux-x86_64-575.51.02/kernel'
+       > make[1]: *** [Makefile:248: __sub-make] Error 2
+       > make[1]: Leaving directory '/nix/store/l837ccxwg988mx8nsgy54x35w79v5f3q-linux-6.16-dev/lib/modules/6.16.0/source'
+       > make: *** [Makefile:140: modules] Error 2
+       For full logs, run:
+         nix log /nix/store/kh6v1aplm269ngyadwc0q29d9m7wl0yv-nvidia-x11-575.51.02-6.16.drv
+```
+
+I'm on nixos-25.05.
