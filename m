@@ -1,74 +1,74 @@
 From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linbox: 1.7.0 -> 1.7.1
-Date: Wed, 30 Jul 2025 13:27:07 +0000
-Message-ID: <429606.patch.c31993cebe15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] givaro: 4.2.0 -> 4.2.1
+Date: Wed, 30 Jul 2025 13:27:08 +0000
+Message-ID: <429606.patch.3ddeae3761a6@nixpkgs.nixlore.dev>
 In-Reply-To: <429606@nixpkgs.nixlore.dev>
 References: <429606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429606/commits/c31993cebe151fa69b62b590f4aa09cec3a4867c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429606/commits/3ddeae3761a6d280f9e555fbabb244afd3f37d62
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/linbox/package.nix | 31 ++----------------------------
- 1 file changed, 2 insertions(+), 29 deletions(-)
+ pkgs/by-name/gi/givaro/package.nix | 30 ++----------------------------
+ 1 file changed, 2 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/by-name/li/linbox/package.nix b/pkgs/by-name/li/linbox/package.nix
-index fe715967282b..9ddefae70028 100644
---- a/pkgs/by-name/li/linbox/package.nix
-+++ b/pkgs/by-name/li/linbox/package.nix
+diff --git a/pkgs/by-name/gi/givaro/package.nix b/pkgs/by-name/gi/givaro/package.nix
+index 957f94c56109..610f6d397713 100644
+--- a/pkgs/by-name/gi/givaro/package.nix
++++ b/pkgs/by-name/gi/givaro/package.nix
 @@ -2,7 +2,6 @@
    lib,
    stdenv,
    fetchFromGitHub,
 -  fetchpatch,
-   autoreconfHook,
-   givaro,
-   pkg-config,
-@@ -16,41 +15,15 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- 
+   automake,
+   autoconf,
+   libtool,
+@@ -11,41 +10,16 @@
+ }:
  stdenv.mkDerivation rec {
-   pname = "linbox";
--  version = "1.7.0";
-+  version = "1.7.1";
+   pname = "givaro";
+-  version = "4.2.0";
++  version = "4.2.1";
  
    src = fetchFromGitHub {
      owner = "linbox-team";
-     repo = "linbox";
-     rev = "v${version}";
--    sha256 = "sha256-mW84a98KPLqcHMjX3LIYTmVe0ngUdz6RJLpoDaAqKU8=";
-+    sha256 = "sha256-WUSQI9svxbrDTtWBjCF2XMhRFdKwCht8XBmJIJ3DR1E=";
+     repo = "givaro";
+     tag = "v${version}";
+-    sha256 = "sha256-KR0WJc0CSvaBnPRott4hQJhWNBb/Wi6MIhcTExtVobQ=";
++    sha256 = "sha256-vSkWmKqpbVk1qdsqCU7qF7o+YgV5YRc9p4mlgl6yrto=";
    };
  
--  patches = [
+   patches = [
+-    # Pull upstream fix for gcc-13:
+-    #   https://github.com/linbox-team/givaro/pull/218
 -    (fetchpatch {
--      url = "https://github.com/linbox-team/linbox/commit/4be26e9ef0eaf36a9909e5008940e8bf7dc625b6.patch";
--      sha256 = "PX0Tik7blXOV2vHUq92xMxaADkNoNGiax4qrjQyGK6U=";
+-      name = "gcc-13.patch";
+-      url = "https://github.com/linbox-team/givaro/commit/c7744bb133496cd7ac04688f345646d505e1bf52.patch";
+-      hash = "sha256-aAA5o8Va10v0Pqgcpx7qM0TAZiNQgXoR6N9xecj7tDA=";
 -    })
+-    (fetchpatch {
+-      name = "clang-16.patch";
+-      url = "https://github.com/linbox-team/givaro/commit/a81d44b3b57c275bcb04ab00db79be02561deaa2.patch";
+-      hash = "sha256-sSk+VWffoEjZRTJcHRISLHPyW6yuvI1u8knBOfxNUIE=";
+-    })
+-    # https://github.com/linbox-team/givaro/issues/226
 -    (fetchpatch {
 -      name = "gcc-14.patch";
--      url = "https://github.com/linbox-team/linbox/commit/b8f2d4ccdc0af4418d14f72caf6c4d01969092a3.patch";
--      includes = [
--        "linbox/matrix/sparsematrix/sparse-ell-matrix.h"
--        "linbox/matrix/sparsematrix/sparse-ellr-matrix.h"
--      ];
--      hash = "sha256-sqwgHkECexR2uX/SwYP7r9ZGHnGG+i4RXtfnvWsVQlk=";
+-      url = "https://github.com/linbox-team/givaro/commit/b0cf33e1d4437530c7e4b3db90b6c80057a7f2f3.patch";
+-      includes = [ "src/kernel/integer/random-integer.h" ];
+-      hash = "sha256-b2Q8apP9ueEqIUtibTeP47x6TlroRzLgAxuv5ZM1EUw=";
 -    })
+-    # https://github.com/linbox-team/givaro/issues/232
 -    (fetchpatch {
 -      name = "clang-19.patch";
--      url = "https://github.com/linbox-team/linbox/commit/4f7a9bc830696b2f2c0219feaa74e85202700412.patch";
--      hash = "sha256-DoKh8/+2WPbMhN9MhpKmQ5sKmizD9iE81zS/XI0aM9Q=";
+-      url = "https://github.com/linbox-team/givaro/commit/a18baf5227d4f3e81a50850fe98e0d954eaa3ddb.patch";
+-      hash = "sha256-IR0IHhCqbxgtsST30vxM9ak1nGtt0apxcLUQ1kS1DHw=";
 -    })
--    (fetchpatch {
--      name = "clang-19.patch";
--      url = "https://github.com/linbox-team/linbox/commit/4a1e1395804d4630ec556c61ba3f2cb67e140248.patch";
--      hash = "sha256-sCe/8hb27RuMxU1XXWsVU5gaGk2V+T6Ee7yrC5G5Hsc=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+     # skip gmp version check for cross-compiling, our version is new enough
+     ./skip-gmp-check.patch
+   ];
