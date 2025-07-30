@@ -1,56 +1,70 @@
-From: "undefined-moe" <undefined-moe@users.noreply.github.com>
+From: "undefined" <i@undefined.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gatus: 5.19.0 -> 5.23.2
-Date: Wed, 30 Jul 2025 10:48:34 +0000
-Message-ID: <429575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gatus: 5.19.0 -> 5.23.2
+Date: Wed, 30 Jul 2025 10:48:35 +0000
+Message-ID: <429575.patch.5365b3cdd936@nixpkgs.nixlore.dev>
+In-Reply-To: <429575@nixpkgs.nixlore.dev>
+References: <429575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429575/commits/5365b3cdd936e130889b2b39909c84dcfaed7912
 X-GitHub-Login: undefined-moe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This PR closes https://github.com/NixOS/nixpkgs/pull/412797
-It takes some time for gatus to start, change `succeed` in test to `wait_until_succeeds`
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/monitoring/gatus.nix | 3 ++-
+ nixos/tests/gatus.nix                       | 2 +-
+ pkgs/by-name/ga/gatus/package.nix           | 6 +++---
+ 3 files changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429575
-base-commit: 2a54616c742ed35e28b1e599b528c4ead690af7f
+diff --git a/nixos/modules/services/monitoring/gatus.nix b/nixos/modules/services/monitoring/gatus.nix
+index 5954f5bd7a20..eb459ddb61ae 100644
+--- a/nixos/modules/services/monitoring/gatus.nix
++++ b/nixos/modules/services/monitoring/gatus.nix
+@@ -105,7 +105,8 @@ in
+   config = mkIf cfg.enable {
+     systemd.services.gatus = {
+       description = "Automated developer-oriented status page";
+-      after = [ "network.target" ];
++      after = [ "network-online.target" ];
++      requires = [ "network-online.target" ];
+       wantedBy = [ "multi-user.target" ];
+ 
+       serviceConfig = {
+diff --git a/nixos/tests/gatus.nix b/nixos/tests/gatus.nix
+index 5bb146540fba..8f679226f067 100644
+--- a/nixos/tests/gatus.nix
++++ b/nixos/tests/gatus.nix
+@@ -29,6 +29,6 @@
+ 
+   testScript = ''
+     machine.wait_for_unit("gatus.service")
+-    machine.succeed("curl -s http://localhost:8080/metrics | grep go_info")
++    machine.wait_until_succeeds("curl -s http://localhost:8080/metrics | grep go_info", timeout=60)
+   '';
+ }
+diff --git a/pkgs/by-name/ga/gatus/package.nix b/pkgs/by-name/ga/gatus/package.nix
+index e06c56be4ee9..ed68d6f467e5 100644
+--- a/pkgs/by-name/ga/gatus/package.nix
++++ b/pkgs/by-name/ga/gatus/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule rec {
+   pname = "gatus";
+-  version = "5.19.0";
++  version = "5.23.2";
+ 
+   src = fetchFromGitHub {
+     owner = "TwiN";
+     repo = "gatus";
+     rev = "v${version}";
+-    hash = "sha256-Jw7OdFGSZgxy52fICURc313ONsmI9Qlsf75aS0LUB9s=";
++    hash = "sha256-b/UQwwyspOKrW9mRoq0zJZ41lNLM+XvGFlpxz+9ZMco=";
+   };
+ 
+-  vendorHash = "sha256-CofmAYsRp0bya+q/eFJkWV9tGfhg37UxDFR9vpCKYls=";
++  vendorHash = "sha256-jMNsd7AiWG8vhUW9cLs5Ha2wmdw9SHjSDXIypvCKYqk=";
+ 
+   subPackages = [ "." ];
+ 
