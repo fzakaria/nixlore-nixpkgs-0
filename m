@@ -1,29 +1,49 @@
-From: "botnk" <botnk@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.196.6 -> 0.196.7
-Date: Wed, 30 Jul 2025 03:54:21 +0000
-Message-ID: <429503.c3134772209@nixpkgs.nixlore.dev>
-In-Reply-To: <429503@nixpkgs.nixlore.dev>
-References: <429503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rego-query: init at 0.0.14
+Date: Wed, 30 Jul 2025 03:55:51 +0000
+Message-ID: <429497.c3134774080@nixpkgs.nixlore.dev>
+In-Reply-To: <429497@nixpkgs.nixlore.dev>
+References: <429497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429503#issuecomment-3134772209
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429497#issuecomment-3134774080
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 429503`
-Commit: `f0828317b2f209c2ab612667768c1613257d43e9`
+Command: `nixpkgs-review pr 429497`
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16612974191
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
+- rego-query
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rego-query
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rego-query
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rego-query
