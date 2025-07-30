@@ -1,73 +1,59 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tev: 1.29 -> 2.5.2
-Date: Wed, 30 Jul 2025 00:21:08 +0000
-Message-ID: <428032.c3134473524@nixpkgs.nixlore.dev>
-In-Reply-To: <428032@nixpkgs.nixlore.dev>
-References: <428032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.chromadb: disable flaky tests
+Date: Wed, 30 Jul 2025 01:06:19 +0000
+Message-ID: <427892.c3134550159@nixpkgs.nixlore.dev>
+In-Reply-To: <427892@nixpkgs.nixlore.dev>
+References: <427892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428032#issuecomment-3134473524
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427892#issuecomment-3134550159
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
-
-**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/16609748625
-
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 428032`
-Commit: `a7d4e1290553d5cfe561c30da245a9f1ffe05cab`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tev
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428032`
-Commit: `a7d4e1290553d5cfe561c30da245a9f1ffe05cab`
+Command: `nixpkgs-review pr 427892`
+Commit: `e06d31bc764ed97c528bdd9967aebfe0c2967edf`
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 33 packages built:
 
-- tev
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428032`
-Commit: `a7d4e1290553d5cfe561c30da245a9f1ffe05cab`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- tev
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428032`
-Commit: `a7d4e1290553d5cfe561c30da245a9f1ffe05cab`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tev
+- open-webui
+- open-webui.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+- python313Packages.private-gpt
+- python313Packages.private-gpt.dist
+- seagoat
+- seagoat.dist
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
