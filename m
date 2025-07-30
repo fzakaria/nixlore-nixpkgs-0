@@ -1,15 +1,17 @@
-From: "wcarlsen" <wcarlsen@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanactl: 0.0.6 -> 0.1.0
-Date: Wed, 30 Jul 2025 10:22:55 +0000
-Message-ID: <429013.closed.1753870975@nixpkgs.nixlore.dev>
-In-Reply-To: <429013@nixpkgs.nixlore.dev>
-References: <429013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add ssl_ecdh_curve to recommendedTlsSettings, remove ssl_stapling
+Date: Wed, 30 Jul 2025 12:13:08 +0000
+Message-ID: <428594.r3071141918@nixpkgs.nixlore.dev>
+In-Reply-To: <428594@nixpkgs.nixlore.dev>
+References: <428594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429013
-X-GitHub-Login: wcarlsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428594#pullrequestreview-3071141918
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
