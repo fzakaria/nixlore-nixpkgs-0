@@ -1,55 +1,76 @@
 From: "sdubey-ks" <sdubey@keepersecurity.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.fpdf2: 2.8.2 -> 2.8.3
-Date: Wed, 30 Jul 2025 08:43:26 +0000
-Message-ID: <429556.patch.a89a7b3f9ed0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.pylibsrtp: init at 0.7.0
+Date: Wed, 30 Jul 2025 08:43:27 +0000
+Message-ID: <429556.patch.e1d9dea3996d@nixpkgs.nixlore.dev>
 In-Reply-To: <429556@nixpkgs.nixlore.dev>
 References: <429556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429556/commits/a89a7b3f9ed0c35acfcc51ff2e68848ecc03f793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429556/commits/e1d9dea3996d21a26bfb2d91a1b3df0f9f2b52e4
 X-GitHub-Login: sdubey-ks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fpdf2/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/pylibsrtp/default.nix      | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pylibsrtp/default.nix
 
-diff --git a/pkgs/development/python-modules/fpdf2/default.nix b/pkgs/development/python-modules/fpdf2/default.nix
-index 55a223cc859a..609f0ca9ace0 100644
---- a/pkgs/development/python-modules/fpdf2/default.nix
-+++ b/pkgs/development/python-modules/fpdf2/default.nix
-@@ -8,6 +8,7 @@
-   defusedxml,
-   pillow,
-   fonttools,
-+  pikepdf,
+diff --git a/pkgs/development/python-modules/pylibsrtp/default.nix b/pkgs/development/python-modules/pylibsrtp/default.nix
+new file mode 100644
+index 000000000000..f2df5ec7b07d
+--- /dev/null
++++ b/pkgs/development/python-modules/pylibsrtp/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  cffi,
++  srtp,
++}:
++
++buildPythonPackage rec {
++  pname = "pylibsrtp";
++  version = "0.7.0";
++
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-4a5BXvH5Z7oICpVRvpoHJs4F2PTNksEJXauA7WkuxXc=";
++  };
++
++  build-system = [
++    setuptools
++    cffi
++  ];
++  buildInputs = [ srtp ];
++
++  dependencies = [ cffi ];
++
++  pythonImportsCheck = [ "pylibsrtp" ];
++
++  meta = {
++    description = "Python bindings for libsrtp";
++    homepage = "https://github.com/aiortc/pylibsrtp";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ sdubey-ks ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fe320543e39c..118049a86359 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13130,6 +13130,8 @@ self: super: with self; {
  
-   pytestCheckHook,
-   pytest-cov-stub,
-@@ -19,14 +20,14 @@
+   pylibrespot-java = callPackage ../development/python-modules/pylibrespot-java { };
  
- buildPythonPackage rec {
-   pname = "fpdf2";
--  version = "2.8.2";
-+  version = "2.8.3";
-   pyproject = true;
++  pylibsrtp = callPackage ../development/python-modules/pylibsrtp { };
++
+   pylink-square = callPackage ../development/python-modules/pylink-square { };
  
-   src = fetchFromGitHub {
-     owner = "py-pdf";
-     repo = "fpdf2";
-     tag = version;
--    hash = "sha256-NfHMmyFT+ZpqfRc41DetbFXs/twr12XagOkk3nGhrYk=";
-+    hash = "sha256-uLaVRseakLg7Q9QO4F6BM7vQIFeA44ry8cqDfas8oMA=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
-@@ -39,6 +40,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+    pikepdf
-     pytest-cov-stub
-     qrcode
-     camelot
+   pylint = callPackage ../development/python-modules/pylint { };
