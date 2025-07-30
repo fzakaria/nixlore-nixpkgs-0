@@ -1,75 +1,97 @@
 From: "Volker Diels-Grabsch" <v@njh.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.sendmail: init at 0.12.0
-Date: Wed, 30 Jul 2025 09:02:16 +0000
-Message-ID: <429562.patch.4f0953e07f39@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocamlPackages.letters: init at 0.4.0
+Date: Wed, 30 Jul 2025 09:02:17 +0000
+Message-ID: <429562.patch.62d2f055adb1@nixpkgs.nixlore.dev>
 In-Reply-To: <429562@nixpkgs.nixlore.dev>
 References: <429562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429562/commits/4f0953e07f393cbf0111af30416291b9d79d0f3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429562/commits/62d2f055adb1fd7a118955f2f79d3ecf687ab62e
 X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/colombe/sendmail.nix        | 36 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/colombe/sendmail.nix
+ .../ocaml-modules/letters/default.nix         | 58 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/letters/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/colombe/sendmail.nix b/pkgs/development/ocaml-modules/colombe/sendmail.nix
+diff --git a/pkgs/development/ocaml-modules/letters/default.nix b/pkgs/development/ocaml-modules/letters/default.nix
 new file mode 100644
-index 000000000000..639102d95f96
+index 000000000000..e3588c3a21d7
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/colombe/sendmail.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/ocaml-modules/letters/default.nix
+@@ -0,0 +1,58 @@
 +{
-+  alcotest,
-+  angstrom,
-+  base64,
++  alcotest-lwt,
 +  buildDunePackage,
++  ca-certs,
 +  colombe,
-+  hxd,
-+  ke,
++  containers,
++  domain-name,
++  emile,
++  fetchFromGitHub,
++  fmt,
 +  lib,
 +  logs,
++  lwt,
 +  mrmime,
++  ptime,
 +  rresult,
-+  tls,
++  sendmail,
++  tls-lwt,
++  x509,
 +}:
 +
++let
++  pname = "letters";
++  version = "0.4.0";
++in
 +buildDunePackage {
-+  pname = "sendmail";
-+  inherit (colombe) version src;
++  inherit pname version;
++  src = fetchFromGitHub {
++    owner = "oxidizing";
++    repo = "letters";
++    tag = version;
++    hash = "sha256-75uLg+0AVDNdQ0M4w8H7MrTYwAKMhe8R5xC4vPNGkuQ=";
++  };
 +  propagatedBuildInputs = [
-+    base64
++    ca-certs
 +    colombe
++    containers
++    domain-name
++    emile
++    fmt
 +    logs
++    lwt
++    mrmime
++    ptime
 +    rresult
-+    hxd
-+    ke
-+    tls
++    sendmail
++    tls-lwt
++    x509
 +  ];
 +  doCheck = true;
-+  checkInputs = [
-+    alcotest
-+    mrmime
-+  ];
-+  meta = colombe.meta // {
-+    description = "Library to be able to send an email";
++  checkInputs = [ alcotest-lwt ];
++  meta = {
++    description = "OCaml library for creating and sending emails over SMTP using LWT";
++    homepage = "https://github.com/oxidizing/letters";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vog ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 293b6d6a16dc..5f7839023fe8 100644
+index 5f7839023fe8..18bcbf85296a 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1895,6 +1895,8 @@ let
+@@ -1044,6 +1044,8 @@ let
  
-         semver = callPackage ../development/ocaml-modules/semver { };
+         letsencrypt-mirage = callPackage ../development/ocaml-modules/letsencrypt/mirage.nix { };
  
-+        sendmail = callPackage ../development/ocaml-modules/colombe/sendmail.nix { };
++        letters = callPackage ../development/ocaml-modules/letters { };
 +
-         seq = callPackage ../development/ocaml-modules/seq { };
+         libc = callPackage ../development/ocaml-modules/libc { };
  
-         seqes = callPackage ../development/ocaml-modules/seqes { };
+         lilv = callPackage ../development/ocaml-modules/lilv {
