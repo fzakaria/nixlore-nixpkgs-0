@@ -1,33 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.danielsanmedium.dscodegpt: 3.13.22 -> 3.13.40
-Date: Wed, 30 Jul 2025 15:17:57 +0000
-Message-ID: <429628.patch.6e16fe1a7b6d@nixpkgs.nixlore.dev>
-In-Reply-To: <429628@nixpkgs.nixlore.dev>
-References: <429628@nixpkgs.nixlore.dev>
+Subject: playwright-driver.browsers: runtime error when running playwright tests against webkit
+Date: Wed, 30 Jul 2025 15:19:27 +0000
+Message-ID: <429629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429628/commits/6e16fe1a7b6d0a2bd8f4cfffdc84e0fcbf750194
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429629
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8ecedcffa4fb..2a4a065621c9 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1212,8 +1212,8 @@ let
-         mktplcRef = {
-           publisher = "DanielSanMedium";
-           name = "dscodegpt";
--          version = "3.13.22";
--          hash = "sha256-pu02QJVAhPVeGGwN/NRctQpLjDphYqm4cn4qGJo3+es=";
-+          version = "3.13.40";
-+          hash = "sha256-2O96Bey2VKj2FdK1nJSYSKE9fltciNbqD/UI7rKlFgY=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/DanielSanMedium.dscodegpt/changelog";
+- Unstable (25.11)
+
+### Describe the bug
+
+When running playwright tests with the enviornment variable `DEBUG=pw:browser*` I get the following error for tests using webkit
+
+```
+[err] Could not create WPE EGL display: EGL_SUCCESS. Aborting... 
+```
+
+Tests with chrome and firefox run fine.
+
+### Steps to reproduce
+
+n/a
+
+### Expected behaviour
+
+Webkit running without crashes
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+n/a
+
+### Notify maintainers
+
+@kalekseev 
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/429629
