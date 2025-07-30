@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veloren: 0.16.0 -> 0.17.0
-Date: Wed, 30 Jul 2025 17:14:22 +0000
-Message-ID: <429008.c3137194142@nixpkgs.nixlore.dev>
-In-Reply-To: <429008@nixpkgs.nixlore.dev>
-References: <429008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.3.58 -> 0.3.85
+Date: Wed, 30 Jul 2025 17:39:05 +0000
+Message-ID: <428586.r3072712614@nixpkgs.nixlore.dev>
+In-Reply-To: <428586@nixpkgs.nixlore.dev>
+References: <428586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429008#issuecomment-3137194142
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428586#pullrequestreview-3072712614
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to bisect the upstream repository and wade though 50k lines worth of diffs (full of unrelated cosmetic changes and crappy commit messages) but I figured how to fix the ICE.
+Approved.
 
-I very briefly tested the single-player game and seems to work.
+Reviewed-by: drupol <drupol@users.noreply.github.com>
