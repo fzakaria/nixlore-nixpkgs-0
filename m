@@ -1,19 +1,27 @@
-From: "Acture" <Acture@users.noreply.github.com>
+From: "Niols" <Niols@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flang: init at 20.x
-Date: Wed, 30 Jul 2025 09:59:51 +0000
-Message-ID: <428306.c3135631492@nixpkgs.nixlore.dev>
-In-Reply-To: <428306@nixpkgs.nixlore.dev>
-References: <428306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.types: introduce a `fileset` type
+Date: Wed, 30 Jul 2025 10:45:41 +0000
+Message-ID: <428293.rc2242243587@nixpkgs.nixlore.dev>
+In-Reply-To: <428293.rc2231421871@nixpkgs.nixlore.dev>
+References: <428293@nixpkgs.nixlore.dev> <428293.rc2231421871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#issuecomment-3135631492
-X-GitHub-Login: Acture
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428293#discussion_r2242243587
+X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it supposed to be unusable with libstdc++, or is this a bug that should be reported/fixed?
+> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
+> @@ -1012,4 +1013,49 @@ in
+> [...]
+> +
+> +    isFileset 1
+> +    => false
+> +    ```
+> +
+> +    :::
+> +  */
+> +  isFileset = x: (_coerceResult "" x).success;
 
-Looks like this was caused by a compatibility issue between LLVM and GCC. Since Flang is a subproject of LLVM, it's reasonable to assume it's primarily intended to be built with Clang and libc++.
-
-While this isn't necessarily a bug in the strict sense, it does represent a portability issue. It might be worth reporting upstream to help improve support for GCC-based builds.
+The change I describe above is pretty easy to implement, though. So if it makes it a bit better, I'm happy to oblige.
