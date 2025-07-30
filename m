@@ -1,52 +1,111 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autograder: init at 0-unstable-2026-10-27
-Date: Wed, 30 Jul 2025 04:11:20 +0000
-Message-ID: <429520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autograder: init at 0-unstable-2026-10-27
+Date: Wed, 30 Jul 2025 04:11:21 +0000
+Message-ID: <429520.patch.cfe7416206ab@nixpkgs.nixlore.dev>
+In-Reply-To: <429520@nixpkgs.nixlore.dev>
+References: <429520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429520/commits/cfe7416206abfbb2be489e788863926980a0cd36
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- ~~Nixpkgs Release Notes~~
-  - [ ] ~~Package update: when the change is major or breaking.~~
-- ~~NixOS Release Notes~~
-  - [ ] ~~Module addition: when adding a new NixOS module.~~
-  - [ ] ~~Module update: when the change is significant.~~
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/au/autograder/package.nix | 86 ++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+ create mode 100644 pkgs/by-name/au/autograder/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429520
-base-commit: f99df79a79b8451eb560e537ecff44ccfa96b95b
+diff --git a/pkgs/by-name/au/autograder/package.nix b/pkgs/by-name/au/autograder/package.nix
+new file mode 100644
+index 000000000000..aded31b8820a
+--- /dev/null
++++ b/pkgs/by-name/au/autograder/package.nix
+@@ -0,0 +1,86 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  digital,
++  git,
++  gnused,
++  jre,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication {
++  pname = "autograder";
++  version = "0-unstable-2026-10-27";
++  __structuredAttrs = true;
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "usfca-cs-tools";
++    repo = "autograder";
++    rev = "426d78088ea7e9bf9a54ed7d348c7a5b57eefeab";
++    hash = "sha256-WTPRTKwtmQlyz/kO5IRT80j7HaiySVdE1TtFRbFNJNA=";
++  };
++
++  build-system = with python3Packages; [ setuptools ];
++
++  # Development tools listed as runtime dependencies upstream
++  pythonRemoveDeps = [
++    "autopep8"
++    "pep8"
++    "pylint"
++    "pytest"
++  ];
++
++  dependencies = with python3Packages; [
++    requests
++    simple-term-menu
++    tomlkit
++  ];
++
++  # Default Digital.jar and Dockerfile paths
++  postPatch = ''
++    substituteInPlace src/autograder/actions/test.py \
++      --replace-fail '~/Digital/Digital.jar' '${digital}/share/java/Digital.jar'
++    substituteInPlace src/autograder/actions/container.py \
++      --replace-fail 'self.dockerfiles_path = ""' "self.dockerfiles_path = \"$out/share/autograder/containers\""
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share/autograder
++    cp -r containers $out/share/autograder/
++  '';
++
++  # Git and sed for cloning; JRE for Digital tests, after any user-provided one
++  makeWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [
++      git
++      gnused
++    ])
++    "--suffix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [ jre ])
++  ];
++
++  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "autograder" ];
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
++  meta = {
++    description = "Clone and build repos from GitHub Classroom";
++    longDescription = ''
++      `grade` is a tool for Computer Science students and instructors
++      to test student projects for correctness.
++    '';
++    homepage = "https://github.com/usfca-cs-tools/autograder";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "grade";
++  };
++}
