@@ -1,40 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umockdev: 0.19.1 -> 0.19.2
-Date: Wed, 30 Jul 2025 18:50:47 +0000
-Message-ID: <429662.patch.ad36bee368c5@nixpkgs.nixlore.dev>
-In-Reply-To: <429662@nixpkgs.nixlore.dev>
-References: <429662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zipline: 4.2.0 -> 4.2.1, set git sha
+Date: Wed, 30 Jul 2025 18:56:10 +0000
+Message-ID: <429660.c3137488990@nixpkgs.nixlore.dev>
+In-Reply-To: <429660@nixpkgs.nixlore.dev>
+References: <429660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429662/commits/ad36bee368c5ed7a1ed152697da97c6c68bba0ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429660#issuecomment-3137488990
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/um/umockdev/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/um/umockdev/package.nix b/pkgs/by-name/um/umockdev/package.nix
-index ae00af50d2eb..91d213d7e08c 100644
---- a/pkgs/by-name/um/umockdev/package.nix
-+++ b/pkgs/by-name/um/umockdev/package.nix
-@@ -22,7 +22,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "umockdev";
--  version = "0.19.1";
-+  version = "0.19.2";
- 
-   outputs = [
-     "bin"
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/martinpitt/umockdev/releases/download/${finalAttrs.version}/umockdev-${finalAttrs.version}.tar.xz";
--    hash = "sha256-LOzg6ONmuJtAcL508zicn3+iGspW2KU1fpbjDNjU9CY=";
-+    hash = "sha256-b92mdUTzZslfFVbeDR+C2xPyMbwDYsffA8w0uiaykmg=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 429660`
+Commit: [`6087625ade5740b32785d3467332a5d93a64de64`](https://github.com/NixOS/nixpkgs/commit/6087625ade5740b32785d3467332a5d93a64de64) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6087625ade5740b32785d3467332a5d93a64de64..pull/429660/head))
+Merge: [`a52a3c403512f18043fd5806eac40ed4a84b11d3`](https://github.com/NixOS/nixpkgs/commit/a52a3c403512f18043fd5806eac40ed4a84b11d3)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16630956272
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-429660-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/18v9bpipnk5gcdfphb8sz5gqjwqm2a04-zipline-4.2.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-429660-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/b3cbbfz3s6sz8ng1l9ll7q9gfm523sm3-zipline-4.2.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zipline
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zipline
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
