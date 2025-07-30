@@ -1,15 +1,24 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwd: get rid of readline segfault
-Date: Wed, 30 Jul 2025 13:38:58 +0000
-Message-ID: <429221.c3136399190@nixpkgs.nixlore.dev>
-In-Reply-To: <429221@nixpkgs.nixlore.dev>
-References: <429221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: 0-unstable-2025-07-21 -> 0-unstable-2025-07-30
+Date: Wed, 30 Jul 2025 13:43:34 +0000
+Message-ID: <429555.c3136416026@nixpkgs.nixlore.dev>
+In-Reply-To: <429555@nixpkgs.nixlore.dev>
+References: <429555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429221#issuecomment-3136399190
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429555#issuecomment-3136416026
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, I didn't know about `stripLen` :)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-429555-to-release-25.05 origin/release-25.05
+cd .worktree/backport-429555-to-release-25.05
+git switch --create backport-429555-to-release-25.05
+git cherry-pick -x fd31072dfe8607a83c7ca4d047539154de9219a0
+```
