@@ -1,31 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve `security.audit{,d}`
-Date: Wed, 30 Jul 2025 15:56:44 +0000
-Message-ID: <429553.rc2243161493@nixpkgs.nixlore.dev>
-In-Reply-To: <429553.patch.ddefab083924@nixpkgs.nixlore.dev>
-References: <429553@nixpkgs.nixlore.dev> <429553.patch.ddefab083924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmaddy-markdown: 1.5.0 -> 1.6.0
+Date: Wed, 30 Jul 2025 15:58:39 +0000
+Message-ID: <429504.c3136936540@nixpkgs.nixlore.dev>
+In-Reply-To: <429504@nixpkgs.nixlore.dev>
+References: <429504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429553#discussion_r2243161493
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429504#issuecomment-3136936540
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/audit.nix b/nixos/tests/audit.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  nodes = {
-> +    machine =
-> +      { lib, pkgs, ... }:
-> +      {
-> +        security.audit = {
-> +          enable = true;
-> +          rules = [
-> +            "-a always,exit -F exe=${lib.getExe pkgs.hello} -k nixos-test"
+Changelog: https://github.com/progsource/maddy/compare/1.5.0...1.6.0
 
-```suggestion
-            "-a always,exit -F arch=b${if pkgs.stdenv.hostPlatform.is32bit then "32" else "64"} -S exit_group -F exe=${lib.getExe pkgs.hello} -k nixos-test"
-```
 
-I suggest filtering only for the exit syscall, or else there will be a LOT of stuff in the logs. `exit_group` will be called only once.
+From Changelog.md
+
+> -  ![**ADDED**](https://img.shields.io/badge/-ADDED-%23099) Added CMake install and find_package() support.
+> -  ![**ADDED**](https://img.shields.io/badge/-ADDED-%23099) Script to update maddy version number in all files.
+
+
+Findings: No code changes within the library itself, just being updated for use in CMake and other testing/formatting fixes.
