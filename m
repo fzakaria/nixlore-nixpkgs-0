@@ -1,26 +1,59 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: Building MSVC software natively
-Date: Wed, 30 Jul 2025 21:18:19 +0000
-Message-ID: <429679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.uproot: 5.6.3 -> 5.6.4
+Date: Wed, 30 Jul 2025 21:18:47 +0000
+Message-ID: <429680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429679
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429680
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nix on Windows Matrix](https://matrix.to/#/#windows:nixos.org)
 
-It would be great if Nix could be used to cross-compile for MSVC. Currently Mingw is supported, but not all software supports Mingw, and not all end-users can link with the Mingw ABI (if the final artifact is a DLL). 
+## Things done
 
-See the initial prototype: #72366, but this is a few years old. 
+Diff: https://github.com/scikit-hep/uproot5/compare/refs/tags/v5.6.3...refs/tags/v5.6.4
+Changelog: https://github.com/scikit-hep/uproot5/releases/tag/v5.6.4
 
-There is nothing stopping Nix from this since Clang supports the MSVC ABI, and LLD can link for MSVC as well. But there are several steps needed for this.
+cc @veprbl
 
-- [x] MSVC SDK #429005 
-- [x] Fully support MSVC in lib/systems #429938
-- [ ] Some sort of stdenv with Clang(-cl)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/429679
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429680
+base-commit: 113bb8d5ca48dc31c62835b5fafed82092d87a91
