@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "emptyflask" <emptyflask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flang: init at 20.x
-Date: Wed, 30 Jul 2025 16:28:12 +0000
-Message-ID: <428306.c3137041915@nixpkgs.nixlore.dev>
-In-Reply-To: <428306@nixpkgs.nixlore.dev>
-References: <428306@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: silently fails to launch, possibly related to audio/pipewire
+Date: Wed, 30 Jul 2025 16:42:22 +0000
+Message-ID: <428434.c3137100603@nixpkgs.nixlore.dev>
+In-Reply-To: <428434@nixpkgs.nixlore.dev>
+References: <428434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#issuecomment-3137041915
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428434#issuecomment-3137100603
+X-GitHub-Login: emptyflask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure whether OfBorg respects big-parallel, but if it fails again ping me and I can test on my own aarch64-linux hardware.
+This bit me too, right before a meeting (I've got to stop updating my system during work hours...)
+
+To save time for anyone else coming here, run from the previous commit with:
+```
+NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:nixos/nixpkgs/c74638883aabd10cdd020ca8dad0435aaf967a8f#zoom-us
+```
