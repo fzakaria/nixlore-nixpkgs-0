@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astyle: 3.6.10 -> 3.6.11
-Date: Wed, 30 Jul 2025 09:12:05 +0000
-Message-ID: <429352.merged.1753866725@nixpkgs.nixlore.dev>
-In-Reply-To: <429352@nixpkgs.nixlore.dev>
-References: <429352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] cp2k: 2025.1 -> 2025.2, switch to CMake build
+Date: Wed, 30 Jul 2025 09:17:50 +0000
+Message-ID: <429106.c3135484532@nixpkgs.nixlore.dev>
+In-Reply-To: <429106@nixpkgs.nixlore.dev>
+References: <429106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429352
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429106#issuecomment-3135484532
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14c14cee4559ae413fdb9a468f45690b3f7e9f19.
+@ofborg build cp2k
