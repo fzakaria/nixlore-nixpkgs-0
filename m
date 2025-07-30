@@ -1,19 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wahay: init at 0.2
-Date: Wed, 30 Jul 2025 10:38:28 +0000
-Message-ID: <429517.r3070637735@nixpkgs.nixlore.dev>
-In-Reply-To: <429517@nixpkgs.nixlore.dev>
-References: <429517@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm-gps-map:_patch_libsoup_2.4_=E2=86=92_3.0?=
+Date: Wed, 30 Jul 2025 10:44:23 +0000
+Message-ID: <429473.c3135767342@nixpkgs.nixlore.dev>
+In-Reply-To: <429473@nixpkgs.nixlore.dev>
+References: <429473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429517#pullrequestreview-3070637735
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429473#issuecomment-3135767342
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+https://github.com/user-attachments/assets/ba5f67b5-6644-44f4-b19b-bf71291927d9
 
-I hope you don’t mind me leaving suggestions despite this still being a draft.
-
-You might also want to check out whether `wrapGAppsHook3` is suitable for this package.
+the map is there and works, so i guess mission successful.
