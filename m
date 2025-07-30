@@ -1,15 +1,21 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_mastodon_4.4.1_=E2=86=92_4.4.2?=
-Date: Wed, 30 Jul 2025 15:05:37 +0000
-Message-ID: <428095.c3136758102@nixpkgs.nixlore.dev>
-In-Reply-To: <428095@nixpkgs.nixlore.dev>
-References: <428095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flang: init at 20.x
+Date: Wed, 30 Jul 2025 15:06:54 +0000
+Message-ID: <428306.c3136762865@nixpkgs.nixlore.dev>
+In-Reply-To: <428306@nixpkgs.nixlore.dev>
+References: <428306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428095#issuecomment-3136758102
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#issuecomment-3136762865
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies. I did and didn't see it was merged
+> > Yes, I think this is definitely something that should be reported and fixed upstream. We don't have to use libcxxStdenv for any other part of LLVM, so I'd be hesitant to override it here long term, when there's not any fundamental reason flang should be different.
+> 
+> Do you still have access to the failed build logs or environment? I couldn’t locate them in Actions. It's unclear to me why gcc was chosen as the default compiler and why headers not—any idea what triggered that?
+
+https://logs.ofborg.org/?attempt_id=b7f494ca-e0da-4d58-9661-83897acfe17e&key=nixos%2Fnixpkgs.428306
+
+GCC is the default compiler on Linux in Nixpkgs. I'm not sure what you mean by "why headers not".
