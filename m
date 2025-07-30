@@ -1,71 +1,96 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/auditd: align with upstream
-Date: Wed, 30 Jul 2025 08:30:02 +0000
-Message-ID: <429553.patch.50243c5d78d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/audit: init
+Date: Wed, 30 Jul 2025 08:30:03 +0000
+Message-ID: <429553.patch.ddefab083924@nixpkgs.nixlore.dev>
 In-Reply-To: <429553@nixpkgs.nixlore.dev>
 References: <429553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429553/commits/50243c5d78d5a1f90cb0db0e1536eed77b20d3d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429553/commits/ddefab08392477ab825279c0ef8e5617cf30d73f
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove config that doesn't make senes at all or on NixOS specifically.
 ---
- nixos/modules/security/auditd.nix | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ nixos/tests/all-tests.nix         |  1 +
+ nixos/tests/audit.nix             | 37 +++++++++++++++++++++++++++++++
+ pkgs/by-name/au/audit/package.nix |  2 ++
+ 3 files changed, 40 insertions(+)
+ create mode 100644 nixos/tests/audit.nix
 
-diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
-index a281c96165fc..45ea1d9b2af0 100644
---- a/nixos/modules/security/auditd.nix
-+++ b/nixos/modules/security/auditd.nix
-@@ -9,12 +9,13 @@
-   options.security.auditd.enable = lib.mkEnableOption "the Linux Audit daemon";
- 
-   config = lib.mkIf config.security.auditd.enable {
--    boot.kernelParams = [ "audit=1" ];
-+    # Starting auditd should also enable loading the audit rules..
-+    security.audit.enable = lib.mkDefault true;
- 
-     environment.systemPackages = [ pkgs.audit ];
- 
-     systemd.services.auditd = {
--      description = "Linux Audit daemon";
-+      description = "Security Audit Logging Service";
-       documentation = [ "man:auditd(8)" ];
-       wantedBy = [ "sysinit.target" ];
-       after = [
-@@ -28,16 +29,26 @@
-       conflicts = [ "shutdown.target" ];
- 
-       unitConfig = {
--        ConditionVirtualization = "!container";
--        ConditionSecurity = [ "audit" ];
-         DefaultDependencies = false;
-+        RefuseManualStop = true;
-+        ConditionVirtualization = "!container";
-+        ConditionKernelCommandLine = [
-+          "!audit=0"
-+          "!audit=off"
-+        ];
-       };
- 
--      path = [ pkgs.audit ];
--
-       serviceConfig = {
--        ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p /var/log/audit";
-+        LogsDirectory = "audit";
-         ExecStart = "${pkgs.audit}/bin/auditd -l -n -s nochange";
-+        Restart = "on-failure";
-+        # Do not restart for intentional exits. See EXIT CODES section in auditd(8).
-+        RestartPreventExitStatus = "2 4 6";
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index b24bc4d7d7af..efc42900d364 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -226,6 +226,7 @@ in
+   atticd = runTest ./atticd.nix;
+   atuin = runTest ./atuin.nix;
+   ax25 = runTest ./ax25.nix;
++  audit = runTest ./audit.nix;
+   audiobookshelf = runTest ./audiobookshelf.nix;
+   auth-mysql = runTest ./auth-mysql.nix;
+   authelia = runTest ./authelia.nix;
+diff --git a/nixos/tests/audit.nix b/nixos/tests/audit.nix
+new file mode 100644
+index 000000000000..b99a0f98f0ad
+--- /dev/null
++++ b/nixos/tests/audit.nix
+@@ -0,0 +1,37 @@
++{
 +
-+        # Upstream hardening settings
-+        MemoryDenyWriteExecute = true;
-+        LockPersonality = true;
-+        RestrictRealtime = true;
-       };
++  name = "audit";
++
++  nodes = {
++    machine =
++      { lib, pkgs, ... }:
++      {
++        security.audit = {
++          enable = true;
++          rules = [
++            "-a always,exit -F exe=${lib.getExe pkgs.hello} -k nixos-test"
++          ];
++        };
++        security.auditd.enable = true;
++
++        environment.systemPackages = [ pkgs.hello ];
++      };
++  };
++
++  testScript = ''
++    machine.wait_for_unit("audit-rules.service")
++    machine.wait_for_unit("auditd.service")
++
++    with subtest("Audit subsystem gets enabled"):
++      assert "enabled 1" in machine.succeed("auditctl -s")
++
++    with subtest("Custom rule produces audit traces"):
++      machine.succeed("hello")
++      print(machine.succeed("ausearch -k nixos-test -sc exit_group"))
++
++    with subtest("Stopping audit-rules.service disables the audit subsystem"):
++      machine.succeed("systemctl stop audit-rules.service")
++      assert "enabled 0" in machine.succeed("auditctl -s")
++  '';
++
++}
+diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
+index 65fa3348f82e..177bf7212c05 100644
+--- a/pkgs/by-name/au/audit/package.nix
++++ b/pkgs/by-name/au/audit/package.nix
+@@ -17,6 +17,7 @@
+   enablePython ? stdenv.hostPlatform == stdenv.buildPlatform,
+   nix-update-script,
+   testers,
++  nixosTests,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "audit";
+@@ -90,6 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tests = {
+       musl = pkgsCross.musl64.audit;
+       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++      audit = nixosTests.audit;
      };
    };
+ 
