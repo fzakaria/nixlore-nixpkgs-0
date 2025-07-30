@@ -1,53 +1,91 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Cyril Cohen" <cohen@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocqPackages.Rocqnavi: init at 0.4.1
-Date: Wed, 30 Jul 2025 17:08:04 +0000
-Message-ID: <429647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocqPackages.rocqnavi: init at 0.5.0
+Date: Wed, 30 Jul 2025 17:08:05 +0000
+Message-ID: <429647.patch.935a14829eab@nixpkgs.nixlore.dev>
+In-Reply-To: <429647@nixpkgs.nixlore.dev>
+References: <429647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429647/commits/935a14829eabfc687421d503d117e9da482023e9
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../rocq-modules/rocqnavi/default.nix         | 53 +++++++++++++++++++
+ pkgs/top-level/rocq-packages.nix              |  1 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/rocq-modules/rocqnavi/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429647
-base-commit: d40655664011c24e2d2f00569c437d9c59348701
+diff --git a/pkgs/development/rocq-modules/rocqnavi/default.nix b/pkgs/development/rocq-modules/rocqnavi/default.nix
+new file mode 100644
+index 000000000000..2971ab9d490b
+--- /dev/null
++++ b/pkgs/development/rocq-modules/rocqnavi/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  mkRocqDerivation,
++  which,
++  rocq-core,
++  dune_3,
++  version ? null,
++}:
++
++with lib;
++mkRocqDerivation {
++  pname = "rocqnavi";
++  owner = "affeldt-aist";
++
++  inherit version;
++  defaultVersion =
++    let
++      case = case: out: { inherit case out; };
++    in
++    with versions;
++    switch rocq-core.rocq-version [
++      (case (range "9.0" "9.2") "0.5.0")
++      ## Example of possible dependencies
++      # { case = range "8.13" "8.14"; out = "1.2.0"; }
++      ## other predicates are `isLe v`, `isLt v`, `isGe v`, `isGt v`, `isEq v` etc
++    ] null;
++  release = {
++    "0.5.0".sha256 = "sha256-pmK4gD5ccerjr2UVgwGIVbjH/RiXdYQq79/XFetiHZg=";
++  };
++  releaseRev = v: "rocqnavi." + v;
++
++  nativeBuildInputs =
++    let
++      ocamlpkgs = rocq-core.ocamlPackages;
++    in
++    [
++      dune_3
++      ocamlpkgs.yojson
++      ocamlpkgs.dune-glob
++    ];
++
++  ## Does the package contain OCaml code?
++  mlPlugin = true;
++  buildPhase = "make";
++  preInstallPhase = "mkdit $(out)/bin";
++  installFlags = [ "BINDIR=$(out)/bin" ];
++
++  meta = {
++    description = "Rocqnavi: an HTML documentation generator for Rocq prover";
++    maintainers = with maintainers; [ cohencyril ];
++    license = licenses.gpl2;
++  };
++}
+diff --git a/pkgs/top-level/rocq-packages.nix b/pkgs/top-level/rocq-packages.nix
+index 34af9d8c93a5..3604cd9423e1 100644
+--- a/pkgs/top-level/rocq-packages.nix
++++ b/pkgs/top-level/rocq-packages.nix
+@@ -61,6 +61,7 @@ let
+       parseque = callPackage ../development/rocq-modules/parseque { };
+       relation-algebra = callPackage ../development/rocq-modules/relation-algebra { };
+       rocq-elpi = callPackage ../development/rocq-modules/rocq-elpi { };
++      rocqnavi = callPackage ../development/rocq-modules/rocqnavi { };
+       stdlib = callPackage ../development/rocq-modules/stdlib { };
+       stdpp = callPackage ../development/rocq-modules/stdpp { };
+       vsrocq-language-server = callPackage ../development/rocq-modules/vsrocq-language-server { };
