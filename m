@@ -1,21 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nixos-containers: actually eliminate costs if no containers are used
-Date: Tue, 29 Jul 2025 23:46:00 +0000
-Message-ID: <427001.c3134404408@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 00:19:46 +0000
+Message-ID: <427001.c3134470508@nixpkgs.nixlore.dev>
 In-Reply-To: <427001@nixpkgs.nixlore.dev>
 References: <427001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427001#issuecomment-3134404408
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427001#issuecomment-3134470508
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would break the workflow of people using imperative NixOS containers as this module is pulling it into `systemPackages`.
-
-I'm not against changing this default, but it would at least require:
-- Guarding it by `stateVersion` to not break existing setups
-- Adding release notes
-
-And also be posted to https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574.
+It's only the CLI tool that would be affected, right, since we only generate systemd services for declaratively-specified containers anyway? I don't think we should use `stateVersion` for mere presence of a CLI tool. Should definitely get a release note and a list in the thread after merge though. (And probably we could drop it from the perlless profile too?)
