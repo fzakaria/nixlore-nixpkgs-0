@@ -1,61 +1,43 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "Terje Larsen" <terlar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockerTools.streamLayeredImage: fix enableFakechroot
-Date: Wed, 30 Jul 2025 13:12:58 +0000
-Message-ID: <429601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockerTools.streamLayeredImage: fix enableFakechroot
+Date: Wed, 30 Jul 2025 13:12:59 +0000
+Message-ID: <429601.patch.6ccf14ba2359@nixpkgs.nixlore.dev>
+In-Reply-To: <429601@nixpkgs.nixlore.dev>
+References: <429601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429601/commits/6ccf14ba235944f96f67e252812d59ef1fb15e38
 X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke with #417132 where the previous behaviour of suppressing errors of the export into $NIX_BUILD_TOP/env-vars when dumping env vars.
+This broke with #417132 where the previous behaviour of suppressing
+errors of the export into $NIX_BUILD_TOP/env-vars when dumping env vars.
 
-This error seems to stem from the non-existance of $NIX_BUILD_TOP. This fix ensures the NIX_BUILD_TOP propagates into the proot environment.
-
-This can be verified by running the dockerTools tests:
-```
-nix build .#dockerTools.tests.docker-tools
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This error seems to stem from the non-existance of $NIX_BUILD_TOP. This
+fix ensures the NIX_BUILD_TOP propagates into the proot environment.
 ---
+ pkgs/build-support/docker/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429601
-base-commit: 5c4b051d234043191774189580ea8c5e5275ea4b
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 14b952424ca0..ecc7b410b54f 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -1049,6 +1049,7 @@ rec {
+           "/proc/"
+           "/sys/"
+           "${builtins.storeDir}/"
++          "$NIX_BUILD_TOP"
+           "$out/layer.tar"
+         ]
+       );
+@@ -1085,6 +1086,7 @@ rec {
+                     --exclude=./proc \
+                     --exclude=./sys \
+                     --exclude=.${builtins.storeDir} \
++                    --exclude=".$NIX_BUILD_TOP" \
+                     --numeric-owner --mtime "@$SOURCE_DATE_EPOCH" \
+                     --hard-dereference \
+                     -cf $out/layer.tar .
