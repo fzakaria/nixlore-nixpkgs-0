@@ -1,15 +1,36 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm-gps-map:_patch_libsoup_2.4_=E2=86=92_3.0?=
-Date: Wed, 30 Jul 2025 10:19:32 +0000
-Message-ID: <429473.c3135693030@nixpkgs.nixlore.dev>
-In-Reply-To: <429473@nixpkgs.nixlore.dev>
-References: <429473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wahay: init at 0.2
+Date: Wed, 30 Jul 2025 10:19:48 +0000
+Message-ID: <429517.rc2242181072@nixpkgs.nixlore.dev>
+In-Reply-To: <429517.patch.f3245b67d085@nixpkgs.nixlore.dev>
+References: <429517@nixpkgs.nixlore.dev> <429517.patch.f3245b67d085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429473#issuecomment-3135693030
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429517#discussion_r2242181072
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(darktable builds, but disables `osm-gps-maps` support, which is not what we want)
+> diff --git a/pkgs/by-name/wa/wahay/package.nix b/pkgs/by-name/wa/wahay/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    gnumake
+> +    git
+> +    rubyPackages.sass
+> +  ];
+
+```suggestion
+    rubyPackages.sass
+  ];
+  
+  postPatch = ''
+    # Avoid Git invocation
+    sed -E -i '/^(TAG|GIT(_SHORT)?)_VERSION\s*:=/d' \
+      Makefile
+  '';
+```
