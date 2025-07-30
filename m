@@ -1,55 +1,58 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] linux: fix cross
-Date: Wed, 30 Jul 2025 12:23:38 +0000
-Message-ID: <429588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] linux: use consistent rustc and rust-bindgen
+Date: Wed, 30 Jul 2025 12:23:39 +0000
+Message-ID: <429588.patch.351ae7fcc412@nixpkgs.nixlore.dev>
+In-Reply-To: <429588@nixpkgs.nixlore.dev>
+References: <429588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429588/commits/351ae7fcc4126c6d36854c704ec54ef233ca8b08
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The .unwrapped attributes are not correctly spliced.  Use the top level attributes instead, which are spliced correctly.
+If we're going to use the unwrapped versions, we should do so
+consistently in both parts of the kernel build, not mix and match.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes: e9b2edb49163 ("linux: un-simplify toolchain selection")
 ---
+ pkgs/os-specific/linux/kernel/generic.nix       | 2 +-
+ pkgs/os-specific/linux/kernel/manual-config.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429588
-base-commit: 45bbb5106083bafa1e944e499eef1a61c30b6d1b
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 11d7450a7e65..369fa4483ab7 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -190,7 +190,7 @@ let
+         ]
+         ++ lib.optional (lib.versionAtLeast version "5.2") pahole
+         ++ lib.optionals withRust [
+-          rust-bindgen
++          rust-bindgen.unwrapped
+           rustc.unwrapped
+         ];
+ 
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index e054ab30ab4e..8b33301ef6eb 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -169,7 +169,7 @@ lib.makeOverridable (
+         ]
+         ++ optional (lib.versionAtLeast version "5.13") zstd
+         ++ optionals withRust [
+-          rustc
++          rustc.unwrapped
+           rust-bindgen.unwrapped
+         ];
+ 
+@@ -229,7 +229,7 @@ lib.makeOverridable (
+           zlib
+         ]
+         ++ optionals withRust [
+-          rustc
++          rustc.unwrapped
+           rust-bindgen.unwrapped
+         ];
+ 
