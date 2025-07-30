@@ -1,27 +1,29 @@
-From: "dvn0" <dvn0@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wahay: init at 0.2
-Date: Wed, 30 Jul 2025 19:17:36 +0000
-Message-ID: <429517.rc2243648804@nixpkgs.nixlore.dev>
-In-Reply-To: <429517.rc2242174169@nixpkgs.nixlore.dev>
-References: <429517@nixpkgs.nixlore.dev> <429517.rc2242174169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udiskie: Add mainProgram
+Date: Wed, 30 Jul 2025 19:43:10 +0000
+Message-ID: <429533.c3137609407@nixpkgs.nixlore.dev>
+In-Reply-To: <429533@nixpkgs.nixlore.dev>
+References: <429533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429517#discussion_r2243648804
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429533#issuecomment-3137609407
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wahay/package.nix b/pkgs/by-name/wa/wahay/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    runHook postBuild
-> +  '';
-> +
-> +  checkFlags = [
-> +    "-skip=ConfigSuite.Test_CreateTempDir_createsTempFileInWahayDirectory"
-> +  ];
-> +
-> +  doCheck = false;
+As per https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes
 
-I think I properly skipped at least one of the offending tests with my latest change, but now the checkPhase is failing with `getGoDirs: command not found`, which is perplexing
+> Packages like e2fsprogs that have multiple executables, none of which can be considered the main program, should not set meta.mainProgram.
+
+> Packages which are not primarily used for a single executable do not need to set meta.mainProgram.
+
+After taking a look at https://github.com/coldfix/udiskie/wiki/Usage
+
+I don't think `udiskie` executable can be considered the mainProgram. It's just the daemon, you likely won't even use it outside a systemd service.
+
+The main utility of meta.mainProgram is the ability to directly run the program by using nix run, ie `nix run nixpkgs#udiskie`. We wouldn't even be able to mount using nix run directly, nor unmount.
+
+> The main reason I suggested adding this is because the most common use I have for udiskie is to run the tray icon
+
+In a Nix file, you can use `lib.getExe' udiskie "udiskie-mount"` if you want.
