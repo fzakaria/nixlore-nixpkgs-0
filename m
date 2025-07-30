@@ -1,20 +1,15 @@
-From: "Acture" <Acture@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flang: init at 20.x
-Date: Wed, 30 Jul 2025 12:16:49 +0000
-Message-ID: <428306.c3136034818@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 12:18:56 +0000
+Message-ID: <428306.c3136046273@nixpkgs.nixlore.dev>
 In-Reply-To: <428306@nixpkgs.nixlore.dev>
 References: <428306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#issuecomment-3136034818
-X-GitHub-Login: Acture
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#issuecomment-3136046273
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it supposed to be unusable with libstdc++, or is this a bug that should be reported/fixed?
-
-Looks like this issue is caused by mlir. I tried to build MLIR using gcc and it failed. See log for details.
-[mlir_gcc_build.log](https://github.com/user-attachments/files/21509451/mlir_gcc_build.log)
-[flang_mlir_gcc_build.log](https://github.com/user-attachments/files/21509452/flang_mlir_gcc_build.log)
-[flang_gcc_build.log](https://github.com/user-attachments/files/21509453/flang_gcc_build.log)
+Yes, I think this is definitely something that should be reported and fixed upstream.  We don't have to use libcxxStdenv for any other part of LLVM, so I'd be hesitant to override it here long term, when there's not any fundamental reason flang should be different.
