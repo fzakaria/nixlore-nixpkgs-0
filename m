@@ -1,48 +1,66 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightdm-slick-greeter: 2.0.9 -> 2.2.0
-Date: Wed, 30 Jul 2025 14:26:51 +0000
-Message-ID: <429619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightdm-slick-greeter: 2.0.9 -> 2.2.0
+Date: Wed, 30 Jul 2025 14:26:52 +0000
+Message-ID: <429619.patch.a9d0993a4682@nixpkgs.nixlore.dev>
+In-Reply-To: <429619@nixpkgs.nixlore.dev>
+References: <429619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429619/commits/a9d0993a4682e80b03bb332d4410a0bed01d6254
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/linuxmint/slick-greeter/compare/2.0.9...2.2.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/429619
-base-commit: d5b740f5cf361be926f8f0b60eec6db277576ebd
+ pkgs/by-name/li/lightdm-slick-greeter/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/li/lightdm-slick-greeter/package.nix b/pkgs/by-name/li/lightdm-slick-greeter/package.nix
+index 67cd39a37d71..6d5ff8194811 100644
+--- a/pkgs/by-name/li/lightdm-slick-greeter/package.nix
++++ b/pkgs/by-name/li/lightdm-slick-greeter/package.nix
+@@ -8,7 +8,6 @@
+   python3,
+   vala,
+   wrapGAppsHook3,
+-  xapp,
+   lightdm,
+   gtk3,
+   pixman,
+@@ -23,13 +22,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lightdm-slick-greeter";
+-  version = "2.0.9";
++  version = "2.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "slick-greeter";
+     rev = version;
+-    sha256 = "sha256-YSSAFH6azXVk527CmZ6RM2hBdzziTdXeOmYZKusF/DQ=";
++    hash = "sha256-xuNUCS8v8XXidXNT/DP+sckdadUTeflFK34ZDpF1iyc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,7 +42,6 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    xapp
+     lightdm
+     gtk3
+     pixman
+@@ -71,6 +69,10 @@ stdenv.mkDerivation rec {
+     substituteInPlace data/x.dm.slick-greeter.gschema.xml \
+       --replace-fail "/usr/share/onboard" "/run/current-system/sw/share/onboard"
+ 
++    # This image is really just a fallback.
++    substituteInPlace src/user-prompt-box.vala \
++      --replace-fail "/usr/share/cinnamon/faces/" "/run/current-system/sw/share/cinnamon/faces/"
++
+     patchShebangs files/usr/bin/*
+   '';
+ 
