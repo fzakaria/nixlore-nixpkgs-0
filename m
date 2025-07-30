@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Improve `security.audit{,d}`
-Date: Wed, 30 Jul 2025 16:14:59 +0000
-Message-ID: <429553.rc2243204042@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 16:15:57 +0000
+Message-ID: <429553.rc2243206323@nixpkgs.nixlore.dev>
 In-Reply-To: <429553.rc2243161493@nixpkgs.nixlore.dev>
 References: <429553@nixpkgs.nixlore.dev> <429553.rc2243161493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429553#discussion_r2243204042
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429553#discussion_r2243206323
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          rules = [
 > +            "-a always,exit -F exe=${lib.getExe pkgs.hello} -k nixos-test"
 
-Or well, you *can*, but it'll complain: `WARNING - 32/64 bit syscall mismatch, you should specify an arch`
+Ok so I didn't add the syscall filter to the rule but to ausearch. Thats should be fine now?
