@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] windows.sdk: init at 17.14.9+36310.24.-july.2025-
-Date: Wed, 30 Jul 2025 20:12:06 +0000
-Message-ID: <429005.rc2243753913@nixpkgs.nixlore.dev>
-In-Reply-To: <429005.rc2243544618@nixpkgs.nixlore.dev>
-References: <429005@nixpkgs.nixlore.dev> <429005.rc2243544618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.05] firefox-{beta,devedition}-unwrapped: 141.0b9 -> 142.0b3
+Date: Wed, 30 Jul 2025 20:35:16 +0000
+Message-ID: <428609.c3137746316@nixpkgs.nixlore.dev>
+In-Reply-To: <428609@nixpkgs.nixlore.dev>
+References: <428609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429005#discussion_r2243753913
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428609#issuecomment-3137746316
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/windows/msvcSdk/default.nix b/pkgs/os-specific/windows/msvcSdk/default.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +      echo "Fixing directory names..."
-> +
-> +      pushd "$out/Windows Kits/10"
-> +      mv include Include
-> +      mv lib Lib
-> +      popd
-> +
-> +      echo "Fixed."
-
-Yeah. This is an xwin bug.
+Built on aarch64-linux, x86_64-linux and aarch64-darwin.
