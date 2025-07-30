@@ -1,55 +1,32 @@
-From: "Kernald" <Kernald@users.noreply.github.com>
+From: "Marc Plano-Lesay" <kernald@enoent.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] Backport nixos/kanidm: accept originUrls following rfc8252
-Date: Wed, 30 Jul 2025 05:09:22 +0000
-Message-ID: <429527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kanidm: accept originUrls following rfc8252 (#428204)
+Date: Wed, 30 Jul 2025 05:09:23 +0000
+Message-ID: <429527.patch.4fd3a59d8aec@nixpkgs.nixlore.dev>
+In-Reply-To: <429527@nixpkgs.nixlore.dev>
+References: <429527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429527/commits/4fd3a59d8aec2367b6fb6f0b1c4b3839b87a4a80
 X-GitHub-Login: Kernald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This backports #428204 to 25.05, there's no functional change nor dependency.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 0d25584641be0de922df034fc12c045ea6b90393)
 ---
+ nixos/modules/services/security/kanidm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429527
-base-commit: 67a2f9968f19e535cde0a580a23f7e8427936945
+diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+index cf076e826640..970fbbfbb182 100644
+--- a/nixos/modules/services/security/kanidm.nix
++++ b/nixos/modules/services/security/kanidm.nix
+@@ -548,7 +548,7 @@ in
+                 description = "The redirect URL of the service. These need to exactly match the OAuth2 redirect target";
+                 type =
+                   let
+-                    originStrType = types.strMatching ".*://.*$";
++                    originStrType = types.strMatching ".*://?.*$";
+                   in
+                   types.either originStrType (types.nonEmptyListOf originStrType);
+                 example = "https://someservice.example.com/auth/login";
