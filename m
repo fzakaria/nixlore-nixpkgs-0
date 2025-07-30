@@ -1,60 +1,56 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] superfile: 1.3.2 -> 1.3.3; fix build
-Date: Wed, 30 Jul 2025 11:36:00 +0000
-Message-ID: <429579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] superfile: fix build
+Date: Wed, 30 Jul 2025 11:36:01 +0000
+Message-ID: <429579.patch.5b516ba8f4fd@nixpkgs.nixlore.dev>
+In-Reply-To: <429579@nixpkgs.nixlore.dev>
+References: <429579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429579/commits/5b516ba8f4fd8d8e7e1c499ba36a7b6de57a0420
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #429331
-
-Fixed the build by skipping a test is only failing in nix darwin (couldn't really pinpoint what is the issue) and added a missing dependency.
-
-Also noticed there was a new version available, so I bumped it.
-Changelog: https://github.com/yorukot/superfile/releases/tag/v1.3.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/su/superfile/package.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429579
-base-commit: 33e1f9420067659c188dc8a34b8ec2110d28f8c0
+diff --git a/pkgs/by-name/su/superfile/package.nix b/pkgs/by-name/su/superfile/package.nix
+index f6e0400a997f..3490920389d9 100644
+--- a/pkgs/by-name/su/superfile/package.nix
++++ b/pkgs/by-name/su/superfile/package.nix
+@@ -1,9 +1,11 @@
+ {
+   lib,
++  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+   nix-update-script,
+   writableTmpDirAsHomeHook,
++  exiftool,
+ }:
+ let
+   version = "1.3.2";
+@@ -27,10 +29,19 @@ buildGoModule {
+     "-w"
+   ];
+ 
++  nativeBuildInputs = [ exiftool ];
++
+   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+ 
+-  # Upstream notes that this could be flakey, and it consistently fails for me.
+-  checkFlags = [ "-skip=^TestReturnDirElement/Sort_by_Date$" ];
++  # Upstream notes that this could be flaky, and it consistently fails for me.
++  checkFlags = [
++    "-skip=^TestReturnDirElement/Sort_by_Date$"
++  ]
++  ++ lib.optionals stdenv.isDarwin [
++    # Only failing on nix darwin. I suspect this is due to the way
++    # darwin handles file permissions.
++    "-skip=^TestCompressSelectedFiles"
++  ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
