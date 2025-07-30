@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor-recipes: 1.5.34 -> 1.5.35
-Date: Wed, 30 Jul 2025 18:22:07 +0000
-Message-ID: <429269.merged.1753899727@nixpkgs.nixlore.dev>
-In-Reply-To: <429269@nixpkgs.nixlore.dev>
-References: <429269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.62 -> 1.0.63
+Date: Wed, 30 Jul 2025 18:22:42 +0000
+Message-ID: <429536.c3137397213@nixpkgs.nixlore.dev>
+In-Reply-To: <429536@nixpkgs.nixlore.dev>
+References: <429536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429269
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429536#issuecomment-3137397213
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e2dcf91206544ff7f5ba419773459ce2e89db1d.
+@NixOS/nixpkgs-merge-bot merge
