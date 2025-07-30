@@ -1,47 +1,44 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pantheon.granite7: Backport Gtk.init fix
-Date: Wed, 30 Jul 2025 13:53:26 +0000
-Message-ID: <429611.patch.48c857b95eda@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pantheon.gala: Backport menu location fix
+Date: Wed, 30 Jul 2025 13:53:27 +0000
+Message-ID: <429611.patch.3b17b3a08298@nixpkgs.nixlore.dev>
 In-Reply-To: <429611@nixpkgs.nixlore.dev>
 References: <429611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429611/commits/48c857b95edae1be1fe923edc51534790f7bb7ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429611/commits/3b17b3a0829805b9605325e86982c1849f4515ff
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/issues/223.
 ---
- pkgs/desktops/pantheon/libraries/granite/7/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/desktops/pantheon/desktop/gala/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/desktops/pantheon/libraries/granite/7/default.nix b/pkgs/desktops/pantheon/libraries/granite/7/default.nix
-index a099d23c771d..46cc6820853b 100644
---- a/pkgs/desktops/pantheon/libraries/granite/7/default.nix
-+++ b/pkgs/desktops/pantheon/libraries/granite/7/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
+index 3ef61e64cd5f..fe86b5284336 100644
+--- a/pkgs/desktops/pantheon/desktop/gala/default.nix
++++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
 @@ -2,6 +2,7 @@
-   lib,
    stdenv,
+   lib,
    fetchFromGitHub,
 +  fetchpatch,
-   nix-update-script,
-   meson,
-   ninja,
-@@ -33,6 +34,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-bv2rOq16xg9lCWfcLzAFN4LjBTJBxPhXvEJzutkdYzs=";
-   };
- 
-+  patches = [
-+    # Init: Avoid crash with Gtk >= 4.17
-+    # https://github.com/elementary/granite/pull/893
-+    (fetchpatch {
-+      url = "https://github.com/elementary/granite/commit/60cb8c4119b579592e6c7f3b1476e4d729f58699.patch";
-+      hash = "sha256-6NB/Tu3mdmiBd77SOi4twdY/HidyhMn7mNN+54iFLIc=";
-+    })
-+  ];
+   desktop-file-utils,
+   gettext,
+   libxml2,
+@@ -42,6 +43,13 @@ stdenv.mkDerivation rec {
+     # We look for plugins in `/run/current-system/sw/lib/` because
+     # there are multiple plugin providers (e.g. gala and wingpanel).
+     ./plugins-dir.patch
 +
-   nativeBuildInputs = [
-     gettext
-     gobject-introspection
++    # Fix gtk3 daemon menu location with x2 scaling
++    # https://github.com/elementary/gala/pull/2493
++    (fetchpatch {
++      url = "https://github.com/elementary/gala/commit/33bc3ebe7f175c61845feaf2d06083f1e3b64ddc.patch";
++      hash = "sha256-hjjiKcO5o/OABKD8vUsVyqtNKN4ffEOGZntLceLr2+k=";
++    })
+   ];
+ 
+   depsBuildBuild = [ pkg-config ];
