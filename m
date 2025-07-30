@@ -1,12 +1,12 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iwd: get rid of readline segfault
-Date: Wed, 30 Jul 2025 13:10:48 +0000
-Message-ID: <429221.rc2242644954@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 13:11:25 +0000
+Message-ID: <429221.rc2242647655@nixpkgs.nixlore.dev>
 In-Reply-To: <429221.patch.a9238a1e6f66@nixpkgs.nixlore.dev>
 References: <429221@nixpkgs.nixlore.dev> <429221.patch.a9238a1e6f66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429221#discussion_r2242644954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429221#discussion_r2242647655
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,12 +19,11 @@ Content-Transfer-Encoding: 8bit
 >  
 > +let
 > +  readline-patch = fetchpatch {
-> +    url = "https://lists.gnu.org/archive/html/bug-readline/2025-07/txtmA7rksnmmi.txt";
-> +    hash = "sha256-GIuZWC+dMenBjdPkqQOsX7TI4mUgfPwh/CfzLtTuang=";
 
 ```suggestion
-    hash = "sha256-QSS1GUJ2i/bF2ksvUtw27oqFHuTHALi+7QwxMFt9ZaM=";
-    stripLen = 2;
+  # fix segfault in iwctl with readline-8.3
+  # https://lists.gnu.org/archive/html/bug-readline/2025-07/msg00007.html
+  readline-patch = fetchpatch {
 ```
 
-This saves us from invoking `patch` in `postPatch`.
+Add some context and link https://lists.gnu.org/archive/html/bug-readline/2025-07/msg00007.html.
