@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.types: introduce a `fileset` type
-Date: Wed, 30 Jul 2025 13:52:52 +0000
-Message-ID: <428293.r3071666185@nixpkgs.nixlore.dev>
-In-Reply-To: <428293@nixpkgs.nixlore.dev>
-References: <428293@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_mastodon_4.4.1_=E2=86=92_4.4.2?=
+Date: Wed, 30 Jul 2025 15:05:37 +0000
+Message-ID: <428095.c3136758102@nixpkgs.nixlore.dev>
+In-Reply-To: <428095@nixpkgs.nixlore.dev>
+References: <428095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428293#pullrequestreview-3071666185
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428095#issuecomment-3136758102
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Apologies. I did and didn't see it was merged
