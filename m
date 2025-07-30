@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_radicle-httpd:_0.19.1_=E2=86=92_0.20.0?=
-Date: Wed, 30 Jul 2025 18:35:59 +0000
-Message-ID: <429574.c3137439644@nixpkgs.nixlore.dev>
-In-Reply-To: <429574@nixpkgs.nixlore.dev>
-References: <429574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melange: 0.29.1 -> 0.30.1
+Date: Wed, 30 Jul 2025 18:37:03 +0000
+Message-ID: <429570.c3137442338@nixpkgs.nixlore.dev>
+In-Reply-To: <429570@nixpkgs.nixlore.dev>
+References: <429570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429574#issuecomment-3137439644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429570#issuecomment-3137442338
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 429574`
-Commit: `3926cdcaa43b8df594fb1da0a18dfe492270676c`
+Command: `nixpkgs-review pr 429570`
+Commit: `a567b440b6a9a3dcdec6f838c02109baeffe88e2`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- radicle-explorer
-- radicle-httpd
+- melange
