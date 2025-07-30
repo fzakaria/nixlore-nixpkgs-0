@@ -1,15 +1,25 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2: 2025-07-17 -> 2025-07-22
-Date: Wed, 30 Jul 2025 09:40:53 +0000
-Message-ID: <429414.merged.1753868453@nixpkgs.nixlore.dev>
-In-Reply-To: <429414@nixpkgs.nixlore.dev>
-References: <429414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm.configHook: prevent hard linking on file systems without clone support
+Date: Wed, 30 Jul 2025 09:52:04 +0000
+Message-ID: <429554.r3070696951@nixpkgs.nixlore.dev>
+In-Reply-To: <429554@nixpkgs.nixlore.dev>
+References: <429554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429414
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429554#pullrequestreview-3070696951
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6d01ce2a4b1bd4dbcac9c236d7f9ce16b6b3e434.
+Approved.
+
+Huge thanks for finding this!
+
+It starts to make sense for me too, the biggest mystery was why it worked on my main machine (which uses btrfs, supporting copy on write), but not on my VM (which uses ext4, pnpm would fall back to hard linking)
+
+This looks good, but running `nixpkgs-review` wouldn't hurt
+
+I only tested this with the `typespec` package, build fine on my VM :)
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
