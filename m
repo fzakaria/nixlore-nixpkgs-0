@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nsw-fuel-api-client: init at 1.1.3
-Date: Wed, 30 Jul 2025 07:34:58 +0000
-Message-ID: <428927.merged.1753860898@nixpkgs.nixlore.dev>
-In-Reply-To: <428927@nixpkgs.nixlore.dev>
-References: <428927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.wirelesstagpy: init at 0.8.1
+Date: Wed, 30 Jul 2025 07:39:53 +0000
+Message-ID: <428769.merged.1753861193@nixpkgs.nixlore.dev>
+In-Reply-To: <428769@nixpkgs.nixlore.dev>
+References: <428769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428769
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40ea6a7477152026eb76451df2f307ab18c93928.
+Merged into master as 0b917819129ed70f9344dda23f56313130711412.
