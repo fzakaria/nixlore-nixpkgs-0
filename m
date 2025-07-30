@@ -1,32 +1,60 @@
-From: "joakimlemb" <joakimlemb@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: libpam-pwdfile-rs (or libpam-pwdfile)
-Date: Wed, 30 Jul 2025 15:33:56 +0000
-Message-ID: <429632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/garage: set LimitNOFILE
+Date: Wed, 30 Jul 2025 15:36:15 +0000
+Message-ID: <429633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429632
-X-GitHub-Login: joakimlemb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429633
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
-This is a rust port of https://github.com/tiwe-de/libpam-pwdfile. 
-It is a PAM module that allows you to authenticate against a password file. 
-Passwords should be hashed with sha512sum
+Upstream uses `42000`, see:
+https://garagehq.deuxfleurs.fr/documentation/cookbook/systemd/
 
-An example use case of this package is to use it with KDE to provide a PIN to unlock a lock screen: https://blog.fancypi.cn/blog/pin_login_in_kde.html
+Without this, after a while of running `garage`, it can start to show error messages like:
+```
+WARN garage_net::netapp: Error in listener.accept: Too many open files (os error 24)
+```
+## Things done
 
-### Source URL
-https://github.com/Supernovatux/libpam-pwdfile-rs
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### License
-MIT
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### I assert that this issue is relevant for Nixpkgs
-* [x]  I assert that this package does not yet exist in an open pull request or in Nixpkgs Unstable.
-* [x]  I assert that this is not a duplicate of any known issue.
-* [x]  I assert that I have read the NixOS Code of Conduct and agree to abide by it.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/429632
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429633
+base-commit: c2fadf14f89cf69ff360d040a4f6f20faf57ebd0
