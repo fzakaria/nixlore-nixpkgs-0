@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firejail: 0.9.74 -> 0.9.76
-Date: Wed, 30 Jul 2025 14:11:38 +0000
-Message-ID: <429616.patch.cbd0e8a1d1a1@nixpkgs.nixlore.dev>
-In-Reply-To: <429616@nixpkgs.nixlore.dev>
-References: <429616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] protoc-gen-grpc-java: init at 1.73.0
+Date: Wed, 30 Jul 2025 14:12:13 +0000
+Message-ID: <429617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429616/commits/cbd0e8a1d1a13f327349d882a4e7af5f09aba23f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429617
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firejail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #415329.
 
-diff --git a/pkgs/by-name/fi/firejail/package.nix b/pkgs/by-name/fi/firejail/package.nix
-index dcf9348383c4..4fdde82d3778 100644
---- a/pkgs/by-name/fi/firejail/package.nix
-+++ b/pkgs/by-name/fi/firejail/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "firejail";
--  version = "0.9.74";
-+  version = "0.9.76";
- 
-   src = fetchFromGitHub {
-     owner = "netblue30";
-     repo = "firejail";
-     rev = version;
--    sha256 = "sha256-BKEW2IWatzePGREAA479eaP6bJb1i2fRs/GZcyLinrM=";
-+    sha256 = "sha256-0zb5olSuXOHeRj4dqeevubedjqOuDnUEBQaD/vOj2CM=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429617
+base-commit: a2b805ba565285d08dbd17670fa761e99038b078
