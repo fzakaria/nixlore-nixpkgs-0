@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paq: init at 1.1.1
-Date: Wed, 30 Jul 2025 02:14:42 +0000
-Message-ID: <429234.r3069705948@nixpkgs.nixlore.dev>
-In-Reply-To: <429234@nixpkgs.nixlore.dev>
-References: <429234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMozillaMach: migrate into build-support
+Date: Wed, 30 Jul 2025 02:15:10 +0000
+Message-ID: <429410.r3069706509@nixpkgs.nixlore.dev>
+In-Reply-To: <429410@nixpkgs.nixlore.dev>
+References: <429410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429234#pullrequestreview-3069705948
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429410#pullrequestreview-3069706509
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Reviewed-by: booxter <booxter@users.noreply.github.com>
