@@ -1,33 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "joakimlemb" <joakimlemb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-dotnettools.vscode-dotnet-runtime: 2.3.6 -> 2.3.7
-Date: Wed, 30 Jul 2025 15:32:34 +0000
-Message-ID: <429631.patch.dcaade5faefa@nixpkgs.nixlore.dev>
-In-Reply-To: <429631@nixpkgs.nixlore.dev>
-References: <429631@nixpkgs.nixlore.dev>
+Subject: Package Request: libpam-pwdfile-rs (or libpam-pwdfile)
+Date: Wed, 30 Jul 2025 15:33:56 +0000
+Message-ID: <429632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429631/commits/dcaade5faefa9dbea1f412c492c0dcb91d8ba0b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429632
+X-GitHub-Login: joakimlemb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
+This is a rust port of https://github.com/tiwe-de/libpam-pwdfile. 
+It is a PAM module that allows you to authenticate against a password file. 
+Passwords should be hashed with sha512sum
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8ecedcffa4fb..4dfe9823a6d2 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3210,8 +3210,8 @@ let
-         mktplcRef = {
-           name = "vscode-dotnet-runtime";
-           publisher = "ms-dotnettools";
--          version = "2.3.6";
--          hash = "sha256-owl/GkUaPTame0jojeAKKtgffHc201tQGFvO9k+PDbc=";
-+          version = "2.3.7";
-+          hash = "sha256-Pe0rgs1vDbaOO178lB5P/Z+gqmf6LALIIZB3DntkmOc=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/ms-dotnettools.vscode-dotnet-runtime/changelog";
+An example use case of this package is to use it with KDE to provide a PIN to unlock a lock screen: https://blog.fancypi.cn/blog/pin_login_in_kde.html
+
+### Source URL
+https://github.com/Supernovatux/libpam-pwdfile-rs
+
+### License
+MIT
+
+### I assert that this issue is relevant for Nixpkgs
+* [x]  I assert that this package does not yet exist in an open pull request or in Nixpkgs Unstable.
+* [x]  I assert that this is not a duplicate of any known issue.
+* [x]  I assert that I have read the NixOS Code of Conduct and agree to abide by it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/429632
