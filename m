@@ -1,28 +1,19 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librewolf-unwrapped: 140.0.4-1 -> 141.0-1
-Date: Wed, 30 Jul 2025 07:17:32 +0000
-Message-ID: <429151.c3135135528@nixpkgs.nixlore.dev>
-In-Reply-To: <429151@nixpkgs.nixlore.dev>
-References: <429151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] az-pim-cli: 1.6.1 -> 1.7.0
+Date: Wed, 30 Jul 2025 07:18:27 +0000
+Message-ID: <429545.r3070197231@nixpkgs.nixlore.dev>
+In-Reply-To: <429545@nixpkgs.nixlore.dev>
+References: <429545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429151#issuecomment-3135135528
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429545#pullrequestreview-3070197231
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@NixOS/nixpkgs-merge-bot merge
 
-Command: `nixpkgs-review pr 429151`
-Commit: `99a3bc9ce8334f69514b576bbb520d22a81fab3b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- librewolf-unwrapped
-- librewolf-unwrapped.debug
+Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
