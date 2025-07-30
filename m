@@ -1,39 +1,35 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pantheon.switchboard-plug-sharing: 8.0.1 -> 8.0.2
-Date: Wed, 30 Jul 2025 13:53:24 +0000
-Message-ID: <429611.patch.92b63caa5a40@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pantheon.switchboard-with-plugs: Fix dbus file path
+Date: Wed, 30 Jul 2025 13:53:25 +0000
+Message-ID: <429611.patch.0b3faaa5e176@nixpkgs.nixlore.dev>
 In-Reply-To: <429611@nixpkgs.nixlore.dev>
 References: <429611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429611/commits/92b63caa5a409e05926e6aae514c231ae77c60f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429611/commits/0b3faaa5e176e104377e1c384eafff841596b68d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/switchboard-plug-sharing/compare/8.0.1...8.0.2
+https://github.com/elementary/switchboard/commit/c63cdd984f52e3e6769beb38fdbce033080cfd2c
 ---
- .../pantheon/apps/switchboard-plugs/sharing/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/pantheon/apps/switchboard/wrapper.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/sharing/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/sharing/default.nix
-index de4913d2f383..5d8f8e93554e 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/sharing/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/sharing/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
+index 9befb909ebba..309d40b029af 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
+@@ -53,6 +53,11 @@ stdenv.mkDerivation {
+     for i in $(cat $pathsPath); do
+       ${xorg.lndir}/bin/lndir -silent $i $out
+     done
++
++    dbus_file="share/dbus-1/services/io.elementary.settings.service"
++    rm -f "$out/$dbus_file"
++    substitute "${switchboard}/$dbus_file" "$out/$dbus_file" \
++      --replace-fail "${switchboard}" "$out"
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "switchboard-plug-sharing";
--  version = "8.0.1";
-+  version = "8.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-BWlQrM13gI6FXoqfOKoeqtE1+HVBUB09NDatGraTYtY=";
-+    hash = "sha256-XTgUHgvBSzZeuUup0gT6sbhyT4FGGG7o+qbPmfeRVQE=";
-   };
- 
-   nativeBuildInputs = [
+   preFixup = ''
