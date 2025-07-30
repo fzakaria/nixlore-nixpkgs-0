@@ -1,15 +1,16 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allegro5: support building with SDL
-Date: Wed, 30 Jul 2025 22:00:29 +0000
-Message-ID: <429173.merged.1753912829@nixpkgs.nixlore.dev>
-In-Reply-To: <429173@nixpkgs.nixlore.dev>
-References: <429173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaction: 2.1.1 -> 2.1.2
+Date: Wed, 30 Jul 2025 22:12:40 +0000
+Message-ID: <429121.c3137973738@nixpkgs.nixlore.dev>
+In-Reply-To: <429121@nixpkgs.nixlore.dev>
+References: <429121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429173
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429121#issuecomment-3137973738
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30fa23bff708c12ac67edda668e27c97ecf727c9.
+Darwin tests take a lot of time to pass and I doubt anyone will use reaction on this platform.
+I may remove support for Darwin in a future release :thinking:
