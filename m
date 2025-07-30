@@ -1,32 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: 0-unstable-2025-07-21 -> 0-unstable-2025-07-30
-Date: Wed, 30 Jul 2025 12:34:25 +0000
-Message-ID: <429555.c3136112939@nixpkgs.nixlore.dev>
-In-Reply-To: <429555@nixpkgs.nixlore.dev>
-References: <429555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftlint: 0.59.0 -> 0.59.1, add linux support
+Date: Wed, 30 Jul 2025 12:48:18 +0000
+Message-ID: <429346.rc2242559916@nixpkgs.nixlore.dev>
+In-Reply-To: <429346.rc2240364794@nixpkgs.nixlore.dev>
+References: <429346@nixpkgs.nixlore.dev> <429346.rc2240364794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429555#issuecomment-3136112939
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429346#discussion_r2242559916
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build on aarch64-darwin, but that's not new.
+> diff --git a/pkgs/by-name/sw/swiftlint/package.nix b/pkgs/by-name/sw/swiftlint/package.nix
+> @@ -1,25 +1,61 @@
+> [...]
+> +    stdenv.cc.cc.lib
+> +  ];
+> +
+> +  postFixup = lib.optionalString stdenvNoCC.hostPlatform.isLinux ''
+> +    # Copy libxml2 library for compatibility with binary's expected .so.2 name
+> +    mkdir -p $out/lib
+> +    cp ${libxml2.out}/lib/libxml2.so.16.0.4 $out/lib/libxml2.so.2
+> +  '';
 
-```
->   = note: some arguments are omitted. use `--verbose` to show all linker arguments
->   = note: Undefined symbols for architecture arm64:
->             "typeinfo for js::BaseProxyHandler", referenced from:
->                 typeinfo for ForwardingProxyHandler in libmozjs_sys-eae6f61bd58e55a8.rlib(702045c0c9daef17-jsglue.o)
->             "typeinfo for js::Wrapper", referenced from:
->                 typeinfo for WrapperProxyHandler in libmozjs_sys-eae6f61bd58e55a8.rlib(702045c0c9daef17-jsglue.o)
->           ld: symbol(s) not found for architecture arm64
->           clang: error: linker command failed with exit code 1 (use -v to see invocation)
->
->
-> warning: servoshell@0.0.1: Inherited flag "-fno-omit-frame-pointer" is not supported by the currently used CC
-> warning: servoshell@0.0.1: Warning: supplying the --target arm64-apple-macosx != arm64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-> warning: servoshell@0.0.1: Could not generate git version information: "fatal: not a git repository (or any of the parent directories): .git\n"
-> error: could not compile `servoshell` (bin "servo") due to 1 previous error
-For full logs, run 'nix log /nix/store/pwk1l722kxyxlcyjadl043afg4dzlc4f-servo-0-unstable-2025-07-30.drv'.
+One suggestion here would be to have a look at what other derivations do when `libxml2.so.2` is required: https://github.com/search?utf8=%E2%9C%93&q=language%3Anix+autoPatchelfHook+AND+%22libxml2.so.2%22+repo%3Anixos%2Fnixpkgs&type=code
