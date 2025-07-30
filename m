@@ -1,27 +1,15 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 1.0.62 -> 1.0.63
-Date: Wed, 30 Jul 2025 14:14:01 +0000
-Message-ID: <429536.c3136548336@nixpkgs.nixlore.dev>
-In-Reply-To: <429536@nixpkgs.nixlore.dev>
-References: <429536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nest-cli: 10.4.9 -> 11.0.8
+Date: Wed, 30 Jul 2025 14:19:04 +0000
+Message-ID: <429134.c3136572602@nixpkgs.nixlore.dev>
+In-Reply-To: <429134@nixpkgs.nixlore.dev>
+References: <429134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429536#issuecomment-3136548336
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429134#issuecomment-3136572602
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 429536`
-Commit: `2db89562cf7d0b4d12d93e7fcdcf36bcec0ac347`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+Can you give a quick sentence why we want to backport this major update?
