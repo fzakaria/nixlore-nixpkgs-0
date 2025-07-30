@@ -1,63 +1,27 @@
-From: "jack" <github@jackr.eu>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-olm: init at 1.0.0
-Date: Wed, 30 Jul 2025 08:58:37 +0000
-Message-ID: <429561.patch.2d600db3aff6@nixpkgs.nixlore.dev>
-In-Reply-To: <429561@nixpkgs.nixlore.dev>
-References: <429561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] keepercommander: init at 17.1.3
+Date: Wed, 30 Jul 2025 09:02:11 +0000
+Message-ID: <429556.rc2241996178@nixpkgs.nixlore.dev>
+In-Reply-To: <429556.patch.0ab4aa45576d@nixpkgs.nixlore.dev>
+References: <429556@nixpkgs.nixlore.dev> <429556.patch.0ab4aa45576d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429561/commits/2d600db3aff6e40da585a14bdc7043ad2d73223e
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429556#discussion_r2241996178
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fosrl-olm/package.nix | 38 +++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/fo/fosrl-olm/package.nix
+> diff --git a/pkgs/development/python-modules/aioice/default.nix b/pkgs/development/python-modules/aioice/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-/CQBscS24ZNy6q6qKP0b2cv2sOQS5IYlKXxTtJXuvR4=";
+> +  };
+> +
+> +  nativeBuildInputs = [ setuptools ];
 
-diff --git a/pkgs/by-name/fo/fosrl-olm/package.nix b/pkgs/by-name/fo/fosrl-olm/package.nix
-new file mode 100644
-index 000000000000..97098e52826c
---- /dev/null
-+++ b/pkgs/by-name/fo/fosrl-olm/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "olm";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "fosrl";
-+    repo = "olm";
-+    tag = version;
-+    hash = "sha256-a0gkEo5EuJpHpZ5fKAPBXSTRvZaQo6KOJu4Abi1EztU=";
-+  };
-+
-+  vendorHash = "sha256-Ms8tLFKIa8GqmyFI7o+sQEpsZghNPIpq8BRCoY89Org=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Tunneling client for Pangolin";
-+    homepage = "https://github.com/fosrl/olm";
-+    changelog = "https://github.com/fosrl/olm/releases/tag/${src.tag}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [
-+      jackr
-+      sigmasquadron
-+    ];
-+    mainProgram = "olm";
-+  };
-+}
+This should be replaced by `build-system`. Vice versa for the other files.
