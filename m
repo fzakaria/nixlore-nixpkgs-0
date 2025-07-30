@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyenphase: 2.2.2 -> 2.2.3
-Date: Wed, 30 Jul 2025 23:49:55 +0000
-Message-ID: <429709.patch.b49aad76d2ca@nixpkgs.nixlore.dev>
-In-Reply-To: <429709@nixpkgs.nixlore.dev>
-References: <429709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starpls: 0.1.21 -> 0.1.21 built from source
+Date: Wed, 30 Jul 2025 23:52:05 +0000
+Message-ID: <429706.c3138155894@nixpkgs.nixlore.dev>
+In-Reply-To: <429706@nixpkgs.nixlore.dev>
+References: <429706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429709/commits/b49aad76d2ca423814ab32ddd46081d324b781b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429706#issuecomment-3138155894
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyenphase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyenphase/default.nix b/pkgs/development/python-modules/pyenphase/default.nix
-index 68dddaaef9ca..099216ca5606 100644
---- a/pkgs/development/python-modules/pyenphase/default.nix
-+++ b/pkgs/development/python-modules/pyenphase/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyenphase";
--  version = "2.2.2";
-+  version = "2.2.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "pyenphase";
-     repo = "pyenphase";
-     tag = "v${version}";
--    hash = "sha256-1RF1U4hMsGRa2OJJY2Plvuow3P+R7wbwd4ouo7QQ4n0=";
-+    hash = "sha256-4O5erOPltBIVWSDQ9qpmFlhKBPxvqiYNFOl+vN8MCNM=";
-   };
- 
-   pythonRelaxDeps = [ "tenacity" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 429706`
+Commit: `7a5e48219bceddf3a8ce2797abc0c078e8464898`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- starpls
