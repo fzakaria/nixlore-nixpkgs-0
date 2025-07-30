@@ -1,12 +1,12 @@
 From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/crowdsec: init module
-Date: Wed, 30 Jul 2025 23:00:19 +0000
-Message-ID: <426875.rc2244020326@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 23:25:37 +0000
+Message-ID: <426875.rc2244047472@nixpkgs.nixlore.dev>
 In-Reply-To: <426875@nixpkgs.nixlore.dev>
 References: <426875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875#discussion_r2244020326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875#discussion_r2244047472
 X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,27 +15,26 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
 > @@ -0,0 +1,945 @@
 > [...]
-> +            RestrictSUIDSGID = true;
-> +            ExecStart = "${lib.getExe cscli} --error hub update";
-> +            ExecStartPost = "systemctl reload crowdsec.service";
-> +          };
-> +        };
+> +        ---
+> +        ${lib.strings.concatMapStringsSep "\n---\n" builtins.toJSON cfg.localConfig.acquisitions}
+> +        ---
+> +      '';
 > +
-> +        crowdsec = {
-> +          description = "CrowdSec is a free, modern & collaborative behavior detection engine, coupled with a global IP reputation network.";
+> +      scriptArray = [
+> +        "set -euo pipefail"
+> +        "${lib.getExe cscli} hub update"
 
 ```suggestion
-          description = "CrowdSec agent";
+        "set -euo pipefail"
+        "${lib.getExe' pkgs.coreutils "mkdir"} -p '${hubDir}'"
+        "${lib.getExe cscli} hub update"
 ```
-
-This is intended to be the name of the service.
-
-As-is, I’m getting 
+I don’t know why this was an issue for me, as it seems others haven’t encountered it, but I needed to add the above to avoid the following error.
 ```
-systemd[1]: Failed to start CrowdSec is a free, modern & collaborative behavior detection engine, coupled with a global IP reputation network..
+systemd[1]: Starting CrowdSec agent...
+crowdsec-setup[312691]: Downloading /var/lib/crowdsec/state/hub/.index.json
+crowdsec-setup[312691]: Error: failed to update hub: failed to create temporary download file for /var/lib/crowdsec/state/hub/.index.json: open /var/lib/crowdsec/state/hub/.index.json.2211147961.download: no such file or directory
+systemd[1]: crowdsec.service: Control process exited, code=exited, status=1/FAILURE
+systemd[1]: crowdsec.service: Failed with result 'exit-code'.
+systemd[1]: Failed to start CrowdSec agent.
 ```
-in my logs while setting this up to test.
-
-The [upstream service definition][1] uses ‘Crowdsec agent', so doing the same will probably be the least surprising choice.
-
-[1]: https://github.com/crowdsecurity/crowdsec/blob/76ea87c6bae9cdcbaec6fdb5f56962f64affb701/config/crowdsec.service
