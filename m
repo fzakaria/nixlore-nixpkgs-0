@@ -1,53 +1,22 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "Elias-Graf" <Elias-Graf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.80.124 -> 1.80.125
-Date: Wed, 30 Jul 2025 21:26:02 +0000
-Message-ID: <429682.patch.5336b4c3eba5@nixpkgs.nixlore.dev>
-In-Reply-To: <429682@nixpkgs.nixlore.dev>
-References: <429682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetch-cargo-vendor-util: tolerate existing dirs
+Date: Wed, 30 Jul 2025 21:29:01 +0000
+Message-ID: <429681.c3137881253@nixpkgs.nixlore.dev>
+In-Reply-To: <429681@nixpkgs.nixlore.dev>
+References: <429681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429682/commits/5336b4c3eba5f6e0158b15f0d075c65dfefe6b4c
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429681#issuecomment-3137881253
+X-GitHub-Login: Elias-Graf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-80-125/636492
----
- pkgs/by-name/br/brave/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+How do I validate the before and after? Do I build and run the vm? Could you give me the corresponding command?
 
-diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
-index 54dc21c11237..b0f1fbc04d89 100644
---- a/pkgs/by-name/br/brave/package.nix
-+++ b/pkgs/by-name/br/brave/package.nix
-@@ -3,24 +3,24 @@
- 
- let
-   pname = "brave";
--  version = "1.80.124";
-+  version = "1.80.125";
- 
-   allArchives = {
-     aarch64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--      hash = "sha256-K3AlYkAMDz988klsGTqYtvt3tswyLa5PhTdy4f0mU9E=";
-+      hash = "sha256-FfD0HNcA/OgDOgDvqTdn+C0PlazX/VuBh6xxvy1+4JM=";
-     };
-     x86_64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--      hash = "sha256-4WP9uGuFcpW9Z0omqQBDTAjr+XCYa9mXcJGnxcm2inQ=";
-+      hash = "sha256-ih1XSJgDGj2gAwkyUJiOyKruvpouco+iWyOEyz67M2k=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-arm64.zip";
--      hash = "sha256-vgqYktoVPDOmhibes9ghPcV2cpnyxliKvmELI8Brh0I=";
-+      hash = "sha256-GjxeUJgQ+8Mq6cY6yA4fMFKM0LH59VJYOwRe1d0zI3c=";
-     };
-     x86_64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-x64.zip";
--      hash = "sha256-hVKuO3sSMc+yQiwHpwgYxfh7tyXHUpcWNQO6o9uf5Ro=";
-+      hash = "sha256-NA5HRQtBh0oEy2K17iYocoDMJP5Bdg2d/SGpuVwE1nA=";
-     };
-   };
- 
+```sh
+nix run .#vm
+nix build .#vm-stable # I only build this one, did not run
+```
+
+Both seem to work for the current main rev: fef2d0c78c4e4d6c600a88795af193131ff51bdc.
