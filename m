@@ -1,26 +1,46 @@
-From: "Kruemmelspalter" <Kruemmelspalter@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tuwunel: update config names to align with tuwunel 2.* config
-Date: Fri, 11 Dec 2026 10:51:02 +0000
-Message-ID: <600487.rc4886644193@nixpkgs.nixlore.dev>
-In-Reply-To: <600487.rc4885752553@nixpkgs.nixlore.dev>
-References: <600487@nixpkgs.nixlore.dev> <600487.rc4885752553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Pantheon updates 2025-07-30
+Date: Wed, 30 Jul 2025 13:53:22 +0000
+Message-ID: <429611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#discussion_r4886644193
-X-GitHub-Login: Kruemmelspalter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429611
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/tuwunel.nix b/nixos/modules/services/matrix/tuwunel.nix
-> @@ -96,17 +152,17 @@ in
->                If set to `null`, tuwunel will listen on IPv4 and IPv6 localhost.
->              '';
->            };
-> -          global.port = lib.mkOption {
-> -            type = lib.types.listOf lib.types.port;
-> -            default = [ 6167 ];
-> +          global.http.listen.port = lib.mkOption {
+## Things done
 
-nvm i should just read the comments in the example
-maybe it should be `lib.types.either lib.types.port (lib.types.listOf lib.types.port)` instead?
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429611
+base-commit: 61f4d8d074c65d6c6b8c9293b1f1241902b4de06
