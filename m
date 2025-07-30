@@ -1,13 +1,13 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualbox: fix 3D acceleration
-Date: Wed, 30 Jul 2025 07:49:29 +0000
-Message-ID: <428689.rc2241818803@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 07:58:48 +0000
+Message-ID: <428689.rc2241840006@nixpkgs.nixlore.dev>
 In-Reply-To: <428689.rc2241579873@nixpkgs.nixlore.dev>
 References: <428689@nixpkgs.nixlore.dev> <428689.rc2241579873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428689#discussion_r2241818803
-X-GitHub-Login: rolfschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428689#discussion_r2241840006
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace src/VBox/Devices/Graphics/DevVGA-SVGA3d-dx-dx11.cpp \
 > +      --replace-fail \"VBoxDxVk\" \"$out/libexec/virtualbox/VBoxDxVk.so\"
 
-On a second thought: I suggest to even remove the patch and rather use a second `subsituteInPlace` so that the two dependent changes sit next to each other.
+> On a second thought: I suggest to even remove the patch and rather use a second `subsituteInPlace` so that the two dependent changes sit next to each other.
+
+I can't find any consistency. The existing patches for audio driver are similar to my patches for VBoxDxVk here, while the patches for Qt when enabling hardening are variable replacements in the patch.
