@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python3Packages.{langchain,langgraph}: 250730 update
-Date: Wed, 30 Jul 2025 18:57:17 +0000
-Message-ID: <427212.c3137491546@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 19:00:17 +0000
+Message-ID: <427212.c3137499815@nixpkgs.nixlore.dev>
 In-Reply-To: <427212@nixpkgs.nixlore.dev>
 References: <427212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427212#issuecomment-3137491546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427212#issuecomment-3137499815
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +20,9 @@ Command: `nixpkgs-review pr 427212`
 Commit: `9d68fb7d81820b62da73defa2842cb6eba65765a`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 146 packages built:
+  :white_check_mark: 138 packages built:
 
 - mlflow-server
 - mlflow-server.dist
@@ -90,10 +90,6 @@ Commit: `9d68fb7d81820b62da73defa2842cb6eba65765a`
 - python312Packages.langgraph.dist
 - python312Packages.mlflow
 - python312Packages.mlflow.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
 - python312Packages.ormsgpack
 - python312Packages.ormsgpack.dist
 - python312Packages.sagemaker-mlflow
@@ -160,10 +156,6 @@ Commit: `9d68fb7d81820b62da73defa2842cb6eba65765a`
 - python313Packages.langgraph.dist
 - python313Packages.mlflow
 - python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
 - python313Packages.ormsgpack
 - python313Packages.ormsgpack.dist
 - python313Packages.sagemaker-mlflow
