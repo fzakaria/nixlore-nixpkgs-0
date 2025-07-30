@@ -1,12 +1,12 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nsw-fuel-api-client: init at 1.1.3
-Date: Wed, 30 Jul 2025 05:15:21 +0000
-Message-ID: <428927.c3134880538@nixpkgs.nixlore.dev>
-In-Reply-To: <428927@nixpkgs.nixlore.dev>
-References: <428927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.wirelesstagpy: init at 0.8.1
+Date: Wed, 30 Jul 2025 05:17:50 +0000
+Message-ID: <428769.c3134884132@nixpkgs.nixlore.dev>
+In-Reply-To: <428769@nixpkgs.nixlore.dev>
+References: <428769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428927#issuecomment-3134880538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428769#issuecomment-3134884132
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 428927`
-Commit: `62857bcaba4b6f4454a38b9b29a580816d117116`
+Command: `nixpkgs-review pr 428769`
+Commit: `90214f066c3cc535da649ef9a1808095c7ebfa1c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 4 packages built:
 
-- home-assistant-component-tests.nsw_fuel_station
-- python312Packages.nsw-fuel-api-client
-- python312Packages.nsw-fuel-api-client.dist
-- python313Packages.nsw-fuel-api-client
-- python313Packages.nsw-fuel-api-client.dist
+- python312Packages.wirelesstagpy
+- python312Packages.wirelesstagpy.dist
+- python313Packages.wirelesstagpy
+- python313Packages.wirelesstagpy.dist
