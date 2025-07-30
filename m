@@ -1,77 +1,55 @@
-From: "korrat" <korrat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: geeqie
-Date: Wed, 30 Jul 2025 14:06:31 +0000
-Message-ID: <429614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] servo: 0-unstable-2025-07-21 -> 0-unstable-2025-07-30
+Date: Wed, 30 Jul 2025 14:07:43 +0000
+Message-ID: <429615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429614
-X-GitHub-Login: korrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429615
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Backport https://github.com/NixOS/nixpkgs/pull/429555
 
-- Unstable (25.11)
+## Things done
 
-### Steps to reproduce
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```console
-nix build --no-link --print-out-paths nixpkgs#geeqie
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Can Hydra reproduce this build failure?
-
-Hydra is currently rebuilding this package.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/303800435
-
-### Relevant log output
-
-```console
-error: Package ‘libsoup-2.74.3’ in /nix/store/fy1zkcaf993w05ylfqx93b27am49i27b-source/pkgs/development/libraries/libsoup/default.nix:134 is marked as insecure, refusing to evaluate.
-```
-
-### Additional context
-
-`libsoup 2` has been marked vulnerable in #427813. An earlier PR, #399078, mentioned upgrading `libchamplain` to `libsoup 3`, but has been closed as that apparently already existed.
-`geeqie` still tries to build the `libsoup 2` version of `libchamplain` it seems.
-
-### System metadata
-
-```console
-> nix run nixpkgs#nix-info -- -m              
-- system: `"x86_64-linux"`
-- host os: `Linux 6.15.7, NixOS, 25.11 (Xantusia), 25.11pre-git`
-- multi-user?: `no`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.28.4`
-- nixpkgs: `not found`
-```
-
-### Notify maintainers
-
-@pSub @markus1189
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/429614
+GitHub: https://github.com/NixOS/nixpkgs/pull/429615
+base-commit: 9244857ea18d2a7751e2ca77370c54aa7e801d1b
