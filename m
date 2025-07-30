@@ -1,17 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "wcarlsen" <wcarlsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] windows.sdk: init at 17.14.9+36310.24.-july.2025-
-Date: Wed, 30 Jul 2025 09:16:22 +0000
-Message-ID: <429005.c3135479709@nixpkgs.nixlore.dev>
-In-Reply-To: <429005@nixpkgs.nixlore.dev>
-References: <429005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanactl: 0.0.6 -> 0.1.0
+Date: Wed, 30 Jul 2025 10:22:55 +0000
+Message-ID: <429013.c3135702887@nixpkgs.nixlore.dev>
+In-Reply-To: <429013@nixpkgs.nixlore.dev>
+References: <429013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429005#issuecomment-3135479709
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429013#issuecomment-3135702887
+X-GitHub-Login: wcarlsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't seem to run the tests with `NIXPKGS_ALLOW_UNFREE=1 nix run .#windows.sdk.tests --impure`.
-
-I can confirm this is an issue because this works: `NIXPKGS_ALLOW_UNFREE=1 nix run .#hello-unfree --impure`.
+Closing this one since already updated by other means https://github.com/NixOS/nixpkgs/commit/ff0b21269c7f278bdc0c77c61a9fe34db97ce0b9
