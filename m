@@ -1,59 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.chromadb: disable flaky tests
-Date: Wed, 30 Jul 2025 01:23:43 +0000
-Message-ID: <427892.c3134575417@nixpkgs.nixlore.dev>
-In-Reply-To: <427892@nixpkgs.nixlore.dev>
-References: <427892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.105.1 -> 0.106.1
+Date: Wed, 30 Jul 2025 03:14:20 +0000
+Message-ID: <427953.c3134725154@nixpkgs.nixlore.dev>
+In-Reply-To: <427953@nixpkgs.nixlore.dev>
+References: <427953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427892#issuecomment-3134575417
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427953#issuecomment-3134725154
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427892`
-Commit: `e06d31bc764ed97c528bdd9967aebfe0c2967edf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 33 packages built:
-
-- open-webui
-- open-webui.dist
-- private-gpt
-- private-gpt.dist
-- python312Packages.chromadb
-- python312Packages.chromadb.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python313Packages.chromadb
-- python313Packages.chromadb.dist
-- python313Packages.langchain-chroma
-- python313Packages.langchain-chroma.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index.dist
-- python313Packages.private-gpt
-- python313Packages.private-gpt.dist
-- seagoat
-- seagoat.dist
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
+I temporarily disabled the failing tests on Darwin.
