@@ -1,17 +1,48 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] windows.sdk: init at 17.14.9+36310.24.-july.2025-
-Date: Wed, 30 Jul 2025 22:57:48 +0000
-Message-ID: <429005.r3073567158@nixpkgs.nixlore.dev>
-In-Reply-To: <429005@nixpkgs.nixlore.dev>
-References: <429005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.3.58 -> 0.3.85
+Date: Wed, 30 Jul 2025 23:09:00 +0000
+Message-ID: <428586.c3138071816@nixpkgs.nixlore.dev>
+In-Reply-To: <428586@nixpkgs.nixlore.dev>
+References: <428586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429005#pullrequestreview-3073567158
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428586#issuecomment-3138071816
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428586`
+Commit: `1329d9841b47188e40a8ea79ddad7cb2d536f9a1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- opencode
