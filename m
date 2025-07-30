@@ -1,19 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm.configHook: prevent hard linking on file systems without clone support
-Date: Wed, 30 Jul 2025 15:17:10 +0000
-Message-ID: <429554.c3136801965@nixpkgs.nixlore.dev>
-In-Reply-To: <429554@nixpkgs.nixlore.dev>
-References: <429554@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm-gps-map:_patch_libsoup_2.4_=E2=86=92_3.0?=
+Date: Wed, 30 Jul 2025 15:26:45 +0000
+Message-ID: <429473.rc2243084784@nixpkgs.nixlore.dev>
+In-Reply-To: <429473.patch.530c9a4d4c7d@nixpkgs.nixlore.dev>
+References: <429473@nixpkgs.nixlore.dev> <429473.patch.530c9a4d4c7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429554#issuecomment-3136801965
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429473#discussion_r2243084784
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we need to backport this?
+> diff --git a/pkgs/by-name/os/osm-gps-map/package.nix b/pkgs/by-name/os/osm-gps-map/package.nix
+> @@ -21,6 +22,21 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # 1. 0001-Drop-support-for-libsoup-older-than-2.42.patch
+> +    (fetchpatch2 {
+> +      url = "https://salsa.debian.org/debian-gis-team/osm-gps-map/-/raw/debian/1.2.0-4/debian/patches/0001-Drop-support-for-libsoup-older-than-2.42.patch";
+> +      hash = "sha256-9KSqXV1ZO21nERlhp0/nZkMuGuMpsr1RfszKkTjyvSo=";
+> +    })
+> +    # 2. port-to-libsoup3.patch
+> +    (fetchpatch2 {
+> +      url = "https://salsa.debian.org/debian-gis-team/osm-gps-map/-/raw/debian/1.2.0-4/debian/patches/0001-Port-to-libsoup3.patch";
 
-Not necessarily, PNPM packages build on `release-25.05` because the breaking https://github.com/NixOS/nixpkgs/pull/414448 PR was not backported.
-
-However if for any reason this bug manifests on stable, debugging it again wouldn't be fun, other than causing ~100-200 package rebuilds, backporting it should be safe. Since we backport all PNPM package updates, if we want to decrease the rebuilds we could bundle the backport of this PR with the next backport of a PNPM version bump.
+Btw. those patches are also upstream: https://github.com/nzjrs/osm-gps-map/commits/master/
