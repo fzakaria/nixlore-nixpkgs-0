@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlas: 0.36.0 -> 0.36.1
-Date: Wed, 30 Jul 2025 02:24:35 +0000
-Message-ID: <429507.patch.380a7ac5f45e@nixpkgs.nixlore.dev>
-In-Reply-To: <429507@nixpkgs.nixlore.dev>
-References: <429507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libhsts: fix build with gettext 0.25.0, adopt; wget2: fix build with gettext 0.25.0
+Date: Wed, 30 Jul 2025 02:28:35 +0000
+Message-ID: <429170.rc2241396824@nixpkgs.nixlore.dev>
+In-Reply-To: <429170.patch.483a4853a57d@nixpkgs.nixlore.dev>
+References: <429170@nixpkgs.nixlore.dev> <429170.patch.483a4853a57d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429507/commits/380a7ac5f45e53354d77edd7c95386696603ed06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429170#discussion_r2241396824
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/atlas/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/libhsts/package.nix b/pkgs/by-name/li/libhsts/package.nix
+> @@ -43,19 +53,14 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
+>  
+> -  outputs = [
+> -    "out"
+> -    "dev"
+> -  ];
+> -
+>    meta = with lib; {
 
-diff --git a/pkgs/by-name/at/atlas/package.nix b/pkgs/by-name/at/atlas/package.nix
-index 746869c2269d..d652c14adbe0 100644
---- a/pkgs/by-name/at/atlas/package.nix
-+++ b/pkgs/by-name/at/atlas/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "atlas";
--  version = "0.36.0";
-+  version = "0.36.1";
- 
-   src = fetchFromGitHub {
-     owner = "ariga";
-     repo = "atlas";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NmlE0Wr5A2tt0cWudOWxGgyYwqE4fmCeEU68yuQKARU=";
-+    hash = "sha256-ApZbZuREKEUkxDNLzTB1ZK2aVDh/c9Tf7RGwURlkefQ=";
-   };
- 
-   modRoot = "cmd/atlas";
+with lib; is still here. also might as well change it in wget2 package as well.
