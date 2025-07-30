@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: 0-unstable-2025-07-21 -> 0-unstable-2025-07-30
-Date: Wed, 30 Jul 2025 13:43:34 +0000
-Message-ID: <429555.c3136416026@nixpkgs.nixlore.dev>
-In-Reply-To: <429555@nixpkgs.nixlore.dev>
-References: <429555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaniko: 1.25.0 -> 1.25.1
+Date: Wed, 30 Jul 2025 13:46:55 +0000
+Message-ID: <429548.c3136430676@nixpkgs.nixlore.dev>
+In-Reply-To: <429548@nixpkgs.nixlore.dev>
+References: <429548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429555#issuecomment-3136416026
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429548#issuecomment-3136430676
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-429555-to-release-25.05 origin/release-25.05
-cd .worktree/backport-429555-to-release-25.05
-git switch --create backport-429555-to-release-25.05
-git cherry-pick -x fd31072dfe8607a83c7ca4d047539154de9219a0
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 429548`
+
+Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/16624277682
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kaniko
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kaniko
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
