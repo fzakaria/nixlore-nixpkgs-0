@@ -1,17 +1,27 @@
 From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-code: 1.0.62 -> 1.0.63
-Date: Wed, 30 Jul 2025 14:12:05 +0000
-Message-ID: <429536.r3071778145@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 14:14:01 +0000
+Message-ID: <429536.c3136548336@nixpkgs.nixlore.dev>
 In-Reply-To: <429536@nixpkgs.nixlore.dev>
 References: <429536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429536#pullrequestreview-3071778145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429536#issuecomment-3136548336
 X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 429536`
+Commit: `2db89562cf7d0b4d12d93e7fcdcf36bcec0ac347`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
