@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve `security.audit{,d}`
-Date: Wed, 30 Jul 2025 08:49:03 +0000
-Message-ID: <429553.c3135394890@nixpkgs.nixlore.dev>
-In-Reply-To: <429553@nixpkgs.nixlore.dev>
-References: <429553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] librewolf-unwrapped: 140.0.4-1 -> 141.0-1
+Date: Wed, 30 Jul 2025 08:49:56 +0000
+Message-ID: <429547.r3070484334@nixpkgs.nixlore.dev>
+In-Reply-To: <429547@nixpkgs.nixlore.dev>
+References: <429547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429553#issuecomment-3135394890
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429547#pullrequestreview-3070484334
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi: i do have some changes to the auditd module in https://github.com/NixOS/nixpkgs/pull/420043. That said, those changes are not directly touching the service, so while a merge conflict will happen, the changes themselves seem orthogonal.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
