@@ -1,27 +1,22 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm-gps-map:_patch_libsoup_2.4_=E2=86=92_3.0?=
-Date: Wed, 30 Jul 2025 15:40:57 +0000
-Message-ID: <429473.rc2243119534@nixpkgs.nixlore.dev>
-In-Reply-To: <429473.rc2243084784@nixpkgs.nixlore.dev>
-References: <429473@nixpkgs.nixlore.dev> <429473.rc2243084784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMozillaMach: migrate into build-support
+Date: Wed, 30 Jul 2025 15:41:58 +0000
+Message-ID: <429410.rc2243122362@nixpkgs.nixlore.dev>
+In-Reply-To: <429410.rc2240791954@nixpkgs.nixlore.dev>
+References: <429410@nixpkgs.nixlore.dev> <429410.rc2240791954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429473#discussion_r2243119534
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429410#discussion_r2243122362
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/osm-gps-map/package.nix b/pkgs/by-name/os/osm-gps-map/package.nix
-> @@ -21,6 +22,21 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # 1. 0001-Drop-support-for-libsoup-older-than-2.42.patch
-> +    (fetchpatch2 {
-> +      url = "https://salsa.debian.org/debian-gis-team/osm-gps-map/-/raw/debian/1.2.0-4/debian/patches/0001-Drop-support-for-libsoup-older-than-2.42.patch";
-> +      hash = "sha256-9KSqXV1ZO21nERlhp0/nZkMuGuMpsr1RfszKkTjyvSo=";
-> +    })
-> +    # 2. port-to-libsoup3.patch
-> +    (fetchpatch2 {
-> +      url = "https://salsa.debian.org/debian-gis-team/osm-gps-map/-/raw/debian/1.2.0-4/debian/patches/0001-Port-to-libsoup3.patch";
+> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+> @@ -319,6 +319,9 @@ buildStdenv.mkDerivation {
+>      ++ lib.optionals (lib.versionAtLeast version "139" && lib.versionOlder version "142") [
+>        ./139-relax-apple-sdk.patch
+>      ]
+> +    ++ lib.optionals (lib.versionAtLeast version "142") [
 
-We were considering tracking their main branch or picking a more recent commit than the release, but then stability would have to be independently checked. We could pull the commit(s) directly, but they can't be applied as a patch on the 1.2.0 release, since the files have changed in the interim. They'd have to be rebased and merged (probably by hand), which is what I assume the Debian people did to construct their patches. Unless I'm misunderstanding what you mean (or missing something).
+Because I don't want to be blocked by multiline sed expressions during updates, when I can just make the change in the firefox source tree and retrieve the diff.
