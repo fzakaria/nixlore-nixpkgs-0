@@ -1,62 +1,161 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos: allow more things to be disabled
-Date: Wed, 30 Jul 2025 22:42:10 +0000
-Message-ID: <429695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/system-path: add corePackages option
+Date: Wed, 30 Jul 2025 22:42:11 +0000
+Message-ID: <429695.patch.6df45ae2813b@nixpkgs.nixlore.dev>
+In-Reply-To: <429695@nixpkgs.nixlore.dev>
+References: <429695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429695/commits/6df45ae2813b31d4f8c893c54ff70298032a6638
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't change any NixOS default but reduces the mandatory system closure by enabling users to exclude more things.
-
-Is part of the larger work of https://github.com/NixOS/nixpkgs/issues/428908.
-These changes are necessary to eventually make activation bashless. However, they are absolutely valuable even if you don't care at all about bashless because they give the user more control over their closure.
-
-See the commits for more details on what is changed.
-
-Commit-by-commit review is recommended.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This allows users to override all packages. This is useful to build
+minimal systems that really don't required these packages that
+previously were "required".
 ---
+ nixos/modules/config/system-path.nix | 101 +++++++++++++++++----------
+ nixos/modules/programs/ssh.nix       |   2 +
+ 2 files changed, 67 insertions(+), 36 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429695
-base-commit: 65894626b073e25f713724c638d006717ea297dc
+diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
+index 42e40e2af5e4..93574ffcb2ea 100644
+--- a/nixos/modules/config/system-path.nix
++++ b/nixos/modules/config/system-path.nix
+@@ -8,41 +8,47 @@
+ }:
+ let
+ 
+-  requiredPackages =
+-    map (pkg: lib.setPrio ((pkg.meta.priority or lib.meta.defaultPriority) + 3) pkg)
+-      [
+-        pkgs.acl
+-        pkgs.attr
+-        pkgs.bashInteractive # bash with ncurses support
+-        pkgs.bzip2
+-        pkgs.coreutils-full
+-        pkgs.cpio
+-        pkgs.curl
+-        pkgs.diffutils
+-        pkgs.findutils
+-        pkgs.gawk
+-        pkgs.stdenv.cc.libc
+-        pkgs.getent
+-        pkgs.getconf
+-        pkgs.gnugrep
+-        pkgs.gnupatch
+-        pkgs.gnused
+-        pkgs.gnutar
+-        pkgs.gzip
+-        pkgs.xz
+-        pkgs.less
+-        pkgs.libcap
+-        pkgs.ncurses
+-        pkgs.netcat
+-        config.programs.ssh.package
+-        pkgs.mkpasswd
+-        pkgs.procps
+-        pkgs.su
+-        pkgs.time
+-        pkgs.util-linux
+-        pkgs.which
+-        pkgs.zstd
+-      ];
++  corePackageNames = [
++    "acl"
++    "attr"
++    "bashInteractive" # bash with ncurses support
++    "bzip2"
++    "coreutils-full"
++    "cpio"
++    "curl"
++    "diffutils"
++    "findutils"
++    "gawk"
++    "getent"
++    "getconf"
++    "gnugrep"
++    "gnupatch"
++    "gnused"
++    "gnutar"
++    "gzip"
++    "xz"
++    "less"
++    "libcap"
++    "ncurses"
++    "netcat"
++    "mkpasswd"
++    "procps"
++    "su"
++    "time"
++    "util-linux"
++    "which"
++    "zstd"
++  ];
++  corePackages =
++    (map (
++      n:
++      let
++        pkg = pkgs.${n};
++      in
++      lib.setPrio ((pkg.meta.priority or lib.meta.defaultPriority) + 3) pkg
++    ) corePackageNames)
++    ++ [ pkgs.stdenv.cc.libc ];
++  corePackagesText = "[ ${lib.concatMapStringsSep " " (n: "pkgs.${n}") corePackageNames} ]";
+ 
+   defaultPackageNames = [
+     "perl"
+@@ -80,6 +86,29 @@ in
+         '';
+       };
+ 
++      corePackages = lib.mkOption {
++        type = lib.types.listOf lib.types.package;
++        default = corePackages;
++        defaultText = lib.literalMD ''
++          these packages, with their `meta.priority` numerically increased
++          (thus lowering their installation priority):
++
++              ${corePackagesText}
++        '';
++        example = [ ];
++        description = ''
++          Set of core packages for a normal interactive system.
++
++          Only change this if you know what you're doing!
++
++          Like with systemPackages, packages are installed to
++          {file}`/run/current-system/sw`. They are
++          automatically available to all users, and are
++          automatically updated every time you rebuild the system
++          configuration.
++        '';
++      };
++
+       defaultPackages = lib.mkOption {
+         type = lib.types.listOf lib.types.package;
+         default = defaultPackages;
+@@ -151,7 +180,7 @@ in
+ 
+   config = {
+ 
+-    environment.systemPackages = requiredPackages ++ config.environment.defaultPackages;
++    environment.systemPackages = config.environment.corePackages ++ config.environment.defaultPackages;
+ 
+     environment.pathsToLink = [
+       "/bin"
+diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
+index a950a1c12b12..cbf1800e8e3b 100644
+--- a/nixos/modules/programs/ssh.nix
++++ b/nixos/modules/programs/ssh.nix
+@@ -335,6 +335,8 @@ in
+       }
+     );
+ 
++    environment.corePackages = [ cfg.package ];
++
+     # SSH configuration. Slight duplication of the sshd_config
+     # generation in the sshd service.
+     environment.etc."ssh/ssh_config".text = ''
