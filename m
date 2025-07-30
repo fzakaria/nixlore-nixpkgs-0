@@ -1,17 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dix: 1.2.1 -> 1.2.2
-Date: Wed, 30 Jul 2025 08:39:35 +0000
-Message-ID: <429476.r3070450741@nixpkgs.nixlore.dev>
-In-Reply-To: <429476@nixpkgs.nixlore.dev>
-References: <429476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Improve `security.audit{,d}`
+Date: Wed, 30 Jul 2025 08:49:03 +0000
+Message-ID: <429553.c3135394890@nixpkgs.nixlore.dev>
+In-Reply-To: <429553@nixpkgs.nixlore.dev>
+References: <429553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429476#pullrequestreview-3070450741
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429553#issuecomment-3135394890
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+fyi: i do have some changes to the auditd module in https://github.com/NixOS/nixpkgs/pull/420043. That said, those changes are not directly touching the service, so while a merge conflict will happen, the changes themselves seem orthogonal.
