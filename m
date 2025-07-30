@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.chromadb: disable flaky tests
-Date: Wed, 30 Jul 2025 01:06:19 +0000
-Message-ID: <427892.c3134550159@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 01:23:43 +0000
+Message-ID: <427892.c3134575417@nixpkgs.nixlore.dev>
 In-Reply-To: <427892@nixpkgs.nixlore.dev>
 References: <427892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427892#issuecomment-3134550159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427892#issuecomment-3134575417
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 427892`
 Commit: `e06d31bc764ed97c528bdd9967aebfe0c2967edf`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 33 packages built:
 
