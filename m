@@ -1,15 +1,17 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-code: 1.0.62 -> 1.0.63
-Date: Wed, 30 Jul 2025 18:22:42 +0000
-Message-ID: <429536.c3137397213@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 18:22:48 +0000
+Message-ID: <429536.c3137397445@nixpkgs.nixlore.dev>
 In-Reply-To: <429536@nixpkgs.nixlore.dev>
 References: <429536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429536#issuecomment-3137397213
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429536#issuecomment-3137397445
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@markus1189 merge not permitted (#305350): 
+R-Ryantm Maintainer merge: pr author is not r-ryantm
+CommitterPR: pr author is not committer
