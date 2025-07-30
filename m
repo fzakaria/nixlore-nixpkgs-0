@@ -1,55 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmaddy-markdown: 1.5.0 -> 1.6.0
-Date: Wed, 30 Jul 2025 16:01:45 +0000
-Message-ID: <429504.c3136946856@nixpkgs.nixlore.dev>
-In-Reply-To: <429504@nixpkgs.nixlore.dev>
-References: <429504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Improve `security.audit{,d}`
+Date: Wed, 30 Jul 2025 16:02:46 +0000
+Message-ID: <429553.rc2243175645@nixpkgs.nixlore.dev>
+In-Reply-To: <429553.rc2243161493@nixpkgs.nixlore.dev>
+References: <429553@nixpkgs.nixlore.dev> <429553.rc2243161493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429504#issuecomment-3136946856
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429553#discussion_r2243175645
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/audit.nix b/nixos/tests/audit.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  nodes = {
+> +    machine =
+> +      { lib, pkgs, ... }:
+> +      {
+> +        security.audit = {
+> +          enable = true;
+> +          rules = [
+> +            "-a always,exit -F exe=${lib.getExe pkgs.hello} -k nixos-test"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 429504`
-
-Logs: https://github.com/normalcea/nixpkgs-review-gha/actions/runs/16627527076
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- libmaddy-markdown
-- libnick
-- parabolic
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- libmaddy-markdown
-- libnick
-- parabolic
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- libmaddy-markdown
-- libnick
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- libmaddy-markdown
-- libnick
+there is maybe/probably better ways than querying stdenv for the bit width, but you get the idea what i am going for i hope
