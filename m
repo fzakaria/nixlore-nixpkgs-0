@@ -1,53 +1,46 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "Vladyslav Pekker" <agilesteel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bloop: 2.0.10 -> 2.0.12
-Date: Wed, 30 Jul 2025 20:44:32 +0000
-Message-ID: <429678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bloop: 2.0.10 -> 2.0.12
+Date: Wed, 30 Jul 2025 20:44:33 +0000
+Message-ID: <429678.patch.e20248b42213@nixpkgs.nixlore.dev>
+In-Reply-To: <429678@nixpkgs.nixlore.dev>
+References: <429678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429678/commits/e20248b422130a3c54b61f5df1f06730c5d8970e
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bl/bloop/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429678
-base-commit: c9b9753503ca332332c76673f1cc63bb0bb10b3d
+diff --git a/pkgs/by-name/bl/bloop/package.nix b/pkgs/by-name/bl/bloop/package.nix
+index 59e3e0d77af5..2914d30eb1c9 100644
+--- a/pkgs/by-name/bl/bloop/package.nix
++++ b/pkgs/by-name/bl/bloop/package.nix
+@@ -11,7 +11,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bloop";
+-  version = "2.0.10";
++  version = "2.0.12";
+ 
+   platform =
+     if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 then
+@@ -42,11 +42,11 @@ stdenv.mkDerivation rec {
+     url = "https://github.com/scalacenter/bloop/releases/download/v${version}/bloop-${platform}";
+     sha256 =
+       if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 then
+-        "sha256-GoWHVYIA98YMMmhYj1bBysABBq2UxEcELXqDi+XRnQ4="
++        "sha256-vsPzoZLEeBLVDkKpFzJ2qCfGxZNRedlGI96X3uSmqkw="
+       else if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64 then
+-        "sha256-hE54Z2QLlAt4S+LQOAD0jLf1y2/PkKO9JAT2L6M8lWA="
++        "sha256-JNX+uyGynl/QokSB1gwY75c/im8+UZwM/pg7X+rFLbU="
+       else if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 then
+-        "sha256-8gtaiSilf1yL50QSsy4K686R1J9W5NL1JyB7onMSTOw="
++        "sha256-Ry9VRrJe6ThKAKQNgD1RSsT7mVxoPpP1Tzq3bwcPxTM="
+       else
+         throw "unsupported platform";
+   };
