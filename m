@@ -1,58 +1,70 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] models-dev: 0-unstable-2025-07-29 -> 0-unstable-2025-07-30
-Date: Wed, 30 Jul 2025 18:04:14 +0000
-Message-ID: <429655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] models-dev: add patch to rename hashed index file back to index.html
+Date: Wed, 30 Jul 2025 18:04:15 +0000
+Message-ID: <429655.patch.faadfb7ab834@nixpkgs.nixlore.dev>
+In-Reply-To: <429655@nixpkgs.nixlore.dev>
+References: <429655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429655/commits/faadfb7ab834799df3e1344a475e0231c3c13424
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change also addresses an issue in Bun 1.2.13 (used in release 25.05) required for backporting `models-dev` where HTML entry points are generated with a hash appended to the filename. As a result, the build fails unless the hashed index file is renamed back to `index.html`.
+This change addresses an issue in Bun 1.2.13 (used in release 25.05)
+where HTML entry points are generated with a hash appended to the
+filename. As a result, the build fails unless the hashed index file is
+renamed back to `index.html`.
 
-The added patch scans the `./dist` directory for the hashed index file and renames it back to `index.html`
-to ensure compatibility with subsequent build steps.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The added patch scans the `./dist` directory for the hashed index
+file and renames it back to `index.html` to ensure compatibility with
+subsequent build steps.
 ---
+ pkgs/by-name/mo/models-dev/package.nix         |  7 +++++++
+ .../post-build-rename-index-file.patch         | 18 ++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/mo/models-dev/post-build-rename-index-file.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429655
-base-commit: 1cbe08446e022d2f71085af619ee07f185ba2946
+diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
+index e648cf1445dd..75e8da980f62 100644
+--- a/pkgs/by-name/mo/models-dev/package.nix
++++ b/pkgs/by-name/mo/models-dev/package.nix
+@@ -41,6 +41,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     dontConfigure = true;
+ 
++    patches = [
++      # In bun 1.2.13 (release-25.05) HTML entrypoints get content hashes
++      # appended → index.html becomes index-pq8vj7za.html in ./dist. So, we
++      # rename the index file back to index.html
++      ./post-build-rename-index-file.patch
++    ];
++
+     buildPhase = ''
+       runHook preBuild
+ 
+diff --git a/pkgs/by-name/mo/models-dev/post-build-rename-index-file.patch b/pkgs/by-name/mo/models-dev/post-build-rename-index-file.patch
+new file mode 100644
+index 000000000000..2af79dbc92f9
+--- /dev/null
++++ b/pkgs/by-name/mo/models-dev/post-build-rename-index-file.patch
+@@ -0,0 +1,18 @@
++diff --git i/packages/web/script/build.ts w/packages/web/script/build.ts
++index 9bdcdb3..e9ce1c9 100755
++--- i/packages/web/script/build.ts
+++++ w/packages/web/script/build.ts
++@@ -14,6 +14,13 @@ for await (const file of new Bun.Glob("./public/*").scan()) {
++   await Bun.write(file.replace("./public/", "./dist/"), Bun.file(file));
++ }
++ 
+++const distFiles = await fs.readdir("./dist");
+++const htmlFile = distFiles.find(file => file.startsWith("index-") && file.endsWith(".html"));
+++
+++if (htmlFile) {
+++  await fs.rename(`./dist/${htmlFile}`, "./dist/index.html");
+++}
+++
++ let html = await Bun.file("./dist/index.html").text();
++ html = html.replace("<!--static-->", Rendered);
++ await Bun.write("./dist/index.html", html);
