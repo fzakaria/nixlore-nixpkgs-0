@@ -1,17 +1,53 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttypr: init at 0.3.6
-Date: Wed, 30 Jul 2025 07:05:11 +0000
-Message-ID: <429490.r3070161600@nixpkgs.nixlore.dev>
-In-Reply-To: <429490@nixpkgs.nixlore.dev>
-References: <429490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pymol: fix build
+Date: Wed, 30 Jul 2025 07:05:45 +0000
+Message-ID: <429447.c3135104719@nixpkgs.nixlore.dev>
+In-Reply-To: <429447@nixpkgs.nixlore.dev>
+References: <429447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429490#pullrequestreview-3070161600
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429447#issuecomment-3135104719
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 429447`
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/16615259741
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pymol
+- pymol.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pymol
+- pymol.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pymol
+- pymol.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pymol
+- pymol.dist
