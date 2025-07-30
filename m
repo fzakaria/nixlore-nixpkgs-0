@@ -1,56 +1,33 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zipline: 4.2.0 -> 4.2.1, set git sha
-Date: Wed, 30 Jul 2025 18:39:08 +0000
-Message-ID: <429660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zipline: add meta.downloadPage
+Date: Wed, 30 Jul 2025 18:39:09 +0000
+Message-ID: <429660.patch.9c249cf00b2c@nixpkgs.nixlore.dev>
+In-Reply-To: <429660@nixpkgs.nixlore.dev>
+References: <429660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429660/commits/9c249cf00b2c4ff09904c86e2b0d574864653142
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/diced/zipline/releases/tag/v4.2.1
-Diff: https://github.com/diced/zipline/compare/v4.2.0...v4.2.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/zi/zipline/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429660
-base-commit: 942836adc5673af59bfd908bd248a72104c4c205
+diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
+index fb9d95826bfd..c0228fd13e14 100644
+--- a/pkgs/by-name/zi/zipline/package.nix
++++ b/pkgs/by-name/zi/zipline/package.nix
+@@ -117,8 +117,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "ShareX/file upload server that is easy to use, packed with features, and with an easy setup";
+-    changelog = "https://github.com/diced/zipline/releases/tag/v${finalAttrs.version}";
+     homepage = "https://zipline.diced.sh/";
++    downloadPage = "https://github.com/diced/zipline";
++    changelog = "https://github.com/diced/zipline/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ defelo ];
+     mainProgram = "zipline";
