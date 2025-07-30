@@ -1,15 +1,20 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linbox: 1.7.0 -> 1.7.1, givaro: 4.2.0 -> 4.2.1
-Date: Wed, 30 Jul 2025 13:31:55 +0000
-Message-ID: <429606.c3136374129@nixpkgs.nixlore.dev>
-In-Reply-To: <429606@nixpkgs.nixlore.dev>
-References: <429606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/tlsrpt: configure explicit http_script
+Date: Wed, 30 Jul 2025 13:36:29 +0000
+Message-ID: <429607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429606#issuecomment-3136374129
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429607
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sage
+Bot-based backport to `release-25.05`, triggered by a label in #429244.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429607
+base-commit: 9244857ea18d2a7751e2ca77370c54aa7e801d1b
