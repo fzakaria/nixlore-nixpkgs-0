@@ -1,62 +1,24 @@
-From: "janfrode" <janfrode@users.noreply.github.com>
+From: "jdelStrother" <jdelStrother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: static-web-server: no way to order advanced options
-Date: Thu, 31 Jul 2025 17:42:32 +0000
-Message-ID: <429893.c3140834719@nixpkgs.nixlore.dev>
-In-Reply-To: <429893@nixpkgs.nixlore.dev>
-References: <429893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove-references-to: Fix sanitizing headers when filenames have spaces in
+Date: Thu, 31 Jul 2025 17:44:04 +0000
+Message-ID: <429882.rc2246015747@nixpkgs.nixlore.dev>
+In-Reply-To: <429882.rc2245979399@nixpkgs.nixlore.dev>
+References: <429882@nixpkgs.nixlore.dev> <429882.rc2245979399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429893#issuecomment-3140834719
-X-GitHub-Login: janfrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429882#discussion_r2246015747
+X-GitHub-Login: jdelStrother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just realized, maybe the problem is rather that there's a missing [advanced] section. I.e. this almost works:
+> diff --git a/pkgs/build-support/remove-references-to/remove-references-to.sh b/pkgs/build-support/remove-references-to/remove-references-to.sh
+> @@ -32,6 +32,6 @@ done
+>  
+>  for region in "${regions[@]}"; do
+>      for hook in "${fixupHooks[@]}"; do
+> -        eval "$hook" "$region"
+> +        "$hook" "$region"
+>      done
 
-```
-  services.static-web-server = {
-    enable = true;
-    listen = "[::]:8088";
-    root = "/srv/www";
-
-    configuration = {
-      general = {
-        directory-listing = false;
-      };
-      advanced = {
-        headers = [
-          {
-            source = "/.well-known/openpgpkey/*";
-            headers = "{ Access-Control-Allow-Origin = * }";
-          }
-        ];
-      };
-      };
-  };
-
-```
-
-as it generates the following config:
-
-```
-[[advanced.headers]]
-headers = "{ Access-Control-Allow-Origin = * }"
-source = "/.well-known/openpgpkey/*"
-
-[general]
-directory-listing = false
-```
-
-which should have been:
-
-```
-[advanced]
-
-[[advanced.headers]]
-headers = "{ Access-Control-Allow-Origin = * }"
-source = "/.well-known/openpgpkey/*"
-
-[general]
-directory-listing = false
-```
+I'll try changing it. Might take a little while, my little laptop is busy building the whole world.
