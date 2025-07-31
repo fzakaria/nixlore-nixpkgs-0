@@ -1,59 +1,46 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "Jeff Huffman" <tejing@tejing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-25.05] vieb: 12.3.0 -> 12.4.0
-Date: Thu, 31 Jul 2025 17:07:49 +0000
-Message-ID: <429899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vieb: 12.3.0 -> 12.4.0
+Date: Thu, 31 Jul 2025 17:07:50 +0000
+Message-ID: <429899.patch.a8fe77ad21ef@nixpkgs.nixlore.dev>
+In-Reply-To: <429899@nixpkgs.nixlore.dev>
+References: <429899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429899/commits/a8fe77ad21ef5481fff48a3505e553bf937dd7d6
 X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vieb has already been [dropped](https://github.com/NixOS/nixpkgs/pull/419916) from unstable due to security concerns, however the package still exists in the stable release, and a [remote code execution](https://github.com/Jelmerro/Vieb/security/advisories/GHSA-h2fq-667q-7gpm) vulnerability has been found in the version available here.
-
-This PR updates to the newly-released version addressing the vulnerability.
-
-Upstream changelog: https://github.com/Jelmerro/Vieb/releases/tag/12.4.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vi/vieb/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429899
-base-commit: 4c132d43e5fe5e330f67a51b95bb76b097dd355c
+diff --git a/pkgs/by-name/vi/vieb/package.nix b/pkgs/by-name/vi/vieb/package.nix
+index ab4feb991bb2..cd98c851242e 100644
+--- a/pkgs/by-name/vi/vieb/package.nix
++++ b/pkgs/by-name/vi/vieb/package.nix
+@@ -11,20 +11,20 @@
+ 
+ buildNpmPackage rec {
+   pname = "vieb";
+-  version = "12.3.0";
++  version = "12.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Jelmerro";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-g3L+bzsDP3vfTaroqCWzRDymFTZE+6nLytRWzPMBoX8=";
++    hash = "sha256-0xN4VbgmGMkB8KNCtTtMexzkZq/X7CHGKGJj53JMuPU=";
+   };
+ 
+   postPatch = ''
+     sed -i '/"electron"/d' package.json
+   '';
+ 
+-  npmDepsHash = "sha256-0V2fKdfqO64DLqLGz1OK9BZEbwGDqPFUdxu9F6v6Ms4=";
++  npmDepsHash = "sha256-klBsTXZbJHfG//woDSTQResqRg3a0KdEeFeObomzrro=";
+   makeCacheWritable = true;
+   dontNpmBuild = true;
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
