@@ -1,40 +1,28 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nh: Add options for specific flakes
-Date: Thu, 31 Jul 2025 16:38:17 +0000
-Message-ID: <429190.rc2245876041@nixpkgs.nixlore.dev>
-In-Reply-To: <429190.patch.78a645a3fe86@nixpkgs.nixlore.dev>
-References: <429190@nixpkgs.nixlore.dev> <429190.patch.78a645a3fe86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kopia: 0.20.1 -> 0.21.1
+Date: Thu, 31 Jul 2025 16:45:24 +0000
+Message-ID: <429323.c3140653147@nixpkgs.nixlore.dev>
+In-Reply-To: <429323@nixpkgs.nixlore.dev>
+References: <429323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429190#discussion_r2245876041
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429323#issuecomment-3140653147
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
-> @@ -79,18 +112,39 @@ in
-> [...]
-> +        message = "nh.${name} must be a directory, not a nix file";
-> +      })
-> +      [
-> +        "darwinFlake"
-> +        "flake"
-> +        "homeFlake"
-> +        "osFlake"
-> +      ]
+## `nixpkgs-review` result
 
-```suggestion
-      (map
-        (name: {
-          assertion = cfg.${name} != null -> !(lib.hasSuffix ".nix" cfg.${name});
-          message = "nh.${name} must be a directory, not a nix file";
-        })
-        [
-          "darwinFlake"
-          "flake"
-          "homeFlake"
-          "osFlake"
-        ]
-      )
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 429323`
+Commit: `c1e6686209ded4a7900ae3c08271dc0bb6b2b177`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kopia
+- kopia-ui
