@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtorrent: fix version hash mismatch for 0.15.1
-Date: Thu, 31 Jul 2025 09:26:55 +0000
-Message-ID: <427849.r3074646403@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jul 2025 09:28:41 +0000
+Message-ID: <427849.merged.1753954121@nixpkgs.nixlore.dev>
 In-Reply-To: <427849@nixpkgs.nixlore.dev>
 References: <427849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427849#pullrequestreview-3074646403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427849
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into release-25.05 as 44e9ccbaed3e1cc54373ad814f8799a01f189dd8.
