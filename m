@@ -1,55 +1,56 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/display-manager: Disable the dependency on autovt@tty1 rather than masking it
-Date: Thu, 31 Jul 2025 12:57:55 +0000
-Message-ID: <429845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/display-manager: Disable the dependency on autovt@tty1 rather than masking it
+Date: Thu, 31 Jul 2025 12:57:56 +0000
+Message-ID: <429845.patch.8cb99658bded@nixpkgs.nixlore.dev>
+In-Reply-To: <429845@nixpkgs.nixlore.dev>
+References: <429845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429845/commits/8cb99658bdedebed049e14bf61a429ce47c273a7
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/pull/428972#issuecomment-3138205068
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/display-managers/default.nix | 6 ------
+ nixos/modules/services/ttys/getty.nix               | 9 ++++++++-
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429845
-base-commit: 0dc2b5f35b00b22c7496c60910bd39d8683903a6
+diff --git a/nixos/modules/services/display-managers/default.nix b/nixos/modules/services/display-managers/default.nix
+index 7d518cb501fa..800a10f17d80 100644
+--- a/nixos/modules/services/display-managers/default.nix
++++ b/nixos/modules/services/display-managers/default.nix
+@@ -267,12 +267,6 @@ in
+       in
+       lib.mkIf noDmUsed (lib.mkDefault false);
+ 
+-    # We can't just rely on 'Conflicts=autovt@tty1.service' because
+-    # 'switch-to-configuration switch' will start 'autovt@tty1.service'
+-    # and kill us.
+-    systemd.services."autovt@tty1".enable =
+-      lib.mkIf config.systemd.services.display-manager.enable false;
+-
+     systemd.services.display-manager = {
+       description = "Display Manager";
+       after = [
+diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
+index 8fed34e73932..6c9932b15887 100644
+--- a/nixos/modules/services/ttys/getty.nix
++++ b/nixos/modules/services/ttys/getty.nix
+@@ -148,7 +148,14 @@ in
+       "container-getty@.service"
+     ];
+ 
+-    systemd.targets.getty.wants = [ "autovt@tty1.service" ];
++    # We can't just rely on 'Conflicts=autovt@tty1.service' because
++    # 'switch-to-configuration switch' will start 'autovt@tty1.service'
++    # and kill the display manager.
++    systemd.targets.getty.wants =
++      lib.mkIf (!(config.systemd.services.display-manager.enable or false))
++        [
++          "autovt@tty1.service"
++        ];
+ 
+     systemd.services."getty@" = {
+       serviceConfig.ExecStart = [
