@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] playwright-mcp: 0.0.31 -> 0.0.34
-Date: Thu, 31 Jul 2025 18:15:18 +0000
-Message-ID: <429913.patch.7770e21e3f27@nixpkgs.nixlore.dev>
-In-Reply-To: <429913@nixpkgs.nixlore.dev>
-References: <429913@nixpkgs.nixlore.dev>
+Subject: Re: nix-serve-ng: fails to launch with core dump
+Date: Thu, 31 Jul 2025 18:18:22 +0000
+Message-ID: <429791.c3140924754@nixpkgs.nixlore.dev>
+In-Reply-To: <429791@nixpkgs.nixlore.dev>
+References: <429791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429913/commits/7770e21e3f27273f19b5d946e0b61142a8898af2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429791#issuecomment-3140924754
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/playwright-mcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Is this fixed with [#429867](https://github.com/NixOS/nixpkgs/pull/429867)?
 
-diff --git a/pkgs/by-name/pl/playwright-mcp/package.nix b/pkgs/by-name/pl/playwright-mcp/package.nix
-index b2e74c842769..b9c6db1573cc 100644
---- a/pkgs/by-name/pl/playwright-mcp/package.nix
-+++ b/pkgs/by-name/pl/playwright-mcp/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "playwright-mcp";
--  version = "0.0.31";
-+  version = "0.0.34";
- 
-   src = fetchFromGitHub {
-     owner = "Microsoft";
-     repo = "playwright-mcp";
-     tag = "v${version}";
--    hash = "sha256-Hw4OUZCHoquX6Ixv7GlsHcKxqOdJEQYfuDPzqYkVNAk=";
-+    hash = "sha256-SGSzX41D9nOTsGiU16tRFXgarWgePRsNWIcEnNGH0lQ=";
-   };
- 
--  npmDepsHash = "sha256-70/t/mgSBwMv9C3VusbjIMMyy3e3npxQLXqKbdL9xa4=";
-+  npmDepsHash = "sha256-+6HmuR1Z5cJkoZq/vsFq6wNsYpZeDS42wwmh3hEgJhM=";
- 
-   postInstall = ''
-     rm -r $out/lib/node_modules/@playwright/mcp/node_modules/playwright
+I can't seem to get my system to build the package for this PR. I tried manually overriding the src attribute and/or importing your fork of nixpkgs, but the partial override fails to build and the import fails to eval due to flakes not providing builtins.currentSystem
