@@ -1,88 +1,132 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] linux-pam: move scripts to separate output
-Date: Thu, 31 Jul 2025 22:39:51 +0000
-Message-ID: <429972.patch.6fda4f93ee26@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] lvm2: move scripts to separate output
+Date: Thu, 31 Jul 2025 22:39:52 +0000
+Message-ID: <429972.patch.8c8d4b0eea46@nixpkgs.nixlore.dev>
 In-Reply-To: <429972@nixpkgs.nixlore.dev>
 References: <429972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429972/commits/6fda4f93ee26114d10d3a9869f1018812638be3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429972/commits/8c8d4b0eea464f661faaa53283de3f9a6b96c3e0
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables us to use the lib and out output without pulling in bash.
+This enables us to use the lib and bin output without pulling in bash.
 
 - Enable structuredAttrs
 - Enable strictDeps
 - Add bash to disallowedRequisites
 ---
- pkgs/by-name/li/linux-pam/package.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/os-specific/linux/lvm2/common.nix | 54 +++++++++++++++++++++-----
+ 1 file changed, 45 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/li/linux-pam/package.nix b/pkgs/by-name/li/linux-pam/package.nix
-index 3d41329f2701..5cc358a92025 100644
---- a/pkgs/by-name/li/linux-pam/package.nix
-+++ b/pkgs/by-name/li/linux-pam/package.nix
-@@ -9,6 +9,8 @@
-   ninja,
-   audit,
-   libxcrypt,
+diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
+index cc612e8ddaf8..371b4c7aa0a3 100644
+--- a/pkgs/os-specific/linux/lvm2/common.nix
++++ b/pkgs/os-specific/linux/lvm2/common.nix
+@@ -8,6 +8,8 @@
+   coreutils,
+   libuuid,
+   libaio,
 +  bash,
 +  bashNonInteractive,
-   nixosTests,
-   meson,
-   pkg-config,
-@@ -31,8 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "linux-pam";
-     tag = "v${finalAttrs.version}";
-     hash = "sha256-kANcwxifQz2tYPSrSBSFiYNTm51Gr10L/zroCqm8ZHQ=";
-+
-   };
+   replaceVars,
+   enableCmdlib ? false,
+   enableDmeventd ? false,
+@@ -39,6 +41,8 @@ stdenv.mkDerivation rec {
+     + lib.optionalString enableVDO "-with-vdo";
+   inherit version;
  
 +  __structuredAttrs = true;
 +
-   # patching unix_chkpwd is required as the nix store entry does not have the necessary bits
-   postPatch = ''
-     substituteInPlace modules/module-meson.build \
-@@ -43,9 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
-     "out"
-     "doc"
-     "man"
-+    "scripts"
-     # "modules"
-   ];
+   src = fetchurl {
+     urls = [
+       "https://mirrors.kernel.org/sourceware/lvm2/LVM2.${version}.tgz"
+@@ -47,9 +51,12 @@ stdenv.mkDerivation rec {
+     inherit hash;
+   };
  
 +  strictDeps = true;
 +
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [
-     flex
-@@ -65,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ pkg-config ] ++ lib.optionals udevSupport [ udevCheckHook ];
    buildInputs = [
-     db4
-     libxcrypt
+     libaio
 +    bash
    ]
-   ++ lib.optionals stdenv.buildPlatform.isLinux [
-     audit
-@@ -89,8 +98,18 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonBool "examples" false)
+   ++ lib.optionals udevSupport [
+     udev
+@@ -70,12 +77,20 @@ stdenv.mkDerivation rec {
+     "--with-systemd-run=/run/current-system/systemd/bin/systemd-run"
+     "--with-default-profile-subdir=profile.d"
+   ]
+-  ++ lib.optionals (!enableCmdlib && !onlyLib) [
+-    "--bindir=${placeholder "bin"}/bin"
+-    "--sbindir=${placeholder "bin"}/bin"
+-    "--libdir=${placeholder "lib"}/lib"
+-    "--with-libexecdir=${placeholder "lib"}/libexec"
+-  ]
++  ++ lib.optionals (!onlyLib) (
++    if enableCmdlib then
++      [
++        "--bindir=${placeholder "out"}/bin"
++        "--sbindir=${placeholder "out"}/bin"
++      ]
++    else
++      [
++        "--bindir=${placeholder "bin"}/bin"
++        "--sbindir=${placeholder "bin"}/bin"
++        "--libdir=${placeholder "lib"}/lib"
++        "--with-libexecdir=${placeholder "lib"}/libexec"
++      ]
++  )
+   ++ lib.optional enableCmdlib "--enable-cmdlib"
+   ++ lib.optionals enableDmeventd [
+     "--enable-dmeventd"
+@@ -92,6 +107,7 @@ stdenv.mkDerivation rec {
+   ]
+   ++ lib.optionals enableVDO [
+     "--enable-vdo"
++    "--with-vdo-format=${vdo}/bin/vdoformat"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isStatic [
+     "--enable-static_link"
+@@ -173,15 +189,35 @@ stdenv.mkDerivation rec {
+   ++ lib.optionals (!onlyLib) [
+     "dev"
+     "man"
++    "scripts"
+   ]
+   ++ lib.optionals (!onlyLib && !enableCmdlib) [
+     "bin"
+     "lib"
    ];
  
-+  postInstall = ''
-+    moveToOutput sbin/pam_namespace_helper $scripts
-+    moveToOutput etc/security/namespace.init $scripts
-+  '';
+-  postInstall = lib.optionalString (enableCmdlib != true) ''
+-    moveToOutput lib/libdevmapper.so $lib
+-  '';
++  postInstall =
++    lib.optionalString (!onlyLib) ''
++      moveToOutput bin/fsadm $scripts
++      moveToOutput bin/blkdeactivate $scripts
++      moveToOutput bin/lvmdump $scripts
++      moveToOutput bin/lvm_import_vdo $scripts
++      moveToOutput libexec/lvresize_fs_helper $scripts/lib
++    ''
++    + lib.optionalString (!enableCmdlib) ''
++      moveToOutput lib/libdevmapper.so $lib
++    '';
 +
-   doCheck = false; # fails
++  outputChecks = lib.optionalString (!enableVDO) {
++    out.disallowedRequisites = [
++      bash
++      bashNonInteractive
++    ];
++    lib.disallowedRequisites = [
++      bash
++      bashNonInteractive
++    ];
++  };
  
-+  outputChecks.out.disallowedRequisites = [
-+    bash
-+    bashNonInteractive
-+  ];
-+
-   passthru = {
-     tests = {
-       inherit (nixosTests)
+   passthru.tests = {
+     installer = nixosTests.installer.lvm;
