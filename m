@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.84.3 -> 1.86.2
-Date: Thu, 31 Jul 2025 18:02:31 +0000
-Message-ID: <428442.c3140884170@nixpkgs.nixlore.dev>
-In-Reply-To: <428442@nixpkgs.nixlore.dev>
-References: <428442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/drupal: config extend
+Date: Thu, 31 Jul 2025 18:50:23 +0000
+Message-ID: <428153.rc2246147643@nixpkgs.nixlore.dev>
+In-Reply-To: <428153.rc2240685460@nixpkgs.nixlore.dev>
+References: <428153@nixpkgs.nixlore.dev> <428153.rc2240685460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428442#issuecomment-3140884170
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428153#discussion_r2246147643
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir can you try to build on Darwin? I'm running into errors on `TestProtocolQEMU` and `TestProtocolUnixDgram` every time, and occasionally errors in `tsconsensus` (timeout at 600s/5min)
+> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
+> @@ -347,20 +387,28 @@ in
+> [...]
+>  
+> -                if [ ! -f "$settings" ]; then
+> +                if [ ! -f "$settings_file" ]; then
+>                    echo "Preparing settings.php for ${hostName}..."
+> -                  cp "$defaultSettings" "$settings_file"
+> +                  cp $defaultSettings $settings_file
+> +                  printf "\n\n// NixOS settings file import."
+> +                  printf "require dirname(__FILE__) . '/settings.nixos-${hostName}.php';\n" >> $settings_file
+
+Yeah, I think this may need another look. I'll see what I can find. EDIT: Plus it killed the linting, so I'm probably missing something.
