@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twilio: 9.6.5 -> 9.7.0
-Date: Thu, 31 Jul 2025 08:24:55 +0000
-Message-ID: <429752.merged.1753950295@nixpkgs.nixlore.dev>
-In-Reply-To: <429752@nixpkgs.nixlore.dev>
-References: <429752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: 2.40.2 -> 2.40.3
+Date: Thu, 31 Jul 2025 08:24:57 +0000
+Message-ID: <429751.r3074452618@nixpkgs.nixlore.dev>
+In-Reply-To: <429751@nixpkgs.nixlore.dev>
+References: <429751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429752
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429751#pullrequestreview-3074452618
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9224237e9afd82c526eaf47c36debee55d816de8.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
