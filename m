@@ -1,27 +1,36 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] lib.systems, windows: Add Windows support to lib.systems and create Window team
-Date: Thu, 31 Jul 2025 22:11:36 +0000
-Message-ID: <429938.rc2246482401@nixpkgs.nixlore.dev>
-In-Reply-To: <429938.rc2246444598@nixpkgs.nixlore.dev>
-References: <429938@nixpkgs.nixlore.dev> <429938.rc2246444598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.13.4 -> 0.14.3
+Date: Thu, 31 Jul 2025 22:11:58 +0000
+Message-ID: <429825.c3141484161@nixpkgs.nixlore.dev>
+In-Reply-To: <429825@nixpkgs.nixlore.dev>
+References: <429825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429938#discussion_r2246482401
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429825#issuecomment-3141484161
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -1251,6 +1251,17 @@ with lib.maintainers;
-> [...]
->    };
->  
-> +  windows = {
-> +    members = [
-> +      RossSmyth
-> +      eveeifyeve
-> +      ericson2314
-> +      puffnfresh
+`nexusmods-app.tests` is failing with:
 
-I assumed so 😄 Your work is great.
+```
+  Failed NexusMods.Networking.NexusWebApi.Tests.LocalMappingCacheTests.Test_Parse [223 ms]
+  Error Message:
+   Expected LocalMappingCache.TryParseJsonFile(out _, out _) to be True, but found False.
+  Stack Trace:
+     at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+   at FluentAssertions.Primitives.BooleanAssertions`1.BeTrue(String because, Object[] becauseArgs)
+   at NexusMods.Networking.NexusWebApi.Tests.LocalMappingCacheTests.Test_Parse() in /build/NexusMods.App/tests/Networking/NexusMods.Networking.NexusWebApi.Tests/LocalMappingCacheTests.cs:line 11
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+```
+
+I assume the error is sandbox related, so we can just disable this test.
+
+Upstream test: https://github.com/Nexus-Mods/NexusMods.App/blob/v0.14.3/tests/Networking/NexusMods.Networking.NexusWebApi.Tests/LocalMappingCacheTests.cs
