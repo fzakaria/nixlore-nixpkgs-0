@@ -1,16 +1,17 @@
-From: "Business-Wizard" <Business-Wizard@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] promptfoo: 0.79.0 -> 0.117.4
-Date: Thu, 31 Jul 2025 15:11:03 +0000
-Message-ID: <429871.c3140351315@nixpkgs.nixlore.dev>
-In-Reply-To: <429871@nixpkgs.nixlore.dev>
-References: <429871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.0.10 -> 2.0.12
+Date: Thu, 31 Jul 2025 15:14:51 +0000
+Message-ID: <429678.r3075860805@nixpkgs.nixlore.dev>
+In-Reply-To: <429678@nixpkgs.nixlore.dev>
+References: <429678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429871#issuecomment-3140351315
-X-GitHub-Login: Business-Wizard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429678#pullrequestreview-3075860805
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-haha bless you for the CC.  I do appreciate it!
-I admit it was a good learning opportunity but I got caught up with work and settled for a local promptfoo build file that worked on darwin/mac.
+Approved.
+
+Reviewed-by: kubukoz <kubukoz@users.noreply.github.com>
