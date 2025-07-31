@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.84.3 -> 1.86.2
-Date: Thu, 31 Jul 2025 21:12:41 +0000
-Message-ID: <428442.c3141353761@nixpkgs.nixlore.dev>
-In-Reply-To: <428442@nixpkgs.nixlore.dev>
-References: <428442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/drupal: config extend
+Date: Thu, 31 Jul 2025 22:48:28 +0000
+Message-ID: <428153.rc2246527398@nixpkgs.nixlore.dev>
+In-Reply-To: <428153.rc2246355996@nixpkgs.nixlore.dev>
+References: <428153@nixpkgs.nixlore.dev> <428153.rc2246355996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428442#issuecomment-3141353761
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428153#discussion_r2246527398
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because the package seems to work on Darwin when we disable these tests, I think we should consider doing so.
+> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
+> @@ -58,6 +58,35 @@ let
+> [...]
+> +    };
+> +
+> +  appendSettings =
+> +    hostName:
+> +    pkgs.writeTextFile {
+> +      name = "append-drupal-settings-${hostName}";
+> +      text = ''
+> +
+
+It's getting appended to the end of a file that already has one.
