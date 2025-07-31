@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] systemd.disallowedReferences: avoid `null` values
-Date: Thu, 31 Jul 2025 07:16:13 +0000
-Message-ID: <426620.merged.1753946173@nixpkgs.nixlore.dev>
-In-Reply-To: <426620@nixpkgs.nixlore.dev>
-References: <426620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x11_ssh_askpass: replace xmkmf with autoconf
+Date: Thu, 31 Jul 2025 22:36:56 +0000
+Message-ID: <426780.merged.1754001416@nixpkgs.nixlore.dev>
+In-Reply-To: <426780@nixpkgs.nixlore.dev>
+References: <426780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426620
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426780
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as c76699ec3141acf8b84092c46834a9644fca4616.
+Merged into master as ff49b54819e4c189c4ff3388631c341904e423e9.
