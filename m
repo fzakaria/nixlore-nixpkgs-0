@@ -1,108 +1,270 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] haskellPackages.libssh2: unbreak (#424042)
-Date: Thu, 31 Jul 2025 10:49:10 +0000
-Message-ID: <429810.patch.6a91782abbf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] haskellPackages.cabal2nix-unstable: 2025-06-14 -> 2025-08-10
+Date: Thu, 31 Jul 2025 10:49:11 +0000
+Message-ID: <429810.patch.1f230cdd5050@nixpkgs.nixlore.dev>
 In-Reply-To: <429810@nixpkgs.nixlore.dev>
 References: <429810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810/commits/6a91782abbf262e386c99866617802ea052d7738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810/commits/1f230cdd50509f7cfcd1de42a3de1fc8a8fab692
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* haskellPackages.libssh2: unbreak
-
-* haskellPackages.libssh2: add mpscholten as maintainer
-
-* haskellPackages.libssh2-conduit: unbreak
 ---
- .../haskell-modules/configuration-common.nix        | 13 +++++++++++++
- .../configuration-hackage2nix/broken.yaml           |  1 -
- .../configuration-hackage2nix/main.yaml             |  1 +
- .../transitive-broken.yaml                          |  1 -
- .../haskell-modules/hackage-packages.nix            |  3 ---
- 5 files changed, 14 insertions(+), 5 deletions(-)
+ .../haskell-modules/cabal2nix-unstable.nix    |  6 +--
+ .../transitive-broken.yaml                    |  1 -
+ .../haskell-modules/hackage-packages.nix      | 44 ++++++++-----------
+ 3 files changed, 22 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 06a370e66041..dba94d81690f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3179,6 +3179,19 @@ with haskellLib;
-   # and therefore aren't uploaded to hackage
-   # Needs to be fixed upstream
-   haskore = dontCheck (doJailbreak super.haskore);
-+
-+  # 2025-07-10: Hackage release is outdated, https://github.com/portnov/libssh2-hs/issues/77
-+  libssh2 = overrideSrc {
-+    version = "0.2.0.9-unstable-2025-04-03";
-+    src =
-+      pkgs.fetchFromGitHub {
-+        owner = "portnov";
-+        repo = "libssh2-hs";
-+        rev = "d35fa047cd872a73cd4db83aa3185463ac88a1d7";
-+        sha256 = "sha256-m3VVx9mgI3OqtWHC8qY63/Wns808q5iITD5regdMILo=";
-+      }
-+      + "/libssh2";
-+  } super.libssh2;
- }
- // import ./configuration-tensorflow.nix { inherit pkgs haskellLib; } self super
- 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 66fa27b7ff0e..56dd9dd4700c 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3574,7 +3574,6 @@ broken-packages:
-   - libriscv # failure in job https://hydra.nixos.org/build/295122867 at 2025-04-22
-   - libsecp256k1 # failure in job https://hydra.nixos.org/build/234441559 at 2023-09-13
-   - libsodium # failure in job https://hydra.nixos.org/build/243816565 at 2024-01-01
--  - libssh2 # failure in job https://hydra.nixos.org/build/295095049 at 2025-04-22
-   - libstackexchange # failure in job https://hydra.nixos.org/build/295095048 at 2025-04-22
-   - libsystemd-daemon # failure in job https://hydra.nixos.org/build/233207090 at 2023-09-02
-   - libtagc # failure in job https://hydra.nixos.org/build/233223631 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index c9c6c6836f4a..a8e3ac27c4fe 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -371,6 +371,7 @@ package-maintainers:
-     - pdftotext
-     - warp-systemd
-     - amazonka
-+    - libssh2
-   ncfavier:
-     - Agda
-     - irc-client
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable.nix b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
+index 7daf09ffe0dd..15a63ec9c5c7 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
+@@ -35,10 +35,10 @@
+ }:
+ mkDerivation {
+   pname = "cabal2nix";
+-  version = "unstable-2025-06-14";
++  version = "unstable-2025-08-10";
+   src = fetchzip {
+-    url = "https://github.com/NixOS/cabal2nix/archive/e9e2ebd9ab5c89c6cd55dd2c568dd46086f2addb.tar.gz";
+-    sha256 = "0in0vab4vihamdhf0zs8y22dwm7h4fqzryq47cxb48cxg29rfz9y";
++    url = "https://github.com/NixOS/cabal2nix/archive/31c6db234a905bbf4e8f34c5a986f294b231de0a.tar.gz";
++    sha256 = "1ifbmcm5k8mxcpq4kscfc5ddcknawxz6a4ak30jmf0kk1lrfsikf";
+   };
+   postUnpack = "sourceRoot+=/cabal2nix; echo source root reset to $sourceRoot";
+   isLibrary = true;
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index fce4eac7f02a..ac9e1bf36114 100644
+index ac9e1bf36114..6a06ab85ab71 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -2017,7 +2017,6 @@ dont-distribute-packages:
-  - libraft
-  - librarian
-  - librato
-- - libssh2-conduit
-  - libxml-enumerator
-  - lifted-base-tf
-  - lightning-haskell
+@@ -3503,7 +3503,6 @@ dont-distribute-packages:
+  - twentefp-graphs
+  - twentefp-rosetree
+  - twentefp-trees
+- - twentyseven
+  - twfy-api-client
+  - twidge
+  - twilight-stm
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index f5fef10d8b0a..e2914af5bb92 100644
+index e2914af5bb92..97d33bbb4bac 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -414141,8 +414141,6 @@ self: {
-       libraryToolDepends = [ c2hs ];
-       description = "FFI bindings to libssh2 SSH2 client library (http://libssh2.org/)";
-       license = lib.licenses.bsd3;
--      hydraPlatforms = lib.platforms.none;
--      broken = true;
-     }
-   ) { inherit (pkgs) libssh2; };
+@@ -226637,6 +226637,7 @@ self: {
+           gflags,
+           ghc,
+           ghci,
++          glog,
+           hashable,
+           haskell-src-exts,
+           hspec,
+@@ -226646,7 +226647,6 @@ self: {
+           json,
+           lens,
+           libevent,
+-          libglog,
+           lifted-base,
+           mangle,
+           monad-control,
+@@ -226735,8 +226735,8 @@ self: {
+             double-conversion
+             fmt
+             gflags
++            glog
+             libevent
+-            libglog
+           ];
+           testHaskellDepends = [
+             aeson
+@@ -226778,8 +226778,8 @@ self: {
+         inherit (pkgs) double-conversion;
+         inherit (pkgs) fmt;
+         inherit (pkgs) gflags;
++        inherit (pkgs) glog;
+         inherit (pkgs) libevent;
+-        libglog = null;
+       };
  
-@@ -414172,7 +414170,6 @@ self: {
+   "fbmessenger-api" = callPackage (
+@@ -237683,7 +237683,7 @@ self: {
+           boost_filesystem,
+           boost_program_options,
+           fmt,
+-          libglog,
++          glog,
+           libunwind,
+           openssl,
+           snappy,
+@@ -237699,7 +237699,7 @@ self: {
+           ];
+           libraryPkgconfigDepends = [
+             fmt
+-            libglog
++            glog
+             libunwind
+             openssl
+             snappy
+@@ -237714,7 +237714,7 @@ self: {
+         boost_filesystem = null;
+         boost_program_options = null;
+         inherit (pkgs) fmt;
+-        libglog = null;
++        inherit (pkgs) glog;
+         inherit (pkgs) libunwind;
+         inherit (pkgs) openssl;
+         inherit (pkgs) snappy;
+@@ -270116,6 +270116,7 @@ self: {
+           ghc-compact,
+           ghc-prim,
+           Glob,
++          glog,
+           gtest_main,
+           happy,
+           hashable,
+@@ -270130,9 +270131,7 @@ self: {
+           IntervalMap,
+           json,
+           libfolly,
+-          libglog,
+           libunwind,
+-          libxxhash,
+           mangle,
+           microlens,
+           monad-control,
+@@ -270184,6 +270183,7 @@ self: {
+           vector-algorithms,
+           wai,
+           warp,
++          xxHash,
+           yaml,
+         }:
+         mkDerivation {
+@@ -270276,12 +270276,12 @@ self: {
+           libraryPkgconfigDepends = [
+             fmt
+             gflags
++            glog
+             icu
+             libfolly
+-            libglog
+             libunwind
+-            libxxhash
+             rocksdb
++            xxHash
+           ];
+           libraryToolDepends = [
+             alex
+@@ -270419,13 +270419,13 @@ self: {
+         atomic = null;
+         inherit (pkgs) fmt;
+         inherit (pkgs) gflags;
++        inherit (pkgs) glog;
+         gtest_main = null;
+         inherit (pkgs) icu;
+         libfolly = null;
+-        libglog = null;
+         inherit (pkgs) libunwind;
+-        libxxhash = null;
+         inherit (pkgs) rocksdb;
++        inherit (pkgs) xxHash;
+       };
+ 
+   "glfw-group" = callPackage (
+@@ -319392,7 +319392,6 @@ self: {
+           inline-c,
+           inline-c-cpp,
+           nix,
+-          nix-flake,
+           process,
+           protolude,
+           QuickCheck,
+@@ -319432,10 +319431,7 @@ self: {
+             vector
+           ];
+           librarySystemDepends = [ boost ];
+-          libraryPkgconfigDepends = [
+-            nix
+-            nix-flake
+-          ];
++          libraryPkgconfigDepends = [ nix ];
+           testHaskellDepends = [
+             aeson
+             base
+@@ -319462,7 +319458,6 @@ self: {
+       {
+         inherit (pkgs) boost;
+         inherit (pkgs) nix;
+-        nix-flake = null;
+       };
+ 
+   "hercules-ci-cnix-store" =
+@@ -420401,7 +420396,7 @@ self: {
+       base,
+       bytestring,
+       derive-storable,
+-      llama,
++      llama-cpp,
+       tasty,
+       tasty-hunit,
+     }:
+@@ -420414,7 +420409,7 @@ self: {
+         bytestring
+         derive-storable
        ];
-       description = "Conduit wrappers for libssh2 FFI bindings (see libssh2 package)";
-       license = lib.licenses.bsd3;
+-      librarySystemDepends = [ llama ];
++      librarySystemDepends = [ llama-cpp ];
+       testHaskellDepends = [
+         base
+         bytestring
+@@ -420427,7 +420422,7 @@ self: {
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
+     }
+-  ) { llama = null; };
++  ) { inherit (pkgs) llama-cpp; };
+ 
+   "llrbtree" = callPackage (
+     { mkDerivation, base }:
+@@ -681582,7 +681577,6 @@ self: {
+       ];
+       description = "Rubik's cube solver";
+       license = lib.licenses.mit;
 -      hydraPlatforms = lib.platforms.none;
+       mainProgram = "twentyseven";
      }
    ) { };
+@@ -727535,13 +727529,13 @@ self: {
+       deepseq,
+       digest,
+       hashable,
+-      libxxhash,
+       murmur-hash,
+       QuickCheck,
+       tasty,
+       tasty-bench,
+       tasty-quickcheck,
+       text,
++      xxHash,
+     }:
+     mkDerivation {
+       pname = "xxhash-ffi";
+@@ -727555,7 +727549,7 @@ self: {
+         hashable
+         text
+       ];
+-      libraryPkgconfigDepends = [ libxxhash ];
++      libraryPkgconfigDepends = [ xxHash ];
+       testHaskellDepends = [
+         base
+         bytestring
+@@ -727578,7 +727572,7 @@ self: {
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
+     }
+-  ) { libxxhash = null; };
++  ) { inherit (pkgs) xxHash; };
  
+   "xz" = callPackage (
+     {
