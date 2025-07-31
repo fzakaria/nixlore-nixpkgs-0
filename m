@@ -1,19 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/wyoming: faster-whisper: huggingface fails to download model
-Date: Thu, 31 Jul 2025 23:27:42 +0000
-Message-ID: <429974.c3141626042@nixpkgs.nixlore.dev>
-In-Reply-To: <429974@nixpkgs.nixlore.dev>
-References: <429974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.snapshot-restore-py: init at 1.0.0; python3Packages.awslambdaric: 3.0.0 -> 3.1.1
+Date: Thu, 31 Jul 2025 23:27:59 +0000
+Message-ID: <429949.rc2246565907@nixpkgs.nixlore.dev>
+In-Reply-To: <429949.patch.e1d41aa50377@nixpkgs.nixlore.dev>
+References: <429949@nixpkgs.nixlore.dev> <429949.patch.e1d41aa50377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429974#issuecomment-3141626042
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429949#discussion_r2246565907
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's me! Thanks for testing and reporting this.
+> diff --git a/pkgs/development/python-modules/snapshot-restore-py/default.nix b/pkgs/development/python-modules/snapshot-restore-py/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  disabled = isPy27;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "aws";
+> +    repo = "snapshot-restore-py";
+> +    tag = "v${version}";
+> +    sha256 = "sha256-sixVSQcEqLTUrKxYAM13gzqttWnbXPMII0V/gtXM1IE=";
 
-I'm a bit torn between calling this cache or state and subsequently putting into /var/cache or /var/lib. Do you have any thoughts on this?
-
-Also, I think we can just set `HF_HOME` instead to future-proof this.
+```suggestion
+    hash = "sha256-sixVSQcEqLTUrKxYAM13gzqttWnbXPMII0V/gtXM1IE=";
+```
