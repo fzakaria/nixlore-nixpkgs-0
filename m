@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-who: 1.1 -> 1.2
-Date: Thu, 31 Jul 2025 01:10:31 +0000
-Message-ID: <429724.patch.ce5ada2725b2@nixpkgs.nixlore.dev>
-In-Reply-To: <429724@nixpkgs.nixlore.dev>
-References: <429724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lsfg-vk{-ui}: init at 1.0.0
+Date: Thu, 31 Jul 2025 01:11:46 +0000
+Message-ID: <429715.rc2244140218@nixpkgs.nixlore.dev>
+In-Reply-To: <429715.rc2244120390@nixpkgs.nixlore.dev>
+References: <429715@nixpkgs.nixlore.dev> <429715.rc2244120390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429724/commits/ce5ada2725b266f42a211ebeb0f2e9b617041a99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429715#discussion_r2244140218
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-who/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ls/lsfg-vk/package.nix b/pkgs/by-name/ls/lsfg-vk/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +llvmPackages.stdenv.mkDerivation {
+> +  pname = "lsfg-vk";
+> +  version = "1.0.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "PancakeTAS";
+> +    repo = "lsfg-vk";
+> +    rev = "7113d7d02da9fc9df5cb3b03230d1f7de86f7056";
 
-diff --git a/pkgs/by-name/gi/git-who/package.nix b/pkgs/by-name/gi/git-who/package.nix
-index 1fe280c70267..7e468c6ebec8 100644
---- a/pkgs/by-name/gi/git-who/package.nix
-+++ b/pkgs/by-name/gi/git-who/package.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule rec {
-   pname = "git-who";
--  version = "1.1";
-+  version = "1.2";
- 
-   src = fetchFromGitHub {
-     owner = "sinclairtarget";
-     repo = "git-who";
-     rev = "v${version}";
--    hash = "sha256-J+Rl1zmNo4MmCwtpKpNKRNXmzzCKYztA6xvoJjHPEOI=";
-+    hash = "sha256-xpY5XIqlCscwJZhtqdYa1yhR9VWgD8FofDXdZ9+afA8=";
-   };
- 
-   vendorHash = "sha256-e2P7szjtAn4EFTy+eGi/9cYf/Raw/7O+PbYEOD8i3Hs=";
+> should I use finalAttrs or a let block to get the tag in scope? This won't work as is
+
+I personally prefer the `finalAttrs` pattern, but that is up to you and your preference, see: https://github.com/NixOS/nixpkgs/issues/315337
