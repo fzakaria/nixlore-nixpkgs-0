@@ -1,59 +1,31 @@
-From: "langfingaz" <langfingaz@users.noreply.github.com>
+From: "Daniel Langbein" <daniel@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/homer: fix escape docstring
-Date: Thu, 31 Jul 2025 17:57:06 +0000
-Message-ID: <429908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/homer: fix escape docstring
+Date: Thu, 31 Jul 2025 17:57:07 +0000
+Message-ID: <429908.patch.09206bfe3349@nixpkgs.nixlore.dev>
+In-Reply-To: <429908@nixpkgs.nixlore.dev>
+References: <429908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429908/commits/09206bfe334955f3e9d87acde9425adbab82edd4
 X-GitHub-Login: langfingaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The option `services.homer.settings` contains a wrongly escaped `$`. When the documentation is currently viewed at [search.nixos.org](https://search.nixos.org/options?channel=25.05&show=services.homer.settings&from=0&size=1&sort=relevance&type=packages&query=services.homer.settings), it contains this code snippet under "description": `icon = "$\{./icon.png}";`.
-
-I think this is by accident and fixed the docstring so that it gets rendered to: `icon = "${./icon.png}";`
-
-You are the maintainer @Stunkymonkey, could you please review this?
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/web-apps/homer.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429908
-base-commit: db4c2599f4733f9a6b288aeabe2dd5f391484119
+diff --git a/nixos/modules/services/web-apps/homer.nix b/nixos/modules/services/web-apps/homer.nix
+index 28936bf57be0..50c460c4a6c1 100644
+--- a/nixos/modules/services/web-apps/homer.nix
++++ b/nixos/modules/services/web-apps/homer.nix
+@@ -49,7 +49,7 @@ in
+ 
+         To add files such as icons or backgrounds, you can reference them in line such as
+         ```nix
+-        icon = "$\{./icon.png}";
++        icon = "''${./icon.png}";
+         ```
+         This will add the file to the nix store upon build, referencing it by file path as expected by Homer.
+       '';
