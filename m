@@ -1,19 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] criu: 4.1 -> 4.1.1
-Date: Thu, 31 Jul 2025 19:52:13 +0000
-Message-ID: <429593.r3076712892@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jul 2025 19:52:28 +0000
+Message-ID: <429593.merged.1753991548@nixpkgs.nixlore.dev>
 In-Reply-To: <429593@nixpkgs.nixlore.dev>
 References: <429593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429593#pullrequestreview-3076712892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429593
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Upstream changes reviewed.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as d793969af4e0522a5175b22beb1620c7aad048fa.
