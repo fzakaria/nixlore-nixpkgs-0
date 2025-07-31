@@ -1,55 +1,30 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages.cuda_cudart: move *.pc file to lib/pkgconfig
-Date: Thu, 31 Jul 2025 23:21:21 +0000
-Message-ID: <429979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.cuda_cudart: move *.pc file to lib/pkgconfig
+Date: Thu, 31 Jul 2025 23:21:22 +0000
+Message-ID: <429979.patch.52fb9ff20eec@nixpkgs.nixlore.dev>
+In-Reply-To: <429979@nixpkgs.nixlore.dev>
+References: <429979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429979/commits/52fb9ff20eecd6a39358338979120aa627d24df8
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-move pkgconfig file from share/pkgconfig to lib/pkgconfig, so that pkg-config can find cuda.pc file.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429979
-base-commit: 745d2fc9e0467b38d1473343251e9cd9ba531ec0
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix b/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
+index 18d51bd2774d..d95b014cdca6 100644
+--- a/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
++++ b/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
+@@ -29,6 +29,7 @@ prevAttrs: {
+     '';
+ 
+   postFixup = prevAttrs.postFixup or "" + ''
++    mv "''${!outputDev}/share" "''${!outputDev}/lib"
+     moveToOutput lib/stubs "$stubs"
+     ln -s "$stubs"/lib/stubs/* "$stubs"/lib/
+     ln -s "$stubs"/lib/stubs "''${!outputLib}/lib/stubs"
