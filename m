@@ -1,15 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-menu: migrate to by-name
-Date: Wed, 30 Jul 2025 15:22:23 +0000
-Message-ID: <427772.c3136819716@nixpkgs.nixlore.dev>
-In-Reply-To: <427772@nixpkgs.nixlore.dev>
-References: <427772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/meilisearch: harden
+Date: Thu, 31 Jul 2025 02:08:14 +0000
+Message-ID: <427768.merged.1753927694@nixpkgs.nixlore.dev>
+In-Reply-To: <427768@nixpkgs.nixlore.dev>
+References: <427768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427772#issuecomment-3136819716
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427768
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/firecat53/bitwarden-menu/issues/40
+Merged into master as 44759f48d70d082a26965aa8d30b74d30655935e.
