@@ -1,69 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] typescript: 5.8.3 -> 5.9.2
-Date: Thu, 31 Jul 2025 19:32:15 +0000
-Message-ID: <429933.patch.ae3fb568bdba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ags_1: fix build on typescript 5.9.2
+Date: Thu, 31 Jul 2025 19:32:16 +0000
+Message-ID: <429933.patch.e2270e022f9b@nixpkgs.nixlore.dev>
 In-Reply-To: <429933@nixpkgs.nixlore.dev>
 References: <429933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429933/commits/ae3fb568bdbaee42b825f841960720eb4f35ae7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429933/commits/e2270e022f9bb84a2ad8f23ad06c6388e7538110
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ty/typescript/package-lock.json | 4 ++--
- pkgs/by-name/ty/typescript/package.nix       | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ag/ags_1/package.nix |  5 +++++
+ pkgs/by-name/ag/ags_1/ts59.patch  | 19 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/ag/ags_1/ts59.patch
 
-diff --git a/pkgs/by-name/ty/typescript/package-lock.json b/pkgs/by-name/ty/typescript/package-lock.json
-index d268b4eab061..37ce5b206452 100644
---- a/pkgs/by-name/ty/typescript/package-lock.json
-+++ b/pkgs/by-name/ty/typescript/package-lock.json
-@@ -1,12 +1,12 @@
- {
-   "name": "typescript",
--  "version": "5.8.3",
-+  "version": "5.9.2",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "typescript",
--      "version": "5.8.3",
-+      "version": "5.9.2",
-       "license": "Apache-2.0",
-       "bin": {
-         "tsc": "bin/tsc",
-diff --git a/pkgs/by-name/ty/typescript/package.nix b/pkgs/by-name/ty/typescript/package.nix
-index 4ae9be0f2063..df00837bcdc3 100644
---- a/pkgs/by-name/ty/typescript/package.nix
-+++ b/pkgs/by-name/ty/typescript/package.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/ag/ags_1/package.nix b/pkgs/by-name/ag/ags_1/package.nix
+index 49f658236ca1..8a652890c3b3 100644
+--- a/pkgs/by-name/ag/ags_1/package.nix
++++ b/pkgs/by-name/ag/ags_1/package.nix
+@@ -59,6 +59,11 @@ buildNpmPackage (finalAttrs: {
+     upower
+   ];
  
- buildNpmPackage (finalAttrs: {
-   pname = "typescript";
--  version = "5.8.3";
-+  version = "5.9.2";
- 
-   # Prefer npmjs over the GitHub repository for source code.
-   # The TypeScript project typically publishes stable, versioned code to npmjs,
-@@ -24,7 +24,7 @@ buildNpmPackage (finalAttrs: {
-   #   - https://github.com/microsoft/TypeScript/pull/60150#issuecomment-2648791588, 5.8.3 includes this 5.9 breaking change
-   src = fetchurl {
-     url = "https://registry.npmjs.org/typescript/-/typescript-${finalAttrs.version}.tgz";
--    hash = "sha256-cuddvrksLm65o0y1nXT6tcLubzKgMkqJQF9hZdWgg3Q=";
-+    hash = "sha256-Z6O8gugiuPRfZTqA/DqXMNIyFNNsg7qF3X9avr7oIGI=";
-   };
- 
-   # The upstream GitHub repository's package-lock.json differs from the package.json in the npmjs tarball.
-@@ -40,7 +40,7 @@ buildNpmPackage (finalAttrs: {
-     mkdir -p node_modules
++  patches = [
++    # Workaround for TypeScript 5.9: https://github.com/Aylur/ags/issues/725#issuecomment-3070009695
++    ./ts59.patch
++  ];
++
+   postPatch = ''
+     chmod u+x ./post_install.sh && patchShebangs ./post_install.sh
    '';
- 
--  npmDepsHash = "sha256-f/7Dxwoz0qv7T3Ez4jeRvmu7PxhzObwczjO7JcEcCr4=";
-+  npmDepsHash = "sha256-dyN94wmEA/jtiJCsEs/MoDSd6AFsaq2r25a/FeuqQ5k=";
-   forceEmptyCache = true;
- 
-   dontNpmBuild = true;
+diff --git a/pkgs/by-name/ag/ags_1/ts59.patch b/pkgs/by-name/ag/ags_1/ts59.patch
+new file mode 100644
+index 000000000000..5f3f9bb29f33
+--- /dev/null
++++ b/pkgs/by-name/ag/ags_1/ts59.patch
+@@ -0,0 +1,19 @@
++diff --git a/src/service/greetd.ts b/src/service/greetd.ts
++index 10a475e..621a427 100644
++--- a/src/service/greetd.ts
+++++ b/src/service/greetd.ts
++@@ -101,8 +101,12 @@ export class Greetd extends Service {
++             ostream.put_int32(json.length, null);
++             ostream.put_string(json, null);
++ 
++-            const data = await istream.read_bytes_async(4, GLib.PRIORITY_DEFAULT, null);
++-            const length = new Uint32Array(data.get_data()?.buffer || [0])[0];
+++            const data = (
+++                await istream.read_bytes_async(4, GLib.PRIORITY_DEFAULT, null)
+++            ).get_data();
+++            const length = data
+++                ? new DataView(data.buffer, data.byteOffset, data.byteLength).getUint32(0, true)
+++                : 0;
++             const res = await istream.read_bytes_async(length, GLib.PRIORITY_DEFAULT, null);
++             return JSON.parse(this._decoder.decode(res.get_data()!)) as Response;
++         } finally {
