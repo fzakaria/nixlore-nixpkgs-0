@@ -1,61 +1,26 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_22: 22.17.1 -> 22.18.0
-Date: Thu, 31 Jul 2025 22:33:44 +0000
-Message-ID: <429970.patch.629f720b6702@nixpkgs.nixlore.dev>
-In-Reply-To: <429970@nixpkgs.nixlore.dev>
-References: <429970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] lib.systems, windows: Add Windows support to lib.systems and create Window team
+Date: Thu, 31 Jul 2025 22:34:56 +0000
+Message-ID: <429938.rc2246513529@nixpkgs.nixlore.dev>
+In-Reply-To: <429938.patch.e044b4ac79da@nixpkgs.nixlore.dev>
+References: <429938@nixpkgs.nixlore.dev> <429938.patch.e044b4ac79da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429970/commits/629f720b67025148a4e08ea15ea94327cf661a56
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429938#discussion_r2246513529
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v22.nix | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8147,9 +8147,9 @@ with pkgs;
+>      else if libc == "musl" then
+>        musl
+>      else if libc == "msvcrt" then
+> -      windows.mingw_w64
+> +      if stdenv.hostPlatform.isMinGW then windows.mingw_w64 else windows.sdk
+>      else if libc == "ucrt" then
+> -      windows.mingw_w64
+> +      if stdenv.hostPlatform.isMinGW then windows.mingw_w64 else windows.sdk
 
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index ff3655c4db56..4300e2963713 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -14,15 +14,11 @@ let
-     inherit openssl;
-     python = python3;
-   };
--
--  gypPatches = callPackage ./gyp-patches.nix {
--    patch_tools = false;
--  };
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "22.17.1";
--  sha256 = "327415fd76fcebb98133bf56e2d90e3ac048b038fac2676f03b6db91074575b9";
-+  version = "22.18.0";
-+  sha256 = "120e0f74419097a9fafae1fd80b9de7791a587e6f1c48c22b193239ccd0f7084";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
-@@ -48,7 +44,6 @@ buildNodejs {
-         hash = "sha256-hSTLljmVzYmc3WAVeRq9EPYluXGXFeWVXkykufGQPVw=";
-       })
-     ]
--    ++ gypPatches
-     ++ [
-       ./configure-armv6-vfpv2.patch
-       ./disable-darwin-v8-system-instrumentation-node19.patch
-@@ -56,12 +51,5 @@ buildNodejs {
-       ./node-npm-build-npm-package-logic.patch
-       ./use-correct-env-in-tests.patch
-       ./bin-sh-node-run-v22.patch
--
--      # Fix for flaky test
--      # TODO: remove when included in a release
--      (fetchpatch2 {
--        url = "https://github.com/nodejs/node/commit/cd685fe3b6b18d2a1433f2635470513896faebe6.patch?full_index=1";
--        hash = "sha256-KA7WBFnLXCKx+QVDGxFixsbj3Y7uJkAKEUTeLShI1Xo=";
--      })
-     ];
- }
+I think we'll want to make this just the CRT dir at some point, but that can be TODO for later
