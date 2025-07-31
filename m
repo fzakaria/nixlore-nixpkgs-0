@@ -1,23 +1,17 @@
-From: "blackxored" <blackxored@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hyprland: crash (segfault) at launch on nixos-unstable `17f6bd1`
-Date: Thu, 31 Jul 2025 03:03:14 +0000
-Message-ID: <429271.c3138409959@nixpkgs.nixlore.dev>
-In-Reply-To: <429271@nixpkgs.nixlore.dev>
-References: <429271@nixpkgs.nixlore.dev>
+Subject: Re: cemu-ti: linker error on aarch64-darwin
+Date: Thu, 31 Jul 2025 03:03:48 +0000
+Message-ID: <429216.c3138410600@nixpkgs.nixlore.dev>
+In-Reply-To: <429216@nixpkgs.nixlore.dev>
+References: <429216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429271#issuecomment-3138409959
-X-GitHub-Login: blackxored
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429216#issuecomment-3138410600
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also running into this issue, was in the middle of bisecting when I found this report, which is great, and way more than I could've done. I will say that Hyprland definitely seems to be crashing around PCI stuff. I had a bit of time so I look at commits that might be problematic, but please do your own thing, I have no idea what I'm doing
+Based on the `cannot link against a main executable` message and the fact that the `cemu-ti` package uses `wrapQtAppsHook`, my guess is that it's the same problem #396295 was running into: `wrapQtAppsHook` is misidentifying libraries inside the `.app` as executables, and replacing them with its own wrapper executables, which keeps them from loading properly. Workaround is to [set `dontWrapQtApps` and manually `wrapQtApp` just the actual program](https://nixos.org/manual/nixpkgs/stable/#qt-runtime-dependencies), at least on macOS/Darwin. I'll look at trying to put a PR together for this.
 
-The PR: https://github.com/NixOS/nixpkgs/pull/425387
-
-The commits:
-
-* https://github.com/NixOS/nixpkgs/pull/425387/commits/650c5fc6f1dbf982e027bfcf8d8ad642fd9cfafe
-* https://github.com/NixOS/nixpkgs/pull/425387/commits/bf3555dd3feea0ad092217370e4db0dd6c9e6253
-* https://github.com/NixOS/nixpkgs/pull/425387/commits/27063df46af3631e094d9ec5dcf3f3af28de82a6
+**Edit**: That's odd… I can't seem to reproduce this on my (`x86_64-darwin`) machine - either with `nix-build -A cemu-ti` in a checked-out `master` with `meta.broken` edited out, or using your `NIXPKGS_ALLOW_BROKEN=1 NIXPKGS_ALLOW_UNSUPPORTED_PACKAGE=1 nix build 'github:nixos/nixpkgs/nixpkgs-unstable#cemu-ti' --impure`. None of the libraries are getting incorrectly wrapped, and the program starts fine - _and I don't know why_.
