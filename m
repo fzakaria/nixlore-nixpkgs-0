@@ -1,31 +1,55 @@
-From: "Daniel Langbein" <daniel@systemli.org>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/homer: fix escape docstring
-Date: Thu, 31 Jul 2025 17:57:07 +0000
-Message-ID: <429908.patch.09206bfe3349@nixpkgs.nixlore.dev>
-In-Reply-To: <429908@nixpkgs.nixlore.dev>
-References: <429908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.102.2 -> 1.102.3
+Date: Thu, 31 Jul 2025 18:01:12 +0000
+Message-ID: <429907.c3140880605@nixpkgs.nixlore.dev>
+In-Reply-To: <429907@nixpkgs.nixlore.dev>
+References: <429907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429908/commits/09206bfe334955f3e9d87acde9425adbab82edd4
-X-GitHub-Login: langfingaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429907#issuecomment-3140880605
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/homer.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/web-apps/homer.nix b/nixos/modules/services/web-apps/homer.nix
-index 28936bf57be0..50c460c4a6c1 100644
---- a/nixos/modules/services/web-apps/homer.nix
-+++ b/nixos/modules/services/web-apps/homer.nix
-@@ -49,7 +49,7 @@ in
- 
-         To add files such as icons or backgrounds, you can reference them in line such as
-         ```nix
--        icon = "$\{./icon.png}";
-+        icon = "''${./icon.png}";
-         ```
-         This will add the file to the nix store upon build, referencing it by file path as expected by Homer.
-       '';
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 429907`
+
+Logs: https://github.com/PhiliPdB/nixpkgs-review-gha/actions/runs/16656260371
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode
+- vscode-fhs
+- vscode-with-extensions
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode
+- vscode-fhs
+- vscode-with-extensions
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- vscode
+- vscode-with-extensions
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- vscode
+- vscode-with-extensions
