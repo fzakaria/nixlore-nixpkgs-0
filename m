@@ -1,15 +1,15 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: do not use dark blue in dark background palette
-Date: Thu, 31 Jul 2025 08:16:16 +0000
-Message-ID: <429635.merged.1753949776@nixpkgs.nixlore.dev>
-In-Reply-To: <429635@nixpkgs.nixlore.dev>
-References: <429635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] veloren: 0.16.0 -> 0.17.0
+Date: Thu, 31 Jul 2025 08:19:33 +0000
+Message-ID: <429758.merged.1753949973@nixpkgs.nixlore.dev>
+In-Reply-To: <429758@nixpkgs.nixlore.dev>
+References: <429758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429758
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1c4c271a5284c9460a7401064c4df09e77fba3e7.
+Merged into release-25.05 as 8b2e16a7eb46ec671cfa53cfd175129c397b53d5.
