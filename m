@@ -1,20 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vik" <vik@vidh.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] filebot: fix mediainfo
-Date: Thu, 31 Jul 2025 19:00:44 +0000
-Message-ID: <429922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] filebot: fix mediainfo
+Date: Thu, 31 Jul 2025 19:00:45 +0000
+Message-ID: <429922.patch.0629d0a7b5c0@nixpkgs.nixlore.dev>
+In-Reply-To: <429922@nixpkgs.nixlore.dev>
+References: <429922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429922/commits/0629d0a7b5c0f99e83fc92962d95f44d443d409e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #429413.
+force filebot to use libmediainfo.so from nix
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 13266e265f638f8aa9e01cea85675afd3d3d7f20)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/429922
-base-commit: 202a4490a1ce6fcdd292abb007696024750a7ff4
+ pkgs/by-name/fi/filebot/package.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fi/filebot/package.nix b/pkgs/by-name/fi/filebot/package.nix
+index ec542be40f16..51fda20db0df 100644
+--- a/pkgs/by-name/fi/filebot/package.nix
++++ b/pkgs/by-name/fi/filebot/package.nix
+@@ -56,7 +56,23 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     mkdir -p $out/opt $out/bin
+     # Since FileBot has dependencies on relative paths between files, all required files are copied to the same location as is.
+-    cp -r filebot.sh lib/ jar/ $out/opt/
++    cp -r filebot.sh jar/ $out/opt/
++    # Copy lib based on platform and force filebot to use libmediainfo.so from nix
++    local platformDir
++    case "${stdenv.hostPlatform.system}" in
++      "x86_64-linux")
++        platformDir="Linux-x86_64"
++        ;;
++      "aarch64-linux")
++        platformDir="Linux-aarch64"
++        ;;
++    esac
++    if [ -n "$platformDir" ]; then
++      mkdir -p "$out/opt/lib"
++      cp -r "lib/$platformDir" "$out/opt/lib/"
++      rm "$out/opt/lib/$platformDir/libmediainfo.so"
++      ln -s "${libmediainfo}/lib/libmediainfo.so" "$out/opt/lib/$platformDir/"
++    fi
+     # Filebot writes to $APP_DATA, which fails due to read-only filesystem. Using current user .local directory instead.
+     substituteInPlace $out/opt/filebot.sh \
+       --replace 'APP_DATA="$FILEBOT_HOME/data/$(id -u)"' 'APP_DATA=''${XDG_DATA_HOME:-$HOME/.local/share}/filebot/data' \
