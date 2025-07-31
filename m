@@ -1,15 +1,58 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] vim: 9.1.1475 -> 9.1.1566 (#426497)
-Date: Thu, 31 Jul 2025 00:43:49 +0000
-Message-ID: <429719.patch.436e725a99ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] bash: Fix build with gcc-15
+Date: Thu, 31 Jul 2025 00:43:50 +0000
+Message-ID: <429719.patch.351b2b10c2ea@nixpkgs.nixlore.dev>
 In-Reply-To: <429719@nixpkgs.nixlore.dev>
 References: <429719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429719/commits/436e725a99ab7b9eeb1cf2c4ae03914b09db3ccb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429719/commits/351b2b10c2ead903c71837b48990cfe880da2232
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 436e725a99ab7b9eeb1cf2c4ae03914b09db3ccb is a merge and has no patch of its own.]
+---
+ pkgs/shells/bash/5.nix | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+index 66172bddd125..d11f363592f2 100644
+--- a/pkgs/shells/bash/5.nix
++++ b/pkgs/shells/bash/5.nix
+@@ -133,10 +133,31 @@ lib.warnIf (withDocs != null)
+ 
+     enableParallelBuilding = true;
+ 
+-    makeFlags = lib.optionals stdenv.hostPlatform.isCygwin [
+-      "LOCAL_LDFLAGS=-Wl,--export-all,--out-implib,libbash.dll.a"
+-      "SHOBJ_LIBS=-lbash"
+-    ];
++    makeFlags =
++      lib.optionals stdenv.hostPlatform.isCygwin [
++        "LOCAL_LDFLAGS=-Wl,--export-all,--out-implib,libbash.dll.a"
++        "SHOBJ_LIBS=-lbash"
++      ]
++      # GNU Bash extensively uses function prototypes with unspecified signature, like
++      #
++      #     extern void add_unwind_protect ()
++      #
++      # to implicitly cast all kinds of word-sized arguments. GCC-15 switched C standard
++      # from gnu17 to gnu23, which changed the meaning of the prototype above to
++      #
++      #     extern void add_unwind_protect (void)
++      #
++      # Note that Bash 5.3, quoting the release announcement:
++      #
++      # > The source code has been updated for C23 conformance. This means that bash
++      # > will no longer compile with K&R-style C compilers.
++      #
++      # So this workaround won't be necessary after upgrade to bash=5.3.
++      #
++      # => https://lists.gnu.org/archive/html/bug-bash/2025-07/msg00005.html
++      #
++      #      ~kaction 2025-07-19
++      ++ [ "LOCAL_CFLAGS=-std=c99" ];
+ 
+     nativeCheckInputs = [ util-linux ];
+     doCheck = false; # dependency cycle, needs to be interactive
