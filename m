@@ -1,55 +1,105 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "pinpox" <git@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services/jitsi: Add missing dependency for breakout rooms
-Date: Thu, 31 Jul 2025 12:39:42 +0000
-Message-ID: <429837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services/jitsi: Add missing dependency
+Date: Thu, 31 Jul 2025 12:39:43 +0000
+Message-ID: <429837.patch.deb236c834d1@nixpkgs.nixlore.dev>
+In-Reply-To: <429837@nixpkgs.nixlore.dev>
+References: <429837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429837/commits/deb236c834d1d1d8da763054e7e7bc9bacf495a8
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be able to use jitsi's breakout rooms (`muc_breaktout_rooms`), prosody needs to include the `cjson` lua dependency.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+To be able to use jitsi's breakout rooms (`muc_breaktout_rooms`),
+prosody needs to include the `cjson` lua dependency.
 ---
+ .../modules/services/web-apps/jitsi-meet.nix  | 46 +++++++++++--------
+ 1 file changed, 27 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429837
-base-commit: 27a63331a0ea950e07a21cde230129befa12702a
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
+index fa9ea8e698c6..0d55f5e31b70 100644
+--- a/nixos/modules/services/web-apps/jitsi-meet.nix
++++ b/nixos/modules/services/web-apps/jitsi-meet.nix
+@@ -8,6 +8,7 @@
+ with lib;
+ 
+ let
++
+   cfg = config.services.jitsi-meet;
+ 
+   # The configuration files are JS of format "var <<string>> = <<JSON>>;". In order to
+@@ -231,6 +232,14 @@ in
+ 
+   config = mkIf cfg.enable {
+     services.prosody = mkIf cfg.prosody.enable {
++
++      # required for muc_breakout_rooms
++      package = lib.mkDefault (
++        config.services.prosody.package.override {
++          withExtraLuaPackages = p: with p; [ cjson ];
++        }
++      );
++
+       enable = mkDefault true;
+       xmppComplianceSuite = mkDefault false;
+       modules = {
+@@ -419,6 +428,7 @@ in
+               cfg.videobridge.passwordFile
+             else
+               "/var/lib/jitsi-meet/videobridge-secret";
++
+         in
+         ''
+           ${config.services.prosody.package}/bin/prosodyctl register focus auth.${cfg.hostName} "$(cat /var/lib/jitsi-meet/jicofo-user-secret)"
+@@ -445,13 +455,12 @@ in
+ 
+     systemd.services.jitsi-meet-init-secrets = {
+       wantedBy = [ "multi-user.target" ];
+-      before =
+-        [
+-          "jicofo.service"
+-          "jitsi-videobridge2.service"
+-        ]
+-        ++ (optional cfg.prosody.enable "prosody.service")
+-        ++ (optional cfg.jigasi.enable "jigasi.service");
++      before = [
++        "jicofo.service"
++        "jitsi-videobridge2.service"
++      ]
++      ++ (optional cfg.prosody.enable "prosody.service")
++      ++ (optional cfg.jigasi.enable "jigasi.service");
+       serviceConfig = {
+         Type = "oneshot";
+         UMask = "027";
+@@ -462,18 +471,17 @@ in
+ 
+       script =
+         let
+-          secrets =
+-            [
+-              "jicofo-component-secret"
+-              "jicofo-user-secret"
+-              "jibri-auth-secret"
+-              "jibri-recorder-secret"
+-            ]
+-            ++ (optionals cfg.jigasi.enable [
+-              "jigasi-user-secret"
+-              "jigasi-component-secret"
+-            ])
+-            ++ (optional (cfg.videobridge.passwordFile == null) "videobridge-secret");
++          secrets = [
++            "jicofo-component-secret"
++            "jicofo-user-secret"
++            "jibri-auth-secret"
++            "jibri-recorder-secret"
++          ]
++          ++ (optionals cfg.jigasi.enable [
++            "jigasi-user-secret"
++            "jigasi-component-secret"
++          ])
++          ++ (optional (cfg.videobridge.passwordFile == null) "videobridge-secret");
+         in
+         ''
+           ${concatMapStringsSep "\n" (s: ''
