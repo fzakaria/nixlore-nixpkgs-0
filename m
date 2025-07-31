@@ -1,15 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge 36b26e652818168aa1b33764a12cfb4a2038df2c into haskell-updates
-Date: Thu, 31 Jul 2025 10:49:36 +0000
-Message-ID: <429810.patch.525498e32060@nixpkgs.nixlore.dev>
-In-Reply-To: <429810@nixpkgs.nixlore.dev>
-References: <429810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] rustc: un-mark broken for LLVM stdenv
+Date: Thu, 31 Jul 2025 10:51:10 +0000
+Message-ID: <429811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810/commits/525498e32060c62382651b363755f7f9d3a4bd81
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429811
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 525498e32060c62382651b363755f7f9d3a4bd81 is a merge and has no patch of its own.]
+Bot-based backport to `release-25.05`, triggered by a label in #429009.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429811
+base-commit: 1bf88fa46c76b537a3c5e3ecdc262e0fa8d6ac7d
