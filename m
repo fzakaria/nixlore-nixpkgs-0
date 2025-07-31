@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/pam: switch to lastlog2
-Date: Thu, 31 Jul 2025 20:40:52 +0000
-Message-ID: <429203.closed.1753994452@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jul 2025 20:40:53 +0000
+Message-ID: <429203.reopened.1753994453@nixpkgs.nixlore.dev>
 In-Reply-To: <429203@nixpkgs.nixlore.dev>
 References: <429203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
