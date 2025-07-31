@@ -1,49 +1,31 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] promptfoo: 0.79.0 -> 0.117.4
-Date: Thu, 31 Jul 2025 15:20:36 +0000
-Message-ID: <429871.c3140383698@nixpkgs.nixlore.dev>
-In-Reply-To: <429871@nixpkgs.nixlore.dev>
-References: <429871@nixpkgs.nixlore.dev>
+Subject: Package Request: ripe-atlas-software-probe
+Date: Thu, 31 Jul 2025 15:22:53 +0000
+Message-ID: <429873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429871#issuecomment-3140383698
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429873
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Describe the package
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+[RIPE Atlas](https://atlas.ripe.net/) is a global network of probes that measure Internet connectivity and reachability, providing an unprecedented understanding of the state of the Internet in real time. The project contains the probe code that powers software probes.
 
-Command: `nixpkgs-review pr 429871`
+### Source URL
 
-Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/16652728071
+https://github.com/RIPE-NCC/ripe-atlas-software-probe
 
----
-### `x86_64-linux`
+### License
 
-  :white_check_mark: 1 package built:
+[GNU General Public License v3.0](https://github.com/RIPE-NCC/ripe-atlas-software-probe/blob/master/LICENSE)
 
-- promptfoo
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- promptfoo
+### I assert that this issue is relevant for Nixpkgs
+* [x]  I assert that this package does not yet exist in an open pull request or in Nixpkgs Unstable.
+* [x]  I assert that this is not a duplicate of any known issue.
+* [x]  I assert that I have read the NixOS Code of Conduct and agree to abide by it.
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- promptfoo
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- promptfoo
+GitHub: https://github.com/NixOS/nixpkgs/issues/429873
