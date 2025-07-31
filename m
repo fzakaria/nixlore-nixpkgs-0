@@ -1,51 +1,38 @@
 From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] models-dev: move patches to top-level deviration
-Date: Thu, 31 Jul 2025 08:57:10 +0000
-Message-ID: <429782.patch.2ee71ec9a1db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] models-dev: 0-unstable-2025-07-30 -> 0-unstable-2025-07-31
+Date: Thu, 31 Jul 2025 08:57:11 +0000
+Message-ID: <429782.patch.5b54c60b8703@nixpkgs.nixlore.dev>
 In-Reply-To: <429782@nixpkgs.nixlore.dev>
 References: <429782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429782/commits/2ee71ec9a1db5ebfcb9ec68038771f877bb7f1f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429782/commits/5b54c60b87031b927e224a0be5014fe93b4fab55
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes 2743ffc346a1c51b66feec0574f1a3f7e8cff76a
 ---
- pkgs/by-name/mo/models-dev/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/mo/models-dev/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
-index d93944c884a2..2ee9122868f2 100644
+index 2ee9122868f2..0c0ffbf851ba 100644
 --- a/pkgs/by-name/mo/models-dev/package.nix
 +++ b/pkgs/by-name/mo/models-dev/package.nix
-@@ -41,13 +41,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -17,12 +17,12 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "models-dev";
+-  version = "0-unstable-2025-07-30";
++  version = "0-unstable-2025-07-31";
+   src = fetchFromGitHub {
+     owner = "sst";
+     repo = "models.dev";
+-    rev = "2bc25f1c57a61c0bcb29e4a7ed331be332991c15";
+-    hash = "sha256-xCYu8AsTtH9ZVhFZ/sxukj92RSwZGmeQRE3COmiRqI4=";
++    rev = "60f2d80bc087ded768a8c6c36981f43822871c78";
++    hash = "sha256-mE+ptgTETbF/QIhMwOOVkbT9Jeus8ceGbninagPqgeU=";
+   };
  
-     dontConfigure = true;
- 
--    patches = [
--      # In bun 1.2.13 (release-25.05) HTML entrypoints get content hashes
--      # appended → index.html becomes index-pq8vj7za.html in ./dist. So, we
--      # rename the index file back to index.html
--      ./post-build-rename-index-file.patch
--    ];
--
-     buildPhase = ''
-       runHook preBuild
- 
-@@ -80,6 +73,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ bun ];
- 
-+  patches = [
-+    # In bun 1.2.13 (release-25.05) HTML entrypoints get content hashes
-+    # appended → index.html becomes index-pq8vj7za.html in ./dist. So, we
-+    # rename the index file back to index.html
-+    ./post-build-rename-index-file.patch
-+  ];
-+
-   configurePhase = ''
-     runHook preConfigure
- 
+   node_modules = stdenvNoCC.mkDerivation {
