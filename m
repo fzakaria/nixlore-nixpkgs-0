@@ -1,16 +1,21 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
-Date: Thu, 31 Jul 2025 00:00:21 +0000
-Message-ID: <428733.c3138175186@nixpkgs.nixlore.dev>
-In-Reply-To: <428733@nixpkgs.nixlore.dev>
-References: <428733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
+Date: Thu, 31 Jul 2025 00:21:39 +0000
+Message-ID: <428972.c3138205068@nixpkgs.nixlore.dev>
+In-Reply-To: <428972@nixpkgs.nixlore.dev>
+References: <428972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#issuecomment-3138175186
-X-GitHub-Login: bryanhonof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972#issuecomment-3138205068
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I found why you were getting that one error.
-It's coming from the home-assistant component test: https://github.com/NixOS/nixpkgs/blob/e5b6260eb9c628201ba3341a0d6d2b7af2fee2e4/pkgs/servers/home-assistant/default.nix#L143-L150
+This change seems to have broken my little module to skip asking for the username in tty1. https://gitlab.com/fazzi/nixohess/-/blob/main/modules/core/boot/tty1SkipUsername.nix?ref_type=heads
+
+Is there any quick change I can make to get this back into working order? Currently its causing boot messages to not be cleared and it then still asks for the username. Below is a photo of what that looks like:
+
+https://github.com/user-attachments/assets/37e7997b-6ebf-464a-b130-748eca9b1607
+
+the login prompt is in the middle of the boot messages.
