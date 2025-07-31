@@ -1,29 +1,29 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python3Packages.nvidia-riva-clients: init at 2.19.0
-Date: Thu, 31 Jul 2025 12:36:42 +0000
-Message-ID: <429835.patch.6169285aa1b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python3Packages.zalgolib: init at 0.2.2-unstable-2023-12-13
+Date: Thu, 31 Jul 2025 12:36:43 +0000
+Message-ID: <429835.patch.080256505e34@nixpkgs.nixlore.dev>
 In-Reply-To: <429835@nixpkgs.nixlore.dev>
 References: <429835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429835/commits/6169285aa1b8f18a312106556d0e28c5265e0590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429835/commits/080256505e344445f30482531342d456122b048d
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nvidia-riva-client/default.nix            | 63 +++++++++++++++++++
+ .../python-modules/zalgolib/default.nix       | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/nvidia-riva-client/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zalgolib/default.nix
 
-diff --git a/pkgs/development/python-modules/nvidia-riva-client/default.nix b/pkgs/development/python-modules/nvidia-riva-client/default.nix
+diff --git a/pkgs/development/python-modules/zalgolib/default.nix b/pkgs/development/python-modules/zalgolib/default.nix
 new file mode 100644
-index 000000000000..26711cec0688
+index 000000000000..7a9d26f6e0ed
 --- /dev/null
-+++ b/pkgs/development/python-modules/nvidia-riva-client/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/zalgolib/default.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,56 +31,31 @@ index 000000000000..26711cec0688
 +  fetchFromGitHub,
 +
 +  setuptools,
-+  wheel,
-+
-+  grpcio,
-+  grpcio-tools,
-+
-+  unittestCheckHook,
 +}:
 +
-+let
-+  version = "2.19.0";
-+  # update with package
-+  commonProtosSrc = fetchFromGitHub {
-+    owner = "nvidia-riva";
-+    repo = "common";
-+    rev = "aca81234f8cd62898463742849738bf07a0d4dbb";
-+    hash = "sha256-7UylSj6jZuk9RitTtb6iTfdpvQWkTskIm5gBpD2wLaY=";
-+  };
-+in
 +buildPythonPackage {
-+  pname = "nvidia-riva-client";
-+  inherit version;
++  pname = "zalgolib";
++  # no tags on github but tagged 0.2.2 on pypi
++  version = "0.2.2-unstable-2023-12-13";
 +  disabled = pythonOlder "3.7";
-+  format = "setuptools";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "nvidia-riva";
-+    repo = "python-clients";
-+    tag = "r${version}";
-+    hash = "sha256-tDZoiHRzmqM6W6Q8FowmvNwWBJWQjwcLL0WEnUbnBDE=";
++    owner = "jivanyatra";
++    repo = "zalgolib";
++    rev = "9dbcc78cdb6612e8ff0664b4024fe28f15874b3a";
++    hash = "sha256-9hSHvFqPIQcUgxxddVnv7tEltvrxatAb6eLxt1NeBxg=";
 +  };
-+
-+  postPatch = ''
-+    rm -rf common
-+    ln -s ${commonProtosSrc} ./common
-+  '';
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    grpcio
-+    grpcio-tools
-+  ];
++  pythonImportsCheck = [ "zalgolib" ];
 +
-+  # there is a tests dir but seemingly unused right now
-+
-+  pythonImportsCheck = [ "riva" ];
++  # no tests
 +
 +  meta = {
-+    description = "Riva Python client API and CLI utils";
-+    homepage = "https://github.com/nvidia-riva/python-clients";
++    description = "Tools for working with Zalgo-style text";
++    homepage = "https://github.com/jivanyatra/zalgolib/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      jk
@@ -88,15 +63,15 @@ index 000000000000..26711cec0688
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index af09d1f17149..0aa8bd551388 100644
+index 0aa8bd551388..d04e4b22af71 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10784,6 +10784,8 @@ self: super: with self; {
+@@ -20544,6 +20544,8 @@ self: super: with self; {
  
-   nvidia-ml-py = callPackage ../development/python-modules/nvidia-ml-py { };
+   zadnegoale = callPackage ../development/python-modules/zadnegoale { };
  
-+  nvidia-riva-client = callPackage ../development/python-modules/nvidia-riva-client { };
++  zalgolib = callPackage ../development/python-modules/zalgolib { };
 +
-   nwdiag = callPackage ../development/python-modules/nwdiag { };
+   zamg = callPackage ../development/python-modules/zamg { };
  
-   nxt-python = callPackage ../development/python-modules/nxt-python { };
+   zammad-py = callPackage ../development/python-modules/zammad-py { };
