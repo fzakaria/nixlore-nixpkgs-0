@@ -1,27 +1,27 @@
 From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ocamlPackages.{colombe,letters}: init at 0.12.0 resp. 0.4.0
-Date: Thu, 31 Jul 2025 13:41:43 +0000
-Message-ID: <429562.rc2245440502@nixpkgs.nixlore.dev>
-In-Reply-To: <429562.rc2243463272@nixpkgs.nixlore.dev>
-References: <429562@nixpkgs.nixlore.dev> <429562.rc2243463272@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jul 2025 13:41:52 +0000
+Message-ID: <429562.rc2245440879@nixpkgs.nixlore.dev>
+In-Reply-To: <429562.rc2243462293@nixpkgs.nixlore.dev>
+References: <429562@nixpkgs.nixlore.dev> <429562.rc2243462293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429562#discussion_r2245440502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429562#discussion_r2245440879
 X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/letters/default.nix b/pkgs/development/ocaml-modules/letters/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/development/ocaml-modules/colombe/default.nix b/pkgs/development/ocaml-modules/colombe/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
 > +in
 > +buildDunePackage {
 > +  inherit pname version;
 > +  minimalOCamlVersion = "4.03";
 > +  src = fetchFromGitHub {
-> +    owner = "oxidizing";
+> +    owner = "mirage";
 > +    repo = pname;
-> +    rev = version;
+> +    rev = "v${version}";
 
 Fixed.
