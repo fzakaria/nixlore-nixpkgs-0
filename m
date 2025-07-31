@@ -1,24 +1,20 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos: allow more things to be disabled
-Date: Thu, 31 Jul 2025 07:18:54 +0000
-Message-ID: <429695.rc2244558799@nixpkgs.nixlore.dev>
-In-Reply-To: <429695.patch.6df45ae2813b@nixpkgs.nixlore.dev>
-References: <429695@nixpkgs.nixlore.dev> <429695.patch.6df45ae2813b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] knot-dns: 3.4.7 -> 3.4.8
+Date: Thu, 31 Jul 2025 07:21:24 +0000
+Message-ID: <429766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429695#discussion_r2244558799
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429766
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-> @@ -80,6 +78,23 @@ in
->          '';
->        };
->  
-> +      corePackages = lib.mkOption {
-> +        type = lib.types.listOf lib.types.package;
-> +        default = corePackages;
+Bot-based backport to `release-25.05`, triggered by a label in #429356.
 
-This needs `defaultText`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429766
+base-commit: c76699ec3141acf8b84092c46834a9644fca4616
