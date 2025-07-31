@@ -1,15 +1,39 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.{langchain,langgraph}: 250730 update
-Date: Thu, 31 Jul 2025 13:20:51 +0000
-Message-ID: <427212.merged.1753968051@nixpkgs.nixlore.dev>
-In-Reply-To: <427212@nixpkgs.nixlore.dev>
-References: <427212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcg: 2023.12 -> 2025.07
+Date: Thu, 31 Jul 2025 13:39:36 +0000
+Message-ID: <427236.c3140019556@nixpkgs.nixlore.dev>
+In-Reply-To: <427236@nixpkgs.nixlore.dev>
+References: <427236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427212
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427236#issuecomment-3140019556
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0453c2c58fa555e2552ce982d813d8c5678c9fb.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427236`
+Commit: `9c0e8ab35d5a5e7db1b71145037e196cbc2fbfeb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- meshlab
+- openbrf
+- openmvs
+- python312Packages.pymeshlab (python313Packages.pymeshlab)
+- vcg
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- openmvs
+- vcg
