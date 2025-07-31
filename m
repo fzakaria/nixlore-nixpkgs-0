@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] debianutils: 5.23.1 -> 5.23.2
-Date: Thu, 31 Jul 2025 01:31:18 +0000
-Message-ID: <429726.patch.c2e3bcd53aa8@nixpkgs.nixlore.dev>
-In-Reply-To: <429726@nixpkgs.nixlore.dev>
-References: <429726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lsfg-vk{-ui}: init at 1.0.0
+Date: Thu, 31 Jul 2025 01:31:47 +0000
+Message-ID: <429715.c3138290071@nixpkgs.nixlore.dev>
+In-Reply-To: <429715@nixpkgs.nixlore.dev>
+References: <429715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429726/commits/c2e3bcd53aa8717061b3a6dd8697b87327606e6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429715#issuecomment-3138290071
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/debianutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Are you wanting the UI portion to be a separate package? https://github.com/PancakeTAS/lsfg-vk/wiki/Building-from-source#building-lsfg-vk-ui-from-source
 
-diff --git a/pkgs/by-name/de/debianutils/package.nix b/pkgs/by-name/de/debianutils/package.nix
-index 451fc60a76bd..81c33f25712a 100644
---- a/pkgs/by-name/de/debianutils/package.nix
-+++ b/pkgs/by-name/de/debianutils/package.nix
-@@ -9,14 +9,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "debianutils";
--  version = "5.23.1";
-+  version = "5.23.2";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "debian";
-     repo = "debianutils";
-     rev = "debian/${finalAttrs.version}";
--    hash = "sha256-kQFl57kusyL3kGG9pJ8j2AsKBH4245xiPoDUYHjjv1g=";
-+    hash = "sha256-28pl0uua4gX65uZP1td87HfojKLvkjJbo8KPqpgg/0g=";
-   };
- 
-   nativeBuildInputs = [
+~I think it should be in this one as an optional (on by default).~ EDIT: I guess it'll have to be a separate package.
+
+## `nixpkgs-review` result for [#429715](https://github.com/NixOS/nixpkgs/pull/429715)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 429715`
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/16637524862
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lsfg-vk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lsfg-vk
