@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brotli: Update the Internet-Draft link and package description
-Date: Thu, 31 Jul 2025 13:11:56 +0000
-Message-ID: <429684.merged.1753967516@nixpkgs.nixlore.dev>
-In-Reply-To: <429684@nixpkgs.nixlore.dev>
-References: <429684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlock: 0.9.0 -> 0.9.1
+Date: Thu, 31 Jul 2025 13:12:11 +0000
+Message-ID: <429846.c3139928935@nixpkgs.nixlore.dev>
+In-Reply-To: <429846@nixpkgs.nixlore.dev>
+References: <429846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429684
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429846#issuecomment-3139928935
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57905d29160c9b6610cbc27c724b40d9a969c0a9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 429846`
+Commit: `ac1f7a2fce8f4c08ecbd3d6bfe00f4f63c6cc734`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprlock
