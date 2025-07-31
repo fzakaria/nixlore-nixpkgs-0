@@ -1,17 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmpi: fix cuda-aware mpi support
-Date: Thu, 31 Jul 2025 08:26:48 +0000
-Message-ID: <429641.r3074460616@nixpkgs.nixlore.dev>
-In-Reply-To: <429641@nixpkgs.nixlore.dev>
-References: <429641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos: allow more things to be disabled
+Date: Thu, 31 Jul 2025 08:30:55 +0000
+Message-ID: <429695.rc2244722927@nixpkgs.nixlore.dev>
+In-Reply-To: <429695.patch.6df45ae2813b@nixpkgs.nixlore.dev>
+References: <429695@nixpkgs.nixlore.dev> <429695.patch.6df45ae2813b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429641#pullrequestreview-3074460616
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429695#discussion_r2244722927
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
+> @@ -8,41 +8,39 @@
+> [...]
+> +    pkgs.gnutar
+> +    pkgs.gzip
+> +    pkgs.xz
+> +    pkgs.less
+> +    pkgs.libcap
+> +    pkgs.ncurses
+> +    pkgs.netcat
+> +    config.programs.ssh.package
 
-LGTM otherwise. Thanks!
+Maybe add this package to `environment.systemPackages` in the `programs.ssh` module?
