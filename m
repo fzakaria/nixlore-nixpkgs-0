@@ -1,20 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetch-cargo-vendor-util: tolerate existing dirs
-Date: Thu, 31 Jul 2025 05:47:11 +0000
-Message-ID: <429681.c3138634205@nixpkgs.nixlore.dev>
-In-Reply-To: <429681@nixpkgs.nixlore.dev>
-References: <429681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.62 -> 1.0.64
+Date: Thu, 31 Jul 2025 05:51:02 +0000
+Message-ID: <429750.c3138640042@nixpkgs.nixlore.dev>
+In-Reply-To: <429750@nixpkgs.nixlore.dev>
+References: <429750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429681#issuecomment-3138634205
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429750#issuecomment-3138640042
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the issue is that two crates with the same name+version are present in the lockfile.
+## `nixpkgs-review` result
 
-Your solution of just "tolerating" it is pretty dangerous, IMO, because you don't know which of the two packages are getting "priority".
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Here's a proper solution:
-https://github.com/NixOS/nixpkgs/pull/387337
+Command: `nixpkgs-review pr 429750`
+Commit: `a78e1c08f72d30caa7f4dab2a7fec5d6ebd52303`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
