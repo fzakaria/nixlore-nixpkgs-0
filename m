@@ -1,48 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pabloaul" <pabloaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cflow: 1.7 -> 1.8
-Date: Thu, 31 Jul 2025 01:07:00 +0000
-Message-ID: <429722.patch.35bf41ffdd22@nixpkgs.nixlore.dev>
-In-Reply-To: <429722@nixpkgs.nixlore.dev>
-References: <429722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lsfg-vk{-ui}: init at 1.0.0
+Date: Thu, 31 Jul 2025 01:08:07 +0000
+Message-ID: <429715.rc2244137331@nixpkgs.nixlore.dev>
+In-Reply-To: <429715.rc2244120390@nixpkgs.nixlore.dev>
+References: <429715@nixpkgs.nixlore.dev> <429715.rc2244120390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429722/commits/35bf41ffdd2213a75cdc36d2a16aab4aff73a708
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429715#discussion_r2244137331
+X-GitHub-Login: pabloaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cf/cflow/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/by-name/ls/lsfg-vk/package.nix b/pkgs/by-name/ls/lsfg-vk/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +llvmPackages.stdenv.mkDerivation {
+> +  pname = "lsfg-vk";
+> +  version = "1.0.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "PancakeTAS";
+> +    repo = "lsfg-vk";
+> +    rev = "7113d7d02da9fc9df5cb3b03230d1f7de86f7056";
 
-diff --git a/pkgs/by-name/cf/cflow/package.nix b/pkgs/by-name/cf/cflow/package.nix
-index e6685a63ab7d..06e0c6af6ca5 100644
---- a/pkgs/by-name/cf/cflow/package.nix
-+++ b/pkgs/by-name/cf/cflow/package.nix
-@@ -8,17 +8,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cflow";
--  version = "1.7";
-+  version = "1.8";
- 
-   src = fetchurl {
--    url = "mirror://gnu/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-0BFGyvkAHiZhM0F8KoJYpktfwW/LCCoU9lKCBNDJcIY=";
-+    url = "mirror://gnu/cflow/cflow-${version}.tar.bz2";
-+    hash = "sha256-gyFie1W2x4d/akP8xvn4RqlLFHaggaA1Rl96eNNJmrg=";
-   };
- 
--  patchPhase = ''
--    substituteInPlace "src/cflow.h"					\
--      --replace "/usr/bin/cpp"						\
--                "$(cat ${stdenv.cc}/nix-support/orig-cc)/bin/cpp"
-+  postPatch = ''
-+    substituteInPlace "config.h.in" \
-+      --replace-fail "[[__maybe_unused__]]" "__attribute__((__unused__))"
-+    substituteInPlace "src/cflow.h" \
-+      --replace-fail "/usr/bin/cpp" "${stdenv.cc.cc}/bin/cpp"
-   '';
- 
-   buildInputs = [
+should I use finalAttrs or a let block to get the tag in scope? This won't work as is
