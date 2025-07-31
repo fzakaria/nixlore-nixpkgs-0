@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veloren: 0.16.0 -> 0.17.0
-Date: Thu, 31 Jul 2025 06:04:00 +0000
-Message-ID: <429008.c3138661883@nixpkgs.nixlore.dev>
-In-Reply-To: <429008@nixpkgs.nixlore.dev>
-References: <429008@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_veloren_0.16.0_=E2=86=92_0.17.0?=
+Date: Thu, 31 Jul 2025 06:13:43 +0000
+Message-ID: <428622.c3138683304@nixpkgs.nixlore.dev>
+In-Reply-To: <428622@nixpkgs.nixlore.dev>
+References: <428622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429008#issuecomment-3138661883
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428622#issuecomment-3138683304
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Update is in master, you can track the progress with: https://nixpk.gs/pr-tracker.html?pr=429008
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-429008-to-release-25.05 origin/release-25.05
-cd .worktree/backport-429008-to-release-25.05
-git switch --create backport-429008-to-release-25.05
-git cherry-pick -x 2051185f6cdd5952799005da2c66aa6af96d770e
-```
+For 25.05: https://nixpk.gs/pr-tracker.html?pr=429758
