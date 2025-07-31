@@ -1,78 +1,121 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages.lorem: init at 0.1.1
-Date: Thu, 31 Jul 2025 12:36:39 +0000
-Message-ID: <429835.patch.3c8bb1679f78@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python3Packages.mistralai: init at 1.9.3
+Date: Thu, 31 Jul 2025 12:36:40 +0000
+Message-ID: <429835.patch.f99d954c466f@nixpkgs.nixlore.dev>
 In-Reply-To: <429835@nixpkgs.nixlore.dev>
 References: <429835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429835/commits/3c8bb1679f78658bab85ddd5632f5b20b6a6d58b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429835/commits/f99d954c466fa67bdc84d9470ae81e709efc15c3
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lorem/default.nix          | 39 +++++++++++++++++++
+ .../python-modules/mistralai/default.nix      | 82 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/lorem/default.nix
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mistralai/default.nix
 
-diff --git a/pkgs/development/python-modules/lorem/default.nix b/pkgs/development/python-modules/lorem/default.nix
+diff --git a/pkgs/development/python-modules/mistralai/default.nix b/pkgs/development/python-modules/mistralai/default.nix
 new file mode 100644
-index 000000000000..495ab1709def
+index 000000000000..8acb3ad0dab6
 --- /dev/null
-+++ b/pkgs/development/python-modules/lorem/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/mistralai/default.nix
+@@ -0,0 +1,82 @@
 +{
 +  lib,
-+  fetchFromGitHub,
 +  buildPythonPackage,
 +  pythonOlder,
++  fetchFromGitHub,
 +
-+  setuptools,
++  poetry-core,
 +
-+  unittestCheckHook,
++  eval-type-backport,
++  httpx,
++  pydantic,
++  python-dateutil,
++  typing-inspection,
++
++  authlib,
++  griffe,
++  mcp,
++
++  google-auth,
++  requests,
++
++  pytestCheckHook,
++  pytest-asyncio,
 +}:
 +
-+buildPythonPackage {
-+  pname = "lorem";
-+  version = "0.1.1";
-+  disabled = pythonOlder "3.3";
++buildPythonPackage rec {
++  pname = "mistralai";
++  version = "1.9.3";
++  disabled = pythonOlder "3.9";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "sfischer13";
-+    repo = "python-lorem";
-+    # no tags in github
-+    rev = "abf0d5b6708ea5d84fbbf46bef74907e3a7517f2";
-+    hash = "sha256-fPkgNeADa5LvmEebVbJ+Rtfda9kodwvqTzbQsH26ILA=";
++    owner = "mistralai";
++    repo = "client-python";
++    rev = "v${version}";
++    hash = "sha256-WUmRLaXyfNEVRteZ4Qnbspo331iizOCYZx826qnuscE=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
-+  pythonImportsCheck = [ "lorem" ];
-+  nativeCheckInputs = [ unittestCheckHook ];
++  dependencies = [
++    eval-type-backport
++    httpx
++    pydantic
++    python-dateutil
++    typing-inspection
++  ];
++
++  optional-dependencies = {
++    agents = [
++      authlib
++      griffe
++      mcp
++    ];
++    gcp = [
++      google-auth
++      requests
++    ];
++  };
++
++  # pyproject wants generated README-PYPI.md using speakeasy
++  # but we can just copy existing README.md
++  preBuild = ''
++    cp README.md README-PYPI.md
++  '';
++
++  pythonImportsCheck = [ "mistralai" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++  ];
 +
 +  meta = {
-+    description = "Python library for the generation of random text that looks like Latin";
-+    homepage = "https://github.com/sfischer13/python-lorem";
-+    license = lib.licenses.mit;
++    description = "Python client library for Mistral AI platform";
++    homepage = "https://github.com/mistralai/client-python";
++    changelog = "https://github.com/mistralai/client-python/releases/tag/v${version}";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
 +      jk
 +    ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3abc7afcb250..67fafc85c0e4 100644
+index 67fafc85c0e4..2506f72098c2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8844,6 +8844,8 @@ self: super: with self; {
+@@ -9439,6 +9439,8 @@ self: super: with self; {
  
-   loqedapi = callPackage ../development/python-modules/loqedapi { };
+   mistral-common = callPackage ../development/python-modules/mistral-common { };
  
-+  lorem = callPackage ../development/python-modules/lorem { };
++  mistralai = callPackage ../development/python-modules/mistralai { };
 +
-   loro = callPackage ../development/python-modules/loro { };
+   mistune = callPackage ../development/python-modules/mistune { };
  
-   losant-rest = callPackage ../development/python-modules/losant-rest { };
+   mitmproxy = callPackage ../development/python-modules/mitmproxy { };
