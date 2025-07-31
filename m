@@ -1,35 +1,34 @@
-From: "mirror230469" <mirror230469@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/23] maintainers: add mirror230469
-Date: Thu, 31 Jul 2025 22:22:44 +0000
-Message-ID: <429967.patch.3ad9fd2c464e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/23] prosody: add mirror230469 as maintainer
+Date: Thu, 31 Jul 2025 22:22:45 +0000
+Message-ID: <429967.patch.083f4c71b8b7@nixpkgs.nixlore.dev>
 In-Reply-To: <429967@nixpkgs.nixlore.dev>
 References: <429967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429967/commits/3ad9fd2c464eae92306f08e600985a81b69fe568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429967/commits/083f4c71b8b74128f00e5373a404e42ebb9c27c1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: mirror230469 <215964377+mirror230469@users.noreply.github.com>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/servers/xmpp/prosody/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 78ebc75dae15..1d81d7868fb4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16655,6 +16655,12 @@
-     githubId = 1776903;
-     name = "Andrew Abbott";
+diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
+index 891c7d866300..999d570dd01e 100644
+--- a/pkgs/servers/xmpp/prosody/default.nix
++++ b/pkgs/servers/xmpp/prosody/default.nix
+@@ -110,6 +110,9 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+     homepage = "https://prosody.im";
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ toastal ];
++    maintainers = with maintainers; [
++      toastal
++      mirror230469
++    ];
    };
-+  mirror230469 = {
-+    email = "mirror230469@disroot.org";
-+    github = "mirror230469";
-+    githubId = 215964377;
-+    name = "mirror";
-+  };
-   mirrorwitch = {
-     email = "mirrorwitch@transmom.love";
-     github = "mirrorwitch";
+ }
