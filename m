@@ -1,84 +1,30 @@
 From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] libtiff: don't propagate unnecessary build inputs
-Date: Thu, 31 Jul 2025 00:45:13 +0000
-Message-ID: <429719.patch.6b2e5b947405@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] libgeotiff: add missing build dependency
+Date: Thu, 31 Jul 2025 00:45:14 +0000
+Message-ID: <429719.patch.a32e5f932c18@nixpkgs.nixlore.dev>
 In-Reply-To: <429719@nixpkgs.nixlore.dev>
 References: <429719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429719/commits/6b2e5b947405fce1033199dfe3b4e754b14e4c35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429719/commits/a32e5f932c1866456ee2dad1ecabd4480e5de006
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libtiff/package.nix | 27 +++++++++++----------------
- 1 file changed, 11 insertions(+), 16 deletions(-)
+ pkgs/by-name/li/libgeotiff/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/li/libtiff/package.nix b/pkgs/by-name/li/libtiff/package.nix
-index c73dfa2d0c94..33bfd037d577 100644
---- a/pkgs/by-name/li/libtiff/package.nix
-+++ b/pkgs/by-name/li/libtiff/package.nix
-@@ -16,12 +16,10 @@
-   zlib,
-   zstd,
- 
--  # Because lerc is C++ and static libraries don't track dependencies,
--  # that every downstream dependent of libtiff has to link with a C++
--  # compiler, or the C++ standard library won't be linked, resulting
--  # in undefined symbol errors.  Without systematic support for this
--  # in build systems, fixing this would require modifying the build
--  # system of every libtiff user.  Hopefully at some point build
-+  # Because lerc is C++ and static libraries don't track dependencies, every downstream dependent of
-+  # libtiff has to link with a C++ compiler, or the C++ standard library won't be linked, resulting
-+  # in undefined symbol errors. Without systematic support for this in build systems, fixing this
-+  # would require modifying the build system of every libtiff user. Hopefully at some point build
-   # systems will figure this out, and then we can enable this.
-   #
-   # See https://github.com/mesonbuild/meson/issues/14234
-@@ -84,22 +82,16 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
+diff --git a/pkgs/by-name/li/libgeotiff/package.nix b/pkgs/by-name/li/libgeotiff/package.nix
+index a8adeb40a962..30d1a94372a1 100644
+--- a/pkgs/by-name/li/libgeotiff/package.nix
++++ b/pkgs/by-name/li/libgeotiff/package.nix
+@@ -41,6 +41,7 @@ stdenv.mkDerivation rec {
    buildInputs = [
--    zstd
--  ]
--  ++ lib.optionals withLerc [
--    lerc
--  ];
--
--  # TODO: opengl support (bogus configure detection)
--  propagatedBuildInputs = [
-     libdeflate
-     libjpeg
--    # libwebp depends on us; this will cause infinite
--    # recursion otherwise
-+    # libwebp depends on us; this will cause infinite recursion otherwise
-     (libwebp.override { tiffSupport = false; })
-     xz
-     zlib
-     zstd
-+  ]
-+  ++ lib.optionals withLerc [
-+    lerc
+     libtiff
+     proj
++    zlib
    ];
  
-   cmakeFlags = [
-@@ -109,6 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
-   enableParallelBuilding = true;
- 
-   doCheck = true;
-+
-   # Avoid flakiness like https://gitlab.com/libtiff/libtiff/-/commit/94f6f7315b1
-   enableParallelChecking = false;
- 
-@@ -122,7 +115,9 @@ stdenv.mkDerivation (finalAttrs: {
-         openimageio
-         freeimage
-         ;
-+
-       inherit (python3Packages) pillow imread;
-+
-       pkg-config = testers.hasPkgConfigModules {
-         package = finalAttrs.finalPackage;
-       };
+   #hardeningDisable = [ "format" ];
