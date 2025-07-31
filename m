@@ -1,17 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] nixos/qbittorrent: init
-Date: Thu, 31 Jul 2025 13:06:37 +0000
-Message-ID: <429630.r3075358908@nixpkgs.nixlore.dev>
-In-Reply-To: <429630@nixpkgs.nixlore.dev>
-References: <429630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.152.1 -> 3.154.0
+Date: Thu, 31 Jul 2025 13:07:40 +0000
+Message-ID: <429809.c3139913263@nixpkgs.nixlore.dev>
+In-Reply-To: <429809@nixpkgs.nixlore.dev>
+References: <429809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429630#pullrequestreview-3075358908
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429809#issuecomment-3139913263
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andresilva <andresilva@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
