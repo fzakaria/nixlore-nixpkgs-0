@@ -1,132 +1,95 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] lvm2: move scripts to separate output
-Date: Thu, 31 Jul 2025 22:39:52 +0000
-Message-ID: <429972.patch.8c8d4b0eea46@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] krb5: move all binaries to out
+Date: Thu, 31 Jul 2025 22:39:53 +0000
+Message-ID: <429972.patch.7440b16b7ea1@nixpkgs.nixlore.dev>
 In-Reply-To: <429972@nixpkgs.nixlore.dev>
 References: <429972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429972/commits/8c8d4b0eea464f661faaa53283de3f9a6b96c3e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429972/commits/7440b16b7ea1a9d2d58d878cb279d3e6ecb8d4dc
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables us to use the lib and bin output without pulling in bash.
+This enables us to use the lib output without pulling in bash.
 
 - Enable structuredAttrs
 - Enable strictDeps
 - Add bash to disallowedRequisites
 ---
- pkgs/os-specific/linux/lvm2/common.nix | 54 +++++++++++++++++++++-----
- 1 file changed, 45 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/kerberos/krb5.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
-index cc612e8ddaf8..371b4c7aa0a3 100644
---- a/pkgs/os-specific/linux/lvm2/common.nix
-+++ b/pkgs/os-specific/linux/lvm2/common.nix
-@@ -8,6 +8,8 @@
-   coreutils,
-   libuuid,
-   libaio,
-+  bash,
+diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
+index c150100eba21..790efc6865ef 100644
+--- a/pkgs/development/libraries/kerberos/krb5.nix
++++ b/pkgs/development/libraries/kerberos/krb5.nix
+@@ -6,6 +6,7 @@
+   byacc, # can also use bison, but byacc has fewer dependencies
+   keyutils,
+   openssl,
 +  bashNonInteractive,
-   replaceVars,
-   enableCmdlib ? false,
-   enableDmeventd ? false,
-@@ -39,6 +41,8 @@ stdenv.mkDerivation rec {
-     + lib.optionalString enableVDO "-with-vdo";
-   inherit version;
+   perl,
+   pkg-config,
+ 
+@@ -34,6 +35,8 @@ stdenv.mkDerivation rec {
+   pname = "krb5";
+   version = "1.21.3";
  
 +  __structuredAttrs = true;
 +
    src = fetchurl {
-     urls = [
-       "https://mirrors.kernel.org/sourceware/lvm2/LVM2.${version}.tgz"
-@@ -47,9 +51,12 @@ stdenv.mkDerivation rec {
-     inherit hash;
-   };
+     url = "https://kerberos.org/dist/krb5/${lib.versions.majorMinor version}/krb5-${version}.tar.gz";
+     hash = "sha256-t6TNXq1n+wi5gLIavRUP9yF+heoyDJ7QxtrdMEhArTU=";
+@@ -73,6 +76,8 @@ stdenv.mkDerivation rec {
+     "ac_cv_printf_positional=yes"
+   ];
  
 +  strictDeps = true;
 +
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals udevSupport [ udevCheckHook ];
+   nativeBuildInputs = [
+     byacc
+     perl
+@@ -83,6 +88,7 @@ stdenv.mkDerivation rec {
+ 
    buildInputs = [
-     libaio
-+    bash
+     openssl
++    bashNonInteractive # cannot use bashInteractive because of a dependency cycle
    ]
-   ++ lib.optionals udevSupport [
-     udev
-@@ -70,12 +77,20 @@ stdenv.mkDerivation rec {
-     "--with-systemd-run=/run/current-system/systemd/bin/systemd-run"
-     "--with-default-profile-subdir=profile.d"
-   ]
--  ++ lib.optionals (!enableCmdlib && !onlyLib) [
--    "--bindir=${placeholder "bin"}/bin"
--    "--sbindir=${placeholder "bin"}/bin"
--    "--libdir=${placeholder "lib"}/lib"
--    "--with-libexecdir=${placeholder "lib"}/libexec"
--  ]
-+  ++ lib.optionals (!onlyLib) (
-+    if enableCmdlib then
-+      [
-+        "--bindir=${placeholder "out"}/bin"
-+        "--sbindir=${placeholder "out"}/bin"
-+      ]
-+    else
-+      [
-+        "--bindir=${placeholder "bin"}/bin"
-+        "--sbindir=${placeholder "bin"}/bin"
-+        "--libdir=${placeholder "lib"}/lib"
-+        "--with-libexecdir=${placeholder "lib"}/libexec"
-+      ]
-+  )
-   ++ lib.optional enableCmdlib "--enable-cmdlib"
-   ++ lib.optionals enableDmeventd [
-     "--enable-dmeventd"
-@@ -92,6 +107,7 @@ stdenv.mkDerivation rec {
-   ]
-   ++ lib.optionals enableVDO [
-     "--enable-vdo"
-+    "--with-vdo-format=${vdo}/bin/vdoformat"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isStatic [
-     "--enable-static_link"
-@@ -173,15 +189,35 @@ stdenv.mkDerivation rec {
-   ++ lib.optionals (!onlyLib) [
-     "dev"
-     "man"
-+    "scripts"
-   ]
-   ++ lib.optionals (!onlyLib && !enableCmdlib) [
-     "bin"
-     "lib"
-   ];
+   ++ lib.optionals (
+     stdenv.hostPlatform.isLinux
+@@ -116,7 +122,7 @@ stdenv.mkDerivation rec {
+   # options don't give us enough granularity to specify that, so we have to override the generated
+   # Makefiles manually.
+   postConfigure = ''
+-    find $libFolders -type f -name Makefile -print0 | while IFS= read -rd "" f; do
++    find "''${libFolders[@]}" -type f -name Makefile -print0 | while IFS= read -rd "" f; do
+       substituteInPlace "$f" --replace-fail "$out" "$lib"
+     done
+   '';
+@@ -125,9 +131,11 @@ stdenv.mkDerivation rec {
+     mkdir -p "$lib"/{bin,sbin,lib/pkgconfig,share/{et,man/man1}}
+   '';
  
--  postInstall = lib.optionalString (enableCmdlib != true) ''
--    moveToOutput lib/libdevmapper.so $lib
--  '';
-+  postInstall =
-+    lib.optionalString (!onlyLib) ''
-+      moveToOutput bin/fsadm $scripts
-+      moveToOutput bin/blkdeactivate $scripts
-+      moveToOutput bin/lvmdump $scripts
-+      moveToOutput bin/lvm_import_vdo $scripts
-+      moveToOutput libexec/lvresize_fs_helper $scripts/lib
-+    ''
-+    + lib.optionalString (!enableCmdlib) ''
-+      moveToOutput lib/libdevmapper.so $lib
-+    '';
+-  # not via outputBin, due to reference from libkrb5.so
+   postInstall = ''
++    # not via outputBin, due to reference from libkrb5.so
+     moveToOutput bin/krb5-config "$dev"
++    moveToOutput sbin/krb5-send-pr "$out"
++    moveToOutput bin/compile_et "$out"
+   '';
+ 
+   # Disable _multioutDocs in stdenv by overriding it to be a no-op.
+@@ -141,6 +149,11 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+   doCheck = false; # fails with "No suitable file for testing purposes"
+ 
++  outputChecks.lib.disallowedRequisites = [
++    # bash cannot be here because of a dependency cycle
++    bashNonInteractive
++  ];
 +
-+  outputChecks = lib.optionalString (!enableVDO) {
-+    out.disallowedRequisites = [
-+      bash
-+      bashNonInteractive
-+    ];
-+    lib.disallowedRequisites = [
-+      bash
-+      bashNonInteractive
-+    ];
-+  };
- 
-   passthru.tests = {
-     installer = nixosTests.installer.lvm;
+   meta = with lib; {
+     description = "MIT Kerberos 5";
+     homepage = "http://web.mit.edu/kerberos/";
