@@ -1,52 +1,60 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apkg: 0.5.0 -> 0.6.1
-Date: Thu, 31 Jul 2025 12:51:52 +0000
-Message-ID: <429843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apkg: 0.5.0 -> 0.6.1
+Date: Thu, 31 Jul 2025 12:51:53 +0000
+Message-ID: <429843.patch.d53e73389620@nixpkgs.nixlore.dev>
+In-Reply-To: <429843@nixpkgs.nixlore.dev>
+References: <429843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429843/commits/d53e733896200efeead319f1749389885751a3b1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.nic.cz/packaging/apkg/-/blob/v0.6.1/docs/news.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable: N/A
-- N/A Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ap/apkg/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429843
-base-commit: 113bb8d5ca48dc31c62835b5fafed82092d87a91
+diff --git a/pkgs/by-name/ap/apkg/package.nix b/pkgs/by-name/ap/apkg/package.nix
+index 6eadbd4a401a..c1a182bd2746 100644
+--- a/pkgs/by-name/ap/apkg/package.nix
++++ b/pkgs/by-name/ap/apkg/package.nix
+@@ -10,7 +10,7 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "apkg";
+-  version = "0.5.0";
++  version = "0.6.1";
+   format = "pyproject";
+ 
+   src = fetchFromGitLab {
+@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "packaging";
+     repo = "apkg";
+     tag = "v${version}";
+-    hash = "sha256-VQNUzbWIDo/cbCdtx8JxN5UUMBW3mQ2B42In4b3AA+A=";
++    hash = "sha256-rFcHgNaZBTKO0tU7O8fz2eOD731sLHWxhh0x5mMo9uw=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+@@ -35,7 +35,9 @@ python3Packages.buildPythonApplication rec {
+     toml # config files
+   ];
+ 
+-  nativeBuildInputs = with python3Packages; [ hatchling ];
++  nativeBuildInputs = with python3Packages; [
++    setuptools # required for build
++  ];
+ 
+   makeWrapperArgs = [
+     # deps for `srcpkg` operation for other distros; could be optional
+@@ -52,7 +54,6 @@ python3Packages.buildPythonApplication rec {
+ 
+   nativeCheckInputs = with python3Packages; [
+     pytest
+-    dunamai
+   ];
+   checkPhase = ''
+     runHook preCheck
