@@ -1,53 +1,46 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python313Packages.mypy:_fix_build_on_Darwin_with_ca?= =?utf-8?q?se=E2=80=90sensitive_store?=
-Date: Thu, 31 Jul 2025 15:37:41 +0000
-Message-ID: <429876@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_python313Packages.mypy:_fix_build_on_Darwin_with_ca?= =?utf-8?q?se=E2=80=90sensitive_store?=
+Date: Thu, 31 Jul 2025 15:37:42 +0000
+Message-ID: <429876.patch.bcd242f02e85@nixpkgs.nixlore.dev>
+In-Reply-To: <429876@nixpkgs.nixlore.dev>
+References: <429876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429876/commits/bcd242f02e85f74c63d633eb3be9ead173297a43
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/mypy/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429876
-base-commit: d7f86e5a313e4bcf4f0709790c0c13a1e759d132
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index 79a0cd86947f..01b502c88ed9 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   gitUpdater,
+   pythonAtLeast,
+   pythonOlder,
+@@ -46,6 +47,15 @@ buildPythonPackage rec {
+     hash = "sha256-y67kt5i8mT9TcSbUGwnNuTAeqjy9apvWIbA2QD96LS4=";
+   };
+ 
++  patches = [
++    # Fix the build on Darwin with a case‐sensitive store.
++    # Remove on next release.
++    (fetchpatch {
++      url = "https://github.com/python/mypy/commit/7534898319cb7f16738c11e4bc1bdcef0eb13c38.patch";
++      hash = "sha256-5jD0JBRnirmoMlUz9+n8G4AqHqCi8BaUX5rEl9NnLts=";
++    })
++  ];
++
+   passthru.updateScript = gitUpdater {
+     rev-prefix = "v";
+   };
