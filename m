@@ -1,34 +1,56 @@
 From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] unzip: Fix build with gcc-15
-Date: Thu, 31 Jul 2025 00:43:53 +0000
-Message-ID: <429719.patch.88b848ca71a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] ncurses: fix build with gcc-15
+Date: Thu, 31 Jul 2025 00:43:54 +0000
+Message-ID: <429719.patch.7b9606965db1@nixpkgs.nixlore.dev>
 In-Reply-To: <429719@nixpkgs.nixlore.dev>
 References: <429719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429719/commits/88b848ca71a8561be457b3e83ace14e2cc7a6501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429719/commits/7b9606965db1764d6b473b64670535ccdbc75592
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unzip/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../development/libraries/ncurses/default.nix | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/pkgs/by-name/un/unzip/package.nix b/pkgs/by-name/un/unzip/package.nix
-index 7a2f8fc8bd33..ebcc3d27c351 100644
---- a/pkgs/by-name/un/unzip/package.nix
-+++ b/pkgs/by-name/un/unzip/package.nix
-@@ -86,6 +86,11 @@ stdenv.mkDerivation rec {
-       sha256 = "67ab260ae6adf8e7c5eda2d1d7846929b43562943ec4aff629bd7018954058b1";
-     });
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index df558034c7e0..6abb6e13acdb 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -33,6 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+   setOutputFlags = false; # some aren't supported
  
-+  # gcc-15 uses c23 standard, which removed non-prototype function declarations.
 +  postPatch = ''
-+    sed -i '/localtime()/ d' unix/unxcfg.h
++    sed -i '1i #include <stdbool.h>' include/curses.h.in
 +  '';
 +
-   nativeBuildInputs = [ bzip2 ];
-   buildInputs = [ bzip2 ] ++ lib.optional enableNLS libnatspec;
+   # see other isOpenBSD clause below
+   configurePlatforms =
+     if stdenv.hostPlatform.isOpenBSD then
+@@ -95,6 +99,22 @@ stdenv.mkDerivation (finalAttrs: {
+       # which assumes that your openbsd is from the 90s, leading to a truly awful compiler/linker configuration.
+       # No, autoreconfHook doesn't work.
+       "--host=${stdenv.hostPlatform.config}${stdenv.cc.libc.version}"
++    ]
++    # Without this override, the upstream configure system results in
++    #
++    #     typedef unsigned char NCURSES_BOOL;
++    #     #define bool NCURSES_BOOL;
++    #
++    # Which breaks C++ bindings:
++    #
++    #      > /nix/store/[...]-gcc-15.1.0/include/c++/15.1.0/cstddef:81:21: error: redefinition of 'struct std::__byte_operand<unsigned char>'
++    #      >    81 |   template<> struct __byte_operand<unsigned char> { using __type = byte; };
++    #      >       |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++    #      > /nix/store/[...]-gcc-15.1.0/include/c++/15.1.0/cstddef:78:21: note: previous definition of 'struct std::__byte_operand<unsigned char>'
++    #      >    78 |   template<> struct __byte_operand<bool> { using __type = byte; };
++    #
++    ++ [
++      "cf_cv_type_of_bool=bool"
+     ];
  
+   # Only the C compiler, and explicitly not C++ compiler needs this flag on solaris:
