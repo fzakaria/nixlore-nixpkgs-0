@@ -1,27 +1,27 @@
 From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ocamlPackages.{colombe,letters}: init at 0.12.0 resp. 0.4.0
-Date: Thu, 31 Jul 2025 06:14:44 +0000
-Message-ID: <429562.rc2244445543@nixpkgs.nixlore.dev>
-In-Reply-To: <429562.rc2243462293@nixpkgs.nixlore.dev>
-References: <429562@nixpkgs.nixlore.dev> <429562.rc2243462293@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jul 2025 06:15:07 +0000
+Message-ID: <429562.rc2244446124@nixpkgs.nixlore.dev>
+In-Reply-To: <429562.rc2243463272@nixpkgs.nixlore.dev>
+References: <429562@nixpkgs.nixlore.dev> <429562.rc2243463272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429562#discussion_r2244445543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429562#discussion_r2244446124
 X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/colombe/default.nix b/pkgs/development/ocaml-modules/colombe/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/development/ocaml-modules/letters/default.nix b/pkgs/development/ocaml-modules/letters/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
 > +in
 > +buildDunePackage {
 > +  inherit pname version;
 > +  minimalOCamlVersion = "4.03";
 > +  src = fetchFromGitHub {
-> +    owner = "mirage";
+> +    owner = "oxidizing";
 > +    repo = pname;
-> +    rev = "v${version}";
+> +    rev = version;
 
 What is the rationale behind duplicating the pname?
