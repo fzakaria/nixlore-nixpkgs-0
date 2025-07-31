@@ -1,55 +1,44 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flashrom: 1.5.1 -> 1.6.0
-Date: Thu, 31 Jul 2025 14:26:06 +0000
-Message-ID: <429861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flashrom: 1.5.1 -> 1.6.0
+Date: Thu, 31 Jul 2025 14:26:07 +0000
+Message-ID: <429861.patch.63ae28d2c8de@nixpkgs.nixlore.dev>
+In-Reply-To: <429861@nixpkgs.nixlore.dev>
+References: <429861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429861/commits/63ae28d2c8de50d6226b7495360df5e60b99e198
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.flashrom.org/release_notes/v_1_6.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fl/flashrom/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429861
-base-commit: 7f35dc79bd0e6ff2c5b2ac72cfcbb935fbdd4f19
+diff --git a/pkgs/by-name/fl/flashrom/package.nix b/pkgs/by-name/fl/flashrom/package.nix
+index 05c5693cf458..69c794381a9a 100644
+--- a/pkgs/by-name/fl/flashrom/package.nix
++++ b/pkgs/by-name/fl/flashrom/package.nix
+@@ -18,11 +18,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "flashrom";
+-  version = "1.5.1";
++  version = "1.6.0";
+ 
+   src = fetchurl {
+     url = "https://download.flashrom.org/releases/flashrom-v${finalAttrs.version}.tar.xz";
+-    hash = "sha256-H5NLB27UnqziA2Vewkn8eGGmuOh/5K73MuR7bkhbYpM=";
++    hash = "sha256-i52zmH35tfyB5wGJ0BeQXdX2vh4UEDR/Imh6ttTJRCM=";
+   };
+ 
+   patches = [
+@@ -59,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonOption "programmer" "auto")
+     (lib.mesonEnable "man-pages" true)
+     (lib.mesonEnable "tests" (!stdenv.buildPlatform.isDarwin))
++    (lib.mesonEnable "generate_authors_list" false)
+   ];
+ 
+   doCheck = !stdenv.hostPlatform.isDarwin;
