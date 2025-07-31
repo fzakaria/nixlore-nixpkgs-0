@@ -1,27 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-olm: init at 1.0.0
-Date: Thu, 31 Jul 2025 00:59:33 +0000
-Message-ID: <429561.rc2244130478@nixpkgs.nixlore.dev>
-In-Reply-To: <429561.rc2243517397@nixpkgs.nixlore.dev>
-References: <429561@nixpkgs.nixlore.dev> <429561.rc2243517397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linbox: 1.7.0 -> 1.7.1, givaro: 4.2.0 -> 4.2.1
+Date: Thu, 31 Jul 2025 02:35:31 +0000
+Message-ID: <429606.merged.1753929331@nixpkgs.nixlore.dev>
+In-Reply-To: <429606@nixpkgs.nixlore.dev>
+References: <429606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429561#discussion_r2244130478
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429606
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/fosrl-olm/package.nix b/pkgs/by-name/fo/fosrl-olm/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
-> +  doInstallCheck = true;
-> +
-
-This is unnecessary for projects hosted on GitHub. `nixpkgs-update` will check for updates regardless of the update script being on the derivation.
+Merged into master as 77a2b77c49552c9729a61c0b0de8f465cb0db52b.
