@@ -1,17 +1,15 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caido: 0.50.0 -> 0.50.1
-Date: Thu, 31 Jul 2025 08:39:08 +0000
-Message-ID: <429443.r3074500481@nixpkgs.nixlore.dev>
-In-Reply-To: <429443@nixpkgs.nixlore.dev>
-References: <429443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdns-scanner: 0.17.1 -> 0.21.0
+Date: Thu, 31 Jul 2025 08:41:47 +0000
+Message-ID: <429177.c3139065162@nixpkgs.nixlore.dev>
+In-Reply-To: <429177@nixpkgs.nixlore.dev>
+References: <429177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429443#pullrequestreview-3074500481
-X-GitHub-Login: octodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429177#issuecomment-3139065162
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: octodi <octodi@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
