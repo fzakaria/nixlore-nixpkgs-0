@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] knot-dns: 3.4.7 -> 3.4.8
-Date: Thu, 31 Jul 2025 07:21:24 +0000
-Message-ID: <429766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] knot-dns: 3.4.7 -> 3.4.8
+Date: Thu, 31 Jul 2025 07:21:25 +0000
+Message-ID: <429766.patch.6c8b9347b418@nixpkgs.nixlore.dev>
+In-Reply-To: <429766@nixpkgs.nixlore.dev>
+References: <429766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429766/commits/6c8b9347b418eea2c59082a32c80fee2e43591c2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #429356.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e186d064fee9b9fdec57710e4dae17cae3b1c823)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/429766
-base-commit: c76699ec3141acf8b84092c46834a9644fca4616
+ pkgs/by-name/kn/knot-dns/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/kn/knot-dns/package.nix b/pkgs/by-name/kn/knot-dns/package.nix
+index 5cadd628bffb..60244c2cf8c5 100644
+--- a/pkgs/by-name/kn/knot-dns/package.nix
++++ b/pkgs/by-name/kn/knot-dns/package.nix
+@@ -33,11 +33,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "knot-dns";
+-  version = "3.4.7";
++  version = "3.4.8";
+ 
+   src = fetchurl {
+     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
+-    sha256 = "sha256-3TRspvOvq83F6boJ3WZ7AQWQu2akL0VBAh+51vBz2sw=";
++    sha256 = "sha256-ZzCnPb/BLXnYAA/+ItNtBot0Z+dL7h6xIqxJNezqSfk=";
+   };
+ 
+   outputs = [
