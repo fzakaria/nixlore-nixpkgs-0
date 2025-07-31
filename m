@@ -1,40 +1,29 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] maintainers: Add Windows team
-Date: Thu, 31 Jul 2025 19:51:08 +0000
-Message-ID: <429938.patch.dddd80e0381f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] windows.sdk: Add windows team to meta.teams
+Date: Thu, 31 Jul 2025 19:51:09 +0000
+Message-ID: <429938.patch.c2a22315e283@nixpkgs.nixlore.dev>
 In-Reply-To: <429938@nixpkgs.nixlore.dev>
 References: <429938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429938/commits/dddd80e0381f73e2bb54210918a9f95d3afcee29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429938/commits/c2a22315e283dc725c4f6579d99102fb045b11ec
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/team-list.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/os-specific/windows/msvcSdk/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index fd3302b291d1..d065aef2df48 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -1251,6 +1251,17 @@ with lib.maintainers;
-     shortName = "coqui-ai TTS";
-   };
- 
-+  windows = {
-+    members = [
-+      RossSmyth
-+      eveeifyeve
-+      ericson2314
-+      puffnfresh
-+    ];
-+    scope = "Maintains the windows package set";
-+    shortName = "Windows";
-+  };
-+
-   wdz = {
-     members = [
-       n0emis
+diff --git a/pkgs/os-specific/windows/msvcSdk/default.nix b/pkgs/os-specific/windows/msvcSdk/default.nix
+index f3144e9b14c4..3f7f920b0d67 100644
+--- a/pkgs/os-specific/windows/msvcSdk/default.nix
++++ b/pkgs/os-specific/windows/msvcSdk/default.nix
+@@ -120,5 +120,6 @@ else
+       # The arm manifest is missing critical pieces.
+       broken = stdenvNoCC.hostPlatform.isAarch;
+       sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++      teams = [ lib.teams.windows ];
+     };
+   })
