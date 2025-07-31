@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] xviewer: 3.4.9 -> 3.4.10
-Date: Thu, 31 Jul 2025 16:18:29 +0000
-Message-ID: <429889.patch.59658537eb6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] hypnotix: 5.0 -> 5.1
+Date: Thu, 31 Jul 2025 16:18:30 +0000
+Message-ID: <429889.patch.45a5d526a5bd@nixpkgs.nixlore.dev>
 In-Reply-To: <429889@nixpkgs.nixlore.dev>
 References: <429889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429889/commits/59658537eb6ea705db27e844480bc4eaf47b1e6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429889/commits/45a5d526a5bd046ecd49f6cabcf419d1917ab42d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xviewer/compare/3.4.9...3.4.10
+https://github.com/linuxmint/hypnotix/compare/5.0...5.1
 ---
- pkgs/by-name/xv/xviewer/package.nix | 4 ++--
+ pkgs/by-name/hy/hypnotix/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xv/xviewer/package.nix b/pkgs/by-name/xv/xviewer/package.nix
-index 5817fca0f464..bcc96b762885 100644
---- a/pkgs/by-name/xv/xviewer/package.nix
-+++ b/pkgs/by-name/xv/xviewer/package.nix
-@@ -28,13 +28,13 @@
+diff --git a/pkgs/by-name/hy/hypnotix/package.nix b/pkgs/by-name/hy/hypnotix/package.nix
+index 33bcda56b3bd..38f51702037f 100644
+--- a/pkgs/by-name/hy/hypnotix/package.nix
++++ b/pkgs/by-name/hy/hypnotix/package.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "xviewer";
--  version = "3.4.9";
-+  version = "3.4.10";
+   pname = "hypnotix";
+-  version = "5.0";
++  version = "5.1";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "xviewer";
+     repo = "hypnotix";
      rev = version;
--    hash = "sha256-WYGX57PUX+WUVVZ1F+oE3QNwKB7ii5FlJdQ/3j5heUA=";
-+    hash = "sha256-ELjr6W1Hqpvc7ChOrLhVUw9YPRoS/JjXQMNBrCn7JOQ=";
+-    hash = "sha256-nBt+eGzUQaRO2IaEkvhdEZcVuKpZFEqIYSdVKSO1l4M=";
++    hash = "sha256-XXfZDFvHrGk+RFSQPldI/G4xhPm8lafZyBVCDtzvyoI=";
    };
  
-   nativeBuildInputs = [
+   patches = [
