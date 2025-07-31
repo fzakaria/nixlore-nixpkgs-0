@@ -1,39 +1,63 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Hendrik Sokolowski" <hensoko@gssws.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] systemd.disallowedReferences: avoid `null` values, really
-Date: Thu, 31 Jul 2025 12:06:20 +0000
-Message-ID: <429827.patch.ad2807007b3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] nextcloud-spreed-signaling: init at 2.0.3 (#392811)
+Date: Thu, 31 Jul 2025 12:06:21 +0000
+Message-ID: <429827.patch.e867ce876e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <429827@nixpkgs.nixlore.dev>
 References: <429827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/ad2807007b3e2fe58f903d257c18788dc3f1c85b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/e867ce876e6f80529ddf1a5dc54dcbd9d0513f6b
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a mistake and apparently I incorrectly tested
-the commit 40df6d5813ed6ebb809a77416bbb1ddfbeedd846
-Now with swapping these layers it evaluates again; easiest to try by
-nix-build pkgs/top-level/release-cross.nix -A rpi.mpg123.aarch64-darwin --dry-run
-
-(cherry picked from commit 059cdd0c790ab86dd62813644eb66c88f8f1723a)
+(cherry picked from commit 52e7ef8d620830b7a6a53ef1b0dbfac0812f4b55)
 ---
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../ne/nextcloud-spreed-signaling/package.nix | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 2e0e9d6505cb..0f02ab7505e0 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -869,8 +869,8 @@ stdenv.mkDerivation (finalAttrs: {
-     lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform)
-       # 'or p' is for manually specified buildPackages as they dont have __spliced
-       (
--        builtins.map (p: p.__spliced.buildHost or p) (
--          builtins.filter (p: p != null) finalAttrs.nativeBuildInputs
-+        builtins.filter (p: p != null) (
-+          builtins.map (p: p.__spliced.buildHost or p) finalAttrs.nativeBuildInputs
-         )
-       );
- 
+diff --git a/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix b/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
+new file mode 100644
+index 000000000000..4f47573bf675
+--- /dev/null
++++ b/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "nextcloud-spreed-signaling";
++  version = "2.0.3";
++
++  src = fetchFromGitHub {
++    owner = "strukturag";
++    repo = "nextcloud-spreed-signaling";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-JBYhmIXDpovkXM8oYO3B9n2bs+H0GjmuT4Dl3gEQjPo=";
++  };
++
++  vendorHash = "sha256-MGz0tj6QwDXYDtamgN6d5yfIFHToE+XF3HYVsFRxHhM=";
++
++  strictDeps = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Dedicated signaling backend for nextcloud talk";
++    homepage = "https://github.com/strukturag/nextcloud-spreed-signaling";
++    downloadPage = "https://github.com/strukturag/nextcloud-spreed-signaling/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/strukturag/nextcloud-spreed-signaling/releases/tag/v${finalAttrs.version}";
++    mainProgram = "server";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [
++      hensoko
++    ];
++    platforms = [ "x86_64-linux" ];
++  };
++})
