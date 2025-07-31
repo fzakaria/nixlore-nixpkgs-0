@@ -1,46 +1,40 @@
 From: "Michael Evans" <michaelgrahamevans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] bustle: 0.11.0 -> 0.12.0
-Date: Thu, 31 Jul 2025 12:06:52 +0000
-Message-ID: <429827.patch.1f7c3f60c26c@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] elastic: 0.1.6 -> 0.1.9
+Date: Thu, 31 Jul 2025 12:06:53 +0000
+Message-ID: <429827.patch.a6dd04d237ac@nixpkgs.nixlore.dev>
 In-Reply-To: <429827@nixpkgs.nixlore.dev>
 References: <429827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/1f7c3f60c26c62ed70042d32fae49a006d6a84a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/a6dd04d237ac8bf079c86dc4eb02589b8fe02db1
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2dd2385b5d48be1779462decb40b770ac0a44479)
+(cherry picked from commit 9fbfdbaa40541b6630c25b00c60a4b408f27f4e0)
 ---
- pkgs/by-name/bu/bustle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/el/elastic/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bu/bustle/package.nix b/pkgs/by-name/bu/bustle/package.nix
-index 10a433f59a35..1c186a1aca13 100644
---- a/pkgs/by-name/bu/bustle/package.nix
-+++ b/pkgs/by-name/bu/bustle/package.nix
-@@ -19,19 +19,19 @@
+diff --git a/pkgs/by-name/el/elastic/package.nix b/pkgs/by-name/el/elastic/package.nix
+index 3795840d9884..7ef33ffac2cc 100644
+--- a/pkgs/by-name/el/elastic/package.nix
++++ b/pkgs/by-name/el/elastic/package.nix
+@@ -19,14 +19,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bustle";
--  version = "0.11.0";
-+  version = "0.12.0";
+ stdenv.mkDerivation rec {
+   pname = "elastic";
+-  version = "0.1.6";
++  version = "0.1.9";
  
    src = fetchFromGitLab {
      domain = "gitlab.gnome.org";
      owner = "World";
-     repo = "bustle";
-     tag = finalAttrs.version;
--    hash = "sha256-aO7f5xLRuIGVAp+TVveFXtWx/rl/jqbmXNd6zN9dZZw=";
-+    hash = "sha256-gzPFODVLvv+Ore1XR+XTi2fjVh3OJOZF0k9vilVnst4=";
+     repo = "elastic";
+     rev = version;
+-    hash = "sha256-D7DqSBP0E0CzjTROh97JXhB8N8q0I2pDo4HbAK8vQ/Y=";
++    hash = "sha256-jK9RcZ5U1Dwkpu1mlfq/l4347eRCd3Y/KDYYIIkGytk=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-cofqxgSyj24wVhzImYs/gsWGjQpzOjaf49RdtYgsrbo=";
-+    hash = "sha256-DYkicVDjQRIMfKl0f9aLWIyQfR153I43EpSuskenmoA=";
-   };
- 
-   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+   nativeBuildInputs = [
