@@ -1,29 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: fix build for musl
-Date: Thu, 31 Jul 2025 11:18:43 +0000
-Message-ID: <429585.rc2245096917@nixpkgs.nixlore.dev>
-In-Reply-To: <429585.rc2244407997@nixpkgs.nixlore.dev>
-References: <429585@nixpkgs.nixlore.dev> <429585.rc2244407997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.{colombe,letters}: init at 0.12.0 resp. 0.4.0
+Date: Thu, 31 Jul 2025 11:19:17 +0000
+Message-ID: <429562.rc2245098034@nixpkgs.nixlore.dev>
+In-Reply-To: <429562.rc2243462293@nixpkgs.nixlore.dev>
+References: <429562@nixpkgs.nixlore.dev> <429562.rc2243462293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429585#discussion_r2245096917
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429562#discussion_r2245098034
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/e2/e2fsprogs/package.nix b/pkgs/by-name/e2/e2fsprogs/package.nix
-> @@ -24,6 +24,14 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/ocaml-modules/colombe/default.nix b/pkgs/development/ocaml-modules/colombe/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
->    };
->  
-> +  patches = [
-> +    (fetchurl {
-> +      name = "musl.patch";
-> +      url = "https://lore.kernel.org/linux-ext4/20250722194053.GO2672022@frogsfrogsfrogs/raw";
-> +      hash = "sha256-8I5bBZB9VA8wHXYJc8f9xSVBs1cTzj+5+4fVY/Ojvxw=";
-> +    })
+> +in
+> +buildDunePackage {
+> +  inherit pname version;
+> +  minimalOCamlVersion = "4.03";
+> +  src = fetchFromGitHub {
+> +    owner = "mirage";
+> +    repo = pname;
+> +    rev = "v${version}";
 
-> I also think it's much easier to note if the patch can be dropped, and if so when, now; then to crawl for it again sometime in the future by someone (maybe even myself) who has no context of the patch. It saves work at no cost.
-
-This confuses me.  If there's no comment, but the patch doesn't apply, the first thing to check would be if it had been accepted upstream, and to drop it if so.  How does a comment telling you to drop it if it's been accepted upstream speed up that process?
+If you have to override pname you break the derivation
