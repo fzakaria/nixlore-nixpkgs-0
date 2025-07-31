@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.196.7 -> 0.197.3
-Date: Thu, 31 Jul 2025 11:27:38 +0000
-Message-ID: <429729.merged.1753961258@nixpkgs.nixlore.dev>
-In-Reply-To: <429729@nixpkgs.nixlore.dev>
-References: <429729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ghc: 9.10.2 -> 9.10.3
+Date: Thu, 31 Jul 2025 11:30:27 +0000
+Message-ID: <429820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429729
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429820
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e57ddc965428c3b35ca1d16f789e338a94923c69.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/429820
+base-commit: f6660bb07a52c798c66fd71ede3dd45975c02c08
