@@ -1,38 +1,102 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lucio Franco" <luciofranco14@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] libbpf: 1.5.1 -> 1.6.1
-Date: Thu, 31 Jul 2025 00:44:53 +0000
-Message-ID: <429719.patch.429b22f94280@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] replace-workspace-values.py: Update cargo.toml on only lints replace
+Date: Thu, 31 Jul 2025 00:44:54 +0000
+Message-ID: <429719.patch.b92da7d1cb35@nixpkgs.nixlore.dev>
 In-Reply-To: <429719@nixpkgs.nixlore.dev>
 References: <429719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429719/commits/429b22f9428063d448fd09ee4bbd429ca96ed110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429719/commits/b92da7d1cb35ab020db64eca19ea11a7a1b2ed4d
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libbpf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../rust/replace-workspace-values.py              |  1 +
+ .../crate_lints.toml                              | 15 +++++++++++++++
+ .../default.nix                                   |  4 ++++
+ .../want_lints.toml                               | 15 +++++++++++++++
+ .../workspace.toml                                |  3 +++
+ 5 files changed, 38 insertions(+)
+ create mode 100644 pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/crate_lints.toml
+ create mode 100644 pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/want_lints.toml
 
-diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
-index 21241a2952db..37b6bb5578fa 100644
---- a/pkgs/os-specific/linux/libbpf/default.nix
-+++ b/pkgs/os-specific/linux/libbpf/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/build-support/rust/replace-workspace-values.py b/pkgs/build-support/rust/replace-workspace-values.py
+index 426d1b961296..708ce14a7e8f 100644
+--- a/pkgs/build-support/rust/replace-workspace-values.py
++++ b/pkgs/build-support/rust/replace-workspace-values.py
+@@ -123,6 +123,7 @@ def main() -> None:
+         and crate_manifest["lints"]["workspace"] is True
+     ):
+         crate_manifest["lints"] = workspace_manifest["lints"]
++        changed = True
  
- stdenv.mkDerivation rec {
-   pname = "libbpf";
--  version = "1.5.1";
-+  version = "1.6.1";
+     if not changed:
+         return
+diff --git a/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/crate_lints.toml b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/crate_lints.toml
+new file mode 100644
+index 000000000000..f1df81cbf22f
+--- /dev/null
++++ b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/crate_lints.toml
+@@ -0,0 +1,15 @@
++[package]
++name = "im_using_workspaces"
++version = { workspace = true }
++publish = false
++keywords = [
++    "workspace",
++    "other_thing",
++    "third_thing",
++]
++
++[lints]
++workspace = true
++
++[dependencies]
++bar = "1.0.0"
+diff --git a/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/default.nix b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/default.nix
+index 138b7179b95f..b52026190e29 100644
+--- a/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/default.nix
++++ b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/default.nix
+@@ -4,4 +4,8 @@ runCommand "git-dependency-workspace-inheritance-test" { } ''
+   cp --no-preserve=mode ${./crate.toml} "$out"
+   ${replaceWorkspaceValues} "$out" ${./workspace.toml}
+   diff -u "$out" ${./want.toml}
++
++  cp --no-preserve=mode ${./crate_lints.toml} "$out"
++  ${replaceWorkspaceValues} "$out" ${./workspace.toml}
++  diff -u "$out" ${./want_lints.toml}
+ ''
+diff --git a/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/want_lints.toml b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/want_lints.toml
+new file mode 100644
+index 000000000000..59655e6ade05
+--- /dev/null
++++ b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/want_lints.toml
+@@ -0,0 +1,15 @@
++[package]
++name = "im_using_workspaces"
++version = "1.0.0"
++publish = false
++keywords = [
++    "workspace",
++    "other_thing",
++    "third_thing",
++]
++
++[lints]
++dbg_macro = "warn"
++
++[dependencies]
++bar = "1.0.0"
+diff --git a/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/workspace.toml b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/workspace.toml
+index c58112a782d0..ff67ed9b51b0 100644
+--- a/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/workspace.toml
++++ b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/workspace.toml
+@@ -3,3 +3,6 @@ version = "1.0.0"
  
-   src = fetchFromGitHub {
-     owner = "libbpf";
-     repo = "libbpf";
-     rev = "v${version}";
--    hash = "sha256-bTT7ehTHVaqkT27hJrH2YQBrVU6uo2gkgHE1AJtDKKY=";
-+    hash = "sha256-2AtUwCN17bSM0mJrERTklVluUduMMAX25pOGEwNPjAU=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+ [workspace.dependencies]
+ foo = { version = "1.0.0", features = ["meow"] }
++
++[workspace.lints]
++dbg_macro = "warn"
