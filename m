@@ -1,37 +1,15 @@
-From: =?utf-8?q?Na=C3=AFm_Camille_Favier?= <n@monade.li>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] haskellPackages.Agda: fix build on aarch64-darwin
-Date: Thu, 31 Jul 2025 00:44:33 +0000
-Message-ID: <429719.patch.9895bd603dd6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] cracklib: 2.10.0 -> 2.10.3: massively slim down
+Date: Thu, 31 Jul 2025 00:44:34 +0000
+Message-ID: <429719.c3138234056@nixpkgs.nixlore.dev>
 In-Reply-To: <429719@nixpkgs.nixlore.dev>
 References: <429719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429719/commits/9895bd603dd6a3419a180b58e29b8d394cf1c138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429719#issuecomment-3138234056
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-darwin.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 56a86a5c74bf..bee95e9cb502 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -393,8 +393,12 @@ self: super:
-       libraryHaskellDepends = drv.libraryHaskellDepends ++ [ self.file-embed ];
-     }) (disableCabalFlag "fixity-th" super.fourmolu);
- 
--    # https://github.com/NixOS/nixpkgs/issues/149692
--    Agda = disableCabalFlag "optimise-heavily" super.Agda;
-+    Agda = lib.pipe super.Agda [
-+      # https://github.com/NixOS/nixpkgs/issues/149692
-+      (disableCabalFlag "optimise-heavily")
-+      # https://github.com/agda/agda/issues/8016
-+      (appendConfigureFlag "--ghc-option=-Wwarn=deprecations")
-+    ];
- 
-     # https://github.com/NixOS/nixpkgs/issues/198495
-     eventsourcing-postgresql = dontCheck super.eventsourcing-postgresql;
+Needs to target staging of course.
