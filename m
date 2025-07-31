@@ -1,17 +1,15 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: fix static build
-Date: Thu, 31 Jul 2025 09:18:06 +0000
-Message-ID: <425678.c3139175218@nixpkgs.nixlore.dev>
-In-Reply-To: <425678@nixpkgs.nixlore.dev>
-References: <425678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squawk: 2.15.0 -> 2.21.0
+Date: Thu, 31 Jul 2025 23:38:28 +0000
+Message-ID: <425768.merged.1754005108@nixpkgs.nixlore.dev>
+In-Reply-To: <425768@nixpkgs.nixlore.dev>
+References: <425768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425678#issuecomment-3139175218
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425768
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @XYenon, does https://github.com/NixOS/nixpkgs/pull/429585 work for you on fixing the static build? Or you are looking to fix something else entirely?
-
-I tested `legacyPackages.aarch64-linux.pkgsStatic.e2fsprogs` to building with https://github.com/NixOS/nixpkgs/pull/429585 whereas it previously didn't.
+Merged into master as 9f6f321d89c7f11d15e9e60d07e5ce21598f9596.
