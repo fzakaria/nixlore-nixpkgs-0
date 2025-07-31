@@ -1,24 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdns-scanner: 0.17.1 -> 0.21.0
-Date: Thu, 31 Jul 2025 08:47:13 +0000
-Message-ID: <429177.c3139080844@nixpkgs.nixlore.dev>
-In-Reply-To: <429177@nixpkgs.nixlore.dev>
-References: <429177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Improve `security.audit{,d}`
+Date: Thu, 31 Jul 2025 09:14:32 +0000
+Message-ID: <429553.rc2244821357@nixpkgs.nixlore.dev>
+In-Reply-To: <429553.patch.50243c5d78d5@nixpkgs.nixlore.dev>
+References: <429553@nixpkgs.nixlore.dev> <429553.patch.50243c5d78d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429177#issuecomment-3139080844
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429553#discussion_r2244821357
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
+> @@ -9,12 +9,13 @@
+>    options.security.auditd.enable = lib.mkEnableOption "the Linux Audit daemon";
+>  
+>    config = lib.mkIf config.security.auditd.enable {
+> -    boot.kernelParams = [ "audit=1" ];
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-429177-to-release-25.05 origin/release-25.05
-cd .worktree/backport-429177-to-release-25.05
-git switch --create backport-429177-to-release-25.05
-git cherry-pick -x b051aaa914986dfe38e8a45b887dc41bf22dc0d5
-```
+This might need a release note? Not sure.   I am a little bit out of the loop what the kernel param does. I assume it causes the audit subsystem to start before userspace even starts up. Does it buffer the events?
