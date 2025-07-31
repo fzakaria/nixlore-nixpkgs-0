@@ -1,61 +1,34 @@
-From: "PhiliPdB" <phlpdbrn@gmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.102.2 -> 1.102.3
-Date: Thu, 31 Jul 2025 17:51:43 +0000
-Message-ID: <429907.patch.5e97c01505cb@nixpkgs.nixlore.dev>
-In-Reply-To: <429907@nixpkgs.nixlore.dev>
-References: <429907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpanel: 0-unstable-2025-07-12 -> 0-unstable-2025-07-24
+Date: Thu, 31 Jul 2025 17:52:39 +0000
+Message-ID: <429887.c3140860252@nixpkgs.nixlore.dev>
+In-Reply-To: <429887@nixpkgs.nixlore.dev>
+References: <429887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429907/commits/5e97c01505cb0915d218b3a55569d39b3aa2edc7
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429887#issuecomment-3140860252
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index cb4eaa9110b3..4ea25a9f1bec 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -36,22 +36,22 @@ let
- 
-   hash =
-     {
--      x86_64-linux = "sha256-BzJWy/dxOhHilMKh1+w4W569MFudBKAU4fycrYLLW/0=";
--      x86_64-darwin = "sha256-dPtStLcmFm9Zf3gRYz/37qHvV3hEfV3nW/N7TVjI8B8=";
--      aarch64-linux = "sha256-x4f7y2r0CBE8ubwnQNmCIjQOA07/6qW563FqFnn6V5Q=";
--      aarch64-darwin = "sha256-c64gB5t0U0glgcfMlCvVBphQ3rsX758vCUFPVNWqTJY=";
--      armv7l-linux = "sha256-I2uhURbxv1aGruOn28xCssGxPjvEs9qzTfRIZFiKVRI=";
-+      x86_64-linux = "sha256-EbgP2CjUBiC+2G7TkGyuxaqr35sTArls4lbDNTH1Pmc=";
-+      x86_64-darwin = "sha256-OrDuzSaPxuedhS21Hx1PNTbp6eQpfFfUbO05gIu5Ou8=";
-+      aarch64-linux = "sha256-V0aEGqBRf3qVKvPYNypQ9hYWovqQIC3kQq2goq/hVjA=";
-+      aarch64-darwin = "sha256-29i/+mz0NCU0ZCO+tzlbSl1iKx5/H89bGQTvRR5/PuA=";
-+      armv7l-linux = "sha256-VSsn4d9ztFgGXVZeCeTSHDD5n3aTBbHF/xx2JvTGOeQ=";
-     }
-     .${system} or throwSystem;
- in
- callPackage ./generic.nix rec {
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.102.2";
-+  version = "1.102.3";
-   pname = "vscode" + lib.optionalString isInsiders "-insiders";
- 
-   # This is used for VS Code - Remote SSH test
--  rev = "c306e94f98122556ca081f527b466015e1bc37b0";
-+  rev = "488a1f239235055e34e673291fb8d8c810886f81";
- 
-   executableName = "code" + lib.optionalString isInsiders "-insiders";
-   longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
-@@ -75,7 +75,7 @@ callPackage ./generic.nix rec {
-     src = fetchurl {
-       name = "vscode-server-${rev}.tar.gz";
-       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
--      hash = "sha256-tvbyqgH8nF0mui0UnDAvN2LdjcB8GQVbSg48cwe6BFA=";
-+      hash = "sha256-xVYG/EJRPRJBj3BSarTwpX9F1UM/OI+7ci6vQa64iWI=";
-     };
-     stdenv = stdenvNoCC;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 429887`
+Commit: `771dbd557939f1d321d8b0bcac3ac1a39c0ae2aa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprpanel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprpanel
