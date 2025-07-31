@@ -1,15 +1,17 @@
-From: "prtzl" <prtzl@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc-arm-embedded-14: update to 14.3.Rel1
-Date: Thu, 31 Jul 2025 20:31:48 +0000
-Message-ID: <428874.c3141257106@nixpkgs.nixlore.dev>
-In-Reply-To: <428874@nixpkgs.nixlore.dev>
-References: <428874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
+Date: Thu, 31 Jul 2025 22:36:49 +0000
+Message-ID: <428733.c3141546654@nixpkgs.nixlore.dev>
+In-Reply-To: <428733@nixpkgs.nixlore.dev>
+References: <428733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428874#issuecomment-3141257106
-X-GitHub-Login: prtzl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#issuecomment-3141546654
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @prusnak, does everything look ok? The formatting is off based on the test. Should we include that as well or make a separate PR? It has been bothering me as well (my editor trying to format it every time!).
+> However, since home-manager still seems to be using 1.5.0, and overriding it here, these flags are still needed in this particular case.
+
+Home-manager vs Home Assistant.
