@@ -1,21 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lsfg-vk{-ui}: init at 1.0.0
-Date: Thu, 31 Jul 2025 11:42:03 +0000
-Message-ID: <429715.r3075058062@nixpkgs.nixlore.dev>
-In-Reply-To: <429715@nixpkgs.nixlore.dev>
-References: <429715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/php: fix by moving `cacert` to `propagatedBuildInputs`
+Date: Thu, 31 Jul 2025 11:43:21 +0000
+Message-ID: <429755.r3075061443@nixpkgs.nixlore.dev>
+In-Reply-To: <429755@nixpkgs.nixlore.dev>
+References: <429755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429715#pullrequestreview-3075058062
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429755#pullrequestreview-3075061443
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-> having the package in a (shell) environment will make the lsfg vulkan layer available. alternatively you could try testing using `LD_PRELOAD=result/lib/liblsfg-vk.so vkcube` after building it (assuming lossless scaling is installed in the default location)
+I don't understand why this is and it is unexpected for me but at least it works 😅 maybe we should add a comment? not sure
 
-Awesome. Working well for me. Thanks for packaging this! Do you plan on adding a module like the one in your flake?
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
