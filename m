@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hnwxp2vj" <hnwxp2vj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.open-clip-torch: 2.32.0 -> 3.0.0
-Date: Thu, 31 Jul 2025 19:10:29 +0000
-Message-ID: <429926.patch.5d09643bf4f5@nixpkgs.nixlore.dev>
-In-Reply-To: <429926@nixpkgs.nixlore.dev>
-References: <429926@nixpkgs.nixlore.dev>
+Subject: Package request: sliver
+Date: Thu, 31 Jul 2025 19:10:57 +0000
+Message-ID: <429927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429926/commits/5d09643bf4f52ba9819c42e6d40ce69e704d7243
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429927
+X-GitHub-Login: hnwxp2vj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/open-clip-torch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/open-clip-torch/default.nix b/pkgs/development/python-modules/open-clip-torch/default.nix
-index e35c30030bda..e3a61f9300f9 100644
---- a/pkgs/development/python-modules/open-clip-torch/default.nix
-+++ b/pkgs/development/python-modules/open-clip-torch/default.nix
-@@ -29,14 +29,14 @@
- }:
- buildPythonPackage rec {
-   pname = "open-clip-torch";
--  version = "2.32.0";
-+  version = "3.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mlfoundations";
-     repo = "open_clip";
-     tag = "v${version}";
--    hash = "sha256-HXzorEAVPieCHfW3xzXqNTTIzJSbIuaZhcfcp0htdCk=";
-+    hash = "sha256-MMvDg5opsu9ILGHc1rJjWQfTb3T0PZ0i+8GSrQvIu8Y=";
-   };
- 
-   build-system = [ pdm-backend ];
+sliver is a Adversary Emulation Framework
+
+**Metadata**
+
+* homepage URL: https://github.com/BishopFox/sliver
+* source URL: https://github.com/BishopFox/sliver
+* license: GPL 3
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/429927
