@@ -1,17 +1,21 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iso-image: add jq to PATH
-Date: Thu, 31 Jul 2025 11:36:36 +0000
-Message-ID: <429759.r3075043895@nixpkgs.nixlore.dev>
-In-Reply-To: <429759@nixpkgs.nixlore.dev>
-References: <429759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lsfg-vk{-ui}: init at 1.0.0
+Date: Thu, 31 Jul 2025 11:42:03 +0000
+Message-ID: <429715.r3075058062@nixpkgs.nixlore.dev>
+In-Reply-To: <429715@nixpkgs.nixlore.dev>
+References: <429715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429759#pullrequestreview-3075043895
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429715#pullrequestreview-3075058062
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The reason `jq.all` was added in 9270d7cbb6d5cab7d403819df811092713f599f8 was because we need the `dev` output to be included for `closureInfo`. As is, this change removes the `dev` output and will break the installer tests.
+> having the package in a (shell) environment will make the lsfg vulkan layer available. alternatively you could try testing using `LD_PRELOAD=result/lib/liblsfg-vk.so vkcube` after building it (assuming lossless scaling is installed in the default location)
+
+Awesome. Working well for me. Thanks for packaging this! Do you plan on adding a module like the one in your flake?
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
