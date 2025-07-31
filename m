@@ -1,70 +1,51 @@
-From: "Hritwik" <hritwiksinghal@protonmail.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] filebrowser: 2.36.0 -> 2.40.1
-Date: Thu, 31 Jul 2025 12:06:36 +0000
-Message-ID: <429827.patch.da40ac7d807a@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] consul: 1.21.2 -> 1.21.3
+Date: Thu, 31 Jul 2025 12:06:37 +0000
+Message-ID: <429827.patch.20eb8b349008@nixpkgs.nixlore.dev>
 In-Reply-To: <429827@nixpkgs.nixlore.dev>
 References: <429827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/da40ac7d807ae1b658f6bc545647900f266d9b5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/20eb8b349008411d1670923c769aac20752b900c
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Hritwik <hritwiksinghal@protonmail.com>
-(cherry picked from commit 9152fde0322fcf9197dee61dea4bc80f257cfb22)
-Signed-off-by: Hritwik <hritwiksinghal@protonmail.com>
+https://github.com/hashicorp/consul/releases/tag/v1.21.3
+(cherry picked from commit b2d4a4f5d60779998a98552dc8e3b03d37952736)
 ---
- pkgs/by-name/fi/filebrowser/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/by-name/co/consul/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
-index 1418c22fce61..ebe3baadea76 100644
---- a/pkgs/by-name/fi/filebrowser/package.nix
-+++ b/pkgs/by-name/fi/filebrowser/package.nix
-@@ -3,13 +3,12 @@
-   stdenv,
-   fetchFromGitHub,
-   buildGo123Module,
--
-   nodejs_22,
-   pnpm_9,
- }:
+diff --git a/pkgs/by-name/co/consul/package.nix b/pkgs/by-name/co/consul/package.nix
+index b40bd688b8ff..4ce74f3639c1 100644
+--- a/pkgs/by-name/co/consul/package.nix
++++ b/pkgs/by-name/co/consul/package.nix
+@@ -8,7 +8,7 @@
  
- let
--  version = "2.36.0";
-+  version = "2.40.1";
+ buildGoModule rec {
+   pname = "consul";
+-  version = "1.21.2";
++  version = "1.21.3";
  
-   pnpm = pnpm_9;
-   nodejs = nodejs_22;
-@@ -18,7 +17,7 @@ let
-     owner = "filebrowser";
-     repo = "filebrowser";
-     rev = "v${version}";
--    hash = "sha256-t3e4DBxGc3KWeNyqZrQRtySfECc+/lSZJFtOXTUPNk8=";
-+    hash = "sha256-UsY5pJU0eVeYQVi7Wqf4RrBfPLQv78zHi96mTLJJS1o=";
+   # Note: Currently only release tags are supported, because they have the Consul UI
+   # vendored. See
+@@ -22,7 +22,7 @@ buildGoModule rec {
+     owner = "hashicorp";
+     repo = pname;
+     tag = "v${version}";
+-    hash = "sha256-ejslKLoZFxNKQiV9AH+djRIN1lUC4WvUBkaVOENsHwM=";
++    hash = "sha256-mWwDAlHbG0L/9xNAmUxAj2S5dDaWZaah/OWPndBRRWE=";
    };
  
-   frontend = stdenv.mkDerivation (finalAttrs: {
-@@ -34,9 +33,9 @@ let
+   # This corresponds to paths with package main - normally unneeded but consul
+@@ -32,7 +32,7 @@ buildGoModule rec {
+     "connect/certgen"
+   ];
  
-     pnpmDeps = pnpm.fetchDeps {
-       inherit (finalAttrs) pname version src;
-+      fetcherVersion = 2;
-       sourceRoot = "${src.name}/frontend";
--      fetcherVersion = 1;
--      hash = "sha256-vLOtVeGFeHXgQglvKsih4lj1uIs6wipwfo374viIq4I=";
-+      hash = "sha256-AwjMQ9LDJ72x5JYdtLF4V3nxJTYiCb8e/RVyK3IwPY4=";
-     };
+-  vendorHash = "sha256-Bmuc/nNNztd0wZqpLrFv4FZ/1CZ2lN1Bhob+grJJC8w=";
++  vendorHash = "sha256-jb/oUcqMHNBlDgqYNDai2Q9ChA98JGXwFHWNxnrMpaU=";
  
-     installPhase = ''
-@@ -57,7 +56,7 @@ buildGo123Module {
-   pname = "filebrowser";
-   inherit version src;
- 
--  vendorHash = "sha256-u5ybdo4Xe0ZIP90BymsdTxmCjoR4Mki+lYlp1wP+yrU=";
-+  vendorHash = "sha256-FY5rPzWAzkrDaFktTM7VxO/hMk17/x21PL1sKq0zlxg=";
- 
-   excludedPackages = [ "tools" ];
+   doCheck = false;
  
