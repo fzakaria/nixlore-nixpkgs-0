@@ -1,63 +1,57 @@
-From: "Hendrik Sokolowski" <hensoko@gssws.de>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] nextcloud-spreed-signaling: init at 2.0.3 (#392811)
-Date: Thu, 31 Jul 2025 12:06:21 +0000
-Message-ID: <429827.patch.e867ce876e6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] gnome-notes: Use webkit2gtk-4.1
+Date: Thu, 31 Jul 2025 12:06:22 +0000
+Message-ID: <429827.patch.3f3d0e4fc25f@nixpkgs.nixlore.dev>
 In-Reply-To: <429827@nixpkgs.nixlore.dev>
 References: <429827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/e867ce876e6f80529ddf1a5dc54dcbd9d0513f6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/3f3d0e4fc25f30c107574a238b782821307cb1bc
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52e7ef8d620830b7a6a53ef1b0dbfac0812f4b55)
----
- .../ne/nextcloud-spreed-signaling/package.nix | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
+This already depends on libedataserver-1.2 which requires libsoup3.
 
-diff --git a/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix b/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
-new file mode 100644
-index 000000000000..4f47573bf675
---- /dev/null
-+++ b/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
+(cherry picked from commit ca331e0330a769f63cd4bea1f8165562284c4c10)
+---
+ pkgs/by-name/gn/gnome-notes/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnome-notes/package.nix b/pkgs/by-name/gn/gnome-notes/package.nix
+index a67795c140bb..85a6238d34d1 100644
+--- a/pkgs/by-name/gn/gnome-notes/package.nix
++++ b/pkgs/by-name/gn/gnome-notes/package.nix
+@@ -19,7 +19,7 @@
+   libuuid,
+   curl,
+   libhandy,
+-  webkitgtk_4_0,
++  webkitgtk_4_1,
+   gnome,
+   adwaita-icon-theme,
+   libxml2,
+@@ -43,6 +43,13 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.gnome.org/GNOME/gnome-notes/-/commit/994af76ce5144062d55d141129bf6bf5fab002ee.patch";
+       hash = "sha256-z7dPOLZzaqvdqUIDy6+V3dKossRbG0EDjBu2oJCF6b4=";
+     })
 +
-+buildGoModule (finalAttrs: {
-+  pname = "nextcloud-spreed-signaling";
-+  version = "2.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "strukturag";
-+    repo = "nextcloud-spreed-signaling";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JBYhmIXDpovkXM8oYO3B9n2bs+H0GjmuT4Dl3gEQjPo=";
-+  };
-+
-+  vendorHash = "sha256-MGz0tj6QwDXYDtamgN6d5yfIFHToE+XF3HYVsFRxHhM=";
-+
-+  strictDeps = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Dedicated signaling backend for nextcloud talk";
-+    homepage = "https://github.com/strukturag/nextcloud-spreed-signaling";
-+    downloadPage = "https://github.com/strukturag/nextcloud-spreed-signaling/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/strukturag/nextcloud-spreed-signaling/releases/tag/v${finalAttrs.version}";
-+    mainProgram = "server";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [
-+      hensoko
-+    ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+})
++    # build: Depend on webkit2gtk-4.1
++    # https://gitlab.gnome.org/GNOME/gnome-notes/-/merge_requests/200
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-notes/-/commit/0791507873c96d0463cd0c83108415541f854edd.patch";
++      hash = "sha256-TwCi9sDudeiOjrH2VevAynxvy/WTmwB2HrWqhviPg8o=";
++    })
+   ];
+ 
+   doCheck = true;
+@@ -71,7 +78,7 @@ stdenv.mkDerivation rec {
+     libuuid
+     curl
+     libhandy
+-    webkitgtk_4_0
++    webkitgtk_4_1
+     tinysparql
+     gnome-online-accounts
+     gsettings-desktop-schemas
