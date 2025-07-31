@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "prtzl" <prtzl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Re-enable BPF support on powerpc64le
-Date: Thu, 31 Jul 2025 16:44:59 +0000
-Message-ID: <429053.merged.1753980299@nixpkgs.nixlore.dev>
-In-Reply-To: <429053@nixpkgs.nixlore.dev>
-References: <429053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc-arm-embedded-14: update to 14.3.Rel1
+Date: Thu, 31 Jul 2025 20:31:48 +0000
+Message-ID: <428874.c3141257106@nixpkgs.nixlore.dev>
+In-Reply-To: <428874@nixpkgs.nixlore.dev>
+References: <428874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429053
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428874#issuecomment-3141257106
+X-GitHub-Login: prtzl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35143da6069e88c7f28704fe72ad82896f99d60a.
+Hey @prusnak, does everything look ok? The formatting is off based on the test. Should we include that as well or make a separate PR? It has been bothering me as well (my editor trying to format it every time!).
