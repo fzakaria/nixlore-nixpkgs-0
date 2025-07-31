@@ -1,40 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.twilio: 9.6.5 -> 9.7.0
-Date: Thu, 31 Jul 2025 05:39:33 +0000
-Message-ID: <429752.patch.34cfc59e18ce@nixpkgs.nixlore.dev>
-In-Reply-To: <429752@nixpkgs.nixlore.dev>
-References: <429752@nixpkgs.nixlore.dev>
+Subject: nixos/immich-public-proxy: Add `publicBaseUrl` setting
+Date: Thu, 31 Jul 2025 05:43:18 +0000
+Message-ID: <429753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429752/commits/34cfc59e18cec3e5cbcca259086bca63e32d6c42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429753
+X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/twilio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+IPP 1.12 added a `PUBLIC_BASE_URL` envvar to control the base URL used to generate `og:image` preview metadata. This is backwards-compatibly derived from the incoming request's host header. To set it properly, it needs to be set on the systemd service's environment. We should add a `services.immich-public-proxy.publicBaseUrl` setting to set this. It should be optional since IPP supports the use case of serving the same instance under multiple domains, in which case we don't want to set the envvar.
 
-diff --git a/pkgs/development/python-modules/twilio/default.nix b/pkgs/development/python-modules/twilio/default.nix
-index 5a12457f8fba..caf40efd4afc 100644
---- a/pkgs/development/python-modules/twilio/default.nix
-+++ b/pkgs/development/python-modules/twilio/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "twilio";
--  version = "9.6.5";
-+  version = "9.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "twilio";
-     repo = "twilio-python";
-     tag = version;
--    hash = "sha256-zMVeqY7pr+4JfUVPUcfSQsKEB88+nH2dzKrkTP54vIE=";
-+    hash = "sha256-QVrV6drHVZhjMnwlNYe6NaK8TzRImZfDWLMwDDBZolk=";
-   };
- 
-   build-system = [ setuptools ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/429753
