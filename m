@@ -1,39 +1,49 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lsfg-vk{-ui}: init at 1.0.0
-Date: Thu, 31 Jul 2025 02:22:04 +0000
-Message-ID: <429715.c3138356463@nixpkgs.nixlore.dev>
-In-Reply-To: <429715@nixpkgs.nixlore.dev>
-References: <429715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrtag: init at 0.15.0
+Date: Thu, 31 Jul 2025 02:25:32 +0000
+Message-ID: <429725.c3138360689@nixpkgs.nixlore.dev>
+In-Reply-To: <429725@nixpkgs.nixlore.dev>
+References: <429725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429715#issuecomment-3138356463
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429725#issuecomment-3138360689
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still need to figure out how to get this working, but it's building just fine. I see the UI's [desktop file/icon](https://github.com/PancakeTAS/lsfg-vk/tree/develop/ui/rsc) isn't being installed. May need to copy them in a `postInstall` phase.
-
-## `nixpkgs-review` result for [#429715](https://github.com/NixOS/nixpkgs/pull/429715)
+## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 429715`
+Command: `nixpkgs-review pr 429725`
 
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/16637971996
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16638203549
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- lsfg-vk
-- lsfg-vk-ui
+- wrtag
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- lsfg-vk
-- lsfg-vk-ui
+- wrtag
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- wrtag
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- wrtag
