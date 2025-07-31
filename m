@@ -1,82 +1,29 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-jobkit: 1.1.1 -> 1.2.0
-Date: Thu, 31 Jul 2025 18:15:53 +0000
-Message-ID: <429124.c3140918638@nixpkgs.nixlore.dev>
-In-Reply-To: <429124@nixpkgs.nixlore.dev>
-References: <429124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libhsts: fix build with gettext 0.25.0, adopt; wget2: fix build with gettext 0.25.0
+Date: Thu, 31 Jul 2025 18:18:52 +0000
+Message-ID: <429170.rc2246079614@nixpkgs.nixlore.dev>
+In-Reply-To: <429170.patch.483a4853a57d@nixpkgs.nixlore.dev>
+References: <429170@nixpkgs.nixlore.dev> <429170.patch.483a4853a57d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429124#issuecomment-3140918638
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429170#discussion_r2246079614
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/libhsts/package.nix b/pkgs/by-name/li/libhsts/package.nix
+> @@ -9,28 +9,38 @@
+> [...]
+>  let
+> -  chromium_version = "90.0.4417.1";
+> +  chromium_version = "140.0.7324.1";
+>  
+>    hsts_list = fetchurl {
+>      url = "https://raw.github.com/chromium/chromium/${chromium_version}/net/http/transport_security_state_static.json";
+> -    sha256 = "09f24n30x5dmqk8zk7k2glcilgr27832a3304wj1yp97158sqsfx";
+> +    hash = "sha256-XV3yZA3Ai4It7S/y4V0h+UtKm8SXm6x1hlITD7jGY9I=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+in the update.sh file ` -e "0,/sha256/s/sha256 = \".*\"/sha256 = \"$sha256\"/" \` needs to be `hash` and nix-prefetch-url commands needs to be changed as well.
 
-Command: `nixpkgs-review pr 429124`
-Commit: `ef00b6e47a500ac29dccde9eba4e53a3805392c9`
-
----
-### `aarch64-darwin`
-
-  :x: 8 packages failed to build:
-
-- docling-serve (python313Packages.docling-serve)
-- docling-serve.dist (python313Packages.docling-serve.dist)
-- python312Packages.docling-jobkit
-- python312Packages.docling-jobkit.dist
-- python312Packages.docling-serve
-- python312Packages.docling-serve.dist
-- python313Packages.docling-jobkit
-- python313Packages.docling-jobkit.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-python312Packages.docling-jobkit
-<pre>E     - InlineVlmOptions(kind='inline_model_options', prompt='Convert this page to docling.', scale=2.0, max_size=None, repo_id='ds4sd/SmolDocling-256M-preview-mlx-bf16', trust_remote_code=False, load_in_8bit=True, llm_int8_threshold=6.0, quantized=False, inference_framework=<InferenceFramework.MLX: 'mlx'>, transformers_model_type=<TransformersModelType.AUTOMODEL: 'automodel'>, response_format=<ResponseFormat.DOCTAGS: 'doctags'>, torch_dtype=None, supported_devices=[<AcceleratorDevice.MPS: 'mps'>], temperature=0.0, stop_strings=[], extra_generation_config={}, use_kv_cache=True, max_new_tokens=4096)
-E     ?                                                                                                                                                        ^^^^^^^^^^^                                                                                                                               ^^   ^^^
-E     + InlineVlmOptions(kind='inline_model_options', prompt='Convert this page to docling.', scale=2.0, max_size=None, repo_id='ds4sd/SmolDocling-256M-preview', trust_remote_code=False, load_in_8bit=True, llm_int8_threshold=6.0, quantized=False, inference_framework=<InferenceFramework.TRANSFORMERS: 'transformers'>, transformers_model_type=<TransformersModelType.AUTOMODEL_VISION2SEQ: 'automodel-vision2seq'>, response_format=<ResponseFormat.DOCTAGS: 'doctags'>, torch_dtype=None, supported_devices=[<AcceleratorDevice.CPU: 'cpu'>, <AcceleratorDevice.CUDA: 'cuda'>, <AcceleratorDevice.MPS: 'mps'>], temperature=0.0, stop_strings=[], extra_generation_config={}, use_kv_cache=True, max_new_tokens=4096)
-E     ?                                                                                                                                                        ^^                                                                                                                              ++++++++ ^^^   ^^^^^^^^^^^^                                                            +++++++++++            +++++++++++                                                                                              ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
------------------------------- Captured log call -------------------------------
-WARNING  docling_jobkit.convert.manager:manager.py:232 To run SmolDocling faster, please install mlx-vlm:
-pip install mlx-vlm
-==================================== PASSES ====================================
-=========================== short test summary info ============================
-PASSED tests/test_options.py::test_to_list_of_strings
-PASSED tests/test_options.py::test_options_cache_key
-PASSED tests/test_s3_helper.py::test_strip_prefix_postfix
-FAILED tests/test_options.py::test_options_validator - AssertionError: assert InlineVlmOpti...w_tokens=4096) == InlineVlmOpti...w_tokens=4096)
-
-  Full diff:
-  - InlineVlmOptions(kind='inline_model_options', prompt='Convert this page to docling.', scale=2.0, max_size=None, repo_id='ds4sd/SmolDocling-256M-preview-mlx-bf16', trust_remote_code=False, load_in_8bit=True, llm_int8_threshold=6.0, quantized=False, inference_framework=<InferenceFramework.MLX: 'mlx'>, transformers_model_type=<TransformersModelType.AUTOMODEL: 'automodel'>, response_format=<ResponseFormat.DOCTAGS: 'doctags'>, torch_dtype=None, supported_devices=[<AcceleratorDevice.MPS: 'mps'>], temperature=0.0, stop_strings=[], extra_generation_config={}, use_kv_cache=True, max_new_tokens=4096)
-  ?                                                                                                                                                        ^^^^^^^^^^^                                                                                                                               ^^   ^^^
-  + InlineVlmOptions(kind='inline_model_options', prompt='Convert this page to docling.', scale=2.0, max_size=None, repo_id='ds4sd/SmolDocling-256M-preview', trust_remote_code=False, load_in_8bit=True, llm_int8_threshold=6.0, quantized=False, inference_framework=<InferenceFramework.TRANSFORMERS: 'transformers'>, transformers_model_type=<TransformersModelType.AUTOMODEL_VISION2SEQ: 'automodel-vision2seq'>, response_format=<ResponseFormat.DOCTAGS: 'doctags'>, torch_dtype=None, supported_devices=[<AcceleratorDevice.CPU: 'cpu'>, <AcceleratorDevice.CUDA: 'cuda'>, <AcceleratorDevice.MPS: 'mps'>], temperature=0.0, stop_strings=[], extra_generation_config={}, use_kv_cache=True, max_new_tokens=4096)
-  ?                                                                                                                                                        ^^                                                                                                                              ++++++++ ^^^   ^^^^^^^^^^^^                                                            +++++++++++            +++++++++++                                                                                              ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-================== 1 failed, 3 passed, 3 deselected in 7.42s ===================</pre>
-
-python313Packages.docling-jobkit
-<pre>E     - InlineVlmOptions(kind='inline_model_options', prompt='Convert this page to docling.', scale=2.0, max_size=None, repo_id='ds4sd/SmolDocling-256M-preview-mlx-bf16', trust_remote_code=False, load_in_8bit=True, llm_int8_threshold=6.0, quantized=False, inference_framework=<InferenceFramework.MLX: 'mlx'>, transformers_model_type=<TransformersModelType.AUTOMODEL: 'automodel'>, response_format=<ResponseFormat.DOCTAGS: 'doctags'>, torch_dtype=None, supported_devices=[<AcceleratorDevice.MPS: 'mps'>], temperature=0.0, stop_strings=[], extra_generation_config={}, use_kv_cache=True, max_new_tokens=4096)
-E     ?                                                                                                                                                        ^^^^^^^^^^^                                                                                                                               ^^   ^^^
-E     + InlineVlmOptions(kind='inline_model_options', prompt='Convert this page to docling.', scale=2.0, max_size=None, repo_id='ds4sd/SmolDocling-256M-preview', trust_remote_code=False, load_in_8bit=True, llm_int8_threshold=6.0, quantized=False, inference_framework=<InferenceFramework.TRANSFORMERS: 'transformers'>, transformers_model_type=<TransformersModelType.AUTOMODEL_VISION2SEQ: 'automodel-vision2seq'>, response_format=<ResponseFormat.DOCTAGS: 'doctags'>, torch_dtype=None, supported_devices=[<AcceleratorDevice.CPU: 'cpu'>, <AcceleratorDevice.CUDA: 'cuda'>, <AcceleratorDevice.MPS: 'mps'>], temperature=0.0, stop_strings=[], extra_generation_config={}, use_kv_cache=True, max_new_tokens=4096)
-E     ?                                                                                                                                                        ^^                                                                                                                              ++++++++ ^^^   ^^^^^^^^^^^^                                                            +++++++++++            +++++++++++                                                                                              ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
------------------------------- Captured log call -------------------------------
-WARNING  docling_jobkit.convert.manager:manager.py:232 To run SmolDocling faster, please install mlx-vlm:
-pip install mlx-vlm
-==================================== PASSES ====================================
-=========================== short test summary info ============================
-PASSED tests/test_options.py::test_to_list_of_strings
-PASSED tests/test_options.py::test_options_cache_key
-PASSED tests/test_s3_helper.py::test_strip_prefix_postfix
-FAILED tests/test_options.py::test_options_validator - AssertionError: assert InlineVlmOpti...w_tokens=4096) == InlineVlmOpti...w_tokens=4096)
-
-  Full diff:
-  - InlineVlmOptions(kind='inline_model_options', prompt='Convert this page to docling.', scale=2.0, max_size=None, repo_id='ds4sd/SmolDocling-256M-preview-mlx-bf16', trust_remote_code=False, load_in_8bit=True, llm_int8_threshold=6.0, quantized=False, inference_framework=<InferenceFramework.MLX: 'mlx'>, transformers_model_type=<TransformersModelType.AUTOMODEL: 'automodel'>, response_format=<ResponseFormat.DOCTAGS: 'doctags'>, torch_dtype=None, supported_devices=[<AcceleratorDevice.MPS: 'mps'>], temperature=0.0, stop_strings=[], extra_generation_config={}, use_kv_cache=True, max_new_tokens=4096)
-  ?                                                                                                                                                        ^^^^^^^^^^^                                                                                                                               ^^   ^^^
-  + InlineVlmOptions(kind='inline_model_options', prompt='Convert this page to docling.', scale=2.0, max_size=None, repo_id='ds4sd/SmolDocling-256M-preview', trust_remote_code=False, load_in_8bit=True, llm_int8_threshold=6.0, quantized=False, inference_framework=<InferenceFramework.TRANSFORMERS: 'transformers'>, transformers_model_type=<TransformersModelType.AUTOMODEL_VISION2SEQ: 'automodel-vision2seq'>, response_format=<ResponseFormat.DOCTAGS: 'doctags'>, torch_dtype=None, supported_devices=[<AcceleratorDevice.CPU: 'cpu'>, <AcceleratorDevice.CUDA: 'cuda'>, <AcceleratorDevice.MPS: 'mps'>], temperature=0.0, stop_strings=[], extra_generation_config={}, use_kv_cache=True, max_new_tokens=4096)
-  ?                                                                                                                                                        ^^                                                                                                                              ++++++++ ^^^   ^^^^^^^^^^^^                                                            +++++++++++            +++++++++++                                                                                              ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-================== 1 failed, 3 passed, 3 deselected in 6.67s ===================</pre>
+optionally passthru.updateScript can be linked to update.sh
