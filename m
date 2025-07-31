@@ -1,34 +1,62 @@
 From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] opencode: remove "models-dev-data" from updateScript subpackages
-Date: Thu, 31 Jul 2025 12:07:52 +0000
-Message-ID: <429828.patch.bcdd725cbce5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] opencode: 0.3.22 -> 0.3.43
+Date: Thu, 31 Jul 2025 12:07:53 +0000
+Message-ID: <429828.patch.159718da794a@nixpkgs.nixlore.dev>
 In-Reply-To: <429828@nixpkgs.nixlore.dev>
 References: <429828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429828/commits/bcdd725cbce540d4b33ea93d23f353fa9d005c77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429828/commits/159718da794a4840238c30049438240c9cfd7d6e
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Deleted the "--subpackage models-dev-data" entries from the updateScript extraArgs list
-
-(cherry picked from commit 266eab0547186335b92fca0a97fb80f9751de5d9)
+(cherry picked from commit 2e185849c6759397401af81fccbe36c5aad99219)
 ---
- pkgs/by-name/op/opencode/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/op/opencode/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 308413c71bba..4776696291c7 100644
+index 4776696291c7..1e7e4470335c 100644
 --- a/pkgs/by-name/op/opencode/package.nix
 +++ b/pkgs/by-name/op/opencode/package.nix
-@@ -164,8 +164,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         "tui"
-         "--subpackage"
-         "node_modules"
--        "--subpackage"
--        "models-dev-data"
-       ];
-     };
+@@ -12,10 +12,10 @@
+ 
+ let
+   opencode-node-modules-hash = {
+-    "aarch64-darwin" = "sha256-W/kIKKRt2rBbnb+42NaZ1PsHZPGJbtjB8kV/aP1iZKc=";
+-    "aarch64-linux" = "sha256-xDUT61afD8wk3z35NXtQGvZQpxQkN/CPWctVObYQECE=";
+-    "x86_64-darwin" = "sha256-Kumy9PeeCO3TQGDdS0Zw9/HlIIQT5O4wrBPGGyl73Og=";
+-    "x86_64-linux" = "sha256-VB7bikVFy8w82M6AkYXjsHx34CNHAGMgY69KISOokE4=";
++    "aarch64-darwin" = "sha256-TAeFDsHGFJnUyp20ec+Rxp4t1FrWKfbtnxsE8PnLS0o=";
++    "aarch64-linux" = "sha256-F056MWf2dNAO21ezEvWg689WUibtz4Q4mcSuDuSY5EM=";
++    "x86_64-darwin" = "sha256-AN1Ha/les1ByJGfVkLDibfxjPouC0tAZ//EN3vDi1Hc=";
++    "x86_64-linux" = "sha256-XIRV1QrgRHnpJyrgK9ITxH61dve7nWfVoCPs3Tc8nuU=";
    };
+   bun-target = {
+     "aarch64-darwin" = "bun-darwin-arm64";
+@@ -26,12 +26,12 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "0.3.22";
++  version = "0.3.43";
+   src = fetchFromGitHub {
+     owner = "sst";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yT6uaTEKYb/+A1WhP6AQW0hWMnmS9vlfLn1E57cnzn0=";
++    hash = "sha256-EM44FkMPPkRChuLcNEEK3n4dLc5uqnX7dHROsZXyr58=";
+   };
+ 
+   tui = buildGoModule {
+@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) version;
+     src = "${finalAttrs.src}/packages/tui";
+ 
+-    vendorHash = "sha256-G1vM8wxTTPpB1Oaxz2YI8AkirwG54A9i6Uq5e92ucyY=";
++    vendorHash = "sha256-/YxvM+HZM4aRqcjUiSX0D1DhhMJkmLdh7G4+fPqtnic=";
+ 
+     subPackages = [ "cmd/opencode" ];
+ 
