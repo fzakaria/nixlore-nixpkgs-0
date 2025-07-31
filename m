@@ -1,22 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Re-enable BPF support on powerpc64le
-Date: Thu, 31 Jul 2025 11:27:55 +0000
-Message-ID: <429053.c3139566574@nixpkgs.nixlore.dev>
-In-Reply-To: <429053@nixpkgs.nixlore.dev>
-References: <429053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
+Date: Thu, 31 Jul 2025 11:31:01 +0000
+Message-ID: <428972.c3139584381@nixpkgs.nixlore.dev>
+In-Reply-To: <428972@nixpkgs.nixlore.dev>
+References: <428972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429053#issuecomment-3139566574
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972#issuecomment-3139584381
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see a change in the derivation hash (`nix-instantiate -A systemd --argstr system powerpc64-unknown-linux-gnuabielfv1`, as well as `nix-instantiate -A pkgsCross.ppc64-elfv1.systemd --argstr system aarch64-linux` - that is, d5b6a55e1702a6d0be95b4e03e617d418ad48456 with the following cherry-picked on top:
+tuigreet works fine however on my desktop I like to login directly through the TTY without any DM. This seems to have changed the behaviour of that.
 
- - cc-wrapper: Workaround gnuabielfv{1,2} support deficiency on Clang
- - ncurses: Add patch to recognise linux-gnuabielfv{1,2}
- - kexec-tools: Only force ELFv2 on ppc64 when the platform settings aggree
- - this PR (vs without this PR)
+Previously, the boot logs would be cleared before the login prompt.
+And also, I was previously able to make TTY1 only ask for my username.
 
-How am I holding this wrong?
+Afaik it's this PR that seems to have broken both of these for me and I have no idea why.
