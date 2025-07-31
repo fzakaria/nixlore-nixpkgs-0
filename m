@@ -1,25 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/garage: set LimitNOFILE
-Date: Thu, 31 Jul 2025 09:09:05 +0000
-Message-ID: <429643.c3139148666@nixpkgs.nixlore.dev>
-In-Reply-To: <429643@nixpkgs.nixlore.dev>
-References: <429643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: 1.346.0 -> 1.351.0
+Date: Thu, 31 Jul 2025 09:10:51 +0000
+Message-ID: <429786.c3139154105@nixpkgs.nixlore.dev>
+In-Reply-To: <429786@nixpkgs.nixlore.dev>
+References: <429786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429643#issuecomment-3139148666
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429786#issuecomment-3139154105
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did test this change on our `garage` cluster with the following snippet and `garage.service` starts fine:
-```
-systemd.services.garage.serviceConfig = {
-    LimitNOFILE = 42000;
-};
-```
-
-```
-❯ sudo systemctl cat garage | grep Limit
-LimitNOFILE=42000
-```
+@NixOS/nixpkgs-merge-bot merge
