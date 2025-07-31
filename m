@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.packages.ghc865Binary.exceptions: fix the eval
-Date: Thu, 31 Jul 2025 07:27:27 +0000
-Message-ID: <429767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.packages.ghc865Binary.exceptions: fix the eval
+Date: Thu, 31 Jul 2025 07:27:28 +0000
+Message-ID: <429767.patch.8da9f3e10b1e@nixpkgs.nixlore.dev>
+In-Reply-To: <429767@nixpkgs.nixlore.dev>
+References: <429767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429767/commits/8da9f3e10b1ea9cb3c1607aca383c6f4d7f381c5
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,53 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 Without the change the eval fails as:
 
-    $ nix build --no-link -f. haskell.packages.ghc865Binary.exceptions
-    error: attribute 'exceptions_0_10_9' missing
-         at pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix:94:16:
-             93|   # This became a core library in ghc 8.10., so we don’t have an "exception" attribute anymore.
-             94|   exceptions = self.exceptions_0_10_9;
-               |                ^
-             95|
-         Did you mean exceptions_0_10_10?
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+  $ nix build --no-link -f. haskell.packages.ghc865Binary.exceptions
+  error: attribute 'exceptions_0_10_9' missing
+       at pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix:94:16:
+           93|   # This became a core library in ghc 8.10., so we don’t have an "exception" attribute anymore.
+           94|   exceptions = self.exceptions_0_10_9;
+             |                ^
+           95|
+       Did you mean exceptions_0_10_10?
 ---
+ pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix | 2 +-
+ pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429767
-base-commit: 3d00bd70aaf43901fc44887e9737c7a17f35c55a
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+index d4bd67400d81..3258dd341465 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+@@ -91,7 +91,7 @@ self: super: {
+   some = addBuildDepend self.base-orphans super.some;
+ 
+   # This became a core library in ghc 8.10., so we don’t have an "exception" attribute anymore.
+-  exceptions = self.exceptions_0_10_9;
++  exceptions = self.exceptions_0_10_10;
+ 
+   mime-string = disableOptimization super.mime-string;
+ }
+diff --git a/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix b/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix
+index 7b23cb9f4b07..56776f094cb9 100644
+--- a/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix
+@@ -40,7 +40,7 @@ self: super:
+   # GHCJS does not ship with the same core packages as GHC.
+   # https://github.com/ghcjs/ghcjs/issues/676
+   stm = doJailbreak self.stm_2_5_3_1;
+-  exceptions = dontCheck self.exceptions_0_10_9;
++  exceptions = dontCheck self.exceptions_0_10_10;
+ 
+   ## OTHER PACKAGES
+ 
