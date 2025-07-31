@@ -1,17 +1,27 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: add archiveReproducibilityWorkaround option
-Date: Thu, 31 Jul 2025 15:47:37 +0000
-Message-ID: <428377.r3075675994@nixpkgs.nixlore.dev>
-In-Reply-To: <428377@nixpkgs.nixlore.dev>
-References: <428377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/drupal: config extend
+Date: Thu, 31 Jul 2025 15:52:32 +0000
+Message-ID: <428153.rc2245777661@nixpkgs.nixlore.dev>
+In-Reply-To: <428153.rc2240685460@nixpkgs.nixlore.dev>
+References: <428153@nixpkgs.nixlore.dev> <428153.rc2240685460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428377#pullrequestreview-3075675994
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428153#discussion_r2245777661
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth, I've addressed all your comments, except I didn't move the script to a separate package yet, will do this later. I'll add a TODO list to the top post.
+> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
+> @@ -347,20 +387,28 @@ in
+> [...]
+>  
+> -                if [ ! -f "$settings" ]; then
+> +                if [ ! -f "$settings_file" ]; then
+>                    echo "Preparing settings.php for ${hostName}..."
+> -                  cp "$defaultSettings" "$settings_file"
+> +                  cp $defaultSettings $settings_file
+> +                  printf "\n\n// NixOS settings file import."
+> +                  printf "require dirname(__FILE__) . '/settings.nixos-${hostName}.php';\n" >> $settings_file
 
-@emilazy While some packages don't really use this, packages with user interface (CLI, WebUI, etc) might display version string, and it will show the template instead of the actual version. While we could fix this package by package as we currently do, I agree with @roberth's [comment](https://discourse.nixos.org/t/fetchfromgithub-and-the-versioneer-fixing-source-reproducibility/66539/4) that this warrants a more generic fix.
+Gotcha. I went ahead and implemented this in the bash script. The final code looks a bit strange because Bash here-document syntax is whitespace sensitive and I didn't want to use the `-EOF` syntax because that would require mixed tabs and spaces. Regardless, this works and Drupal is installable with the extra settings.
