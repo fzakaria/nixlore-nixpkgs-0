@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feed2imap-go: 1.7.2 -> 1.8.0
-Date: Thu, 31 Jul 2025 07:58:47 +0000
-Message-ID: <429591.merged.1753948727@nixpkgs.nixlore.dev>
-In-Reply-To: <429591@nixpkgs.nixlore.dev>
-References: <429591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: fix build for musl
+Date: Thu, 31 Jul 2025 08:16:43 +0000
+Message-ID: <429585.rc2244687773@nixpkgs.nixlore.dev>
+In-Reply-To: <429585.rc2244407997@nixpkgs.nixlore.dev>
+References: <429585@nixpkgs.nixlore.dev> <429585.rc2244407997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429591
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429585#discussion_r2244687773
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b94cb9104fb9a736652c5f4b6ddf5cc522e0151d.
+> diff --git a/pkgs/by-name/e2/e2fsprogs/package.nix b/pkgs/by-name/e2/e2fsprogs/package.nix
+> @@ -24,6 +24,14 @@ stdenv.mkDerivation rec {
+> [...]
+>    };
+>  
+> +  patches = [
+> +    (fetchurl {
+> +      name = "musl.patch";
+> +      url = "https://lore.kernel.org/linux-ext4/20250722194053.GO2672022@frogsfrogsfrogs/raw";
+> +      hash = "sha256-8I5bBZB9VA8wHXYJc8f9xSVBs1cTzj+5+4fVY/Ojvxw=";
+> +    })
+
+I would be surprised if the author's development git tree is something we can expect to have stable URLs, unlike the list archive.
