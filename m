@@ -1,35 +1,27 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wahay: init at 0.2
-Date: Thu, 31 Jul 2025 17:34:56 +0000
-Message-ID: <429517.rc2245998958@nixpkgs.nixlore.dev>
-In-Reply-To: <429517.patch.f3245b67d085@nixpkgs.nixlore.dev>
-References: <429517@nixpkgs.nixlore.dev> <429517.patch.f3245b67d085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] open-vm-tools: fix dlopen path to libguestStoreClient.so.0, fix vm-support script
+Date: Thu, 31 Jul 2025 17:37:11 +0000
+Message-ID: <429110.rc2246002775@nixpkgs.nixlore.dev>
+In-Reply-To: <429110.patch.f8218b54bda7@nixpkgs.nixlore.dev>
+References: <429110@nixpkgs.nixlore.dev> <429110.patch.f8218b54bda7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429517#discussion_r2245998958
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429110#discussion_r2246002775
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wahay/package.nix b/pkgs/by-name/wa/wahay/package.nix
-> @@ -0,0 +1,97 @@
+> diff --git a/pkgs/by-name/op/open-vm-tools/package.nix b/pkgs/by-name/op/open-vm-tools/package.nix
+> @@ -107,30 +108,44 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  nativeBuildInputs = [
-> +    gnumake
-> +    pkg-config
-> +    rubyPackages.sass
-> +    installShellFiles
-> +    wrapGAppsHook3
-> +  ];
-> +
+> +      --replace-fail "confdir = /etc/vmware-tools" "confdir = ''${prefix}/etc/vmware-tools" \
+> +      --replace-fail "/usr/bin" "''${prefix}/bin"
+> +    substituteInPlace services/vmtoolsd/Makefile.am \
+> +      --replace-fail "etc/vmware-tools" "''${prefix}/etc/vmware-tools" \
+> +      --replace-fail "\$(PAM_PREFIX)" "''${prefix}/\$(PAM_PREFIX)"
+> +    substituteInPlace vgauth/service/Makefile.am \
+> +      --replace-fail "/etc/vmware-tools/vgauth/schemas" "''${prefix}/etc/vmware-tools/vgauth/schemas" \
+> +      --replace-fail "\$(DESTDIR)/etc/vmware-tools/vgauth.conf" "''${prefix}/etc/vmware-tools/vgauth.conf"
 
-Still needed for the tests to pass successfully:
-
-```suggestion
-
-  nativeCheckInputs = [
-    writableTmpDirAsHomeHook
-  ];
-
-```
+These are great!
