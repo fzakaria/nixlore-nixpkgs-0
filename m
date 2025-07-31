@@ -1,64 +1,55 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages.awkward: 2.8.5 -> 2.8.9
-Date: Thu, 31 Jul 2025 10:59:47 +0000
-Message-ID: <429815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python312Packages.dask: 2025.7.0 -> 2025.10.0
+Date: Thu, 31 Jul 2025 10:59:48 +0000
+Message-ID: <429815.patch.1851598a8186@nixpkgs.nixlore.dev>
+In-Reply-To: <429815@nixpkgs.nixlore.dev>
+References: <429815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429815/commits/1851598a8186a7fe6e18d137a6a28edfea2aa8e0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff:
+https://github.com/dask/dask/compare/refs/tags/2025.7.0...refs/tags/2025.10.0
 
-- **python3Packages.dask: 2025.7.0 -> 2025.10.0**
-- **python3Packages.awkward-cpp: 47 -> 50**
-- **python3Packages.awkward: 2.8.5 -> 2.8.9**
-- **python3Packages.distributed: 2025.7.0 -> 2025.10.0**
-- **python3Packages.dask-awkward: 2025.5.0 -> 2025.9.0**
-- **python3Packages.coffea: 2025.7.3 -> 2025.10.0**
-- **python3Packages.uproot: 5.6.6 -> 5.6.7**
-
-cc @veprbl
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://docs.dask.org/en/latest/changelog.html
 ---
+ pkgs/development/python-modules/dask/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429815
-base-commit: 5e7ababe253edcfe77e728c2fdcc1f21b62436de
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index fd60adb945d1..9dee7a37aa21 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -38,14 +38,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "dask";
+-  version = "2025.7.0";
++  version = "2025.10.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dask";
+     repo = "dask";
+     tag = version;
+-    hash = "sha256-bwM4Q95YTEp9pDz6LmBLOeYjmi8nH8Cc/srZlXfEIlg=";
++    hash = "sha256-xPgMhydsFmwg0kyl3Lst1N+CsbbnsWdPOtkZ8BMPDR8=";
+   };
+ 
+   postPatch = ''
+@@ -121,11 +121,6 @@ buildPythonPackage rec {
+     "network"
+   ];
+ 
+-  disabledTests = [
+-    # UserWarning: Insufficient elements for `head`. 10 elements requested, only 5 elements available. Try passing larger `npartitions` to `head`.
+-    "test_set_index_head_nlargest_string"
+-  ];
+-
+   __darwinAllowLocalNetworking = true;
+ 
+   pythonImportsCheck = [
