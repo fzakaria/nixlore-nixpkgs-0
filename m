@@ -1,27 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "lukaswrz" <lukaswrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos: allow more things to be disabled
-Date: Thu, 31 Jul 2025 18:56:18 +0000
-Message-ID: <429695.rc2246158129@nixpkgs.nixlore.dev>
-In-Reply-To: <429695.rc2244722927@nixpkgs.nixlore.dev>
-References: <429695@nixpkgs.nixlore.dev> <429695.rc2244722927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpris-discord-rpc: 0.4.0 -> 0.5.0
+Date: Thu, 31 Jul 2025 18:57:48 +0000
+Message-ID: <429773.c3141030158@nixpkgs.nixlore.dev>
+In-Reply-To: <429773@nixpkgs.nixlore.dev>
+References: <429773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429695#discussion_r2246158129
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429773#issuecomment-3141030158
+X-GitHub-Login: lukaswrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-> @@ -8,41 +8,39 @@
-> [...]
-> +    pkgs.gnutar
-> +    pkgs.gzip
-> +    pkgs.xz
-> +    pkgs.less
-> +    pkgs.libcap
-> +    pkgs.ncurses
-> +    pkgs.netcat
-> +    config.programs.ssh.package
-
-Added it to corePackages from the ssh module.
+@NixOS/nixpkgs-merge-bot merge
