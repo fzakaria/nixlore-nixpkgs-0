@@ -1,15 +1,18 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brotli: Update the Internet-Draft link and package description
-Date: Thu, 31 Jul 2025 03:53:11 +0000
-Message-ID: <429684.c3138470563@nixpkgs.nixlore.dev>
-In-Reply-To: <429684@nixpkgs.nixlore.dev>
-References: <429684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.196.7 -> 0.197.3
+Date: Thu, 31 Jul 2025 03:58:34 +0000
+Message-ID: <429729.c3138480720@nixpkgs.nixlore.dev>
+In-Reply-To: <429729@nixpkgs.nixlore.dev>
+References: <429729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429684#issuecomment-3138470563
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429729#issuecomment-3138480720
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First of all, please check out the docs (last checklist item) on commit conventions. Tip: the title of both commits and PRs should have format "PACKAGE: CHANGES"
+
+nix-build was successful! Marking this PR as ready for review.
+
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/16637865918)
