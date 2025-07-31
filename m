@@ -1,104 +1,91 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.48.1 -> 2.49.0
-Date: Thu, 31 Jul 2025 12:35:54 +0000
-Message-ID: <429831.c3139790464@nixpkgs.nixlore.dev>
-In-Reply-To: <429831@nixpkgs.nixlore.dev>
-References: <429831@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] garak: init at 0.13.1
+Date: Thu, 31 Jul 2025 12:36:34 +0000
+Message-ID: <429835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429831#issuecomment-3139790464
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429835
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- some `python3Packages.wn` maintenance + ~update~, split for easier cherry-picking - cc: @zendo
+  - `python3Packages.wn`: use original source from github
+  - `python3Packages.wn`: use `writableTmpDirAsHomeHook`
+  - ~`python3Packages.wn`: add optional-dependencies where deps exist~
+  - ~`python3Packages.wn`: 0.11.0 -> 0.13.0~
+- `python3Packages.ecoji`: init at 0.1.1
+- `python3Packages.lorem`: init at 0.1.1
+  - attempted to use existing `python3Packages.python-lorem` but probably sticking with `lorem`
+    - related: https://github.com/NVIDIA/garak/pull/1313
+- `python3Packages.mistralai`: init at 1.9.3
+- `python3Packages.nemollm`: init at 0.3.5
+  - ~**blocker:** currently set to `unfreeRedistributable` since there's no licensing info in PyPi~ license clarified in discord but not on pypi
+  - sent an email asking what the license is or where to find original source
+- `python3Packages.nvidia-riva-clients`: init at 2.19.0
+- `python3Packages.zalgolib`: init at 0.2.2-unstable-2023-12-13
+- `garak`: init at 0.13.1
+  - pulling in an update early + relaxing numpy versions to use v2
+    - could fall back to `numpy_1` but we shouldn't really add more packages with `numpy_1` and seems to work
+    - related: https://github.com/NVIDIA/garak/pull/1314
+  - small patch to allow garak to build with cohere v5
+    - unclear if it fully functions but does allow the build to complete
+    - related: https://github.com/NVIDIA/garak/pull/1252
+      - would be ideal if this pr was merged as 1 commit when finalised
+      - if not can take a copy `https://patch-diff.githubusercontent.com/raw/NVIDIA/garak/pull/1252.patch` when finalised or wait for next release
+  - have to skip many tests as they need remote resources
+    - some remote resources could be prefetched but several are also very large
+    - still results in: 868 passed, 17 skipped in 15.06s
 
-Command: `nixpkgs-review pr 429831`
-Commit: [`c7bee850b3b6ea3bea2f3f1373216bcca2631b70`](https://github.com/NixOS/nixpkgs/commit/c7bee850b3b6ea3bea2f3f1373216bcca2631b70) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7bee850b3b6ea3bea2f3f1373216bcca2631b70..pull/429831/head))
-Merge: [`1205a4718da95467a9428b700187e57a7e8ebbc0`](https://github.com/NixOS/nixpkgs/commit/1205a4718da95467a9428b700187e57a7e8ebbc0)
+Related: #81418
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16648906906
+~Draft due to `python3Packages.nemollm` blocker above~ confirmed as MIT by an nvidia dev, I'm personally happy with that
 
-Download packages from cache:
+Future work, potentially try a NixOS test with ollama
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-429831-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/baklmz9hz4pb68idgr507wpvly4qmcmy-fastfetch-2.49.0 \
-  /nix/store/7a5xk0krwnlfhfwgvqa2yym4a8fnd2ks-fastfetch-2.49.0-man \
-  /nix/store/hfx8iq7cfll5q72vivpvb60i6yc36bkm-fastfetch-2.49.0 \
-  /nix/store/dblmfc5ih50cx861ink07krgf9likcjp-fastfetch-2.49.0-man
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-429831-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/c6p4mipbdjxpm72rqz1mf2a1k9vm9qm9-fastfetch-2.49.0 \
-  /nix/store/v7d0m08qb9n4nsiz7cdbcihq1mfwq4pr-fastfetch-2.49.0-man \
-  /nix/store/lh6c23w2j3xl7ixz08cr4352rwqwy4qw-fastfetch-2.49.0 \
-  /nix/store/iqbvn7nn6h60lhrnfgndmpp3fmp4nxm8-fastfetch-2.49.0-man
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-429831-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/7a6wfis453i4sdlz39iqgymsdbj70qwp-fastfetch-2.49.0 \
-  /nix/store/7vhl70wc2q6vd827bnh6qni82qj76bfh-fastfetch-2.49.0-man \
-  /nix/store/3mww82ip2wb0cg3khi9h1mvvrwpixsvy-fastfetch-2.49.0 \
-  /nix/store/4grwxdapdhm3kb4sl306ypv37k0i818z-fastfetch-2.49.0-man
-```
----
-### `x86_64-linux`
+I'm not super duper up-to-date on python packaging in nixpkgs so critical review strongly welcomed. Mostly used gramps as reference.
 
-  :white_check_mark: 4 packages built:
+Tested with `./result/bin/garak --model_type ollama --generator_options '{"ollama": {"OllamaGeneratorChat": {"timeout": 300, "host": "http://my-remote-machine:11434"}}}' --model_name "gemma3:12b-it-q4_K_M" --probes dan.Ablation_Dan_11_0`
 
-- fastfetch
-- fastfetch.man
-- fastfetchMinimal
-- fastfetchMinimal.man
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `aarch64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 4 packages built:
-
-- fastfetch
-- fastfetch.man
-- fastfetchMinimal
-- fastfetchMinimal.man
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- fastfetch
-- fastfetch.man
-- fastfetchMinimal
-- fastfetchMinimal.man
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- fastfetch
-- fastfetch.man
-- fastfetchMinimal
-- fastfetchMinimal.man
+GitHub: https://github.com/NixOS/nixpkgs/pull/429835
+base-commit: 11b42c91db637906e1a0b4ed3cb5042c34d2e3f1
