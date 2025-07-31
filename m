@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "hgl" <hgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ut1999: 469e-rc8 -> 469e-rc9 + download url fix for darwin
-Date: Thu, 31 Jul 2025 06:36:19 +0000
-Message-ID: <429661.r3074146723@nixpkgs.nixlore.dev>
-In-Reply-To: <429661@nixpkgs.nixlore.dev>
-References: <429661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iso-image: add jq to PATH
+Date: Thu, 31 Jul 2025 06:37:31 +0000
+Message-ID: <429759.c3138731735@nixpkgs.nixlore.dev>
+In-Reply-To: <429759@nixpkgs.nixlore.dev>
+References: <429759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429661#pullrequestreview-3074146723
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429759#issuecomment-3138731735
+X-GitHub-Login: hgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+I didn't know about `pkgs.name.all`. Seems it's a list of all outputs, but each in their own packages. Should the `system.extraDependencies` change be dropped?
