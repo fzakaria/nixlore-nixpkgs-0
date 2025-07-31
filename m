@@ -1,27 +1,15 @@
-From: "vog" <vog@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.{colombe,letters}: init at 0.12.0 resp. 0.4.0
-Date: Thu, 31 Jul 2025 13:41:52 +0000
-Message-ID: <429562.rc2245440879@nixpkgs.nixlore.dev>
-In-Reply-To: <429562.rc2243462293@nixpkgs.nixlore.dev>
-References: <429562@nixpkgs.nixlore.dev> <429562.rc2243462293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer: 1.13.1 -> 1.14.0
+Date: Thu, 31 Jul 2025 14:54:27 +0000
+Message-ID: <429605.c3140293167@nixpkgs.nixlore.dev>
+In-Reply-To: <429605@nixpkgs.nixlore.dev>
+References: <429605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429562#discussion_r2245440879
-X-GitHub-Login: vog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429605#issuecomment-3140293167
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/colombe/default.nix b/pkgs/development/ocaml-modules/colombe/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +in
-> +buildDunePackage {
-> +  inherit pname version;
-> +  minimalOCamlVersion = "4.03";
-> +  src = fetchFromGitHub {
-> +    owner = "mirage";
-> +    repo = pname;
-> +    rev = "v${version}";
-
-Fixed.
+@NixOS/nixpkgs-merge-bot merge
