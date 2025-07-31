@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jdelStrother" <jdelStrother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonlight: 1.3.23 -> 1.3.24
-Date: Thu, 31 Jul 2025 15:56:29 +0000
-Message-ID: <429885.patch.fade5b24a8a6@nixpkgs.nixlore.dev>
-In-Reply-To: <429885@nixpkgs.nixlore.dev>
-References: <429885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove-references-to: Fix sanitizing headers when filenames have spaces in
+Date: Thu, 31 Jul 2025 15:58:09 +0000
+Message-ID: <429882.c3140501883@nixpkgs.nixlore.dev>
+In-Reply-To: <429882@nixpkgs.nixlore.dev>
+References: <429882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429885/commits/fade5b24a8a6bff00ee80187e652b60d8b7608a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429882#issuecomment-3140501883
+X-GitHub-Login: jdelStrother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moonlight/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Oh, this might be unnecessary with https://github.com/NixOS/nixpkgs/pull/429880 .
 
-diff --git a/pkgs/by-name/mo/moonlight/package.nix b/pkgs/by-name/mo/moonlight/package.nix
-index 27bfe293adcf..a33f4c6d1a84 100644
---- a/pkgs/by-name/mo/moonlight/package.nix
-+++ b/pkgs/by-name/mo/moonlight/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "moonlight";
--  version = "1.3.23";
-+  version = "1.3.24";
- 
-   src = fetchFromGitHub {
-     owner = "moonlight-mod";
-     repo = "moonlight";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LVXO+V182R2KmNfTJjpYx/yYk97+Kvzul7gzSM72JJM=";
-+    hash = "sha256-qyKn4qHEpGqis82ALjsog0iH6nM8HKMl4y1KLazXT7I=";
-   };
- 
-   nativeBuildInputs = [
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-     buildInputs = [ nodejs_22 ];
- 
-     fetcherVersion = 1;
--    hash = "sha256-gmv0W4PluHoiZRSAJuBTDo3CjmJOM1ZHFbxrt7CsJaE=";
-+    hash = "sha256-Ij2jc5K0WpIIeI/iKXAdU+fxyqkWpkCuQSNqHvhkQS8=";
-   };
- 
-   env = {
+I still think that eval-usage in remove-references-to looks sketchy though, so maybe this is worth pulling in regardless? Happy to be proven wrong if I'm missing something though.
