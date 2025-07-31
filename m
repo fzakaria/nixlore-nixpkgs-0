@@ -1,69 +1,79 @@
 From: "Nojus" <contact@nojus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lsfg-vk: init at 1.0.0
-Date: Thu, 31 Jul 2025 00:33:34 +0000
-Message-ID: <429715.patch.701515705416@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lsfg-vk-ui: init at 1.0.0
+Date: Thu, 31 Jul 2025 00:33:35 +0000
+Message-ID: <429715.patch.1bb668b7eba1@nixpkgs.nixlore.dev>
 In-Reply-To: <429715@nixpkgs.nixlore.dev>
 References: <429715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429715/commits/7015157054164a3db69ced98263e9c50c7da0db3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429715/commits/1bb668b7eba161536e8860191d54e9c4f8a0a134
 X-GitHub-Login: pabloaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ls/lsfg-vk/package.nix | 44 +++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/ls/lsfg-vk/package.nix
+ pkgs/by-name/ls/lsfg-vk-ui/package.nix | 54 ++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/ls/lsfg-vk-ui/package.nix
 
-diff --git a/pkgs/by-name/ls/lsfg-vk/package.nix b/pkgs/by-name/ls/lsfg-vk/package.nix
+diff --git a/pkgs/by-name/ls/lsfg-vk-ui/package.nix b/pkgs/by-name/ls/lsfg-vk-ui/package.nix
 new file mode 100644
-index 000000000000..31910fcfaa7c
+index 000000000000..e40795eaf525
 --- /dev/null
-+++ b/pkgs/by-name/ls/lsfg-vk/package.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/ls/lsfg-vk-ui/package.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  fetchFromGitHub,
-+  cmake,
-+  vulkan-headers,
-+  llvmPackages,
++  rustPlatform,
++  pkg-config,
++  glib,
++  pango,
++  gdk-pixbuf,
++  gtk4,
++  libadwaita,
 +}:
 +
-+llvmPackages.stdenv.mkDerivation rec {
-+  pname = "lsfg-vk";
++rustPlatform.buildRustPackage rec {
++  pname = "lsfg-vk-ui";
 +  version = "1.0.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "PancakeTAS";
 +    repo = "lsfg-vk";
 +    tag = "v${version}";
-+    hash = "sha256-hWpuPH7mKbeMaLaRUwtlkNLy4lOnJEe+yd54L7y2kV0=";
-+    fetchSubmodules = true;
++    hash = "sha256-nIyVOil/gHC+5a+sH3vMlcqVhixjJaGWqXbyoh2Nqyw=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace VkLayer_LS_frame_generation.json \
-+      --replace-fail "liblsfg-vk.so" "$out/lib/liblsfg-vk.so"
-+  '';
++  cargoHash = "sha256-hIQRS/egIDU5Vu/1KWHtpt4S26h+9GadVr+lBAG2LDg=";
++
++  sourceRoot = "source/ui";
 +
 +  nativeBuildInputs = [
-+    llvmPackages.clang-tools
-+    llvmPackages.libllvm
-+    cmake
++    pkg-config
++    glib
 +  ];
 +
 +  buildInputs = [
-+    vulkan-headers
++    pango
++    gdk-pixbuf
++    gtk4
++    libadwaita
 +  ];
 +
++  postInstall = ''
++    install -Dm444 $src/ui/rsc/gay.pancake.lsfg-vk-ui.desktop $out/share/applications/gay.pancake.lsfg-vk-ui.desktop
++    install -Dm444 $src/ui/rsc/icon.png $out/share/icons/hicolor/256x256/apps/gay.pancake.lsfg-vk-ui.png
++  '';
++
 +  meta = {
-+    description = "Vulkan layer for frame generation (Requires owning Lossless Scaling)";
++    description = "Graphical configuration interface for lsfg-vk";
 +    homepage = "https://github.com/PancakeTAS/lsfg-vk/";
 +    changelog = "https://github.com/PancakeTAS/lsfg-vk/releases/tag/${src.tag}";
 +    license = lib.licenses.mit;
 +    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ pabloaul ];
++    mainProgram = "lsfg-vk-ui";
 +  };
 +}
