@@ -1,39 +1,52 @@
-From: "K900" <me@0upti.me>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] qt6.qtwebengine: drop unused git dependency
-Date: Thu, 31 Jul 2025 00:43:55 +0000
-Message-ID: <429719.patch.ce3414c7a60b@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] tcl,tk: 8.6.15 -> 8.6.16
+Date: Thu, 31 Jul 2025 00:43:56 +0000
+Message-ID: <429719.patch.b8ea17dbd3c1@nixpkgs.nixlore.dev>
 In-Reply-To: <429719@nixpkgs.nixlore.dev>
 References: <429719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429719/commits/ce3414c7a60b474db0e6cb3eba8773e89337814e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429719/commits/b8ea17dbd3c12fbe1110f89a162e84796436ec0f
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More git reverse closure reduction.
 ---
- pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/interpreters/tcl/8.6.nix | 4 ++--
+ pkgs/development/libraries/tk/8.6.nix     | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-index 4d484a5e7692..5b4b4d8185ef 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-@@ -9,7 +9,6 @@
-   coreutils,
-   fetchpatch2,
-   flex,
--  git,
-   gperf,
-   ninja,
-   pkg-config,
-@@ -75,7 +74,6 @@ qtModule {
-       bison
-       coreutils
-       flex
--      git
-       gperf
-       ninja
-       pkg-config
+diff --git a/pkgs/development/interpreters/tcl/8.6.nix b/pkgs/development/interpreters/tcl/8.6.nix
+index 1c6217e79d52..2c3a57df6b81 100644
+--- a/pkgs/development/interpreters/tcl/8.6.nix
++++ b/pkgs/development/interpreters/tcl/8.6.nix
+@@ -4,13 +4,13 @@ callPackage ./generic.nix (
+   args
+   // rec {
+     release = "8.6";
+-    version = "${release}.15";
++    version = "${release}.16";
+ 
+     # Note: when updating, the hash in pkgs/development/libraries/tk/8.6.nix must also be updated!
+ 
+     src = fetchurl {
+       url = "mirror://sourceforge/tcl/tcl${version}-src.tar.gz";
+-      sha256 = "sha256-hh4Vl1Py4vvW7BSEEDcVsL5WvjNXUiuFjTy7X4k//vE=";
++      hash = "sha256-kcuPphdxxjwmLvtVMFm3x61nV6+lhXr2Jl5LC9wqFKU=";
+     };
+   }
+ )
+diff --git a/pkgs/development/libraries/tk/8.6.nix b/pkgs/development/libraries/tk/8.6.nix
+index bb5f3e97da64..ca655c01ae44 100644
+--- a/pkgs/development/libraries/tk/8.6.nix
++++ b/pkgs/development/libraries/tk/8.6.nix
+@@ -11,7 +11,7 @@ callPackage ./generic.nix (
+ 
+     src = fetchurl {
+       url = "mirror://sourceforge/tcl/tk${tcl.version}-src.tar.gz";
+-      sha256 = "sha256-VQlp81N5+VKzAg86t7ndW/0Rwe98m3xqdfXEmsp5P+w=";
++      hash = "sha256-vp+U01ddSzCZ2EvDwQ3omU3y16pAUggXPHCcxASn5f4=";
+     };
+ 
+     patches = [
