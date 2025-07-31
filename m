@@ -1,40 +1,54 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] ghc: 9.8.4 -> 9.10.3; Stackage LTS: 23.27 -> 24.9
-Date: Thu, 31 Jul 2025 10:47:56 +0000
-Message-ID: <429810@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] haskell.packages.ghc912: drop obsolete overrides
+Date: Thu, 31 Jul 2025 10:47:57 +0000
+Message-ID: <429810.patch.380a1f7b76bc@nixpkgs.nixlore.dev>
+In-Reply-To: <429810@nixpkgs.nixlore.dev>
+References: <429810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810/commits/380a1f7b76bcff449d426fd8d434575a1e331c86
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
-
-This PR is the regular merge of the `haskell-updates` branch into `staging`. This time we are **upgrading our default GHC version from the 9.8 to the 9.10** series and Stackage LTS from 23 to 24 to match.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-A Stackage/default compiler upgrade is a big job, so we hope for contributions from outside the core @NixOS/haskell team. Try checking for the state of your favorite packages on Hydra and attempt to fix regressions.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
-More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
-
+All these packages are the default from Stackage now, curiously even the
+ghc-* packages that have >= 9.12 versions.
 ---
+ .../haskell-modules/configuration-ghc-9.12.x.nix   | 14 --------------
+ 1 file changed, 14 deletions(-)
 
-This is the follow-up to #424162. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429810
-base-commit: 5428c134e669f36e2d18228fe951f3ad70c78207
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+index 50cd0186f25e..14b04a92bfe6 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+@@ -73,29 +73,15 @@ with haskellLib;
+   # Hand pick versions that are compatible with ghc 9.12 and base 4.21
+   #
+ 
+-  extra = doDistribute self.extra_1_8;
+   htree = doDistribute self.htree_0_2_0_0;
+-  tagged = doDistribute self.tagged_0_8_9;
+-  time-compat = doDistribute self.time-compat_1_9_8;
+   extensions = doDistribute self.extensions_0_1_0_3;
+-  ghc-syntax-highlighter = doDistribute self.ghc-syntax-highlighter_0_0_13_0;
+-  ghc-lib = doDistribute self.ghc-lib_9_12_2_20250421;
+   ghc-exactprint = doDistribute self.ghc-exactprint_1_12_0_0;
+-  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_12_2_20250421;
+-  ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_12_0_0;
+-  hlint = doDistribute self.hlint_3_10;
+-  # fourmolu checks require Diff > 1.0, which is not yet supported by various other deps of hls.
+-  fourmolu = doDistribute (dontCheck self.fourmolu_0_18_0_0);
+-  ormolu = doDistribute self.ormolu_0_8_0_0;
+-  stylish-haskell = doDistribute self.stylish-haskell_0_15_1_0;
+-  apply-refact = doDistribute self.apply-refact_0_15_0_0;
+ 
+   #
+   # Jailbreaks
+   #
+ 
+   large-generics = doJailbreak super.large-generics; # base <4.20
+-  time-compat_1_9_8 = doJailbreak super.time-compat_1_9_8; # too strict lower bound on QuickCheck
+   cpphs = overrideCabal (drv: {
+     # jail break manually the conditional dependencies
+     postPatch = ''
