@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] rustc: un-mark broken for LLVM stdenv
-Date: Thu, 31 Jul 2025 11:21:38 +0000
-Message-ID: <429811.closed.1753960898@nixpkgs.nixlore.dev>
-In-Reply-To: <429811@nixpkgs.nixlore.dev>
-References: <429811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eos-installer: add missing xz dependency
+Date: Thu, 31 Jul 2025 11:24:43 +0000
+Message-ID: <429816.r3075010857@nixpkgs.nixlore.dev>
+In-Reply-To: <429816@nixpkgs.nixlore.dev>
+References: <429816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429811
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429816#pullrequestreview-3075010857
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
