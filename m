@@ -1,15 +1,15 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kopia: 0.20.1 -> 0.21.1
-Date: Thu, 31 Jul 2025 16:45:34 +0000
-Message-ID: <429323.c3140653693@nixpkgs.nixlore.dev>
-In-Reply-To: <429323@nixpkgs.nixlore.dev>
-References: <429323@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: crashes when attempting to start screenshare
+Date: Thu, 31 Jul 2025 17:31:33 +0000
+Message-ID: <429341.c3140806963@nixpkgs.nixlore.dev>
+In-Reply-To: <429341@nixpkgs.nixlore.dev>
+References: <429341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429323#issuecomment-3140653693
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429341#issuecomment-3140806963
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running `nix-shell maintainers/scripts/update.nix --argstr package kopia` works properly on my machine with this change :+1:
+c74638883aabd10cdd020ca8dad0435aaf967a8f works, but 1b1cb045a4e2f5f830488b5119707a83a2aa328b fails?! Or 4d3f28abcefa9b09a4694d9d61f9c9ab5d7da822?
