@@ -1,23 +1,19 @@
-From: "longregen" <longregen@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squid: remove knownVulnerabilities for 7.0+
-Date: Thu, 31 Jul 2025 16:57:14 +0000
-Message-ID: <429823.c3140691639@nixpkgs.nixlore.dev>
-In-Reply-To: <429823@nixpkgs.nixlore.dev>
-References: <429823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] garak: init at 0.13.1
+Date: Thu, 31 Jul 2025 16:59:38 +0000
+Message-ID: <429835.c3140699372@nixpkgs.nixlore.dev>
+In-Reply-To: <429835@nixpkgs.nixlore.dev>
+References: <429835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429823#issuecomment-3140691639
-X-GitHub-Login: longregen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429835#issuecomment-3140699372
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Welcome to nixpkgs! 👋
-> 
-> Please use `nixfmt` to fix the formatting issues.
+Looks like aarch64 darwin builds are failing due to narwhals segfaulting in the tests
 
-Thank you, really sorry; formatted.
+https://github.com/user-attachments/assets/95bf2edd-34ec-4de8-94e8-5971cae9fe60
 
-> Let's backport this since 25.05 also contains version 7.0.1.
-
-I'll follow https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests
+Added local networking for the x86_64 darwin build which is progressing
