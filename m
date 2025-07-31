@@ -1,42 +1,27 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] systemd: add bash to disallowedRequisites
-Date: Thu, 31 Jul 2025 22:39:59 +0000
-Message-ID: <429972.patch.294b2f54afb4@nixpkgs.nixlore.dev>
-In-Reply-To: <429972@nixpkgs.nixlore.dev>
-References: <429972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp-words: init at 2025-06-26
+Date: Thu, 31 Jul 2025 22:44:59 +0000
+Message-ID: <429971.rc2246523965@nixpkgs.nixlore.dev>
+In-Reply-To: <429971.patch.d131f4bdf515@nixpkgs.nixlore.dev>
+References: <429971@nixpkgs.nixlore.dev> <429971.patch.d131f4bdf515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429972/commits/294b2f54afb46198e382ffd941595bcbe0a137eb
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429971#discussion_r2246523965
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -333,6 +333,15 @@ in
+> [...]
+>    };
+>  
+> +  blink-cmp-words = super.blink-cmp-words.overrideAttrs {
+> +    dependencies = [ self.blink-cmp ];
+> +    nvimSkipModules = [
+> +      "blink-cmp-words.dictionary"
+> +      "blink-cmp-words.source"
+> +      "blink-cmp-words.thesaurus"
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 5cf58f5ccbe8..5e1585164c5c 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -64,6 +64,7 @@
-   withKexectools ? lib.meta.availableOn stdenv.hostPlatform kexec-tools,
-   kexec-tools,
-   bash,
-+  bashNonInteractive,
-   libmicrohttpd,
-   libfido2,
-   p11-kit,
-@@ -908,6 +909,11 @@ stdenv.mkDerivation (finalAttrs: {
-         )
-       );
- 
-+  disallowedRequisites = [
-+    bash
-+    bashNonInteractive
-+  ];
-+
-   passthru = {
-     # The `interfaceVersion` attribute below points out the incompatibilities
-     # between systemd versions. When the new systemd build is
+Can you add a short comment above these to explain why they need to be skipped please?
