@@ -1,17 +1,24 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "jdelStrother" <jdelStrother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-serve-ng: fails to launch with core dump
-Date: Thu, 31 Jul 2025 18:18:22 +0000
-Message-ID: <429791.c3140924754@nixpkgs.nixlore.dev>
-In-Reply-To: <429791@nixpkgs.nixlore.dev>
-References: <429791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove-references-to: Fix sanitizing headers when filenames have spaces in
+Date: Thu, 31 Jul 2025 18:22:09 +0000
+Message-ID: <429882.rc2246085212@nixpkgs.nixlore.dev>
+In-Reply-To: <429882.rc2245979399@nixpkgs.nixlore.dev>
+References: <429882@nixpkgs.nixlore.dev> <429882.rc2245979399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429791#issuecomment-3140924754
-X-GitHub-Login: agvantibo-again
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429882#discussion_r2246085212
+X-GitHub-Login: jdelStrother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this fixed with [#429867](https://github.com/NixOS/nixpkgs/pull/429867)?
+> diff --git a/pkgs/build-support/remove-references-to/remove-references-to.sh b/pkgs/build-support/remove-references-to/remove-references-to.sh
+> @@ -32,6 +32,6 @@ done
+>  
+>  for region in "${regions[@]}"; do
+>      for hook in "${fixupHooks[@]}"; do
+> -        eval "$hook" "$region"
+> +        "$hook" "$region"
+>      done
 
-I can't seem to get my system to build the package for this PR. I tried manually overriding the src attribute and/or importing your fork of nixpkgs, but the partial override fails to build and the import fails to eval due to flakes not providing builtins.currentSystem
+OK, pushed an experimental version
