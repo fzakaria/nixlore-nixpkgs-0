@@ -1,21 +1,24 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update vikunja.nix
-Date: Thu, 31 Jul 2025 03:21:51 +0000
-Message-ID: <429076.c3138431760@nixpkgs.nixlore.dev>
-In-Reply-To: <429076@nixpkgs.nixlore.dev>
-References: <429076@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: crashes when attempting to start screenshare
+Date: Thu, 31 Jul 2025 03:46:55 +0000
+Message-ID: <429341.c3138462266@nixpkgs.nixlore.dev>
+In-Reply-To: <429341@nixpkgs.nixlore.dev>
+References: <429341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429076#issuecomment-3138431760
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429341#issuecomment-3138462266
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, welcome to nixpkgs!
+> No PulseAudio daemon running, or not running as session daemon.
 
-Please format your code (you can run `nix fmt nixos/modules/services/web-apps/vikunja.nix` if flake commands are enabled) to keep the PR checks happy.
+Does it work if you disable all audio in your zoom settings?   Maybe it's failing to capture system audio and crashing out
 
-Also, update the PR title and commit message to follow the [commit convention](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) — something like `nixos/vikunja: add settings example` might be a good fit.
+I'm investigating an broken video acceleration issue with my `AMD Radeon 780M` and zen browser, I don't think it's related to your issue but if you suspect its video driver related you could try using nixGL to test that (nixGL at least temporarily solves video acceleration for zen for me)
 
-Personally, I think the phrase "as a Nix attribute set" is a bit redundant in the nixpkgs context.
+```sh
+nix profile install github:nix-community/nixGL --impure
+nixGL zoom
+```
