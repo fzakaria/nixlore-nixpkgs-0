@@ -1,10 +1,12 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] taskchampion-sync-server: 0.6.1 -> 0.7.0
-Date: Thu, 31 Jul 2025 18:14:37 +0000
-Message-ID: <429912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taskchampion-sync-server: 0.6.1 -> 0.7.0
+Date: Thu, 31 Jul 2025 18:14:38 +0000
+Message-ID: <429912.patch.f95f31ff2dfd@nixpkgs.nixlore.dev>
+In-Reply-To: <429912@nixpkgs.nixlore.dev>
+References: <429912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429912/commits/f95f31ff2dfd2e83fb15bec6cd3bca60524f989c
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 changelog: https://github.com/GothenburgBitFactory/taskchampion-sync-server/releases/tag/v0.7.0
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Masum Reza <50095635+JohnRTitor@users.noreply.github.com>
 ---
+ .../ta/taskchampion-sync-server/package.nix   | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/429912
-base-commit: f3ffa8b611855f5eac65b8de677a08443f1a9bcf
+diff --git a/pkgs/by-name/ta/taskchampion-sync-server/package.nix b/pkgs/by-name/ta/taskchampion-sync-server/package.nix
+index fbe747b5f35d..76b32312b44d 100644
+--- a/pkgs/by-name/ta/taskchampion-sync-server/package.nix
++++ b/pkgs/by-name/ta/taskchampion-sync-server/package.nix
+@@ -1,19 +1,32 @@
+ {
++  fetchFromGitHub,
+   lib,
++  openssl,
+   rustPlatform,
+-  fetchFromGitHub,
++  stdenv,
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "taskchampion-sync-server";
+-  version = "0.6.1";
++  version = "0.7.0";
+   src = fetchFromGitHub {
+     owner = "GothenburgBitFactory";
+     repo = "taskchampion-sync-server";
+     tag = "v${version}";
+-    hash = "sha256-spuTCRsF1uHTTWfOjkMRokZnBhqP53CPAi3WMJB3yq4=";
++    hash = "sha256-DNGugytc4dMjj8je4BpEjNjdrnTBnWc1MNeMqcdTr4s=";
++  };
++
++  cargoHash = "sha256-A0alSDqsqlAL0XW0rJ35rYcoyx2ndX/Xft9Qff/rr9I=";
++
++  env = {
++    # Use system openssl.
++    OPENSSL_DIR = lib.getDev openssl;
++    OPENSSL_LIB_DIR = "${lib.getLib openssl}/lib";
++    OPENSSL_NO_VENDOR = 1;
+   };
+ 
+-  cargoHash = "sha256-bsB/dPqPmzviHsGA8gtSew2PQdySNzifZ6dhu7XQ8IU=";
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    openssl
++  ];
+ 
+   meta = {
+     description = "Sync server for Taskwarrior 3";
