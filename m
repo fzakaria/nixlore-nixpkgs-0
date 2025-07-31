@@ -1,49 +1,33 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] komikku: 1.81.0 -> 1.82.0
-Date: Thu, 31 Jul 2025 12:05:34 +0000
-Message-ID: <429827.patch.ae550bd4a056@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] linux_testing: 6.16-rc6 -> 6.16-rc7
+Date: Thu, 31 Jul 2025 12:05:35 +0000
+Message-ID: <429827.patch.cf7434b60d0b@nixpkgs.nixlore.dev>
 In-Reply-To: <429827@nixpkgs.nixlore.dev>
 References: <429827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/ae550bd4a0565cf22a3f1532f94d6a9d2a505cfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/cf7434b60d0b678faf7199c6933ad69f84d92e6a
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f35dd680a2d2432f37d2a847c613390a880b708)
+(cherry picked from commit e82cff6cb4966bd83bc6f2b35c44a8ae72cb5b7c)
 ---
- pkgs/by-name/ko/komikku/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
-index bbfffa359945..30755a5ecfb2 100644
---- a/pkgs/by-name/ko/komikku/package.nix
-+++ b/pkgs/by-name/ko/komikku/package.nix
-@@ -23,7 +23,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.81.0";
-+  version = "1.82.0";
-   pyproject = false;
- 
-   src = fetchFromGitea {
-@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     tag = "v${version}";
--    hash = "sha256-k64bcJLKFUMy60a5zj740Pk3lGZ6vKaAv5HOHfoW9p4=";
-+    hash = "sha256-F+RlfnKnMqlPTk1iv79ah/UaEjd7Og+gV1YVsZqkIBk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -65,7 +65,6 @@ python3.pkgs.buildPythonApplication rec {
-     natsort
-     piexif
-     pillow
--    pillow-heif
-     curl-cffi
-     pygobject3
-     python-magic
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index eca0f7e2755a..ee03a4ae9eba 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.16-rc6",
+-        "hash": "sha256:03sz5gbnz1s763nlq2sbqk3bmjca24hq2n9wrpqhy6gyrd11s22f"
++        "version": "6.16-rc7",
++        "hash": "sha256:071xwskg7rpa6j09khdxzzccqp8a2fk68l0p2bn7ycr51pyywxz9"
+     },
+     "6.1": {
+         "version": "6.1.146",
