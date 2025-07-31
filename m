@@ -1,39 +1,17 @@
 From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vcg: 2023.12 -> 2025.07
-Date: Thu, 31 Jul 2025 13:39:36 +0000
-Message-ID: <427236.c3140019556@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jul 2025 13:39:55 +0000
+Message-ID: <427236.r3075489826@nixpkgs.nixlore.dev>
 In-Reply-To: <427236@nixpkgs.nixlore.dev>
 References: <427236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427236#issuecomment-3140019556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427236#pullrequestreview-3075489826
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427236`
-Commit: `9c0e8ab35d5a5e7db1b71145037e196cbc2fbfeb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- meshlab
-- openbrf
-- openmvs
-- python312Packages.pymeshlab (python313Packages.pymeshlab)
-- vcg
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- openmvs
-- vcg
+Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
