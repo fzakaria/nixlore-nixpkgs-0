@@ -1,15 +1,19 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redo-apenwarr: Fix failure with bash-5.3
-Date: Thu, 31 Jul 2025 07:01:01 +0000
-Message-ID: <429699.c3138783005@nixpkgs.nixlore.dev>
-In-Reply-To: <429699@nixpkgs.nixlore.dev>
-References: <429699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-lint: 25.6.1 -> 25.7.0
+Date: Thu, 31 Jul 2025 07:06:30 +0000
+Message-ID: <429747.r3074222189@nixpkgs.nixlore.dev>
+In-Reply-To: <429747@nixpkgs.nixlore.dev>
+References: <429747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429699#issuecomment-3138783005
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429747#pullrequestreview-3074222189
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed/reopened in an attempt to get rid of `HttpError: API rate limit exceeded` in some CI checks.
+Approved.
+
+Works as intended, thanks @r-ryantm <3
+
+Reviewed-by: robsliwi <robsliwi@users.noreply.github.com>
