@@ -1,15 +1,53 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] force-riscv: init at 0.9.0-unstable-2023-10-17
-Date: Thu, 31 Jul 2025 02:42:05 +0000
-Message-ID: <429179.r3073822824@nixpkgs.nixlore.dev>
-In-Reply-To: <429179@nixpkgs.nixlore.dev>
-References: <429179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lswmi: init at 1.2.0
+Date: Thu, 31 Jul 2025 02:48:16 +0000
+Message-ID: <429057.c3138391485@nixpkgs.nixlore.dev>
+In-Reply-To: <429057@nixpkgs.nixlore.dev>
+References: <429057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429179#pullrequestreview-3073822824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429057#issuecomment-3138391485
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 429057`
+
+Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/16638510697
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lswmi
+- lswmi.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lswmi
+- lswmi.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- lswmi
+- lswmi.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- lswmi
+- lswmi.dist
