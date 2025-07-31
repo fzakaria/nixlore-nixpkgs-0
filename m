@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "timoteuszelle" <timoteuszelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_veloren_0.16.0_=E2=86=92_0.17.0?=
-Date: Thu, 31 Jul 2025 06:13:43 +0000
-Message-ID: <428622.c3138683304@nixpkgs.nixlore.dev>
-In-Reply-To: <428622@nixpkgs.nixlore.dev>
-References: <428622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] framework-led-matrix-monitor: init at 1.0.0
+Date: Thu, 31 Jul 2025 08:24:31 +0000
+Message-ID: <428617.c3139012549@nixpkgs.nixlore.dev>
+In-Reply-To: <428617@nixpkgs.nixlore.dev>
+References: <428617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428622#issuecomment-3138683304
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428617#issuecomment-3139012549
+X-GitHub-Login: timoteuszelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update is in master, you can track the progress with: https://nixpk.gs/pr-tracker.html?pr=429008
+> Yup, you got it right. I can't test rn, but looks good so far
 
-For 25.05: https://nixpk.gs/pr-tracker.html?pr=429758
+The app use case is tied to hardware, do you have a FW16? "https://frame.work/nl/en/products/16-led-matrix"
