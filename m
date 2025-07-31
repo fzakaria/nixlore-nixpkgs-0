@@ -1,37 +1,32 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] nixos/release-notes: add notes for prosody 13.0.0.
-Date: Thu, 31 Jul 2025 22:23:05 +0000
-Message-ID: <429967.patch.ccefdbb5873d@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] nixos/prosody: fix message reactions and moderation in muc's
+Date: Thu, 31 Jul 2025 22:23:06 +0000
+Message-ID: <429967.patch.e42cceb90c49@nixpkgs.nixlore.dev>
 In-Reply-To: <429967@nixpkgs.nixlore.dev>
 References: <429967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429967/commits/ccefdbb5873d85888d18e2cda44ef6e1d5a9671e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429967/commits/e42cceb90c490aa5bb0a1c82e9601febadd3f84b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It took us over 3 hours to figure this out, I want to cry :,(
 ---
- nixos/doc/manual/release-notes/rl-2511.section.md | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ nixos/modules/services/networking/prosody.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 4f51b1e520e6..d199c9526b6b 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -107,6 +107,14 @@
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+index 1cb047c9b125..d1de1854c938 100644
+--- a/nixos/modules/services/networking/prosody.nix
++++ b/nixos/modules/services/networking/prosody.nix
+@@ -567,7 +567,7 @@ let
  
- - The `dovecot` systemd service was renamed from `dovecot2` to `dovecot`. The former is now just an alias. Update any overrides on the systemd unit to the new name.
- 
-+- `Prosody` has been updated to major release 13 which removed some obsoleted modules and brought a couple of major and breaking changes:
-+  - The `http_files` module is now disabled by default because it now requires `http_files_dir` to be configured.
-+  - The `vcard_muc` module has been removed and got replaced by the inbuilt `muc_vcard` module.
-+  - The `http_upload` module has been removed and you must migrate to the `http_file_share` module to stay XEP-0423 compliant. The `httpFileShare` options got expanded to better facility that.
-+  - The `admin_shell` module is now always being loaded to make `prosodyctl` functional.
-+  - The `mime_types_file` setting is now set to `"${pkgs.mailcap}/etc/mime.types"` to prevent errors.
-+  For a complete list of changes, please see [their announcement](https://blog.prosody.im/prosody-13.0.0-released/).
-+
- - The `yeahwm` package and `services.xserver.windowManager.yeahwm` module were removed due to the package being broken and unmaintained upstream.
- 
- - The `services.postgresql` module now sets up a systemd unit `postgresql.target`. Depending on `postgresql.target` guarantees that postgres is in read-write mode and initial/ensure scripts were executed. Depending on `postgresql.service` only guarantees a read-only connection.
+       ${lib.concatMapStrings (muc: ''
+         Component ${toLua muc.domain} "muc"
+-            modules_enabled = {${optionalString cfg.modules.mam ''" muc_mam";''}${optionalString muc.allowners_muc ''" muc_allowners";''} }
++            modules_enabled = {${optionalString cfg.modules.mam ''" muc_mam",''}${optionalString muc.allowners_muc ''" muc_allowners",''} }
+             name = ${toLua muc.name}
+             restrict_room_creation = ${toLua muc.restrictRoomCreation}
+             max_history_messages = ${toLua muc.maxHistoryMessages}
