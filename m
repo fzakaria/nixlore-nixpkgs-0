@@ -1,30 +1,31 @@
 From: "Andrea Ciceri" <andrea.ciceri@autistici.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] python3Packages.python-secp256k1-cardano: add aciceri as maintainer
-Date: Thu, 31 Jul 2025 14:08:22 +0000
-Message-ID: <429859.patch.2d35c1fc391e@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] python3Packages.uplc: add aciceri as maintainer
+Date: Thu, 31 Jul 2025 14:08:23 +0000
+Message-ID: <429859.patch.e56eaf00471c@nixpkgs.nixlore.dev>
 In-Reply-To: <429859@nixpkgs.nixlore.dev>
 References: <429859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429859/commits/2d35c1fc391e631b64943ec76533f0ab94d4bb8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429859/commits/e56eaf00471cb43a92b4e22b5869339557ba556b
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-secp256k1-cardano/default.nix         | 2 +-
+ pkgs/development/python-modules/uplc/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/python-secp256k1-cardano/default.nix b/pkgs/development/python-modules/python-secp256k1-cardano/default.nix
-index dff2950d19fd..ce5b0ad023da 100644
---- a/pkgs/development/python-modules/python-secp256k1-cardano/default.nix
-+++ b/pkgs/development/python-modules/python-secp256k1-cardano/default.nix
-@@ -43,6 +43,6 @@ buildPythonPackage {
-     homepage = "https://github.com/OpShin/python-secp256k1";
-     description = "Fork of python-secp256k1, fixing the commit hash of libsecp256k1 to a Cardano compatible version";
-     license = with lib.licenses; [ mit ];
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [ aciceri ];
+diff --git a/pkgs/development/python-modules/uplc/default.nix b/pkgs/development/python-modules/uplc/default.nix
+index dfd78c86af0f..02970d581f6c 100644
+--- a/pkgs/development/python-modules/uplc/default.nix
++++ b/pkgs/development/python-modules/uplc/default.nix
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+     description = "Python implementation of untyped plutus language core";
+     homepage = "https://github.com/OpShin/uplc";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ aciceri ];
+     mainProgram = "opshin";
    };
  }
