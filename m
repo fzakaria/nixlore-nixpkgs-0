@@ -1,57 +1,64 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-tools: Fix build of vkcube
-Date: Thu, 31 Jul 2025 00:44:01 +0000
-Message-ID: <429720.patch.99260d551025@nixpkgs.nixlore.dev>
-In-Reply-To: <429720@nixpkgs.nixlore.dev>
-References: <429720@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] Revert "hdr10plus: decouple the src from hdr10plus_tool"
+Date: Thu, 31 Jul 2025 00:44:02 +0000
+Message-ID: <429719.patch.8acee0c6a9bb@nixpkgs.nixlore.dev>
+In-Reply-To: <429719@nixpkgs.nixlore.dev>
+References: <429719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429720/commits/99260d551025f739975b7307358588b9f4bfa368
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429719/commits/8acee0c6a9bb1f24a28123cc0543ccf06539c53b
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vu/vulkan-tools/package.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+This reverts commit 7f75ff0da259ffaa91c2864bbcdbcdc08cef5663.\
 
-diff --git a/pkgs/by-name/vu/vulkan-tools/package.nix b/pkgs/by-name/vu/vulkan-tools/package.nix
-index 3b37dea8f772..313d33c48aa2 100644
---- a/pkgs/by-name/vu/vulkan-tools/package.nix
-+++ b/pkgs/by-name/vu/vulkan-tools/package.nix
-@@ -20,6 +20,7 @@
-   wayland-protocols,
-   wayland-scanner,
-   moltenvk,
-+  fetchpatch,
+This is no longer needed as staging has cargo-c 0.10.14.
+The workaround was for https://github.com/NixOS/nixpkgs/pull/426181#issuecomment-3092161469
+---
+ pkgs/by-name/hd/hdr10plus/package.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/hd/hdr10plus/package.nix b/pkgs/by-name/hd/hdr10plus/package.nix
+index ee57905180f1..1c466b21851a 100644
+--- a/pkgs/by-name/hd/hdr10plus/package.nix
++++ b/pkgs/by-name/hd/hdr10plus/package.nix
+@@ -4,7 +4,6 @@
+   rust,
+   rustPlatform,
+   hdr10plus_tool,
+-  fetchFromGitHub,
+   cargo-c,
+   fontconfig,
  }:
+@@ -17,26 +16,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   __structuredAttrs = true;
  
- stdenv.mkDerivation rec {
-@@ -33,7 +34,15 @@ stdenv.mkDerivation rec {
-     hash = "sha256-47RVuhK9NDtOazG4awTjwbZSnG+thGw6GpyKmcCgWpQ=";
-   };
+   pname = "hdr10plus";
+-  # Version of the library, not the tool
+-  # See https://github.com/quietvoid/hdr10plus_tool/blob/main/hdr10plus/Cargo.toml
+-  version = "2.1.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "quietvoid";
+-    repo = "hdr10plus_tool";
+-    # repo release snapshots are versioned per the tool
+-    # https://github.com/quietvoid/hdr10plus_tool/releases/latest
+-    tag = "1.7.0";
+-    hash = "sha256-eueB+ZrOrnySEwUpCTvC4qARCsDcHJhm088XepLTlOE=";
+-  };
+-
+-  cargoHash = "sha256-3D0HjDtKwYoi9bpQnosC/TPNBjfiWi5m1CH1eGQpGg0=";
++  version = "2.1.4";
  
--  patches = [ ./wayland-scanner.patch ];
-+  patches = [
-+    ./wayland-scanner.patch
-+    # Fixes build of vkcube
-+    (fetchpatch {
-+      name = "remove-pkg-config-lib-names.patch";
-+      url = "https://patch-diff.githubusercontent.com/raw/KhronosGroup/Vulkan-Tools/pull/1134.patch";
-+      hash = "sha256-MX9jaxs3KK2stWwotGkZLS1WCUg0XUGJPyi440ltlCg=";
-+    })
-+  ];
+   outputs = [
+     "out"
+     "dev"
+   ];
  
-   nativeBuildInputs = [
-     cmake
-@@ -70,9 +79,6 @@ stdenv.mkDerivation rec {
-   env.PKG_CONFIG_WAYLAND_SCANNER_WAYLAND_SCANNER = lib.getExe buildPackages.wayland-scanner;
++  inherit (hdr10plus_tool) src cargoDeps cargoHash;
++
+   nativeBuildInputs = [ cargo-c ];
+   buildInputs = [ fontconfig ];
  
-   cmakeFlags = [
--    # Temporarily disabled, see https://github.com/KhronosGroup/Vulkan-Tools/issues/1130
--    # FIXME: remove when fixed upstream
--    "-DBUILD_CUBE=OFF"
-     # Don't build the mock ICD as it may get used instead of other drivers, if installed
-     "-DBUILD_ICD=OFF"
-     # vulkaninfo loads libvulkan using dlopen, so we have to add it manually to RPATH
