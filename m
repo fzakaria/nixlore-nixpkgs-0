@@ -1,15 +1,22 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_[Backport_release-25.05]_microsoft-edge:_138.0.?= =?utf-8?q?3351.95_->_138.0.3351.=E2=80=A6?=
-Date: Thu, 31 Jul 2025 12:06:58 +0000
-Message-ID: <429827.patch.ccb74d352282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [Backport release-25.05] opencode: 0.2.33 -> 0.3.85
+Date: Thu, 31 Jul 2025 12:07:02 +0000
+Message-ID: <429827.c3139701345@nixpkgs.nixlore.dev>
 In-Reply-To: <429827@nixpkgs.nixlore.dev>
 References: <429827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/ccb74d3522820928e57ce1510000b716c4b2c10c
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827#issuecomment-3139701345
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ccb74d3522820928e57ce1510000b716c4b2c10c is a merge and has no patch of its own.]
+The PR's base branch is set to master, but 5758 commits from the release-25.05 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the release-25.05 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-25.05
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
+  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 739cb499d607474da33fbb55249cf238fbf75111
+  git push --force-with-lease
+  ```
