@@ -1,35 +1,123 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] haskellPackages.system-filepath: disable chell-quickcheck test suite
-Date: Thu, 31 Jul 2025 10:48:22 +0000
-Message-ID: <429810.patch.4fd88c333935@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] haskellPackages.diagrams-input: 0.1.3.1 -> 0.1.5
+Date: Thu, 31 Jul 2025 10:48:23 +0000
+Message-ID: <429810.patch.84ece926a657@nixpkgs.nixlore.dev>
 In-Reply-To: <429810@nixpkgs.nixlore.dev>
 References: <429810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810/commits/4fd88c333935d715b6a6823654885839ba99369d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810/commits/84ece926a6577cc97a9f9897d217b80e73626417
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-chell-quickcheck can't be built with QuickCheck >= 2.15 unfortunately,
-something we should look into in the future.
+The necessary data-default version is now part of Stackage.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../configuration-hackage2nix/main.yaml       |  2 -
+ .../haskell-modules/hackage-packages.nix      | 72 -------------------
+ 2 files changed, 74 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index be1735331bc2..3712afc88fe1 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1821,6 +1821,10 @@ with haskellLib;
-         }) super.optparse-applicative
-       );
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 965eacaccec5..943c5101761d 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -26,8 +26,6 @@
+ # keep-sorted start skip_lines=1 case=no numeric=yes
+ default-package-overrides:
+   - chs-cabal == 0.1.1.2 # matches Cabal 3.12 (GHC 9.10)
+-  # 2024-12-23: last version to be compatible with Stackage LTS 22/23 (due to data-default)
+-  - diagrams-input < 0.1.4
+   - extensions == 0.1.0.2 # matches Cabal 3.12 (GHC 9.10)
+   # 2021-11-09: ghc-bignum is bundled starting with 9.0.1; only 1.0 builds with GHCs prior to 9.2.1
+   - ghc-bignum == 1.0
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 314e648e704d..cf9c458220e1 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -190345,77 +190345,6 @@ self: {
+   ) { };
  
-+  # chell-quickcheck doesn't work with QuickCheck >= 2.15 with no known fix yet
-+  # https://github.com/typeclasses/chell/issues/5
-+  system-filepath = dontCheck super.system-filepath;
-+
-   # Tests rely on `Int` being 64-bit: https://github.com/hspec/hspec/issues/431.
-   # Also, we need QuickCheck-2.14.x to build the test suite, which isn't easy in LTS-16.x.
-   # So let's not go there and just disable the tests altogether.
+   "diagrams-input" = callPackage (
+-    {
+-      mkDerivation,
+-      attoparsec,
+-      base,
+-      base64-bytestring,
+-      blaze-builder,
+-      blaze-markup,
+-      bytestring,
+-      colour,
+-      conduit,
+-      conduit-extra,
+-      containers,
+-      css-text,
+-      data-default,
+-      diagrams-core,
+-      diagrams-lib,
+-      digits,
+-      either,
+-      JuicyPixels,
+-      linear,
+-      resourcet,
+-      semigroups,
+-      split,
+-      system-filepath,
+-      text,
+-      transformers,
+-      unordered-containers,
+-      vector,
+-      xml-conduit,
+-      xml-types,
+-    }:
+-    mkDerivation {
+-      pname = "diagrams-input";
+-      version = "0.1.3.1";
+-      sha256 = "1xnpgw1dkfa28l03g5cp24khzmb96vv6ws985sxi472ig76ygfwd";
+-      libraryHaskellDepends = [
+-        attoparsec
+-        base
+-        base64-bytestring
+-        blaze-builder
+-        blaze-markup
+-        bytestring
+-        colour
+-        conduit
+-        conduit-extra
+-        containers
+-        css-text
+-        data-default
+-        diagrams-core
+-        diagrams-lib
+-        digits
+-        either
+-        JuicyPixels
+-        linear
+-        resourcet
+-        semigroups
+-        split
+-        system-filepath
+-        text
+-        transformers
+-        unordered-containers
+-        vector
+-        xml-conduit
+-        xml-types
+-      ];
+-      description = "Parse raster and SVG files for diagrams";
+-      license = lib.licenses.bsd3;
+-    }
+-  ) { };
+-
+-  "diagrams-input_0_1_5" = callPackage (
+     {
+       mkDerivation,
+       attoparsec,
+@@ -190483,7 +190412,6 @@ self: {
+       ];
+       description = "Parse raster and SVG files for diagrams";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+     }
+   ) { };
+ 
