@@ -1,27 +1,29 @@
-From: "dvn0" <dvn0@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wahay: init at 0.2
-Date: Thu, 31 Jul 2025 18:04:19 +0000
-Message-ID: <429517.rc2246053151@nixpkgs.nixlore.dev>
-In-Reply-To: <429517.rc2245998958@nixpkgs.nixlore.dev>
-References: <429517@nixpkgs.nixlore.dev> <429517.rc2245998958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: fix tests on Darwin with recent Nix/Lix
+Date: Thu, 31 Jul 2025 18:14:46 +0000
+Message-ID: <429407.c3140915931@nixpkgs.nixlore.dev>
+In-Reply-To: <429407@nixpkgs.nixlore.dev>
+References: <429407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429517#discussion_r2246053151
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429407#issuecomment-3140915931
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wahay/package.nix b/pkgs/by-name/wa/wahay/package.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    gnumake
-> +    pkg-config
-> +    rubyPackages.sass
-> +    installShellFiles
-> +    wrapGAppsHook3
-> +  ];
-> +
+## `nixpkgs-review` result
 
-Oops, missed that one. Applied
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 429407 --package libarchive`
+Commit: `76a80617b12c2d4b36cd07d5d67bb52a356751d5`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- libarchive
+- libarchive.dev (libarchive.dev.dev, libarchive.dev.lib)
+- libarchive.lib (libarchive.lib.dev, libarchive.lib.lib)
