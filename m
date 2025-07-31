@@ -1,37 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-dns: 3.4.7 -> 3.4.8
-Date: Thu, 31 Jul 2025 07:21:25 +0000
-Message-ID: <429766.patch.6c8b9347b418@nixpkgs.nixlore.dev>
-In-Reply-To: <429766@nixpkgs.nixlore.dev>
-References: <429766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: fix pkgsLLVM
+Date: Thu, 31 Jul 2025 07:22:49 +0000
+Message-ID: <429745.rc2244567218@nixpkgs.nixlore.dev>
+In-Reply-To: <429745.patch.37c260304c5a@nixpkgs.nixlore.dev>
+References: <429745@nixpkgs.nixlore.dev> <429745.patch.37c260304c5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429766/commits/6c8b9347b418eea2c59082a32c80fee2e43591c2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429745#discussion_r2244567218
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e186d064fee9b9fdec57710e4dae17cae3b1c823)
----
- pkgs/by-name/kn/knot-dns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
 
-diff --git a/pkgs/by-name/kn/knot-dns/package.nix b/pkgs/by-name/kn/knot-dns/package.nix
-index 5cadd628bffb..60244c2cf8c5 100644
---- a/pkgs/by-name/kn/knot-dns/package.nix
-+++ b/pkgs/by-name/kn/knot-dns/package.nix
-@@ -33,11 +33,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.4.7";
-+  version = "3.4.8";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "sha256-3TRspvOvq83F6boJ3WZ7AQWQu2akL0VBAh+51vBz2sw=";
-+    sha256 = "sha256-ZzCnPb/BLXnYAA/+ItNtBot0Z+dL7h6xIqxJNezqSfk=";
-   };
- 
-   outputs = [
+We don't need to set set the rpath here if we correct https://github.com/NixOS/nixpkgs/pull/320432#discussion_r2244235010.
+We can also remove the fake libgcc here since it was already added in #330037.
