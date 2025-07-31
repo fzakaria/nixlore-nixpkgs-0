@@ -1,15 +1,27 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: fix build for musl
-Date: Thu, 31 Jul 2025 05:49:40 +0000
-Message-ID: <429585.c3138637967@nixpkgs.nixlore.dev>
-In-Reply-To: <429585@nixpkgs.nixlore.dev>
-References: <429585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.{colombe,letters}: init at 0.12.0 resp. 0.4.0
+Date: Thu, 31 Jul 2025 06:14:44 +0000
+Message-ID: <429562.rc2244445543@nixpkgs.nixlore.dev>
+In-Reply-To: <429562.rc2243462293@nixpkgs.nixlore.dev>
+References: <429562@nixpkgs.nixlore.dev> <429562.rc2243462293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429585#issuecomment-3138637967
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429562#discussion_r2244445543
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should close https://github.com/NixOS/nixpkgs/pull/425678.
+> diff --git a/pkgs/development/ocaml-modules/colombe/default.nix b/pkgs/development/ocaml-modules/colombe/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +in
+> +buildDunePackage {
+> +  inherit pname version;
+> +  minimalOCamlVersion = "4.03";
+> +  src = fetchFromGitHub {
+> +    owner = "mirage";
+> +    repo = pname;
+> +    rev = "v${version}";
+
+What is the rationale behind duplicating the pname?
