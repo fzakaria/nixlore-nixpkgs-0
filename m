@@ -1,17 +1,22 @@
-From: "Craftzman7" <Craftzman7@users.noreply.github.com>
+From: "BlitDev" <BlitDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cypress: 14.5.2 -> 14.5.3
-Date: Thu, 31 Jul 2025 17:12:37 +0000
-Message-ID: <429865.r3076278036@nixpkgs.nixlore.dev>
-In-Reply-To: <429865@nixpkgs.nixlore.dev>
-References: <429865@nixpkgs.nixlore.dev>
+Subject: Renaming of the NekoRay project (nekoray)
+Date: Thu, 31 Jul 2025 17:17:43 +0000
+Message-ID: <429902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429865#pullrequestreview-3076278036
-X-GitHub-Login: Craftzman7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429902
+X-GitHub-Login: BlitDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hello, I noticed that NekoRay was recently renamed to **Throne**. Will the package be renamed, or will a new one be created (it seems that Throne and NekoRay are not compatible with each other)?
 
-Reviewed-by: Craftzman7 <Craftzman7@users.noreply.github.com>
+https://github.com/user-attachments/assets/ec765225-6414-4d79-a873-308570637c46
+
+---
+Notify maintainers:
+@TomaSajt @Aleksanaa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/429902
