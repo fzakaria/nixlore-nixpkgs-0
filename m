@@ -1,17 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Re-enable BPF support on powerpc64le
-Date: Thu, 31 Jul 2025 11:39:08 +0000
-Message-ID: <429053.c3139625035@nixpkgs.nixlore.dev>
-In-Reply-To: <429053@nixpkgs.nixlore.dev>
-References: <429053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
+Date: Thu, 31 Jul 2025 12:05:14 +0000
+Message-ID: <428972.c3139695930@nixpkgs.nixlore.dev>
+In-Reply-To: <428972@nixpkgs.nixlore.dev>
+References: <428972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429053#issuecomment-3139625035
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972#issuecomment-3139695930
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's for powerpc64**le**-linux. So either `-A systemd --argstr crossSystem powerpc64le-linux` or `-A pkgsCross.powernv.systemd`.
+Ok, here's a minimal reproducer: https://gist.github.com/ElvishJerricco/e48af9466cb370fcfa32f3b50b50267f
 
-(This one should work without applying any other commits, unless something seriously broke about ppc64le cross since I opened this)
+It seems you have `uwsm` enabled, which is enabling `services.displayManager.enable`. Now, I would think that without any actual display-manager configured, this would not have such consequences. But it appears to be doing something unexpected... Nonetheless, having `services.displayManager.enable` set to `true` and using `getty@tty1` anyway is a little odd.
