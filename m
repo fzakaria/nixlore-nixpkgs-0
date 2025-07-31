@@ -1,15 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrtag: init at 0.15.0
-Date: Thu, 31 Jul 2025 03:51:04 +0000
-Message-ID: <429725.c3138467279@nixpkgs.nixlore.dev>
-In-Reply-To: <429725@nixpkgs.nixlore.dev>
-References: <429725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brotli: Update the Internet-Draft link and package description
+Date: Thu, 31 Jul 2025 03:53:11 +0000
+Message-ID: <429684.c3138470563@nixpkgs.nixlore.dev>
+In-Reply-To: <429684@nixpkgs.nixlore.dev>
+References: <429684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429725#issuecomment-3138467279
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429684#issuecomment-3138470563
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep, i was just confirming that the updateScript and the test works before pushing the squashed commit
+First of all, please check out the docs (last checklist item) on commit conventions. Tip: the title of both commits and PRs should have format "PACKAGE: CHANGES"
