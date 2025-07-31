@@ -1,199 +1,55 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] garak: init at 0.13.1
-Date: Thu, 31 Jul 2025 13:02:15 +0000
-Message-ID: <429835.c3139894524@nixpkgs.nixlore.dev>
-In-Reply-To: <429835@nixpkgs.nixlore.dev>
-References: <429835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprlock: 0.9.0 -> 0.9.1
+Date: Thu, 31 Jul 2025 13:03:14 +0000
+Message-ID: <429846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429835#issuecomment-3139894524
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429846
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+[CHANGELOG](https://github.com/hyprwm/hyprlock/releases/tag/v0.9.1)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 429835`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/16649367201
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 31 packages built:
-
-- garak
-- garak.dist
-- python312Packages.ecoji
-- python312Packages.ecoji.dist
-- python312Packages.lorem
-- python312Packages.lorem.dist
-- python312Packages.mistralai
-- python312Packages.mistralai.dist
-- python312Packages.nemollm
-- python312Packages.nemollm.dist
-- python312Packages.nvidia-riva-client
-- python312Packages.nvidia-riva-client.dist
-- python312Packages.wn
-- python312Packages.wn.dist
-- python312Packages.zalgolib
-- python312Packages.zalgolib.dist
-- python313Packages.ecoji
-- python313Packages.ecoji.dist
-- python313Packages.lorem
-- python313Packages.lorem.dist
-- python313Packages.mistralai
-- python313Packages.mistralai.dist
-- python313Packages.nemollm
-- python313Packages.nemollm.dist
-- python313Packages.nvidia-riva-client
-- python313Packages.nvidia-riva-client.dist
-- python313Packages.wn
-- python313Packages.wn.dist
-- python313Packages.zalgolib
-- python313Packages.zalgolib.dist
-- wordbook
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 31 packages built:
-
-- garak
-- garak.dist
-- python312Packages.ecoji
-- python312Packages.ecoji.dist
-- python312Packages.lorem
-- python312Packages.lorem.dist
-- python312Packages.mistralai
-- python312Packages.mistralai.dist
-- python312Packages.nemollm
-- python312Packages.nemollm.dist
-- python312Packages.nvidia-riva-client
-- python312Packages.nvidia-riva-client.dist
-- python312Packages.wn
-- python312Packages.wn.dist
-- python312Packages.zalgolib
-- python312Packages.zalgolib.dist
-- python313Packages.ecoji
-- python313Packages.ecoji.dist
-- python313Packages.lorem
-- python313Packages.lorem.dist
-- python313Packages.mistralai
-- python313Packages.mistralai.dist
-- python313Packages.nemollm
-- python313Packages.nemollm.dist
-- python313Packages.nvidia-riva-client
-- python313Packages.nvidia-riva-client.dist
-- python313Packages.wn
-- python313Packages.wn.dist
-- python313Packages.zalgolib
-- python313Packages.zalgolib.dist
-- wordbook
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- garak
-- garak.dist
-
-  :white_check_mark: 28 packages built:
-
-- python312Packages.ecoji
-- python312Packages.ecoji.dist
-- python312Packages.lorem
-- python312Packages.lorem.dist
-- python312Packages.mistralai
-- python312Packages.mistralai.dist
-- python312Packages.nemollm
-- python312Packages.nemollm.dist
-- python312Packages.nvidia-riva-client
-- python312Packages.nvidia-riva-client.dist
-- python312Packages.wn
-- python312Packages.wn.dist
-- python312Packages.zalgolib
-- python312Packages.zalgolib.dist
-- python313Packages.ecoji
-- python313Packages.ecoji.dist
-- python313Packages.lorem
-- python313Packages.lorem.dist
-- python313Packages.mistralai
-- python313Packages.mistralai.dist
-- python313Packages.nemollm
-- python313Packages.nemollm.dist
-- python313Packages.nvidia-riva-client
-- python313Packages.nvidia-riva-client.dist
-- python313Packages.wn
-- python313Packages.wn.dist
-- python313Packages.zalgolib
-- python313Packages.zalgolib.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-garak
-<pre>                    )
-
-                    if sys.platform == "darwin" and port == 5000:
-                        print(
-                            "On macOS, try disabling the 'AirPlay Receiver' service"
-                            " from System Preferences -> General -> AirDrop & Handoff.",
-                            file=sys.stderr,
-                        )
-
->               sys.exit(1)
-E               SystemExit: 1
-
-/nix/store/wz7fjxb7lr0yjwrk0b08w678kql8wzim-python3.13-werkzeug-3.1.3/lib/python3.13/site-packages/werkzeug/serving.py:782: SystemExit
----------------------------- Captured stderr setup -----------------------------
-Operation not permitted
-=========================== short test summary info ============================
-ERROR tests/test_config.py::test_agent_is_used_requests - SystemExit: 1
-ERROR tests/test_config.py::test_agent_is_used_httpx - SystemExit: 1
-ERROR tests/test_config.py::test_agent_is_used_aiohttp - SystemExit: 1
-============= 865 passed, 17 skipped, 3 errors in 76.78s (0:01:16) =============</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- garak
-- garak.dist
-
-  :white_check_mark: 28 packages built:
-
-- python312Packages.ecoji
-- python312Packages.ecoji.dist
-- python312Packages.lorem
-- python312Packages.lorem.dist
-- python312Packages.mistralai
-- python312Packages.mistralai.dist
-- python312Packages.nemollm
-- python312Packages.nemollm.dist
-- python312Packages.nvidia-riva-client
-- python312Packages.nvidia-riva-client.dist
-- python312Packages.wn
-- python312Packages.wn.dist
-- python312Packages.zalgolib
-- python312Packages.zalgolib.dist
-- python313Packages.ecoji
-- python313Packages.ecoji.dist
-- python313Packages.lorem
-- python313Packages.lorem.dist
-- python313Packages.mistralai
-- python313Packages.mistralai.dist
-- python313Packages.nemollm
-- python313Packages.nemollm.dist
-- python313Packages.nvidia-riva-client
-- python313Packages.nvidia-riva-client.dist
-- python313Packages.wn
-- python313Packages.wn.dist
-- python313Packages.zalgolib
-- python313Packages.zalgolib.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/429846
+base-commit: 39984dba0932259e8ac4ce1b32c8ecfbd65e8a8d
