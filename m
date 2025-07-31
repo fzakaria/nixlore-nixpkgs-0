@@ -1,53 +1,17 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lswmi: init at 1.2.0
-Date: Thu, 31 Jul 2025 02:48:16 +0000
-Message-ID: <429057.c3138391485@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jul 2025 02:49:01 +0000
+Message-ID: <429057.r3073831239@nixpkgs.nixlore.dev>
 In-Reply-To: <429057@nixpkgs.nixlore.dev>
 References: <429057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429057#issuecomment-3138391485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429057#pullrequestreview-3073831239
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 429057`
-
-Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/16638510697
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lswmi
-- lswmi.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lswmi
-- lswmi.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- lswmi
-- lswmi.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- lswmi
-- lswmi.dist
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
