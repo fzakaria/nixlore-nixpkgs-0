@@ -1,15 +1,18 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: add freebsd to binary bootstrap platforms
-Date: Thu, 31 Jul 2025 04:02:24 +0000
-Message-ID: <429540.merged.1753934544@nixpkgs.nixlore.dev>
-In-Reply-To: <429540@nixpkgs.nixlore.dev>
-References: <429540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.1.1 -> 4.1.20
+Date: Thu, 31 Jul 2025 04:09:39 +0000
+Message-ID: <429308.c3138499833@nixpkgs.nixlore.dev>
+In-Reply-To: <429308@nixpkgs.nixlore.dev>
+References: <429308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429540
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429308#issuecomment-3138499833
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1905dad0b5d4f87cba3227b16a82fbce62f2cd8d.
+From what I see in the changelogs, v4.1.36 is mostly UI polish and minor enhancements.
+I'd prefer we merge the v4.1.20 PR first, then move to v4.1.36.
+
+Even though the changelog documents everything, having the intermediate version in Git history makes it much easier to revert to a stable state if the latest version introduces a regression.
