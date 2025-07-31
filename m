@@ -1,30 +1,76 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Dennis Bogers" <d.bogers@korsit.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] .git-blame-ignore-revs: add nixfmt 1.0.0 commits
-Date: Thu, 31 Jul 2025 12:06:01 +0000
-Message-ID: <429827.patch.0cbf2fab8aab@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] rtorrent: fix version hash mismatch and modernize package
+Date: Thu, 31 Jul 2025 12:06:02 +0000
+Message-ID: <429827.patch.f432d7fea7ec@nixpkgs.nixlore.dev>
 In-Reply-To: <429827@nixpkgs.nixlore.dev>
 References: <429827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/0cbf2fab8aaba4e1764cec6b04d4b1aaf7618863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/f432d7fea7ecf184c1b0d2152deacf860e1f67c2
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .git-blame-ignore-revs | 4 ++++
- 1 file changed, 4 insertions(+)
+Backports finalAttrs pattern from master (700a1e18eb0d) while keeping
+version at 0.15.1 for stable branch. This fixes the issue where the
+package declared version 0.15.1 but used a commit hash pointing to
+v0.15.0, causing the binary to report the wrong version.
 
-diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
-index 8b313d9785db..95696dbd41c2 100644
---- a/.git-blame-ignore-revs
-+++ b/.git-blame-ignore-revs
-@@ -269,3 +269,7 @@ a034fb50f79816c6738fb48b48503b09ea3b0132
+Changes:
+- Use v${finalAttrs.version} instead of hardcoded commit hash
+- Switch to modern finalAttrs pattern
+- Remove autoconf-archive dependency (no longer needed)
+- Ensures rtorrent binary correctly reports version 0.15.1
+
+Note: Lua support options from newer versions were not backported
+as rtorrent 0.15.1 lacks --with-lua configure support.
+---
+ pkgs/by-name/rt/rtorrent/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/rt/rtorrent/package.nix b/pkgs/by-name/rt/rtorrent/package.nix
+index d2a892bde048..e3193c3374d9 100644
+--- a/pkgs/by-name/rt/rtorrent/package.nix
++++ b/pkgs/by-name/rt/rtorrent/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   stdenv,
+-  autoconf-archive,
+   autoreconfHook,
+   cppunit,
+   curl,
+@@ -17,15 +16,15 @@
+   gitUpdater,
+ }:
  
- # treewide: switch instances of lib.teams.*.members to the new meta.teams attribute
- 05580f4b4433fda48fff30f60dfd303d6ee05d21
-+
-+# nixfmt 1.0.0
-+a46262ae77e4016fe5a4a390c4a39c0c1b266428 # !autorebase nix-shell --run treefmt
-+aefcb0d50d1124314429a11ed6b7aaaedf2861c5 # !autorebase nix-shell --run treefmt
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "rakshasa-rtorrent";
+   version = "0.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rakshasa";
+     repo = "rtorrent";
+-    rev = "68fdb86c723a0ae67ebaffec416af99fec41dcbc";
+-    hash = "sha256-/GWC28LsY7GcUH+SBzi01sOWVfA1lyM0r9OdUDTYbT8=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-5ewAeoHvKcZ+5HTMlXLTu63JE3plKATvZToFEDZ9vOs=";
+   };
+ 
+   outputs = [
+@@ -38,7 +37,6 @@ stdenv.mkDerivation {
+   };
+ 
+   nativeBuildInputs = [
+-    autoconf-archive
+     autoreconfHook
+     installShellFiles
+     pkg-config
+@@ -85,4 +83,4 @@ stdenv.mkDerivation {
+     platforms = lib.platforms.unix;
+     mainProgram = "rtorrent";
+   };
+-}
++})
