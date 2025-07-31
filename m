@@ -1,15 +1,34 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ralichkov" <ralichkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x11_ssh_askpass: replace xmkmf with autoconf
-Date: Thu, 31 Jul 2025 22:36:56 +0000
-Message-ID: <426780.merged.1754001416@nixpkgs.nixlore.dev>
-In-Reply-To: <426780@nixpkgs.nixlore.dev>
-References: <426780@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/glance.configFile AND/OR glance.extraConfig
+Date: Thu, 31 Jul 2025 23:27:11 +0000
+Message-ID: <426790.c3141625404@nixpkgs.nixlore.dev>
+In-Reply-To: <426790@nixpkgs.nixlore.dev>
+References: <426790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426780
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426790#issuecomment-3141625404
+X-GitHub-Login: ralichkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff49b54819e4c189c4ff3388631c341904e423e9.
++1 for this
+In the meantime, here's an easy way to reuse your YAML as-is.
+```nix
+glance = {
+  enable = true;
+  settings = lib.importJSON ./glance.json;
+};
+```
+I use [just](https://github.com/casey/just) to run my rebuild commands.
+This `glance.json` is (over)written on the fly right before each rebuild.
+
+In my `justfile`:
+```yaml
+switch:
+  yq -o=json glance.yaml > glance.json
+  sudo nixos-rebuild switch --flake .
+```
+
+@SigmaSquadron Having to define an entire configuration file in Nix is extremely clunky, inconvenient and not portable.
+Glance let's you point to a YAML configuration but this option is missing here.
