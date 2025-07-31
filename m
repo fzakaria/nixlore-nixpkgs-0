@@ -1,61 +1,37 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] nixos/prosody: add support for httpFileShare.http_host
-Date: Thu, 31 Jul 2025 22:23:04 +0000
-Message-ID: <429967.patch.dfa4ce2923eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] nixos/release-notes: add notes for prosody 13.0.0.
+Date: Thu, 31 Jul 2025 22:23:05 +0000
+Message-ID: <429967.patch.ccefdbb5873d@nixpkgs.nixlore.dev>
 In-Reply-To: <429967@nixpkgs.nixlore.dev>
 References: <429967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429967/commits/dfa4ce2923eb6925ec9688be7364a7a4452d94f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429967/commits/ccefdbb5873d85888d18e2cda44ef6e1d5a9671e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/prosody.nix | 25 +++++++++++++++----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+ nixos/doc/manual/release-notes/rl-2511.section.md | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-index b097843c1c9d..1cb047c9b125 100644
---- a/nixos/modules/services/networking/prosody.nix
-+++ b/nixos/modules/services/networking/prosody.nix
-@@ -440,6 +440,14 @@ let
-           type = with types; nullOr str;
-           description = "Domain name for a http_file_share service.";
-         };
-+        http_host = mkOption {
-+          type = types.nullOr types.str;
-+          default = null;
-+          description = ''
-+            To avoid an additional DNS record and certificate, you may set this option to your primary domain (e.g. "example.com")
-+            or use a reverse proxy to handle the HTTP for that domain.
-+          '';
-+        };
-         size_limit = mkOption {
-           type = types.int;
-           default = 10 * 1024 * 1024;
-@@ -577,11 +585,18 @@ let
-             ${muc.extraConfig}
-       '') cfg.muc}
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 4f51b1e520e6..d199c9526b6b 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -107,6 +107,14 @@
  
--      ${lib.optionalString (cfg.httpFileShare != null) ''
--        Component ${toLua cfg.httpFileShare.domain} "http_file_share"
--          modules_disabled = { "s2s" }
--        ${settingsToLua "  http_file_share_" (cfg.httpFileShare // { domain = null; })}
--      ''}
-+      ${
-+        lib.optionalString (cfg.httpFileShare != null) ''
-+          Component ${toLua cfg.httpFileShare.domain} "http_file_share"
-+            modules_disabled = { "s2s" }
-+        ''
-+        + lib.optionalString (cfg.httpFileShare.http_host != null) ''
-+          http_host = "${cfg.httpFileShare.http_host}"
-+        ''
-+        + ''
-+          ${settingsToLua "  http_file_share_" (cfg.httpFileShare // { domain = null; })}
-+        ''
-+      }
+ - The `dovecot` systemd service was renamed from `dovecot2` to `dovecot`. The former is now just an alias. Update any overrides on the systemd unit to the new name.
  
-       ${lib.concatStringsSep "\n" (
-         lib.mapAttrsToList (n: v: ''
++- `Prosody` has been updated to major release 13 which removed some obsoleted modules and brought a couple of major and breaking changes:
++  - The `http_files` module is now disabled by default because it now requires `http_files_dir` to be configured.
++  - The `vcard_muc` module has been removed and got replaced by the inbuilt `muc_vcard` module.
++  - The `http_upload` module has been removed and you must migrate to the `http_file_share` module to stay XEP-0423 compliant. The `httpFileShare` options got expanded to better facility that.
++  - The `admin_shell` module is now always being loaded to make `prosodyctl` functional.
++  - The `mime_types_file` setting is now set to `"${pkgs.mailcap}/etc/mime.types"` to prevent errors.
++  For a complete list of changes, please see [their announcement](https://blog.prosody.im/prosody-13.0.0-released/).
++
+ - The `yeahwm` package and `services.xserver.windowManager.yeahwm` module were removed due to the package being broken and unmaintained upstream.
+ 
+ - The `services.postgresql` module now sets up a systemd unit `postgresql.target`. Depending on `postgresql.target` guarantees that postgres is in read-write mode and initial/ensure scripts were executed. Depending on `postgresql.service` only guarantees a read-only connection.
