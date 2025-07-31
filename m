@@ -1,45 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] ghost-cli: 1.27.0 -> 1.27.1
-Date: Thu, 31 Jul 2025 12:06:33 +0000
-Message-ID: <429827.patch.e0adac3c5c12@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] nixos/frigate: don't clear model cache
+Date: Thu, 31 Jul 2025 12:06:34 +0000
+Message-ID: <429827.patch.d3b13a285098@nixpkgs.nixlore.dev>
 In-Reply-To: <429827@nixpkgs.nixlore.dev>
 References: <429827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/e0adac3c5c12a5783cdd2aea3480356b9f1aca2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429827/commits/d3b13a2850981c6b26ae3ea3b54509fc7ddf14f4
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 660cb21887ab8cd36f1a7a2b1002a35669c286f4)
----
- pkgs/by-name/gh/ghost-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Upstream stores the model cache in the config directory, which is
+unnecessarily messy. The cache directory is still the correct place for
+these, since they can be pruned and redownloaded, we just don't want it
+to happen on every restart.
 
-diff --git a/pkgs/by-name/gh/ghost-cli/package.nix b/pkgs/by-name/gh/ghost-cli/package.nix
-index c1845b632b6b..81fa487dea29 100644
---- a/pkgs/by-name/gh/ghost-cli/package.nix
-+++ b/pkgs/by-name/gh/ghost-cli/package.nix
-@@ -11,18 +11,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ghost-cli";
--  version = "1.27.0";
-+  version = "1.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "TryGhost";
-     repo = "Ghost-CLI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xOchKEktagamLJQONI9SJsv5vypVpBOAy/SWGdSzjLc=";
-+    hash = "sha256-ka+fqfUw6SSixrSHV2rbFsAqEM2f/yTQNcGONJKTRMc=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-Dgy+Ab0OaapjuuuRMcfHtzpsrfI5uPItXDY4XE9iK3A=";
-+    hash = "sha256-SaekfV1QZw6PIJm8GtyjZmCSNIc0aXolz1mEyTwVERM=";
-   };
- 
-   nativeBuildInputs = [
+Fixes: #427714
+(cherry picked from commit cb4fd4e3ca40e1e1f0b90aac2eb7f1eed853f35a)
+---
+ nixos/modules/services/video/frigate.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+index f82fb0549ce9..52e7501bbd51 100644
+--- a/nixos/modules/services/video/frigate.nix
++++ b/nixos/modules/services/video/frigate.nix
+@@ -632,7 +632,8 @@ in
+       serviceConfig = {
+         ExecStartPre = [
+           (pkgs.writeShellScript "frigate-clear-cache" ''
+-            rm --recursive --force /var/cache/frigate/*
++            shopt -s extglob
++            rm --recursive --force /var/cache/frigate/!(model_cache)
+           '')
+           (pkgs.writeShellScript "frigate-create-writable-config" ''
+             cp --no-preserve=mode "${format.generate "frigate.yml" filteredConfig}" /run/frigate/frigate.yml
