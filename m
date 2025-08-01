@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wayland-bongocat: init at 1.2.1
-Date: Fri, 01 Aug 2025 00:58:06 +0000
-Message-ID: <429989.rc2246650274@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 00:59:09 +0000
+Message-ID: <429989.rc2246651032@nixpkgs.nixlore.dev>
 In-Reply-To: <429989.patch.d51ae0f79a29@nixpkgs.nixlore.dev>
 References: <429989@nixpkgs.nixlore.dev> <429989.patch.d51ae0f79a29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429989#discussion_r2246650274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429989#discussion_r2246651032
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/wa/wayland-bongocat/package.nix b/pkgs/by-name/wa/wayland-bongocat/package.nix
 > @@ -0,0 +1,75 @@
 > [...]
-> +    repo = "wayland-bongocat";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-mtbw4UW5I2et2cVWrkCKWbG0p3tDGhgmHfH60OHvPkI=";
-> +  };
+> +    # Install binaries
+> +    cp build/bongocat $out/bin/
+> +    cp scripts/find_input_devices.sh $out/bin/bongocat-find-devices
 > +
-> +  nativeBuildInputs = [
-> +    gcc
-> +    gnumake
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
 
 ```suggestion
+  meta = {
 ```
