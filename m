@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.volkovlabs-variable-panel: 4.0.0 -> 4.1.0
-Date: Fri, 01 Aug 2025 01:41:13 +0000
-Message-ID: <430005.patch.c9207b0f818a@nixpkgs.nixlore.dev>
-In-Reply-To: <430005@nixpkgs.nixlore.dev>
-References: <430005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayland-bongocat: init at 1.2.1
+Date: Fri, 01 Aug 2025 01:41:56 +0000
+Message-ID: <429989.c3141869838@nixpkgs.nixlore.dev>
+In-Reply-To: <429989@nixpkgs.nixlore.dev>
+References: <429989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430005/commits/c9207b0f818a25e200dc723ae922628fdce6dab2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429989#issuecomment-3141869838
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/volkovlabs-variable-panel/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Ah I think I get it now. Thank you.
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/volkovlabs-variable-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/volkovlabs-variable-panel/default.nix
-index 3f42e65c2f4b..dbfb4c90a859 100644
---- a/pkgs/servers/monitoring/grafana/plugins/volkovlabs-variable-panel/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/volkovlabs-variable-panel/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "volkovlabs-variable-panel";
--  version = "4.0.0";
--  zipHash = "sha256-fHOo/Au8yPQXIkG/BupNcMpFNgDLRrqpwRpmbq6xYhM=";
-+  version = "4.1.0";
-+  zipHash = "sha256-3AkCebT9KcQdsi+T3+0XMhwZaEmqlOmY90RidcVqUb4=";
-   meta = with lib; {
-     description = "Variable panel allows you to have dashboard filters in a separate panel which you can place anywhere on the dashboard";
-     license = licenses.asl20;
+np, thank you for contributing!
