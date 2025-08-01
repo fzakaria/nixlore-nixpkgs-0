@@ -1,65 +1,19 @@
-From: "Alden Parker" <ajparker1401@gmail.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asus-wmi-screenpad-ctl: init at 1.0.0
-Date: Fri, 01 Aug 2025 15:35:58 +0000
-Message-ID: <430150.patch.e3bf731faf01@nixpkgs.nixlore.dev>
-In-Reply-To: <430150@nixpkgs.nixlore.dev>
-References: <430150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: 1.5.35 -> 2.0.1
+Date: Fri, 01 Aug 2025 15:38:28 +0000
+Message-ID: <430096.r3079695501@nixpkgs.nixlore.dev>
+In-Reply-To: <430096@nixpkgs.nixlore.dev>
+References: <430096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430150/commits/e3bf731faf015377fa54071a54a24e0c889aa2bf
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430096#pullrequestreview-3079695501
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix
+Approved.
 
-vscode: 1.101.1 -> 1.101.2
+Have not tested this, but code looks good.
 
-fix
-
-(cherry picked from commit 72b76af1f2be066001d6efd596eb687555c23dae)
----
- .../as/asus-wmi-screenpad-ctl/package.nix     | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/as/asus-wmi-screenpad-ctl/package.nix
-
-diff --git a/pkgs/by-name/as/asus-wmi-screenpad-ctl/package.nix b/pkgs/by-name/as/asus-wmi-screenpad-ctl/package.nix
-new file mode 100644
-index 000000000000..aa1b7241145b
---- /dev/null
-+++ b/pkgs/by-name/as/asus-wmi-screenpad-ctl/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+let
-+  version = "1.0.0";
-+in
-+rustPlatform.buildRustPackage {
-+  pname = "asus-wmi-screenpad-ctl";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    repo = "asus-wmi-screenpad-ctl";
-+    owner = "aldenparker";
-+    tag = "v${version}";
-+    hash = "sha256-TV61Kh8A7PFJPRONqeCK1xEK2AHfiV/eoZOCL0SZ+5M=";
-+  };
-+
-+  cargoHash = "sha256-ZluFoV9TclY6NOB5sHBN+1ht3zovmb4H+q7qT/Ywwmc=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Brightness control program for the asus-wmi-screenpad kernel module";
-+    mainProgram = "asus-wmi-screenpad-ctl";
-+    homepage = "https://github.com/aldenparker/asus-wmi-screenpad-ctl";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ aldenparker ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+Reviewed-by: jvanbruegge <jvanbruegge@users.noreply.github.com>
