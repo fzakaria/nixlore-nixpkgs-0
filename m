@@ -1,17 +1,53 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asncounter: init at 0.5.0
-Date: Fri, 01 Aug 2025 12:29:21 +0000
-Message-ID: <430093.r3079041440@nixpkgs.nixlore.dev>
-In-Reply-To: <430093@nixpkgs.nixlore.dev>
-References: <430093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashback: init at 2.30.0
+Date: Fri, 01 Aug 2025 12:31:33 +0000
+Message-ID: <430102.c3144427735@nixpkgs.nixlore.dev>
+In-Reply-To: <430102@nixpkgs.nixlore.dev>
+References: <430102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430093#pullrequestreview-3079041440
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430102#issuecomment-3144427735
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430102`
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16674974874
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- flashback
+- flashback.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- flashback
+- flashback.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- flashback
+- flashback.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- flashback
+- flashback.dist
