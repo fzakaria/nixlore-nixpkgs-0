@@ -1,41 +1,20 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mealie: investigate test order leading to failure
-Date: Fri, 01 Aug 2025 12:54:16 +0000
-Message-ID: <430109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nexusmods-app: 0.13.4 -> 0.14.3
+Date: Fri, 01 Aug 2025 12:56:14 +0000
+Message-ID: <430110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430109
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430110
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ambroisie I need an expert nix eye on a weird bug I just encountered
+Bot-based backport to `release-25.05`, triggered by a label in #429825.
 
-When writing the test for the API, everything works great when I start with `postgres` backend for mealie, but it fails if `sqlite` is being tested first. And that's reproducible !
-
-That makes no sense, they should be separated VMs, that shouldn't alter the state of the other ! Any pointers on this ?
-(In any cases, it works now because postgres is first in the test, I just want to understand)
-
-This works:
-```python
-start_all()
-test_mealie(postgres)
-postgres.send_monitor_command("quit")
-postgres.wait_for_shutdown()
-test_mealie(sqlite)
-```
-
-This doesn't:
-```python
-start_all()
-test_mealie(sqlite)
-sqlite.send_monitor_command("quit")
-sqlite.wait_for_shutdown()
-test_mealie(postgres)
-```
-
-_Originally posted by @litchipi in https://github.com/NixOS/nixpkgs/issues/427176#issuecomment-3107505227_
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/430109
+GitHub: https://github.com/NixOS/nixpkgs/pull/430110
+base-commit: 64058315d142d00d3eb50f6266c2672ef8f9db9b
