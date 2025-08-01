@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "3442" <3442@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: fix installation when using initrd secrets
-Date: Fri, 01 Aug 2025 16:29:49 +0000
-Message-ID: <429081.merged.1754065789@nixpkgs.nixlore.dev>
-In-Reply-To: <429081@nixpkgs.nixlore.dev>
-References: <429081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] force-riscv: init at 0.9.0-unstable-2023-10-17
+Date: Fri, 01 Aug 2025 16:42:56 +0000
+Message-ID: <429179.rc2248416204@nixpkgs.nixlore.dev>
+In-Reply-To: <429179.rc2244224187@nixpkgs.nixlore.dev>
+References: <429179@nixpkgs.nixlore.dev> <429179.rc2244224187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429081
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429179#discussion_r2248416204
+X-GitHub-Login: 3442
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38ee02a87398793fa11d2f102fcc4d00d1e3191d.
+> diff --git a/pkgs/by-name/fo/force-riscv/package.nix b/pkgs/by-name/fo/force-riscv/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  python3,
+> +}:
+> +let
+> +  pythonWithPybind = python3.withPackages (py: [ py.pybind11 ]);
+> +in
+> +stdenv.mkDerivation {
+> +  pname = "force-riscv";
+> +  version = "0-unstable-2023-10-17";
+
+@Iamanaws Sorry, I missed that. I have fixed it now.
