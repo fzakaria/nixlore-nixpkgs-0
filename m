@@ -1,15 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: 5.3p0 -> 5.3p3
-Date: Thu, 31 Jul 2025 22:13:29 +0000
-Message-ID: <427862.c3141489866@nixpkgs.nixlore.dev>
-In-Reply-To: <427862@nixpkgs.nixlore.dev>
-References: <427862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shapr3d: init at 5.910.0.9193
+Date: Fri, 01 Aug 2025 03:35:43 +0000
+Message-ID: <427948.c3142058134@nixpkgs.nixlore.dev>
+In-Reply-To: <427948@nixpkgs.nixlore.dev>
+References: <427948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427862#issuecomment-3141489866
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427948#issuecomment-3142058134
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the hash has changed as well: #429953
+Nah, just not enough merging folks (if any) paid a visit. You can post the link here to review request threads on Matrix, Discourse or (unofficial) Discord servers
