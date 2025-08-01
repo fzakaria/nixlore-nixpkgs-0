@@ -1,36 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] samtools: 1.21 -> 1.22.1
-Date: Fri, 01 Aug 2025 20:21:29 +0000
-Message-ID: <430209.patch.751c28cdc952@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] opensubdiv: 3.6.0 -> 3.6.1
+Date: Fri, 01 Aug 2025 20:21:30 +0000
+Message-ID: <430209.patch.25484e1aa0d2@nixpkgs.nixlore.dev>
 In-Reply-To: <430209@nixpkgs.nixlore.dev>
 References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/751c28cdc952a6244096d21f6454fdbe5a8e14ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/25484e1aa0d2341910f00eb76f04e59278bc29ec
 X-GitHub-Login: fm7-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sa/samtools/package.nix | 4 ++--
+ pkgs/by-name/op/opensubdiv/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sa/samtools/package.nix b/pkgs/by-name/sa/samtools/package.nix
-index 072234599cdc..8de9ffe80a1b 100644
---- a/pkgs/by-name/sa/samtools/package.nix
-+++ b/pkgs/by-name/sa/samtools/package.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/by-name/op/opensubdiv/package.nix b/pkgs/by-name/op/opensubdiv/package.nix
+index 5863da6a602e..1c6bb47812a3 100644
+--- a/pkgs/by-name/op/opensubdiv/package.nix
++++ b/pkgs/by-name/op/opensubdiv/package.nix
+@@ -18,13 +18,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "samtools";
--  version = "1.21";
-+  version = "1.22.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opensubdiv";
+-  version = "3.6.0";
++  version = "3.6.1";
  
-   src = fetchurl {
-     url = "https://github.com/samtools/samtools/releases/download/${version}/${pname}-${version}.tar.bz2";
--    hash = "sha256-BXJLCDprbwMF/K5SQ6BWzDbPgmMJw8uTR6a4nuP8Wto=";
-+    hash = "sha256-Aqpc0LpS4GwggAVOBZ19d6iF3+lxfDHNid/npAR+2g4=";
+   src = fetchFromGitHub {
+     owner = "PixarAnimationStudios";
+     repo = "OpenSubdiv";
+     tag = "v${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+-    hash = "sha256-liy6pQyWMk7rw0usrCoLGzZLO7RAg0z2pV/GF2NnOkE=";
++    hash = "sha256-/22SeMzNNnrUgmPGpgbQwoYthdAdhRa615VhVJOvP9o=";
    };
  
-   # tests require `bgzip` from the htslib package
+   outputs = [
