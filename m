@@ -1,27 +1,17 @@
-From: "Voxi0" <Voxi0@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayland-bongocat: init at 1.2.1
-Date: Fri, 01 Aug 2025 13:06:39 +0000
-Message-ID: <429989.rc2247944989@nixpkgs.nixlore.dev>
-In-Reply-To: <429989.rc2246769639@nixpkgs.nixlore.dev>
-References: <429989@nixpkgs.nixlore.dev> <429989.rc2246769639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go: 0.17.6 -> 0.17.7
+Date: Fri, 01 Aug 2025 13:06:50 +0000
+Message-ID: <430025.r3079178746@nixpkgs.nixlore.dev>
+In-Reply-To: <430025@nixpkgs.nixlore.dev>
+References: <430025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429989#discussion_r2247944989
-X-GitHub-Login: Voxi0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430025#pullrequestreview-3079178746
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wayland-bongocat/package.nix b/pkgs/by-name/wa/wayland-bongocat/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  };
-> +
-> +  # Build toolchain and dependencies
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [
-> +    wayland
-> +    wayland-protocols
-> +    wayland-scanner
+Approved.
 
-Ah I think I get it. Thanks.
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
