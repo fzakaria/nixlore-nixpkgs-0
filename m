@@ -1,39 +1,79 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wyoming/faster-whisper: set huggingface home
-Date: Thu, 31 Jul 2025 23:58:57 +0000
-Message-ID: <429984.patch.0ed62e5f9496@nixpkgs.nixlore.dev>
-In-Reply-To: <429984@nixpkgs.nixlore.dev>
-References: <429984@nixpkgs.nixlore.dev>
+Subject: nixos/frigate: check config before starting service
+Date: Fri, 01 Aug 2025 00:01:06 +0000
+Message-ID: <429985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429984/commits/0ed62e5f94962d4e61dbece4782f29056d62e60b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429985
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the global prefix for all cache dirs. Everything the library
-downloads is expendable, since faster-whisper copies the results over
-into `/var/lib/wyoming/faster-whisper/`.
+### Nixpkgs version
 
-Since that makes the data redundant `/tmp` is preferable to `/var/cache`.
+- Stable (25.05)
 
-Fixes: #429974
+### Describe the bug
+
+I wrote something wrong in `services.frigate.settings = ...` and the frigate service started failing at runtime. I think we could/should run `python3 -m frigate --validate-config` first, to catch errors at build time. That'll result in faster iteration time, and less service downtime.
+
+https://docs.frigate.video/configuration/advanced#validating-your-configyml-file-updates
+
+### Steps to reproduce
+
+1. Enable services.frigate.
+2. Make a typo or something in `services.frigate.settings = ...`
+3. Watch the service fail at _runtime_.
+
+### Expected behaviour
+
+Bad configuration should be caught at buildtime instead of runtime.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.39, NixOS, 25.05 (Warbler), 25.05.git.f01fe91`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/vs8fzg2k2z1hhb6l1f1ncqdrik2pvm8i-nixpkgs-source`
+
+### Notify maintainers
+
+
+@mweinelt 
 ---
- .../services/home-automation/wyoming/faster-whisper.nix        | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/home-automation/wyoming/faster-whisper.nix b/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
-index 26f7955d9b08..928104c497e5 100644
---- a/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
-+++ b/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
-@@ -300,7 +300,8 @@ in
-             "multi-user.target"
-           ];
-           # https://github.com/rhasspy/wyoming-faster-whisper/issues/27
--          environment."HF_HUB_CACHE" = "/tmp";
-+          # https://github.com/NixOS/nixpkgs/issues/429974
-+          environment."HF_HOME" = "/tmp";
-           serviceConfig = {
-             DynamicUser = true;
-             User = "wyoming-faster-whisper";
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/429985
