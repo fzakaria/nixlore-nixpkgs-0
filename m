@@ -1,51 +1,20 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] models-dev: 0-unstable-2025-07-31 -> 0-unstable-2025-08-01
-Date: Fri, 01 Aug 2025 20:54:04 +0000
-Message-ID: <430216.patch.f9b8af5c75e4@nixpkgs.nixlore.dev>
-In-Reply-To: <430216@nixpkgs.nixlore.dev>
-References: <430216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] opencode: 0.3.85 -> 0.3.110
+Date: Fri, 01 Aug 2025 20:54:27 +0000
+Message-ID: <430217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430216/commits/f9b8af5c75e4931004681cde44ebc51bb0fc005f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430217
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7af92bd30324b8b21f715404074ae59e7f460bed)
----
- pkgs/by-name/mo/models-dev/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #430119.
 
-diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
-index 0c0ffbf851ba..feda2dc96cb6 100644
---- a/pkgs/by-name/mo/models-dev/package.nix
-+++ b/pkgs/by-name/mo/models-dev/package.nix
-@@ -9,20 +9,20 @@
- 
- let
-   models-dev-node-modules-hash = {
--    "aarch64-darwin" = "sha256-2EVW5zQTcqH9zBYAegWj/Wtb0lYHZwA7Bbqs3gRjcx0=";
--    "aarch64-linux" = "sha256-nJgFnszwvknqA21uaqlGQQ1x+4ztKx0/tEvcNrv1LJg=";
--    "x86_64-darwin" = "sha256-Un6UxmvsmBuDdUwcWnu4qb0nPN1V1PFJi4VGVkNh/YU=";
--    "x86_64-linux" = "sha256-nlL+Ayacxz4fm404cABORSVGQcNxb3cB4mOezkrI90U=";
-+    "aarch64-darwin" = "sha256-099Y+7cLtSQ0s71vxUGEochQSpCv1hbkwYbWx/eOvhY=";
-+    "aarch64-linux" = "sha256-fOmp7UyszqpR04f5TW0pU96IO7euaxX9fBMtwoqIMY4=";
-+    "x86_64-darwin" = "sha256-OsJDPCsEAAcXzgI/QrtfXXb2jc82pp6ldHuA4Ps8OpM=";
-+    "x86_64-linux" = "sha256-Enx27ag7D0Qeb/ss/7zTQ1XSukyPzOMMK7pTYHqQUMs=";
-   };
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "models-dev";
--  version = "0-unstable-2025-07-31";
-+  version = "0-unstable-2025-08-01";
-   src = fetchFromGitHub {
-     owner = "sst";
-     repo = "models.dev";
--    rev = "60f2d80bc087ded768a8c6c36981f43822871c78";
--    hash = "sha256-mE+ptgTETbF/QIhMwOOVkbT9Jeus8ceGbninagPqgeU=";
-+    rev = "2e3f718c40e8868c2487b7275131b2e054feb462";
-+    hash = "sha256-P7Q03I68ih2eKNfPkpzkIuvKcHLsrk8yxWbFCw74Pjg=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430217
+base-commit: 09c2786786f3249ead0ad158b3151e3571c6dd6b
