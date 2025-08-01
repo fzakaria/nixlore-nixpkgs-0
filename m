@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-lc: 1.55.0 -> 1.56.0
-Date: Fri, 01 Aug 2025 03:54:18 +0000
-Message-ID: <427628.merged.1754020458@nixpkgs.nixlore.dev>
-In-Reply-To: <427628@nixpkgs.nixlore.dev>
-References: <427628@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_Ladybird_0-unstable-2025-06-27_=E2=86=92_0-?= =?utf-8?q?unstable-2025-07-22_(ANGLE_hell)?=
+Date: Fri, 01 Aug 2025 07:38:31 +0000
+Message-ID: <427679.c3143539402@nixpkgs.nixlore.dev>
+In-Reply-To: <427679@nixpkgs.nixlore.dev>
+References: <427679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427628
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427679#issuecomment-3143539402
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49824b50f0f2418cc67849b4c6ac3e959b1bebcd.
+#429389
