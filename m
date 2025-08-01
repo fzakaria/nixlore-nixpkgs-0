@@ -1,71 +1,95 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "Jason Yundt" <jason@jasonyundt.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vkquake: properly enable user directory support
-Date: Fri, 01 Aug 2025 14:49:59 +0000
-Message-ID: <430140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vkquake: properly enable user directory support
+Date: Fri, 01 Aug 2025 14:50:00 +0000
+Message-ID: <430140.patch.5a4a82021875@nixpkgs.nixlore.dev>
+In-Reply-To: <430140@nixpkgs.nixlore.dev>
+References: <430140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430140/commits/5a4a82021875d253ed7f6006a6464e0745f67f02
 X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the moment, the `vkquake` package tries to compile vkQuake with user directory support enabled, but it doesn’t enable user directory support properly. This pull request makes it so that the `vkquake` package enable user directory support properly.
+302c3a7a168c41555dd35576a0ab5c872ba226b3 added this line to
+pkgs/games/quakespasm/vulkan.nix:
 
-See the commit message for details.
+>   buildFlags = [ "DO_USERDIRS=1" ];
 
-## `nixpkgs-review` result
+At the time, Nixpkgs was shipping version 0.97.3 of vkQuake. That
+version of vkQuake only used make as its build system. buildFlags passes
+additional flags to make, so it made sense to use buildFlags at the
+time.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+As of this vkQuake commit [1], vkQuake now uses Meson as its main build
+system and has a Meson option for enabling user directory support.
+Setting buildFlags no longer seems to work. In order to enable user
+directory support, it seems that we now need to use mesonFlags instead
+of buildFlags.
 
-Command: `nixpkgs-review`
-Commit: `5a4a82021875d253ed7f6006a6464e0745f67f02`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vkquake
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[1]: <https://github.com/Novum/vkQuake/commit/8875ada7dfe2809f4fead2f3881749f231961005>
 
 ---
 
-Add a :+1: [reaction] to [pull requests you find important].
+This change can be tested by doing the following:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+1. Make sure that ~/.vkquake/ contains a valid id1 subdirectory.
 
+2. Change directory into a directory that doesn’t contain an id1
+subdirectory by running this command:
+
+  cd /var/empty
+
+3. Start vkQuake by running this command:
+
+  nix-shell -p '(import <path to nixpkgs> { }).vkquake' --run vkquake
+
+Before this change was made, if you followed those instructions, then
+vkQuake would give you an error about not being able to load gfx.wad:
+
+> $ nix-shell -p '(import "/home/jayman/Documents/Home/VC/Git/Partially mine/nixpkgs/repo" { }).vkquake' --run vkquake
+> Command line: vkquake
+> Found SDL version 2.32.56
+> Detected 12 CPUs.
+> Initializing vkQuake 1.32.3
+> Built with GCC 14.3.0
+> Host_Init
+> Playing shareware version.
+>
+> ERROR-OUT BEGIN
+>
+>
+> QUAKE ERROR: W_LoadWadFile: couldn't load gfx.wad
+>
+> Basedir is: /var/empty
+>
+> Check that this has an id1 subdirectory containing pak0.pak and pak1.pak, or use the -basedir command-line option to specify another directory.
+>
+>
+> (zenity:55857): Gtk-WARNING **: 10:05:55.434: Unknown key gtk-modules in /home/jayman/.config/gtk-4.0/settings.ini
+>
+> (zenity:55857): Adwaita-WARNING **: 10:05:56.380: Using GtkSettings:gtk-application-prefer-dark-theme with libadwaita is unsupported. Please use AdwStyleManager:color-scheme instead.
+> $ echo "$?"
+> 1
+
+Now that this change has been made, if you follow those instructions,
+then vkQuake will start successfully, and Quake’s first demo will start
+to play.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/430140
-base-commit: 57d64ea427354aeba34225069b075c721b56f16f
+ pkgs/games/quakespasm/vulkan.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/quakespasm/vulkan.nix b/pkgs/games/quakespasm/vulkan.nix
+index 1f3f25a9b119..1f1db3b66a0d 100644
+--- a/pkgs/games/quakespasm/vulkan.nix
++++ b/pkgs/games/quakespasm/vulkan.nix
+@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     vulkan-headers
+   ];
+ 
+-  buildFlags = [ "DO_USERDIRS=1" ];
++  mesonFlags = [ "-Ddo_userdirs=enabled" ];
+ 
+   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+     NIX_CFLAGS_COMPILE = lib.concatStringsSep " " [
