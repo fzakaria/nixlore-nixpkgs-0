@@ -1,125 +1,62 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixosTests.lomiri: Replace wallpaper service with Dconf setting
-Date: Fri, 01 Aug 2025 20:26:10 +0000
-Message-ID: <430212.patch.4529ed911451@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixosTests.lomiri: Fix session & keymap tests
+Date: Fri, 01 Aug 2025 20:26:11 +0000
+Message-ID: <430212.patch.6525fbbaf3ed@nixpkgs.nixlore.dev>
 In-Reply-To: <430212@nixpkgs.nixlore.dev>
 References: <430212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430212/commits/4529ed911451f941ae8f79218abe7c9f46e7e874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430212/commits/6525fbbaf3edea461444013d7150be18952e0b12
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still doesn't work in the VM though.
+- Mouse click location for Log Out button was off
+- Greeter actually renders the wallpaper we set! Which was causing new issues
+  - Invert the colours of the wallpaper, so we can keep looking for white greeter text
+  - Start looking for text from the wallpaper, as it's easier to find than AM/PM
 ---
- nixos/tests/lomiri.nix | 64 +++++++++++-------------------------------
- 1 file changed, 17 insertions(+), 47 deletions(-)
+ nixos/tests/lomiri.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
-index 42c93f3070f8..b332fcba8da2 100644
+index b332fcba8da2..d65682c8e2ee 100644
 --- a/nixos/tests/lomiri.nix
 +++ b/nixos/tests/lomiri.nix
-@@ -66,50 +66,14 @@ let
+@@ -64,7 +64,7 @@ let
+         ];
+       }
        ''
-         magick -size 640x480 canvas:white -pointsize 30 -fill black -annotate +100+100 '${wallpaperText}' $out
+-        magick -size 640x480 canvas:white -pointsize 30 -fill black -annotate +100+100 '${wallpaperText}' $out
++        magick -size 640x480 canvas:black -pointsize 30 -fill white -annotate +100+100 '${wallpaperText}' $out
        '';
--  # gsettings tool with access to wallpaper schema
--  lomiri-gsettings =
--    pkgs:
--    pkgs.stdenv.mkDerivation {
--      name = "lomiri-gsettings";
--      dontUnpack = true;
--      nativeBuildInputs = with pkgs; [
--        glib
--        wrapGAppsHook3
--      ];
--      buildInputs = with pkgs; [
--        # Not using the Lomiri-namespaced setting yet
--        # lomiri.lomiri-schemas
--        gsettings-desktop-schemas
--      ];
--      installPhase = ''
--        runHook preInstall
--        mkdir -p $out/bin
--        ln -s ${pkgs.lib.getExe' pkgs.glib "gsettings"} $out/bin/lomiri-gsettings
--        runHook postInstall
--      '';
--    };
--  setLomiriWallpaperService =
--    pkgs:
--    let
--      lomiriServices = [
--        "lomiri.service"
--        "lomiri-full-greeter.service"
--        "lomiri-full-shell.service"
--        "lomiri-greeter.service"
--        "lomiri-shell.service"
--      ];
--    in
--    rec {
--      description = "Set Lomiri wallpaper to something OCR-able";
--      wantedBy = lomiriServices;
--      before = lomiriServices;
--      serviceConfig = {
--        Type = "oneshot";
--        # Not using the Lomiri-namespaed settings yet
--        # ExecStart = "${lomiri-gsettings pkgs}/bin/lomiri-gsettings set com.lomiri.Shell background-picture-uri file://${wallpaperFile pkgs}";
--        ExecStart = "${lomiri-gsettings pkgs}/bin/lomiri-gsettings set org.gnome.desktop.background picture-uri file://${wallpaperFile pkgs}";
-+
-+  lomiriWallpaperDconfSettings = pkgs: {
-+    settings = {
-+      "org/gnome/desktop/background" = {
-+        picture-uri = "file://${wallpaperFile pkgs}";
-       };
-     };
-+  };
  
-   sharedTestFunctions = ''
-     def wait_for_text(text):
-@@ -413,12 +377,14 @@ in
-             ];
-           };
+   lomiriWallpaperDconfSettings = pkgs: {
+@@ -703,7 +703,8 @@ in
+                 machine.wait_until_succeeds("pgrep -u lightdm -f 'lomiri --mode=greeter'")
  
-+          programs.dconf.profiles.user.databases = [
-+            (lomiriWallpaperDconfSettings pkgs)
-+          ];
-+
-           # Help with OCR
-           systemd.tmpfiles.settings = {
-             "10-lomiri-test-setup" = terminalOcrTmpfilesSetup { inherit pkgs lib config; };
-           };
--
--          systemd.user.services.set-lomiri-wallpaper = setLomiriWallpaperService pkgs;
-         };
+                 # Start page shows current time
+-                wait_for_text(r"(AM|PM)")
++                # And the greeter *actually* renders our wallpaper!
++                wait_for_text(r"(AM|PM|Lorem|ipsum)")
+                 machine.screenshot("lomiri_greeter_launched")
  
-       enableOCR = true;
-@@ -562,12 +528,14 @@ in
-             ];
-           };
+                 # Advance to login part
+@@ -717,6 +718,7 @@ in
  
-+          programs.dconf.profiles.user.databases = [
-+            (lomiriWallpaperDconfSettings pkgs)
-+          ];
-+
-           # Help with OCR
-           systemd.tmpfiles.settings = {
-             "10-lomiri-test-setup" = terminalOcrTmpfilesSetup { inherit pkgs lib config; };
-           };
--
--          systemd.user.services.set-lomiri-wallpaper = setLomiriWallpaperService pkgs;
-         };
- 
-       enableOCR = true;
-@@ -710,7 +678,9 @@ in
- 
-             environment.etc."${wallpaperName}".source = wallpaperFile pkgs;
- 
--            systemd.user.services.set-lomiri-wallpaper = setLomiriWallpaperService pkgs;
-+            programs.dconf.profiles.user.databases = [
-+              (lomiriWallpaperDconfSettings pkgs)
-+            ];
- 
-             # Help with OCR
-             systemd.tmpfiles.settings = {
+                 # Output rendering from Lomiri has started when it starts printing performance diagnostics
+                 machine.wait_for_console_text("Last frame took")
++                # And the desktop doesn't render the wallpaper anymore. Grumble grumble...
+                 # Look for datetime's clock, one of the last elements to load
+                 wait_for_text(r"(AM|PM)")
+                 machine.screenshot("lomiri_launched")
+@@ -819,7 +821,7 @@ in
+       ocr = [ "Log Out" ];
+       extraCheck = ''
+         # We should be able to log out and return to the greeter
+-        mouse_click(600, 280) # "Log Out"
++        mouse_click(600, 250) # "Log Out"
+         mouse_click(340, 220) # confirm logout
+         machine.wait_until_fails("pgrep -u ${user} -f 'lomiri --mode=full-shell'")
+       '';
