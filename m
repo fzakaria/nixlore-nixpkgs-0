@@ -1,31 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] angle: init at 7258
-Date: Fri, 01 Aug 2025 08:10:29 +0000
-Message-ID: <429389.rc2247280113@nixpkgs.nixlore.dev>
-In-Reply-To: <429389.patch.e77bf38e5f9e@nixpkgs.nixlore.dev>
-References: <429389@nixpkgs.nixlore.dev> <429389.patch.e77bf38e5f9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paq: init at 1.1.1
+Date: Fri, 01 Aug 2025 08:13:24 +0000
+Message-ID: <429234.merged.1754036004@nixpkgs.nixlore.dev>
+In-Reply-To: <429234@nixpkgs.nixlore.dev>
+References: <429234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429389#discussion_r2247280113
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429234
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/angle/package.nix b/pkgs/by-name/an/angle/package.nix
-> @@ -0,0 +1,152 @@
-> [...]
-> +  python3,
-> +  symlinkJoin,
-> +  lib,
-> +  xorg,
-> +  wayland,
-> +  pciutils,
-> +  libGL,
-> +  ...
-
-```suggestion
-  libGL,
-```
-
-`...` shouldn't be necessary, should only be receiving the relevant args.
+Merged into master as e8ebbb0b299cde8306415426d20775bc0fb20e5a.
