@@ -1,17 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Havoc Framework
-Date: Fri, 01 Aug 2025 02:18:36 +0000
-Message-ID: <429930.c3141937144@nixpkgs.nixlore.dev>
-In-Reply-To: <429930@nixpkgs.nixlore.dev>
-References: <429930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-authenticator: init at 1.0.0
+Date: Fri, 01 Aug 2025 02:24:35 +0000
+Message-ID: <429909.c3141946223@nixpkgs.nixlore.dev>
+In-Reply-To: <429909@nixpkgs.nixlore.dev>
+References: <429909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429930#issuecomment-3141937144
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429909#issuecomment-3141946223
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like you have opened several package requests in quick succession. Do you plan on packaging those as pull requests? Are there any blockers to you adding those in Nixpkgs? Do you need help with packaging?
+@felschr Are you able to find the source code for Proton Authenticator Desktop?  I don't see it listed [here](https://github.com/orgs/protonpass/repositories).  It's also not in the archives of the Debian package distribution.
 
-We removed the package request template to discourage issues like these, as they often end up causing undue maintenance burden by having people build derivations for packages they don't care about. It would be considerably more sustainable to have you as the developer and maintainer of these packages in Nixpkgs.
+Edit: Sorry, I didn't realize that you already mentioned it in the original comment.  In the meanwhile, maybe we should mark this as `unfree` and `insecure`?
