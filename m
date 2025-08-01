@@ -1,62 +1,32 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixosTests.lomiri: Fix session & keymap tests
-Date: Fri, 01 Aug 2025 20:26:11 +0000
-Message-ID: <430212.patch.6525fbbaf3ed@nixpkgs.nixlore.dev>
-In-Reply-To: <430212@nixpkgs.nixlore.dev>
-References: <430212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kanidm_1_7: init at 1.7.1
+Date: Fri, 01 Aug 2025 20:27:42 +0000
+Message-ID: <430205.c3145690676@nixpkgs.nixlore.dev>
+In-Reply-To: <430205@nixpkgs.nixlore.dev>
+References: <430205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430212/commits/6525fbbaf3edea461444013d7150be18952e0b12
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430205#issuecomment-3145690676
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Mouse click location for Log Out button was off
-- Greeter actually renders the wallpaper we set! Which was causing new issues
-  - Invert the colours of the wallpaper, so we can keep looking for white greeter text
-  - Start looking for text from the wallpaper, as it's easier to find than AM/PM
----
- nixos/tests/lomiri.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Test also failed. Marked as draft until I can return to this. If others have suggestions or want to fix the failure, feel free to commit on this PR.
 
-diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
-index b332fcba8da2..d65682c8e2ee 100644
---- a/nixos/tests/lomiri.nix
-+++ b/nixos/tests/lomiri.nix
-@@ -64,7 +64,7 @@ let
-         ];
-       }
-       ''
--        magick -size 640x480 canvas:white -pointsize 30 -fill black -annotate +100+100 '${wallpaperText}' $out
-+        magick -size 640x480 canvas:black -pointsize 30 -fill white -annotate +100+100 '${wallpaperText}' $out
-       '';
- 
-   lomiriWallpaperDconfSettings = pkgs: {
-@@ -703,7 +703,8 @@ in
-                 machine.wait_until_succeeds("pgrep -u lightdm -f 'lomiri --mode=greeter'")
- 
-                 # Start page shows current time
--                wait_for_text(r"(AM|PM)")
-+                # And the greeter *actually* renders our wallpaper!
-+                wait_for_text(r"(AM|PM|Lorem|ipsum)")
-                 machine.screenshot("lomiri_greeter_launched")
- 
-                 # Advance to login part
-@@ -717,6 +718,7 @@ in
- 
-                 # Output rendering from Lomiri has started when it starts printing performance diagnostics
-                 machine.wait_for_console_text("Last frame took")
-+                # And the desktop doesn't render the wallpaper anymore. Grumble grumble...
-                 # Look for datetime's clock, one of the last elements to load
-                 wait_for_text(r"(AM|PM)")
-                 machine.screenshot("lomiri_launched")
-@@ -819,7 +821,7 @@ in
-       ocr = [ "Log Out" ];
-       extraCheck = ''
-         # We should be able to log out and return to the greeter
--        mouse_click(600, 280) # "Log Out"
-+        mouse_click(600, 250) # "Log Out"
-         mouse_click(340, 220) # confirm logout
-         machine.wait_until_fails("pgrep -u ${user} -f 'lomiri --mode=full-shell'")
-       '';
+```
+vm-test-run-kanidm-aarch64-linux> server # [   17.146268] kanidmd[815]: 00000000-0000-0000-0000-000000000000 INFO     ｉ [info]: Starting Kanidmd | version: 1.7.0
+vm-test-run-kanidm-aarch64-linux> client # [   16.890254] dhcpcd[762]: DUID 00:01:00:01:30:1f:dd:74:52:54:00:12:34:56
+vm-test-run-kanidm-aarch64-linux> client # [   16.899832] dhcpcd[762]: eth0: IAID 00:12:34:56
+vm-test-run-kanidm-aarch64-linux> server # [   17.164397] kanidmd[815]: 00000000-0000-0000-0000-000000000000 WARN     🚧 [warn]: WARNING: /nix/store/v0qw41p0f1vdr2zfqzp3s7lrgj3d0h4w-server.toml has 'everyone' permission bits in the mode. This could be a security risk ...
+vm-test-run-kanidm-aarch64-linux> client # [   16.906903] dhcpcd[762]: eth0: adding address fe80::5054:ff:fe12:3456
+vm-test-run-kanidm-aarch64-linux> server # [   17.194441] kanidmd[815]: 00000000-0000-0000-0000-000000000000 INFO     ｉ [info]: Running in server mode ...
+vm-test-run-kanidm-aarch64-linux> server # [   17.211686] dhcpcd[763]: eth0: carrier acquired
+vm-test-run-kanidm-aarch64-linux> client # [   16.923329] kanidm_unixd[815]: 00000000-0000-0000-0000-000000000000 INFO     ｉ [info]: Generated new HSM pin
+vm-test-run-kanidm-aarch64-linux> server # [   17.225480] kanidmd[815]: 00000000-0000-0000-0000-000000000000 WARN     🚧 [warn]: WARNING: /nix/store/n5kbcqvxszkvjsd51xkbhz77d6vngjc9-snakeoil-certs/snakeoil.key has 'everyone' permission bits in the mode. This could be a security risk ...
+vm-test-run-kanidm-aarch64-linux> server # [   17.262077] kanidmd[815]: 00000000-0000-0000-0000-000000000000 INFO     ｉ [info]: Starting kanidm with configuration: address: [::]:443, domain: acme.test, ldap address: [::1]:636, origin: https://acme.test/ admin bind path: /run/kanidmd/sock, thread count: 1, dbpath: /var/lib/kanidm/kanidm.db, arcsize: AUTO, max request size: 262144b, http client address info: none, ldap client address info: none, with TLS: true, online_backup: enabled: true - schedule: 00 22 * * * versions: 0 path: /var/lib/kanidm/backups, integration mode: false, console output format: Text log_level: inforole: write replica, replication: disabled, otel_grpc_url: None
+vm-test-run-kanidm-aarch64-linux> server # [   17.363751] dhcpcd[763]: DUID 00:01:00:01:30:1f:dd:74:52:54:00:12:34:56
+vm-test-run-kanidm-aarch64-linux> server # [   17.376758] systemd[1]: Started kanidm identity management daemon.
+vm-test-run-kanidm-aarch64-linux> server # [   17.391455] kanidmd[815]: 00000000-0000-0000-0000-000000000000 ERROR    🚨 [error]: Failed to configure TLS acceptor | err: Custom { kind: Other, error: "Private key minimums were not met: \"TLS Private Key Format not understood\"" }
+vm-test-run-kanidm-aarch64-linux> server # [   17.422654] kanidmd[815]: 00000000-0000-0000-0000-000000000000 ERROR    🚨 [error]: Failed to start server core!
+```
