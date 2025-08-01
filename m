@@ -1,53 +1,112 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.asncounter: init at 0.5.0
-Date: Fri, 01 Aug 2025 11:38:20 +0000
-Message-ID: <430093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.asncounter: init at 0.5.0
+Date: Fri, 01 Aug 2025 11:38:21 +0000
+Message-ID: <430093.patch.14e80f8147c9@nixpkgs.nixlore.dev>
+In-Reply-To: <430093@nixpkgs.nixlore.dev>
+References: <430093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430093/commits/14e80f8147c9567ce57ebcd93d3c7149e8501a95
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/asncounter/default.nix     | 73 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asncounter/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430093
-base-commit: 2ea007a23bf509695404ba83f5b7e7a315f34b4e
+diff --git a/pkgs/development/python-modules/asncounter/default.nix b/pkgs/development/python-modules/asncounter/default.nix
+new file mode 100644
+index 000000000000..82e243bf326a
+--- /dev/null
++++ b/pkgs/development/python-modules/asncounter/default.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  fetchFromGitLab,
++  buildPackages,
++  installShellFiles,
++  buildPythonPackage,
++  setuptools,
++  setuptools-scm,
++  pyasn,
++  manhole,
++  netaddr,
++  scapy,
++  prometheus-client,
++  pytestCheckHook,
++
++  # Whether to enable all optional dependencies
++  withFull ? true,
++  enableManPages ? buildPackages.pandoc.compiler.bootstrapAvailable,
++}:
++
++buildPythonPackage rec {
++  pname = "asncounter";
++  version = "0.5.0";
++
++  src = fetchFromGitLab {
++    owner = "anarcat";
++    repo = "asncounter";
++    tag = version;
++    hash = "sha256-aFnxPc1qLIBzN3fKaGhcqF4z1TIToeSONJd0VgaMchQ=";
++  };
++
++  pyproject = true;
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  nativeBuildInputs = lib.optionals enableManPages [
++    buildPackages.pandoc
++    installShellFiles
++  ];
++
++  dependencies = [
++    pyasn
++  ]
++  # TODO(@sternenseemann): switch could be per dependency…
++  ++ lib.optionals withFull optional-dependencies.full;
++
++  optional-dependencies.full = [
++    manhole
++    netaddr
++    scapy
++    prometheus-client
++  ];
++
++  # see debian/rules
++  postInstall = lib.optionals enableManPages ''
++    pandoc --standalone --to man asncounter.1.md > asncounter.1
++    installManPage asncounter.1
++  '';
++
++  doCheck = true;
++  checkInputs = optional-dependencies.full;
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = {
++    description = "Count the number of hits per autonomous system number (ASN) and related network blocks";
++    homepage = "https://gitlab.com/anarcat/asncounter";
++    changelog = "https://gitlab.com/anarcat/asncounter/-/blob/${version}/debian/changelog?ref_type=tags";
++    license = lib.licenses.agpl3Plus;
++    maintainers = [ lib.maintainers.sternenseemann ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d4ab7a2dff14..5cef25f3560a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -957,6 +957,8 @@ self: super: with self; {
+ 
+   asn1tools = callPackage ../development/python-modules/asn1tools { };
+ 
++  asncounter = callPackage ../development/python-modules/asncounter { };
++
+   aspectlib = callPackage ../development/python-modules/aspectlib { };
+ 
+   aspell-python = callPackage ../development/python-modules/aspell-python { };
