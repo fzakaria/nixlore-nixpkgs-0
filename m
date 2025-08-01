@@ -1,15 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inngest: init at 1.11.2
-Date: Fri, 01 Aug 2025 12:14:38 +0000
-Message-ID: <430097.r3078983734@nixpkgs.nixlore.dev>
-In-Reply-To: <430097@nixpkgs.nixlore.dev>
-References: <430097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccat: init at 1.1.0
+Date: Fri, 01 Aug 2025 12:21:07 +0000
+Message-ID: <430101.c3144397714@nixpkgs.nixlore.dev>
+In-Reply-To: <430101@nixpkgs.nixlore.dev>
+References: <430101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430097#pullrequestreview-3078983734
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430101#issuecomment-3144397714
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there, hello and welcome to Nixpkgs. A couple more notes here to consider
+However, this one converts to HTML in one shot. Do you know any other project that does that?
+
+```
+ccat --html file.py > file.py.html
+```
