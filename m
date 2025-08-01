@@ -1,29 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "thattemperature" <thattemperature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jitsi-meet: 1.0.8043 -> 1.0.8792, from GitHub
-Date: Fri, 01 Aug 2025 00:47:39 +0000
-Message-ID: <426541.c3141765727@nixpkgs.nixlore.dev>
-In-Reply-To: <426541@nixpkgs.nixlore.dev>
-References: <426541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.eaf: init at 0-unstable-2025-07-26
+Date: Fri, 01 Aug 2025 04:08:12 +0000
+Message-ID: <426156.rc2246852757@nixpkgs.nixlore.dev>
+In-Reply-To: <426156.rc2238671661@nixpkgs.nixlore.dev>
+References: <426156@nixpkgs.nixlore.dev> <426156.rc2238671661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426541#issuecomment-3141765727
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426156#discussion_r2246852757
+X-GitHub-Login: thattemperature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf/default.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +          $NATDIR/
+> +
+> +    mkdir -p $out/bin/
+> +    for item in ${depsBin}/bin/*; do
+> +        ln -s $(readlink -mn $item) \
+> +              $out/bin/$(basename $item)
+> +    done
+> +  '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 426541`
-Commit: `376af8539de3ae9cc41f20ecd84f23056ec29837`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- element-desktop
-- element-web (element-web-unwrapped)
-- jitsi-meet
+This idea is nice, but I do not think put `python3` into `bin/` is good. Some other Emacs packages, like lsp-bridge and holo-layer, also need python3 environment, while the python package dependencies are different. For now, each package use its own python environment in "patch" way, which works well. But `bin` can only contain one `python3`, which will make EAF "prior" to other packages. I think it is not elegant.
