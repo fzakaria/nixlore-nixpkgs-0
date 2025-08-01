@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "frantathefranta" <frantathefranta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.succulent: 0.4.1 -> 0.4.2
-Date: Fri, 01 Aug 2025 17:00:04 +0000
-Message-ID: <430092.merged.1754067604@nixpkgs.nixlore.dev>
-In-Reply-To: <430092@nixpkgs.nixlore.dev>
-References: <430092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] conman: init at 0.3.1
+Date: Fri, 01 Aug 2025 17:00:26 +0000
+Message-ID: <430136.rc2248447827@nixpkgs.nixlore.dev>
+In-Reply-To: <430136.rc2248257519@nixpkgs.nixlore.dev>
+References: <430136@nixpkgs.nixlore.dev> <430136.rc2248257519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430092
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430136#discussion_r2248447827
+X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b041ae8d20d41d374d8c1ceb0c3cc1e007caf8b2.
+> diff --git a/nixos/modules/services/misc/conman.nix b/nixos/modules/services/misc/conman.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +          };
+> +    in
+> +    mkIf cfg.enable {
+> +      assertions = [
+> +        {
+> +          assertion = (cfg.configFile == null) != (cfg.config == null);
+> +          message = "Either but not both `configFile` and `config` must be specified for conman.";
+> +        }
+
+Is there something missing from the assertion that I have now?
