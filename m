@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nebula: 1.9.5 -> 1.9.6
-Date: Fri, 01 Aug 2025 03:37:50 +0000
-Message-ID: <428960.c3142061408@nixpkgs.nixlore.dev>
-In-Reply-To: <428960@nixpkgs.nixlore.dev>
-References: <428960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrangler: 4.22.0 -> 4.26.1 & use nix-update-script
+Date: Fri, 01 Aug 2025 05:42:41 +0000
+Message-ID: <429012.merged.1754026961@nixpkgs.nixlore.dev>
+In-Reply-To: <429012@nixpkgs.nixlore.dev>
+References: <429012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428960#issuecomment-3142061408
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429012
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the aarch64 test timed out
+Merged into master as 755b723f47bbabb1e7668f54458cd4a9f3895150.
