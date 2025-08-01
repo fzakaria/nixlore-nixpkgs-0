@@ -1,15 +1,35 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] pymol: fix build
-Date: Fri, 01 Aug 2025 14:27:33 +0000
-Message-ID: <430118.merged.1754058453@nixpkgs.nixlore.dev>
-In-Reply-To: <430118@nixpkgs.nixlore.dev>
-References: <430118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ting: init at 0.1.0
+Date: Fri, 01 Aug 2025 14:29:22 +0000
+Message-ID: <430130.c3144785720@nixpkgs.nixlore.dev>
+In-Reply-To: <430130@nixpkgs.nixlore.dev>
+References: <430130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430118
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430130#issuecomment-3144785720
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 2c24f34c9f51db11d80da35fc188a5a931ab6486.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430130`
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16677489336
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ting
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ting
