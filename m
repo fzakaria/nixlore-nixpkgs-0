@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] cue: 0.13.2 -> 0.14.0
-Date: Fri, 01 Aug 2025 20:22:33 +0000
-Message-ID: <430209.patch.23b84b517e58@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages craft-parts: 2.18.0 -> 2.19.0
+Date: Fri, 01 Aug 2025 20:22:34 +0000
+Message-ID: <430209.patch.876e65cf6a18@nixpkgs.nixlore.dev>
 In-Reply-To: <430209@nixpkgs.nixlore.dev>
 References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/23b84b517e58634e7d9daaac3f9e15430a339d20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/876e65cf6a18a44d45d3045806ff5e6c7a4d8e54
 X-GitHub-Login: fm7-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/cue/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/craft-parts/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cu/cue/package.nix b/pkgs/by-name/cu/cue/package.nix
-index d4eb8729b1a1..f70b9f9ff864 100644
---- a/pkgs/by-name/cu/cue/package.nix
-+++ b/pkgs/by-name/cu/cue/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/python-modules/craft-parts/default.nix b/pkgs/development/python-modules/craft-parts/default.nix
+index e46d7f55855f..cc5769fa57bd 100644
+--- a/pkgs/development/python-modules/craft-parts/default.nix
++++ b/pkgs/development/python-modules/craft-parts/default.nix
+@@ -17,6 +17,7 @@
+   requests-mock,
+   hypothesis,
+   jsonschema,
++  lxml,
+   git,
+   squashfsTools,
+   socat,
+@@ -30,7 +31,7 @@
  
- buildGoModule (finalAttrs: {
-   pname = "cue";
--  version = "0.13.2";
-+  version = "0.14.0";
+ buildPythonPackage rec {
+   pname = "craft-parts";
+-  version = "2.18.0";
++  version = "2.19.0";
  
-   src = fetchFromGitHub {
-     owner = "cue-lang";
-     repo = "cue";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g8CG37sN5KdmZwdAdQS2HL4YPGNIkO3d817PHKcIDeA=";
-+    hash = "sha256-rQsFMBREmXnJP1vTr+mz1720nVI0oxvDYEuQtibL79g=";
+   pyproject = true;
+ 
+@@ -38,7 +39,7 @@ buildPythonPackage rec {
+     owner = "canonical";
+     repo = "craft-parts";
+     tag = version;
+-    hash = "sha256-mjmWB6kgQNY++aAb9Ql/1cISGqX1mivz62y0Sa65FwM=";
++    hash = "sha256-qzaQW+bKq+sDjRsDDY5oYQWMX50rEskgxyKwhLpFpt4=";
    };
  
--  vendorHash = "sha256-J9Ox9Yt64PmL2AE+GRdWDHlBtpfmDtxgUbEPaka5JSo=";
-+  vendorHash = "sha256-hV5LO9R854YuazzS6VkxoY64h3+JboBgEDRWAoWats8=";
+   patches = [ ./bash-path.patch ];
+@@ -52,6 +53,7 @@ buildPythonPackage rec {
+   ];
  
-   subPackages = [ "cmd/*" ];
- 
+   dependencies = [
++    lxml
+     overrides
+     pydantic
+     pyxdg
