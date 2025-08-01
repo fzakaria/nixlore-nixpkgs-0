@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crowdin-cli: 4.9.0 -> 4.9.1
-Date: Fri, 01 Aug 2025 12:49:53 +0000
-Message-ID: <430108.patch.35ca26e31967@nixpkgs.nixlore.dev>
-In-Reply-To: <430108@nixpkgs.nixlore.dev>
-References: <430108@nixpkgs.nixlore.dev>
+Subject: mealie: investigate test order leading to failure
+Date: Fri, 01 Aug 2025 12:54:16 +0000
+Message-ID: <430109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430108/commits/35ca26e31967a2f8717786e931d9d3da7d2192e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430109
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crowdin-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ambroisie I need an expert nix eye on a weird bug I just encountered
 
-diff --git a/pkgs/by-name/cr/crowdin-cli/package.nix b/pkgs/by-name/cr/crowdin-cli/package.nix
-index 0245a807e4f3..42718799e882 100644
---- a/pkgs/by-name/cr/crowdin-cli/package.nix
-+++ b/pkgs/by-name/cr/crowdin-cli/package.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "crowdin-cli";
--  version = "4.9.0";
-+  version = "4.9.1";
- 
-   src = fetchurl {
-     url = "https://github.com/crowdin/crowdin-cli/releases/download/${finalAttrs.version}/crowdin-cli.zip";
--    hash = "sha256-fPgcr0Gg0uIgDhnfowFp6K+NhtKdjThLd4yzjcZ78K4=";
-+    hash = "sha256-VU3kG8Y/p6bM/kkExmP6Mww46d1kxpljhNIRNhUY6kg=";
-   };
- 
-   nativeBuildInputs = [
+When writing the test for the API, everything works great when I start with `postgres` backend for mealie, but it fails if `sqlite` is being tested first. And that's reproducible !
+
+That makes no sense, they should be separated VMs, that shouldn't alter the state of the other ! Any pointers on this ?
+(In any cases, it works now because postgres is first in the test, I just want to understand)
+
+This works:
+```python
+start_all()
+test_mealie(postgres)
+postgres.send_monitor_command("quit")
+postgres.wait_for_shutdown()
+test_mealie(sqlite)
+```
+
+This doesn't:
+```python
+start_all()
+test_mealie(sqlite)
+sqlite.send_monitor_command("quit")
+sqlite.wait_for_shutdown()
+test_mealie(postgres)
+```
+
+_Originally posted by @litchipi in https://github.com/NixOS/nixpkgs/issues/427176#issuecomment-3107505227_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/430109
