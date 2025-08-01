@@ -1,43 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayland-bongocat: init at 1.2.1
-Date: Fri, 01 Aug 2025 13:36:34 +0000
-Message-ID: <429989.c3144623038@nixpkgs.nixlore.dev>
-In-Reply-To: <429989@nixpkgs.nixlore.dev>
-References: <429989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: remove knownVulnerabilities for 7.0+
+Date: Fri, 01 Aug 2025 13:39:06 +0000
+Message-ID: <429823.r3079288805@nixpkgs.nixlore.dev>
+In-Reply-To: <429823@nixpkgs.nixlore.dev>
+References: <429823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429989#issuecomment-3144623038
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429823#pullrequestreview-3079288805
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 429989`
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16676410606
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wayland-bongocat
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wayland-bongocat
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
