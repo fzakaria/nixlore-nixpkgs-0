@@ -1,61 +1,68 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.systems, windows: Add MinGW tuple
-Date: Fri, 01 Aug 2025 18:19:33 +0000
-Message-ID: <430184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.systems: Add MinGW tuples
+Date: Fri, 01 Aug 2025 18:19:34 +0000
+Message-ID: <430184.patch.2c2588b1c204@nixpkgs.nixlore.dev>
+In-Reply-To: <430184@nixpkgs.nixlore.dev>
+References: <430184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430184/commits/2c2588b1c204c9da8effa550dad265fef15b856b
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-MinGW and MSVCs' ABIs are not compatible. Generally a project only supports one or the other.
-
-1. Allow `CPU-mingw` tuples to be parsed
-2. Allow `CPU-mingw` tuples to be output
-3. Add `lib.platforms.mingw`
-4. Add `lib.platforms.msvc`
-5. Edit the meta blocks in `windows`
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ lib/systems/doubles.nix | 5 +++++
+ lib/systems/parse.nix   | 8 ++++++++
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430184
-base-commit: 4edcaa1606718d60da19493212dd677fe2405a04
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index 90f67b3916fb..9d37293cdc8c 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -108,6 +108,9 @@ let
+     "aarch64-windows"
+     "x86_64-windows"
+     "i686-windows"
++    "x86_64-mingw"
++    "i686-mingw"
++    "aarch64-mingw"
+   ];
+ 
+   allParsed = map parse.mkSystemFromString all;
+@@ -187,6 +190,8 @@ in
+   wasi = filterDoubles predicates.isWasi;
+   redox = filterDoubles predicates.isRedox;
+   windows = filterDoubles predicates.isWindows;
++  mingw = filterDoubles predicates.isMinGW;
++  msvc = filterDoubles predicates.isMsvc;
+   genode = filterDoubles predicates.isGenode;
+ 
+   embedded = filterDoubles predicates.isNone;
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index 0dfd91b7bb76..da6f5fff1d7b 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -798,6 +798,12 @@ rec {
+             kernel = "windows";
+             abi = "msvc";
+           }
++        else if elemAt l 1 == "mingw" then
++          {
++            cpu = elemAt l 0;
++            kernel = "windows";
++            abi = "gnu";
++          }
+         else if (elemAt l 1) == "elf" then
+           {
+             cpu = elemAt l 0;
+@@ -935,6 +941,8 @@ rec {
+     }:
+     if abi == abis.cygnus then
+       "${cpu.name}-cygwin"
++    else if kernel == kernels.windows && abi == abis.gnu then
++      "${cpu.name}-mingw"
+     else if kernel.families ? darwin then
+       "${cpu.name}-darwin"
+     else
