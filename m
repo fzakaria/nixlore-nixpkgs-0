@@ -1,15 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openscad-lsp: add curious to maintainers
-Date: Fri, 01 Aug 2025 03:48:03 +0000
-Message-ID: <429510.merged.1754020083@nixpkgs.nixlore.dev>
-In-Reply-To: <429510@nixpkgs.nixlore.dev>
-References: <429510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terminal-toys: cleanup
+Date: Fri, 01 Aug 2025 03:49:28 +0000
+Message-ID: <429480.rc2246837458@nixpkgs.nixlore.dev>
+In-Reply-To: <429480.patch.80a0c113b2c0@nixpkgs.nixlore.dev>
+References: <429480@nixpkgs.nixlore.dev> <429480.patch.80a0c113b2c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429480#discussion_r2246837458
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa4fb7e15b24cad20ad3dab86c73a38b6225d9fc.
+> diff --git a/pkgs/by-name/te/terminal-toys/package.nix b/pkgs/by-name/te/terminal-toys/package.nix
+> @@ -17,10 +19,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+>    meta = {
+>      description = "Screensavers for your terminal";
+>      homepage = "https://github.com/Seebass22/terminal-toys";
+> -    changelog = "https://github.com/Seebass22/terminal-toys/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+> +    changelog = "https://github.com/Seebass22/terminal-toys/blob/v${finalAttrs.version}/CHANGELOG.md";
+
+Why is this change? Aren't both patterns acceptable?
