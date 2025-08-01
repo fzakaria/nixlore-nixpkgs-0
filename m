@@ -1,33 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-metricsdrilldown-app: 1.0.7 -> 1.0.8
-Date: Fri, 01 Aug 2025 02:08:10 +0000
-Message-ID: <430009.patch.5708fc05101f@nixpkgs.nixlore.dev>
-In-Reply-To: <430009@nixpkgs.nixlore.dev>
-References: <430009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-authenticator: init at 1.0.0
+Date: Fri, 01 Aug 2025 02:10:59 +0000
+Message-ID: <429909.rc2246732720@nixpkgs.nixlore.dev>
+In-Reply-To: <429909.patch.88ec70018bd1@nixpkgs.nixlore.dev>
+References: <429909@nixpkgs.nixlore.dev> <429909.patch.88ec70018bd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430009/commits/5708fc05101f77843d6f20fe5b3dfb6dc211f54d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429909#discussion_r2246732720
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/grafana-metricsdrilldown-app/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pr/proton-authenticator/package.nix b/pkgs/by-name/pr/proton-authenticator/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/{bin,share}
+> +    cp usr/bin/proton-authenticator $out/bin
+> +    cp -r usr/share/ $out/share
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-metricsdrilldown-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-metricsdrilldown-app/default.nix
-index 70782829925e..c4cd945ee329 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-metricsdrilldown-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-metricsdrilldown-app/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "grafana-metricsdrilldown-app";
--  version = "1.0.7";
--  zipHash = "sha256-uiQZHAS3X21EXX4TSfIl7lBwW9kDAGbD7Z3zEbn10cw=";
-+  version = "1.0.8";
-+  zipHash = "sha256-fydkuhaGNrIL+byFwvgp2kG5nm02WnO7t77qtSuj7pY=";
-   meta = with lib; {
-     description = "Queryless experience for browsing Prometheus-compatible metrics. Quickly find related metrics without writing PromQL queries";
-     license = licenses.agpl3Only;
+```suggestion
+    install -Dm755 usr/bin/proton-authenticator $out/bin/${finalAttrs.meta.mainProgram}
+    cp -r usr/share $out
+```
