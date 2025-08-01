@@ -1,46 +1,80 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.magic-wormhole-transit-relay: fix build against twisted 25.5.0
-Date: Fri, 01 Aug 2025 10:01:10 +0000
-Message-ID: <430072.patch.2a06a134db86@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] magic-wormhole: 0.19.2 -> 0.20.0
+Date: Fri, 01 Aug 2025 10:01:11 +0000
+Message-ID: <430072.patch.a7a7d5d6ecdb@nixpkgs.nixlore.dev>
 In-Reply-To: <430072@nixpkgs.nixlore.dev>
 References: <430072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430072/commits/2a06a134db86f51b1ebd49e27cce25c63efd35f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430072/commits/a7a7d5d6ecdb620c7e6af945abf79bb65c54a04c
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/magic-wormhole/magic-wormhole/blob/refs/tags/0.20.0/NEWS.md
+https://github.com/magic-wormhole/magic-wormhole/compare/refs/tags/0.19.2...refs/tags/0.20.0
 ---
- .../magic-wormhole-transit-relay/default.nix           | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../python-modules/magic-wormhole/default.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
-index 761e7deff0e9..3c3e46f92c0e 100644
---- a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
-+++ b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
-@@ -2,6 +2,7 @@
-   lib,
+diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
+index 83152390624b..810a97f6e641 100644
+--- a/pkgs/development/python-modules/magic-wormhole/default.nix
++++ b/pkgs/development/python-modules/magic-wormhole/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
    buildPythonPackage,
-   fetchPypi,
+   fetchFromGitHub,
 +  fetchpatch,
-   setuptools,
-   autobahn,
-   twisted,
-@@ -19,6 +20,15 @@ buildPythonPackage rec {
-     hash = "sha256-kS2DXaIbESZsdxEdybXlgAJj/AuY8KF5liJn30GBnow=";
+   installShellFiles,
+ 
+   # build-system
+@@ -41,16 +42,25 @@
+ 
+ buildPythonPackage rec {
+   pname = "magic-wormhole";
+-  version = "0.19.2";
++  version = "0.20.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "magic-wormhole";
+     repo = "magic-wormhole";
+     tag = version;
+-    hash = "sha256-5Tipcood5RktXY05p20hQpWhSMMnZm67I4iybjV8TcA=";
++    hash = "sha256-YjzdznZZ/0YTU83f3jlOr6+yOWQ++R1wU9IZDrfAMpo=";
    };
  
 +  patches = [
-+    # TODO: drop when updating beyond version 0.4.0
++    # TODO: drop when updating beyond version 0.20.0
 +    (fetchpatch {
-+      name = "stock-Twisted-testing-reactor-seems-to-work.patch";
-+      url = "https://github.com/magic-wormhole/magic-wormhole-transit-relay/commit/3abb80fd5e55bd0ba8ee66278ccf76be5f904622.patch";
-+      hash = "sha256-qMaJ58kPWvEfnSZiFzxO6GlkBiyVMsgGDEa1deITZco=";
++      name = "SubchannelDemultiplex._pending_opens-fix-type.patch";
++      url = "https://github.com/magic-wormhole/magic-wormhole/commit/6d7f48786b5506df5b6a254bc4e37f6bf5d75593.patch";
++      hash = "sha256-28YH3enyQ9rTT56OU7FfFonb9l8beJ9QRgPoItzrgu4=";
 +    })
 +  ];
 +
-   postPatch = ''
-     # Passing the environment to twistd is necessary to preserve Python's site path.
-     substituteInPlace src/wormhole_transit_relay/test/test_backpressure.py --replace-fail \
+   postPatch =
+     # enable tests by fixing the location of the wormhole binary
+     ''
+@@ -104,16 +114,17 @@ buildPythonPackage rec {
+   ++ optional-dependencies.dilation
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ unixtools.locale ];
+ 
+-  enabledTestPaths = [ "src/wormhole/test" ];
+-
+   __darwinAllowLocalNetworking = true;
+ 
+   postInstall = ''
+     install -Dm644 docs/wormhole.1 $out/share/man/man1/wormhole.1
++
++    # https://github.com/magic-wormhole/magic-wormhole/issues/619
+     installShellCompletion --cmd ${meta.mainProgram} \
+       --bash wormhole_complete.bash \
+       --fish wormhole_complete.fish \
+       --zsh wormhole_complete.zsh
++    rm $out/wormhole_complete.*
+   '';
+ 
+   passthru.updateScript = gitUpdater { };
