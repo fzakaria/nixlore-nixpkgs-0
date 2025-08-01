@@ -1,29 +1,26 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wahay: init at 0.2
-Date: Fri, 01 Aug 2025 10:01:51 +0000
-Message-ID: <429517.rc2247536771@nixpkgs.nixlore.dev>
-In-Reply-To: <429517.patch.f3245b67d085@nixpkgs.nixlore.dev>
-References: <429517@nixpkgs.nixlore.dev> <429517.patch.f3245b67d085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidraw: 1.2.12 -> 1.3.2
+Date: Fri, 01 Aug 2025 10:02:52 +0000
+Message-ID: <429489.rc2247538858@nixpkgs.nixlore.dev>
+In-Reply-To: <429489.patch.ab65ee3bfe88@nixpkgs.nixlore.dev>
+References: <429489@nixpkgs.nixlore.dev> <429489.patch.ab65ee3bfe88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429517#discussion_r2247536771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429489#discussion_r2247538858
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wahay/package.nix b/pkgs/by-name/wa/wahay/package.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +
-> +buildGoModule (finalAttrs: {
-> +  pname = "wahay";
-> +  version = "0.2";
-> +  outputs = [
-> +    "out"
-> +    "man"
-> +  ];
+> diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+> @@ -114,10 +114,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs} \
+>        --set ORT_STRATEGY "system" \
+>        --set ORT_DYLIB_PATH "${onnxruntime}/lib/libonnxruntime.so"
+> -
+> -    rm -rf $out/lib/RapidRAW/resources
+>    '';
+>  
+> +  postInstall = ''
 
-You don't have to split the package if manpage isn't so big in size. This will make manpage unavailable in nix shell.
-```suggestion
-```
+Could you move this on top of `postFixup`?
