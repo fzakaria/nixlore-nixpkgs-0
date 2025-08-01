@@ -1,53 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashback: init at 2.30.0
-Date: Fri, 01 Aug 2025 12:31:33 +0000
-Message-ID: <430102.c3144427735@nixpkgs.nixlore.dev>
-In-Reply-To: <430102@nixpkgs.nixlore.dev>
-References: <430102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inngest: init at 1.11.2
+Date: Fri, 01 Aug 2025 12:33:09 +0000
+Message-ID: <430097.rc2247865268@nixpkgs.nixlore.dev>
+In-Reply-To: <430097.patch.3d90c7599709@nixpkgs.nixlore.dev>
+References: <430097@nixpkgs.nixlore.dev> <430097.patch.3d90c7599709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430102#issuecomment-3144427735
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430097#discussion_r2247865268
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/in/inngest/package.nix b/pkgs/by-name/in/inngest/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "The developer platform for easily building reliable workflows";
+> +    homepage = "https://www.inngest.com/";
+> +    license = lib.licenses.sspl;
+> +    maintainers = with lib.maintainers; [ ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 430102`
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16674974874
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- flashback
-- flashback.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- flashback
-- flashback.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- flashback
-- flashback.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- flashback
-- flashback.dist
+You still ignored Copilot's suggestion to add yourself to maintainers
