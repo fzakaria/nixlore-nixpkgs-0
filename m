@@ -1,35 +1,75 @@
 From: "frantathefranta" <fb@franta.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add frantathefranta
-Date: Fri, 01 Aug 2025 14:18:25 +0000
-Message-ID: <430136.patch.5d75012b6212@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] conman: init at 0.3.1
+Date: Fri, 01 Aug 2025 14:18:26 +0000
+Message-ID: <430136.patch.725442d69ca3@nixpkgs.nixlore.dev>
 In-Reply-To: <430136@nixpkgs.nixlore.dev>
 References: <430136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430136/commits/5d75012b621292c8215f70f68b1640c5f07eb790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430136/commits/725442d69ca3d0f7c902626665fca83c01602ce3
 X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Adding this package along with a service. https://github.com/dun/conman/releases/tag/conman-0.3.1
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 16dabe152051..cfd9a20f9bb1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8621,6 +8621,12 @@
-     githubId = 10290864;
-     name = "Peter Frank";
-   };
-+  frantathefranta = {
-+    github = "frantathefranta";
-+    githubId = 64412753;
-+    name = "Franta Bartik";
-+    email = "fb@franta.us";
+Changes to conman package as per review
+
+Enabled parallel building for the conman package
+---
+ pkgs/by-name/co/conman/package.nix | 45 ++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/co/conman/package.nix
+
+diff --git a/pkgs/by-name/co/conman/package.nix b/pkgs/by-name/co/conman/package.nix
+new file mode 100644
+index 000000000000..2826c65f7276
+--- /dev/null
++++ b/pkgs/by-name/co/conman/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  freeipmi,
++  autoreconfHook,
++  pkg-config,
++  fetchFromGitHub,
++  tcp_wrappers,
++  stdenv,
++  expect,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "conman";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "dun";
++    repo = "conman";
++    tag = "conman-${finalAttrs.version}";
++    hash = "sha256-CHWvHYTmTiEpEfHm3TF5aCKBOW2GsT9Vv4ehpj775NQ=";
 +  };
-   franzmondlichtmann = {
-     name = "Franz Schroepf";
-     email = "franz-schroepf@t-online.de";
++
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    freeipmi # For libipmiconsole.so.2
++    tcp_wrappers # For libwrap.so.0
++    expect # For conman/*.exp scripts
++  ];
++
++  meta = {
++    description = "The Console Manager";
++    homepage = "https://github.com/dun/conman";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      frantathefranta
++    ];
++  };
++
++})
