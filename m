@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/drupal: config extend
-Date: Fri, 01 Aug 2025 02:38:42 +0000
-Message-ID: <428153.c3141971521@nixpkgs.nixlore.dev>
-In-Reply-To: <428153@nixpkgs.nixlore.dev>
-References: <428153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm: 10.13.1 -> 10.14.0-0
+Date: Fri, 01 Aug 2025 03:09:39 +0000
+Message-ID: <428108.closed.1754017779@nixpkgs.nixlore.dev>
+In-Reply-To: <428108@nixpkgs.nixlore.dev>
+References: <428108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428153#issuecomment-3141971521
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428108
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, amazing stuff !
+Closed without merging.
