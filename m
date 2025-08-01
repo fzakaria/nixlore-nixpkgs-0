@@ -1,27 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "thattemperature" <thattemperature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opkssh: init service
-Date: Fri, 01 Aug 2025 06:40:38 +0000
-Message-ID: <426493.rc2247106871@nixpkgs.nixlore.dev>
-In-Reply-To: <426493.patch.5d653c251fcd@nixpkgs.nixlore.dev>
-References: <426493@nixpkgs.nixlore.dev> <426493.patch.5d653c251fcd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.eaf: init at 0-unstable-2025-07-26
+Date: Fri, 01 Aug 2025 07:30:51 +0000
+Message-ID: <426156.rc2247205469@nixpkgs.nixlore.dev>
+In-Reply-To: <426156.rc2244860196@nixpkgs.nixlore.dev>
+References: <426156@nixpkgs.nixlore.dev> <426156.rc2244860196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426493#discussion_r2247106871
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426156#discussion_r2247205469
+X-GitHub-Login: thattemperature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/opkssh/opkssh.nix b/nixos/modules/services/networking/opkssh/opkssh.nix
-> @@ -0,0 +1,171 @@
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-application-framework/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-application-framework/default.nix
+> @@ -0,0 +1,132 @@
 > [...]
-> +    environment.etc."opk/auth_id" = {
-> +      mode = "0640";
-> +      user = cfg.user;
-> +      group = cfg.group;
-> +      source = authIdFile;
-> +    };
-> +  };
-> +}
+> +
+> +    NATDIR=$out/share/emacs/native-lisp
+> +    cp -r "${appsDrv}/share/emacs/native-lisp/." \
+> +          $NATDIR/
+> +
+> +    mkdir -p $out/bin/
+> +    for item in ${depsBin}/bin/*; do
+> +        ln -s $(readlink -mn $item) \
 
-ah, forgot to also mention this module needs `maintainers` added to it
+fixed
