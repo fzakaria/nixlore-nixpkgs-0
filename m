@@ -1,17 +1,26 @@
-From: "Bricklou" <Bricklou@users.noreply.github.com>
+From: "frantathefranta" <frantathefranta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 138.0.3351.109 -> 138.0.3351.121
-Date: Fri, 01 Aug 2025 17:13:18 +0000
-Message-ID: <430168.r3079991687@nixpkgs.nixlore.dev>
-In-Reply-To: <430168@nixpkgs.nixlore.dev>
-References: <430168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] conman: init at 0.3.1
+Date: Fri, 01 Aug 2025 17:14:00 +0000
+Message-ID: <430136.rc2248476992@nixpkgs.nixlore.dev>
+In-Reply-To: <430136.rc2248246646@nixpkgs.nixlore.dev>
+References: <430136@nixpkgs.nixlore.dev> <430136.rc2248246646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430168#pullrequestreview-3079991687
-X-GitHub-Login: Bricklou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430136#discussion_r2248476992
+X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/conman.nix b/nixos/modules/services/misc/conman.nix
+> @@ -0,0 +1,101 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +
+> +with lib;
 
-Reviewed-by: Bricklou <Bricklou@users.noreply.github.com>
+Removed and made necessary changes
