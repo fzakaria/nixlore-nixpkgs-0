@@ -1,44 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SeineEloquenz" <SeineEloquenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phraze: 0.3.23 -> 0.3.24
-Date: Fri, 01 Aug 2025 09:14:45 +0000
-Message-ID: <430064.patch.2b683f879e1d@nixpkgs.nixlore.dev>
-In-Reply-To: <430064@nixpkgs.nixlore.dev>
-References: <430064@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tandoor-recipes_1.5.35_=E2=86=92_2.0.1?=
+Date: Fri, 01 Aug 2025 09:19:25 +0000
+Message-ID: <430065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430064/commits/2b683f879e1ddf3eaf20298cf2dfbbc9e1323f2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430065
+X-GitHub-Login: SeineEloquenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phraze/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ph/phraze/package.nix b/pkgs/by-name/ph/phraze/package.nix
-index f2b16f0f1d9f..47125020d996 100644
---- a/pkgs/by-name/ph/phraze/package.nix
-+++ b/pkgs/by-name/ph/phraze/package.nix
-@@ -10,18 +10,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "phraze";
--  version = "0.3.23";
-+  version = "0.3.24";
- 
-   src = fetchFromGitHub {
-     owner = "sts10";
-     repo = "phraze";
-     rev = "v${version}";
--    hash = "sha256-CQhzH6x8Fxx0ynHbLh8FTY7urbiXHrvTbMh+/TAwS2A=";
-+    hash = "sha256-UURzpG5YZ7R/6vVOB/gtbFNNsVnOAsRwioKRLFxOH4c=";
-   };
- 
-   doCheck = true;
- 
--  cargoHash = "sha256-d4qj4rvH5CyHTH3RWDV6ADSGK/kz6yQLp3JjQdb6Wyo=";
-+  cargoHash = "sha256-Uxbi/spmsPmxUNuLvEAWD1QLLBc/3zU/JoNyB7Dvlac=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- Unstable (25.11)
+
+### Package name
+
+tandoor-recipes
+
+### Upstream version
+
+2.0.1
+
+### Nixpkgs version
+
+1.5.35
+
+### Changelog
+
+https://github.com/TandoorRecipes/recipes/releases/tag/2.0.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@jvanbruegge 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/430065
