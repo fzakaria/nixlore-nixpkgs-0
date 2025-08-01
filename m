@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sdubey-ks" <sdubey-ks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: add gtk3 as a dependency
-Date: Fri, 01 Aug 2025 08:40:51 +0000
-Message-ID: <429559.merged.1754037651@nixpkgs.nixlore.dev>
-In-Reply-To: <429559@nixpkgs.nixlore.dev>
-References: <429559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] keepercommander: init at 17.1.3
+Date: Fri, 01 Aug 2025 11:53:45 +0000
+Message-ID: <429556.rc2247789728@nixpkgs.nixlore.dev>
+In-Reply-To: <429556.rc2241996178@nixpkgs.nixlore.dev>
+References: <429556@nixpkgs.nixlore.dev> <429556.rc2241996178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429559
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429556#discussion_r2247789728
+X-GitHub-Login: sdubey-ks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1b471fad61382cccfb01f5751029df233fbaa19.
+> diff --git a/pkgs/development/python-modules/aioice/default.nix b/pkgs/development/python-modules/aioice/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-/CQBscS24ZNy6q6qKP0b2cv2sOQS5IYlKXxTtJXuvR4=";
+> +  };
+> +
+> +  nativeBuildInputs = [ setuptools ];
+
+Replaced. Thanks
