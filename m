@@ -1,19 +1,43 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: use `-fmacro-prefix-map` to scrub `__FILE__` references
-Date: Fri, 01 Aug 2025 13:30:48 +0000
-Message-ID: <429880.r3079262619@nixpkgs.nixlore.dev>
-In-Reply-To: <429880@nixpkgs.nixlore.dev>
-References: <429880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayland-bongocat: init at 1.2.1
+Date: Fri, 01 Aug 2025 13:36:34 +0000
+Message-ID: <429989.c3144623038@nixpkgs.nixlore.dev>
+In-Reply-To: <429989@nixpkgs.nixlore.dev>
+References: <429989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429880#pullrequestreview-3079262619
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429989#issuecomment-3144623038
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I checked that this PR restores unmangled paths in debug symbols in pkgLLVM, clangStdenv and stdenv on linux, and that I can run gdb through a template instantiation. You are probably right that the mangling in probably unnecessary for debug symbols since https://github.com/NixOS/nixpkgs/commit/be41f86a80f9d6e5910ce153057560cb672a2b83, I had forgotten about this.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: symphorien <symphorien@users.noreply.github.com>
+Command: `nixpkgs-review pr 429989`
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16676410606
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wayland-bongocat
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wayland-bongocat
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
