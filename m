@@ -1,29 +1,62 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] windows.pthreads: Remove win32-pthreads, exclusively use mingwW64 pthreads
-Date: Fri, 01 Aug 2025 20:49:41 +0000
-Message-ID: <430165.c3145738703@nixpkgs.nixlore.dev>
-In-Reply-To: <430165@nixpkgs.nixlore.dev>
-References: <430165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] qdigidoc: 4.7.0 -> 4.8.0, libdigidoc cleanups
+Date: Fri, 01 Aug 2025 20:53:37 +0000
+Message-ID: <430215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430165#issuecomment-3145738703
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430215
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/6ca6bcc7-33c1-45be-afc8-8dc0b78b73d1
+This bumps qdigidoc to its latest release, 4.8.0, which now uses Qt 6.
 
-https://github.com/user-attachments/assets/52f20366-e4a5-42d7-9bde-5f13296020e9
+It also changes source fetching to `fetchFromGitHub`, and refreshes TSL and config.
 
-https://github.com/user-attachments/assets/d0ca6d3a-2644-4057-9b0a-cc205e5daed2
+The patchelf hack from `libdigidocpp` can be removed (we can just set `PKCS11_MODULE`), but we have to add another hack, as `INTERFACE_INCLUDE_DIRECTORIES` in the generated cmake files is now used, and points to the wrong place.
+Grepping through nixpkgs, this might be a general cmake problem.
 
-xorg.libxcb does not have windows in its supported platforms. It fails to build due to `Wincompatible-pointer-types` at xcb_util.c:363:46
+I successfully signed some documents, both via ID Card and Smart ID.
 
-python313 and python312 both are marked as broken for Windows.
-https://github.com/user-attachments/assets/2dc32ed0-e185-434b-a852-afe255d99e1b
+## Things done
 
-rocksdb fails to build with:
-```
-/nix/store/3ms8w06dfw0vsij2af9awfg9q03wvgw2-mcfgthread-x86_64-w64-mingw32-1.9.2-dev/include/mcfgthread/fwd.h:24:4: error: #error Please define `_WIN32_WINNT` to at least Windows 7.
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430215
+base-commit: b4b350d8bdb4c4a167703d1ab4dddf96b0a5fc9d
