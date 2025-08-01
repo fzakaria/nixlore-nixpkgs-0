@@ -1,17 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "kivikakk" <kivikakk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-authenticator: init at 1.0.0
-Date: Fri, 01 Aug 2025 02:24:35 +0000
-Message-ID: <429909.c3141946223@nixpkgs.nixlore.dev>
-In-Reply-To: <429909@nixpkgs.nixlore.dev>
-References: <429909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMix: add support for removing target config
+Date: Fri, 01 Aug 2025 02:33:25 +0000
+Message-ID: <429770.c3141959336@nixpkgs.nixlore.dev>
+In-Reply-To: <429770@nixpkgs.nixlore.dev>
+References: <429770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429909#issuecomment-3141946223
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429770#issuecomment-3141959336
+X-GitHub-Login: kivikakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felschr Are you able to find the source code for Proton Authenticator Desktop?  I don't see it listed [here](https://github.com/orgs/protonpass/repositories).  It's also not in the archives of the Debian package distribution.
+> Hmm, I'd stopped using mix2nix in favor of deps_nix,
 
-Edit: Sorry, I didn't realize that you already mentioned it in the original comment.  In the meanwhile, maybe we should mark this as `unfree` and `insecure`?
+wao, TIL `deps_nix`. This makes a lot of stuff I was doing look less necessary! Perhaps we can skip this PR entirely. :)
