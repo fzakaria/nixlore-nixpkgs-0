@@ -1,28 +1,15 @@
-From: "Curious-r" <Curious-r@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blisp: 0.0.4 -> 0.0.5
-Date: Fri, 01 Aug 2025 05:45:28 +0000
-Message-ID: <430031.c3142361528@nixpkgs.nixlore.dev>
-In-Reply-To: <430031@nixpkgs.nixlore.dev>
-References: <430031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ngrok 3.19.1 -> 3.22.1
+Date: Fri, 01 Aug 2025 05:51:38 +0000
+Message-ID: <430032.merged.1754027498@nixpkgs.nixlore.dev>
+In-Reply-To: <430032@nixpkgs.nixlore.dev>
+References: <430032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430031#issuecomment-3142361528
-X-GitHub-Login: Curious-r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430032
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 430031`
-Commit: `6428768e431ceb72ef46f3056c7360f1fdd2ca1e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- blisp
-- pineflash
+Merged into release-25.05 as b10050196b91ca93d859a85c390dc36baf5643c2.
