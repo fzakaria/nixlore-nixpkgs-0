@@ -1,27 +1,17 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/miniflux: add options for all secret files
-Date: Fri, 01 Aug 2025 00:07:29 +0000
-Message-ID: <429983.c3141688396@nixpkgs.nixlore.dev>
-In-Reply-To: <429983@nixpkgs.nixlore.dev>
-References: <429983@nixpkgs.nixlore.dev>
+Subject: Re: nixos/frigate: check config before starting service
+Date: Fri, 01 Aug 2025 00:13:19 +0000
+Message-ID: <429985.c3141703022@nixpkgs.nixlore.dev>
+In-Reply-To: <429985@nixpkgs.nixlore.dev>
+References: <429985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429983#issuecomment-3141688396
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429985#issuecomment-3141703022
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I wrote something wrong in services.frigate.settings = ... and the frigate service started failing at runtime.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `f8ce0d562fbc0805a6155cd1dc9305e16f662037`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
+As in, it failed and systemd started it again, and it looped like this indefinitely(?). So my alerting for "service in failed state" didn't kick in.
