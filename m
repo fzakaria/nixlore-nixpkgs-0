@@ -1,13 +1,13 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wayland-bongocat: init at 1.2.1
-Date: Fri, 01 Aug 2025 01:00:02 +0000
-Message-ID: <429989.rc2246651652@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 01:00:04 +0000
+Message-ID: <429989.rc2246651686@nixpkgs.nixlore.dev>
 In-Reply-To: <429989.patch.d51ae0f79a29@nixpkgs.nixlore.dev>
 References: <429989@nixpkgs.nixlore.dev> <429989.patch.d51ae0f79a29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429989#discussion_r2246651652
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429989#discussion_r2246651686
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,18 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/wa/wayland-bongocat/package.nix b/pkgs/by-name/wa/wayland-bongocat/package.nix
 > @@ -0,0 +1,75 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "wayland-bongocat";
-> +  version = "1.2.1";
-> +  src = fetchFromGitHub {
-> +    owner = "saatvik333";
-> +    repo = "wayland-bongocat";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-mtbw4UW5I2et2cVWrkCKWbG0p3tDGhgmHfH60OHvPkI=";
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A delightful Wayland overlay that displays an animated bongo cat reacting to your keyboard input!";
+> +    homepage = "https://github.com/saatvik333/wayland-bongocat";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ voxi0 ];
+> +    platforms = platforms.linux;
 
 ```suggestion
-    hash = "sha256-mtbw4UW5I2et2cVWrkCKWbG0p3tDGhgmHfH60OHvPkI=";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ voxi0 ];
+    mainProgram = "bongocat";
+    platforms = lib.platforms.linux;
 ```
