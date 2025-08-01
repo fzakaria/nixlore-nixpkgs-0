@@ -1,35 +1,71 @@
 From: "Jack Williams" <1736957+jpwilliams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jpwilliams
-Date: Fri, 01 Aug 2025 11:56:33 +0000
-Message-ID: <430097.patch.5fd01e39e5a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] inngest: init at 1.11.2
+Date: Fri, 01 Aug 2025 11:56:34 +0000
+Message-ID: <430097.patch.3d90c7599709@nixpkgs.nixlore.dev>
 In-Reply-To: <430097@nixpkgs.nixlore.dev>
 References: <430097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430097/commits/5fd01e39e5a759626707da31e0526f0bc6a492a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430097/commits/3d90c7599709df7f9b1f42cf8df6ea7f8950b00a
 X-GitHub-Login: jpwilliams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/in/inngest/package.nix | 46 +++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/in/inngest/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cf10b8a6e0f3..f18110596960 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12568,6 +12568,12 @@
-     githubId = 5352661;
-     name = "James Cleverley-Prance";
-   };
-+  jpwilliams = {
-+    email = "jpwilliamsphotography@gmail.com";
-+    github = "jpwilliams";
-+    githubId = 1736957;
-+    name = "Jack Williams";
+diff --git a/pkgs/by-name/in/inngest/package.nix b/pkgs/by-name/in/inngest/package.nix
+new file mode 100644
+index 000000000000..6183c1d403df
+--- /dev/null
++++ b/pkgs/by-name/in/inngest/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "inngest";
++  version = "1.11.2";
++
++  src = fetchFromGitHub {
++    owner = "inngest";
++    repo = "inngest";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-5biiAozUwQlZn5VPHvon1aEOL1pc9MGFfhyCqUtvQFw=";
 +  };
-   jqueiroz = {
-     email = "nixos@johnjq.com";
-     github = "jqueiroz";
++
++  vendorHash = null;
++
++  subPackages = [ "cmd" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/inngest/inngest/pkg/inngest/version.Version=${finalAttrs.version}"
++  ];
++
++  # Match goreleaser env: CGO_ENABLED=0
++  env.CGO_ENABLED = 0;
++
++  # Rename binary to match goreleaser config: binary: inngest
++  postInstall = ''
++    mv $out/bin/cmd $out/bin/inngest
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "The developer platform for easily building reliable workflows";
++    homepage = "https://www.inngest.com/";
++    license = lib.licenses.sspl;
++    maintainers = with lib.maintainers; [ jpwilliams ];
++    mainProgram = "inngest";
++  };
++})
