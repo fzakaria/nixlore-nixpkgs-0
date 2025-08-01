@@ -1,84 +1,84 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] nixos/postgresql: set Restart=always for postgresql.service
-Date: Fri, 01 Aug 2025 20:22:25 +0000
-Message-ID: <430209.patch.f3b27343f6b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] nixos/documentation/modular-services: init
+Date: Fri, 01 Aug 2025 20:22:26 +0000
+Message-ID: <430209.patch.a458f349e54c@nixpkgs.nixlore.dev>
 In-Reply-To: <430209@nixpkgs.nixlore.dev>
 References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/f3b27343f6b6bf12c5ee362ae9d09d61ae4e9e8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/a458f349e54c995791a5163799c37f9e4b1a942a
 X-GitHub-Login: fm7-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...including a slightly more careful config around restarts, i.e.
+Render documentation for modular services.
+https://nixos.org/manual/nixos/unstable/#modular-services
 
-* We have intervals of 5 seconds between restarts instead of 100ms.
+This is admittedly not a great solution, but it is a rather simple
+solution that we can use until we develop a proper one.
 
-* If we exceed 5 start attempts in 5*120s (with 120s being the timeout),
-  start job gets rate-limited and thus aborted. Do note that there are
-  at most 5 start attempts allowed in ~625s by default. If the startup
-  fails very quickly, either wait until the rate-limit is over or reset
-  the counter using `systemctl reset-failed postgresql.service`.
+Flaws:
+- These are rendered in the NixOS documentation, but modular services
+  are not meant to be exclusive to NixOS.
+- They are rendered as NixOS options, but should be imported into
+  service submodules.
 
-* The interval of 625s (plus 5s of buffer) are automatically derived
-  from RestartSec & TimeoutSec. Changing either will also affect
-  StartLimitIntervalSec unless overridden with `mkForce`.
+Benefits:
+- Simple
+- search.nixos.org integration for free
 ---
- nixos/modules/services/databases/postgresql.nix | 17 ++++++++++++++++-
- nixos/tests/postgresql/postgresql.nix           |  6 ++++++
- 2 files changed, 22 insertions(+), 1 deletion(-)
+ .../misc/documentation/modular-services.nix   | 31 +++++++++++++++++++
+ nixos/modules/module-list.nix                 |  1 +
+ 2 files changed, 32 insertions(+)
+ create mode 100644 nixos/modules/misc/documentation/modular-services.nix
 
-diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index f22d18aabe84..84a99bcb329b 100644
---- a/nixos/modules/services/databases/postgresql.nix
-+++ b/nixos/modules/services/databases/postgresql.nix
-@@ -826,6 +826,8 @@ in
- 
-           ExecStart = "${cfg.finalPackage}/bin/postgres";
- 
-+          Restart = "always";
+diff --git a/nixos/modules/misc/documentation/modular-services.nix b/nixos/modules/misc/documentation/modular-services.nix
+new file mode 100644
+index 000000000000..07de80689658
+--- /dev/null
++++ b/nixos/modules/misc/documentation/modular-services.nix
+@@ -0,0 +1,31 @@
++/**
++  Renders documentation for modular services.
++  For inclusion into documentation.nixos.extraModules.
++*/
++{ lib, pkgs, ... }:
++let
++  /**
++    Causes a modular service's docs to be rendered.
++    This is an intermediate solution until we have "native" service docs in some nicer form.
++  */
++  fakeSubmodule =
++    module:
++    lib.mkOption {
++      type = lib.types.submoduleWith {
++        modules = [ module ];
++      };
++      description = "This is a [modular service](https://nixos.org/manual/nixos/unstable/#modular-services), which can be imported into a NixOS configuration using the [`system.services`](https://search.nixos.org/options?channel=unstable&show=system.services&query=modular+service) option.";
++    };
 +
-           # Hardening
-           CapabilityBoundingSet = [ "" ];
-           DevicePolicy = "closed";
-@@ -877,7 +879,20 @@ in
-         })
-       ];
- 
--      unitConfig.RequiresMountsFor = "${cfg.dataDir}";
-+      unitConfig =
-+        let
-+          inherit (config.systemd.services.postgresql.serviceConfig) TimeoutSec;
-+          maxTries = 5;
-+          bufferSec = 5;
-+        in
-+        {
-+          RequiresMountsFor = "${cfg.dataDir}";
-+
-+          # The max. time needed to perform `maxTries` start attempts of systemd
-+          # plus a bit of buffer time (bufferSec) on top.
-+          StartLimitIntervalSec = TimeoutSec * maxTries + bufferSec;
-+          StartLimitBurst = maxTries;
-+        };
-     };
- 
-     systemd.services.postgresql-setup = {
-diff --git a/nixos/tests/postgresql/postgresql.nix b/nixos/tests/postgresql/postgresql.nix
-index e77ec7897547..456cacb54830 100644
---- a/nixos/tests/postgresql/postgresql.nix
-+++ b/nixos/tests/postgresql/postgresql.nix
-@@ -101,6 +101,12 @@ let
-           machine.fail(check_count("SELECT * FROM sth;", 4))
-           machine.succeed(check_count("SELECT xpath('/test/text()', doc) FROM xmltest;", 1))
- 
-+          with subtest("killing postgres process should trigger an automatic restart"):
-+              machine.succeed("systemctl kill -s KILL postgresql")
-+
-+              machine.wait_until_succeeds("systemctl is-active postgresql.service")
-+              machine.wait_until_succeeds("systemctl is-active postgresql.target")
-+
-           with subtest("Backup service works"):
-               machine.succeed(
-                   "systemctl start ${backupService}.service",
++  modularServicesModule = {
++    _file = "${__curPos.file}:${toString __curPos.line}";
++    options = {
++      "<imports = [ pkgs.ghostunnel.services.default ]>" = fakeSubmodule pkgs.ghostunnel.services.default;
++    };
++  };
++in
++{
++  documentation.nixos.extraModules = [
++    modularServicesModule
++  ];
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index eb52b87a22b5..38881059011b 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -139,6 +139,7 @@
+   ./misc/assertions.nix
+   ./misc/crashdump.nix
+   ./misc/documentation.nix
++  ./misc/documentation/modular-services.nix
+   ./misc/extra-arguments.nix
+   ./misc/ids.nix
+   ./misc/label.nix
