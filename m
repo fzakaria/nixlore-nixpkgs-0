@@ -1,43 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] veryl: 0.16.2 -> 0.16.3
-Date: Fri, 01 Aug 2025 20:21:57 +0000
-Message-ID: <430209.patch.fc919d7b1a90@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] wayland-bongocat: 1.2.2 -> 1.2.3
+Date: Fri, 01 Aug 2025 20:21:58 +0000
+Message-ID: <430209.patch.ef26b2d2b577@nixpkgs.nixlore.dev>
 In-Reply-To: <430209@nixpkgs.nixlore.dev>
 References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/fc919d7b1a900124dd3defcea474150a2080f024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/ef26b2d2b577e57d3640aba72a223856fbdfb6ac
 X-GitHub-Login: fm7-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ve/veryl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/wa/wayland-bongocat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ve/veryl/package.nix b/pkgs/by-name/ve/veryl/package.nix
-index 590471ebcde5..c4e3fa5109e2 100644
---- a/pkgs/by-name/ve/veryl/package.nix
-+++ b/pkgs/by-name/ve/veryl/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "veryl";
--  version = "0.16.2";
-+  version = "0.16.3";
- 
+diff --git a/pkgs/by-name/wa/wayland-bongocat/package.nix b/pkgs/by-name/wa/wayland-bongocat/package.nix
+index 5be8a2f306be..6079709e47f3 100644
+--- a/pkgs/by-name/wa/wayland-bongocat/package.nix
++++ b/pkgs/by-name/wa/wayland-bongocat/package.nix
+@@ -9,12 +9,12 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wayland-bongocat";
+-  version = "1.2.2";
++  version = "1.2.3";
    src = fetchFromGitHub {
-     owner = "veryl-lang";
-     repo = "veryl";
-     rev = "v${version}";
--    hash = "sha256-YMJUxeCc9b7EObkQHTkP34JCYVFYhh6aUp4fLBQINP0=";
-+    hash = "sha256-oAA9EG06MTd88oiW93qIpnzjTWV2SoIDec/SLzI0ouQ=";
-     fetchSubmodules = true;
+     owner = "saatvik333";
+     repo = "wayland-bongocat";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7IsWg0VE6Sqo0elOAUicmWGasXrvBeGeBRP/mDVgfzI=";
++    hash = "sha256-XCjOusgvTkEiID55MxP2ppVtKiDz5XAF1kSCIAXN3DQ=";
    };
  
--  cargoHash = "sha256-2+3UlnIZIRJv+pZhFa8NU+S6/D5eHhuYZ095HUygPSk=";
-+  cargoHash = "sha256-TtK8qGlioJ0yOrLhe2kQ/DrQmnz9wDJjRMS1r24HLE4=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   # Package dependencies
