@@ -1,32 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wt: 4.11.4 -> 4.12.0
-Date: Fri, 01 Aug 2025 02:47:13 +0000
-Message-ID: <430014.patch.188a82889e1c@nixpkgs.nixlore.dev>
-In-Reply-To: <430014@nixpkgs.nixlore.dev>
-References: <430014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayland-bongocat: init at 1.2.1
+Date: Fri, 01 Aug 2025 02:48:18 +0000
+Message-ID: <429989.rc2246768805@nixpkgs.nixlore.dev>
+In-Reply-To: <429989.patch.d51ae0f79a29@nixpkgs.nixlore.dev>
+References: <429989@nixpkgs.nixlore.dev> <429989.patch.d51ae0f79a29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430014/commits/188a82889e1caee540600a78c1461ee36bd5bf41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429989#discussion_r2246768805
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/wa/wayland-bongocat/package.nix b/pkgs/by-name/wa/wayland-bongocat/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    install -Dm755 scripts/find_input_devices.sh $out/bin/bongocat-find-devices
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  # Package information
+> +  meta = {
+> +    description = "Delightful Wayland overlay that displays an animated bongo cat reacting to your keyboard input!";
 
-diff --git a/pkgs/development/libraries/wt/default.nix b/pkgs/development/libraries/wt/default.nix
-index e88e45afdbf3..4f5580fac787 100644
---- a/pkgs/development/libraries/wt/default.nix
-+++ b/pkgs/development/libraries/wt/default.nix
-@@ -79,7 +79,7 @@ let
- in
- {
-   wt4 = generic {
--    version = "4.11.4";
--    sha256 = "sha256-ynmOUONHo8VTq8nmD+/SpDPR7bHILw8mArvY2DZJ5Hk=";
-+    version = "4.12.0";
-+    sha256 = "sha256-/SM/iTp/TQU8nq647UAHexFb3S5n6pk3lDkra3AEjis=";
-   };
- }
+```suggestion
+    description = "Delightful Wayland overlay that displays an animated bongo cat reacting to your keyboard input";
+```
