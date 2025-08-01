@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] waagent: 2.14.0.0 -> 2.14.0.1
-Date: Fri, 01 Aug 2025 20:21:59 +0000
-Message-ID: <430209.patch.c256925f51b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] vuetorrent: 2.27.0 -> 2.28.1
+Date: Fri, 01 Aug 2025 20:22:00 +0000
+Message-ID: <430209.patch.eb56ae594f4f@nixpkgs.nixlore.dev>
 In-Reply-To: <430209@nixpkgs.nixlore.dev>
 References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/c256925f51b64916871e80920d83541fba86bd8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/eb56ae594f4f95797a976bec26409fd468a4a7fd
 X-GitHub-Login: fm7-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/waagent/package.nix | 6 +++---
+ pkgs/by-name/vu/vuetorrent/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/wa/waagent/package.nix b/pkgs/by-name/wa/waagent/package.nix
-index d406c36da99a..2804923a182d 100644
---- a/pkgs/by-name/wa/waagent/package.nix
-+++ b/pkgs/by-name/wa/waagent/package.nix
-@@ -15,14 +15,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "waagent";
--  version = "2.14.0.0";
-+  version = "2.14.0.1";
-   pyproject = true;
+diff --git a/pkgs/by-name/vu/vuetorrent/package.nix b/pkgs/by-name/vu/vuetorrent/package.nix
+index bd27fcf7cea5..2115af44f864 100644
+--- a/pkgs/by-name/vu/vuetorrent/package.nix
++++ b/pkgs/by-name/vu/vuetorrent/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "vuetorrent";
+-  version = "2.27.0";
++  version = "2.28.1";
  
    src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "WALinuxAgent";
--    tag = "pre-v${version}";
--    hash = "sha256-nJZXyqdsSQgW+nGqyTS9XSW4z5mGRHtCYsDHKDw/eiM=";
-+    tag = "v${version}";
-+    hash = "sha256-1q/buJSVaxu2ZTpDAw5slgQIJ0pih2i6nA42hgKqJ5I=";
+     owner = "VueTorrent";
+     repo = "VueTorrent";
+     tag = "v${version}";
+-    hash = "sha256-0yzxlXyA8wEY6oixjhXFBZ+FL5vFbK6OiLSt5/bv0e4=";
++    hash = "sha256-YIhZREiHFRYgPvI0DVMHaD4TU7mQyigEDUwOaNheqdw=";
    };
-   patches = [
-     # Suppress the following error when waagent tries to configure sshd:
+ 
+-  npmDepsHash = "sha256-7tcLXKpqF4LMuLCcjfVSZUipdrjQiiTS2R5XmLVxv2o=";
++  npmDepsHash = "sha256-VS6cjwKsNo0TNEF/71u2PTb2ZhSz5AG9YVh/FTIopzg=";
+ 
+   installPhase = ''
+     runHook preInstall
