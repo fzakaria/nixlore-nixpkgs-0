@@ -1,34 +1,30 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.snapshot-restore-py: init at 1.0.0; python3Packages.awslambdaric: 3.0.0 -> 3.1.1
-Date: Fri, 01 Aug 2025 01:10:02 +0000
-Message-ID: <429949.c3141811413@nixpkgs.nixlore.dev>
-In-Reply-To: <429949@nixpkgs.nixlore.dev>
-References: <429949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayland-bongocat: init at 1.2.1
+Date: Fri, 01 Aug 2025 01:10:34 +0000
+Message-ID: <429989.rc2246665693@nixpkgs.nixlore.dev>
+In-Reply-To: <429989.patch.d51ae0f79a29@nixpkgs.nixlore.dev>
+References: <429989@nixpkgs.nixlore.dev> <429989.patch.d51ae0f79a29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429949#issuecomment-3141811413
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429989#discussion_r2246665693
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/wa/wayland-bongocat/package.nix b/pkgs/by-name/wa/wayland-bongocat/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  '';
+> +
+> +  # Package information
+> +  meta = {
+> +    description = "Delightful Wayland overlay that displays an animated bongo cat reacting to your keyboard input!";
+> +    homepage = "https://github.com/saatvik333/wayland-bongocat";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ voxi0 ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 429949`
-Commit: `43dd9f2593e6269db4607f0615edb604e10fda47`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.awslambdaric
-- python312Packages.awslambdaric.dist
-- python312Packages.snapshot-restore-py
-- python312Packages.snapshot-restore-py.dist
-- python313Packages.awslambdaric
-- python313Packages.awslambdaric.dist
-- python313Packages.snapshot-restore-py
-- python313Packages.snapshot-restore-py.dist
+```suggestion
+    maintainers = with lib.maintainers; [ voxi0 ];
+    mainProgram = "bongocat";
+```
