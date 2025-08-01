@@ -1,28 +1,16 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "sigmonsays" <sigmonsays@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun-krun: init at 1.22
-Date: Fri, 01 Aug 2025 04:25:00 +0000
-Message-ID: <427259.rc2246866597@nixpkgs.nixlore.dev>
-In-Reply-To: <427259.patch.11a04de7edb4@nixpkgs.nixlore.dev>
-References: <427259@nixpkgs.nixlore.dev> <427259.patch.11a04de7edb4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sncli: init at 0.4.4
+Date: Fri, 01 Aug 2025 04:45:52 +0000
+Message-ID: <427228.c3142154005@nixpkgs.nixlore.dev>
+In-Reply-To: <427228@nixpkgs.nixlore.dev>
+References: <427228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427259#discussion_r2246866597
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427228#issuecomment-3142154005
+X-GitHub-Login: sigmonsays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crun-krun/package.nix b/pkgs/by-name/cr/crun-krun/package.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +  go-md2man,
-> +  pkg-config,
-> +  libcap,
-> +  libseccomp,
-> +  python3,
-> +  systemd,
-> +  yajl,
-> +  nixosTests,
-
-```suggestion
-```
+just wanted to politely follow up on the status of this. Does someone with merge permissions need to review it also?
+CC @natsukium
