@@ -1,27 +1,29 @@
-From: "M3L6H" <M3L6H@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp-words: init at 2025-06-26
-Date: Fri, 01 Aug 2025 01:43:44 +0000
-Message-ID: <429971.rc2246706241@nixpkgs.nixlore.dev>
-In-Reply-To: <429971.rc2246523965@nixpkgs.nixlore.dev>
-References: <429971@nixpkgs.nixlore.dev> <429971.rc2246523965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] crush: init at 0.1.10
+Date: Fri, 01 Aug 2025 01:44:21 +0000
+Message-ID: <429934.rc2246707260@nixpkgs.nixlore.dev>
+In-Reply-To: <429934.patch.35a804c42f2b@nixpkgs.nixlore.dev>
+References: <429934@nixpkgs.nixlore.dev> <429934.patch.35a804c42f2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429971#discussion_r2246706241
-X-GitHub-Login: M3L6H
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429934#discussion_r2246707260
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -333,6 +333,15 @@ in
+> diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
+> @@ -0,0 +1,37 @@
 > [...]
->    };
->  
-> +  blink-cmp-words = super.blink-cmp-words.overrideAttrs {
-> +    dependencies = [ self.blink-cmp ];
-> +    nvimSkipModules = [
-> +      "blink-cmp-words.dictionary"
-> +      "blink-cmp-words.source"
-> +      "blink-cmp-words.thesaurus"
+> +buildGoModule rec {
+> +  pname = "crush";
+> +  version = "0.1.10";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "charmbracelet";
+> +    repo = "crush";
+> +    rev = "v${version}";
 
-Your comment made me double check. Turns out these aren't necessary. I had misunderstood the role of `nvimSkipModules`. I have removed it.
+```suggestion
+    tag = "v${version}";
+```
