@@ -1,58 +1,50 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] windows: Various clean-ups
-Date: Fri, 01 Aug 2025 16:37:59 +0000
-Message-ID: <430163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] windows.libgnurx: Clean up derivation
+Date: Fri, 01 Aug 2025 16:38:00 +0000
+Message-ID: <430163.patch.a5056195ceee@nixpkgs.nixlore.dev>
+In-Reply-To: <430163@nixpkgs.nixlore.dev>
+References: <430163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430163/commits/a5056195ceee71835be3d0c77565804c2b22083b
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-1. Cleanup the libgnurx derivation
-2. Change all gates for libgnurx to be behind mingw and not windows.
-3. Clean up the windows.pthreads derivation
-4. Clean up windows.mingw_w64 derivatoin ad meta block
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/os-specific/windows/libgnurx/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430163
-base-commit: 8749d02cb5110f75ff8de2ebfb36302d59925974
+diff --git a/pkgs/os-specific/windows/libgnurx/default.nix b/pkgs/os-specific/windows/libgnurx/default.nix
+index c67a52ef93be..a57487c86b1a 100644
+--- a/pkgs/os-specific/windows/libgnurx/default.nix
++++ b/pkgs/os-specific/windows/libgnurx/default.nix
+@@ -3,16 +3,13 @@
+   stdenv,
+   fetchurl,
+ }:
+-
+-let
+-  version = "2.5.1";
+-in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libgnurx";
+-  inherit version;
++  version = "2.5.1";
++
+   src = fetchurl {
+-    url = "mirror://sourceforge/mingw/Other/UserContributed/regex/mingw-regex-${version}/mingw-${pname}-${version}-src.tar.gz";
+-    sha256 = "0xjxcxgws3bblybw5zsp9a4naz2v5bs1k3mk8dw00ggc0vwbfivi";
++    url = "mirror://sourceforge/mingw/Other/UserContributed/regex/mingw-regex-${finalAttrs.version}/mingw-libgnurx-${finalAttrs.version}-src.tar.gz";
++    hash = "sha256-cUe3+AbsPQB4Q7OOGfQqW3xliUpX/8KXp2sNzV9nXXY=";
+   };
+ 
+   # file looks for libgnurx.a when compiling statically
+@@ -27,4 +24,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.windows;
+     teams = [ lib.teams.windows ];
+   };
+-}
++})
