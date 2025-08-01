@@ -1,49 +1,20 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmap: init at 0.3.2
-Date: Fri, 01 Aug 2025 09:28:17 +0000
-Message-ID: <430063.c3143881799@nixpkgs.nixlore.dev>
-In-Reply-To: <430063@nixpkgs.nixlore.dev>
-References: <430063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] forge-sparks: 0.4.0 -> 1.0.1
+Date: Fri, 01 Aug 2025 09:33:06 +0000
+Message-ID: <430067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430063#issuecomment-3143881799
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430067
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #428866.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 430063`
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16671235221
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gmap
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gmap
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- gmap
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- gmap
+GitHub: https://github.com/NixOS/nixpkgs/pull/430067
+base-commit: 9081e4309825faff3fe49d7ea6de95db5d57dafd
