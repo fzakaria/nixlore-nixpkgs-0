@@ -1,17 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Module Request: nixos/glance.configFile AND/OR glance.extraConfig
-Date: Fri, 01 Aug 2025 00:13:57 +0000
-Message-ID: <426790.c3141704591@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 01:54:08 +0000
+Message-ID: <426790.c3141899652@nixpkgs.nixlore.dev>
 In-Reply-To: <426790@nixpkgs.nixlore.dev>
 References: <426790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426790#issuecomment-3141704591
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426790#issuecomment-3141899652
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think neither of you understand the purpose of RFC42. Writing configurations in Nix is portable across Nix-powered machines, and I wouldn't say it is clunky considering you have the power of the entire Nix programming language to evaluate your config file based on the output of functions.
+Sorry, but the world is not going to rewrite all of its configs into nix, nor is it practical to have the maintenance burden of adapting every single config option that gets added each release for software with a highly dynamic and changing configuration set like glance.
 
-This issue is effectively asking Nixpkgs to introduce a regression so users won't have the trouble of porting their configuration files. This is a non-issue as well, as you can just convert the YAML file to JSON, and then use `builtins.fromJSON` in a repl to get a Nix config.
+I've assigned this to myself, as I will try to find time to make a PR resolving this issue "soon".
