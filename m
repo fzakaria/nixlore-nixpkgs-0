@@ -1,27 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "VlaDexa" <VlaDexa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] force-riscv: init at 0.9.0-unstable-2023-10-17
-Date: Fri, 01 Aug 2025 00:29:14 +0000
-Message-ID: <429179.rc2246623287@nixpkgs.nixlore.dev>
-In-Reply-To: <429179.rc2244224187@nixpkgs.nixlore.dev>
-References: <429179@nixpkgs.nixlore.dev> <429179.rc2244224187@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_firefoxpwa_2.14.1_=E2=86=92_2.15.0?=
+Date: Fri, 01 Aug 2025 01:31:38 +0000
+Message-ID: <429437.c3141850493@nixpkgs.nixlore.dev>
+In-Reply-To: <429437@nixpkgs.nixlore.dev>
+References: <429437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429179#discussion_r2246623287
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429437#issuecomment-3141850493
+X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/force-riscv/package.nix b/pkgs/by-name/fo/force-riscv/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +  python3,
-> +}:
-> +let
-> +  pythonWithPybind = python3.withPackages (py: [ py.pybind11 ]);
-> +in
-> +stdenv.mkDerivation {
-> +  pname = "force-riscv";
-> +  version = "0-unstable-2023-10-17";
-
-@3442 could you address this one, please
+https://github.com/NixOS/nixpkgs/pull/426480
