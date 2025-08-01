@@ -1,15 +1,23 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.systems, windows: Add MinGW tuple
-Date: Fri, 01 Aug 2025 18:22:23 +0000
-Message-ID: <430184.c3145400649@nixpkgs.nixlore.dev>
-In-Reply-To: <430184@nixpkgs.nixlore.dev>
-References: <430184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: standardize descriptions according to style guide
+Date: Fri, 01 Aug 2025 18:23:37 +0000
+Message-ID: <430180.rc2248591785@nixpkgs.nixlore.dev>
+In-Reply-To: <430180.r3080168090@nixpkgs.nixlore.dev>
+References: <430180@nixpkgs.nixlore.dev> <430180.r3080168090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430184#issuecomment-3145400649
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430180#discussion_r2248591785
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to be something funky going on with expecting some sort of array of tuples, and that array has now changed. Should exclusively be more platforms now
+> diff --git a/pkgs/by-name/ch/chow-phaser/package.nix b/pkgs/by-name/ch/chow-phaser/package.nix
+> @@ -100,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    meta = with lib; {
+>      homepage = "https://github.com/jatinchowdhury18/ChowPhaser";
+> -    description = "Phaser effect based loosely on the Schulte Compact Phasing 'A'";
+> +    description = "Phaser effect based loosely on the Schulte Compact Phasing 'A";
+
+Not a good one, since the final A is enclosed in single quotes in the repo description
