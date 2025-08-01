@@ -1,23 +1,49 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] angle: init at 7258
-Date: Fri, 01 Aug 2025 08:17:30 +0000
-Message-ID: <429389.r3078164093@nixpkgs.nixlore.dev>
-In-Reply-To: <429389@nixpkgs.nixlore.dev>
-References: <429389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.semver: 0.11.5 -> 0.11.6
+Date: Fri, 01 Aug 2025 08:18:29 +0000
+Message-ID: <429248.c3143684575@nixpkgs.nixlore.dev>
+In-Reply-To: <429248@nixpkgs.nixlore.dev>
+References: <429248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429389#pullrequestreview-3078164093
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429248#issuecomment-3143684575
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Well done. 🚀 🎉 🎊 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Some suggestions.
+Command: `nixpkgs-review pr 429248`
 
-Update script would be ideal but also I could see this needing manual attention fairly regularly so not a hard requirement.
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/16669959708
 
-Can also join in maintenance for this if needed, my nix maintainer id is `jk`.
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nushellPlugins.semver.passthru.tests.loadCheck
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nushellPlugins.semver.passthru.tests.loadCheck
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- nushellPlugins.semver.passthru.tests.loadCheck
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- nushellPlugins.semver.passthru.tests.loadCheck
