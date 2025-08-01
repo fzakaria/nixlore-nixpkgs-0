@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "robertodr" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nakama: 3.27.1 -> 3.29.0
-Date: Fri, 01 Aug 2025 07:16:01 +0000
-Message-ID: <429921.c3143271361@nixpkgs.nixlore.dev>
-In-Reply-To: <429921@nixpkgs.nixlore.dev>
-References: <429921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: reintroduce `unset QT_PLUGIN_PATH`
+Date: Fri, 01 Aug 2025 07:18:01 +0000
+Message-ID: <429903.c3143295259@nixpkgs.nixlore.dev>
+In-Reply-To: <429903@nixpkgs.nixlore.dev>
+References: <429903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429921#issuecomment-3143271361
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429903#issuecomment-3143295259
+X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Thank you!
