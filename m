@@ -1,33 +1,42 @@
-From: "Simon-Laux" <Simon-Laux@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vital: missing icon and desktop file
-Date: Fri, 01 Aug 2025 21:18:59 +0000
-Message-ID: <430221.c3145798042@nixpkgs.nixlore.dev>
-In-Reply-To: <430221@nixpkgs.nixlore.dev>
-References: <430221@nixpkgs.nixlore.dev>
+Subject: k3s: update script is broken at images-versions
+Date: Fri, 01 Aug 2025 21:20:26 +0000
+Message-ID: <430227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430221#issuecomment-3145798042
-X-GitHub-Login: Simon-Laux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430227
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to find out more information about the issue.
+k3s: update script is broken at images-versions
 
-The problem is that the package source is not the same as on the vital website and the package is proprietary so I'm not sure what we are allowed to do an what not.
+See:
+- https://github.com/NixOS/nixpkgs/pull/429806#discussion_r2248867826 
+- https://github.com/NixOS/nixpkgs/pull/429505#discussion_r2248869354
+- https://github.com/NixOS/nixpkgs/pull/430620
 
-I downloaded the debian packages from both the source that the nix package uses (https://builds.vital.audio/VitalAudio/vital/1_5_5/VitalInstaller.deb) and from the official website (which requires a login):
+I did try to fix this, my fix attempt went:
+```
+IMAGES_ARCHIVES=$($CURL "https://api.github.com/repos/k3s-io/k3s/releases/tags/v${K3S_VERSION}" | \
+    # Filter the assets so that only zstd archives and text files that have "images" in their name remain
+    jq -r '.assets[] | select(.name | (contains("images") and (endswith(".tar.zst") or endswith("k3s-images.txt")))) |
+        "\(.name) \(.browser_download_url)"')
+```
+Which gets to list the 4 expected files. Then there is something I don't understand:
+- How [images-list](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/cluster/k3s/update-script.sh#L79) / `k3s-images.txt` hash is being generated?
+  - https://github.com/NixOS/nixpkgs/pull/375610
 
-https://github.com/user-attachments/assets/f10cde14-e702-427e-b62e-367cc4bbdf1e
+I made this work by injecting: 
+> $($CURL "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/k3s-images.txt" | sha256sum | cut -d' ' -f1)  k3s-images.txt"
 
-left is the deb from the source we use, right is the official download, as you can see the official Debian package has both icons and desktop file.
+into $SHA256_HASHES, but does that make sense?
+Humm... I don't fully understand the INITIAL problem. Confused.
+
+But I seem to have restored the functionality of update script in PR [#430720](https://github.com/NixOS/nixpkgs/pull/430720) but my understanding of fundamental issue is faulty.
+
+CC @NixOS/k3s
 
 ---
-
-So next the question is where we can get those files from (legally, from source without mirroring them somewhere else).
-
-I found the desktop file on https://github.com/mtytel/vital/blob/main/standalone/vital.desktop (under GPL) , but that repo unfortunately doesn't contain the app icon. It only contains svgs for the components of the vital logo (https://github.com/mtytel/vital/blob/main/icons/vital_word_ring.svg).
-
-The closest thing I found so far is the logo of their forum at https://vitalpublic.s3.dualstack.us-west-2.amazonaws.com/original/1X/8df2d4b7d6602a3a7f2014c765d4f780fa7c6eb6.png, which we could downscale (but it's not guaranteed that this link continues to exist).
-
-The other option would be to contact the developer and ask them, I guess?
+GitHub: https://github.com/NixOS/nixpkgs/issues/430227
