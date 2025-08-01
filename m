@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] terminal-toys: cleanup
-Date: Fri, 01 Aug 2025 03:59:07 +0000
-Message-ID: <429480.rc2246845533@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 04:04:47 +0000
+Message-ID: <429480.rc2246850110@nixpkgs.nixlore.dev>
 In-Reply-To: <429480.rc2246837458@nixpkgs.nixlore.dev>
 References: <429480@nixpkgs.nixlore.dev> <429480.rc2246837458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429480#discussion_r2246845533
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429480#discussion_r2246850110
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    changelog = "https://github.com/Seebass22/terminal-toys/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 > +    changelog = "https://github.com/Seebass22/terminal-toys/blob/v${finalAttrs.version}/CHANGELOG.md";
 
-Isn’t your explanation just inclined to the original writing style?
+You are right, that was a good catch.  Fixed!
