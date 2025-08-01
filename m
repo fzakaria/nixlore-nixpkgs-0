@@ -1,63 +1,51 @@
 From: "mivorasu" <mivorasu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] waydroid-helper: various fixes
-Date: Fri, 01 Aug 2025 20:21:53 +0000
-Message-ID: <430209.patch.df0714fc1a12@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] waydroid-helper: 0.1.2 -> 0.2.3
+Date: Fri, 01 Aug 2025 20:21:54 +0000
+Message-ID: <430209.patch.8393a7fbb268@nixpkgs.nixlore.dev>
 In-Reply-To: <430209@nixpkgs.nixlore.dev>
 References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/df0714fc1a12d1f61734d7376ebbe8c95deaf9b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/8393a7fbb2682bbd9ea5510529eee15e323ef737
 X-GitHub-Login: fm7-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/ayasa520/waydroid-helper/compare/refs/tags/v0.1.2...refs/tags/v0.2.3
+
+Changelog: https://github.com/ayasa520/waydroid-helper/releases/tag/v0.2.3
 ---
- pkgs/by-name/wa/waydroid-helper/package.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ pkgs/by-name/wa/waydroid-helper/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/wa/waydroid-helper/package.nix b/pkgs/by-name/wa/waydroid-helper/package.nix
-index 42dd8bda565a..a57bf766b492 100644
+index a57bf766b492..f84ce8caf412 100644
 --- a/pkgs/by-name/wa/waydroid-helper/package.nix
 +++ b/pkgs/by-name/wa/waydroid-helper/package.nix
-@@ -16,8 +16,12 @@
-   dbus,
-   systemd,
-   bash,
-+  bindfs,
-+  e2fsprogs,
-   fakeroot,
-+  fuse,
-   gobject-introspection,
-+  unzip,
- }:
+@@ -26,14 +26,14 @@
  
  python3Packages.buildPythonApplication rec {
-@@ -38,7 +42,9 @@ python3Packages.buildPythonApplication rec {
-       --replace-fail "dbus_service_dir," "'$out/share/dbus-1/system-services',"
-     substituteInPlace systemd/meson.build \
-       --replace-fail ": systemd_system_unit_dir" ": '$out/lib/systemd/system'" \
--      --replace-fail ": systemd_user_unit_dir" ": '$out/lib/sysusers.d'"
-+      --replace-fail ": systemd_user_unit_dir" ": '$out/lib/systemd/user'"
-+    substituteInPlace systemd/{system/waydroid-mount,user/waydroid-monitor}.service \
-+      --replace-fail "/usr/bin/waydroid-helper" "$out/bin/waydroid-helper"
-     # com.jaoushingan.WaydroidHelper.desktop: component-name-missing, description-first-para-too-short
-     # url-homepage-missing, desktop-app-launchable-omitted, content-rating-missing, developer-info-missing
-     sed -i '/test(/{N;/Validate appstream file/!b;:a;N;/)/!ba;d}' data/meson.build
-@@ -80,7 +86,15 @@ python3Packages.buildPythonApplication rec {
+   pname = "waydroid-helper";
+-  version = "0.1.2";
++  version = "0.2.3";
+   pyproject = false; # uses meson
  
-   makeWrapperArgs = [
-     "\${gappsWrapperArgs[@]}"
--    "--prefix PATH : ${lib.makeBinPath [ fakeroot ]}"
-+    "--prefix PATH : ${
-+      lib.makeBinPath [
-+        bindfs
-+        e2fsprogs
-+        fakeroot
-+        fuse
-+        unzip
-+      ]
-+    }"
-   ];
+   src = fetchFromGitHub {
+     owner = "ayasa520";
+     repo = "waydroid-helper";
+     tag = "v${version}";
+-    hash = "sha256-dYduO5Wi8Ia/pR1xQKPhC6Ek/1Q9fm2RaVuhm9KYiU0=";
++    hash = "sha256-QxtCxujf7S3YRx/4rRMecFBomP+9tqrIBdYhc3WQT20=";
+   };
  
-   postInstallCheck = ''
+   postPatch = ''
+@@ -104,7 +104,7 @@ python3Packages.buildPythonApplication rec {
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+-    description = "Provides a user-friendly way to configure Waydroid and install extensions";
++    description = "User-friendly way to configure Waydroid and install extensions, including Magisk and ARM translation";
+     homepage = "https://github.com/ayasa520/waydroid-helper";
+     changelog = "https://github.com/ayasa520/waydroid-helper/releases/tag/${src.tag}";
+     mainProgram = "waydroid-helper";
