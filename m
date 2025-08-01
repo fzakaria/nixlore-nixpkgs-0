@@ -1,49 +1,49 @@
-From: "mivorasu" <mivorasu@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] basedmypy: fix build
-Date: Fri, 01 Aug 2025 20:22:20 +0000
-Message-ID: <430209.patch.d2a9188d2101@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] searxng: 0-unstable-2025-07-18 -> 0-unstable-2025-08-03
+Date: Fri, 01 Aug 2025 20:22:21 +0000
+Message-ID: <430209.patch.fde8b5735c6d@nixpkgs.nixlore.dev>
 In-Reply-To: <430209@nixpkgs.nixlore.dev>
 References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/d2a9188d2101df034e5070aff0ce0c3b4de936c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/fde8b5735c6d7d21231a1a09457f713ff4a78b3b
 X-GitHub-Login: fm7-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/searxng/searxng/compare/ff2e0ea2788a04ae5a13fc90b3725828a1ebc026...2e62eb5d68d875c49e32229103a4fd75fe26c104
 ---
- .../python-modules/basedmypy/default.nix            | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/by-name/se/searxng/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/basedmypy/default.nix b/pkgs/development/python-modules/basedmypy/default.nix
-index 47d305414edd..288b5852f8bc 100644
---- a/pkgs/development/python-modules/basedmypy/default.nix
-+++ b/pkgs/development/python-modules/basedmypy/default.nix
-@@ -47,6 +47,11 @@ buildPythonPackage rec {
-     substituteInPlace \
-       pyproject.toml \
-       --replace-warn 'types-setuptools==' 'types-setuptools>='
-+  ''
-+  # __closed__ returns None at runtime (not a bool)
-+  + ''
-+    substituteInPlace test-data/unit/lib-stub/typing_extensions.pyi \
-+      --replace-fail "__closed__: bool" "__closed__: None"
-   '';
+diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
+index adf5c3216223..041dd0834762 100644
+--- a/pkgs/by-name/se/searxng/package.nix
++++ b/pkgs/by-name/se/searxng/package.nix
+@@ -13,14 +13,14 @@ in
+ python.pkgs.toPythonModule (
+   python.pkgs.buildPythonApplication rec {
+     pname = "searxng";
+-    version = "0-unstable-2025-07-18";
++    version = "0-unstable-2025-08-03";
+     pyproject = true;
  
-   build-system = [
-@@ -119,7 +124,13 @@ buildPythonPackage rec {
-   ++ lib.optionals stdenv.hostPlatform.isi686 [
-     # https://github.com/python/mypy/issues/15221
-     "mypyc/test/test_run.py"
--  ];
-+  ]
-+  ++
-+    lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64 && pythonOlder "3.13")
-+      [
-+        # mypy/test/testsolve.py::SolveSuite::test_simple_constraints_with_dynamic_type: [Any | A] != [Any]
-+        "mypy/test/testsolve.py"
-+      ];
+     src = fetchFromGitHub {
+       owner = "searxng";
+       repo = "searxng";
+-      rev = "ff2e0ea2788a04ae5a13fc90b3725828a1ebc026";
+-      hash = "sha256-Pxpozg3ecqGzwUCXL9zYsCivr9VpCVSYc/kjZn+V4xk=";
++      rev = "2e62eb5d68d875c49e32229103a4fd75fe26c104";
++      hash = "sha256-UKGPkaG2agXZhEi2h8g2gXHHEDmDSzL/f9B+l5WZVvE=";
+     };
  
-   passthru.updateScript = nix-update-script { };
- 
+     nativeBuildInputs = with python.pkgs; [ pythonRelaxDepsHook ];
+@@ -81,6 +81,7 @@ python.pkgs.toPythonModule (
+         typer
+         uvloop
+         valkey
++        whitenoise
+       ]
+       ++ httpx.optional-dependencies.http2
+       ++ httpx-socks.optional-dependencies.asyncio;
