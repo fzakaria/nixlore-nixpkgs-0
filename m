@@ -1,15 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schroedinger: unpin autotools
-Date: Thu, 31 Jul 2025 22:57:37 +0000
-Message-ID: <427698.merged.1754002657@nixpkgs.nixlore.dev>
-In-Reply-To: <427698@nixpkgs.nixlore.dev>
-References: <427698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-lc: 1.55.0 -> 1.56.0
+Date: Fri, 01 Aug 2025 00:23:55 +0000
+Message-ID: <427628.c3141725423@nixpkgs.nixlore.dev>
+In-Reply-To: <427628@nixpkgs.nixlore.dev>
+References: <427628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427628#issuecomment-3141725423
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a3f60de4537a8113393ff4c914a1d2d2ae29ec3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427628`
+Commit: `25cfd534c432f57751a19b40bc2eb9ae71e49af8`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- aws-lc
+- aws-lc.bin
+- aws-lc.dev
