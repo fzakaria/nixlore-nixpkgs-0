@@ -1,53 +1,52 @@
-From: "Oughie" <Oughie@users.noreply.github.com>
+From: "Oughie" <montgalletsabinpantin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clock-rs: 0.1.215 -> 0.1.216
-Date: Fri, 01 Aug 2025 16:20:12 +0000
-Message-ID: <430159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clock-rs: 0.1.215 -> 0.1.216
+Date: Fri, 01 Aug 2025 16:20:13 +0000
+Message-ID: <430159.patch.08c53a27b4b4@nixpkgs.nixlore.dev>
+In-Reply-To: <430159@nixpkgs.nixlore.dev>
+References: <430159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430159/commits/08c53a27b4b40659cd63f7fdfb9e9f544c939823
 X-GitHub-Login: Oughie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Kenichi Kamiya <kachick1@gmail.com>
 ---
+ pkgs/by-name/cl/clock-rs/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430159
-base-commit: 8db936efaced47f4ac2d1483cb86fb8e9a5b5bef
+diff --git a/pkgs/by-name/cl/clock-rs/package.nix b/pkgs/by-name/cl/clock-rs/package.nix
+index 241532d9075d..579c183b8489 100644
+--- a/pkgs/by-name/cl/clock-rs/package.nix
++++ b/pkgs/by-name/cl/clock-rs/package.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "clock-rs";
+-  version = "0.1.215";
++  version = "0.1.216";
+ 
+   src = fetchFromGitHub {
+     owner = "Oughie";
+     repo = "clock-rs";
+     tag = "v${version}";
+-    sha256 = "sha256-uDEvJqaaBNRxohYqHE6qfqUF07ynRvGwJKWbYfgPEvg=";
++    sha256 = "sha256-sSofMZThR025O2J4PnOMWVEuBt/+oZ01yDAQAijca0A=";
+   };
+ 
+-  cargoHash = "sha256-Zry6mkOUdEgC95Y3U3RCXPJUsmaSoRPlHvUThI92GQU=";
++  cargoHash = "sha256-7gpD7aAma9Ye7sxqm1wGekcovXxdd11XOMf7fKWZrcA=";
+ 
+   meta = {
+     description = "Modern, digital clock that effortlessly runs in your terminal";
+@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage rec {
+       clock-rs is a terminal-based clock written in Rust, designed to be a new alternative to tty-clock.
+       It supports all major platforms and offers several improvements, which include:
+ 
+-      - The use of a single configuration file to manage its settings, with the ability to overwrite them through the command line,
++      - The use of a single configuration file to manage its settings, with the ability to override them through the command line,
+       - Many additional features such as a timer and a stopwatch,
+       - And greater flexibility as well as better user experience!
+     '';
