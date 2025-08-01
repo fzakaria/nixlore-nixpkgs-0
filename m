@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jpwilliams" <jpwilliams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] panoply: 5.6.1 -> 5.6.2
-Date: Fri, 01 Aug 2025 12:45:46 +0000
-Message-ID: <430107.patch.57a06e12be55@nixpkgs.nixlore.dev>
-In-Reply-To: <430107@nixpkgs.nixlore.dev>
-References: <430107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inngest: init at 1.11.2
+Date: Fri, 01 Aug 2025 12:46:05 +0000
+Message-ID: <430097.rc2247889725@nixpkgs.nixlore.dev>
+In-Reply-To: <430097.rc2247871662@nixpkgs.nixlore.dev>
+References: <430097@nixpkgs.nixlore.dev> <430097.rc2247871662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430107/commits/57a06e12be55c723040796a826ca848d69f68196
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430097#discussion_r2247889725
+X-GitHub-Login: jpwilliams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/panoply/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/in/inngest/package.nix b/pkgs/by-name/in/inngest/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "The developer platform for easily building reliable workflows";
+> +    homepage = "https://www.inngest.com/";
+> +    license = lib.licenses.sspl;
+> +    maintainers = with lib.maintainers; [ jpwilliams ];
 
-diff --git a/pkgs/by-name/pa/panoply/package.nix b/pkgs/by-name/pa/panoply/package.nix
-index 03078eb621c0..b8bbdba8e308 100644
---- a/pkgs/by-name/pa/panoply/package.nix
-+++ b/pkgs/by-name/pa/panoply/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "panoply";
--  version = "5.6.1";
-+  version = "5.6.2";
- 
-   src = fetchurl {
-     url = "https://www.giss.nasa.gov/tools/panoply/download/PanoplyJ-${version}.tgz";
--    hash = "sha256-r3hKlBRpZe9HJws24cqoiiQmFlH6Abn++w5yEudgKfI=";
-+    hash = "sha256-DxQjIUv2Gkb3VnaorphMDTo+GlM/NoCZ6y/ogHSs07c=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+> @acid-bong: Nah, you can't make a variable out of thin air, add an entry to `maintainers/maintainer-list.nix`.
+
+Ah, my bad. Think this looks good now - I believe it's expected in a separate commit too?
