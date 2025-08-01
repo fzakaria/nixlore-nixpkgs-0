@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 1.8.2 -> 1.8.3
-Date: Fri, 01 Aug 2025 16:05:10 +0000
-Message-ID: <429785.merged.1754064310@nixpkgs.nixlore.dev>
-In-Reply-To: <429785@nixpkgs.nixlore.dev>
-References: <429785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jailer: 16.7 -> 16.7.1
+Date: Fri, 01 Aug 2025 16:15:30 +0000
+Message-ID: <429855.r3079821084@nixpkgs.nixlore.dev>
+In-Reply-To: <429855@nixpkgs.nixlore.dev>
+References: <429855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429785
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429855#pullrequestreview-3079821084
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 023310e44ece2909d40fe6cba62f3fcb7da47d7b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
