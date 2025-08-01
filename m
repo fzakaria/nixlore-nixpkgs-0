@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidraw: 1.2.12 -> 1.3.2
-Date: Fri, 01 Aug 2025 10:03:38 +0000
-Message-ID: <429489.c3143988949@nixpkgs.nixlore.dev>
-In-Reply-To: <429489@nixpkgs.nixlore.dev>
-References: <429489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmware-workstation: download bundle from archive.org
+Date: Fri, 01 Aug 2025 10:05:13 +0000
+Message-ID: <429455.merged.1754042713@nixpkgs.nixlore.dev>
+In-Reply-To: <429455@nixpkgs.nixlore.dev>
+References: <429455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429489#issuecomment-3143988949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429455
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also modify the commit message
+Merged into master as 7ba7163176ef7935375366962711ae6bfa38b603.
