@@ -1,24 +1,37 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.57.0 -> 0.58.0
-Date: Fri, 01 Aug 2025 02:51:50 +0000
-Message-ID: <429280.rc2246772018@nixpkgs.nixlore.dev>
-In-Reply-To: <429280.rc2245654058@nixpkgs.nixlore.dev>
-References: <429280@nixpkgs.nixlore.dev> <429280.rc2245654058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bash/git-ps1: init
+Date: Fri, 01 Aug 2025 03:23:53 +0000
+Message-ID: <429233.c3142036706@nixpkgs.nixlore.dev>
+In-Reply-To: <429233@nixpkgs.nixlore.dev>
+References: <429233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429280#discussion_r2246772018
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429233#issuecomment-3142036706
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
-> @@ -65,11 +65,6 @@ buildGo124Module rec {
->      patchShebangs ui/bin/update-workbox.sh
->    '';
->  
-> -  patches = [
-> -    # Until https://github.com/navidrome/navidrome/pull/4302 is released
-> -    ./0001-test-fix-Use-bin-sh-as-mock_mpv.sh-interpreter-4301.patch
+## `nixpkgs-review` result
 
-oops thank you!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 429233`
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16665432970
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
