@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python312Packages.mypy-boto3-kinesis-video-media: 1.39.0 -> 1.40.0
-Date: Fri, 01 Aug 2025 19:21:57 +0000
-Message-ID: <430197.patch.06f7b241e89c@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python312Packages.mypy-boto3-kinesis-video-signaling: 1.39.0 -> 1.40.0
+Date: Fri, 01 Aug 2025 19:21:58 +0000
+Message-ID: <430197.patch.c373dddb3443@nixpkgs.nixlore.dev>
 In-Reply-To: <430197@nixpkgs.nixlore.dev>
 References: <430197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430197/commits/06f7b241e89c34c54ebb83a27e0e1fc820910042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430197/commits/c373dddb3443b58affb1e66940f7bcb4205ff57c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index de05e9138a7d..aad99c251a3f 100644
+index aad99c251a3f..ce005e0f49db 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -738,8 +738,8 @@ rec {
-       "sha256-ihfxiVg/T3QS4NaL3eE5KB9KqLQO4aUIF76LfIPnOmU=";
- 
-   mypy-boto3-kinesis-video-media =
--    buildMypyBoto3Package "kinesis-video-media" "1.39.0"
--      "sha256-b8ye28vqiEoWH2DWrahq1//E5iNPhFeb+ginLrWI2Vc=";
-+    buildMypyBoto3Package "kinesis-video-media" "1.40.0"
-+      "sha256-OqHwNMeLo8y1J9ClofZc2b8or9LL9ZW66qIOqnBPE4Q=";
+@@ -742,8 +742,8 @@ rec {
+       "sha256-OqHwNMeLo8y1J9ClofZc2b8or9LL9ZW66qIOqnBPE4Q=";
  
    mypy-boto3-kinesis-video-signaling =
-     buildMypyBoto3Package "kinesis-video-signaling" "1.39.0"
+-    buildMypyBoto3Package "kinesis-video-signaling" "1.39.0"
+-      "sha256-gUL21wiArXb6na/Zz1SttEMzyB0Ttwl8yjVpr8gzyeg=";
++    buildMypyBoto3Package "kinesis-video-signaling" "1.40.0"
++      "sha256-+M5DE6Ha6ZT3xRwwfNr6Wk/WZIkOGkEXl89rfWwd7Iw=";
+ 
+   mypy-boto3-kinesis-video-webrtc-storage =
+     buildMypyBoto3Package "kinesis-video-webrtc-storage" "1.39.0"
