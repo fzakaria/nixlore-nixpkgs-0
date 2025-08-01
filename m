@@ -1,53 +1,119 @@
-From: "ritiek" <ritiek@users.noreply.github.com>
+From: "Ritiek Malhotra" <ritiekmalhotra123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] BK7231GUIFlashTool: init at 50
-Date: Fri, 01 Aug 2025 21:53:04 +0000
-Message-ID: <430231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] BK7231GUIFlashTool: init at 50
+Date: Fri, 01 Aug 2025 21:53:05 +0000
+Message-ID: <430231.patch.494e60faa8ff@nixpkgs.nixlore.dev>
+In-Reply-To: <430231@nixpkgs.nixlore.dev>
+References: <430231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430231/commits/494e60faa8ffa5d67ebfc0e661e5ace501de4ff9
 X-GitHub-Login: ritiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../by-name/bk/BK7231GUIFlashTool/package.nix | 94 +++++++++++++++++++
+ 1 file changed, 94 insertions(+)
+ create mode 100644 pkgs/by-name/bk/BK7231GUIFlashTool/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430231
-base-commit: 355ea90cdb8743a4b0925a1143db35d5b8364a15
+diff --git a/pkgs/by-name/bk/BK7231GUIFlashTool/package.nix b/pkgs/by-name/bk/BK7231GUIFlashTool/package.nix
+new file mode 100644
+index 000000000000..8e8fb318da35
+--- /dev/null
++++ b/pkgs/by-name/bk/BK7231GUIFlashTool/package.nix
+@@ -0,0 +1,94 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  mono,
++  gtk2,
++  imagemagick,
++  makeWrapper,
++  copyDesktopItems,
++  makeDesktopItem,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "BK7231GUIFlashTool";
++  version = "50";
++
++  src = fetchFromGitHub {
++    owner = "openshwprojects";
++    repo = "BK7231GUIFlashTool";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ssL5hX64maAl9qrJ08nUGfEWWLGfWbyv8St5WD4If2Y=";
++  };
++
++  nativeBuildInputs = [
++    mono
++    imagemagick
++    makeWrapper
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    gtk2
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++    xbuild BK7231Flasher.sln /p:Configuration=Release
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    mkdir -p $out/lib/BK7231GUIFlashTool
++    cp -r BK7231Flasher/bin/Release/* $out/lib/BK7231GUIFlashTool/
++    makeWrapper ${mono}/bin/mono $out/bin/BK7231Flasher \
++      --add-flags "$out/lib/BK7231GUIFlashTool/BK7231Flasher.exe" \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk2 ]}"
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "GUI flashing tool for BK7231 chips used in smart home devices";
++    longDescription = ''
++      BK7231 GUI Flash Tool a simple Windows application that allows you to flash the
++      OpenBK firmware to Beken chipset (BK7231T or BK7231N, can also flash BK7231M,
++      BL2028N and BK7238) based devices without having extensive programming knowledge.
++    '';
++    homepage = "https://github.com/openshwprojects/BK7231GUIFlashTool";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ ritiek ];
++    platforms = lib.platforms.linux;
++    mainProgram = "BK7231Flasher";
++  };
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "BK7231Flasher";
++      exec = "BK7231Flasher";
++      icon = "BK7231GUIFlashTool";
++      desktopName = "BK7231Flasher";
++      genericName = "GUI flashing tool for BK7231 chips";
++      categories = [
++        "Development"
++        "Electronics"
++      ];
++      comment = finalAttrs.meta.description;
++    })
++  ];
++
++  postInstall = ''
++    ICO_SOURCE="BK7231Flasher/bk_icon.ico"
++    ICO_DIR="$out/share/icons/hicolor"
++
++    for size in 16 24 32 48 64 128 256; do
++      ICON_DIR="$ICO_DIR/''${size}x''${size}/apps"
++      mkdir -p "$ICON_DIR"
++      magick "$ICO_SOURCE" -resize "''${size}x''${size}" "$ICON_DIR/BK7231GUIFlashTool.png"
++    done
++
++    mkdir -p "$out/share/pixmaps"
++    cp "$ICO_SOURCE" "$out/share/pixmaps/BK7231GUIFlashTool.ico"
++  '';
++})
