@@ -1,34 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels.linux_zen: 6.15.7 -> 6.15.8
-Date: Fri, 01 Aug 2025 03:54:54 +0000
-Message-ID: <430023.patch.41d6866b456c@nixpkgs.nixlore.dev>
-In-Reply-To: <430023@nixpkgs.nixlore.dev>
-References: <430023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] prosody: 0.12.4 -> 13.0.2, fix nixos test
+Date: Fri, 01 Aug 2025 03:59:24 +0000
+Message-ID: <429967.rc2246845743@nixpkgs.nixlore.dev>
+In-Reply-To: <429967.patch.e42cceb90c49@nixpkgs.nixlore.dev>
+References: <429967@nixpkgs.nixlore.dev> <429967.patch.e42cceb90c49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430023/commits/41d6866b456c40578e15db1e332492ddddb2c154
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429967#discussion_r2246845743
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+> @@ -423,62 +418,57 @@ let
+> [...]
+> +          type = types.int;
+> +          default = 10 * 1024 * 1024;
+> +          defaultText = "10 * 1024 * 1024";
+> +          description = "Maximum file size, in bytes.";
+> +        };
+> +        expires_after = mkOption {
+> +          type = types.str;
+> +          default = "1 week";
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index a8e45fdc6fe2..28ae1f9a1a62 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -16,9 +16,9 @@ let
-   variants = {
-     # ./update-zen.py zen
-     zen = {
--      version = "6.15.7"; # zen
-+      version = "6.15.8"; # zen
-       suffix = "zen1"; # zen
--      sha256 = "1q68jvcghn5bw1hfnk06kh1b89mq13b84g2f0nal9i5wzrx4qxbr"; # zen
-+      sha256 = "010k50c9anjbcrwh9cgc6wn91hh3xa1x3mpxbaa2x1v8f5773vd4"; # zen
-       isLqx = false;
-     };
-     # ./update-zen.py lqx
+Should this be longer as a default? Folks might be a bit confused if files “go missing” after such a short time (no “correct” answer to this question)?
