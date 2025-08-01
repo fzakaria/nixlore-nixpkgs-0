@@ -1,27 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ucon64: init at 2.2.2
-Date: Fri, 01 Aug 2025 13:20:32 +0000
-Message-ID: <430088.rc2247978479@nixpkgs.nixlore.dev>
-In-Reply-To: <430088.rc2247829047@nixpkgs.nixlore.dev>
-References: <430088@nixpkgs.nixlore.dev> <430088.rc2247829047@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 13:48:18 +0000
+Message-ID: <430088.merged.1754056098@nixpkgs.nixlore.dev>
+In-Reply-To: <430088@nixpkgs.nixlore.dev>
+References: <430088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430088#discussion_r2247978479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430088
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uc/ucon64/package.nix b/pkgs/by-name/uc/ucon64/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  ];
-> +
-> +  preConfigure = ''
-> +    cd src
-> +  '';
-> +
-> +  configureFlags = lib.optionals (!stdenv.hostPlatform.isx86) [
-> +    "--disable-parallel"
-
-Please reflect that in comment.
+Merged into master as 12ca35e665ac2d746f4afa608ca3a19f72560f32.
