@@ -1,15 +1,24 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_firefoxpwa_2.14.1_=E2=86=92_2.15.0?=
-Date: Fri, 01 Aug 2025 01:31:38 +0000
-Message-ID: <429437.closed.1754011898@nixpkgs.nixlore.dev>
-In-Reply-To: <429437@nixpkgs.nixlore.dev>
-References: <429437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.57.0 -> 0.58.0
+Date: Fri, 01 Aug 2025 02:51:50 +0000
+Message-ID: <429280.rc2246772018@nixpkgs.nixlore.dev>
+In-Reply-To: <429280.rc2245654058@nixpkgs.nixlore.dev>
+References: <429280@nixpkgs.nixlore.dev> <429280.rc2245654058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429437
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429280#discussion_r2246772018
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
+> @@ -65,11 +65,6 @@ buildGo124Module rec {
+>      patchShebangs ui/bin/update-workbox.sh
+>    '';
+>  
+> -  patches = [
+> -    # Until https://github.com/navidrome/navidrome/pull/4302 is released
+> -    ./0001-test-fix-Use-bin-sh-as-mock_mpv.sh-interpreter-4301.patch
+
+oops thank you!
