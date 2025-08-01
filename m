@@ -1,20 +1,64 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] linuxKernel.packages.linux*.v4l2loopback: 0.15.0 -> 0.15.1
-Date: Fri, 01 Aug 2025 11:01:24 +0000
-Message-ID: <430084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxKernel.packages.linux*.v4l2loopback: 0.15.0 -> 0.15.1
+Date: Fri, 01 Aug 2025 11:01:25 +0000
+Message-ID: <430084.patch.434cddede7c8@nixpkgs.nixlore.dev>
+In-Reply-To: <430084@nixpkgs.nixlore.dev>
+References: <430084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430084/commits/434cddede7c844f57693ab3d80077baa98865884
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #428326.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 44cb2708e5ab6ec98c0af47826f474413dec7e12)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/430084
-base-commit: 4efc4d386ca06b51737a65c1cc53172254f45130
+ pkgs/os-specific/linux/v4l2loopback/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
+index f1b0d4ba1a53..a43048ea1c49 100644
+--- a/pkgs/os-specific/linux/v4l2loopback/default.nix
++++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
+@@ -8,7 +8,7 @@
+ }:
+ 
+ let
+-  version = "0.15.0";
++  version = "0.15.1";
+ 
+ in
+ stdenv.mkDerivation {
+@@ -18,8 +18,8 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "umlaeute";
+     repo = "v4l2loopback";
+-    rev = "v${version}";
+-    hash = "sha256-fa3f8GDoQTkPppAysrkA7kHuU5z2P2pqI8dKhuKYh04=";
++    tag = "v${version}";
++    hash = "sha256-uokj0MB6bw4I8q5dVmSO9XMDvh4T7YODBoCCHvEf4v4=";
+   };
+ 
+   hardeningDisable = [
+@@ -48,13 +48,16 @@ stdenv.mkDerivation {
+     "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Kernel module to create V4L2 loopback devices";
+     mainProgram = "v4l2loopback-ctl";
+     homepage = "https://github.com/umlaeute/v4l2loopback";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ moni ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [
++      moni
++      bot-wxt1221
++    ];
++    platforms = lib.platforms.linux;
+     outputsToInstall = [ "out" ];
+   };
+ }
