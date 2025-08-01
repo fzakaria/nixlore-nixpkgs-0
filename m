@@ -1,31 +1,24 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eddie: add versionCheckHook
-Date: Fri, 01 Aug 2025 23:38:50 +0000
-Message-ID: <430240.r3080781538@nixpkgs.nixlore.dev>
-In-Reply-To: <430240@nixpkgs.nixlore.dev>
-References: <430240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] orca-slicer, wxGTK31: remove dependency on libsoup2
+Date: Fri, 01 Aug 2025 23:44:17 +0000
+Message-ID: <430171.c3146016441@nixpkgs.nixlore.dev>
+In-Reply-To: <430171@nixpkgs.nixlore.dev>
+References: <430171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430240#pullrequestreview-3080781538
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430171#issuecomment-3146016441
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi,
 
-## `nixpkgs-review` result
+It's much simpler than my approach.
+I think it's a better approach too.
+For my part, I didn't just replace webkit2gtk_4_0 with webkit2gtk_4_1, but also wxGTK31 with wxGTK32.
+Which is quite complicated and requires work done rather early on.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+In any case, thank you for your PR.
 
-Command: `nixpkgs-review pr 430240 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
-Commit: `470e70b68225d39828b9d1efb333d8653a0800c9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eddie
-
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
+Best Regards
