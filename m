@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "husjon" <husjon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-forgit: 25.07.0 -> 25.08.0
-Date: Fri, 01 Aug 2025 15:08:05 +0000
-Message-ID: <430026.c3144897104@nixpkgs.nixlore.dev>
-In-Reply-To: <430026@nixpkgs.nixlore.dev>
-References: <430026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pureref: force xcb mode for wayland
+Date: Fri, 01 Aug 2025 15:09:50 +0000
+Message-ID: <430013.r3079600065@nixpkgs.nixlore.dev>
+In-Reply-To: <430013@nixpkgs.nixlore.dev>
+References: <430013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430026#issuecomment-3144897104
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430013#pullrequestreview-3079600065
+X-GitHub-Login: husjon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: husjon <husjon@users.noreply.github.com>
