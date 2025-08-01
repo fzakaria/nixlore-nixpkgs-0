@@ -1,27 +1,17 @@
-From: "thattemperature" <thattemperature@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.eaf: init at 0-unstable-2025-07-26
-Date: Fri, 01 Aug 2025 07:33:14 +0000
-Message-ID: <426156.rc2247209708@nixpkgs.nixlore.dev>
-In-Reply-To: <426156.rc2244856809@nixpkgs.nixlore.dev>
-References: <426156@nixpkgs.nixlore.dev> <426156.rc2244856809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sieve-editor-gui: add darwin support, 0.6.1-unstable-{2024-01-06 -> 2025-03-12}
+Date: Fri, 01 Aug 2025 10:18:43 +0000
+Message-ID: <426349.c3144048500@nixpkgs.nixlore.dev>
+In-Reply-To: <426349@nixpkgs.nixlore.dev>
+References: <426349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426156#discussion_r2247209708
-X-GitHub-Login: thattemperature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426349#issuecomment-3144048500
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-application-framework/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-application-framework/default.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +    substituteInPlace eaf.el \
-> +      --replace-fail "\"python.exe\" \"python3\"" \
-> +                     "\"python.exe\" \"${pythonEnv.interpreter}\""
-> +
-> +    # This function call within "eval-when-compile" makes compilation failed
-> +    substituteInPlace eaf.el \
-> +      --replace-fail "(eaf-emacs-not-use-reparent-technology)" \
-> +                     "nil"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The PR has been merged.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2492
