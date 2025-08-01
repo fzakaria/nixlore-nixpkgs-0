@@ -1,88 +1,29 @@
-From: "Pascal Dietrich" <pascal.1.dietrich@hotmail.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netpeek: init at 0.2.3.1
-Date: Fri, 01 Aug 2025 20:48:00 +0000
-Message-ID: <430214.patch.7cae352fd664@nixpkgs.nixlore.dev>
-In-Reply-To: <430214@nixpkgs.nixlore.dev>
-References: <430214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] windows.pthreads: Remove win32-pthreads, exclusively use mingwW64 pthreads
+Date: Fri, 01 Aug 2025 20:49:41 +0000
+Message-ID: <430165.c3145738703@nixpkgs.nixlore.dev>
+In-Reply-To: <430165@nixpkgs.nixlore.dev>
+References: <430165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430214/commits/7cae352fd664a77e07aecf1cc69f0f88ff7c8074
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430165#issuecomment-3145738703
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netpeek/package.nix | 63 +++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/ne/netpeek/package.nix
+https://github.com/user-attachments/assets/6ca6bcc7-33c1-45be-afc8-8dc0b78b73d1
 
-diff --git a/pkgs/by-name/ne/netpeek/package.nix b/pkgs/by-name/ne/netpeek/package.nix
-new file mode 100644
-index 000000000000..9ecd9cd7f69c
---- /dev/null
-+++ b/pkgs/by-name/ne/netpeek/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  appstream,
-+  desktop-file-utils,
-+  gobject-introspection,
-+  wrapGAppsHook4,
-+  pkg-config,
-+  libadwaita,
-+  libportal-gtk4,
-+  gnome,
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "netpeek";
-+  version = "0.2.3.1";
-+  pyproject = false;
-+
-+  src = fetchFromGitHub {
-+    owner = "ZingyTomato";
-+    repo = "NetPeek";
-+    tag = "v${version}";
-+    hash = "sha256-3PbGK8e/W4pHlXwIvW6kmyeBMvzBIS2DrV0pxafgJOY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    appstream
-+    desktop-file-utils
-+    gobject-introspection
-+    wrapGAppsHook4
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libadwaita
-+    libportal-gtk4
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    pygobject3
-+    ping3
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-+  meta = {
-+    description = "Modern network scanner for GNOME";
-+    homepage = "https://github.com/ZingyTomato/NetPeek";
-+    changelog = "https://github.com/ZingyTomato/NetPeek/releases/tag/${src.tag}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ Cameo007 ];
-+    mainProgram = "netpeek";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+https://github.com/user-attachments/assets/52f20366-e4a5-42d7-9bde-5f13296020e9
+
+https://github.com/user-attachments/assets/d0ca6d3a-2644-4057-9b0a-cc205e5daed2
+
+xorg.libxcb does not have windows in its supported platforms. It fails to build due to `Wincompatible-pointer-types` at xcb_util.c:363:46
+
+python313 and python312 both are marked as broken for Windows.
+https://github.com/user-attachments/assets/2dc32ed0-e185-434b-a852-afe255d99e1b
+
+rocksdb fails to build with:
+```
+/nix/store/3ms8w06dfw0vsij2af9awfg9q03wvgw2-mcfgthread-x86_64-w64-mingw32-1.9.2-dev/include/mcfgthread/fwd.h:24:4: error: #error Please define `_WIN32_WINNT` to at least Windows 7.
+```
