@@ -1,13 +1,13 @@
-From: "jpwilliams" <jpwilliams@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] inngest: init at 1.11.2
-Date: Fri, 01 Aug 2025 12:35:42 +0000
-Message-ID: <430097.rc2247869956@nixpkgs.nixlore.dev>
-In-Reply-To: <430097.rc2247865268@nixpkgs.nixlore.dev>
-References: <430097@nixpkgs.nixlore.dev> <430097.rc2247865268@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 12:36:41 +0000
+Message-ID: <430097.rc2247871662@nixpkgs.nixlore.dev>
+In-Reply-To: <430097.patch.3d90c7599709@nixpkgs.nixlore.dev>
+References: <430097@nixpkgs.nixlore.dev> <430097.patch.3d90c7599709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430097#discussion_r2247869956
-X-GitHub-Login: jpwilliams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430097#discussion_r2247871662
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,8 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    description = "The developer platform for easily building reliable workflows";
 > +    homepage = "https://www.inngest.com/";
 > +    license = lib.licenses.sspl;
-> +    maintainers = with lib.maintainers; [ ];
+> +    maintainers = with lib.maintainers; [ jpwilliams ];
 
-> @acid-bong: You still ignored Copilot's suggestion to add yourself to maintainers
-
-Ack! Added. 🙂
+Nah, you can't make a variable out of thin air, add an entry to `maintainers/maintainer-list.nix`. And probably (re)read the docs in the last checklist item
