@@ -1,52 +1,20 @@
-From: "Defelo" <mail@defelo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dust: 1.2.2 -> 1.2.3
-Date: Fri, 01 Aug 2025 13:38:26 +0000
-Message-ID: <430123.patch.45f7b1605b23@nixpkgs.nixlore.dev>
-In-Reply-To: <430123@nixpkgs.nixlore.dev>
-References: <430123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] squid: remove knownVulnerabilities for 7.0+
+Date: Fri, 01 Aug 2025 13:41:08 +0000
+Message-ID: <430124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430123/commits/45f7b1605b23965483d8dd007393e5ebced516bb
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430124
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/bootandy/dust/releases/tag/v1.2.3
-Diff: https://github.com/bootandy/dust/compare/v1.2.2...v1.2.3
+Bot-based backport to `release-25.05`, triggered by a label in #429823.
 
-(cherry picked from commit 12e1a345a4a2d97472c35dae5889ca036c58d8b9)
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/by-name/du/dust/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/du/dust/package.nix b/pkgs/by-name/du/dust/package.nix
-index 9ec638ec6c1f..fc7548d8682d 100644
---- a/pkgs/by-name/du/dust/package.nix
-+++ b/pkgs/by-name/du/dust/package.nix
-@@ -12,13 +12,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Since then, `dust` has been freed up, allowing this package to take that attribute.
-   # However in order for tools like `nix-env` to detect package updates, keep `du-dust` for pname.
-   pname = "du-dust";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "bootandy";
-     repo = "dust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tj+prO7KZrw0lrZahbw0c8TcfNrIc1Z08Tm1MHpOFLM=";
-+    hash = "sha256-AB7NTiH9Q2SNIxFXsVTPHFs+DDVRn3egk7rZKgtYs0c=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
-@@ -26,8 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
-   };
- 
--  useFetchCargoVendor = true;
--  cargoHash = "sha256-1pKk41dQlcrPzJ01uvo87G9iTDiBq9XHGOoZ0OH4Mls=";
-+  cargoHash = "sha256-TE+VkMDcfTMSyclyRf1HiNF7Q+qgIVI5x/f8Cou/4I4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/430124
+base-commit: 64058315d142d00d3eb50f6266c2672ef8f9db9b
