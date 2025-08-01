@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Ladybird_0-unstable-2025-06-27_=E2=86=92_0-?= =?utf-8?q?unstable-2025-07-22_(ANGLE_hell)?=
-Date: Fri, 01 Aug 2025 07:38:31 +0000
-Message-ID: <427679.c3143539402@nixpkgs.nixlore.dev>
-In-Reply-To: <427679@nixpkgs.nixlore.dev>
-References: <427679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprshade: 3.2.1 -> 4.0.0
+Date: Fri, 01 Aug 2025 09:36:53 +0000
+Message-ID: <427686.merged.1754041013@nixpkgs.nixlore.dev>
+In-Reply-To: <427686@nixpkgs.nixlore.dev>
+References: <427686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427679#issuecomment-3143539402
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427686
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#429389
+Merged into master as 025e89673d8b90fe04c39f24bfa183082666ed89.
