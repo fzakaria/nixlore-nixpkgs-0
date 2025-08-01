@@ -1,37 +1,31 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: 0.13.4 -> 0.14.3
-Date: Fri, 01 Aug 2025 10:25:51 +0000
-Message-ID: <429825.c3144072952@nixpkgs.nixlore.dev>
-In-Reply-To: <429825@nixpkgs.nixlore.dev>
-References: <429825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.64 -> 1.0.65
+Date: Fri, 01 Aug 2025 10:29:57 +0000
+Message-ID: <430044.r3078671589@nixpkgs.nixlore.dev>
+In-Reply-To: <430044@nixpkgs.nixlore.dev>
+References: <430044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429825#issuecomment-3144072952
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430044#pullrequestreview-3078671589
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 429825`
-
-Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/16672531175
+Command: `nixpkgs-review pr 430044`
+Commit: `96a57ca6d3a09f3609b5524be3e82041362e4895`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- nexusmods-app
-- nexusmods-app-unfree
+- claude-code
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nexusmods-app
-- nexusmods-app-unfree
+Reviewed-by: dstremur <dstremur@users.noreply.github.com>
