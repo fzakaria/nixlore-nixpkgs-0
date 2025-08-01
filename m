@@ -1,57 +1,38 @@
-From: "fm7-1" <fm7-1@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] semantic-release: 24.2.5 -> 24.2.7
-Date: Fri, 01 Aug 2025 20:21:17 +0000
-Message-ID: <430209@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] docker-buildx: 0.25.0 -> 0.26.1
+Date: Fri, 01 Aug 2025 20:21:18 +0000
+Message-ID: <430209.patch.4e530d1d77c6@nixpkgs.nixlore.dev>
+In-Reply-To: <430209@nixpkgs.nixlore.dev>
+References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/4e530d1d77c6888aa4c474647a5e937a4f1fb2e2
 X-GitHub-Login: fm7-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored by: Sebastián Estrella <sestrella@stackbuilders.com>
-
-Changes in this version: https://github.com/semantic-release/semantic-release/releases/tag/v24.2.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/virtualization/docker/buildx.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430209
-base-commit: a2f3fdd6c9fb5eeb9a2fea4eb76838cf809e3905
+diff --git a/pkgs/applications/virtualization/docker/buildx.nix b/pkgs/applications/virtualization/docker/buildx.nix
+index f864697c6bad..9e4ff2a7111d 100644
+--- a/pkgs/applications/virtualization/docker/buildx.nix
++++ b/pkgs/applications/virtualization/docker/buildx.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule rec {
+   pname = "docker-buildx";
+-  version = "0.25.0";
++  version = "0.26.1";
+ 
+   src = fetchFromGitHub {
+     owner = "docker";
+     repo = "buildx";
+     rev = "v${version}";
+-    hash = "sha256-DdG2z0raDHcbBMDl7C0WORKhG0ZB9Gvie8u4/isE8ow=";
++    hash = "sha256-+ubv/8UdejxY7u3RdgS7L18hZHohlqGu9E3L0bTAmLY=";
+   };
+ 
+   doCheck = false;
