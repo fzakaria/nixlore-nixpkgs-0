@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squawk: 2.15.0 -> 2.21.0
-Date: Thu, 31 Jul 2025 23:38:28 +0000
-Message-ID: <425768.merged.1754005108@nixpkgs.nixlore.dev>
-In-Reply-To: <425768@nixpkgs.nixlore.dev>
-References: <425768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutgen-studio: init at 0.3.0
+Date: Fri, 01 Aug 2025 03:40:52 +0000
+Message-ID: <425609.c3142066161@nixpkgs.nixlore.dev>
+In-Reply-To: <425609@nixpkgs.nixlore.dev>
+References: <425609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425768
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425609#issuecomment-3142066161
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f6f321d89c7f11d15e9e60d07e5ce21598f9596.
+Make sure to squash your commits, new packages are supposed to be added in one step (per package!)
