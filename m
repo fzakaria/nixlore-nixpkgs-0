@@ -1,95 +1,91 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/lomiri: Replace NIX_GSETTINGS_OVERRIDES_DIR with Dconf database
-Date: Fri, 01 Aug 2025 20:26:08 +0000
-Message-ID: <430212.patch.be3916c40e08@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lomiri.lomiri-gsettings-overrides: Drop
+Date: Fri, 01 Aug 2025 20:26:09 +0000
+Message-ID: <430212.patch.d1cef34d092c@nixpkgs.nixlore.dev>
 In-Reply-To: <430212@nixpkgs.nixlore.dev>
 References: <430212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430212/commits/be3916c40e0830503841bc98bd96ccbebef2ec45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430212/commits/d1cef34d092c16ae28bc72e77a6c87b77ac7d992
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To fix conflicting NIX_GSETTINGS_OVERRIDES_DIR definitions when enabling multiple DEs.
+Implemented via Dconf now.
 ---
- .../services/desktop-managers/lomiri.nix      | 42 ++++++++-----------
- 1 file changed, 18 insertions(+), 24 deletions(-)
+ .../lomiri-gsettings-overrides/default.nix    | 52 -------------------
+ pkgs/desktops/lomiri/default.nix              |  1 -
+ 2 files changed, 53 deletions(-)
+ delete mode 100644 pkgs/desktops/lomiri/data/lomiri-gsettings-overrides/default.nix
 
-diff --git a/nixos/modules/services/desktop-managers/lomiri.nix b/nixos/modules/services/desktop-managers/lomiri.nix
-index f7d22e13b05b..77762bf9d28b 100644
---- a/nixos/modules/services/desktop-managers/lomiri.nix
-+++ b/nixos/modules/services/desktop-managers/lomiri.nix
-@@ -7,9 +7,6 @@
- 
- let
-   cfg = config.services.desktopManager.lomiri;
--  nixos-gsettings-overrides = pkgs.lomiri.lomiri-gsettings-overrides.override {
--    inherit (cfg) extraGSettingsOverrides extraGSettingsOverridePackages;
--  };
- in
- {
-   options.services.desktopManager.lomiri = {
-@@ -25,18 +22,6 @@ in
-       type = lib.types.bool;
-       default = config.services.xserver.displayManager.lightdm.greeters.lomiri.enable || cfg.enable;
-     };
+diff --git a/pkgs/desktops/lomiri/data/lomiri-gsettings-overrides/default.nix b/pkgs/desktops/lomiri/data/lomiri-gsettings-overrides/default.nix
+deleted file mode 100644
+index 8f02f1531eb7..000000000000
+--- a/pkgs/desktops/lomiri/data/lomiri-gsettings-overrides/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{
+-  lib,
+-  runCommand,
+-  glib,
+-  lomiri-schemas,
+-  lomiri-wallpapers,
+-  nixos-icons,
+-  writeText,
+-  extraGSettingsOverrides ? "",
+-  extraGSettingsOverridePackages ? [ ],
+-  nixos-artwork,
+-}:
 -
--    extraGSettingsOverrides = lib.mkOption {
--      description = "Additional GSettings overrides.";
--      type = lib.types.lines;
--      default = "";
--    };
+-let
+-  # Overriding the background picture should be possible, but breaks within the VM tests.
+-  # It results in either a grey background (prolly indicating an error somewhere)
+-  # or hangs the session (also happens when using LSS, which sets it via AccountsService).
+-  #
+-  # So we can only override the launcher button details.
+-  # Button colour: https://github.com/NixOS/nixos-artwork/blob/51a27e4a011e95cb559e37d32c44cf89b50f5154/logo/README.md#colours
+-  gsettingsOverrides = writeText "lomiri-gschema-overrides" ''
+-    [com.lomiri.Shell.Launcher]
+-    logo-picture-uri='file://${nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg'
+-    home-button-background-color='#5277C3'
 -
--    extraGSettingsOverridePackages = lib.mkOption {
--      description = "List of packages for which GSettings are overridden.";
--      type = lib.types.listOf lib.types.path;
--      default = [ ];
--    };
-   };
- 
-   config = lib.mkMerge [
-@@ -58,16 +43,26 @@ in
-           "/share/wallpapers"
-         ];
- 
--        # Override GSettings defaults
--        sessionVariables.NIX_GSETTINGS_OVERRIDES_DIR = "${nixos-gsettings-overrides}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas";
+-    ${extraGSettingsOverrides}
+-  '';
 -
--        systemPackages = [
--          nixos-gsettings-overrides # GSettings default overrides
--        ]
--        ++ (with pkgs.lomiri; [
-+        systemPackages = with pkgs.lomiri; [
-           lomiri-wallpapers # default + additional wallpaper
-           suru-icon-theme # basic indicator icons
--        ]);
-+        ];
-+      };
-+
-+      # Override GSettings defaults
-+      programs.dconf = {
-+        enable = true;
-+        profiles.user.databases = [
-+          {
-+            settings = {
-+              "com/lomiri/shell/launcher" = {
-+                logo-picture-uri = "file://${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg";
-+                home-button-background-color = "#5277C3";
-+              };
-+            };
-+            lockAll = true;
-+          }
-+        ];
-       };
+-  gsettingsOverridePackages = [
+-    lomiri-schemas
+-  ]
+-  ++ extraGSettingsOverridePackages;
+-in
+-runCommand "lomiri-gsettings-overrides" { preferLocalBuild = true; } ''
+-  dataDir="$out/share/gsettings-schemas/nixos-gsettings-overrides"
+-  schemaDir="$dataDir/glib-2.0/schemas"
+-  mkdir -p "$schemaDir"
+-
+-  ${lib.strings.concatMapStringsSep "\n" (
+-    pkg:
+-    "cp -rf \"${glib.getSchemaPath pkg}\"/*.xml \"${glib.getSchemaPath pkg}\"/*.gschema.override \"$schemaDir\""
+-  ) gsettingsOverridePackages}
+-
+-  chmod -R a+w "$dataDir"
+-  cp --no-preserve=mode "${gsettingsOverrides}" "$schemaDir/zz-nixos-defaults.gschema.override"
+-
+-  ${lib.getExe' glib.dev "glib-compile-schemas"} --strict "$schemaDir" | tee gcs.log
+-
+-  if grep 'No schema files found' gcs.log >/dev/null; then
+-    exit 1
+-  fi
+-''
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index fbcb046f2caa..893165171bb5 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -31,7 +31,6 @@ let
+       teleports = callPackage ./applications/teleports { };
  
-       fonts.packages = with pkgs; [
-@@ -156,7 +151,6 @@ in
-       # Copy-pasted basic stuff
-       hardware.graphics.enable = lib.mkDefault true;
-       fonts.enableDefaultPackages = lib.mkDefault true;
--      programs.dconf.enable = lib.mkDefault true;
- 
-       services.accounts-daemon.enable = true;
- 
+       #### Data
+-      lomiri-gsettings-overrides = callPackage ./data/lomiri-gsettings-overrides { };
+       lomiri-schemas = callPackage ./data/lomiri-schemas { };
+       lomiri-session = callPackage ./data/lomiri-session { };
+       lomiri-sounds = callPackage ./data/lomiri-sounds { };
