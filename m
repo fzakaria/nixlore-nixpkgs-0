@@ -1,15 +1,31 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paq: init at 1.1.1
-Date: Fri, 01 Aug 2025 08:13:24 +0000
-Message-ID: <429234.merged.1754036004@nixpkgs.nixlore.dev>
-In-Reply-To: <429234@nixpkgs.nixlore.dev>
-References: <429234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] angle: init at 7258
+Date: Fri, 01 Aug 2025 08:14:30 +0000
+Message-ID: <429389.rc2247287589@nixpkgs.nixlore.dev>
+In-Reply-To: <429389.rc2247234969@nixpkgs.nixlore.dev>
+References: <429389@nixpkgs.nixlore.dev> <429389.rc2247234969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429234
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429389#discussion_r2247287589
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8ebbb0b299cde8306415426d20775bc0fb20e5a.
+> diff --git a/pkgs/by-name/an/angle/package.nix b/pkgs/by-name/an/angle/package.nix
+> @@ -0,0 +1,152 @@
+> [...]
+> +      to seamlessly run WebGL and other OpenGL ES content by translating
+> +      OpenGL ES API calls to one of the hardware-supported APIs available
+> +      for that platform.
+> +    '';
+> +    homepage = "https://angleproject.org";
+> +    maintainers = with lib.maintainers; [ jess ];
+> +    license = lib.licenses.bsd3;
+> +    platforms = lib.platforms.linux;
+
+Agreed
+
+```suggestion
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+```
