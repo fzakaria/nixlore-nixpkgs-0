@@ -1,29 +1,49 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] crush: init at 0.1.10
-Date: Fri, 01 Aug 2025 05:06:08 +0000
-Message-ID: <429934.rc2246917458@nixpkgs.nixlore.dev>
-In-Reply-To: <429934.rc2246714076@nixpkgs.nixlore.dev>
-References: <429934@nixpkgs.nixlore.dev> <429934.rc2246714076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngrok 3.22.1 -> 3.25.0
+Date: Fri, 01 Aug 2025 05:06:50 +0000
+Message-ID: <430028.c3142188397@nixpkgs.nixlore.dev>
+In-Reply-To: <430028@nixpkgs.nixlore.dev>
+References: <430028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429934#discussion_r2246917458
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430028#issuecomment-3142188397
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    "-s"
-> +    "-w"
-> +    "-X=github.com/charmbracelet/crush/internal/version.Version=${version}"
-> +  ];
-> +
-> +  # doCheck = false;
-> +  checkFlags = [ "-skip=TestMain" ];
-> +
+## `nixpkgs-review` result
 
-> Instead of opening a review for this.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Sounds good.  However, I didn't start a review tho.  This is just a comment suggestion.
+Command: `nixpkgs-review pr 430028`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/16666723231
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ngrok
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ngrok
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ngrok
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ngrok
