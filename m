@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 1.82.0 -> 1.83.0
-Date: Fri, 01 Aug 2025 10:07:54 +0000
-Message-ID: <429379.c3144005101@nixpkgs.nixlore.dev>
-In-Reply-To: <429379@nixpkgs.nixlore.dev>
-References: <429379@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: crashes when attempting to start screenshare
+Date: Fri, 01 Aug 2025 10:12:52 +0000
+Message-ID: <429341.c3144024751@nixpkgs.nixlore.dev>
+In-Reply-To: <429341@nixpkgs.nixlore.dev>
+References: <429341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429379#issuecomment-3144005101
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429341#issuecomment-3144024751
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #430073
+Is this issue solved by https://github.com/NixOS/nixpkgs/pull/429903 ? Can we close it?
