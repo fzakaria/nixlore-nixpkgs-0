@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/frigate: check config before starting service
-Date: Fri, 01 Aug 2025 07:43:00 +0000
-Message-ID: <429985.c3143580482@nixpkgs.nixlore.dev>
-In-Reply-To: <429985@nixpkgs.nixlore.dev>
-References: <429985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-pyroscope-app: 1.5.0 -> 1.7.0
+Date: Fri, 01 Aug 2025 07:43:47 +0000
+Message-ID: <430008.merged.1754034227@nixpkgs.nixlore.dev>
+In-Reply-To: <430008@nixpkgs.nixlore.dev>
+References: <430008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429985#issuecomment-3143580482
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430008
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > As in, it failed and systemd started it again, and it looped like this indefinitely(?). So my alerting for "service in failed state" didn't kick in.
-> 
-> What is the remedy here? StartLimitBurst?
-
-Yes, StartLimitIntervalSec= and StartLimitBurst=. I think the current scenario is that frigate is slow to start and validate its config, so the "burst" is not fast enough.
+Merged into master as 0e0980865d32501a0a8abe8fc877fa9ee4b777a1.
