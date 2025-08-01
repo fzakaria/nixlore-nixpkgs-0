@@ -1,53 +1,161 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccat: init at 1.1.0
-Date: Fri, 01 Aug 2025 12:05:47 +0000
-Message-ID: <430101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccat: init at 1.1.0
+Date: Fri, 01 Aug 2025 12:05:48 +0000
+Message-ID: <430101.patch.62dc4e05cbcc@nixpkgs.nixlore.dev>
+In-Reply-To: <430101@nixpkgs.nixlore.dev>
+References: <430101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430101/commits/62dc4e05cbcccba200e7aa8dc930480452919ccb
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cc/ccat/module.patch | 98 +++++++++++++++++++++++++++++++
+ pkgs/by-name/cc/ccat/package.nix  | 30 ++++++++++
+ 2 files changed, 128 insertions(+)
+ create mode 100644 pkgs/by-name/cc/ccat/module.patch
+ create mode 100644 pkgs/by-name/cc/ccat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430101
-base-commit: 2ea007a23bf509695404ba83f5b7e7a315f34b4e
+diff --git a/pkgs/by-name/cc/ccat/module.patch b/pkgs/by-name/cc/ccat/module.patch
+new file mode 100644
+index 000000000000..7ce14bc70fef
+--- /dev/null
++++ b/pkgs/by-name/cc/ccat/module.patch
+@@ -0,0 +1,98 @@
++commit b017edbc38ba48eff0151180ba7fdc480440ed26
++Author: Jairo Llopis <973709+yajo@users.noreply.github.com>
++Date:   Fri Aug 1 11:51:24 2025 +0000
++
++    Add module files
++
++diff --git a/go.mod b/go.mod
++new file mode 100644
++index 0000000..d17d8dc
++--- /dev/null
+++++ b/go.mod
++@@ -0,0 +1,18 @@
+++module github.com/jingweno/ccat
+++
+++go 1.24.0
+++
+++require (
+++	github.com/mattn/go-colorable v0.1.14
+++	github.com/mattn/go-isatty v0.0.20
+++	github.com/sourcegraph/syntaxhighlight v0.0.0-20170531221838-bd320f5d308e
+++	github.com/spf13/cobra v1.9.1
+++)
+++
+++require (
+++	github.com/inconshreveable/mousetrap v1.1.0 // indirect
+++	github.com/kr/pretty v0.3.1 // indirect
+++	github.com/sourcegraph/annotate v0.0.0-20160123013949-f4cad6c6324d // indirect
+++	github.com/spf13/pflag v1.0.6 // indirect
+++	golang.org/x/sys v0.29.0 // indirect
+++)
++diff --git a/go.sum b/go.sum
++new file mode 100644
++index 0000000..f4e52ce
++--- /dev/null
+++++ b/go.sum
++@@ -0,0 +1,29 @@
+++github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
+++github.com/creack/pty v1.1.9/go.mod h1:oKZEueFk5CKHvIhNR5MUki03XCEU+Q6VDXinZuGJ33E=
+++github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
+++github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
+++github.com/kr/pretty v0.3.1 h1:flRD4NNwYAUpkphVc1HcthR4KEIFJ65n8Mw5qdRn3LE=
+++github.com/kr/pretty v0.3.1/go.mod h1:hoEshYVHaxMs3cyo3Yncou5ZscifuDolrwPKZanG3xk=
+++github.com/kr/text v0.2.0 h1:5Nx0Ya0ZqY2ygV366QzturHI13Jq95ApcVaJBhpS+AY=
+++github.com/kr/text v0.2.0/go.mod h1:eLer722TekiGuMkidMxC/pM04lWEeraHUUmBw8l2grE=
+++github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
+++github.com/mattn/go-colorable v0.1.14/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
+++github.com/mattn/go-isatty v0.0.20 h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=
+++github.com/mattn/go-isatty v0.0.20/go.mod h1:W+V8PltTTMOvKvAeJH7IuucS94S2C6jfK/D7dTCTo3Y=
+++github.com/pkg/diff v0.0.0-20210226163009-20ebb0f2a09e/go.mod h1:pJLUxLENpZxwdsKMEsNbx1VGcRFpLqf3715MtcvvzbA=
+++github.com/rogpeppe/go-internal v1.9.0 h1:73kH8U+JUqXU8lRuOHeVHaa/SZPifC7BkcraZVejAe8=
+++github.com/rogpeppe/go-internal v1.9.0/go.mod h1:WtVeX8xhTBvf0smdhujwtBcq4Qrzq/fJaraNFVN+nFs=
+++github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
+++github.com/sourcegraph/annotate v0.0.0-20160123013949-f4cad6c6324d h1:yKm7XZV6j9Ev6lojP2XaIshpT4ymkqhMeSghO5Ps00E=
+++github.com/sourcegraph/annotate v0.0.0-20160123013949-f4cad6c6324d/go.mod h1:UdhH50NIW0fCiwBSr0co2m7BnFLdv4fQTgdqdJTHFeE=
+++github.com/sourcegraph/syntaxhighlight v0.0.0-20170531221838-bd320f5d308e h1:qpG93cPwA5f7s/ZPBJnGOYQNK/vKsaDaseuKT5Asee8=
+++github.com/sourcegraph/syntaxhighlight v0.0.0-20170531221838-bd320f5d308e/go.mod h1:HuIsMU8RRBOtsCgI77wP899iHVBQpCmg4ErYMZB+2IA=
+++github.com/spf13/cobra v1.9.1 h1:CXSaggrXdbHK9CF+8ywj8Amf7PBRmPCOJugH954Nnlo=
+++github.com/spf13/cobra v1.9.1/go.mod h1:nDyEzZ8ogv936Cinf6g1RU9MRY64Ir93oCnqb9wxYW0=
+++github.com/spf13/pflag v1.0.6 h1:jFzHGLGAlb3ruxLB8MhbI6A8+AQX/2eW4qeyNZXNp2o=
+++github.com/spf13/pflag v1.0.6/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
+++golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+++golang.org/x/sys v0.29.0 h1:TPYlXGxvx1MGTn2GiZDhnjPA9wZzZeGKHHmKhHYvgaU=
+++golang.org/x/sys v0.29.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
+++gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
+++gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=
++diff --git a/vendor/modules.txt b/vendor/modules.txt
++new file mode 100644
++index 0000000..93d3952
++--- /dev/null
+++++ b/vendor/modules.txt
++@@ -0,0 +1,27 @@
+++# github.com/inconshreveable/mousetrap v1.1.0
+++## explicit; go 1.18
+++github.com/inconshreveable/mousetrap
+++# github.com/kr/pretty v0.3.1
+++## explicit; go 1.12
+++# github.com/mattn/go-colorable v0.1.14
+++## explicit; go 1.18
+++github.com/mattn/go-colorable
+++# github.com/mattn/go-isatty v0.0.20
+++## explicit; go 1.15
+++github.com/mattn/go-isatty
+++# github.com/sourcegraph/annotate v0.0.0-20160123013949-f4cad6c6324d
+++## explicit
+++github.com/sourcegraph/annotate
+++# github.com/sourcegraph/syntaxhighlight v0.0.0-20170531221838-bd320f5d308e
+++## explicit
+++github.com/sourcegraph/syntaxhighlight
+++# github.com/spf13/cobra v1.9.1
+++## explicit; go 1.15
+++github.com/spf13/cobra
+++# github.com/spf13/pflag v1.0.6
+++## explicit; go 1.12
+++github.com/spf13/pflag
+++# golang.org/x/sys v0.29.0
+++## explicit; go 1.18
+++golang.org/x/sys/unix
+++golang.org/x/sys/windows
+diff --git a/pkgs/by-name/cc/ccat/package.nix b/pkgs/by-name/cc/ccat/package.nix
+new file mode 100644
+index 000000000000..b600c3c08f5d
+--- /dev/null
++++ b/pkgs/by-name/cc/ccat/package.nix
+@@ -0,0 +1,30 @@
++{ lib, fetchFromGitHub, buildGoModule }:
++
++buildGoModule rec {
++  pname = "ccat";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "owenthereal";
++    repo = "ccat";
++    rev = "v${version}";
++    hash = "sha256-IaQ/LmQF4ooRZJDQYM9p58A9pAX/CqE3l1JuWl7U/tY=";
++  };
++
++  vendorHash = null;
++
++  # Set GOCACHE to a writable directory to fix permission error
++  preBuild = ''
++    export GOCACHE=$TMPDIR/go-cache
++  '';
++
++  # Initialize go.mod during the build process to fix missing go.mod error
++  patches = [./module.patch];
++
++  meta = {
++    description = "Colorizing cat command with syntax highlighting";
++    homepage = "https://github.com/owenthereal/ccat";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ yajo ];
++  };
++}
