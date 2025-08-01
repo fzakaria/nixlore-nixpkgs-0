@@ -1,15 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-index: add missing `command-not-found.nu` file in $out/etc/profile.d
-Date: Fri, 01 Aug 2025 03:54:47 +0000
-Message-ID: <429431.merged.1754020487@nixpkgs.nixlore.dev>
-In-Reply-To: <429431@nixpkgs.nixlore.dev>
-References: <429431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terminal-toys: cleanup
+Date: Fri, 01 Aug 2025 03:59:07 +0000
+Message-ID: <429480.rc2246845533@nixpkgs.nixlore.dev>
+In-Reply-To: <429480.rc2246837458@nixpkgs.nixlore.dev>
+References: <429480@nixpkgs.nixlore.dev> <429480.rc2246837458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429480#discussion_r2246845533
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b06462e7393133d5bf7156a72e1e20554fbe7eac.
+> diff --git a/pkgs/by-name/te/terminal-toys/package.nix b/pkgs/by-name/te/terminal-toys/package.nix
+> @@ -17,10 +19,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+>    meta = {
+>      description = "Screensavers for your terminal";
+>      homepage = "https://github.com/Seebass22/terminal-toys";
+> -    changelog = "https://github.com/Seebass22/terminal-toys/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+> +    changelog = "https://github.com/Seebass22/terminal-toys/blob/v${finalAttrs.version}/CHANGELOG.md";
+
+Isn’t your explanation just inclined to the original writing style?
