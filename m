@@ -1,45 +1,31 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] treewide: Gate libgnurx behind 'isMinGW'
-Date: Fri, 01 Aug 2025 16:38:01 +0000
-Message-ID: <430163.patch.ceb75e0f4008@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] windows.pthreads: clean up derivation
+Date: Fri, 01 Aug 2025 16:38:02 +0000
+Message-ID: <430163.patch.000b4557c19b@nixpkgs.nixlore.dev>
 In-Reply-To: <430163@nixpkgs.nixlore.dev>
 References: <430163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430163/commits/ceb75e0f4008017fa82f1cad17e0748ff6ac0ee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430163/commits/000b4557c19bf2d065df6f249c9ae036fc118c2d
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libpfm/package.nix | 2 +-
- pkgs/tools/misc/file/default.nix   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/windows/pthread-w32/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libpfm/package.nix b/pkgs/by-name/li/libpfm/package.nix
-index 8e6b5bc50cfe..b564b7ebebb4 100644
---- a/pkgs/by-name/li/libpfm/package.nix
-+++ b/pkgs/by-name/li/libpfm/package.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-   env.NIX_CFLAGS_COMPILE = "-Wno-error";
-   env.CONFIG_PFMLIB_SHARED = if enableShared then "y" else "n";
+diff --git a/pkgs/os-specific/windows/pthread-w32/default.nix b/pkgs/os-specific/windows/pthread-w32/default.nix
+index 2f49156370ee..6ddfee437eb7 100644
+--- a/pkgs/os-specific/windows/pthread-w32/default.nix
++++ b/pkgs/os-specific/windows/pthread-w32/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
  
--  buildInputs = lib.optional stdenv.hostPlatform.isWindows windows.libgnurx;
-+  buildInputs = lib.optional stdenv.hostPlatform.isMinGW windows.libgnurx;
+   src = fetchzip {
+     url = "https://sourceware.org/pub/pthreads-win32/pthreads-w32-2-9-1-release.tar.gz";
+-    sha256 = "1s8iny7g06z289ahdj0kzaxj0cd3wvjbd8j3bh9xlg7g444lhy9w";
++    hash = "sha256-PHlICSHvPNoTXEOituTmozEgu/oTyAZVQuIb8I63Eek=";
+   };
  
-   meta = with lib; {
-     description = "Helper library to program the performance monitoring events";
-diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
-index 77dd8f632906..3d423accffd0 100644
---- a/pkgs/tools/misc/file/default.nix
-+++ b/pkgs/tools/misc/file/default.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     updateAutotoolsGnuConfigScriptsHook
-   ]
-   ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
--  buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isWindows libgnurx;
-+  buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isMinGW libgnurx;
- 
-   # https://bugs.astron.com/view.php?id=382
-   doCheck = !stdenv.buildPlatform.isMusl;
+   makeFlags = [
