@@ -1,26 +1,20 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.identify: remove editdistance-s dependency; python3Packages.editdistance-s: remove
-Date: Fri, 01 Aug 2025 05:20:34 +0000
-Message-ID: <430024.rc2246932351@nixpkgs.nixlore.dev>
-In-Reply-To: <430024.rc2246910445@nixpkgs.nixlore.dev>
-References: <430024@nixpkgs.nixlore.dev> <430024.rc2246910445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ngrok 3.19.1 -> 3.22.1
+Date: Fri, 01 Aug 2025 05:25:17 +0000
+Message-ID: <430032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430024#discussion_r2246932351
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430032
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
-> @@ -25,8 +25,11 @@ buildPythonPackage rec {
->  
->    build-system = [ setuptools ];
->  
-> +  propagatedNativeBuildInputs = [ cffi ];
-> +
-> +  propagatedBuildInputs = [ cffi ];
-> +
->    dependencies = [
+Bot-based backport to `release-25.05`, triggered by a label in #409166.
 
-Changed.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430032
+base-commit: a7310977118219f9e9970a239448e8e8031914a0
