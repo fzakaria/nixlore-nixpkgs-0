@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.flax: 0.10.7 -> 0.11.0
-Date: Fri, 01 Aug 2025 12:25:29 +0000
-Message-ID: <429462.merged.1754051129@nixpkgs.nixlore.dev>
-In-Reply-To: <429462@nixpkgs.nixlore.dev>
-References: <429462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pymol: fix build
+Date: Fri, 01 Aug 2025 13:21:55 +0000
+Message-ID: <429447.c3144579936@nixpkgs.nixlore.dev>
+In-Reply-To: <429447@nixpkgs.nixlore.dev>
+References: <429447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429462
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429447#issuecomment-3144579936
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97901dc1ba4de076740ca834c53306d144123027.
+Successfully created backport PR for `release-25.05`:
+- #430118
