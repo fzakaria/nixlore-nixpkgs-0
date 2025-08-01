@@ -1,50 +1,69 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "axelf4" <axelf4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: reintroduce `unset QT_PLUGIN_PATH`
-Date: Fri, 01 Aug 2025 10:14:12 +0000
-Message-ID: <430077.patch.320ebadffec6@nixpkgs.nixlore.dev>
-In-Reply-To: <430077@nixpkgs.nixlore.dev>
-References: <430077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdePackages.extra-cmake-modules: fix SYSTEMDUSERUNITDIR
+Date: Fri, 01 Aug 2025 10:19:56 +0000
+Message-ID: <430078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430077/commits/320ebadffec649762a041b087e6f008098b7afe9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430078
+X-GitHub-Login: axelf4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was introduced long ago here
+systemd wants user service units in `lib/systemd/user` in which case [`move-systemd-user-units.sh`](https://nixos.org/manual/nixpkgs/stable/#move-systemd-user-units.sh) will mirror them to `share/systemd/user`. Redefine `SYSTEMDUSERUNITDIR` as `lib/systemd/user` instead of `share/systemd/user`.
 
-https://github.com/NixOS/nixpkgs/pull/116355
-https://github.com/NixOS/nixpkgs/commit/b747aa0f9fd6363975e90a82210275a12bfbb696
+See [upstream documentation][KDEInstallDirs6].
 
-to fix a display problem (participants dialog box).
+Motivated by the `systemd.packages` module option only considering  `lib/systemd/*` subdirectories. ATM, I have to use a wrapper for `polkit-kde-agent-1`:
+```nix
+pkgs.runCommandLocal "polkit-kde-agent-1-wrapped" {} ''
+  install -Dm644 {${pkgs.kdePackages.polkit-kde-agent-1}/share,$out/lib}/systemd/user/plasma-polkit-agent.service
+''
+```
+After this PR, `plasma-polkit-agent.service` gets installed to both the `lib/systemd/user` *and* `share/systemd/user` subdirectories.
 
-With one of the more recent updates,
-the workaround was no longer needed to fix
-the original problem, so it was removed here
+**Note:** I have only so far run `nix-build -A kdePackages.polkit-kde-agent-1`, which did succeed.
 
-https://github.com/NixOS/nixpkgs/pull/425420
-https://github.com/NixOS/nixpkgs/commit/c3a86691ba8aebe32cedbfc72e3b738f2bf93a1f
+[KDEInstallDirs6]: https://api.kde.org/ecm/kde-module/KDEInstallDirs6.html
 
-However, it turned out the workaround is still needed
-to keep zoom happy in other environments, cf.
+## Things done
 
-https://github.com/NixOS/nixpkgs/issues/428434
-https://github.com/NixOS/nixpkgs/issues/429341
-(cherry picked from commit 90be5e1333c33af8a3361b9081a1f792b22c92e7)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/zo/zoom-us/package.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-index 198cecd269b0..284a583826ab 100644
---- a/pkgs/by-name/zo/zoom-us/package.nix
-+++ b/pkgs/by-name/zo/zoom-us/package.nix
-@@ -243,6 +243,7 @@ else
-     inherit (unpacked) pname version;
- 
-     targetPkgs = pkgs: (linuxGetDependencies pkgs) ++ [ unpacked ];
-+    extraPreBwrapCmds = "unset QT_PLUGIN_PATH";
-     extraBwrapArgs = [ "--ro-bind ${unpacked}/opt /opt" ];
-     runScript = "/opt/zoom/ZoomLauncher";
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430078
+base-commit: c4e95c2026202ddba9736109735e088528fdbe6c
