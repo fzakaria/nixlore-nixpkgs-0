@@ -1,12 +1,12 @@
 From: "loispostula" <loispostula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-pyroscope-app: 1.5.0 -> 1.7.0
-Date: Fri, 01 Aug 2025 06:53:57 +0000
-Message-ID: <430008.r3077978884@nixpkgs.nixlore.dev>
-In-Reply-To: <430008@nixpkgs.nixlore.dev>
-References: <430008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-lokiexplore-app: 1.0.22 -> 1.0.23
+Date: Fri, 01 Aug 2025 06:54:16 +0000
+Message-ID: <429988.r3077979661@nixpkgs.nixlore.dev>
+In-Reply-To: <429988@nixpkgs.nixlore.dev>
+References: <429988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430008#pullrequestreview-3077978884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429988#pullrequestreview-3077979661
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
