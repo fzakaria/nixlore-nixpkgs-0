@@ -1,27 +1,67 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] etcd_3_5: 3.5.21 -> 3.5.22
-Date: Fri, 01 Aug 2025 17:31:47 +0000
-Message-ID: <430176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] etcd_3_5: scope passthru dependencies
+Date: Fri, 01 Aug 2025 17:31:48 +0000
+Message-ID: <430176.patch.43e2724cfdd5@nixpkgs.nixlore.dev>
+In-Reply-To: <430176@nixpkgs.nixlore.dev>
+References: <430176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430176/commits/43e2724cfdd5353e090394bbc5b631f55c631bae
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* etcd_3_5: 3.5.21 -> 3.5.22
-* etcd_3_5: use underscore for directory name
-* etcd_3_5: scope passthru dependencies
-* etcd_3_5: darwin network workaround
-* etcd_3_5: move buildGoModule pinning to top-level to comply with override interface
-* etcd_3_5: add dtomvan as maintainer
-* etcd_3_5: remove offline from maintainers for inactivity
-
-Fixes #428249
-
-CC @offline @dtomvan
-
+- Remove unused rec keyword to suppress editor warnings
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/430176
-base-commit: 47230ff98dc2261a505fcd85dad744a13c7f44f0
+ pkgs/servers/etcd/3.5/default.nix | 9 ++++++---
+ pkgs/servers/etcd/3.5/update.sh   | 2 +-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/etcd/3.5/default.nix b/pkgs/servers/etcd/3.5/default.nix
+index a27fd3c750de..f45f15028b4c 100644
+--- a/pkgs/servers/etcd/3.5/default.nix
++++ b/pkgs/servers/etcd/3.5/default.nix
+@@ -58,7 +58,7 @@ let
+     ldflags = [ "-X go.etcd.io/etcd/api/v3/version.GitSHA=GitNotFound" ];
+   };
+ 
+-  etcdutl = buildGo123Module rec {
++  etcdutl = buildGo123Module {
+     pname = "etcdutl";
+ 
+     inherit
+@@ -73,7 +73,7 @@ let
+     modRoot = "./etcdutl";
+   };
+ 
+-  etcdctl = buildGo123Module rec {
++  etcdctl = buildGo123Module {
+     pname = "etcdctl";
+ 
+     inherit
+@@ -94,7 +94,10 @@ symlinkJoin {
+   inherit meta version;
+ 
+   passthru = {
+-    inherit etcdserver etcdutl etcdctl;
++    deps = {
++      inherit etcdserver etcdutl etcdctl;
++    };
++
+     tests = {
+       inherit (nixosTests) etcd etcd-cluster;
+       k3s = k3s.passthru.tests.etcd;
+diff --git a/pkgs/servers/etcd/3.5/update.sh b/pkgs/servers/etcd/3.5/update.sh
+index 2a3d9b108707..dc428420cbc9 100755
+--- a/pkgs/servers/etcd/3.5/update.sh
++++ b/pkgs/servers/etcd/3.5/update.sh
+@@ -45,7 +45,7 @@ if [ ! "$OLD_VERSION" = "$LATEST_VERSION" ]; then
+         setKV $PKG_KEY $EMPTY_HASH
+ 
+         set +e
+-        VENDOR_HASH=$(nurl -e "(import ${NIXPKGS_PATH}/. {}).$ETCD_PKG_NAME.passthru.$INNER_PKG.goModules")
++        VENDOR_HASH=$(nurl -e "(import ${NIXPKGS_PATH}/. {}).$ETCD_PKG_NAME.passthru.deps.$INNER_PKG.goModules")
+         set -e
+ 
+         if [ -n "${VENDOR_HASH:-}" ]; then
