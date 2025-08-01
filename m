@@ -1,39 +1,40 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.craft-application: 5.6.0 -> 5.6.2
-Date: Fri, 01 Aug 2025 20:22:35 +0000
-Message-ID: <430209.patch.3ae4800613ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.types-awscrt: 0.27.4 -> 0.27.5
+Date: Fri, 01 Aug 2025 20:22:36 +0000
+Message-ID: <430209.patch.13b1196c87ef@nixpkgs.nixlore.dev>
 In-Reply-To: <430209@nixpkgs.nixlore.dev>
 References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/3ae4800613ad345cb42d19a357ab13f4eede412e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/13b1196c87ef2a8bf3a66031d2038ada0d7495f2
 X-GitHub-Login: fm7-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/craft-application/default.nix | 4 ++--
+ pkgs/development/python-modules/types-awscrt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/craft-application/default.nix b/pkgs/development/python-modules/craft-application/default.nix
-index 3d3578ef13d0..c0e4449782af 100644
---- a/pkgs/development/python-modules/craft-application/default.nix
-+++ b/pkgs/development/python-modules/craft-application/default.nix
-@@ -31,14 +31,14 @@
+diff --git a/pkgs/development/python-modules/types-awscrt/default.nix b/pkgs/development/python-modules/types-awscrt/default.nix
+index db869d0e41ba..d15ba2d262ea 100644
+--- a/pkgs/development/python-modules/types-awscrt/default.nix
++++ b/pkgs/development/python-modules/types-awscrt/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "craft-application";
--  version = "5.6.0";
-+  version = "5.6.2";
+   pname = "types-awscrt";
+-  version = "0.27.4";
++  version = "0.27.5";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "canonical";
-     repo = "craft-application";
-     tag = version;
--    hash = "sha256-d1uptYLndXvJrnA42vXoZTVkX1WxgKGfZX6SXYSffSo=";
-+    hash = "sha256-kG4PskJpRX4U8wLsye8z+P9+IzbUgC7iWYon2awXTJ8=";
+   disabled = pythonOlder "3.8";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "types_awscrt";
+     inherit version;
+-    hash = "sha256-wBm6kaCX6KMdaUj2F27eExKWP0HNys+CSCrId8u885A=";
++    hash = "sha256-ju/lDRcJUgZjt302Q6dyw1rOPYrPyylvhXYnYiyEy0w=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
