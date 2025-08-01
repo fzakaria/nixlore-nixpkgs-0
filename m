@@ -1,27 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpd: move to by-name
-Date: Fri, 01 Aug 2025 09:23:41 +0000
-Message-ID: <430039.rc2247434687@nixpkgs.nixlore.dev>
-In-Reply-To: <430039.patch.88b13f6a4679@nixpkgs.nixlore.dev>
-References: <430039@nixpkgs.nixlore.dev> <430039.patch.88b13f6a4679@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 09:35:24 +0000
+Message-ID: <430039.c3143900966@nixpkgs.nixlore.dev>
+In-Reply-To: <430039@nixpkgs.nixlore.dev>
+References: <430039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430039#discussion_r2247434687
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430039#issuecomment-3143900966
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10317,13 +10317,8 @@ with pkgs;
-> [...]
-> -    (callPackages ../servers/mpd {
-> -    })
-> -    mpd
-> -    mpd-small
-> -    mpdWithFeatures
-> -    ;
-> +  mpd-small = lib.warnOnInstantiate "'mpd-small' is deprecated, please use `mpd.small` instead." mpd.small; # added 2025-08-01
-> +  mpdWithFeatures = lib.warnOnInstantiate "'mpdWithFeatures' is deprecated, please use `mpd.withFeatures` instead." mpd.withFeatures; # added 2025-08-01
+Without reading all the PR's contents, I must say I don't like the idea of `mpd.small` variants.. There are no likewise attributes in Nixpkgs (to the best of my knowledge), and I strongly suspect there are currently unknown consequences to this.
 
-aren't these supposed to go in aliases.nix?
+So please keep these attributes. You should be able to do it while still using pkgs/by-name - using simple overrides in `by-name/mp/mpd-small/package.nix`.
