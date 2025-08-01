@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] opensubdiv: 3.6.0 -> 3.6.1
-Date: Fri, 01 Aug 2025 20:21:30 +0000
-Message-ID: <430209.patch.25484e1aa0d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] libdatachannel: 0.23.0 -> 0.23.1
+Date: Fri, 01 Aug 2025 20:21:31 +0000
+Message-ID: <430209.patch.9649ac85abe5@nixpkgs.nixlore.dev>
 In-Reply-To: <430209@nixpkgs.nixlore.dev>
 References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/25484e1aa0d2341910f00eb76f04e59278bc29ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/9649ac85abe5b9cee75a8d473a3a145bbdf0955b
 X-GitHub-Login: fm7-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opensubdiv/package.nix | 4 ++--
+ pkgs/by-name/li/libdatachannel/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/opensubdiv/package.nix b/pkgs/by-name/op/opensubdiv/package.nix
-index 5863da6a602e..1c6bb47812a3 100644
---- a/pkgs/by-name/op/opensubdiv/package.nix
-+++ b/pkgs/by-name/op/opensubdiv/package.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/by-name/li/libdatachannel/package.nix b/pkgs/by-name/li/libdatachannel/package.nix
+index ffa8eab61fb7..ca22335e075e 100644
+--- a/pkgs/by-name/li/libdatachannel/package.nix
++++ b/pkgs/by-name/li/libdatachannel/package.nix
+@@ -14,13 +14,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opensubdiv";
--  version = "3.6.0";
-+  version = "3.6.1";
+ stdenv.mkDerivation rec {
+   pname = "libdatachannel";
+-  version = "0.23.0";
++  version = "0.23.1";
  
    src = fetchFromGitHub {
-     owner = "PixarAnimationStudios";
-     repo = "OpenSubdiv";
-     tag = "v${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
--    hash = "sha256-liy6pQyWMk7rw0usrCoLGzZLO7RAg0z2pV/GF2NnOkE=";
-+    hash = "sha256-/22SeMzNNnrUgmPGpgbQwoYthdAdhRa615VhVJOvP9o=";
+     owner = "paullouisageneau";
+     repo = "libdatachannel";
+     rev = "v${version}";
+-    hash = "sha256-bzheNNG6J0tswFZT+Vlqm2FS9MArois46yb8XeL5YqI=";
++    hash = "sha256-+2xJ3H5tnlP015dr0V5WidMl434EsMHwu6p7SrvizgM=";
    };
  
    outputs = [
