@@ -1,17 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: move to by-name
-Date: Fri, 01 Aug 2025 09:35:24 +0000
-Message-ID: <430039.c3143900966@nixpkgs.nixlore.dev>
-In-Reply-To: <430039@nixpkgs.nixlore.dev>
-References: <430039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutgen: 1.0.0 -> 1.0.1
+Date: Fri, 01 Aug 2025 09:40:05 +0000
+Message-ID: <430053.r3078458545@nixpkgs.nixlore.dev>
+In-Reply-To: <430053@nixpkgs.nixlore.dev>
+References: <430053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430039#issuecomment-3143900966
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430053#pullrequestreview-3078458545
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without reading all the PR's contents, I must say I don't like the idea of `mpd.small` variants.. There are no likewise attributes in Nixpkgs (to the best of my knowledge), and I strongly suspect there are currently unknown consequences to this.
+Approved.
 
-So please keep these attributes. You should be able to do it while still using pkgs/by-name - using simple overrides in `by-name/mp/mpd-small/package.nix`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430053`
+Commit: `cb1d1bcf6486bc3282473063bb6ecf2e89e389cc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lutgen
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
