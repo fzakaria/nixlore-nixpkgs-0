@@ -1,29 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inngest: init at 1.11.2
-Date: Fri, 01 Aug 2025 13:19:55 +0000
-Message-ID: <430097.rc2247977244@nixpkgs.nixlore.dev>
-In-Reply-To: <430097.patch.3d90c7599709@nixpkgs.nixlore.dev>
-References: <430097@nixpkgs.nixlore.dev> <430097.patch.3d90c7599709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] pymol: fix build
+Date: Fri, 01 Aug 2025 13:21:54 +0000
+Message-ID: <430118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430097#discussion_r2247977244
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430118
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inngest/package.nix b/pkgs/by-name/in/inngest/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  # Match goreleaser env: CGO_ENABLED=0
-> +  env.CGO_ENABLED = 0;
-> +
-> +  # Rename binary to match goreleaser config: binary: inngest
-> +  postInstall = ''
-> +    mv $out/bin/cmd $out/bin/inngest
-> +  '';
-> +
+Bot-based backport to `release-25.05`, triggered by a label in #429447.
 
-generate completion like
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-https://github.com/NixOS/nixpkgs/blob/3b19834ec6e63f44a63e12528b72577266f28a70/pkgs/by-name/fh/fh/package.nix#L39-L44
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430118
+base-commit: 64058315d142d00d3eb50f6266c2672ef8f9db9b
