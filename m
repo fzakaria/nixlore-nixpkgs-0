@@ -1,29 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydle: init at 1.1.0
-Date: Fri, 01 Aug 2025 09:11:27 +0000
-Message-ID: <429343.rc2247408339@nixpkgs.nixlore.dev>
-In-Reply-To: <429343.patch.e964eef816de@nixpkgs.nixlore.dev>
-References: <429343@nixpkgs.nixlore.dev> <429343.patch.e964eef816de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.flax: 0.10.7 -> 0.11.0
+Date: Fri, 01 Aug 2025 09:15:18 +0000
+Message-ID: <429462.r3078380048@nixpkgs.nixlore.dev>
+In-Reply-To: <429462@nixpkgs.nixlore.dev>
+References: <429462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429343#discussion_r2247408339
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429462#pullrequestreview-3078380048
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydle/default.nix b/pkgs/development/python-modules/pydle/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  ];
-> +
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "An IRCv3-compliant Python 3 IRC library";
+Approved.
 
-```suggestion
-    description = "IRCv3-compliant Python 3 IRC library";
-```
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
