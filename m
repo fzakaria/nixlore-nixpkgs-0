@@ -1,13 +1,13 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.8.3 -> 0.8.4
-Date: Fri, 01 Aug 2025 10:31:14 +0000
-Message-ID: <429657.c3144086834@nixpkgs.nixlore.dev>
-In-Reply-To: <429657@nixpkgs.nixlore.dev>
-References: <429657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp-words: init at 2025-06-26
+Date: Fri, 01 Aug 2025 10:34:53 +0000
+Message-ID: <429971.c3144097629@nixpkgs.nixlore.dev>
+In-Reply-To: <429971@nixpkgs.nixlore.dev>
+References: <429971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429657#issuecomment-3144086834
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429971#issuecomment-3144097629
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 429657 --package python3Packages.uv --package python3Packages.uv-build --package uv`
-Commit: `07214519c6309b727e727fca62f0b606d8efd0b2`
+Command: `nixpkgs-review pr 429971 --package vimPlugins.blink-cmp-words`
+Commit: `d131f4bdf515826127d99c1356d9e9d154dd78a6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp-words
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp-words
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp-words
 
 ---
 ### `aarch64-darwin`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- python3Packages.uv-build
-- python3Packages.uv-build.dist (python3Packages.uv-build.dist.dist)
-
-  :white_check_mark: 3 packages built:
-
-- python3Packages.uv
-- python3Packages.uv.dist (python3Packages.uv.dist.dist)
-- uv
+- vimPlugins.blink-cmp-words
