@@ -1,38 +1,44 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nnd: 0.19 -> 0.38
-Date: Fri, 01 Aug 2025 21:10:09 +0000
-Message-ID: <430224.patch.37710a1510f2@nixpkgs.nixlore.dev>
-In-Reply-To: <430224@nixpkgs.nixlore.dev>
-References: <430224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: Remove extra merge operator in meta
+Date: Fri, 01 Aug 2025 21:11:29 +0000
+Message-ID: <430132.c3145781209@nixpkgs.nixlore.dev>
+In-Reply-To: <430132@nixpkgs.nixlore.dev>
+References: <430132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430224/commits/37710a1510f25cd37fa58b5b65a2def9cc0c696d
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430132#issuecomment-3145781209
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nn/nnd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+With null attr names trick metrics seem even better, thanks @philiptaron! Everything went down:
 
-diff --git a/pkgs/by-name/nn/nnd/package.nix b/pkgs/by-name/nn/nnd/package.nix
-index a30695796c5f..8900de34fe7a 100644
---- a/pkgs/by-name/nn/nnd/package.nix
-+++ b/pkgs/by-name/nn/nnd/package.nix
-@@ -8,13 +8,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nnd";
--  version = "0.19";
-+  version = "0.38";
- 
-   src = fetchFromGitHub {
-     owner = "al13n321";
-     repo = "nnd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DjJDNsyOrDLaMruGLP3arfrCs/7hW24wfjvPncndY+Q=";
-+    hash = "sha256-qs+xpsNC9An4sMoF07tPxLW35qvC0BVsK+EYsIgxAa0=";
-   };
- 
-   cargoHash = "sha256-Iwipxy0xKDyFLMmdB2FQve6DULX+46Pi9rOaK0bDTB0=";
+| metric | mean_before | mean_after | mean_diff | mean_%_change | p_value | t_stat |
+| - | - | - | - | - | - | - |
+| cpuTime | 36.5772 | 36.1772 | -0.4000 | -1.1961 | 0.0104 | -2.6803 |
+| envs.bytes | 715021494.1818 | 700243502.9091 | -14777991.2727 | -2.1479 | 0.0000 | -12.9359 |
+| envs.elements | 52284899.6364 | 51463900.2727 | -820999.3636 | -1.6257 | 0.0000 | -12.9359 |
+| envs.number | 37092787.1364 | 36066537.5909 | -1026249.5455 | -2.8916 | 0.0000 | -12.9359 |
+| gc.cycles | 10.0455 | 9.8636 | -0.1818 | -1.5097 | 0.0035 | -3.0912 |
+| gc.heapSize | 3260070539.6364 | 3259307566.5455 | -762973.0909 | -0.1608 | 0.9680 | -0.0403 |
+| gc.totalBytes | 5856766134.1818 | 5762963597.8182 | -93802536.3636 | -1.6709 | 0.0000 | -12.9269 |
+| list.bytes | 98128421.0909 | 96207752.9091 | -1920668.1818 | -2.0652 | 0.0000 | -12.9288 |
+| list.concats | 2116589.6364 | 2116589.6364 | - | - | - | - |
+| list.elements | 12266052.6364 | 12025969.1136 | -240083.5227 | -2.0652 | 0.0000 | -12.9288 |
+| nrAvoided | 40427450.9091 | 40056859.4318 | -370591.4773 | -0.9515 | 0.0000 | -12.9328 |
+| nrExprs | 1735897.0682 | 1735899.0682 | 2.0000 | 0.0001 | - | inf |
+| nrFunctionCalls | 33716392.7955 | 32690143.2500 | -1026249.5455 | -3.1660 | 0.0000 | -12.9359 |
+| nrLookups | 16953672.1136 | 16747830.2045 | -205841.9091 | -1.3110 | 0.0000 | -12.9305 |
+| nrOpUpdateValuesCopied | 100939779.3182 | 99109108.7500 | -1830670.5682 | -1.9160 | 0.0000 | -12.8127 |
+| nrOpUpdates | 4140705.4091 | 3832830.9545 | -307874.4545 | -7.4130 | 0.0000 | -12.9359 |
+| nrPrimOpCalls | 18336735.2727 | 18028860.0000 | -307875.2727 | -1.7270 | 0.0000 | -12.9358 |
+| nrThunks | 46048425.1818 | 45124800.1818 | -923625.0000 | -2.0943 | 0.0000 | -12.9359 |
+| sets.bytes | 2242863066.9091 | 2199947293.8182 | -42915773.0909 | -2.0340 | 0.0000 | -12.8765 |
+| sets.elements | 132159045.4318 | 130125393.4091 | -2033652.0227 | -1.6330 | 0.0000 | -12.8386 |
+| sets.number | 8019896.2500 | 7371312.4545 | -648583.7955 | -8.7617 | 0.0000 | -12.9523 |
+| time.cpu | 36.5772 | 36.1772 | -0.4000 | -1.1961 | 0.0104 | -2.6803 |
+| time.gc | 6.9942 | 6.8285 | -0.1657 | -1.4431 | 0.2370 | -1.1992 |
+| time.gcFraction | 0.2115 | 0.2095 | -0.0020 | -0.4066 | 0.4600 | -0.7456 |
+| values.bytes | 1566682046.1818 | 1539589041.8182 | -27093004.3636 | -1.8893 | 0.0000 | -12.9359 |
+| values.number | 65278418.5909 | 64149543.4091 | -1128875.1818 | -1.8893 | 0.0000 | -12.9359 |
