@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-07-07 -> 0-unstable-2025-07-27
-Date: Fri, 01 Aug 2025 09:24:16 +0000
-Message-ID: <428823.merged.1754040256@nixpkgs.nixlore.dev>
-In-Reply-To: <428823@nixpkgs.nixlore.dev>
-References: <428823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc-arm-embedded-14: update to 14.3.Rel1
+Date: Fri, 01 Aug 2025 09:27:38 +0000
+Message-ID: <428874.c3143880065@nixpkgs.nixlore.dev>
+In-Reply-To: <428874@nixpkgs.nixlore.dev>
+References: <428874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428823
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428874#issuecomment-3143880065
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d697949e09af635dec9f60fd594d0487015d2b0.
+> Hey @prusnak, does everything look ok? The formatting is off based on the test. Should we include that as well or make a separate PR? It has been bothering me as well (my editor trying to format it every time!).
+
+Yes, please include reformat in the PR as a separate commit.
