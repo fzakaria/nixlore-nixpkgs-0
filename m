@@ -1,29 +1,38 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyglove: init at 0.4.5
+Subject: [PATCH 1/1] media-downloader: 5.4.1 -> 5.4.2
 Date: Fri, 01 Aug 2025 07:53:13 +0000
-Message-ID: <429789.rc2247247342@nixpkgs.nixlore.dev>
-In-Reply-To: <429789.patch.5caf74aa01ef@nixpkgs.nixlore.dev>
-References: <429789@nixpkgs.nixlore.dev> <429789.patch.5caf74aa01ef@nixpkgs.nixlore.dev>
+Message-ID: <430051.patch.9d7a094674a8@nixpkgs.nixlore.dev>
+In-Reply-To: <430051@nixpkgs.nixlore.dev>
+References: <430051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429789#discussion_r2247247342
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430051/commits/9d7a094674a81748f679040bfc285dbc5f870580
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyglove/default.nix b/pkgs/development/python-modules/pyglove/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +  ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/google/pyglove/releases/tag/${src.tag}";
-> +    description = "PyGlove: A library for manipulating Python objects.";
+---
+ pkgs/by-name/me/media-downloader/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-```suggestion
-    description = "Library for manipulating Python objects";
-```
+diff --git a/pkgs/by-name/me/media-downloader/package.nix b/pkgs/by-name/me/media-downloader/package.nix
+index ce608a4a650a..f7846ded9061 100644
+--- a/pkgs/by-name/me/media-downloader/package.nix
++++ b/pkgs/by-name/me/media-downloader/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "media-downloader";
+-  version = "5.4.1";
++  version = "5.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mhogomchungu";
+     repo = "media-downloader";
+     rev = finalAttrs.version;
+-    hash = "sha256-J9TXjN/u/I8m5Boa8SE0uI5iExVEm3yCRQ6c0fzW+jM=";
++    hash = "sha256-QW6wPljY259baHHucJjIBihinocafNALfLVN4s/gN1Q=";
+   };
+ 
+   nativeBuildInputs = [
