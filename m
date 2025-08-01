@@ -1,75 +1,31 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ucon64: init at 2.2.2
-Date: Fri, 01 Aug 2025 11:52:44 +0000
-Message-ID: <430088.c3144311950@nixpkgs.nixlore.dev>
-In-Reply-To: <430088@nixpkgs.nixlore.dev>
-References: <430088@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: caddy.withPlugins + protomaps/go-pmtiles/caddy
+Date: Fri, 01 Aug 2025 12:08:02 +0000
+Message-ID: <430090.c3144356229@nixpkgs.nixlore.dev>
+In-Reply-To: <430090@nixpkgs.nixlore.dev>
+References: <430090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430088#issuecomment-3144311950
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430090#issuecomment-3144356229
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+[caddy build-info](https://github.com/caddyserver/caddy/blob/5bc2afbbb6ee5bc1537b521fd507506fd86ae43f/cmd/commandfuncs.go#L357) prints [runtime/debug.BuildInfo](https://pkg.go.dev/runtime/debug#BuildInfo). In the docs:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> Path is the package path of the main package for the binary (for example, "golang.org/x/tools/cmd/stringer").
 
-Command: `nixpkgs-review pr 430088`
+The failure is expected since `github.com/protomaps/go-pmtiles/caddy` is a path to subdirectory, while only the main package is included in the build info.
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16674235730
+Either we weaken the install check script a bit to only perform substring match, or disable the install check phase entirely, all Caddy plugin in a subdirectory will be affected.
 
----
-### `x86_64-linux`
+IMO plugins in subdirectories are relatively rare, and I don't really think weaken the full string matching in the install check phase is a good solution, do you think lifting the `doInstallCheck` into `withPlugins` is a good answer to your problem (this is not implemented yet, but it was added a while back in #417247)? i.e.
 
-  :white_check_mark: 1 package built:
-
-- ucon64
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- ucon64
-
----
-
-Error logs: `aarch64-linux`
-
-ucon64
-<pre>      |           ~~~~~~~~~~~~~~~^~~~
-misc/parallel.c:449:46: warning: unused parameter 'byte' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wno-unused-parameter-Wunused-parameter8;;]
-  449 | outportb (unsigned short port, unsigned char byte)
-      |                                ~~~~~~~~~~~~~~^~~~
-misc/parallel.c: In function 'outportw':
-misc/parallel.c:521:26: warning: unused parameter 'port' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wno-unused-parameter-Wunused-parameter8;;]
-  521 | outportw (unsigned short port, unsigned short word)
-      |           ~~~~~~~~~~~~~~~^~~~
-misc/parallel.c:521:47: warning: unused parameter 'word' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wno-unused-parameter-Wunused-parameter8;;]
-  521 | outportw (unsigned short port, unsigned short word)
-      |                                ~~~~~~~~~~~~~~~^~~~
-misc/parallel.c: In function 'inportb':
-misc/parallel.c:381:1: warning: control reaches end of non-void function [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wno-return-type-Wreturn-type8;;]
-  381 | }
-      | ^
-misc/parallel.c: In function 'inportw':
-misc/parallel.c:445:1: warning: control reaches end of non-void function [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wno-return-type-Wreturn-type8;;]
-  445 | }
-      | ^
-make: *** [Makefile:174: misc/parallel.o] Error 1</pre>
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ucon64
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ucon64
+```nix
+caddy.withPlugins {
+  doInstallCheck = false;
+  plugins = ["github.com/protomaps/go-pmtiles/caddy@v1.28.0"];
+  hash = "sha256-QVyV1PPYqQQnS531BDzp8Equ0le1AzyOHbsCjeOVlew=";
+}
+```
