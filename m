@@ -1,54 +1,55 @@
-From: "ayanbanrj" <ayanbanrj@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sv-lang: 7.0 -> 9.0
-Date: Fri, 01 Aug 2025 13:23:36 +0000
-Message-ID: <430115.c3144584769@nixpkgs.nixlore.dev>
-In-Reply-To: <430115@nixpkgs.nixlore.dev>
-References: <430115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: 0.3.85 -> 0.3.110
+Date: Fri, 01 Aug 2025 13:23:49 +0000
+Message-ID: <430119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430115#issuecomment-3144584769
-X-GitHub-Login: ayanbanrj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430119
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Use `modRoot` to specify the `go.mod` subdirectory instead of restricting `src` to `packages/tui`. This allows the entire repository, including `packages/sdk`, to be available during the Go module build.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 430115`
-Commit: `55d6a6e2b2305fb4de61cc9d08de080aa3d6b40d`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 1 package failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- veridian
-
-  :white_check_mark: 1 package built:
-
-- sv-lang
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-veridian
-<pre>
-  --- stderr
-  CMake Error at CMakeLists.txt:9 (find_package):
-    Could not find a configuration file for package "slang" that is compatible
-    with requested version "7.0".
-
-    The following configuration files were considered but not accepted:
-
-      /nix/store/g8vag8pdg3ir8a7czg2y2p7sich9h1d7-sv-lang-9.0/lib/cmake/slang/slangConfig.cmake, version: 9.0.0
-
-  thread 'main' panicked at /build/veridian-0-unstable-2024-12-25-vendor/cmake-0.1.50/src/lib.rs:1098:5:
-
-  command did not execute successfully, got: exit status: 1
-
-  build script failed, must exit now
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-warning: build failed, waiting for other jobs to finish...</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/430119
+base-commit: a19a8e52c326b80a2c203724ed68c7e16b365683
