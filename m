@@ -1,33 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.scalameta.metals: 1.52.0 -> 1.53.0
-Date: Fri, 01 Aug 2025 01:07:08 +0000
-Message-ID: <429997.patch.c7a01e35e660@nixpkgs.nixlore.dev>
-In-Reply-To: <429997@nixpkgs.nixlore.dev>
-References: <429997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.snapshot-restore-py: init at 1.0.0; python3Packages.awslambdaric: 3.0.0 -> 3.1.1
+Date: Fri, 01 Aug 2025 01:10:02 +0000
+Message-ID: <429949.c3141811413@nixpkgs.nixlore.dev>
+In-Reply-To: <429949@nixpkgs.nixlore.dev>
+References: <429949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429997/commits/c7a01e35e66046153d27fba98752ff0f4d95f0ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429949#issuecomment-3141811413
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c9a87f94e58a..04bd2112726f 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4188,8 +4188,8 @@ let
-         mktplcRef = {
-           name = "metals";
-           publisher = "scalameta";
--          version = "1.52.0";
--          hash = "sha256-oF/NNP8PfzwQRYxV1rNgcWX6hlZasxppxa0AphQDSVg=";
-+          version = "1.53.0";
-+          hash = "sha256-5/YnHyhC83pDEaEN4H/QHIjw/oiAGPWZphzAzhMBPkk=";
-         };
-         meta = {
-           license = lib.licenses.asl20;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 429949`
+Commit: `43dd9f2593e6269db4607f0615edb604e10fda47`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.awslambdaric
+- python312Packages.awslambdaric.dist
+- python312Packages.snapshot-restore-py
+- python312Packages.snapshot-restore-py.dist
+- python313Packages.awslambdaric
+- python313Packages.awslambdaric.dist
+- python313Packages.snapshot-restore-py
+- python313Packages.snapshot-restore-py.dist
