@@ -1,28 +1,15 @@
-From: "tbaldwin-dev" <tbaldwin-dev@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/immich: add support for VectorChord
-Date: Fri, 01 Aug 2025 00:24:33 +0000
-Message-ID: <428568.rc2246619725@nixpkgs.nixlore.dev>
-In-Reply-To: <428568.patch.a9c17c34b1ca@nixpkgs.nixlore.dev>
-References: <428568@nixpkgs.nixlore.dev> <428568.patch.a9c17c34b1ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
+Date: Fri, 01 Aug 2025 00:25:10 +0000
+Message-ID: <428733.r3077229394@nixpkgs.nixlore.dev>
+In-Reply-To: <428733@nixpkgs.nixlore.dev>
+References: <428733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428568#discussion_r2246619725
-X-GitHub-Login: tbaldwin-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#pullrequestreview-3077229394
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -233,7 +244,9 @@ in
->        }
->        {
->          # When removing this assertion, please adjust the nixosTests accordingly.
-> -        assertion = cfg.database.enable -> lib.versionOlder config.services.postgresql.package.version "17";
-> +        assertion =
-> +          (cfg.database.enable && cfg.database.enableVectors)
-> +          -> lib.versionOlder config.services.postgresql.package.version "17";
->          message = "Immich doesn't support PostgreSQL 17+, yet.";
-
-Immich appears to support PostgreSQL 17 now. Can we bump the check to 18 or are there known issues with 17?
-
-See: https://immich.app/docs/administration/postgres-standalone/
+The amount of new failing tests is concerning, but otherwise LGTM.
