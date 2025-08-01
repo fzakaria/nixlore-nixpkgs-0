@@ -1,12 +1,12 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacsPackages.eaf: init at 0-unstable-2025-07-26
-Date: Fri, 01 Aug 2025 04:14:51 +0000
-Message-ID: <426156.rc2246858042@nixpkgs.nixlore.dev>
-In-Reply-To: <426156.rc2244856809@nixpkgs.nixlore.dev>
-References: <426156@nixpkgs.nixlore.dev> <426156.rc2244856809@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 04:20:59 +0000
+Message-ID: <426156.rc2246862927@nixpkgs.nixlore.dev>
+In-Reply-To: <426156.rc2244860196@nixpkgs.nixlore.dev>
+References: <426156@nixpkgs.nixlore.dev> <426156.rc2244860196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426156#discussion_r2246858042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426156#discussion_r2246862927
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-application-framework/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-application-framework/default.nix
 > @@ -0,0 +1,132 @@
 > [...]
-> +    substituteInPlace eaf.el \
-> +      --replace-fail "\"python.exe\" \"python3\"" \
-> +                     "\"python.exe\" \"${pythonEnv.interpreter}\""
 > +
-> +    # This function call within "eval-when-compile" makes compilation failed
-> +    substituteInPlace eaf.el \
-> +      --replace-fail "(eaf-emacs-not-use-reparent-technology)" \
-> +                     "nil"
+> +    NATDIR=$out/share/emacs/native-lisp
+> +    cp -r "${appsDrv}/share/emacs/native-lisp/." \
+> +          $NATDIR/
+> +
+> +    mkdir -p $out/bin/
+> +    for item in ${depsBin}/bin/*; do
+> +        ln -s $(readlink -mn $item) \
 
-Nice.  BTW, when opening upstream issue or PR, it is better to use logs or minimal reproducible examples without Nix.  Upstream may not use Nix and this makes it easier to read/understand/reproduce for them.
+Why not `-f` or `-e`?
+
+---
+
+I think `Read the final target of the symbolic link` is what `readlink` does so it does not bring more info.  I think `Some symbolic links point to another symbolic link` is more suitable in the comment because it explains why `-m` is needed here.
