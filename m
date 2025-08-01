@@ -1,33 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frigate: validate config at build time
-Date: Fri, 01 Aug 2025 11:03:59 +0000
-Message-ID: <429986.rc2247698574@nixpkgs.nixlore.dev>
-In-Reply-To: <429986.patch.a0f387ae3430@nixpkgs.nixlore.dev>
-References: <429986@nixpkgs.nixlore.dev> <429986.patch.a0f387ae3430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nightfox-gtk-theme: 0-unstable-2025-07-21 -> 0-unstable-2025-07-28
+Date: Fri, 01 Aug 2025 11:04:17 +0000
+Message-ID: <429675.c3144183927@nixpkgs.nixlore.dev>
+In-Reply-To: <429675@nixpkgs.nixlore.dev>
+References: <429675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429986#discussion_r2247698574
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429675#issuecomment-3144183927
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -30,6 +31,21 @@ let
-> [...]
-> +          cp ${format.generate "frigate.yml" filteredConfig} $out
-> +          export CONFIG_FILE=$out
-> +          export PYTHONPATH=${cfg.package.pythonPath}
-> +          ${cfg.package.python.interpreter} -m frigate --validate-config
-> +        ''
-> +    else
-> +      format.generate "frigate.yml" filteredConfig;
-> +
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Nit: I'd personally factor out the `format.generate "frigate.yml" filteredConfig` part, to keep DRY.
-
-```
-configFileUnchecked = format.generate "frigate.yml" filteredConfig;
-configFileChecked = pkgs.runCommand ...;
-configFile = if cfg.checkConfig then configFileChecked else configFileUnchecked;
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-429675-to-release-25.05 origin/release-25.05
+cd .worktree/backport-429675-to-release-25.05
+git switch --create backport-429675-to-release-25.05
+git cherry-pick -x ec248b82aa7bdd7a14690975fe58eaadb694185a
 ```
