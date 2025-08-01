@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panoply: 5.6.1 -> 5.6.2
-Date: Fri, 01 Aug 2025 13:57:26 +0000
-Message-ID: <430107.merged.1754056646@nixpkgs.nixlore.dev>
-In-Reply-To: <430107@nixpkgs.nixlore.dev>
-References: <430107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] dust: 1.2.2 -> 1.2.3
+Date: Fri, 01 Aug 2025 13:58:15 +0000
+Message-ID: <430123.merged.1754056695@nixpkgs.nixlore.dev>
+In-Reply-To: <430123@nixpkgs.nixlore.dev>
+References: <430123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430107
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430123
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b24d8a06498e92699b5ff4342d8afa33be5308cf.
+Merged into release-25.05 as ecb0440e64f9e476e54a0f1f016fb5e0a51a4f18.
