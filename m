@@ -1,15 +1,16 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/jitsi: Add missing dependency for breakout rooms
-Date: Fri, 01 Aug 2025 10:07:00 +0000
-Message-ID: <429837.c3144002174@nixpkgs.nixlore.dev>
-In-Reply-To: <429837@nixpkgs.nixlore.dev>
-References: <429837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: reintroduce `unset QT_PLUGIN_PATH`
+Date: Fri, 01 Aug 2025 10:14:12 +0000
+Message-ID: <429903.c3144029658@nixpkgs.nixlore.dev>
+In-Reply-To: <429903@nixpkgs.nixlore.dev>
+References: <429903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429837#issuecomment-3144002174
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429903#issuecomment-3144029658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running nixfmt-rfc-style on nixos/modules/services/web-apps/jitsi-meet.nix, this is the result.
+Successfully created backport PR for `release-25.05`:
+- #430077
