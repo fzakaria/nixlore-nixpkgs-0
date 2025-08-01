@@ -1,49 +1,29 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zuse: init at 1.0
-Date: Fri, 01 Aug 2025 12:10:37 +0000
-Message-ID: <430098.c3144364757@nixpkgs.nixlore.dev>
-In-Reply-To: <430098@nixpkgs.nixlore.dev>
-References: <430098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inngest: init at 1.11.2
+Date: Fri, 01 Aug 2025 12:10:49 +0000
+Message-ID: <430097.rc2247821011@nixpkgs.nixlore.dev>
+In-Reply-To: <430097.patch.3d90c7599709@nixpkgs.nixlore.dev>
+References: <430097@nixpkgs.nixlore.dev> <430097.patch.3d90c7599709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430098#issuecomment-3144364757
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430097#discussion_r2247821011
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/in/inngest/package.nix b/pkgs/by-name/in/inngest/package.nix
+> @@ -0,0 +1,46 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +}:
+> +
+> +buildGoModule rec {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 430098`
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16674549997
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zuse
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zuse
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- zuse
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- zuse
+```suggestion
+buildGoModule (finalAttrs: {
+```
+More desired than rec (whenever possible)
