@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.granian: 2.3.4 -> 2.5.0
-Date: Fri, 01 Aug 2025 10:11:01 +0000
-Message-ID: <430076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.granian: 2.3.4 -> 2.5.0
+Date: Fri, 01 Aug 2025 10:11:02 +0000
+Message-ID: <430076.patch.5cd67130facd@nixpkgs.nixlore.dev>
+In-Reply-To: <430076@nixpkgs.nixlore.dev>
+References: <430076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430076/commits/5cd67130facd495fadb3ecee37d363ca5566e34c
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,106 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/emmett-framework/granian/releases/tag/v2.5.0
 Diff: https://github.com/emmett-framework/granian/compare/v2.3.4...v2.5.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/granian/default.nix        |  6 ++--
+ .../python-modules/granian/no-alloc.patch     | 35 +++++++++----------
+ 2 files changed, 19 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430076
-base-commit: 42cf70e84aba9030223cd2548a8672c1f1887316
+diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
+index 572c8e0791b5..4460f3a562f3 100644
+--- a/pkgs/development/python-modules/granian/default.nix
++++ b/pkgs/development/python-modules/granian/default.nix
+@@ -19,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "granian";
+-  version = "2.3.4";
++  version = "2.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "emmett-framework";
+     repo = "granian";
+     tag = "v${version}";
+-    hash = "sha256-PoNHpxumBdVllfpbVMYDV8KnDqIDP+XQcrkvs6tdNKg=";
++    hash = "sha256-Ce0e31pjQEHHNz0Q13jshPBqxZdgAomGT3dpYm+ruQE=";
+   };
+ 
+   # Granian forces a custom allocator for all the things it runs,
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-0tEYewojStfXRrcI8LVR1T7c5EETkYXVfClsHCUNPrM=";
++    hash = "sha256-QdoGxNMhBltzzAQIQt+Y5M4WRBtbdwm907jHlh1IxeQ=";
+   };
+ 
+   nativeBuildInputs = with rustPlatform; [
+diff --git a/pkgs/development/python-modules/granian/no-alloc.patch b/pkgs/development/python-modules/granian/no-alloc.patch
+index d3dc138fb293..1d0b4456a828 100644
+--- a/pkgs/development/python-modules/granian/no-alloc.patch
++++ b/pkgs/development/python-modules/granian/no-alloc.patch
+@@ -1,8 +1,8 @@
+ diff --git a/Cargo.toml b/Cargo.toml
+-index 4e6676f..1657d61 100644
++index cbf1cdb..e819e14 100644
+ --- a/Cargo.toml
+ +++ b/Cargo.toml
+-@@ -40,7 +40,6 @@ hyper = { version = "=1.6", features = ["http1", "http2", "server"] }
++@@ -41,7 +41,6 @@ hyper = { version = "=1.6", features = ["http1", "http2", "server"] }
+  hyper-util = { version = "=0.1", features = ["server-auto", "tokio"] }
+  itertools = "0.14"
+  log = "0.4"
+@@ -10,38 +10,35 @@ index 4e6676f..1657d61 100644
+  mime_guess = "=2.0"
+  pem = "=3.0"
+  percent-encoding = "=2.3"
+-@@ -56,15 +55,9 @@ tokio-stream = "0.1"
+- tokio-tungstenite = "=0.26"
+- tokio-util = { version = "0.7", features = ["codec", "rt"] }
+- 
+--[target.'cfg(not(any(target_env = "musl", target_os = "freebsd", target_os = "openbsd", target_os = "windows")))'.dependencies]
+--tikv-jemallocator = { version = "0.6.0", default-features = false, features = ["disable_initial_exec_tls"] }
+--
++@@ -52,7 +51,6 @@ pyo3-log = "=0.12"
++ rustls-pemfile = "2.2"
++ socket2 = { version = "=0.6", features = ["all"] }
++ sysinfo = "=0.36"
++-tikv-jemallocator = { version = "0.6.0", default-features = false, features = ["disable_initial_exec_tls"], optional = true }
++ tls-listener = { version = "=0.11", features = ["rustls-ring"] }
++ tokio = { version = "1.45", features = ["full"] }
++ tokio-stream = "0.1"
++@@ -62,10 +60,6 @@ tokio-util = { version = "0.7", features = ["codec", "rt"] }
+  [build-dependencies]
+  pyo3-build-config = "=0.25"
+  
+ -[features]
++-jemalloc = ["dep:tikv-jemallocator"]
+ -mimalloc = ["dep:mimalloc"]
+ -
+  [profile.release]
+  codegen-units = 1
+  debug = false
+ diff --git a/src/lib.rs b/src/lib.rs
+-index 9172842..6c41005 100644
++index a17a7e5..8ea1a4d 100644
+ --- a/src/lib.rs
+ +++ b/src/lib.rs
+-@@ -1,17 +1,3 @@
+--#[cfg(not(any(
+--    target_env = "musl",
+--    target_os = "freebsd",
+--    target_os = "openbsd",
+--    target_os = "windows",
+--    feature = "mimalloc"
+--)))]
++@@ -1,11 +1,3 @@
++-#[cfg(all(feature = "jemalloc", not(feature = "mimalloc")))]
+ -#[global_allocator]
+ -static GLOBAL: tikv_jemallocator::Jemalloc = tikv_jemallocator::Jemalloc;
+ -
+--#[cfg(feature = "mimalloc")]
++-#[cfg(all(feature = "mimalloc", not(feature = "jemalloc")))]
+ -#[global_allocator]
+ -static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+ -
