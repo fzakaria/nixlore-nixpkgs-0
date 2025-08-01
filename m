@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc-arm-embedded-14: update to 14.3.Rel1
-Date: Fri, 01 Aug 2025 09:27:38 +0000
-Message-ID: <428874.c3143880065@nixpkgs.nixlore.dev>
-In-Reply-To: <428874@nixpkgs.nixlore.dev>
-References: <428874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forge-sparks: 0.4.0 -> 1.0.1
+Date: Fri, 01 Aug 2025 09:32:26 +0000
+Message-ID: <428866.merged.1754040746@nixpkgs.nixlore.dev>
+In-Reply-To: <428866@nixpkgs.nixlore.dev>
+References: <428866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428874#issuecomment-3143880065
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428866
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey @prusnak, does everything look ok? The formatting is off based on the test. Should we include that as well or make a separate PR? It has been bothering me as well (my editor trying to format it every time!).
-
-Yes, please include reformat in the PR as a separate commit.
+Merged into master as 4e900200d52ebd86af21ef381baec7a1293c9c50.
