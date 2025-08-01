@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] vivaldi: 7.5.3735.56 -> 7.5.3735.58
-Date: Fri, 01 Aug 2025 20:22:52 +0000
-Message-ID: <430209.patch.62fc7a5cfb39@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] heynote: 2.3.3 -> 2.4.0
+Date: Fri, 01 Aug 2025 20:22:53 +0000
+Message-ID: <430209.patch.beaaaa517310@nixpkgs.nixlore.dev>
 In-Reply-To: <430209@nixpkgs.nixlore.dev>
 References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/62fc7a5cfb39e8c24d2720fa97b112d930353a24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/beaaaa517310f0767fdf65633d4b3b5aff4401de
 X-GitHub-Login: fm7-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/he/heynote/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
-index 6d774e0541fe..7574a27ce328 100644
---- a/pkgs/by-name/vi/vivaldi/package.nix
-+++ b/pkgs/by-name/vi/vivaldi/package.nix
-@@ -66,7 +66,7 @@
+diff --git a/pkgs/by-name/he/heynote/package.nix b/pkgs/by-name/he/heynote/package.nix
+index f717fd98b268..e9567ad03a8e 100644
+--- a/pkgs/by-name/he/heynote/package.nix
++++ b/pkgs/by-name/he/heynote/package.nix
+@@ -7,11 +7,11 @@
+ }:
+ let
+   pname = "heynote";
+-  version = "2.3.3";
++  version = "2.4.0";
  
- stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "7.5.3735.56";
-+  version = "7.5.3735.58";
- 
-   suffix =
-     {
-@@ -79,8 +79,8 @@ stdenv.mkDerivation rec {
-     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
-     hash =
-       {
--        aarch64-linux = "sha256-bHOmd5+YtSd8ZupIPOlPtTIJ5OrDcDMQSk6xq2Y811M=";
--        x86_64-linux = "sha256-yFaHtPTYAK/dOOTyWN8tDs7XJX93mg4OCt8dPd3ScJ8=";
-+        aarch64-linux = "sha256-/S1vN8JakjRuB8s9SrDfA8wTwKu1tSs/+g7IoYglSmg=";
-+        x86_64-linux = "sha256-5dNdJuApccRQDiZOF2+a8sTqJJLIGLpUPevPVx7Fyfw=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   src = fetchurl {
+     url = "https://github.com/heyman/heynote/releases/download/v${version}/Heynote_${version}_x86_64.AppImage";
+-    sha256 = "sha256-Py4/qDE7lt4tawVdxl49cp8jbMurs2UpW+Dsz+sdeqo=";
++    sha256 = "sha256-FWd2nKl722aqU1rtOKhCvtHxV0ahaIEQkfRO2NwtaVk=";
    };
+ 
+   appimageContents = appimageTools.extractType2 {
