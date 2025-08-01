@@ -1,48 +1,42 @@
-From: "mivorasu" <mivorasu@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] buzztrax: unstable-2022-01-26 -> 0.11.0-unstable-2024-03-02
-Date: Fri, 01 Aug 2025 20:22:41 +0000
-Message-ID: <430209.patch.0bf32e2c7f9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] xtf: 0-unstable-2025-07-24 -> 0-unstable-2025-07-26
+Date: Fri, 01 Aug 2025 20:22:42 +0000
+Message-ID: <430209.patch.8c54d6031204@nixpkgs.nixlore.dev>
 In-Reply-To: <430209@nixpkgs.nixlore.dev>
 References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/0bf32e2c7f9f53ff611d440d276eb11a2a4d8173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/8c54d6031204289d18ea03da94e352f5907059c7
 X-GitHub-Login: fm7-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/buzztrax/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/xt/xtf/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bu/buzztrax/package.nix b/pkgs/by-name/bu/buzztrax/package.nix
-index 35795e6cdaed..e23e2dd81fc0 100644
---- a/pkgs/by-name/bu/buzztrax/package.nix
-+++ b/pkgs/by-name/bu/buzztrax/package.nix
-@@ -22,13 +22,13 @@
+diff --git a/pkgs/by-name/xt/xtf/package.nix b/pkgs/by-name/xt/xtf/package.nix
+index e7d1f2c9ac6c..f34e9964506e 100644
+--- a/pkgs/by-name/xt/xtf/package.nix
++++ b/pkgs/by-name/xt/xtf/package.nix
+@@ -10,7 +10,7 @@
  
  stdenv.mkDerivation {
-   pname = "buzztrax";
--  version = "unstable-2022-01-26";
-+  version = "0.11.0-unstable-2024-03-02";
+   pname = "xtf";
+-  version = "0-unstable-2025-07-24";
++  version = "0-unstable-2025-07-26";
  
-   src = fetchFromGitHub {
-     owner = "Buzztrax";
-     repo = "buzztrax";
--    rev = "833287c6a06bddc922cd346d6f0fcec7a882aee5";
--    hash = "sha256-iI6m+zBWDDBjmeuU9Nm4aIbEKfaPe36APPktdjznQpU=";
-+    rev = "4bb66d9d9870e1e56ce1f0e97bb58a0c627356d3";
-+    hash = "sha256-AV/tYru9WhGbi6IlQEf42EN8b0pNAYblLUZ+fXpOFRI=";
+   outputs = [
+     "out" # xtf-runner and test suite.
+@@ -20,8 +20,8 @@ stdenv.mkDerivation {
+ 
+   src = fetchgit {
+     url = "https://xenbits.xenproject.org/git-http/xtf.git";
+-    rev = "1f7323571e7be793a2f969eaf95273564f323b0d";
+-    hash = "sha256-cqechUi+UbrvNni9wryxWCtXw2+rDGfqpq0DE4INlPw=";
++    rev = "0cbf4c35b06b2b285fc325b8458132e844c5cf0e";
++    hash = "sha256-sCNHhh6ZkMder1PSokfukKfcP8cVIIz8NiHH/4Yx3sE=";
    };
  
-   postPatch = ''
-@@ -64,7 +64,7 @@ stdenv.mkDerivation {
- 
-   # 'g_memdup' is deprecated: Use 'g_memdup2' instead
-   env.NIX_CFLAGS_COMPILE =
--    "-Wno-error=deprecated-declarations"
-+    "-Wno-error=deprecated-declarations -Wno-error=incompatible-pointer-types"
-     # Suppress incompatible function pointer error in clang due to libxml2 2.12 const changes
-     + lib.optionalString stdenv.cc.isClang " -Wno-error=incompatible-function-pointer-types";
- 
+   nativeBuildInputs =
