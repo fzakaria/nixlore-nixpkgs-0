@@ -1,75 +1,46 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] magic-wormhole: 0.19.2 -> 0.20.0
-Date: Fri, 01 Aug 2025 10:01:09 +0000
-Message-ID: <430072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.magic-wormhole-transit-relay: fix build against twisted 25.5.0
+Date: Fri, 01 Aug 2025 10:01:10 +0000
+Message-ID: <430072.patch.2a06a134db86@nixpkgs.nixlore.dev>
+In-Reply-To: <430072@nixpkgs.nixlore.dev>
+References: <430072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430072/commits/2a06a134db86f51b1ebd49e27cce25c63efd35f5
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/magic-wormhole/magic-wormhole/blob/refs/tags/0.20.0/NEWS.md
-https://github.com/magic-wormhole/magic-wormhole/compare/refs/tags/0.19.2...refs/tags/0.20.0
-
-close #429602
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `c4a50e0b164ca543963e81808129e9d2aa4f54e6`
-
 ---
-### `x86_64-linux`
+ .../magic-wormhole-transit-relay/default.nix           | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-  :white_check_mark: 4 packages built:
-
-- magic-wormhole (python313Packages.magic-wormhole)
-- magic-wormhole.dist (python313Packages.magic-wormhole.dist)
-- python312Packages.magic-wormhole
-- python312Packages.magic-wormhole.dist
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430072
-base-commit: 95928065c3d13a82667be48c768257e60b4bda0d
+diff --git a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
+index 761e7deff0e9..3c3e46f92c0e 100644
+--- a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
++++ b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  fetchpatch,
+   setuptools,
+   autobahn,
+   twisted,
+@@ -19,6 +20,15 @@ buildPythonPackage rec {
+     hash = "sha256-kS2DXaIbESZsdxEdybXlgAJj/AuY8KF5liJn30GBnow=";
+   };
+ 
++  patches = [
++    # TODO: drop when updating beyond version 0.4.0
++    (fetchpatch {
++      name = "stock-Twisted-testing-reactor-seems-to-work.patch";
++      url = "https://github.com/magic-wormhole/magic-wormhole-transit-relay/commit/3abb80fd5e55bd0ba8ee66278ccf76be5f904622.patch";
++      hash = "sha256-qMaJ58kPWvEfnSZiFzxO6GlkBiyVMsgGDEa1deITZco=";
++    })
++  ];
++
+   postPatch = ''
+     # Passing the environment to twistd is necessary to preserve Python's site path.
+     substituteInPlace src/wormhole_transit_relay/test/test_backpressure.py --replace-fail \
