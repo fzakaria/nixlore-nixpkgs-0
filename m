@@ -1,63 +1,92 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ting: init at 0.1.0
-Date: Fri, 01 Aug 2025 13:50:34 +0000
-Message-ID: <430130.patch.9af1f69529de@nixpkgs.nixlore.dev>
-In-Reply-To: <430130@nixpkgs.nixlore.dev>
-References: <430130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] execline: add passthru.quoteArgs
+Date: Fri, 01 Aug 2025 13:51:42 +0000
+Message-ID: <430131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430130/commits/9af1f69529dec2c6f9774f02a2f50662808591e3
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430131
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/ting/package.nix | 38 ++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ti/ting/package.nix
+Add a utility function into `execline.passthru` for constructing scripts without a parse-and-quote pass by `execlineb`. execline is concatenative so this allows scripts to be written in pure Nix and joined with `++`.
 
-diff --git a/pkgs/by-name/ti/ting/package.nix b/pkgs/by-name/ti/ting/package.nix
-new file mode 100644
-index 000000000000..189320e4a6e2
---- /dev/null
-+++ b/pkgs/by-name/ti/ting/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  alsa-lib,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ting";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "dhth";
-+    repo = "ting";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-k6TJ9/YtsjNNYPj8YUGCfaQaVwXHoUQG4muOvrkN34A=";
-+  };
-+
-+  cargoHash = "sha256-yDSOXvRRBIDYhggj1SwAHxI3jv+xAs2LTUmUqPxCk00=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ alsa-lib ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Audio feedback on the command line";
-+    homepage = "https://github.com/dhth/ting";
-+    changelog = "https://github.com/dhth/ting/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "ting";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Not used in Nixpkgs but it useful for generating short wrapper scripts in tools that accept a raw command line.
+
+The script:
+```
+backtick -E X {
+  pipeline -r { fortune } cat
+}
+echo $X
+```
+
+…can be written as:
+```nix
+execline.passthru.quoteArgs [
+  "backtick" "-E" "X" [
+    "pipeline" "-r" [ "fortune" ] "cat"
+  ]
+  "echo" "$X"
+]
+```
+
+…which generates:
+```nix
+[
+  "backtick"
+  "-E"
+  "X"
+  " pipeline"
+  " -r"
+  "  fortune"
+  " "
+  " cat"
+  ""
+  "echo"
+  "$X"
+]
+```
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430131
+base-commit: d549f98727d70150b04c16df6ab7e1808dab3ce7
