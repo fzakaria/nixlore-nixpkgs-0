@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exodus: 25.9.2 -> 25.28.4
-Date: Fri, 01 Aug 2025 08:56:14 +0000
-Message-ID: <429148.c3143786563@nixpkgs.nixlore.dev>
-In-Reply-To: <429148@nixpkgs.nixlore.dev>
-References: <429148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mfcl2740dwlpr: refactor package definitions
+Date: Fri, 01 Aug 2025 08:59:27 +0000
+Message-ID: <429089.merged.1754038767@nixpkgs.nixlore.dev>
+In-Reply-To: <429089@nixpkgs.nixlore.dev>
+References: <429089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429148#issuecomment-3143786563
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429089
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #430060
+Merged into master as e75180b65b456fe456e687326ff6a2eed2cc20f7.
