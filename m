@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] gildas: 20250701_a -> 20250701_b
-Date: Fri, 01 Aug 2025 20:21:51 +0000
-Message-ID: <430209.patch.afc5e62b00bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python313Packages.authlib: 1.6.0 -> 1.6.1
+Date: Fri, 01 Aug 2025 20:21:52 +0000
+Message-ID: <430209.patch.7b3257893e63@nixpkgs.nixlore.dev>
 In-Reply-To: <430209@nixpkgs.nixlore.dev>
 References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/afc5e62b00bf810c98d5ada60b83ca7d62f910c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209/commits/7b3257893e630872e9f11e772bf2050e5f0ddff6
 X-GitHub-Login: fm7-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gildas/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/lepture/authlib/compare/refs/tags/v1.6.0...refs/tags/v1.6.1
 
-diff --git a/pkgs/by-name/gi/gildas/package.nix b/pkgs/by-name/gi/gildas/package.nix
-index bcebb23da297..cda086308492 100644
---- a/pkgs/by-name/gi/gildas/package.nix
-+++ b/pkgs/by-name/gi/gildas/package.nix
-@@ -24,8 +24,8 @@ let
- in
+Changelog: https://github.com/lepture/authlib/blob/v1.6.1/docs/changelog.rst
+---
+ pkgs/development/python-modules/authlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
+index 5662d2fddeeb..8b39e8713147 100644
+--- a/pkgs/development/python-modules/authlib/default.nix
++++ b/pkgs/development/python-modules/authlib/default.nix
+@@ -20,7 +20,7 @@
  
- stdenv.mkDerivation rec {
--  srcVersion = "jul25a";
--  version = "20250701_a";
-+  srcVersion = "jul25b";
-+  version = "20250701_b";
-   pname = "gildas";
+ buildPythonPackage rec {
+   pname = "authlib";
+-  version = "1.6.0";
++  version = "1.6.1";
+   pyproject = true;
  
-   src = fetchurl {
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-       "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.xz"
-       "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.xz"
-     ];
--    hash = "sha256-t64lcbdrPXu4II5IGyd9Un6yJGrH+wqKRt5jmr/F5y4=";
-+    hash = "sha256-TU9UdvyzlIWGJWAAJIIGBO5NgXuKDYTdjHhFHRwTagU=";
+   disabled = pythonOlder "3.8";
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = "lepture";
+     repo = "authlib";
+     tag = "v${version}";
+-    hash = "sha256-USZc+IKcg0+aEG2ISx29jTwm8BBuzNqFoZLBpZ7K2DU=";
++    hash = "sha256-2VVfq3D5SbWQI+ZLtG1+fv5CkY54DQ9dvgpMiSffueE=";
    };
  
-   nativeBuildInputs = [
+   build-system = [ setuptools ];
