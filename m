@@ -1,24 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frigate: validate config at build time
-Date: Fri, 01 Aug 2025 15:46:52 +0000
-Message-ID: <429986.rc2248304824@nixpkgs.nixlore.dev>
-In-Reply-To: <429986.rc2247700648@nixpkgs.nixlore.dev>
-References: <429986@nixpkgs.nixlore.dev> <429986.rc2247700648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 1.8.2 -> 1.8.3
+Date: Fri, 01 Aug 2025 15:56:01 +0000
+Message-ID: <429785.r3079751585@nixpkgs.nixlore.dev>
+In-Reply-To: <429785@nixpkgs.nixlore.dev>
+References: <429785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429986#discussion_r2248304824
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429785#pullrequestreview-3079751585
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -166,6 +182,17 @@ in
->        '';
->      };
->  
-> +    checkConfig = mkOption {
-> +      type = bool;
-> +      default = pkgs.stdenv.hostPlatform.system == pkgs.stdenv.buildPlatform.system;
+Approved.
 
-TIL
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
