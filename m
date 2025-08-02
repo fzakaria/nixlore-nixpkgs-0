@@ -1,29 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] telegram-desktop: 5.16.4 -> 6.0.2, update forks
-Date: Sat, 02 Aug 2025 14:46:33 +0000
-Message-ID: <428474.c3146546872@nixpkgs.nixlore.dev>
-In-Reply-To: <428474@nixpkgs.nixlore.dev>
-References: <428474@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.aarch64-multiplatform-musl.perl
+Date: Sat, 02 Aug 2025 16:08:23 +0000
+Message-ID: <428187.c3146586936@nixpkgs.nixlore.dev>
+In-Reply-To: <428187@nixpkgs.nixlore.dev>
+References: <428187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428474#issuecomment-3146546872
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428187#issuecomment-3146586936
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This seems to be issue arsv/perl-cross#158.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428474`
-Commit: `863c6267de806b334e90bae636a2059a7a917491`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- _64gram
-- materialgram
-- telegram-desktop
+cc @stigtsp @marcusramberg @zakame
