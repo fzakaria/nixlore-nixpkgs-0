@@ -1,22 +1,28 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] ubootAppleM1: init at 2025.07
-Date: Sat, 02 Aug 2025 18:02:51 +0000
-Message-ID: <430267.c3146645875@nixpkgs.nixlore.dev>
-In-Reply-To: <430267@nixpkgs.nixlore.dev>
-References: <430267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.197.3 -> 0.197.5
+Date: Sat, 02 Aug 2025 18:03:14 +0000
+Message-ID: <430258.c3146646031@nixpkgs.nixlore.dev>
+In-Reply-To: <430258@nixpkgs.nixlore.dev>
+References: <430258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430267#issuecomment-3146645875
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430258#issuecomment-3146646031
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed m1n1 from closure, after reviewing what's being done in nixos-apple-silicon we don't have to concatenate m1n1 at this stage and can do it later in a nixos module. 
+## `nixpkgs-review` result
 
-For my own testing purposes, I have created a testing branch of the current nixos-apple-silicon with this patch applied ontop of a testing nixos-unstable branch for easier testing, no other changes were made other than using this uboot and the patched nixos-unstable.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- https://github.com/normalcea/nixos-apple-silicon/tree/testing-upstream-uboot
-- https://github.com/normalcea/nixpkgs/tree/nixos-unstable-with-uboot
+Command: `nixpkgs-review pr 430258`
+Commit: `2e89b61a4cb755ee224d22411258709bba1b0d4d`
 
-I have tested this and I was able to boot on my Apple MBA 2020.
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
