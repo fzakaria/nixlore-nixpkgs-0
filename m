@@ -1,17 +1,22 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 138.0.3351.109 -> 138.0.3351.121
-Date: Sat, 02 Aug 2025 00:04:42 +0000
-Message-ID: <430168.c3146034005@nixpkgs.nixlore.dev>
-In-Reply-To: <430168@nixpkgs.nixlore.dev>
-References: <430168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.05] caido: 0.48.0 -> 0.50.1
+Date: Sat, 02 Aug 2025 00:11:39 +0000
+Message-ID: <430248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430168#issuecomment-3146034005
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430248
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy to help out where I can!
+Changelog (https://github.com/caido/caido/releases) doesn't seem to me to have breaking changes.
 
-Thank you for the kind words @Daholli and @Bricklou <3
+Manual backport of #408651 #421690 #428422 #429443 to `release-25.05`.
+
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430248
+base-commit: 011e9751e451819b57368dae17c4544c6c0718a0
