@@ -1,46 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] confluent-cli: 4.32.0 -> 4.34.0
-Date: Sat, 02 Aug 2025 17:44:54 +0000
-Message-ID: <430425.patch.f2ee8ab37ce9@nixpkgs.nixlore.dev>
-In-Reply-To: <430425@nixpkgs.nixlore.dev>
-References: <430425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.vmware: workstation-17.6.3-20250608 -> workstation-17.6.3-20250728
+Date: Sat, 02 Aug 2025 17:45:01 +0000
+Message-ID: <430415.c3146638280@nixpkgs.nixlore.dev>
+In-Reply-To: <430415@nixpkgs.nixlore.dev>
+References: <430415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430425/commits/f2ee8ab37ce97c249747593d02c9ccb1a3ed3a3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430415#issuecomment-3146638280
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/confluent-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/confluent-cli/package.nix b/pkgs/by-name/co/confluent-cli/package.nix
-index 7a51eb11a76e..8f5767a2a047 100644
---- a/pkgs/by-name/co/confluent-cli/package.nix
-+++ b/pkgs/by-name/co/confluent-cli/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "confluent-cli";
--  version = "4.32.0";
-+  version = "4.34.0";
- 
-   # To get the latest version:
-   # curl -L https://cnfl.io/cli | sh -s -- -l | grep -v latest | sort -V | tail -n1
-@@ -26,10 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchurl {
-       url = "https://s3-us-west-2.amazonaws.com/confluent.cloud/confluent-cli/archives/${finalAttrs.version}/confluent_${finalAttrs.version}_${system}.tar.gz";
-       hash = selectSystem {
--        x86_64-linux = "sha256-T2rMFkcbohRicRsZHdNMJtHEJvDNJq5yJn25gJXaMfw=";
--        aarch64-linux = "sha256-KpkohZMPQqnggftBGugLmz4f8UX4MkrvV90flBRdy18=";
--        x86_64-darwin = "sha256-/MUEzLkycQO1jTMAPhGzhT15RpO/Mzexj0wKbr2bSXk=";
--        aarch64-darwin = "sha256-Qqyw9TgGlj9fAFJknsvyohUQ3SleGGv/gvkCPkmFAuY=";
-+        x86_64-linux = "sha256-PfQ3YGzlyihxcSLgKEOT/xsr6cih2p5mtiJ8WG/NH/s=";
-+        aarch64-linux = "sha256-zZyHLBdPb7lNp0YFIXkqlfq0ArnhZa4ysTpcp09z+fI=";
-+        x86_64-darwin = "sha256-hrMBArwFAhOYMEsVVD+hnn697bY1iS2Yer4IdOSvvfg=";
-+        aarch64-darwin = "sha256-kVx2iGoOgkooMe6sfdE0d5e3WX7+M/Ov0sjFwWBhTX4=";
-       };
-     };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430415`
+Commit: `a835567247302417bfbecc304493042aedcc490d`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- linuxPackages_latest-libre.vmware (linuxKernel.packages.linux_latest_libre.vmware)
+- linuxPackages-libre.vmware (linuxKernel.packages.linux_libre.vmware)
+
+  :white_check_mark: 17 packages built:
+
+- linuxKernel.packages.linux_5_10.vmware
+- linuxPackages_5_10_hardened.vmware (linuxKernel.packages.linux_5_10_hardened.vmware)
+- linuxKernel.packages.linux_5_15.vmware
+- linuxPackages_5_15_hardened.vmware (linuxKernel.packages.linux_5_15_hardened.vmware)
+- linuxKernel.packages.linux_5_4.vmware
+- linuxKernel.packages.linux_6_1.vmware
+- linuxPackages.vmware (linuxKernel.packages.linux_6_12.vmware)
+- linuxPackages_hardened.vmware (linuxPackages_6_12_hardened.vmware)
+- linuxKernel.packages.linux_6_15.vmware
+- linuxPackages_latest.vmware (linuxKernel.packages.linux_6_16.vmware)
+- linuxPackages_6_1_hardened.vmware (linuxKernel.packages.linux_6_1_hardened.vmware)
+- linuxKernel.packages.linux_6_6.vmware
+- linuxPackages_6_6_hardened.vmware (linuxKernel.packages.linux_6_6_hardened.vmware)
+- linuxPackages_lqx.vmware (linuxKernel.packages.linux_lqx.vmware)
+- linuxPackages_xanmod.vmware (linuxKernel.packages.linux_xanmod.vmware)
+- linuxPackages_xanmod_latest.vmware (linuxKernel.packages.linux_xanmod_latest.vmware, linuxPackages_xanmod_stable.vmware)
+- linuxPackages_zen.vmware (linuxKernel.packages.linux_zen.vmware)
