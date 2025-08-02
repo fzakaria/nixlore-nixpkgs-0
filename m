@@ -1,15 +1,15 @@
-From: "Brawl345" <Brawl345@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python313Packages.img2pdf
-Date: Sat, 02 Aug 2025 19:18:21 +0000
-Message-ID: <427062.closed.1754162301@nixpkgs.nixlore.dev>
-In-Reply-To: <427062@nixpkgs.nixlore.dev>
-References: <427062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apr: unpin autotools
+Date: Sat, 02 Aug 2025 20:32:52 +0000
+Message-ID: <427310.merged.1754166772@nixpkgs.nixlore.dev>
+In-Reply-To: <427310@nixpkgs.nixlore.dev>
+References: <427310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427062
-X-GitHub-Login: Brawl345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427310
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c569fbf96f05bbc9f28467fe6fe330bf73919b7f.
