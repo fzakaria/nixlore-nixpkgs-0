@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipePackages.steampipe-plugin-aws: 1.19.0 -> 1.21.0
-Date: Sat, 02 Aug 2025 10:47:39 +0000
-Message-ID: <429799.merged.1754131659@nixpkgs.nixlore.dev>
-In-Reply-To: <429799@nixpkgs.nixlore.dev>
-References: <429799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uv: init
+Date: Sat, 02 Aug 2025 12:15:52 +0000
+Message-ID: <429813.c3146468315@nixpkgs.nixlore.dev>
+In-Reply-To: <429813@nixpkgs.nixlore.dev>
+References: <429813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429799
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429813#issuecomment-3146468315
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4516016077f1cf6b319a8b537794be100d6a3c2.
+@GaetanLepage @Prince213 Any thoughts on this?
