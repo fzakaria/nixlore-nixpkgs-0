@@ -1,17 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_6: init 3.6.4
-Date: Sat, 02 Aug 2025 20:32:39 +0000
-Message-ID: <430436.c3146711245@nixpkgs.nixlore.dev>
-In-Reply-To: <430436@nixpkgs.nixlore.dev>
-References: <430436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: standardize descriptions according to style guide
+Date: Sat, 02 Aug 2025 20:32:53 +0000
+Message-ID: <430180.rc2249386733@nixpkgs.nixlore.dev>
+In-Reply-To: <430180.rc2249268103@nixpkgs.nixlore.dev>
+References: <430180@nixpkgs.nixlore.dev> <430180.rc2249268103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430436#issuecomment-3146711245
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430180#discussion_r2249386733
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was under the impression that @offlinehacker is also an etcd maintainer?
+> diff --git a/pkgs/by-name/ca/carl/package.nix b/pkgs/by-name/ca/carl/package.nix
+> @@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
+>    cargoHash = "sha256-kzHMjrLCiiMLMTSozKq5jMWq3rGb+xsXhZoOuod7qGE=";
+>  
+>    meta = {
+> -    description = "cal(1) with more features and written in rust";
+> +    description = "'cal' with more features and written in rust";
 
-Maintainer of past versions yes. But it's inactive AFAIK. I don't recall seeing him for a *long* while. Since this is a new package at top-level I'm not adding him unless he shows up. I wish he was active since we are always in need of maintainers here but ghost maintainers aren't helpful.
+Should I revert until we standardize this? I think commands should be put in quotes.
