@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Partially revert "nixos/kernel: Allow controlling modules with attrsets"
-Date: Sat, 02 Aug 2025 18:09:42 +0000
-Message-ID: <430429.c3146649278@nixpkgs.nixlore.dev>
-In-Reply-To: <430429@nixpkgs.nixlore.dev>
-References: <430429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] semantic-release: 24.2.5 -> 24.2.7
+Date: Sat, 02 Aug 2025 18:10:56 +0000
+Message-ID: <430209.c3146649845@nixpkgs.nixlore.dev>
+In-Reply-To: <430209@nixpkgs.nixlore.dev>
+References: <430209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430429#issuecomment-3146649278
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430209#issuecomment-3146649845
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Marking this as a draft since in principle we don't need to revert *all* of this, just the explicitly loaded `kernelModules` lists.~~ Done
+Make sure to rename the commit as well (the PR title is correct), title conventions apply to both commits and PRs
