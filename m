@@ -1,98 +1,116 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/59] material-kwin-decoration: drop
-Date: Sat, 02 Aug 2025 07:02:33 +0000
-Message-ID: <430298.patch.9344fa432594@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/59] peruse: drop
+Date: Sat, 02 Aug 2025 07:02:34 +0000
+Message-ID: <430298.patch.92641e253958@nixpkgs.nixlore.dev>
 In-Reply-To: <430298@nixpkgs.nixlore.dev>
 References: <430298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/9344fa43259410109f1c8fcaf89d99e08bc43108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/92641e253958557d97c20ca63b26550d5d2bd894
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not ported to Plasma 6.
+Old, Qt5, unmaintained.
 ---
- .../ma/material-kwin-decoration/package.nix   | 59 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- 2 files changed, 1 insertion(+), 59 deletions(-)
- delete mode 100644 pkgs/by-name/ma/material-kwin-decoration/package.nix
+ pkgs/tools/misc/peruse/default.nix | 63 ------------------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ pkgs/top-level/all-packages.nix    |  2 -
+ 3 files changed, 1 insertion(+), 65 deletions(-)
+ delete mode 100644 pkgs/tools/misc/peruse/default.nix
 
-diff --git a/pkgs/by-name/ma/material-kwin-decoration/package.nix b/pkgs/by-name/ma/material-kwin-decoration/package.nix
+diff --git a/pkgs/tools/misc/peruse/default.nix b/pkgs/tools/misc/peruse/default.nix
 deleted file mode 100644
-index 6d005b7a838d..000000000000
---- a/pkgs/by-name/ma/material-kwin-decoration/package.nix
+index ece14a96056d..000000000000
+--- a/pkgs/tools/misc/peruse/default.nix
 +++ /dev/null
-@@ -1,59 +0,0 @@
+@@ -1,63 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchFromGitHub,
--  cmake,
--  libsForQt5,
--  unstableGitUpdater,
+-  fetchurl,
+-  lib,
+-  extra-cmake-modules,
+-  kdoctools,
+-  wrapQtAppsHook,
+-  baloo,
+-  karchive,
+-  kconfig,
+-  kcrash,
+-  kfilemetadata,
+-  kinit,
+-  kirigami2,
+-  knewstuff,
+-  okular,
+-  plasma-framework,
 -}:
 -
--stdenv.mkDerivation {
--  pname = "material-kwin-decoration";
--  version = "7-unstable-2023-01-15";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "peruse";
+-  # while technically a beta, the latest release is from 2016 and doesn't build without a lot of
+-  # patching
+-  version = "1.80";
 -
--  src = fetchFromGitHub {
--    owner = "Zren";
--    repo = "material-decoration";
--    rev = "0e989e5b815b64ee5bca989f983da68fa5556644";
--    hash = "sha256-Ncn5jxkuN4ZBWihfycdQwpJ0j4sRpBGMCl6RNiH4mXg=";
+-  src = fetchurl {
+-    url = "mirror://kde/stable/peruse/peruse-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-xnSVnKF20jbxVoFW41A22NZWVZUry/F7G+Ts5NK6M1E=";
 -  };
--
--  # Remove -Werror since it uses deprecated methods
--  postPatch = ''
--    substituteInPlace ./CMakeLists.txt \
--      --replace "add_definitions (-Wall -Werror)" "add_definitions (-Wall)"
--  '';
 -
 -  nativeBuildInputs = [
--    cmake
--  ]
--  ++ (with libsForQt5; [
 -    extra-cmake-modules
+-    kdoctools
 -    wrapQtAppsHook
--  ]);
--
--  buildInputs = with libsForQt5; [
--    qtx11extras
--    kcoreaddons
--    kguiaddons
--    kdecoration
--    kconfig
--    kconfigwidgets
--    kwindowsystem
--    kiconthemes
--    kwayland
 -  ];
 -
--  passthru = {
--    updateScript = unstableGitUpdater {
--      tagPrefix = "v";
--    };
--  };
+-  propagatedBuildInputs = [
+-    baloo
+-    karchive
+-    kconfig
+-    kcrash
+-    kfilemetadata
+-    kinit
+-    kirigami2
+-    knewstuff
+-    okular
+-    plasma-framework
+-  ];
 -
--  meta = {
--    description = "Material-ish window decoration theme for KWin";
--    homepage = "https://github.com/Zren/material-decoration";
--    license = lib.licenses.gpl2;
--    maintainers = with lib.maintainers; [ nickcao ];
+-  # the build is otherwise crazy loud
+-  cmakeFlags = [ "-Wno-dev" ];
+-
+-  pathsToLink = [ "/etc/xdg/peruse.knsrc" ];
+-
+-  meta = with lib; {
+-    description = "Comic book reader";
+-    homepage = "https://peruse.kde.org";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ peterhoeg ];
+-    mainProgram = "peruse";
+-    inherit (kirigami2.meta) platforms;
 -  };
--}
+-})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a17e755f1070..a2b4cb1308a9 100644
+index a2b4cb1308a9..dd2a91d05ca8 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1291,6 +1291,7 @@ mapAliases {
-   marwaita-ubuntu = lib.warnOnInstantiate "marwaita-ubuntu has been renamed to marwaita-orange" marwaita-orange; # Added 2024-07-08
-   marwaita-pop_os = lib.warnOnInstantiate "marwaita-pop_os has been renamed to marwaita-yellow" marwaita-yellow; # Added 2024-10-29
-   masari = throw "masari has been removed as it was abandoned upstream"; # Added 2024-07-11
-+  material-kwin-decoration = throw "'material-kwin-decoration' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
-   mathematica9 = throw "mathematica9 has been removed as it was obsolete, broken, and depended on OpenCV 2"; # Added 2024-08-20
-   mathematica10 = throw "mathematica10 has been removed as it was obsolete, broken, and depended on OpenCV 2"; # Added 2024-08-20
-   mathematica11 = throw "mathematica11 has been removed as it was obsolete, broken, and depended on OpenCV 2"; # Added 2024-08-20
+@@ -1598,6 +1598,7 @@ mapAliases {
+   pentablet-driver = xp-pen-g430-driver; # Added 2022-06-23
+   perldevel = throw "'perldevel' has been dropped due to lack of updates in nixpkgs and lack of consistent support for devel versions by 'perl-cross' releases, use 'perl' instead";
+   perldevelPackages = perldevel;
++  peruse = throw "'peruse' has been removed as it depends on KDE Gear 5, which has reached EOL"; # Added 2025-08-20
+   petrinizer = throw "'petrinizer' has been removed, as it was broken and unmaintained"; # added 2024-05-09
+   pg-gvm = throw "pg-gvm has been moved to postgresql.pkgs.pg-gvm to make it work with all versions of PostgreSQL"; # added 2024-11-30
+   pgadmin = pgadmin4;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index adc750bec6ef..1979d5de80a8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3347,8 +3347,6 @@ with pkgs;
+ 
+   kwalletcli = libsForQt5.callPackage ../tools/security/kwalletcli { };
+ 
+-  peruse = libsForQt5.callPackage ../tools/misc/peruse { };
+-
+   ksmoothdock = libsForQt5.callPackage ../applications/misc/ksmoothdock { };
+ 
+   libcoap = callPackage ../applications/networking/libcoap {
