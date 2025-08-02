@@ -1,17 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.systems, windows: Add MinGW tuple
-Date: Sat, 02 Aug 2025 17:56:06 +0000
-Message-ID: <430184.c3146642968@nixpkgs.nixlore.dev>
-In-Reply-To: <430184@nixpkgs.nixlore.dev>
-References: <430184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.certbot-nginx: init at 4.0.0
+Date: Sat, 02 Aug 2025 17:57:45 +0000
+Message-ID: <430379.c3146643634@nixpkgs.nixlore.dev>
+In-Reply-To: <430379@nixpkgs.nixlore.dev>
+References: <430379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430184#issuecomment-3146642968
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430379#issuecomment-3146643634
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think the forth component needs to distinguish between ABI-compatible options.
+> Should we also include it in certbot-full?
 
-For example (sort of), back int he day there was Debian GNU/kfreebsd, using glibc. (Not our like our BSD support using matching BSD kernels and libcs.) The config they used is `i386-kfreebsd-gnu`, and I don't think that was ABI compatible with regular FreeBSD very much (even if they both use the Itanium C++ ABI).
+I think yes, I didn't see the `certbot-full` package.
