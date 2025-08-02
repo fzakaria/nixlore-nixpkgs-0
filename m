@@ -1,49 +1,29 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] etcd_3_5: 3.5.21 -> 3.5.22
-Date: Sat, 02 Aug 2025 13:02:50 +0000
-Message-ID: <430176.c3146490858@nixpkgs.nixlore.dev>
-In-Reply-To: <430176@nixpkgs.nixlore.dev>
-References: <430176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: add pixi-editor package
+Date: Sat, 02 Aug 2025 13:04:07 +0000
+Message-ID: <430369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430176#issuecomment-3146490858
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430369
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes #430314 (eventually).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+First draft for a package. I have no idea what I'm doing tbh. Not familiar with .NET.
 
-Command: `nixpkgs-review pr 430176`
+Currently I'm blocked by the following error when I try to build:
 
-Logs: https://github.com/dtomvan/nixpkgs-review-gha/actions/runs/16693821471
+```
+/nix/store/y8k05b19qi26l75llckkh6gksd0wdyfa-dotnet-sdk-8.0.412/share/dotnet/sdk/8.0.412/Sdks/Microsoft.NET.Sdk/targets/Microsoft.PackageDependencyResolution.targets(266,5): error NETSDK1004: Assets file '/build/source/src/PixiEditor.Linux/obj/project.assets.json' not found. Run a NuGet package restore to generate this file. [/build/source/src/PixiEditor.Linux/PixiEditor.Linux.csproj]
+```
 
----
-### `x86_64-linux`
+Can someone help? @NixOS/dotnet 
 
-  :white_check_mark: 1 package built:
-
-- etcd (etcd_3_5)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- etcd (etcd_3_5)
+FYI: I'm on linux-aarch64
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- etcd (etcd_3_5)
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- etcd (etcd_3_5)
+GitHub: https://github.com/NixOS/nixpkgs/pull/430369
+base-commit: 37c8670ed90543737cc93035b8efd9c819da635f
