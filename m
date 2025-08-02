@@ -1,25 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: standardize descriptions according to style guide
-Date: Sat, 02 Aug 2025 14:47:13 +0000
-Message-ID: <430180.rc2249270285@nixpkgs.nixlore.dev>
-In-Reply-To: <430180.patch.a4e756ed03b1@nixpkgs.nixlore.dev>
-References: <430180@nixpkgs.nixlore.dev> <430180.patch.a4e756ed03b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wttrbar: Add OpenSSL dependency
+Date: Sat, 02 Aug 2025 14:48:29 +0000
+Message-ID: <430376.c3146547731@nixpkgs.nixlore.dev>
+In-Reply-To: <430376@nixpkgs.nixlore.dev>
+References: <430376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430180#discussion_r2249270285
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430376#issuecomment-3146547731
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pat/package.nix b/pkgs/by-name/pa/pat/package.nix
-> @@ -38,7 +38,7 @@ buildGoModule rec {
->    '';
->  
->    meta = with lib; {
-> -    description = "Pat is a cross platform Winlink client written in Go";
-> +    description = "A cross platform Winlink client written in Go";
+> wttrbar build currently fails because it requires OpenSSL through the following dependency chain:
 
-```suggestion
-    description = "Cross platform Winlink client written in Go";
-```
+Where are you seeing a failure? Oh nvm I see hydra saying it failed for linux. Weird..
