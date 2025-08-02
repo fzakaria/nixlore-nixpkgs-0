@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: 0.0.102 -> 0.0.103
-Date: Sat, 02 Aug 2025 01:31:03 +0000
-Message-ID: <430255.patch.d7061139902c@nixpkgs.nixlore.dev>
-In-Reply-To: <430255@nixpkgs.nixlore.dev>
-References: <430255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exegol: 4.3.11 -> 5.1.1
+Date: Sat, 02 Aug 2025 01:39:12 +0000
+Message-ID: <430154.c3146102700@nixpkgs.nixlore.dev>
+In-Reply-To: <430154@nixpkgs.nixlore.dev>
+References: <430154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430255/commits/d7061139902c96360d47b3b43b18b265cc9e23f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430154#issuecomment-3146102700
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> `exegol4` binary running the subcommand `info` is showing version 5.1.1, I'm not sure as to why exactly :
+> https://private-user-images.githubusercontent.com/14914796/473558857-d6f661a4-cbb8-483f-8d1e-aac60e4f89ce.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NTQwOTg1OTYsIm5iZiI6MTc1NDA5ODI5NiwicGF0aCI6Ii8xNDkxNDc5Ni80NzM1NTg4NTctZDZmNjYxYTQtY2JiOC00ODNmLThkMWUtYWFjNjBlNGY4OWNlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTA4MDIlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUwODAyVDAxMzEzNlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPThjMzFlMjhkNjE5N2I4Yzk2MDQwMWM5YTIxYzM2OTZlZjhhNjM4Y2ZjMzJmMzA3OTg2ZDY2ZDQ1OTVmNGU0ZjImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.5zQ8Sw5w-Qa26WFKJzQfw6jDGVfmHxhbBWS8s3H3eG8
+>
+> If you have some time to investigate why @Moraxyc
+>
+> The other `exegol` binary is all good as well, I'll approve once `exegol4` package shows up as `exegol` version `4.3.11`.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index c7ef0f2ec94e..ff922f8348db 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -9,7 +9,7 @@ let
-   versions =
-     if stdenv.hostPlatform.isLinux then
-       {
--        stable = "0.0.102";
-+        stable = "0.0.103";
-         ptb = "0.0.152";
-         canary = "0.0.723";
-         development = "0.0.84";
-@@ -26,7 +26,7 @@ let
-     x86_64-linux = {
-       stable = fetchurl {
-         url = "https://stable.dl2.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
--        hash = "sha256-xnl67Ty9uuAjOV5eWnR7xG+PR5J4M7nYc1hjRBjbaOI=";
-+        hash = "sha256-WNLyBBQFqAEiPpv1JpoFrgKgCH3PBOTxFWxdHcqNAl8=";
-       };
-       ptb = fetchurl {
-         url = "https://ptb.dl2.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+I was only able to reproduce this inside a `nixpkgs-review nix-shell`. I suspect it might be caused by conflicting environment variables, since both exegol4 and exegol executables share the same name (exegol). Building and using exegol4 directly does not seem to cause any issues.
+```
+➜ nom build .#exegol4
+Finished at 09:38:45 after 1s
+
+➜ ./result/bin/exegol info
+[*] Exegol is currently in version v4.3.11
+```
