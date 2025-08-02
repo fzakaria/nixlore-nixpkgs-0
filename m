@@ -1,21 +1,55 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_6: init 3.6.4
-Date: Sat, 02 Aug 2025 20:45:43 +0000
-Message-ID: <430436.c3146716044@nixpkgs.nixlore.dev>
-In-Reply-To: <430436@nixpkgs.nixlore.dev>
-References: <430436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unrar: 7.1.9 -> 7.1.10
+Date: Sat, 02 Aug 2025 20:46:01 +0000
+Message-ID: <430474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430436#issuecomment-3146716044
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430474
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nits for days (I understand most of those are also applicable to other etcd derivations so I guess they are best addressed once we do introduce a `common.nix` or the like).
+https://www.rarlab.com/rar_add.htm
 
-First, I'm happy you are here. Please, understand my comment as informative and not really complaining. :-)
+## Things done
 
-`etcd` upkeep in nixpkgs is delayed/lacking. If you check history, you'll see I have done lots of upkeep for it. But I don't aim for perfection because I don't have the time/priority for sorting everything. I try to move things forward as much as possible, particularly the most critical parts. By now I've given up on the expectation of perfection. As usual, the wants are many, but the capabilities are limited. And I agree, update script, tests, and even package could be abstracted. Also, other things.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-If I did not upstream this PR without tests, what would happen is eventual code drift. Then, next time I'd have to sort the code drift instead of tackling tests, or something else. I'd rather do multiple iterations of contributions than try to sort everything at once and fail. The review also happens to be easier. The PR is incremental since most is a copy and paste of what already exist. The priority would be to have the package available and working. Whenever clean-up happens, it would happen from having a solid working reference which is better. (Only refactoring. No updates or extra things.)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430474
+base-commit: c569fbf96f05bbc9f28467fe6fe330bf73919b7f
