@@ -2,26 +2,18 @@ From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hypercore: 11.11.0 -> 11.11.2
 Date: Sat, 02 Aug 2025 20:39:36 +0000
-Message-ID: <430465.c3146713921@nixpkgs.nixlore.dev>
+Message-ID: <430465.r3081229085@nixpkgs.nixlore.dev>
 In-Reply-To: <430465@nixpkgs.nixlore.dev>
 References: <430465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430465#issuecomment-3146713921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430465#pullrequestreview-3081229085
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 430465`
-Commit: `68255dbddfa7c6c6985da563b7ead4a00a442b85`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hypercore
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
