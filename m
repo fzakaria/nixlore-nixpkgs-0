@@ -1,200 +1,294 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/59] nixos: remove Plasma 5
-Date: Sat, 02 Aug 2025 07:02:04 +0000
-Message-ID: <430298.patch.15a586f29d59@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/59] nixos: remove Deepin
+Date: Sat, 02 Aug 2025 07:02:05 +0000
+Message-ID: <430298.patch.314fe5f12f46@nixpkgs.nixlore.dev>
 In-Reply-To: <430298@nixpkgs.nixlore.dev>
 References: <430298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/15a586f29d593dfd030dca1c0c6e7c257ca26d15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/314fe5f12f46e864ed9e41471680d8dba0c77acd
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...llation-cd-graphical-calamares-plasma5.nix |  53 --
- ...lation-cd-graphical-plasma5-new-kernel.nix |   7 -
- .../installation-cd-graphical-plasma5.nix     |  50 --
- nixos/modules/rename.nix                      |   6 +
+ nixos/modules/module-list.nix                 |   4 -
+ nixos/modules/rename.nix                      |  10 +
+ .../services/desktops/deepin/app-services.nix |  46 ----
+ .../services/desktops/deepin/dde-api.nix      |  51 ----
+ .../services/desktops/deepin/dde-daemon.nix   |  41 ---
+ .../desktops/deepin/deepin-anything.nix       |  43 ----
+ .../services/x11/desktop-managers/deepin.nix  | 233 ------------------
  .../services/x11/desktop-managers/default.nix |   1 -
- .../services/x11/desktop-managers/plasma5.nix | 635 ------------------
- nixos/tests/all-tests.nix                     |   2 -
- nixos/tests/plasma-bigscreen.nix              |  41 --
- nixos/tests/plasma5-systemd-start.nix         |  46 --
- nixos/tests/plasma5.nix                       |  70 --
- 10 files changed, 6 insertions(+), 905 deletions(-)
- delete mode 100644 nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix
- delete mode 100644 nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5-new-kernel.nix
- delete mode 100644 nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix
- delete mode 100644 nixos/modules/services/x11/desktop-managers/plasma5.nix
- delete mode 100644 nixos/tests/plasma-bigscreen.nix
- delete mode 100644 nixos/tests/plasma5-systemd-start.nix
- delete mode 100644 nixos/tests/plasma5.nix
+ nixos/release.nix                             |   9 -
+ nixos/tests/all-tests.nix                     |   1 -
+ nixos/tests/deepin.nix                        |  55 -----
+ nixos/tests/terminal-emulators.nix            |   2 -
+ .../src/config/modules/packagechooser.conf    |   8 -
+ .../src/modules/nixos/main.py                 |  11 -
+ 14 files changed, 10 insertions(+), 505 deletions(-)
+ delete mode 100644 nixos/modules/services/desktops/deepin/app-services.nix
+ delete mode 100644 nixos/modules/services/desktops/deepin/dde-api.nix
+ delete mode 100644 nixos/modules/services/desktops/deepin/dde-daemon.nix
+ delete mode 100644 nixos/modules/services/desktops/deepin/deepin-anything.nix
+ delete mode 100644 nixos/modules/services/x11/desktop-managers/deepin.nix
+ delete mode 100644 nixos/tests/deepin.nix
 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix
-deleted file mode 100644
-index 84d0ea44bb84..000000000000
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix
-+++ /dev/null
-@@ -1,53 +0,0 @@
--# This module defines a NixOS installation CD that contains X11 and
--# Plasma 5.
--
--{ lib, pkgs, ... }:
--
--{
--  imports = [ ./installation-cd-graphical-calamares.nix ];
--
--  isoImage.edition = lib.mkDefault "plasma5";
--
--  services.xserver.desktopManager.plasma5 = {
--    enable = true;
--  };
--
--  # Automatically login as nixos.
--  services.displayManager = {
--    sddm.enable = true;
--    autoLogin = {
--      enable = true;
--      user = "nixos";
--    };
--  };
--
--  environment.systemPackages = with pkgs; [
--    # Graphical text editor
--    plasma5Packages.kate
--  ];
--
--  system.activationScripts.installerDesktop =
--    let
--
--      # Comes from documentation.nix when xserver and nixos.enable are true.
--      manualDesktopFile = "/run/current-system/sw/share/applications/nixos-manual.desktop";
--
--      homeDir = "/home/nixos/";
--      desktopDir = homeDir + "Desktop/";
--
--    in
--    ''
--      mkdir -p ${desktopDir}
--      chown nixos ${homeDir} ${desktopDir}
--
--      ln -sfT ${manualDesktopFile} ${desktopDir + "nixos-manual.desktop"}
--      ln -sfT ${pkgs.gparted}/share/applications/gparted.desktop ${desktopDir + "gparted.desktop"}
--      ln -sfT ${pkgs.plasma5Packages.konsole}/share/applications/org.kde.konsole.desktop ${
--        desktopDir + "org.kde.konsole.desktop"
--      }
--      ln -sfT ${pkgs.calamares-nixos}/share/applications/calamares.desktop ${
--        desktopDir + "calamares.desktop"
--      }
--    '';
--
--}
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5-new-kernel.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5-new-kernel.nix
-deleted file mode 100644
-index d98325a99ac2..000000000000
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5-new-kernel.nix
-+++ /dev/null
-@@ -1,7 +0,0 @@
--{ pkgs, ... }:
--
--{
--  imports = [ ./installation-cd-graphical-plasma5.nix ];
--
--  boot.kernelPackages = pkgs.linuxPackages_latest;
--}
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix
-deleted file mode 100644
-index f41d34c65e79..000000000000
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix
-+++ /dev/null
-@@ -1,50 +0,0 @@
--# This module defines a NixOS installation CD that contains X11 and
--# Plasma 5.
--
--{ lib, pkgs, ... }:
--
--{
--  imports = [ ./installation-cd-graphical-base.nix ];
--
--  isoImage.edition = lib.mkDefault "plasma5";
--
--  services.xserver.desktopManager.plasma5 = {
--    enable = true;
--  };
--
--  # Automatically login as nixos.
--  services.displayManager = {
--    sddm.enable = true;
--    autoLogin = {
--      enable = true;
--      user = "nixos";
--    };
--  };
--
--  environment.systemPackages = with pkgs; [
--    # Graphical text editor
--    plasma5Packages.kate
--  ];
--
--  system.activationScripts.installerDesktop =
--    let
--
--      # Comes from documentation.nix when xserver and nixos.enable are true.
--      manualDesktopFile = "/run/current-system/sw/share/applications/nixos-manual.desktop";
--
--      homeDir = "/home/nixos/";
--      desktopDir = homeDir + "Desktop/";
--
--    in
--    ''
--      mkdir -p ${desktopDir}
--      chown nixos ${homeDir} ${desktopDir}
--
--      ln -sfT ${manualDesktopFile} ${desktopDir + "nixos-manual.desktop"}
--      ln -sfT ${pkgs.gparted}/share/applications/gparted.desktop ${desktopDir + "gparted.desktop"}
--      ln -sfT ${pkgs.plasma5Packages.konsole}/share/applications/org.kde.konsole.desktop ${
--        desktopDir + "org.kde.konsole.desktop"
--      }
--    '';
--
--}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8713082efb4c..9415089e180e 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -543,10 +543,6 @@
+   ./services/desktops/blueman.nix
+   ./services/desktops/bonsaid.nix
+   ./services/desktops/cpupower-gui.nix
+-  ./services/desktops/deepin/app-services.nix
+-  ./services/desktops/deepin/dde-api.nix
+-  ./services/desktops/deepin/dde-daemon.nix
+-  ./services/desktops/deepin/deepin-anything.nix
+   ./services/desktops/dleyna.nix
+   ./services/desktops/espanso.nix
+   ./services/desktops/flatpak.nix
 diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 8ab897ecba56..4934df421eeb 100644
+index 4934df421eeb..d2c016861133 100644
 --- a/nixos/modules/rename.nix
 +++ b/nixos/modules/rename.nix
-@@ -265,6 +265,12 @@ in
-       LightDM. Please use the services.displayManager.autoLogin options
-       instead, or any other display manager in NixOS as they all support auto-login.
-     '')
+@@ -127,6 +127,10 @@ in
+       "services"
+       "dd-agent"
+     ] "dd-agent was removed from nixpkgs in favor of the newer datadog-agent.")
++    (mkRemovedOptionModule [
++      "services"
++      "deepin"
++    ] "the Deepin desktop environment has been removed from nixpkgs due to lack of maintenance.")
+     (mkRemovedOptionModule [ "services" "dnscrypt-proxy" ] "Use services.dnscrypt-proxy2 instead")
+     (mkRemovedOptionModule [ "services" "dnscrypt-wrapper" ] ''
+       The dnscrypt-wrapper module was removed since the project has been effectively unmaintained since 2018;
+@@ -271,6 +275,12 @@ in
+       "desktopManager"
+       "plasma5"
+     ] "the Plasma 5 desktop environment has been removed from nixpkgs, as it has reached EOL upstream.")
 +    (mkRemovedOptionModule [
 +      "services"
 +      "xserver"
 +      "desktopManager"
-+      "plasma5"
-+    ] "the Plasma 5 desktop environment has been removed from nixpkgs, as it has reached EOL upstream.")
++      "deepin"
++    ] "the Deepin desktop environment has been removed from nixpkgs due to lack of maintenance.")
      (mkRemovedOptionModule [ "services" "xserver" "multitouch" ] ''
        services.xserver.multitouch (which uses xf86_input_mtrack) has been removed
        as the underlying package isn't being maintained. Working alternatives are
-diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
-index 9dbb9a42d4fa..6219d11fda05 100644
---- a/nixos/modules/services/x11/desktop-managers/default.nix
-+++ b/nixos/modules/services/x11/desktop-managers/default.nix
-@@ -26,7 +26,6 @@ in
-     ./xterm.nix
-     ./phosh.nix
-     ./xfce.nix
--    ./plasma5.nix
-     ../../desktop-managers/plasma6.nix
-     ./lumina.nix
-     ./lxqt.nix
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+diff --git a/nixos/modules/services/desktops/deepin/app-services.nix b/nixos/modules/services/desktops/deepin/app-services.nix
 deleted file mode 100644
-index db525adc8f7f..000000000000
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index 270889b66f92..000000000000
+--- a/nixos/modules/services/desktops/deepin/app-services.nix
 +++ /dev/null
-@@ -1,635 +0,0 @@
+@@ -1,46 +0,0 @@
+-{
+-  config,
+-  pkgs,
+-  lib,
+-  ...
+-}:
+-{
+-
+-  meta = {
+-    maintainers = lib.teams.deepin.members;
+-  };
+-
+-  ###### interface
+-
+-  options = {
+-
+-    services.deepin.app-services = {
+-
+-      enable = lib.mkEnableOption "service collection of DDE applications, including dconfig-center";
+-
+-    };
+-
+-  };
+-
+-  ###### implementation
+-
+-  config = lib.mkIf config.services.deepin.app-services.enable {
+-
+-    users.groups.dde-dconfig-daemon = { };
+-    users.users.dde-dconfig-daemon = {
+-      description = "Dconfig daemon user";
+-      home = "/var/lib/dde-dconfig-daemon";
+-      createHome = true;
+-      group = "dde-dconfig-daemon";
+-      isSystemUser = true;
+-    };
+-
+-    environment.systemPackages = [ pkgs.deepin.dde-app-services ];
+-    systemd.packages = [ pkgs.deepin.dde-app-services ];
+-    services.dbus.packages = [ pkgs.deepin.dde-app-services ];
+-
+-    environment.pathsToLink = [ "/share/dsg" ];
+-
+-  };
+-
+-}
+diff --git a/nixos/modules/services/desktops/deepin/dde-api.nix b/nixos/modules/services/desktops/deepin/dde-api.nix
+deleted file mode 100644
+index 9994c4359e9a..000000000000
+--- a/nixos/modules/services/desktops/deepin/dde-api.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{
+-  config,
+-  pkgs,
+-  lib,
+-  ...
+-}:
+-{
+-
+-  meta = {
+-    maintainers = lib.teams.deepin.members;
+-  };
+-
+-  ###### interface
+-
+-  options = {
+-
+-    services.deepin.dde-api = {
+-
+-      enable = lib.mkEnableOption ''
+-        the DDE API, which provides some dbus interfaces that is used for screen zone detecting,
+-        thumbnail generating, and sound playing in Deepin Desktop Environment
+-      '';
+-
+-    };
+-
+-  };
+-
+-  ###### implementation
+-
+-  config = lib.mkIf config.services.deepin.dde-api.enable {
+-
+-    environment.systemPackages = [ pkgs.deepin.dde-api ];
+-
+-    services.dbus.packages = [ pkgs.deepin.dde-api ];
+-
+-    systemd.packages = [ pkgs.deepin.dde-api ];
+-
+-    environment.pathsToLink = [ "/lib/deepin-api" ];
+-
+-    users.groups.deepin-sound-player = { };
+-    users.users.deepin-sound-player = {
+-      description = "Deepin sound player";
+-      home = "/var/lib/deepin-sound-player";
+-      createHome = true;
+-      group = "deepin-sound-player";
+-      isSystemUser = true;
+-    };
+-
+-  };
+-
+-}
+diff --git a/nixos/modules/services/desktops/deepin/dde-daemon.nix b/nixos/modules/services/desktops/deepin/dde-daemon.nix
+deleted file mode 100644
+index 809b2a3fec6d..000000000000
+--- a/nixos/modules/services/desktops/deepin/dde-daemon.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  config,
+-  pkgs,
+-  lib,
+-  ...
+-}:
+-{
+-
+-  meta = {
+-    maintainers = lib.teams.deepin.members;
+-  };
+-
+-  ###### interface
+-
+-  options = {
+-
+-    services.deepin.dde-daemon = {
+-
+-      enable = lib.mkEnableOption "daemon for handling the deepin session settings";
+-
+-    };
+-
+-  };
+-
+-  ###### implementation
+-
+-  config = lib.mkIf config.services.deepin.dde-daemon.enable {
+-
+-    environment.systemPackages = [ pkgs.deepin.dde-daemon ];
+-
+-    services.dbus.packages = [ pkgs.deepin.dde-daemon ];
+-
+-    services.udev.packages = [ pkgs.deepin.dde-daemon ];
+-
+-    systemd.packages = [ pkgs.deepin.dde-daemon ];
+-
+-    environment.pathsToLink = [ "/lib/deepin-daemon" ];
+-
+-  };
+-
+-}
+diff --git a/nixos/modules/services/desktops/deepin/deepin-anything.nix b/nixos/modules/services/desktops/deepin/deepin-anything.nix
+deleted file mode 100644
+index 9b69e6442edb..000000000000
+--- a/nixos/modules/services/desktops/deepin/deepin-anything.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{
+-  config,
+-  pkgs,
+-  lib,
+-  ...
+-}:
+-
+-{
+-
+-  meta = {
+-    maintainers = lib.teams.deepin.members;
+-  };
+-
+-  options = {
+-
+-    services.deepin.deepin-anything = {
+-
+-      enable = lib.mkEnableOption "deepin anything file search tool";
+-
+-    };
+-
+-  };
+-
+-  config = lib.mkIf config.services.deepin.dde-api.enable {
+-    environment.systemPackages = [ pkgs.deepin.deepin-anything ];
+-
+-    services.dbus.packages = [ pkgs.deepin.deepin-anything ];
+-
+-    users.groups.deepin-anything = { };
+-
+-    users.users.deepin-anything = {
+-      description = "Deepin Anything Server";
+-      home = "/var/lib/deepin-anything";
+-      createHome = true;
+-      group = "deepin-anything";
+-      isSystemUser = true;
+-    };
+-
+-    boot.extraModulePackages = [ config.boot.kernelPackages.deepin-anything-module ];
+-    boot.kernelModules = [ "vfs_monitor" ];
+-  };
+-
+-}
+diff --git a/nixos/modules/services/x11/desktop-managers/deepin.nix b/nixos/modules/services/x11/desktop-managers/deepin.nix
+deleted file mode 100644
+index 2735ef19aa77..000000000000
+--- a/nixos/modules/services/x11/desktop-managers/deepin.nix
++++ /dev/null
+@@ -1,233 +0,0 @@
 -{
 -  config,
 -  lib,
@@ -203,819 +297,394 @@ index db525adc8f7f..000000000000
 -  ...
 -}:
 -
+-with lib;
+-
 -let
 -  xcfg = config.services.xserver;
--  cfg = xcfg.desktopManager.plasma5;
+-  cfg = xcfg.desktopManager.deepin;
 -
--  # Use only for **internal** options.
--  # This is not exactly user-friendly.
--  kdeConfigurationType =
--    with types;
--    let
--      valueTypes =
--        (oneOf [
--          bool
--          float
--          int
--          str
--        ])
--        // {
--          description = "KDE Configuration value";
--          emptyValue.value = "";
--        };
--      set = (nullOr (lazyAttrsOf valueTypes)) // {
--        description = "KDE Configuration set";
--        emptyValue.value = { };
--      };
--    in
--    (lazyAttrsOf set)
--    // {
--      description = "KDE Configuration file";
--      emptyValue.value = { };
--    };
--
--  inherit (lib)
--    getBin
--    optionalAttrs
--    literalExpression
--    mkRemovedOptionModule
--    mkRenamedOptionModule
--    mkDefault
--    mkIf
--    mkMerge
--    mkOption
--    mkPackageOption
--    types
--    ;
--
--  activationScript = ''
--    ${set_XDG_CONFIG_HOME}
--
--    # The KDE icon cache is supposed to update itself automatically, but it uses
--    # the timestamp on the icon theme directory as a trigger. This doesn't work
--    # on NixOS because the timestamp never changes. As a workaround, delete the
--    # icon cache at login and session activation.
--    # See also: http://lists-archives.org/kde-devel/26175-what-when-will-icon-cache-refresh.html
--    rm -fv "$HOME"/.cache/icon-cache.kcache
--
--    # xdg-desktop-settings generates this empty file but
--    # it makes kbuildsyscoca5 fail silently. To fix this
--    # remove that menu if it exists.
--    rm -fv "''${XDG_CONFIG_HOME}"/menus/applications-merged/xdg-desktop-menu-dummy.menu
--
--    # Qt writes a weird ‘libraryPath’ line to
--    # ~/.config/Trolltech.conf that causes the KDE plugin
--    # paths of previous KDE invocations to be searched.
--    # Obviously using mismatching KDE libraries is potentially
--    # disastrous, so here we nuke references to the Nix store
--    # in Trolltech.conf.  A better solution would be to stop
--    # Qt from doing this wackiness in the first place.
--    trolltech_conf="''${XDG_CONFIG_HOME}/Trolltech.conf"
--    if [ -e "$trolltech_conf" ]; then
--      ${getBin pkgs.gnused}/bin/sed -i "$trolltech_conf" -e '/nix\\store\|nix\/store/ d'
--    fi
--
--    # Remove the kbuildsyscoca5 cache. It will be regenerated
--    # immediately after. This is necessary for kbuildsyscoca5 to
--    # recognize that software that has been removed.
--    rm -fv "$HOME"/.cache/ksycoca*
--
--    ${pkgs.plasma5Packages.kservice}/bin/kbuildsycoca5
--  '';
--
--  set_XDG_CONFIG_HOME = ''
--    # Set the default XDG_CONFIG_HOME if it is unset.
--    # Per the XDG Base Directory Specification:
--    # https://specifications.freedesktop.org/basedir-spec/latest
--    # 1. Never export this variable! If it is unset, then child processes are
--    # expected to set the default themselves.
--    # 2. Contaminate / if $HOME is unset; do not check if $HOME is set.
--    XDG_CONFIG_HOME=''${XDG_CONFIG_HOME:-$HOME/.config}
--  '';
--
+-  nixos-gsettings-overrides = pkgs.deepin.dde-gsettings-schemas.override {
+-    extraGSettingsOverridePackages = cfg.extraGSettingsOverridePackages;
+-    extraGSettingsOverrides = cfg.extraGSettingsOverrides;
+-  };
 -in
--
 -{
 -  options = {
--    services.xserver.desktopManager.plasma5 = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = "Enable the Plasma 5 (KDE 5) desktop environment.";
--      };
 -
--      phononBackend = mkOption {
--        type = types.enum [
--          "gstreamer"
--          "vlc"
--        ];
--        default = "vlc";
--        example = "gstreamer";
--        description = "Phonon audio backend to install.";
+-    services.xserver.desktopManager.deepin = {
+-      enable = mkEnableOption "Deepin desktop manager";
+-      extraGSettingsOverrides = mkOption {
+-        default = "";
+-        type = types.lines;
+-        description = "Additional gsettings overrides.";
 -      };
--
--      useQtScaling = mkOption {
--        type = types.bool;
--        default = false;
--        description = "Enable HiDPI scaling in Qt.";
--      };
--
--      runUsingSystemd = mkOption {
--        description = "Use systemd to manage the Plasma session";
--        type = types.bool;
--        default = true;
--      };
--
--      notoPackage = mkPackageOption pkgs "Noto fonts" {
--        default = [ "noto-fonts" ];
--        example = "noto-fonts-lgc-plus";
--      };
--
--      # Internally allows configuring kdeglobals globally
--      kdeglobals = mkOption {
--        internal = true;
--        default = { };
--        type = kdeConfigurationType;
--      };
--
--      # Internally allows configuring kwin globally
--      kwinrc = mkOption {
--        internal = true;
--        default = { };
--        type = kdeConfigurationType;
--      };
--
--      mobile.enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Enable support for running the Plasma Mobile shell.
--        '';
--      };
--
--      mobile.installRecommendedSoftware = mkOption {
--        type = types.bool;
--        default = true;
--        description = ''
--          Installs software recommended for use with Plasma Mobile, but which
--          is not strictly required for Plasma Mobile to run.
--        '';
--      };
--
--      bigscreen.enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Enable support for running the Plasma Bigscreen session.
--        '';
+-      extraGSettingsOverridePackages = mkOption {
+-        default = [ ];
+-        type = types.listOf types.path;
+-        description = "List of packages for which gsettings are overridden.";
 -      };
 -    };
--    environment.plasma5.excludePackages = mkOption {
--      description = "List of default packages to exclude from the configuration";
--      type = types.listOf types.package;
+-
+-    environment.deepin.excludePackages = mkOption {
 -      default = [ ];
--      example = literalExpression "[ pkgs.plasma5Packages.oxygen ]";
+-      type = types.listOf types.package;
+-      description = "List of default packages to exclude from the configuration";
 -    };
+-
 -  };
 -
--  imports = [
--    (mkRemovedOptionModule [
--      "services"
--      "xserver"
--      "desktopManager"
--      "plasma5"
--      "enableQt4Support"
--    ] "Phonon no longer supports Qt 4.")
--    (mkRemovedOptionModule [
--      "services"
--      "xserver"
--      "desktopManager"
--      "plasma5"
--      "supportDDC"
--    ] "DDC/CI is no longer supported upstream.")
--    (mkRenamedOptionModule
--      [ "services" "xserver" "desktopManager" "kde5" ]
--      [ "services" "xserver" "desktopManager" "plasma5" ]
--    )
--    (mkRenamedOptionModule
--      [ "services" "xserver" "desktopManager" "plasma5" "excludePackages" ]
--      [ "environment" "plasma5" "excludePackages" ]
--    )
--  ];
+-  config = mkIf cfg.enable {
+-    services.displayManager.sessionPackages = [ pkgs.deepin.dde-session ];
+-    services.displayManager.defaultSession = mkDefault "dde-x11";
 -
--  config = mkMerge [
--    # Common Plasma dependencies
--    (mkIf (cfg.enable || cfg.mobile.enable || cfg.bigscreen.enable) {
--      warnings = [
--        "Plasma 5 has been deprecated and will be removed in NixOS 25.11. Please migrate your configuration to Plasma 6."
--      ];
+-    # Update the DBus activation environment after launching the desktop manager.
+-    services.xserver.displayManager.sessionCommands = ''
+-      ${lib.getBin pkgs.dbus}/bin/dbus-update-activation-environment --systemd --all
+-    '';
 -
--      security.wrappers = {
--        kwin_wayland = {
--          owner = "root";
--          group = "root";
--          capabilities = "cap_sys_nice+ep";
--          source = "${getBin pkgs.plasma5Packages.kwin}/bin/kwin_wayland";
--        };
--      }
--      // optionalAttrs (!cfg.runUsingSystemd) {
--        start_kdeinit = {
--          setuid = true;
--          owner = "root";
--          group = "root";
--          source = "${getBin pkgs.plasma5Packages.kinit}/libexec/kf5/start_kdeinit";
--        };
--      };
+-    hardware.bluetooth.enable = mkDefault true;
+-    security.polkit.enable = true;
 -
--      qt.enable = true;
+-    services.deepin.dde-daemon.enable = mkForce true;
+-    services.deepin.dde-api.enable = mkForce true;
+-    services.deepin.app-services.enable = mkForce true;
 -
--      environment.systemPackages =
--        with pkgs.plasma5Packages;
--        let
--          requiredPackages = [
--            frameworkintegration
--            kactivities
--            kauth
--            kcmutils
--            kconfig
--            kconfigwidgets
--            kcoreaddons
--            kdoctools
--            kdbusaddons
--            kdeclarative
--            kded
--            kdesu
--            kdnssd
--            kemoticons
--            kfilemetadata
--            kglobalaccel
--            kguiaddons
--            kiconthemes
--            kidletime
--            kimageformats
--            kinit
--            kirigami2 # In system profile for SDDM theme. TODO: wrapper.
--            kio
--            kjobwidgets
--            knewstuff
--            knotifications
--            knotifyconfig
--            kpackage
--            kparts
--            kpeople
--            krunner
--            kservice
--            ktextwidgets
--            kwallet
--            kwallet-pam
--            kwalletmanager
--            kwayland
--            kwayland-integration
--            kwidgetsaddons
--            kxmlgui
--            kxmlrpcclient
--            plasma-framework
--            solid
--            sonnet
--            threadweaver
+-    services.colord.enable = mkDefault true;
+-    services.accounts-daemon.enable = mkDefault true;
+-    services.gvfs.enable = mkDefault true;
+-    services.gnome.glib-networking.enable = mkDefault true;
+-    services.gnome.gnome-keyring.enable = mkDefault true;
+-    services.gnome.gcr-ssh-agent.enable = mkDefault true;
+-    services.bamf.enable = mkDefault true;
 -
--            breeze-qt5
--            kactivitymanagerd
--            kde-cli-tools
--            kdecoration
--            kdeplasma-addons
--            kgamma5
--            khotkeys
--            kscreen
--            kscreenlocker
--            kwayland
--            kwin
--            kwrited
--            libkscreen
--            libksysguard
--            milou
--            plasma-integration
--            polkit-kde-agent
+-    services.libinput.enable = mkDefault true;
+-    services.udisks2.enable = true;
+-    services.upower.enable = mkDefault config.powerManagement.enable;
+-    networking.networkmanager.enable = mkDefault true;
+-    programs.dconf.enable = mkDefault true;
+-    programs.gnupg.agent.pinentryPackage = mkDefault pkgs.pinentry-qt;
 -
--            qqc2-breeze-style
--            qqc2-desktop-style
+-    fonts.packages = with pkgs; [ noto-fonts ];
+-    xdg.mime.enable = true;
+-    xdg.menus.enable = true;
+-    xdg.icons.enable = true;
+-    xdg.portal.enable = mkDefault true;
+-    xdg.portal.extraPortals = mkDefault [
+-      pkgs.xdg-desktop-portal-gtk
+-    ];
 -
--            plasma-desktop
--            plasma-workspace
--            plasma-workspace-wallpapers
+-    # https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1722839259
+-    xdg.portal.config.deepin.default = mkDefault [ "gtk" ];
 -
--            oxygen-sounds
+-    environment.sessionVariables = {
+-      NIX_GSETTINGS_OVERRIDES_DIR = "${nixos-gsettings-overrides}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas";
+-      DDE_POLKIT_AGENT_PLUGINS_DIRS = [ "${pkgs.deepin.dpa-ext-gnomekeyring}/lib/polkit-1-dde/plugins" ];
+-    };
 -
--            breeze-icons
--            pkgs.hicolor-icon-theme
+-    environment.pathsToLink = [
+-      "/lib/dde-dock/plugins"
+-      "/lib/dde-control-center"
+-      "/lib/dde-session-shell"
+-      "/lib/dde-file-manager"
+-      "/share/backgrounds"
+-      "/share/wallpapers"
+-      "/share/dde-daemon"
+-      "/share/dsg"
+-      "/share/deepin-themes"
+-      "/share/deepin"
+-      "/share/dde-shell"
+-    ];
 -
--            kde-gtk-config
--            breeze-gtk
+-    environment.etc = {
+-      "deepin-installer.conf".text = ''
+-        system_info_vendor_name="Copyright (c) 2003-2024 NixOS contributors"
+-      '';
+-    };
 -
--            qtvirtualkeyboard
+-    systemd.tmpfiles.rules = [
+-      "d /var/lib/AccountsService 0775 root root - -"
+-      "C /var/lib/AccountsService/icons 0775 root root - ${pkgs.deepin.dde-account-faces}/var/lib/AccountsService/icons"
+-    ];
 -
--            pkgs.xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
--          ];
--          optionalPackages = [
--            pkgs.aha # needed by kinfocenter for fwupd support
--            plasma-browser-integration
--            konsole
--            oxygen
--            (lib.getBin qttools) # Expose qdbus in PATH
--          ];
--        in
--        requiredPackages
--        ++ utils.removePackagesByName optionalPackages config.environment.plasma5.excludePackages
+-    security.pam.services.dde-lock.text = ''
+-      # original at {dde-session-shell}/etc/pam.d/dde-lock
+-      auth      substack      login
+-      account   include       login
+-      password  substack      login
+-      session   include       login
+-    '';
 -
--        # Phonon audio backend
--        ++ lib.optional (cfg.phononBackend == "gstreamer") pkgs.plasma5Packages.phonon-backend-gstreamer
--        ++ lib.optional (cfg.phononBackend == "vlc") pkgs.plasma5Packages.phonon-backend-vlc
+-    environment.systemPackages =
+-      with pkgs;
+-      with deepin;
+-      let
+-        requiredPackages = [
+-          pciutils # for dtkcore/startdde
+-          xdotool # for dde-daemon
+-          glib # for gsettings program / gdbus
+-          gtk3 # for gtk-launch program
+-          xdg-user-dirs # Update user dirs
+-          util-linux # runuser
+-          polkit_gnome
+-          librsvg # dde-api use rsvg-convert
+-          lshw # for dtkcore
+-          libsForQt5.kde-gtk-config # deepin-api/gtk-thumbnailer need
+-          libsForQt5.kglobalaccel
+-          xsettingsd # lightdm-deepin-greeter
+-          dtkcommon
+-          dtkcore
+-          dtkgui
+-          dtkwidget
+-          dtkdeclarative
+-          qt5platform-plugins
+-          qt6platform-plugins
+-          qt5integration
+-          qt6integration
+-          deepin-pw-check
 -
--        # Optional hardware support features
--        ++ lib.optionals config.hardware.bluetooth.enable [
--          bluedevil
--          bluez-qt
--          pkgs.openobex
--          pkgs.obexftp
--        ]
--        ++ lib.optional config.networking.networkmanager.enable plasma-nm
--        ++ lib.optional config.services.pulseaudio.enable plasma-pa
--        ++ lib.optional config.services.pipewire.pulse.enable plasma-pa
--        ++ lib.optional config.powerManagement.enable powerdevil
--        ++ lib.optional config.services.colord.enable pkgs.colord-kde
--        ++ lib.optional config.services.hardware.bolt.enable pkgs.plasma5Packages.plasma-thunderbolt
--        ++ lib.optional config.services.samba.enable kdenetwork-filesharing
--        ++ lib.optional config.services.xserver.wacom.enable pkgs.wacomtablet
--        ++ lib.optional config.services.flatpak.enable flatpak-kcm;
+-          dde-account-faces
+-          deepin-icon-theme
+-          deepin-desktop-theme
+-          deepin-sound-theme
+-          deepin-gtk-theme
+-          deepin-wallpapers
+-          deepin-desktop-base
 -
--      # Extra services for D-Bus activation
--      services.dbus.packages = [
--        pkgs.plasma5Packages.kactivitymanagerd
--      ];
--
--      environment.pathsToLink = [
--        # FIXME: modules should link subdirs of `/share` rather than relying on this
--        "/share"
--      ];
--
--      environment.etc."X11/xkb".source = xcfg.xkb.dir;
--
--      environment.sessionVariables = {
--        PLASMA_USE_QT_SCALING = mkIf cfg.useQtScaling "1";
--
--        # Needed for things that depend on other store.kde.org packages to install correctly,
--        # notably Plasma look-and-feel packages (a.k.a. Global Themes)
--        #
--        # FIXME: this is annoyingly impure and should really be fixed at source level somehow,
--        # but kpackage is a library so we can't just wrap the one thing invoking it and be done.
--        # This also means things won't work for people not on Plasma, but at least this way it
--        # works for SOME people.
--        KPACKAGE_DEP_RESOLVERS_PATH = "${pkgs.plasma5Packages.frameworkintegration.out}/libexec/kf5/kpackagehandlers";
--      };
--
--      # Enable GTK applications to load SVG icons
--      programs.gdk-pixbuf.modulePackages = [ pkgs.librsvg ];
--
--      fonts.packages = with pkgs; [
--        cfg.notoPackage
--        hack-font
--      ];
--      fonts.fontconfig.defaultFonts = {
--        monospace = [
--          "Hack"
--          "Noto Sans Mono"
+-          startdde
+-          dde-shell
+-          dde-launchpad
+-          dde-session-ui
+-          dde-session-shell
+-          dde-file-manager
+-          dde-control-center
+-          dde-network-core
+-          dde-clipboard
+-          dde-polkit-agent
+-          dpa-ext-gnomekeyring
+-          deepin-desktop-schemas
+-          deepin-kwin
+-          dde-session
+-          dde-widgets
+-          dde-appearance
+-          dde-application-manager
+-          deepin-service-manager
+-          dde-api-proxy
+-          dde-tray-loader
 -        ];
--        sansSerif = [ "Noto Sans" ];
--        serif = [ "Noto Serif" ];
--      };
+-        optionalPackages = [
+-          dde-calendar
+-          dde-grand-search
+-          deepin-terminal
+-          onboard # dde-dock plugin
+-          deepin-calculator
+-          deepin-compressor
+-          deepin-editor
+-          deepin-system-monitor
+-          deepin-shortcut-viewer
+-        ];
+-      in
+-      requiredPackages
+-      ++ utils.removePackagesByName optionalPackages config.environment.deepin.excludePackages;
 -
--      programs.gnupg.agent.pinentryPackage = mkDefault pkgs.pinentry-qt;
--      programs.ssh.askPassword = mkDefault "${pkgs.plasma5Packages.ksshaskpass.out}/bin/ksshaskpass";
+-    services.dbus.packages = with pkgs.deepin; [
+-      dde-shell
+-      dde-launchpad
+-      dde-session-ui
+-      dde-session-shell
+-      dde-file-manager
+-      dde-control-center
+-      dde-calendar
+-      dde-clipboard
+-      deepin-kwin
+-      deepin-pw-check
+-      dde-widgets
+-      dde-session
+-      dde-appearance
+-      dde-application-manager
+-      deepin-service-manager
+-      dde-grand-search
+-      dde-api-proxy
+-    ];
 -
--      # Enable helpful DBus services.
--      services.accounts-daemon.enable = true;
--      programs.dconf.enable = true;
--      # when changing an account picture the accounts-daemon reads a temporary file containing the image which systemsettings5 may place under /tmp
--      systemd.services.accounts-daemon.serviceConfig.PrivateTmp = false;
--      services.power-profiles-daemon.enable = mkDefault true;
--      services.system-config-printer.enable = mkIf config.services.printing.enable (mkDefault true);
--      services.udisks2.enable = true;
--      services.upower.enable = config.powerManagement.enable;
--      services.libinput.enable = mkDefault true;
--
--      # Extra UDEV rules used by Solid
--      services.udev.packages = [
--        # libmtp has "bin", "dev", "out" outputs. UDEV rules file is in "out".
--        pkgs.libmtp.out
--        pkgs.media-player-info
--      ];
--
--      # Enable screen reader by default
--      services.orca.enable = mkDefault true;
--
--      services.displayManager.sddm = {
--        theme = mkDefault "breeze";
--      };
--
--      security.pam.services.kde = {
--        allowNullPassword = true;
--      };
--
--      security.pam.services.login.kwallet.enable = true;
--
--      systemd.user.services = {
--        plasma-early-setup = mkIf cfg.runUsingSystemd {
--          description = "Early Plasma setup";
--          wantedBy = [ "graphical-session-pre.target" ];
--          serviceConfig.Type = "oneshot";
--          script = activationScript;
--        };
--      };
--
--      xdg.icons.enable = true;
--
--      xdg.portal.enable = true;
--      xdg.portal.extraPortals = [ pkgs.plasma5Packages.xdg-desktop-portal-kde ];
--      xdg.portal.configPackages = mkDefault [ pkgs.plasma5Packages.xdg-desktop-portal-kde ];
--      # xdg-desktop-portal-kde expects PipeWire to be running.
--      services.pipewire.enable = mkDefault true;
--
--      # Update the start menu for each user that is currently logged in
--      system.userActivationScripts.plasmaSetup = activationScript;
--
--      programs.firefox.nativeMessagingHosts.packages = [
--        pkgs.plasma5Packages.plasma-browser-integration
--      ];
--      programs.chromium.enablePlasmaBrowserIntegration = true;
--    })
--
--    (mkIf (cfg.kwinrc != { }) {
--      environment.etc."xdg/kwinrc".text = lib.generators.toINI { } cfg.kwinrc;
--    })
--
--    (mkIf (cfg.kdeglobals != { }) {
--      environment.etc."xdg/kdeglobals".text = lib.generators.toINI { } cfg.kdeglobals;
--    })
--
--    # Plasma Desktop
--    (mkIf cfg.enable {
--
--      # Seed our configuration into nixos-generate-config
--      system.nixos-generate-config.desktopConfiguration = [
--        ''
--          # Enable the Plasma 5 Desktop Environment.
--          services.displayManager.sddm.enable = true;
--          services.xserver.desktopManager.plasma5.enable = true;
--        ''
--      ];
--
--      services.displayManager.sessionPackages = [ pkgs.plasma5Packages.plasma-workspace ];
--      # Default to be `plasma` (X11) instead of `plasmawayland`, since plasma wayland currently has
--      # many tiny bugs.
--      # See: https://github.com/NixOS/nixpkgs/issues/143272
--      services.displayManager.defaultSession = mkDefault "plasma";
--
--      environment.systemPackages =
--        with pkgs.plasma5Packages;
--        let
--          requiredPackages = [
--            ksystemstats
--            kinfocenter
--            kmenuedit
--            plasma-systemmonitor
--            spectacle
--            systemsettings
--
--            dolphin
--            dolphin-plugins
--            ffmpegthumbs
--            kdegraphics-thumbnailers
--            kde-inotify-survey
--            kio-admin
--            kio-extras
--          ];
--          optionalPackages = [
--            ark
--            elisa
--            gwenview
--            okular
--            khelpcenter
--            print-manager
--          ];
--        in
--        requiredPackages
--        ++ utils.removePackagesByName optionalPackages config.environment.plasma5.excludePackages;
--
--      systemd.user.services = {
--        plasma-run-with-systemd = {
--          description = "Run KDE Plasma via systemd";
--          wantedBy = [ "basic.target" ];
--          serviceConfig.Type = "oneshot";
--          script = ''
--            ${set_XDG_CONFIG_HOME}
--
--            ${pkgs.plasma5Packages.kconfig}/bin/kwriteconfig5 \
--              --file startkderc --group General --key systemdBoot ${lib.boolToString cfg.runUsingSystemd}
--          '';
--        };
--      };
--    })
--
--    # Plasma Mobile
--    (mkIf cfg.mobile.enable {
--      assertions = [
--        {
--          # The user interface breaks without NetworkManager
--          assertion = config.networking.networkmanager.enable;
--          message = "Plasma Mobile requires NetworkManager.";
--        }
--        {
--          # The user interface breaks without bluetooth
--          assertion = config.hardware.bluetooth.enable;
--          message = "Plasma Mobile requires Bluetooth.";
--        }
--        {
--          # The user interface breaks without pulse
--          assertion =
--            config.services.pulseaudio.enable
--            || (config.services.pipewire.enable && config.services.pipewire.pulse.enable);
--          message = "Plasma Mobile requires a Pulseaudio compatible sound server.";
--        }
--      ];
--
--      environment.systemPackages =
--        with pkgs.plasma5Packages;
--        [
--          # Basic packages without which Plasma Mobile fails to work properly.
--          plasma-mobile
--          plasma-nano
--          pkgs.maliit-framework
--          pkgs.maliit-keyboard
--        ]
--        ++ lib.optionals (cfg.mobile.installRecommendedSoftware) (
--          with pkgs.plasma5Packages.plasmaMobileGear;
--          [
--            # Additional software made for Plasma Mobile.
--            alligator
--            angelfish
--            audiotube
--            calindori
--            kalk
--            kasts
--            kclock
--            keysmith
--            koko
--            krecorder
--            ktrip
--            kweather
--            plasma-dialer
--            plasma-phonebook
--            plasma-settings
--            spacebar
--          ]
--        );
--
--      # The following services are needed or the UI is broken.
--      hardware.bluetooth.enable = true;
--      networking.networkmanager.enable = true;
--      # Required for autorotate
--      hardware.sensor.iio.enable = lib.mkDefault true;
--
--      # Recommendations can be found here:
--      #  - https://invent.kde.org/plasma-mobile/plasma-phone-settings/-/tree/master/etc/xdg
--      # This configuration is the minimum required for Plasma Mobile to *work*.
--      services.xserver.desktopManager.plasma5 = {
--        kdeglobals = {
--          KDE = {
--            # This forces a numeric PIN for the lockscreen, which is the
--            # recommendation from upstream.
--            LookAndFeelPackage = lib.mkDefault "org.kde.plasma.phone";
--          };
--        };
--        kwinrc = {
--          "Wayland" = {
--            "InputMethod[$e]" = "/run/current-system/sw/share/applications/com.github.maliit.keyboard.desktop";
--            "VirtualKeyboardEnabled" = "true";
--          };
--          "org.kde.kdecoration2" = {
--            # No decorations (title bar)
--            NoPlugin = lib.mkDefault "true";
--          };
--        };
--      };
--
--      services.displayManager.sessionPackages = [ pkgs.plasma5Packages.plasma-mobile ];
--    })
--
--    # Plasma Bigscreen
--    (mkIf cfg.bigscreen.enable {
--      environment.systemPackages = with pkgs.plasma5Packages; [
--        plasma-nano
--        plasma-settings
--        plasma-bigscreen
--        plasma-remotecontrollers
--
--        aura-browser
--        plank-player
--
--        plasma-pa
--        plasma-nm
--        kdeconnect-kde
--      ];
--
--      services.displayManager.sessionPackages = [ pkgs.plasma5Packages.plasma-bigscreen ];
--
--      # required for plasma-remotecontrollers to work correctly
--      hardware.uinput.enable = true;
--    })
--  ];
--}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index ef183c57b3ac..30972cc6c516 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1189,9 +1189,7 @@ in
-   pinnwand = runTest ./pinnwand.nix;
-   plantuml-server = runTest ./plantuml-server.nix;
-   plasma-bigscreen = runTest ./plasma-bigscreen.nix;
--  plasma5 = runTest ./plasma5.nix;
-   plasma6 = runTest ./plasma6.nix;
--  plasma5-systemd-start = runTest ./plasma5-systemd-start.nix;
-   plausible = runTest ./plausible.nix;
-   playwright-python = runTest ./playwright-python.nix;
-   please = runTest ./please.nix;
-diff --git a/nixos/tests/plasma-bigscreen.nix b/nixos/tests/plasma-bigscreen.nix
-deleted file mode 100644
-index b429117b3a44..000000000000
---- a/nixos/tests/plasma-bigscreen.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{ pkgs, ... }:
--
--{
--  name = "plasma-bigscreen";
--  meta = with pkgs.lib.maintainers; {
--    maintainers = [
--      ttuegel
--      k900
+-    systemd.packages = with pkgs.deepin; [
+-      dde-shell
+-      dde-launchpad
+-      dde-file-manager
+-      dde-calendar
+-      dde-clipboard
+-      deepin-kwin
+-      dde-appearance
+-      dde-widgets
+-      dde-session
+-      dde-application-manager
+-      deepin-service-manager
+-      dde-api-proxy
 -    ];
 -  };
--
--  nodes.machine =
--    { ... }:
--
--    {
--      imports = [ ./common/user-account.nix ];
--      services.xserver.enable = true;
--      services.displayManager.sddm.enable = true;
--      services.displayManager.defaultSession = "plasma-bigscreen-x11";
--      services.xserver.desktopManager.plasma5.bigscreen.enable = true;
--      services.displayManager.autoLogin = {
--        enable = true;
--        user = "alice";
--      };
--
--      users.users.alice.extraGroups = [ "uinput" ];
--    };
--
--  testScript =
--    { nodes, ... }:
--    ''
--      with subtest("Wait for login"):
--          start_all()
--          machine.wait_for_file("/tmp/xauth_*")
--          machine.succeed("xauth merge /tmp/xauth_*")
--
--      with subtest("Check plasmashell started"):
--          machine.wait_until_succeeds("pgrep plasmashell")
--          machine.wait_for_window("Plasma Big Screen")
--    '';
 -}
-diff --git a/nixos/tests/plasma5-systemd-start.nix b/nixos/tests/plasma5-systemd-start.nix
-deleted file mode 100644
-index 6a62f356f839..000000000000
---- a/nixos/tests/plasma5-systemd-start.nix
-+++ /dev/null
-@@ -1,46 +0,0 @@
--{ pkgs, ... }:
+diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
+index 6219d11fda05..25fc53285aa7 100644
+--- a/nixos/modules/services/x11/desktop-managers/default.nix
++++ b/nixos/modules/services/x11/desktop-managers/default.nix
+@@ -38,7 +38,6 @@ in
+     ./cde.nix
+     ./cinnamon.nix
+     ./budgie.nix
+-    ./deepin.nix
+     ../../desktop-managers/lomiri.nix
+     ../../desktop-managers/cosmic.nix
+     ../../desktop-managers/gnome.nix
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 1000bf9c6bc7..207d76704b5e 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -623,15 +623,6 @@ rec {
+       }
+     );
+ 
+-    deepin = makeClosure (
+-      { ... }:
+-      {
+-        services.xserver.enable = true;
+-        services.xserver.displayManager.lightdm.enable = true;
+-        services.xserver.desktopManager.deepin.enable = true;
+-      }
+-    );
 -
+     # Linux/Apache/PostgreSQL/PHP stack.
+     lapp = makeClosure (
+       { pkgs, ... }:
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 30972cc6c516..9631036f035c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -423,7 +423,6 @@ in
+   dconf = runTest ./dconf.nix;
+   ddns-updater = runTest ./ddns-updater.nix;
+   deconz = runTest ./deconz.nix;
+-  deepin = runTest ./deepin.nix;
+   deluge = runTest ./deluge.nix;
+   dendrite = runTest ./matrix/dendrite.nix;
+   dependency-track = runTest ./dependency-track.nix;
+diff --git a/nixos/tests/deepin.nix b/nixos/tests/deepin.nix
+deleted file mode 100644
+index 677e58942079..000000000000
+--- a/nixos/tests/deepin.nix
++++ /dev/null
+@@ -1,55 +0,0 @@
+-{ pkgs, lib, ... }:
 -{
--  name = "plasma5-systemd-start";
--  meta = with pkgs.lib.maintainers; {
--    maintainers = [ oxalica ];
--  };
+-  name = "deepin";
+-
+-  meta.maintainers = lib.teams.deepin.members;
 -
 -  nodes.machine =
 -    { ... }:
--
 -    {
--      imports = [ ./common/user-account.nix ];
--      services.xserver = {
--        enable = true;
--        desktopManager.plasma5.enable = true;
--        desktopManager.plasma5.runUsingSystemd = true;
--      };
+-      imports = [
+-        ./common/user-account.nix
+-      ];
 -
--      services.displayManager = {
--        sddm.enable = true;
--        defaultSession = "plasma";
+-      virtualisation.memorySize = 2048;
+-
+-      services.xserver.enable = true;
+-
+-      services.xserver.displayManager = {
+-        lightdm.enable = true;
 -        autoLogin = {
 -          enable = true;
 -          user = "alice";
 -        };
 -      };
--    };
 -
--  testScript =
--    { nodes, ... }:
--    ''
--      with subtest("Wait for login"):
--          start_all()
--          machine.wait_for_file("/tmp/xauth_*")
--          machine.succeed("xauth merge /tmp/xauth_*")
--
--      with subtest("Check plasmashell started"):
--          machine.wait_until_succeeds("pgrep plasmashell")
--          machine.wait_for_window("^Desktop ")
--
--      status, result = machine.systemctl('--no-pager show plasma-plasmashell.service', user='alice')
--      assert status == 0, 'Service not found'
--      assert 'ActiveState=active' in result.split('\n'), 'Systemd service not active'
--    '';
--}
-diff --git a/nixos/tests/plasma5.nix b/nixos/tests/plasma5.nix
-deleted file mode 100644
-index 7fe677feae92..000000000000
---- a/nixos/tests/plasma5.nix
-+++ /dev/null
-@@ -1,70 +0,0 @@
--{ pkgs, ... }:
--
--{
--  name = "plasma5";
--  meta = with pkgs.lib.maintainers; {
--    maintainers = [ ttuegel ];
--  };
--
--  nodes.machine =
--    { ... }:
--
--    {
--      imports = [ ./common/user-account.nix ];
--      services.xserver.enable = true;
--      services.displayManager.sddm.enable = true;
--      services.displayManager.defaultSession = "plasma";
--      services.xserver.desktopManager.plasma5.enable = true;
--      environment.plasma5.excludePackages = [ pkgs.plasma5Packages.elisa ];
--      services.displayManager.autoLogin = {
--        enable = true;
--        user = "alice";
--      };
+-      services.xserver.desktopManager.deepin.enable = true;
 -    };
 -
 -  testScript =
 -    { nodes, ... }:
 -    let
 -      user = nodes.machine.users.users.alice;
--      xdo = "${pkgs.xdotool}/bin/xdotool";
 -    in
 -    ''
 -      with subtest("Wait for login"):
--          start_all()
--          machine.wait_for_file("/tmp/xauth_*")
--          machine.succeed("xauth merge /tmp/xauth_*")
--
--      with subtest("Check plasmashell started"):
--          machine.wait_until_succeeds("pgrep plasmashell")
--          machine.wait_for_window("^Desktop ")
--
--      with subtest("Check that KDED is running"):
--          machine.succeed("pgrep kded5")
+-          machine.wait_for_x()
+-          machine.wait_for_file("${user.home}/.Xauthority")
+-          machine.succeed("xauth merge ${user.home}/.Xauthority")
 -
 -      with subtest("Check that logging in has given the user ownership of devices"):
 -          machine.succeed("getfacl -p /dev/snd/timer | grep -q ${user.name}")
 -
--      with subtest("Ensure Elisa is not installed"):
--          machine.fail("which elisa")
+-      with subtest("Check if Deepin session components actually start"):
+-          machine.wait_until_succeeds("pgrep -f dde-session-daemon")
+-          machine.wait_for_window("dde-session-daemon")
+-          machine.wait_until_succeeds("pgrep -f dde-desktop")
+-          machine.wait_for_window("dde-desktop")
 -
--      machine.succeed("su - ${user.name} -c 'xauth merge /tmp/xauth_*'")
--
--      with subtest("Run Dolphin"):
--          machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 dolphin >&2 &'")
--          machine.wait_for_window(" Dolphin")
--
--      with subtest("Run Konsole"):
--          machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 konsole >&2 &'")
--          machine.wait_for_window("Konsole")
--
--      with subtest("Run systemsettings"):
--          machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 systemsettings5 >&2 &'")
--          machine.wait_for_window("Settings")
--
--      with subtest("Wait to get a screenshot"):
--          machine.execute(
--              "${xdo} key Alt+F1 sleep 10"
--          )
+-      with subtest("Open deepin-terminal"):
+-          machine.succeed("su - ${user.name} -c 'DISPLAY=:0 deepin-terminal >&2 &'")
+-          machine.wait_for_window("deepin-terminal")
+-          machine.sleep(20)
 -          machine.screenshot("screen")
 -    '';
 -}
+diff --git a/nixos/tests/terminal-emulators.nix b/nixos/tests/terminal-emulators.nix
+index dfa5d9150ba5..fa8ab05fd5ea 100644
+--- a/nixos/tests/terminal-emulators.nix
++++ b/nixos/tests/terminal-emulators.nix
+@@ -36,8 +36,6 @@ let
+ 
+     darktile.pkg = p: p.darktile;
+ 
+-    deepin-terminal.pkg = p: p.deepin.deepin-terminal;
+-
+     eterm.pkg = p: p.eterm;
+     eterm.executable = "Eterm";
+     eterm.pinkValue = "#D40055";
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/packagechooser.conf b/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/packagechooser.conf
+index de647152fb83..362084beda17 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/packagechooser.conf
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/packagechooser.conf
+@@ -90,14 +90,6 @@ items:
+                     Learn more at <a href=\"https://docs.buddiesofbudgie.org/\">buddiesofbudgie.org</a></html>"
+       screenshot: "images/budgie.jpg"
+ 
+-    - id: deepin
+-      packages: [ deepin ]
+-      name: Deepin
+-      description: "<html>The Deepin Desktop Environment is an elegant, easy to use and reliable desktop environment.<br/>
+-                    <br/>
+-                    Learn more at <a href=\"https://www.deepin.org/\">deepin.org</a></html>"
+-      screenshot: "images/deepin.jpg"
+-
+     - id: ""
+       packages: []
+       name: "No desktop"
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
+index 017fb01b737d..d947fdf296b8 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
+@@ -201,15 +201,6 @@ cfgbudgie = """  # Enable the X11 windowing system.
+ 
+ """
+ 
+-cfgdeepin = """  # Enable the X11 windowing system.
+-  services.xserver.enable = true;
+-
+-  # Enable the Deepin Desktop Environment.
+-  services.xserver.displayManager.lightdm.enable = true;
+-  services.xserver.desktopManager.deepin.enable = true;
+-
+-"""
+-
+ cfgkeymap = """  # Configure keymap in X11
+   services.xserver.xkb = {
+     layout = "@@kblayout@@";
+@@ -589,8 +580,6 @@ def run():
+         cfg += cfglumina
+     elif gs.value("packagechooser_packagechooser") == "budgie":
+         cfg += cfgbudgie
+-    elif gs.value("packagechooser_packagechooser") == "deepin":
+-        cfg += cfgdeepin
+ 
+     if (
+         gs.value("keyboardLayout") is not None
