@@ -1,16 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucobol: Add missing enclosing end verbatim to texi docs
-Date: Sat, 02 Aug 2025 09:48:12 +0000
-Message-ID: <428408.c3146398042@nixpkgs.nixlore.dev>
-In-Reply-To: <428408@nixpkgs.nixlore.dev>
-References: <428408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 8.4.0 -> 8.7.0
+Date: Sat, 02 Aug 2025 14:01:20 +0000
+Message-ID: <428364.c3146517103@nixpkgs.nixlore.dev>
+In-Reply-To: <428364@nixpkgs.nixlore.dev>
+References: <428364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428408#issuecomment-3146398042
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428364#issuecomment-3146517103
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of hosting the patch in this repository, you can cherry-pick it from upstream using `fetchpatch`. Let me know if you need some help.
-I'll set this PR in draft in the meantime, feel free to mark it as ready to review when you think it is done.
+Closing this PR, as the update to version 8.6.0 has already been merged in #419650, and a PR for version 8.7.0 is open in #429711 (both by @r-ryantm).
