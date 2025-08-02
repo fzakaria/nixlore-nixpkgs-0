@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nebula: fix potential cert expiration during tests
-Date: Sat, 02 Aug 2025 14:11:11 +0000
-Message-ID: <430336.merged.1754143871@nixpkgs.nixlore.dev>
-In-Reply-To: <430336@nixpkgs.nixlore.dev>
-References: <430336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] element-{web-unwrapped,desktop}: 1.11.106 -> 1.11.108
+Date: Sat, 02 Aug 2025 14:13:16 +0000
+Message-ID: <430385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430336
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430385
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1845eb5254b0f2fa3072bbb6deb71f15627a1cb.
+Bot-based backport to `release-25.05`, triggered by a label in #429422.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430385
+base-commit: ecfd0d9206b57ac56c88ac12b98ac2d2d576de4e
