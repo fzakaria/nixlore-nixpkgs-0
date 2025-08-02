@@ -1,17 +1,20 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.certbot-nginx: init at 4.0.0
-Date: Sat, 02 Aug 2025 17:57:45 +0000
-Message-ID: <430379.c3146643634@nixpkgs.nixlore.dev>
-In-Reply-To: <430379@nixpkgs.nixlore.dev>
-References: <430379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discord: add equicord support; equicord: 2025-07-25 -> 2025-08-24
+Date: Sat, 02 Aug 2025 17:58:33 +0000
+Message-ID: <430391.c3146643920@nixpkgs.nixlore.dev>
+In-Reply-To: <430391@nixpkgs.nixlore.dev>
+References: <430391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430379#issuecomment-3146643634
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430391#issuecomment-3146643920
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we also include it in certbot-full?
+> The version of Equicord (and probably Equibop too) Nixpkgs has is incredibly outdated. I have attempted to make a PR, but it received no attention from committers and thus it was staled.
 
-I think yes, I didn't see the `certbot-full` package.
+Updating it to today's version fixes the plugins :)
+Let's try to get yours merged first
+
+Edit: I'm not sure which PR are you talking about, but there's https://github.com/NixOS/nixpkgs/pull/428217
