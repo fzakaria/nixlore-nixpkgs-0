@@ -1,17 +1,15 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.2.2 -> 1.3.8
-Date: Sat, 02 Aug 2025 05:21:13 +0000
-Message-ID: <430256.c3146235460@nixpkgs.nixlore.dev>
-In-Reply-To: <430256@nixpkgs.nixlore.dev>
-References: <430256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprcursor: 0.1.12 -> 0.1.13
+Date: Sat, 02 Aug 2025 05:26:16 +0000
+Message-ID: <430282.merged.1754112376@nixpkgs.nixlore.dev>
+In-Reply-To: <430282@nixpkgs.nixlore.dev>
+References: <430282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430256#issuecomment-3146235460
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430282
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed again with the VS code version fixed.
-
-Thank you @Prince213 for the help, as I did not fully understand the purpose of that field. After I realized the error, I rebuilt and noticed the value seemed unused, so I wasn't sure.
+Merged into master as ec5d6368e35d6e0904f933a33d586eccca9055ee.
