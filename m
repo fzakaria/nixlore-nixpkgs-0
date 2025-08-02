@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-07-16 -> 1.21.1-unstable-2025-07-24
-Date: Sat, 02 Aug 2025 00:47:53 +0000
-Message-ID: <428188.c3146068639@nixpkgs.nixlore.dev>
-In-Reply-To: <428188@nixpkgs.nixlore.dev>
-References: <428188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 1.20.0 -> 1.20.1
+Date: Sat, 02 Aug 2025 03:08:50 +0000
+Message-ID: <428193.c3146165347@nixpkgs.nixlore.dev>
+In-Reply-To: <428193@nixpkgs.nixlore.dev>
+References: <428193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428188#issuecomment-3146068639
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428193#issuecomment-3146165347
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge
