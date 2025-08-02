@@ -1,60 +1,87 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] crispy-doom: refactor, add missing dependencies, add optional truecolor support, add myself as maintainer
-Date: Sat, 02 Aug 2025 11:15:36 +0000
-Message-ID: <430346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] crispy-doom: refactor
+Date: Sat, 02 Aug 2025 11:15:37 +0000
+Message-ID: <430346.patch.871a78c326f5@nixpkgs.nixlore.dev>
+In-Reply-To: <430346@nixpkgs.nixlore.dev>
+References: <430346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430346/commits/871a78c326f5b8aaca8458986aed1b0d8624c32d
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/430207.
-
-- Added missing runtime dependencies `libpng`, `libsamplerate` and `zlid`
-- Added optional and overridable truecolor support
-- Updated the `meta.homepage` url, since the previous url redirects to the new url
-- Removed the `sed` command in `postPatch`, it was a noop
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cr/crispy-doom/package.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430346
-base-commit: 37c8670ed90543737cc93035b8efd9c819da635f
+diff --git a/pkgs/by-name/cr/crispy-doom/package.nix b/pkgs/by-name/cr/crispy-doom/package.nix
+index 16964496ce15..33e25dd195c7 100644
+--- a/pkgs/by-name/cr/crispy-doom/package.nix
++++ b/pkgs/by-name/cr/crispy-doom/package.nix
+@@ -1,28 +1,27 @@
+ {
+   lib,
+   stdenv,
++  fetchFromGitHub,
+   autoreconfHook,
+   pkg-config,
++  python3,
+   SDL2,
+   SDL2_mixer,
+   SDL2_net,
+-  fetchFromGitHub,
+-  python3,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "crispy-doom";
+   version = "7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fabiangreffrath";
+     repo = "crispy-doom";
+-    rev = "crispy-doom-${version}";
+-    sha256 = "sha256-+rNZsb4GAjzNcIU5xZGBpmP+nXNOP16oVg68nfecMrw=";
++    tag = "crispy-doom-${finalAttrs.version}";
++    hash = "sha256-+rNZsb4GAjzNcIU5xZGBpmP+nXNOP16oVg68nfecMrw=";
+   };
+ 
+   postPatch = ''
+-    sed -e 's#/games#/bin#g' -i src{,/setup}/Makefile.am
+     for script in $(grep -lr '^#!/usr/bin/env python3$'); do patchShebangs $script; done
+   '';
+ 
+@@ -31,24 +30,28 @@ stdenv.mkDerivation rec {
+     pkg-config
+     python3
+   ];
++
+   buildInputs = [
+     SDL2
+     SDL2_mixer
+     SDL2_net
+   ];
++
+   enableParallelBuilding = true;
+ 
+   strictDeps = true;
+ 
+   meta = {
+-    homepage = "http://fabiangreffrath.github.io/crispy-doom";
++    homepage = "https://fabiangreffrath.github.io/crispy-homepage";
++    changelog = "https://github.com/fabiangreffrath/crispy-doom/releases/tag/crispy-doom-${finalAttrs.version}";
+     description = "Limit-removing enhanced-resolution Doom source port based on Chocolate Doom";
+     longDescription = ''
+       Crispy Doom is a limit-removing enhanced-resolution Doom source port based on Chocolate Doom.
+       Its name means that 640x400 looks \"crisp\" and is also a slight reference to its origin.
+     '';
++    mainProgram = "crispy-doom";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ neonfuz ];
+   };
+-}
++})
