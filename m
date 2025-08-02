@@ -1,42 +1,31 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/59] aliases.nix: be smarter about throw messages
-Date: Sat, 02 Aug 2025 07:02:55 +0000
-Message-ID: <430298.patch.e103989b1005@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/59] nixos/doc/rl-2511: relnote Plasma/Gear 5 removal
+Date: Sat, 02 Aug 2025 07:02:56 +0000
+Message-ID: <430298.patch.9913dd115ddc@nixpkgs.nixlore.dev>
 In-Reply-To: <430298@nixpkgs.nixlore.dev>
 References: <430298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/e103989b1005ee20448ffc637a0264e16d29f24f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/9913dd115ddcf298a0e65022a6816c2fca209d5f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e3cc1f13656b..a4e8e6844fa5 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -346,11 +346,14 @@ let
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index b13dac4e5e6e..3bd80f616f12 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -12,6 +12,8 @@
  
-   makePlasma5Throw =
-     name:
--    throw ''
--      The libsForQt5.${name} package and the corresponding top-level ${name} alias have been removed.
--
--      Please explicitly use kdePackages.${name} for the latest Qt 6-based version.
--    '';
-+    throw (
-+      ''
-+        The libsForQt5.${name} package and the corresponding top-level ${name} alias have been removed, as KDE Gear 5 and Plasma 5 have reached end of life.
-+      ''
-+      + lib.optionalString (kdePackages ? ${name}) ''
-+        Please explicitly use kdePackages.${name} for the latest Qt 6-based version.
-+      ''
-+    );
+ - The NetworkManager module does not ship with a default set of VPN plugins anymore. All required VPN plugins must now be explicitly configured in [`networking.networkmanager.plugins`](#opt-networking.networkmanager.plugins).
  
-   plasma5Throws = lib.mapAttrs (k: _: makePlasma5Throw k) deprecatedPlasma5Packages;
++- The Qt 5-based versions of KDE Gear, Plasma, Maui and Deepin have been removed. Users are advised to migrate to Plasma 6 and Gear 25.08, available under `kdePackages`.
++
+ ## New Modules {#sec-release-25.11-new-modules}
  
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
