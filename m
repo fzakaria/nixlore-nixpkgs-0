@@ -1,42 +1,41 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/59] krita: disable libkdcraw
-Date: Sat, 02 Aug 2025 07:02:09 +0000
-Message-ID: <430298.patch.4c82b088d2b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/59] labplot: disable Cantor
+Date: Sat, 02 Aug 2025 07:02:10 +0000
+Message-ID: <430298.patch.bfc8e3c99a97@nixpkgs.nixlore.dev>
 In-Reply-To: <430298@nixpkgs.nixlore.dev>
 References: <430298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/4c82b088d2b049e279ccbc48a356a72d9b12bb06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/bfc8e3c99a9731289429cc12823fa0497816d259
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be removed as part of Gear 5, we should build the Gear 6
-version for Qt5 instead if people want to edit RAW images in Krita.
+This uses the old Qt5 version which will be deleted soon.
 ---
- pkgs/by-name/kr/krita/generic.nix | 4 ++--
+ pkgs/applications/science/math/labplot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/kr/krita/generic.nix b/pkgs/by-name/kr/krita/generic.nix
-index 0d2ff279db41..cb34f8c16d24 100644
---- a/pkgs/by-name/kr/krita/generic.nix
-+++ b/pkgs/by-name/kr/krita/generic.nix
-@@ -27,7 +27,7 @@
-   fribidi,
-   libaom,
-   libheif,
--  libkdcraw,
-+  #libkdcraw,
-   lcms2,
-   gsl,
-   openexr,
-@@ -109,7 +109,7 @@ mkDerivation rec {
-     lager
-     libaom
-     libheif
--    libkdcraw
-+    #libkdcraw
-     giflib
-     libjxl
-     mlt
+diff --git a/pkgs/applications/science/math/labplot/default.nix b/pkgs/applications/science/math/labplot/default.nix
+index a998b1c26016..1866c4eeb78f 100644
+--- a/pkgs/applications/science/math/labplot/default.nix
++++ b/pkgs/applications/science/math/labplot/default.nix
+@@ -33,7 +33,7 @@
+   netcdf,
+   cfitsio,
+   libcerf,
+-  cantor,
++  # cantor,
+   zlib,
+   lz4,
+   readstat,
+@@ -97,7 +97,7 @@ stdenv.mkDerivation rec {
+     netcdf
+     cfitsio
+     libcerf
+-    cantor
++    # cantor
+     zlib
+     lz4
+     readstat
