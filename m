@@ -1,45 +1,63 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harper: 0.53.0 -> 0.54.0
-Date: Sat, 02 Aug 2025 19:11:59 +0000
-Message-ID: <430443.patch.987c01905011@nixpkgs.nixlore.dev>
-In-Reply-To: <430443@nixpkgs.nixlore.dev>
-References: <430443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] pnpm: 10.13.1 -> 10.14.0
+Date: Sat, 02 Aug 2025 19:13:18 +0000
+Message-ID: <430355.c3146677855@nixpkgs.nixlore.dev>
+In-Reply-To: <430355@nixpkgs.nixlore.dev>
+References: <430355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430443/commits/987c0190501172382a731f10ab27e4c0794a5078
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430355#issuecomment-3146677855
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
----
- pkgs/by-name/ha/harper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
-index 9adaa9c4f6a1..b13926f4ab8d 100644
---- a/pkgs/by-name/ha/harper/package.nix
-+++ b/pkgs/by-name/ha/harper/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "harper";
--  version = "0.53.0";
-+  version = "0.54.0";
- 
-   src = fetchFromGitHub {
-     owner = "Automattic";
-     repo = "harper";
-     rev = "v${version}";
--    hash = "sha256-huAwuUiSaKaw0689AmYq0/usEq2p+cX73Oy5O0CaCVM=";
-+    hash = "sha256-pWxn7bQF28oAchOYNGM0vKRvrjF4uh1VTUqvQPowjpE=";
-   };
- 
-   buildAndTestSubdir = "harper-ls";
- 
--  cargoHash = "sha256-4ppwbOv+8a4d9v6zbIFkhNWp1s3yMTfX1oNCYAccB3w=";
-+  cargoHash = "sha256-etNmmPStjrsl4iS6kJxyzopiTqSCwX6K4dzT3EVxScE=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430355`
+Commit: `a163bf4fa7a56ab7ab5ea61fe9dabf1d05384238`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 37 packages built:
+
+- authelia
+- codex
+- fedistar
+- froide (python312Packages.froide)
+- froide-govplan
+- froide-govplan.dist
+- froide.dist (python312Packages.froide.dist)
+- heroic
+- heroic-unwrapped
+- homepage-dashboard
+- legcord
+- memos
+- moonlight
+- n8n
+- paperless-ngx
+- paperless-ngx.dist
+- pnpm (pnpm_10)
+- podman-desktop
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.froide
+- python313Packages.froide.dist
+- renovate
+- signal-desktop
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client
+- typespec
+- vencord
+- vencord-web-extension
+- vesktop
+- webcord-vencord
+- youtube-music
+- zipline
