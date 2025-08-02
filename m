@@ -1,21 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Doc/nixosOptionsDoc: fix baseModules cannot be empty
-Date: Sat, 02 Aug 2025 17:16:39 +0000
-Message-ID: <430354.c3146625876@nixpkgs.nixlore.dev>
-In-Reply-To: <430354@nixpkgs.nixlore.dev>
-References: <430354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] etcd_3_5: 3.5.21 -> 3.5.22
+Date: Sat, 02 Aug 2025 17:17:55 +0000
+Message-ID: <430176.c3146626418@nixpkgs.nixlore.dev>
+In-Reply-To: <430176@nixpkgs.nixlore.dev>
+References: <430176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430354#issuecomment-3146625876
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430176#issuecomment-3146626418
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the second example is also broken and needs
+> I'm relatively active...
 
-```
-{ config._module.check = false; }
-```
-
-added to the module list to work.
+You are the most active! :-)
