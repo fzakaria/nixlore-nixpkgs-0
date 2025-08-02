@@ -1,24 +1,55 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_6: init 3.6.4
-Date: Sat, 02 Aug 2025 20:16:37 +0000
-Message-ID: <430436.rc2249381334@nixpkgs.nixlore.dev>
-In-Reply-To: <430436.rc2249372680@nixpkgs.nixlore.dev>
-References: <430436@nixpkgs.nixlore.dev> <430436.rc2249372680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unityhub: 3.12.1 -> 3.13.1
+Date: Sat, 02 Aug 2025 20:20:09 +0000
+Message-ID: <430460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430436#discussion_r2249381334
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430460
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/etcd/3_6/update.sh b/pkgs/servers/etcd/3_6/update.sh
-> @@ -0,0 +1,74 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p curl gnugrep gnused jq nurl
-> +
-> +set -x -eu -o pipefail
+https://unity.com/unity-hub/release-notes#3.13.1
 
-Update scripts break often. And when it fails we are going to need this. Since the bot keeps logs, it's good being able to know what is going wrong by the bot logs. It is not easy to switch on/off this at nixpkgs, it would require a PR. And there are differences between running the script on my host and by the bot.
+## Things done
 
-Btw, (a long time ago) ryantm suggested me to keep this enabled when I was struggling to sort update script issues.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430460
+base-commit: 40addd637ac22a688d555729b5eb1e5ac8214570
