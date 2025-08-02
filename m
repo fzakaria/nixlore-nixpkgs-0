@@ -1,34 +1,53 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] langgraph-cli: 0.2.10 -> 0.3.6
-Date: Sat, 02 Aug 2025 10:40:12 +0000
-Message-ID: <430208.r3080998375@nixpkgs.nixlore.dev>
-In-Reply-To: <430208@nixpkgs.nixlore.dev>
-References: <430208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nebula: fix potential cert expiration during tests
+Date: Sat, 02 Aug 2025 10:40:44 +0000
+Message-ID: <430336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430208#pullrequestreview-3080998375
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430336
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-## `nixpkgs-review` result
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Command: `nixpkgs-review pr 430208`
-Commit: `c5b84bff0cf5353aa7b609306c7e409c81534b45`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- langgraph-cli (python313Packages.langgraph-cli)
-- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
-- python312Packages.langgraph-cli
-- python312Packages.langgraph-cli.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Reviewed-by: dstremur <dstremur@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430336
+base-commit: bd210dd16af288350175f92bbadc4a29f213ac83
