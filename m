@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squawk: 2.21.0 -> 2.21.1
-Date: Sat, 02 Aug 2025 14:43:12 +0000
-Message-ID: <430392.patch.b1123057f50d@nixpkgs.nixlore.dev>
-In-Reply-To: <430392@nixpkgs.nixlore.dev>
-References: <430392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: standardize descriptions according to style guide
+Date: Sat, 02 Aug 2025 14:43:22 +0000
+Message-ID: <430180.rc2249269262@nixpkgs.nixlore.dev>
+In-Reply-To: <430180@nixpkgs.nixlore.dev>
+References: <430180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430392/commits/b1123057f50d03424e8715436ac7d7869c935052
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430180#discussion_r2249269262
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/squawk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ia/ia-writer-quattro/package.nix b/pkgs/by-name/ia/ia-writer-quattro/package.nix
+> @@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation {
+>    '';
+>  
+>    meta = with lib; {
+> -    description = "iA Writer Quattro Typeface";
+> +    description = "IA Writer Quattro Typeface";
 
-diff --git a/pkgs/by-name/sq/squawk/package.nix b/pkgs/by-name/sq/squawk/package.nix
-index 34be74c74bc2..7c90f3b241f8 100644
---- a/pkgs/by-name/sq/squawk/package.nix
-+++ b/pkgs/by-name/sq/squawk/package.nix
-@@ -10,16 +10,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "squawk";
--  version = "2.21.0";
-+  version = "2.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "sbdchd";
-     repo = "squawk";
-     tag = "v${version}";
--    hash = "sha256-Za+d1o1fmD35yKtiK/SGWucOPeKowbrwzOHdBvAh1EE=";
-+    hash = "sha256-Ox6UPy4EFN3WEpXYXx0SGVRcAY0zl0x7eCxKP/kS3qo=";
-   };
- 
--  cargoHash = "sha256-jSvcuBurw9HDnemm5133ElrDdTMHzlt+C5d99Kywk7w=";
-+  cargoHash = "sha256-WRGz70lb1HwVOwi+un8h7PoDMlFrJbuFmw3q+JKkfZw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+is `iA` something special?
