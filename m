@@ -1,27 +1,49 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.2.2 -> 1.3.8
-Date: Sat, 02 Aug 2025 02:54:39 +0000
-Message-ID: <430256.rc2249093464@nixpkgs.nixlore.dev>
-In-Reply-To: <430256.rc2249092778@nixpkgs.nixlore.dev>
-References: <430256@nixpkgs.nixlore.dev> <430256.rc2249092778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eon: init at 0.2.0
+Date: Sat, 02 Aug 2025 02:56:31 +0000
+Message-ID: <430272.c3146159178@nixpkgs.nixlore.dev>
+In-Reply-To: <430272@nixpkgs.nixlore.dev>
+References: <430272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430256#discussion_r2249093464
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430272#issuecomment-3146159178
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -98,12 +98,7 @@ in
-> [...]
->  
-> -    preInstall =
-> -      (oldAttrs.preInstall or "")
-> -      + lib.optionalString hostPlatform.isLinux ''
-> -        mkdir -p bin
-> -        ln -s ../cursor bin/cursor
-> -      '';
-> +    preInstall = (oldAttrs.preInstall or "");
+## `nixpkgs-review` result
 
-I left it in there purely out of caution, will remove it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430272`
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16689054664
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eon
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eon
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- eon
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- eon
