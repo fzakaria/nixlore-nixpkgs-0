@@ -1,35 +1,31 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add iedame
-Date: Sat, 02 Aug 2025 12:28:11 +0000
-Message-ID: <430357.patch.b5d1f14196e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] megasync: add maintainer iedame
+Date: Sat, 02 Aug 2025 12:28:12 +0000
+Message-ID: <430357.patch.378264abd35c@nixpkgs.nixlore.dev>
 In-Reply-To: <430357@nixpkgs.nixlore.dev>
 References: <430357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430357/commits/b5d1f14196e5311fd9dea797604c94f42212ce37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430357/commits/378264abd35c4fa1b04905d5752d94e0476b95e2
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/me/megasync/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5db08cf0f594..3d6a30caac7f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10644,6 +10644,12 @@
-     githubId = 1550265;
-     name = "Dominic Steinitz";
+diff --git a/pkgs/by-name/me/megasync/package.nix b/pkgs/by-name/me/megasync/package.nix
+index 4c3a26d3c6db..64def3141314 100644
+--- a/pkgs/by-name/me/megasync/package.nix
++++ b/pkgs/by-name/me/megasync/package.nix
+@@ -148,7 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "i686-linux"
+       "x86_64-linux"
+     ];
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ iedame ];
+     mainProgram = "megasync";
    };
-+  iedame = {
-+    email = "git@ieda.me";
-+    github = "iedame";
-+    githubId = 60272;
-+    name = "Rafael Ieda";
-+  };
-   if-loop69420 = {
-     github = "if-loop69420";
-     githubId = 81078181;
+ })
