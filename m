@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kernel updates for 2025-08-01
-Date: Sat, 02 Aug 2025 04:12:59 +0000
-Message-ID: <430246.merged.1754107979@nixpkgs.nixlore.dev>
-In-Reply-To: <430246@nixpkgs.nixlore.dev>
-References: <430246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.11.1 -> 1.11.2
+Date: Sat, 02 Aug 2025 04:13:44 +0000
+Message-ID: <430185.merged.1754108024@nixpkgs.nixlore.dev>
+In-Reply-To: <430185@nixpkgs.nixlore.dev>
+References: <430185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430246
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430185
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c2b3036e72089b4812f3f2ed5ad2ed684588992.
+Merged into master as 2a208ee2481c43d67b020d7729a0193687a9d93f.
