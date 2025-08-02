@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-ceintl.vscode-language-pack-fr: 1.101.2025061109 -> 1.102.2025071609
-Date: Sat, 02 Aug 2025 15:30:07 +0000
-Message-ID: <426994.closed.1754148607@nixpkgs.nixlore.dev>
-In-Reply-To: <426994@nixpkgs.nixlore.dev>
-References: <426994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasmusic-toolbar: 3.0.0 -> 3.2.0
+Date: Sat, 02 Aug 2025 18:45:12 +0000
+Message-ID: <426981.c3146664798@nixpkgs.nixlore.dev>
+In-Reply-To: <426981@nixpkgs.nixlore.dev>
+References: <426981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426994
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426981#issuecomment-3146664798
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
