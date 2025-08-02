@@ -1,28 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] caido: 0.48.0 -> 0.50.1
-Date: Sat, 02 Aug 2025 00:23:26 +0000
-Message-ID: <430248.c3146050013@nixpkgs.nixlore.dev>
-In-Reply-To: <430248@nixpkgs.nixlore.dev>
-References: <430248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] windows.mcfgthreads: 1.9.3 -> 2.1.1
+Date: Sat, 02 Aug 2025 00:23:33 +0000
+Message-ID: <430228.r3080803885@nixpkgs.nixlore.dev>
+In-Reply-To: <430228@nixpkgs.nixlore.dev>
+References: <430228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430248#issuecomment-3146050013
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430228#pullrequestreview-3080803885
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#430248](https://github.com/NixOS/nixpkgs/pull/430248)
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Thanks! Tested by building `wine64` on x86_64-linux.
 
-Command: `nixpkgs-review pr 430248 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16687634315
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- caido
+Reviewed-by: wegank <wegank@users.noreply.github.com>
