@@ -1,87 +1,23 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qbittorrent-enhanced & qbittorrent: cannot launch
-Date: Sat, 02 Aug 2025 07:58:15 +0000
-Message-ID: <430307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: fix build on 32-bit systems with 64-bit inodes
+Date: Sat, 02 Aug 2025 07:58:26 +0000
+Message-ID: <430291.rc2249162489@nixpkgs.nixlore.dev>
+In-Reply-To: <430291.patch.4386332129f4@nixpkgs.nixlore.dev>
+References: <430291@nixpkgs.nixlore.dev> <430291.patch.4386332129f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430307
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430291#discussion_r2249162489
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+> @@ -90,12 +92,24 @@ let
+>          # `$(..)` expanded by make alone
+>          "HOSTCC:=$(CC_FOR_BUILD)"
+>          "HOSTCXX:=$(CXX_FOR_BUILD)"
+> +      ]
+> +      ++ lib.optionals (stdenvNoCC.buildPlatform.is32bit || true) [
 
-- Unstable (25.11)
-
-### Describe the bug
-
-cannot launch:
-```
-M
-qt.qpa.plugin: Could not find the Qt platform plugin "cocoa" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-zsh: abort      qbittorrent
-```
-
-### Steps to reproduce
-
-install it, run
-
-### Expected behaviour
-
-launch
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.6.0, macOS 15.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/jh00l3agfnh1zpvjgbv6ky0wczn3hjx7-source`
-
-### Are you using nix-darwin?
-
-Yes, I am using nix-darwin.
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/430307
+The `|| true` here looks unintentional, but it seems to me there's no reason for this to be conditional anyway.
