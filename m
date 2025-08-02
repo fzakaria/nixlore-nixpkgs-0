@@ -1,15 +1,30 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pympress: unbreak
-Date: Sat, 02 Aug 2025 06:21:17 +0000
-Message-ID: <430211.merged.1754115677@nixpkgs.nixlore.dev>
-In-Reply-To: <430211@nixpkgs.nixlore.dev>
-References: <430211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] BK7231GUIFlashTool: init at 50
+Date: Sat, 02 Aug 2025 06:21:28 +0000
+Message-ID: <430231.rc2249140721@nixpkgs.nixlore.dev>
+In-Reply-To: <430231.patch.494e60faa8ff@nixpkgs.nixlore.dev>
+References: <430231@nixpkgs.nixlore.dev> <430231.patch.494e60faa8ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430211
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430231#discussion_r2249140721
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 355ea90cdb8743a4b0925a1143db35d5b8364a15.
+> diff --git a/pkgs/by-name/bk/BK7231GUIFlashTool/package.nix b/pkgs/by-name/bk/BK7231GUIFlashTool/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +  gtk2,
+> +  imagemagick,
+> +  makeWrapper,
+> +  copyDesktopItems,
+> +  makeDesktopItem,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+the point of finalAttrs is to replace rec
