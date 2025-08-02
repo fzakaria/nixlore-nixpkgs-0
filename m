@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hypercore: 11.11.0 -> 11.11.2
-Date: Sat, 02 Aug 2025 20:26:45 +0000
-Message-ID: <430465.patch.68255dbddfa7@nixpkgs.nixlore.dev>
-In-Reply-To: <430465@nixpkgs.nixlore.dev>
-References: <430465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unityhub: 3.12.1 -> 3.13.1
+Date: Sat, 02 Aug 2025 20:27:23 +0000
+Message-ID: <430460.c3146709192@nixpkgs.nixlore.dev>
+In-Reply-To: <430460@nixpkgs.nixlore.dev>
+References: <430460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430465/commits/68255dbddfa7c6c6985da563b7ead4a00a442b85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430460#issuecomment-3146709192
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hypercore/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hypercore/package.nix b/pkgs/by-name/hy/hypercore/package.nix
-index ba387549e07e..b7f32a3137fa 100644
---- a/pkgs/by-name/hy/hypercore/package.nix
-+++ b/pkgs/by-name/hy/hypercore/package.nix
-@@ -7,13 +7,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "hypercore";
--  version = "11.11.0";
-+  version = "11.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "holepunchto";
-     repo = "hypercore";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fv/m/AicHW3cdatpsSAvv+PBo+2J1mE8pK+IWysY7D0=";
-+    hash = "sha256-vDI1j5seR6OBp64wq9oy4eVrtlJF7OCiQb+2EEdOGXw=";
-   };
- 
-   npmDepsHash = "sha256-ZJxVmQWKgHyKkuYfGIlANXFcROjI7fibg6mxIhDZowM=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430460`
+
+Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/16697409963
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-430460-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/zb6g46246sndbgw5fcvq2pr73lbqpl61-unityhub-3.13.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unityhub
