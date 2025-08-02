@@ -1,60 +1,54 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/59] treewide: drop Qt5 versions of Plasma, Gear, Deepin, Maui, friends
-Date: Sat, 02 Aug 2025 07:01:57 +0000
-Message-ID: <430298@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/59] ci: drop codeowners/labeler config for Plasma 5
+Date: Sat, 02 Aug 2025 07:01:58 +0000
+Message-ID: <430298.patch.7c491d6739a7@nixpkgs.nixlore.dev>
+In-Reply-To: <430298@nixpkgs.nixlore.dev>
+References: <430298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/7c491d6739a748fcf7075cce0b4cfcabb333d70c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TODO:
-
-- [x] ensure everything deleted has aliases
-- [x] add asserts for removed nixos options
-- [x] write release notes
-- [ ] fix things people scream about
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .github/labeler.yml | 9 +++------
+ ci/OWNERS           | 4 +---
+ 2 files changed, 4 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430298
-base-commit: d285eb0d2776276bb480b5bea1ba656de8f0e2c5
+diff --git a/.github/labeler.yml b/.github/labeler.yml
+index 031fead8f534..17f43402f0ca 100644
+--- a/.github/labeler.yml
++++ b/.github/labeler.yml
+@@ -431,12 +431,9 @@
+       - changed-files:
+           - any-glob-to-any-file:
+               - doc/languages-frameworks/qt.section.md
+-              - nixos/modules/services/x11/desktop-managers/plasma5.nix
+-              - nixos/tests/plasma5.nix
+-              - pkgs/applications/kde/**/*
+-              - pkgs/desktops/plasma-5/**/*
+-              - pkgs/development/libraries/kde-frameworks/**/*
+-              - pkgs/development/libraries/qt-5/**/*
++              - nixos/modules/services/desktop-managers/plasma6.nix
++              - nixos/tests/plasma6.nix
++              - pkgs/kde/**/*
+ 
+ "6.topic: R":
+   - any:
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 5802a45de03c..856ca93675ca 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -264,9 +264,7 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ /pkgs/development/libraries/qt-5 @K900 @NickCao @SuperSandro2000 @ttuegel
+ /pkgs/development/libraries/qt-6 @K900 @NickCao @SuperSandro2000 @ttuegel
+ 
+-# KDE / Plasma 5
+-/pkgs/applications/kde @K900 @NickCao @SuperSandro2000 @ttuegel
+-/pkgs/desktops/plasma-5 @K900 @NickCao @SuperSandro2000 @ttuegel
++# KDE Frameworks 5
+ /pkgs/development/libraries/kde-frameworks @K900 @NickCao @SuperSandro2000 @ttuegel
+ 
+ # KDE / Plasma 6
