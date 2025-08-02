@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubevpn: 2.8.1 -> 2.9.0
-Date: Sat, 02 Aug 2025 12:04:39 +0000
-Message-ID: <430353.patch.250a83568cb4@nixpkgs.nixlore.dev>
-In-Reply-To: <430353@nixpkgs.nixlore.dev>
-References: <430353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubico-piv-tool: 2.7.1 -> 2.7.2
+Date: Sat, 02 Aug 2025 12:05:01 +0000
+Message-ID: <430341.c3146463299@nixpkgs.nixlore.dev>
+In-Reply-To: <430341@nixpkgs.nixlore.dev>
+References: <430341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430353/commits/250a83568cb4642e90e98ab5fd0601a3b73b556d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430341#issuecomment-3146463299
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubevpn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/kubevpn/package.nix b/pkgs/by-name/ku/kubevpn/package.nix
-index 6d225d4078fd..c1f0e8c95ce2 100644
---- a/pkgs/by-name/ku/kubevpn/package.nix
-+++ b/pkgs/by-name/ku/kubevpn/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kubevpn";
--  version = "2.8.1";
-+  version = "2.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "KubeNetworks";
-     repo = "kubevpn";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+TyaujgbeQXApxmjYvLnmhBZZUeIZMidzS7mL+Ach3o=";
-+    hash = "sha256-vPmN1g3LNTYoFZNaUJWJbP+N+RG0973GLekQOsr+4bU=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430341`
+
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/16693365718
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- yubico-piv-tool
+- yubico-piv-tool.dev
+- yubico-piv-tool.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- yubico-piv-tool
+- yubico-piv-tool.dev
+- yubico-piv-tool.man
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- yubico-piv-tool
+- yubico-piv-tool.dev
+- yubico-piv-tool.man
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- yubico-piv-tool
+- yubico-piv-tool.dev
+- yubico-piv-tool.man
