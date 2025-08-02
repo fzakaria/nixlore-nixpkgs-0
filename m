@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinta: 3.0.2 -> 3.0.3
-Date: Sat, 02 Aug 2025 07:32:05 +0000
-Message-ID: <430280.merged.1754119925@nixpkgs.nixlore.dev>
-In-Reply-To: <430280@nixpkgs.nixlore.dev>
-References: <430280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.4.1 -> 24.5.0
+Date: Sat, 02 Aug 2025 07:33:18 +0000
+Message-ID: <430300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430280
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430300
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86cae257c992f3a36914a706cb3cc79c1f2fe5ea.
+Bot-based backport to `release-25.05`, triggered by a label in #429969.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430300
+base-commit: a41340f34fa59485a7c2017af3506b2ee1b216d8
