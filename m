@@ -1,34 +1,45 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpeek: init at 0.2.3.1
-Date: Sat, 02 Aug 2025 01:05:02 +0000
-Message-ID: <430214.c3146079125@nixpkgs.nixlore.dev>
-In-Reply-To: <430214@nixpkgs.nixlore.dev>
-References: <430214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] orca-slicer, wxGTK31: remove dependency on libsoup2
+Date: Sat, 02 Aug 2025 01:06:35 +0000
+Message-ID: <430171.c3146080367@nixpkgs.nixlore.dev>
+In-Reply-To: <430171@nixpkgs.nixlore.dev>
+References: <430171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430214#issuecomment-3146079125
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430171#issuecomment-3146080367
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 430214`
-Commit: `328049c9031f28f77c20f70acdb9c7d9776f0a15`
+Command: `nixpkgs-review pr 430171`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16687281405
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- netpeek
+- orca-slicer
+- orca-slicer.debug
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- netpeek
+- orca-slicer
+- orca-slicer.debug
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
