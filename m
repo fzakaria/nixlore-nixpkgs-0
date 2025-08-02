@@ -1,37 +1,31 @@
 From: "Robert Sliwinski" <r@sliwi.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] maintainer: add robsliwi
-Date: Sat, 02 Aug 2025 15:15:08 +0000
-Message-ID: <430402.patch.2d0284440b6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] ansible-lint: add maintainer robsliwi
+Date: Sat, 02 Aug 2025 15:15:09 +0000
+Message-ID: <430402.patch.ddc8fb8bf3b9@nixpkgs.nixlore.dev>
 In-Reply-To: <430402@nixpkgs.nixlore.dev>
 References: <430402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430402/commits/2d0284440b6dbe5cb9bb517450bfea88592066e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430402/commits/ddc8fb8bf3b9d3e97a74dac2c676c22e623f1b5a
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ebe7bb333073620131f3ea85d205f24a11c29bad)
+(cherry picked from commit cdaf32351e459587cc079bbb3ba16e360eb70563)
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/an/ansible-lint/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 58afcf1184c1..80865df928d4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21235,6 +21235,13 @@
-     githubId = 1069318;
-     name = "Robin Lambertz";
+diff --git a/pkgs/by-name/an/ansible-lint/package.nix b/pkgs/by-name/an/ansible-lint/package.nix
+index b4c738b0f6e8..b5f65a8afc29 100644
+--- a/pkgs/by-name/an/ansible-lint/package.nix
++++ b/pkgs/by-name/an/ansible-lint/package.nix
+@@ -98,6 +98,7 @@ python3Packages.buildPythonApplication rec {
+     maintainers = with lib.maintainers; [
+       sengaya
+       HarisDotParis
++      robsliwi
+     ];
    };
-+  robsliwi = {
-+    email = "r@sliwi.org";
-+    github = "robsliwi";
-+    githubId = 14806293;
-+    keys = [ { fingerprint = "37F4 9AB8 340B AAE2 4DB8  4322 08BD 6076 8CCE 08F1"; } ];
-+    name = "Robert Sliwinski";
-+  };
-   robwalt = {
-     email = "robwalter96@gmail.com";
-     github = "robwalt";
+ }
