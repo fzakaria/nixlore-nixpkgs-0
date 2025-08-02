@@ -1,17 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Doc/nixosOptionsDoc: fix baseModules cannot be empty
-Date: Sat, 02 Aug 2025 17:14:45 +0000
-Message-ID: <430354.r3081159155@nixpkgs.nixlore.dev>
-In-Reply-To: <430354@nixpkgs.nixlore.dev>
-References: <430354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ludusavi: add rclone dependency
+Date: Sat, 02 Aug 2025 17:15:55 +0000
+Message-ID: <430421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430354#pullrequestreview-3081159155
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430421
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #430220.
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430421
+base-commit: b6bab620d01810eef3ecb7a642ea12b0e3b13cec
