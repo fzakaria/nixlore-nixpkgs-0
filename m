@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_todoist-electron_9.8.0_=E2=86=92_9.18.0?=
-Date: Sat, 02 Aug 2025 14:26:57 +0000
-Message-ID: <429794.closed.1754144817@nixpkgs.nixlore.dev>
-In-Reply-To: <429794@nixpkgs.nixlore.dev>
-References: <429794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uv: init
+Date: Sat, 02 Aug 2025 14:28:05 +0000
+Message-ID: <429813.c3146538653@nixpkgs.nixlore.dev>
+In-Reply-To: <429813@nixpkgs.nixlore.dev>
+References: <429813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429794
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429813#issuecomment-3146538653
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I think our philosophy is to have more things done at a project-local level.  And this is going against it.  Also it's only necessary if your environment has packages that calls into libraries, which doesn't represent all cases.  So I don't think we should support this change.
