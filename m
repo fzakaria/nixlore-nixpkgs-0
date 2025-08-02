@@ -1,54 +1,42 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Ayush Pramanik" <ayushpramanik399@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/system/service/systemd: bash here-document syntax causes inconsistent behavior
+Subject: [PATCH 4/4] (review-heatmap): lint
 Date: Sat, 02 Aug 2025 02:39:33 +0000
-Message-ID: <430135.c3146150222@nixpkgs.nixlore.dev>
-In-Reply-To: <430135@nixpkgs.nixlore.dev>
-References: <430135@nixpkgs.nixlore.dev>
+Message-ID: <430270.patch.48c61741b79e@nixpkgs.nixlore.dev>
+In-Reply-To: <430270@nixpkgs.nixlore.dev>
+References: <430270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430135#issuecomment-3146150222
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430270/commits/48c61741b79eb935bbd22b40bc564d08cd5664fa
+X-GitHub-Login: dastarruer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't seem like a systemd or even a nixpkgs issue. It seems like your indentation in your multiline string wasn't right. If I create a file like this:
-```nix
-with import <nixpkgs> {};
-writeShellScript "foo" ''
-          set -e
+Lint file using `fmt` to pass PR checks
+---
+ pkgs/games/anki/addons/review-heatmap/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-          mkdir -p "/var/test"
-          
-          touch "/var/test/file.txt"
-          
-          cat << EOF > "/var/test/file.txt"
-          This is some text
-          EOF
-        ''
-```
-and build it, the result is this script:
-```
-#!/nix/store/gkwbw9nzbkbz298njbn3577zmrnglbbi-bash-5.3p0/bin/bash
-set -e
-
-mkdir -p "/var/test"
-
-touch "/var/test/file.txt"
-
-cat << EOF > "/var/test/file.txt"
-This is some text
-EOF
-
-```
-And if I run it, `/var/test/file.txt` just says
-```
-This is some text
-```
-with no added indentation or `EOF`.
-
-If you got the indentation wrong, e.g. if some of your lines are indented with spaces and some are indented with tabs, then Nix's multiline string syntax will get confused and insert a lot of incorrect indentation into the resulting string value. From the manual:
-
-> This kind of string literal intelligently strips indentation from the start of each line. To be precise, it strips from each line a number of spaces equal to the minimal indentation of the string as a whole (disregarding the indentation of empty lines).
-
-And that only works for spaces; it doesn't handle tabs this way in any case.
+diff --git a/pkgs/games/anki/addons/review-heatmap/default.nix b/pkgs/games/anki/addons/review-heatmap/default.nix
+index 0709cd589f04..f3db8b636216 100644
+--- a/pkgs/games/anki/addons/review-heatmap/default.nix
++++ b/pkgs/games/anki/addons/review-heatmap/default.nix
+@@ -11,15 +11,15 @@ anki-utils.buildAnkiAddon (finalAttrs: {
+     owner = "glutanimate";
+     repo = "review-heatmap";
+     rev = finalAttrs.version;
+-    sparseCheckout = ["src/addon"];
++    sparseCheckout = [ "src/addon" ];
+     hash = "sha256-28DJq2l9DP8O6OsbNQCZ0pm4S6CQ3Yz0Vfvlj+iQw8Y=";
+   };
+   sourceRoot = "${finalAttrs.src.name}/src/addon";
+-  passthru.updateScript = nix-update-script {};
++  passthru.updateScript = nix-update-script { };
+   meta = {
+     description = "Add a heatmap graph to Anki to visulaize your past and future card-review activity";
+     homepage = "https://github.com/glutanimate/review-heatmap";
+     license = lib.licenses.agpl3Only;
+-    maintainers = with lib.maintainers; [dastarruer];
++    maintainers = with lib.maintainers; [ dastarruer ];
+   };
+ })
