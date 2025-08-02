@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] vscode-extensions.apollographql.vscode-apollo: 2.5.6 -> 2.6.2
-Date: Sat, 02 Aug 2025 15:29:15 +0000
-Message-ID: <429037.merged.1754148555@nixpkgs.nixlore.dev>
-In-Reply-To: <429037@nixpkgs.nixlore.dev>
-References: <429037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: rework Steam-shaped fhsenv building
+Date: Sat, 02 Aug 2025 19:33:44 +0000
+Message-ID: <428815.c3146686312@nixpkgs.nixlore.dev>
+In-Reply-To: <428815@nixpkgs.nixlore.dev>
+References: <428815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429037
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428815#issuecomment-3146686312
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 1a2f756b939c227113e6740bfd63d7a232a077af.
+55432fae0e465683ea71bc18bd43334471ca0e0f removed `steam-fhsenv-without-steam` top-level and broke `steamPackages.steam-fhsenv-without-steam` alias. A possible fix:
+- https://github.com/NixOS/nixpkgs/pull/430449
