@@ -1,17 +1,17 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.33.2 -> 1.33.3
-Date: Sat, 02 Aug 2025 11:31:47 +0000
-Message-ID: <430297.r3081009486@nixpkgs.nixlore.dev>
-In-Reply-To: <430297@nixpkgs.nixlore.dev>
-References: <430297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.docling-core: 2.38.1 -> 2.44.1
+Date: Sat, 02 Aug 2025 11:32:37 +0000
+Message-ID: <430344.r3081009619@nixpkgs.nixlore.dev>
+In-Reply-To: <430344@nixpkgs.nixlore.dev>
+References: <430344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430297#pullrequestreview-3081009486
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430344#pullrequestreview-3081009619
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>
