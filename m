@@ -1,28 +1,24 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] etcd_3_6: init 3.6.4
-Date: Sat, 02 Aug 2025 20:14:45 +0000
-Message-ID: <430436.rc2249380647@nixpkgs.nixlore.dev>
-In-Reply-To: <430436.rc2249372964@nixpkgs.nixlore.dev>
-References: <430436@nixpkgs.nixlore.dev> <430436.rc2249372964@nixpkgs.nixlore.dev>
+Date: Sat, 02 Aug 2025 20:16:37 +0000
+Message-ID: <430436.rc2249381334@nixpkgs.nixlore.dev>
+In-Reply-To: <430436.rc2249372680@nixpkgs.nixlore.dev>
+References: <430436@nixpkgs.nixlore.dev> <430436.rc2249372680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430436#discussion_r2249380647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430436#discussion_r2249381334
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/etcd/3_6/default.nix b/pkgs/servers/etcd/3_6/default.nix
-> @@ -0,0 +1,114 @@
-> [...]
+> diff --git a/pkgs/servers/etcd/3_6/update.sh b/pkgs/servers/etcd/3_6/update.sh
+> @@ -0,0 +1,74 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p curl gnugrep gnused jq nurl
 > +
-> +  env = {
-> +    CGO_ENABLED = 0;
-> +  };
-> +
-> +  meta = {
-> +    description = "Distributed reliable key-value store for the most critical data of a distributed system";
-> +    downloadPage = "https://github.com/etcd-io/etcd";
+> +set -x -eu -o pipefail
 
-The `downloadPage` is the source location the software is being downloaded from. (GitHub in this case) I mainly use this copy and paste to visit the downloadPage.
-The homepage of `etcd` would be: `https://etcd.io/`
+Update scripts break often. And when it fails we are going to need this. Since the bot keeps logs, it's good being able to know what is going wrong by the bot logs. It is not easy to switch on/off this at nixpkgs, it would require a PR. And there are differences between running the script on my host and by the bot.
+
+Btw, (a long time ago) ryantm suggested me to keep this enabled when I was struggling to sort update script issues.
