@@ -1,47 +1,33 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: make dumpVars test if $NIX_BUILD_TOP is a directory
-Date: Sat, 02 Aug 2025 20:25:30 +0000
-Message-ID: <430464.patch.690e42e26a9b@nixpkgs.nixlore.dev>
-In-Reply-To: <430464@nixpkgs.nixlore.dev>
-References: <430464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_6: init 3.6.4
+Date: Sat, 02 Aug 2025 20:26:31 +0000
+Message-ID: <430436.rc2249385269@nixpkgs.nixlore.dev>
+In-Reply-To: <430436.rc2249371272@nixpkgs.nixlore.dev>
+References: <430436@nixpkgs.nixlore.dev> <430436.rc2249371272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430464/commits/690e42e26a9b1f3abd4636cac431208427c50615
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430436#discussion_r2249385269
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This resolves the spate of user reports about strange failures in various derivations.
+> diff --git a/pkgs/servers/etcd/3_6/update.sh b/pkgs/servers/etcd/3_6/update.sh
+> @@ -0,0 +1,74 @@
+> [...]
+> +    if [ $# -eq 1 ] && [ "$1" = "git" ]; then
+> +        git switch -c "package-$ETCD_PKG_NAME-$LATEST_VERSION"
+> +        git add "$ETCD_PATH"/default.nix
+> +        git commit -m "$ETCD_PKG_NAME: $OLD_VERSION -> $LATEST_VERSION
+> +
+> +Release: https://github.com/etcd-io/etcd/releases/tag/$LATEST_TAG"
+> +    fi
+> +
 
-See https://github.com/NixOS/nixpkgs/pull/417132#issuecomment-3136320269 and related.
----
- pkgs/stdenv/generic/setup.sh | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+Are you sure this uses "mic92/nix-update"? My understanding is this is a custom script.
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 5a2121dc36be..b63741aae2ee 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1174,15 +1174,13 @@ substituteAllInPlace() {
- # What follows is the generic builder.
- 
- 
--# This function is useful for debugging broken Nix builds.  It dumps
--# all environment variables to a file `env-vars' in the build
--# directory.  If the build fails and the `-K' option is used, you can
--# then go to the build directory and source in `env-vars' to reproduce
--# the environment used for building.
-+# This function is useful for debugging broken Nix builds. It dumps all environment variables to a
-+# file `env-vars' in the Nix build directory. If the build fails and the `-K' option is used,
-+# you can then go to the build directory and source the `env-vars' file to reproduce the environment
-+# used for building. Set `noDumpEnvVars` in the derivation to avoid this, and if for whatever reason
-+# `$NIX_BUILD_TOP` is not a directory, this function also does nothing.
- dumpVars() {
--    if [ "${noDumpEnvVars:-0}" != 1 ]; then
--        # Don't use `install` here to prevent executing a process each time.
--
-+    if [[ "${noDumpEnvVars:-0}" != 1 && -d "$NIX_BUILD_TOP" ]]; then
-         # Set umask to create env-vars file with 0600 permissions (owner read/write only)
-         local old_umask
-         old_umask=$(umask)
+AFAIK the reason this is a custom script is because etcd has multiple components with a lifecycle of it's own.
+
+I believe what you are referencing is a helper for maintainers for locally creating git commit messages automatically. This is not the same use case from "mic92/nix-update" because this is used apart from that. I usually use this by direct execution of script. The other etcd 3.5 update script is very like this.
+
+Btw, thanks for reviewing the PR.
