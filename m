@@ -1,40 +1,52 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt: 1.2025.063 -> 1.2025.203
-Date: Sat, 02 Aug 2025 20:24:43 +0000
-Message-ID: <430260.c3146708156@nixpkgs.nixlore.dev>
-In-Reply-To: <430260@nixpkgs.nixlore.dev>
-References: <430260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: make `dumpVars` test if `$NIX_BUILD_TOP` is a directory
+Date: Sat, 02 Aug 2025 20:25:29 +0000
+Message-ID: <430464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430260#issuecomment-3146708156
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430464
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This resolves the spate of user reports about strange failures in various derivations.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+See https://github.com/NixOS/nixpkgs/pull/417132#issuecomment-3136320269 and related.
 
-Command: `nixpkgs-review pr 430260`
+CC @deliciouslytyped @terlar 
 
-Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/16697397509
+## Things done
 
-Download packages from cache:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-430260-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
-  ' \
-  /nix/store/h68wszcmirz70r8vl305lnp7744d433b-chatgpt-1.2025.203
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- chatgpt
+GitHub: https://github.com/NixOS/nixpkgs/pull/430464
+base-commit: 85f38c2ea474735bcb225e4a036aac2b11b8224c
