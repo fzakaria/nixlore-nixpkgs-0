@@ -1,40 +1,33 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] crispy-doom: add optional truecolor support
-Date: Sat, 02 Aug 2025 11:15:39 +0000
-Message-ID: <430346.patch.0361a0e9ce02@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] crispy-doom: add myself as maintainer
+Date: Sat, 02 Aug 2025 11:15:40 +0000
+Message-ID: <430346.patch.8cdc932fb9f1@nixpkgs.nixlore.dev>
 In-Reply-To: <430346@nixpkgs.nixlore.dev>
 References: <430346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430346/commits/0361a0e9ce02c212c290b470bffbaa787fa7a5c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430346/commits/8cdc932fb9f1511e92276c3f652cc57e75415c45
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/crispy-doom/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/cr/crispy-doom/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/cr/crispy-doom/package.nix b/pkgs/by-name/cr/crispy-doom/package.nix
-index 6a8802ea9307..dade280730bd 100644
+index dade280730bd..a4993ef6c200 100644
 --- a/pkgs/by-name/cr/crispy-doom/package.nix
 +++ b/pkgs/by-name/cr/crispy-doom/package.nix
-@@ -11,6 +11,8 @@
-   SDL2_mixer,
-   SDL2_net,
-   zlib,
-+
-+  enableTruecolor ? false,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -28,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
-     for script in $(grep -lr '^#!/usr/bin/env python3$'); do patchShebangs $script; done
-   '';
- 
-+  configureFlags = lib.optional enableTruecolor [ "--enable-truecolor" ];
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+@@ -62,6 +62,9 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "crispy-doom";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ neonfuz ];
++    maintainers = with lib.maintainers; [
++      Gliczy
++      neonfuz
++    ];
+   };
+ })
