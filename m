@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quasar: init at 0-unstable-2024-12-23
-Date: Sat, 02 Aug 2025 12:10:45 +0000
-Message-ID: <428784.c3146466058@nixpkgs.nixlore.dev>
-In-Reply-To: <428784@nixpkgs.nixlore.dev>
-References: <428784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github-desktop: 3.4.13 -> 3.5.7, package from source, add dtomvan as a maintainer
+Date: Sat, 02 Aug 2025 12:46:32 +0000
+Message-ID: <428742.c3146484011@nixpkgs.nixlore.dev>
+In-Reply-To: <428742@nixpkgs.nixlore.dev>
+References: <428742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428784#issuecomment-3146466058
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428742#issuecomment-3146484011
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why close?
+Hm, I just got `sha256-iTRDuFlDVLRtz/gRpXHRt33UdEI9um8fzHXFDatE5ro=`, is upstream retagging or is the combination `leaveDotGit`+`fetchSubmodules` unreproducible?
