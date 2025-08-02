@@ -1,53 +1,66 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ankiAddons.anki-code-highlighter: init at 25.07.0
-Date: Sat, 02 Aug 2025 03:29:23 +0000
-Message-ID: <430278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ankiAddons.anki-code-highlighter: init at 25.07.0
+Date: Sat, 02 Aug 2025 03:29:24 +0000
+Message-ID: <430278.patch.706d29023023@nixpkgs.nixlore.dev>
+In-Reply-To: <430278@nixpkgs.nixlore.dev>
+References: <430278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430278/commits/706d29023023ddd7dbd5e69eb0f66ba2f224aa7b
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ .../addons/anki-code-highlighter/default.nix  | 26 +++++++++++++++++++
+ pkgs/games/anki/addons/default.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/games/anki/addons/anki-code-highlighter/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430278
-base-commit: 8b8c11d38413f98913105f0d15eada4c753d6fec
+diff --git a/pkgs/games/anki/addons/anki-code-highlighter/default.nix b/pkgs/games/anki/addons/anki-code-highlighter/default.nix
+new file mode 100644
+index 000000000000..17b486dd5bfe
+--- /dev/null
++++ b/pkgs/games/anki/addons/anki-code-highlighter/default.nix
+@@ -0,0 +1,26 @@
++{
++  lib,
++  anki-utils,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++anki-utils.buildAnkiAddon (finalAttrs: {
++  pname = "anki-code-highlighter";
++  version = "25.07.0";
++  src = fetchFromGitHub {
++    owner = "gregorias";
++    repo = "anki-code-highlighter";
++    tag = "v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-mGRW4pDCxXgeSZQAyGNr6Ghp+jUIzro07Qowve57VqA=";
++  };
++  passthru.updateScript = nix-update-script { };
++  meta = {
++    description = "Anki plugin for code syntax highlighting";
++    homepage = "https://ankiweb.net/shared/info/112228974";
++    downloadPage = "https://github.com/gregorias/anki-code-highlighter";
++    changelog = "https://github.com/gregorias/anki-code-highlighter/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++  };
++})
+diff --git a/pkgs/games/anki/addons/default.nix b/pkgs/games/anki/addons/default.nix
+index d602b1ea877e..84deea131413 100644
+--- a/pkgs/games/anki/addons/default.nix
++++ b/pkgs/games/anki/addons/default.nix
+@@ -4,6 +4,8 @@
+ {
+   adjust-sound-volume = callPackage ./adjust-sound-volume { };
+ 
++  anki-code-highlighter = callPackage ./anki-code-highlighter { };
++
+   anki-connect = callPackage ./anki-connect { };
+ 
+   local-audio-yomichan = callPackage ./local-audio-yomichan { };
