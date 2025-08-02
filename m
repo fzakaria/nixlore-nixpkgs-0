@@ -1,20 +1,31 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] halloy: 2025.2 -> 2025.8
-Date: Sat, 02 Aug 2025 00:22:24 +0000
-Message-ID: <430250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] halloy: remove useFetchCargoVendor usage
+Date: Sat, 02 Aug 2025 00:22:25 +0000
+Message-ID: <430250.patch.31baa21c61ea@nixpkgs.nixlore.dev>
+In-Reply-To: <430250@nixpkgs.nixlore.dev>
+References: <430250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430250/commits/31baa21c61ea074695196c79dc9ea50512e47ceb
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #390126 (and part of a treewide) to `release-25.05`.
-
-- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 398b16e16cc688d8ffcf820d1ec50a55da44a108)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/430250
-base-commit: 011e9751e451819b57368dae17c4544c6c0718a0
+ pkgs/by-name/ha/halloy/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
+index c91836ad164c..307e76724c96 100644
+--- a/pkgs/by-name/ha/halloy/package.nix
++++ b/pkgs/by-name/ha/halloy/package.nix
+@@ -27,7 +27,6 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-ijSUGiAowxSqYwH3OxSWiGvm99n88ETJxAFn5x4m/BE=";
+   };
+ 
+-  useFetchCargoVendor = true;
+   cargoHash = "sha256-j4lx3sSQZ7BKl+d5nFJQkMhgQWjn0xkNNCWMlbKLwVQ=";
+ 
+   nativeBuildInputs = [
