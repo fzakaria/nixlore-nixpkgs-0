@@ -1,27 +1,15 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flux-local: init at 7.7.0
-Date: Sat, 02 Aug 2025 10:04:44 +0000
-Message-ID: <428662.rc2249190494@nixpkgs.nixlore.dev>
-In-Reply-To: <428662.rc2234017132@nixpkgs.nixlore.dev>
-References: <428662@nixpkgs.nixlore.dev> <428662.rc2234017132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nebula: 1.9.5 -> 1.9.6
+Date: Sat, 02 Aug 2025 10:45:55 +0000
+Message-ID: <428960.c3146428381@nixpkgs.nixlore.dev>
+In-Reply-To: <428960@nixpkgs.nixlore.dev>
+References: <428960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428662#discussion_r2249190494
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428960#issuecomment-3146428381
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flux-local/package.nix b/pkgs/by-name/fl/flux-local/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +python3Packages.buildPythonPackage rec {
-> +  pname = "flux-local";
-> +  version = "7.7.0";
-> +  pyproject = true;
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/allenporter/flux-local";
-> +    rev = version;
-
-Unsure what this would accomplish?
+@ofborg build nixosTests.nebula
