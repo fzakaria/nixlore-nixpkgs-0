@@ -1,66 +1,87 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich: 1.136.0 -> 1.137.3
-Date: Sat, 02 Aug 2025 07:54:11 +0000
-Message-ID: <430306.patch.fd7f4874296b@nixpkgs.nixlore.dev>
-In-Reply-To: <430306@nixpkgs.nixlore.dev>
-References: <430306@nixpkgs.nixlore.dev>
+Subject: qbittorrent-enhanced & qbittorrent: cannot launch
+Date: Sat, 02 Aug 2025 07:58:15 +0000
+Message-ID: <430307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430306/commits/fd7f4874296be9666a8d3bc84e18c16eabe1fcdd
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430307
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/immich-app/immich/releases/tag/v1.137.0
-https://github.com/immich-app/immich/releases/tag/v1.137.1
-https://github.com/immich-app/immich/releases/tag/v1.137.3
+### Nixpkgs version
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+- Unstable (25.11)
+
+### Describe the bug
+
+cannot launch:
+```
+M
+qt.qpa.plugin: Could not find the Qt platform plugin "cocoa" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+zsh: abort      qbittorrent
+```
+
+### Steps to reproduce
+
+install it, run
+
+### Expected behaviour
+
+launch
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.6.0, macOS 15.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/jh00l3agfnh1zpvjgbv6ky0wczn3hjx7-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+
+
 ---
- pkgs/by-name/im/immich/sources.json | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/im/immich/sources.json b/pkgs/by-name/im/immich/sources.json
-index 36bcb1de67df..58ee68475040 100644
---- a/pkgs/by-name/im/immich/sources.json
-+++ b/pkgs/by-name/im/immich/sources.json
-@@ -1,26 +1,26 @@
- {
--  "version": "1.136.0",
--  "hash": "sha256-IMog1lvitT1fNKlT4pv/5Qlg/2JNkBNZrBu65NRAgJ0=",
-+  "version": "1.137.3",
-+  "hash": "sha256-oKDIx63LayDWhd4uE16rqFWmmwwSWUsUvgZKsgE3KWg=",
-   "components": {
-     "cli": {
--      "npmDepsHash": "sha256-+cMBzlvnSAwlutVm1F0Sa2LEAP6ppOvI9XjDb40xWW4=",
--      "version": "2.2.73"
-+      "npmDepsHash": "sha256-Cjk95tsQM89LkMq6H3B5WYdYrMi3hB6d1XpN2xhHv2U=",
-+      "version": "2.2.77"
-     },
-     "server": {
--      "npmDepsHash": "sha256-kVmoxOd7ErLmLKBkanb8IOUJ3ccpzUHBkaLgnvli0Uw=",
--      "version": "1.136.0"
-+      "npmDepsHash": "sha256-CvczIXE3Z3LwZezG7kbfJqg2fak2BRXTr0op1Jo1LIg=",
-+      "version": "1.137.3"
-     },
-     "web": {
--      "npmDepsHash": "sha256-CxQQbqIhqhWqtlV4BWQDPkg0tm3wPXC6BcCFb/6mM+o=",
--      "version": "1.136.0"
-+      "npmDepsHash": "sha256-PcNgD/JFt3221Qgi54XzQZNa53iw3BUe31DM8k+nz/4=",
-+      "version": "1.137.3"
-     },
-     "open-api/typescript-sdk": {
--      "npmDepsHash": "sha256-z9W3YGqoUV90TXoyEnR069pLvirzDAisgQZdaJEOlSg=",
--      "version": "1.136.0"
-+      "npmDepsHash": "sha256-M4ahH6ZP0E3wEgK4VLqSsNjhMFNVTMeRFdzU9EO53vE=",
-+      "version": "1.137.3"
-     },
-     "geonames": {
--      "timestamp": "20250725064853",
--      "hash": "sha256-UzP8JapHTCpk5/6X5usLLXQUfqEOUgkq76CTIBZoz08="
-+      "timestamp": "20250801182552",
-+      "hash": "sha256-jfC/FgfeSz1tdtYc1EqQ/HJw5LlYQSyGntPuXv24JVY="
-     }
-   }
- }
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/430307
