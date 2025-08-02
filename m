@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mieru: 3.16.2 -> 3.19.0
-Date: Sat, 02 Aug 2025 22:22:41 +0000
-Message-ID: <430487.patch.aa6feb7c6e37@nixpkgs.nixlore.dev>
-In-Reply-To: <430487@nixpkgs.nixlore.dev>
-References: <430487@nixpkgs.nixlore.dev>
+Subject: Re: androidenv: Contains x86_64-linux binaries on aarch64-linux
+Date: Sat, 02 Aug 2025 22:28:27 +0000
+Message-ID: <430486.c3146795459@nixpkgs.nixlore.dev>
+In-Reply-To: <430486@nixpkgs.nixlore.dev>
+References: <430486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430487/commits/aa6feb7c6e37609ff51f2aa0b9d0ab5d4e8bb3e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430486#issuecomment-3146795459
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mieru/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a [known issue, unfortunately.](https://github.com/NixOS/nixpkgs/pull/360151#issuecomment-2661164845) Unless something has changed, Google doesn't ship aarch64-linux SDK components, and ships x86-64 ones with arch set to all.
 
-diff --git a/pkgs/by-name/mi/mieru/package.nix b/pkgs/by-name/mi/mieru/package.nix
-index a5577037c0f6..4fe19a5d8103 100644
---- a/pkgs/by-name/mi/mieru/package.nix
-+++ b/pkgs/by-name/mi/mieru/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "mieru";
--  version = "3.16.2";
-+  version = "3.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "enfein";
-     repo = "mieru";
-     rev = "v${version}";
--    hash = "sha256-zpnAGYiJpVvjEFfxWT4lbDJn5W0wGRK0CDjpRNedjuk=";
-+    hash = "sha256-0kOYAtPFIXHg/CNoPxdRot9zTfEQ2uD0wBFFBW5h2ZA=";
-   };
- 
-   vendorHash = "sha256-pKcdvP38fZ2KFYNDx6I4TfmnnvWKzFDvz80xMkUojqM=";
+Edit: I see you tagged that in the PR description. Yeah, let's keep this issue as the tracking issue for it. We should really support it if Google does.
