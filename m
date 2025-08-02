@@ -1,12 +1,12 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/59] trojita: drop
-Date: Sat, 02 Aug 2025 07:02:42 +0000
-Message-ID: <430298.patch.5e1e6488ee60@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/59] virt-manager-qt: drop
+Date: Sat, 02 Aug 2025 07:02:43 +0000
+Message-ID: <430298.patch.55f6142a563d@nixpkgs.nixlore.dev>
 In-Reply-To: <430298@nixpkgs.nixlore.dev>
 References: <430298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/5e1e6488ee606009e0899eeabb96b4a27bbabb45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/55f6142a563d590b7a31c0ae694bf6fa1c17e47f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,123 +14,117 @@ Content-Transfer-Encoding: 8bit
 
 Upstream is dead, not ported to Qt6.
 ---
- .../mailreaders/trojita/default.nix           | 83 -------------------
+ .../virtualization/virt-manager/qt.nix        | 75 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 85 deletions(-)
- delete mode 100644 pkgs/applications/networking/mailreaders/trojita/default.nix
+ pkgs/top-level/all-packages.nix               |  4 -
+ 3 files changed, 1 insertion(+), 79 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/virt-manager/qt.nix
 
-diff --git a/pkgs/applications/networking/mailreaders/trojita/default.nix b/pkgs/applications/networking/mailreaders/trojita/default.nix
+diff --git a/pkgs/applications/virtualization/virt-manager/qt.nix b/pkgs/applications/virtualization/virt-manager/qt.nix
 deleted file mode 100644
-index 685d78b0f50b..000000000000
---- a/pkgs/applications/networking/mailreaders/trojita/default.nix
+index c05dbb1444c3..000000000000
+--- a/pkgs/applications/virtualization/virt-manager/qt.nix
 +++ /dev/null
-@@ -1,83 +0,0 @@
+@@ -1,75 +0,0 @@
 -{
--  akonadi-contacts,
--  cmake,
--  fetchFromGitLab,
--  fetchsvn,
--  gnupg,
--  gpgme,
--  kcontacts,
--  kf5gpgmepp,
--  lib,
--  libsecret,
--  mimetic,
 -  mkDerivation,
+-  lib,
+-  fetchFromGitHub,
+-  cmake,
 -  pkg-config,
--  qgpgme,
 -  qtbase,
--  qtkeychain,
+-  qtmultimedia,
+-  qtsvg,
 -  qttools,
--  qtwebkit,
--  withI18n ? false,
+-  krdc,
+-  libvncserver,
+-  libvirt,
+-  pcre,
+-  pixman,
+-  qtermwidget,
+-  spice-gtk,
+-  spice-protocol,
+-  libselinux,
+-  libsepol,
+-  util-linux,
 -}:
 -
--let
--  l10n = fetchsvn {
--    url = "svn://anonsvn.kde.org/home/kde/trunk/l10n-kf5";
--    rev = "1566642";
--    sha256 = "0y45fjib153za085la3hqpryycx33dkj3cz8kwzn2w31kvldfl1q";
--  };
--in
 -mkDerivation rec {
--  pname = "trojita";
--  version = "unstable-2022-08-22";
+-  pname = "virt-manager-qt";
+-  version = "0.72.99";
 -
--  src = fetchFromGitLab {
--    domain = "invent.kde.org";
--    owner = "pim";
--    repo = "trojita";
--    rev = "91087933c5e7a03a8097c0ffe5f7289abcfc123b";
--    sha256 = "sha256-15G9YjT3qBKbeOKfb/IgXOO+DaJaTULP9NJn/MFYZS8=";
+-  src = fetchFromGitHub {
+-    owner = "F1ash";
+-    repo = "qt-virt-manager";
+-    rev = version;
+-    hash = "sha256-1aXlGlK+YPOe2X51xycWvSu8YC9uCywyL6ItiScFA04=";
 -  };
+-
+-  cmakeFlags = [
+-    "-DBUILD_QT_VERSION=5"
+-    "-DQTERMWIDGET_INCLUDE_DIRS=${qtermwidget}/include/qtermwidget5"
+-  ];
 -
 -  buildInputs = [
--    akonadi-contacts
--    gpgme
--    kcontacts
--    libsecret
--    mimetic
--    qgpgme
 -    qtbase
--    qtkeychain
--    qtwebkit
--    mimetic
--    kf5gpgmepp
+-    qtmultimedia
+-    qtsvg
+-    krdc
+-    libvirt
+-    libvncserver
+-    pcre
+-    pixman
+-    qtermwidget
+-    spice-gtk
+-    spice-protocol
+-    libselinux
+-    libsepol
+-    util-linux
 -  ];
 -
 -  nativeBuildInputs = [
 -    cmake
 -    pkg-config
 -    qttools
--    gnupg
 -  ];
 -
--  postPatch =
--    "echo ${version} > src/trojita-version"
--    + lib.optionalString withI18n ''
--      mkdir -p po
--      for f in `find ${l10n} -name "trojita_common.po"`; do
--        cp $f po/trojita_common_$(echo $f | cut -d/ -f5).po
--      done
--    '';
--
 -  meta = with lib; {
--    description = "Qt IMAP e-mail client";
--    homepage = "http://trojita.flaska.net/";
--    license = with licenses; [
--      gpl2
--      gpl3
--    ];
--    maintainers = with maintainers; [ ehmry ];
--    platforms = platforms.linux;
+-    homepage = "https://f1ash.github.io/qt-virt-manager";
+-    description = "Desktop user interface for managing virtual machines (QT)";
+-    longDescription = ''
+-      The virt-manager application is a desktop user interface for managing
+-      virtual machines through libvirt. It primarily targets KVM VMs, but also
+-      manages Xen and LXC (linux containers).
+-    '';
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ peterhoeg ];
+-    inherit (qtbase.meta) platforms;
 -  };
--
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 5c27c1a617bb..6bf5cb4dfbc7 100644
+index 6bf5cb4dfbc7..3939c09cdc61 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2070,6 +2070,7 @@ mapAliases {
-   transifex-client = transifex-cli; # Added 2023-12-29
-   trfl = throw "trfl has been removed, because it has not received an update for 3 years and was broken"; # Added 2024-07-25
-   trezor_agent = trezor-agent; # Added 2024-01-07
-+  trojita = throw "'trojita' has been dropped as it depends on KDE Gear 5, and is unmaintained"; # Added 2025-08-20
-   trust-dns = hickory-dns; # Added 2024-08-07
-   ttyrec = throw "'ttyrec' has been renamed to/replaced by 'ovh-ttyrec'"; # Converted to throw 2024-10-17
-   tuic = throw "`tuic` has been removed due to lack of upstream maintenance, consider using other tuic implementations"; # Added 2025-02-08
+@@ -2149,6 +2149,7 @@ mapAliases {
+   vimix-cursor-theme = throw "'vimix-cursor-theme' has been superseded by 'vimix-cursors'"; # Added 2025-03-04
+   viper4linux-gui = throw "'viper4linux-gui' was removed as it is broken and not maintained upstream"; # Added 2024-12-16
+   viper4linux = throw "'viper4linux' was removed as it is broken and not maintained upstream"; # Added 2024-12-16
++  virt-manager-qt = throw "'virt-manager-qt' has been dropped as it depends on KDE Gear 5, and is unmaintained"; # Added 2025-08-20
+   virtscreen = throw "'virtscreen' has been removed, as it was broken and unmaintained"; # Added 2024-10-17
+   vistafonts = vista-fonts; # Added 2025-02-03
+   vistafonts-chs = vista-fonts-chs; # Added 2025-02-03
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4e1cd9c6dd66..314d778cb83a 100644
+index 314d778cb83a..a983549f0c02 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13505,8 +13505,6 @@ with pkgs;
-     wlroots = wlroots_0_19;
-   };
+@@ -13606,10 +13606,6 @@ with pkgs;
  
--  trojita = libsForQt5.callPackage ../applications/networking/mailreaders/trojita { };
+   virt-manager = callPackage ../applications/virtualization/virt-manager { };
+ 
+-  virt-manager-qt = libsForQt5.callPackage ../applications/virtualization/virt-manager/qt.nix {
+-    qtermwidget = lxqt.qtermwidget_1_4;
+-  };
 -
-   tuxclocker = libsForQt5.callPackage ../applications/misc/tuxclocker {
-     tuxclocker-plugins = tuxclocker-plugins-with-unfree;
-   };
+   virtualbox = libsForQt5.callPackage ../applications/virtualization/virtualbox {
+     stdenv = stdenv_32bit;
+ 
