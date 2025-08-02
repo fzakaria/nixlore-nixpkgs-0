@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.netbox-dns: 1.3.4 -> 1.3.5
-Date: Sat, 02 Aug 2025 15:54:18 +0000
-Message-ID: <430407.patch.9dd8c36e7676@nixpkgs.nixlore.dev>
-In-Reply-To: <430407@nixpkgs.nixlore.dev>
-References: <430407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gost: 3.1.0 -> 3.2.0
+Date: Sat, 02 Aug 2025 15:54:28 +0000
+Message-ID: <430399.r3081098892@nixpkgs.nixlore.dev>
+In-Reply-To: <430399@nixpkgs.nixlore.dev>
+References: <430399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430407/commits/9dd8c36e7676a57d6d8082979cb76169835d8f3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430399#pullrequestreview-3081098892
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/netbox-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/netbox-dns/default.nix b/pkgs/development/python-modules/netbox-dns/default.nix
-index b1bc4e20da25..802c03563237 100644
---- a/pkgs/development/python-modules/netbox-dns/default.nix
-+++ b/pkgs/development/python-modules/netbox-dns/default.nix
-@@ -7,14 +7,14 @@
- }:
- buildPythonPackage rec {
-   pname = "netbox-plugin-dns";
--  version = "1.3.4";
-+  version = "1.3.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "peteeckel";
-     repo = "netbox-plugin-dns";
-     tag = version;
--    hash = "sha256-Tk+Kzcve7jtJ8UyKdNUoNzct8AxOkZ84g/eg/vX1FEc=";
-+    hash = "sha256-7Ej+YDpV/irXUujDsgNnhpFdKduT/ALXvjQjyb9PLOA=";
-   };
- 
-   build-system = [ setuptools ];
+diff LGTM
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
