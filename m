@@ -1,15 +1,15 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boxflat: 1.33.0 -> 1.34.2
-Date: Sat, 02 Aug 2025 04:52:13 +0000
-Message-ID: <425895.c3146214763@nixpkgs.nixlore.dev>
-In-Reply-To: <425895@nixpkgs.nixlore.dev>
-References: <425895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-cd-base: fix installer expecting LUKS devices
+Date: Sat, 02 Aug 2025 10:54:56 +0000
+Message-ID: <426005.merged.1754132096@nixpkgs.nixlore.dev>
+In-Reply-To: <426005@nixpkgs.nixlore.dev>
+References: <426005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425895#issuecomment-3146214763
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426005
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-damn that's crazy, why me bot. why me...
+Merged into master as 6c6f8f9bd4e20604ead2e3dd6d2fbd97b62db95d.
