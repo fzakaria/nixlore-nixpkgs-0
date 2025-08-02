@@ -1,21 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platformio: Add new dependencies
-Date: Sat, 02 Aug 2025 14:19:52 +0000
-Message-ID: <430383.c3146535112@nixpkgs.nixlore.dev>
-In-Reply-To: <430383@nixpkgs.nixlore.dev>
-References: <430383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snazy: 0.57.2 -> 0.57.3
+Date: Sat, 02 Aug 2025 14:21:17 +0000
+Message-ID: <430340.c3146535729@nixpkgs.nixlore.dev>
+In-Reply-To: <430340@nixpkgs.nixlore.dev>
+References: <430340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430383#issuecomment-3146535112
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430340#issuecomment-3146535729
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your stack trace starts somewhere here:
+## `nixpkgs-review` result
 
-https://github.com/platformio/zephyr/blob/8d0b818f512dd964ee9cd9afb0733ea874528c49/scripts/platformio/platformio-build.py#L1544
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-The issue is that `/nix/store/8fmw29099ppmcxc2zbjff4xlghgsm97h-python3-3.13.5-env/bin/python3.13`, the Python that platformio gets called with does not have the dependencies it requires.
+Command: `nixpkgs-review pr 430340`
 
-That `python3-3.13.5-env` looks like `pkgs/development/embedded/platformio/core.nix` to me.
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/16694485291
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snazy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snazy
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- snazy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- snazy
