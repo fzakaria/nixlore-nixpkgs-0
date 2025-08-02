@@ -1,15 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.206.0 -> 0.207.0
-Date: Sat, 02 Aug 2025 13:59:00 +0000
-Message-ID: <430381.closed.1754143140@nixpkgs.nixlore.dev>
-In-Reply-To: <430381@nixpkgs.nixlore.dev>
-References: <430381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wttrbar: Add OpenSSL dependency
+Date: Sat, 02 Aug 2025 14:00:43 +0000
+Message-ID: <430376.c3146516849@nixpkgs.nixlore.dev>
+In-Reply-To: <430376@nixpkgs.nixlore.dev>
+References: <430376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430381
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430376#issuecomment-3146516849
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430376`
+Commit: `ba61e9e331d7e026844d24bbd2316dcbff3197e4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wttrbar
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wttrbar
