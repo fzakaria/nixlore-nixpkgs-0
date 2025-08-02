@@ -1,35 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-papirus-folders: 0-unstable-2023-08-02 -> 0-unstable-2024-08-06
-Date: Fri, 01 Aug 2025 23:01:55 +0000
-Message-ID: <426978.rc2248983489@nixpkgs.nixlore.dev>
-In-Reply-To: <426978.rc2217921341@nixpkgs.nixlore.dev>
-References: <426978@nixpkgs.nixlore.dev> <426978.rc2217921341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] contact: init at 1.3.16
+Date: Sat, 02 Aug 2025 04:58:45 +0000
+Message-ID: <427048.rc2249123512@nixpkgs.nixlore.dev>
+In-Reply-To: <427048.rc2244200054@nixpkgs.nixlore.dev>
+References: <427048@nixpkgs.nixlore.dev> <427048.rc2244200054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426978#discussion_r2248983489
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427048#discussion_r2249123512
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/catppuccin-papirus-folders/package.nix b/pkgs/by-name/ca/catppuccin-papirus-folders/package.nix
-> @@ -31,27 +33,43 @@ let
+> diff --git a/pkgs/by-name/co/contact/package.nix b/pkgs/by-name/co/contact/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +      getent
-> +    ];
->  
->      postPatch = ''
-> +      # Copy the upstream papirus-folders script (pinned), per papirus-folders documentation
-> +      cp ${papirus-folders-script} ./papirus-folders
-> +      chmod +x ./papirus-folders
->        patchShebangs ./papirus-folders
+> +  version = "1.3.16";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "pdxlocations";
+> +    repo = "contact";
+> +    tag = version;
+> +    hash = "sha256-Fezjvs+aP2Qlp0A6P4/5QogVOHkxRaey9ZkI70va19Y=";
 
-Ah, I see:
-
-```
-error: fixed-output derivations must not reference store paths: '/nix/store/998spbf7ifzzc4iwi6i4i0132dcyh8hd-papirus-folders.drv' references 1 distinct paths, e.g. '/nix/store/gkwbw9nzbkbz298njbn3577zmrnglbbi-bash-5.3p0'
-```
-
-A fixed-output derivation cannot depend on a _non_-fixed-output derivation, in this case bash.
-
-Makes sense.
+good catch! sorry I bumped the version but not the hash :sweat:
