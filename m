@@ -1,16 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kernel updates for 2025-08-01
+Subject: [PATCH 1/3] linux_6_15: 6.15.8 -> 6.15.9
 Date: Sat, 02 Aug 2025 04:13:47 +0000
-Message-ID: <430246.c3146196546@nixpkgs.nixlore.dev>
-In-Reply-To: <430246@nixpkgs.nixlore.dev>
-References: <430246@nixpkgs.nixlore.dev>
+Message-ID: <430285.patch.02549e2b78ba@nixpkgs.nixlore.dev>
+In-Reply-To: <430285@nixpkgs.nixlore.dev>
+References: <430285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430246#issuecomment-3146196546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430285/commits/02549e2b78baccd372704b87093539dac8d7e26e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #430285
+(cherry picked from commit a0713e8668600c2d8eaa352f2f85f1ace64238fe)
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 4207dbe6b729..958a9ff81265 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -28,8 +28,8 @@
+         "hash": "sha256:0cr9hi0m7p9jf0rdblign1ya40rckab9axiwxb62r3gr2w9sy4a8"
+     },
+     "6.15": {
+-        "version": "6.15.8",
+-        "hash": "sha256:19i87zpq3zhpg09sdirnzys2s2yrv9xn8mpibl1a6qmr2sy94znk"
++        "version": "6.15.9",
++        "hash": "sha256:0zcma8ycdwwzd4yci9752acsv85wh27lahclh5x2yc4jakw3lkz9"
+     },
+     "6.16": {
+         "version": "6.16",
