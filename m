@@ -1,15 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/uv: init
-Date: Sat, 02 Aug 2025 12:15:52 +0000
-Message-ID: <429813.c3146468315@nixpkgs.nixlore.dev>
-In-Reply-To: <429813@nixpkgs.nixlore.dev>
-References: <429813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] prosody: 0.12.4 -> 13.0.2, fix nixos test
+Date: Sat, 02 Aug 2025 12:57:26 +0000
+Message-ID: <429967.rc2249242951@nixpkgs.nixlore.dev>
+In-Reply-To: <429967.patch.e42cceb90c49@nixpkgs.nixlore.dev>
+References: <429967@nixpkgs.nixlore.dev> <429967.patch.e42cceb90c49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429813#issuecomment-3146468315
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429967#discussion_r2249242951
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage @Prince213 Any thoughts on this?
+> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+> @@ -423,62 +418,57 @@ let
+> [...]
+> +        };
+> +      options = {
+> +        domain = mkOption {
+> +          type = with types; nullOr str;
+> +          description = "Domain name for a http_file_share service.";
+> +        };
+> +        http_host = mkOption {
+> +          type = types.nullOr types.str;
+
+Why no default `null`?
