@@ -1,27 +1,19 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/crowdsec: init module
-Date: Sat, 02 Aug 2025 14:55:56 +0000
-Message-ID: <426875.rc2249272634@nixpkgs.nixlore.dev>
-In-Reply-To: <426875.rc2218114568@nixpkgs.nixlore.dev>
-References: <426875@nixpkgs.nixlore.dev> <426875.rc2218114568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/stalwart: split config into separate file
+Date: Sat, 02 Aug 2025 14:57:11 +0000
+Message-ID: <427050.c3146551610@nixpkgs.nixlore.dev>
+In-Reply-To: <427050@nixpkgs.nixlore.dev>
+References: <427050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875#discussion_r2249272634
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427050#issuecomment-3146551610
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -0,0 +1,924 @@
-> [...]
-> +{
-> +
-> +  options.services.crowdsec = with lib; {
-> +    enable = mkEnableOption "CrowdSec Security Engine";
-> +
-> +    package = mkPackageOption pkgs "crowdsec" { };
-> +
-> +    autoUpdateService = mkEnableOption "Auto Hub Update";
-
-I added a link and a more detailed description to it.
+Thanks @emilazy for looking further into this.
+I've uniquely merged this because this particular PR is harmless by itself.
+I agree wholeheartedly with your comments, and I'd like to add that it is a laudable goal to test the examples, but such a test should not be responsible for testing important properties, as you indicate.
+In other words, the example wouldn't _be_ a test, but it is _non-test_ code that _has_ a test of its own.
+For the test of an example, I believe the majority of the value is in just passing evaluation. So if I were in charge of ngipkgs, I'd be quite content with such a "one-liner" test, and anything extra would appreciated but not necessary.
