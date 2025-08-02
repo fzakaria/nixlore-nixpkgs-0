@@ -1,64 +1,49 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lisp-modules: set lisp attrs in passthru
-Date: Sat, 02 Aug 2025 10:27:01 +0000
-Message-ID: <429897.c3146420709@nixpkgs.nixlore.dev>
-In-Reply-To: <429897@nixpkgs.nixlore.dev>
-References: <429897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steampipePackages.steampipe-plugin-aws: 1.19.0 -> 1.21.0
+Date: Sat, 02 Aug 2025 10:33:59 +0000
+Message-ID: <429799.c3146423576@nixpkgs.nixlore.dev>
+In-Reply-To: <429799@nixpkgs.nixlore.dev>
+References: <429799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429897#issuecomment-3146420709
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429799#issuecomment-3146423576
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A bit of design exploration: in principle, one also replace wrapLisp with lispPassthru and just assign it
+## `nixpkgs-review` result
 
-Hmm, that even solves the infinite recursion problem.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Something like this.
+Command: `nixpkgs-review pr 429799`
 
-```
-# nix-cl.nix
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/16692542365
 
-  [...]
-  
-  lispPassthru = finalLisp: {
-    pkgs = commonLispPackagesFor { pkg = finalLisp; asdf = asdf_3_3; };
-    withPackages = lispWithPackages finalLisp.pkgs;
-  };
+---
+### `x86_64-linux`
 
-  wrapLisp =
-    {
-      pkg,
-      faslExt ? null, # Deprecated
-      program ? pkg.meta.mainProgram or pkg.pname,
-      flags ? [ ],
-      asdf ? pkgs.asdf_3_3,
-      packageOverrides ? (self: super: { }),
-      justPassthru ? false,
-    }:
-    if justPassthru
-    then lispPassthru pkg
-    else pkg.overrideAttrs (final: prev: {
-      passthru = lispPassthru final.finalPackage;
-    });
+  :white_check_mark: 1 package built:
 
-in
-wrapLisp
-```
+- steampipePackages.steampipe-plugin-aws
 
-```
-# sbcl/default.nix
+---
+### `aarch64-linux`
 
-  passthru = wrapLisp {
-    pkg = self.finalPackage;
-    justPassthru = true;
-  };
-```
+  :white_check_mark: 1 package built:
 
-I'm just trying to figure out how to not remove `wrapLisp` after all - keeps old code working. 
+- steampipePackages.steampipe-plugin-aws
 
-In hindsight, returning just a function from a file is not so nice for future extensions. An attrset wrapping it would have been nice. Could have just added `lispPassthru` there, now. Now it'll have to go into a new file. Not that big of a deal, just not as pretty.
+---
+### `x86_64-darwin` (sandbox = true)
 
-And wrapLisp should have used `overrideAttrs { passthru }`, not `//` from the beginning, I guess?
+  :white_check_mark: 1 package built:
+
+- steampipePackages.steampipe-plugin-aws
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- steampipePackages.steampipe-plugin-aws
