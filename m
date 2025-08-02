@@ -1,12 +1,12 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/59] plasma-applet-volumewin7mixer: drop
-Date: Sat, 02 Aug 2025 07:02:35 +0000
-Message-ID: <430298.patch.980598e8f6b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/59] plasma-pass: drop
+Date: Sat, 02 Aug 2025 07:02:36 +0000
+Message-ID: <430298.patch.1bcecd979433@nixpkgs.nixlore.dev>
 In-Reply-To: <430298@nixpkgs.nixlore.dev>
 References: <430298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/980598e8f6b93931d343ce45a0414b0233997173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/1bcecd979433810a6eff8950dec0203f9d6ab3aa
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,115 +14,89 @@ Content-Transfer-Encoding: 8bit
 
 Not ported to Plasma 6.
 ---
- .../plasma-applet-volumewin7mixer/cmake.patch | 20 ---------
- .../plasma-applet-volumewin7mixer/default.nix | 45 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  4 --
- 4 files changed, 1 insertion(+), 69 deletions(-)
- delete mode 100644 pkgs/applications/misc/plasma-applet-volumewin7mixer/cmake.patch
- delete mode 100644 pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix
+ pkgs/tools/security/plasma-pass/default.nix | 49 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 1 insertion(+), 51 deletions(-)
+ delete mode 100644 pkgs/tools/security/plasma-pass/default.nix
 
-diff --git a/pkgs/applications/misc/plasma-applet-volumewin7mixer/cmake.patch b/pkgs/applications/misc/plasma-applet-volumewin7mixer/cmake.patch
+diff --git a/pkgs/tools/security/plasma-pass/default.nix b/pkgs/tools/security/plasma-pass/default.nix
 deleted file mode 100644
-index b33a3e174bc4..000000000000
---- a/pkgs/applications/misc/plasma-applet-volumewin7mixer/cmake.patch
+index 5ab24a28b7ce..000000000000
+--- a/pkgs/tools/security/plasma-pass/default.nix
 +++ /dev/null
-@@ -1,20 +0,0 @@
--diff -Naur org.kde.plasma.volumewin7mixer/CMakeLists.txt org.kde.plasma.volumewin7mixer.patch/CMakeLists.txt
----- org.kde.plasma.volumewin7mixer/CMakeLists.txt	1970-01-01 01:00:00.000000000 +0100
--+++ org.kde.plasma.volumewin7mixer.patch/CMakeLists.txt	2016-04-19 11:23:35.137866949 +0200
--@@ -0,0 +1,15 @@
--+# Set minimum CMake version (required for CMake 3.0 or later)
--+cmake_minimum_required(VERSION 2.8.12)
--+
--+# Use Extra CMake Modules (ECM) for common functionality.
--+# See http://api.kde.org/ecm/manual/ecm.7.html
--+# and http://api.kde.org/ecm/manual/ecm-kde-modules.7.html
--+find_package(ECM REQUIRED NO_MODULE)
--+# Needed by find_package(KF5Plasma) below.
--+set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_KDE_MODULE_DIR} ${CMAKE_MODULE_PATH})
--+
--+# Locate plasma_install_package macro.
--+find_package(KF5Plasma REQUIRED)
--+
--+# Add installatation target ("make install").
--+plasma_install_package(package org.kde.plasma.volumewin7mixer)
--
-diff --git a/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix b/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix
-deleted file mode 100644
-index cba463516a68..000000000000
---- a/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
+@@ -1,49 +0,0 @@
 -{
+-  mkDerivation,
 -  lib,
--  stdenv,
+-  fetchFromGitLab,
 -  cmake,
 -  extra-cmake-modules,
+-  ki18n,
+-  kitemmodels,
+-  oath-toolkit,
+-  qgpgme,
 -  plasma-framework,
--  kwindowsystem,
--  plasma-pa,
--  fetchFromGitHub,
+-  qt5,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "plasma-applet-volumewin7mixer";
--  version = "26";
+-mkDerivation rec {
+-  pname = "plasma-pass";
+-  version = "1.2.2";
 -
--  src = fetchFromGitHub {
--    owner = "Zren";
--    repo = "plasma-applet-volumewin7mixer";
+-  src = fetchFromGitLab {
+-    domain = "invent.kde.org";
+-    owner = "plasma";
+-    repo = "plasma-pass";
+-    sha256 = "sha256-fEYH3cvDZzEKpYqkTVqxxh3rhV75af8dZUHxQq8fPNg=";
 -    rev = "v${version}";
--    sha256 = "sha256-VMOUNtAURTHDuJBOGz2N0+3VzxBmVNC1O8dVuyUZAa4=";
 -  };
 -
--  # Adds the CMakeLists.txt not provided by upstream
--  patches = [ ./cmake.patch ];
--  postPatch = "rm build";
+-  buildInputs = [
+-    ki18n
+-    kitemmodels
+-    oath-toolkit
+-    qgpgme
+-    plasma-framework
+-    qt5.qtbase
+-    qt5.qtdeclarative
+-  ];
+-
 -  nativeBuildInputs = [
 -    cmake
 -    extra-cmake-modules
 -  ];
--  buildInputs = [
--    plasma-framework
--    kwindowsystem
--    plasma-pa
--  ];
--
--  dontWrapQtApps = true;
 -
 -  meta = with lib; {
--    description = "Fork of the default volume plasmoid with a Windows 7 theme (vertical sliders)";
--    homepage = "https://github.com/Zren/plasma-applet-volumewin7mixer";
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ mdevlamynck ];
+-    description = "Plasma applet to access passwords from pass, the standard UNIX password manager";
+-    homepage = "https://invent.kde.org/plasma/plasma-pass";
+-    license = licenses.lgpl21Plus;
+-    maintainers = with maintainers; [ matthiasbeyer ];
+-    platforms = platforms.unix;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index dd2a91d05ca8..e4ef54826899 100644
+index e4ef54826899..2e442e625a5a 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1685,6 +1685,7 @@ mapAliases {
-   pivx = throw "pivx has been removed as it was marked as broken"; # Added 2024-07-15
+@@ -1686,6 +1686,7 @@ mapAliases {
    pivxd = throw "pivxd has been removed as it was marked as broken"; # Added 2024-07-15
  
-+  plasma-applet-volumewin7mixer = throw "'plasma-applet-volumewin7mixer' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+   plasma-applet-volumewin7mixer = throw "'plasma-applet-volumewin7mixer' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
++  plasma-pass = throw "'plasma-pass' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
    PlistCpp = plistcpp; # Added 2024-01-05
    pocket-updater-utility = pupdate; # Added 2024-01-25
    polipo = throw "'polipo' has been removed as it is unmaintained upstream"; # Added 2025-05-18
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1979d5de80a8..7f1bdb5be245 100644
+index 7f1bdb5be245..cc400a75ea13 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14687,10 +14687,6 @@ with pkgs;
+@@ -14689,8 +14689,6 @@ with pkgs;
  
-   xfce = recurseIntoAttrs (callPackage ../desktops/xfce { });
- 
--  plasma-applet-volumewin7mixer =
--    libsForQt5.callPackage ../applications/misc/plasma-applet-volumewin7mixer
--      { };
--
    plasma-theme-switcher = libsForQt5.callPackage ../applications/misc/plasma-theme-switcher { };
  
-   plasma-pass = libsForQt5.callPackage ../tools/security/plasma-pass { };
+-  plasma-pass = libsForQt5.callPackage ../tools/security/plasma-pass { };
+-
+   inherit
+     (callPackages ../applications/misc/redshift {
+       inherit (python3Packages)
