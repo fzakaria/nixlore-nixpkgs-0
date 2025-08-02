@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight: 1.3.24 -> 1.3.25
-Date: Sat, 02 Aug 2025 18:08:36 +0000
-Message-ID: <430202.c3146648663@nixpkgs.nixlore.dev>
-In-Reply-To: <430202@nixpkgs.nixlore.dev>
-References: <430202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Partially revert "nixos/kernel: Allow controlling modules with attrsets"
+Date: Sat, 02 Aug 2025 18:09:42 +0000
+Message-ID: <430429.c3146649278@nixpkgs.nixlore.dev>
+In-Reply-To: <430429@nixpkgs.nixlore.dev>
+References: <430429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430202#issuecomment-3146648663
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430429#issuecomment-3146649278
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was getting a hash missmatch between darwin and linux, fixed by moving to fetcherVersion 2
+~~Marking this as a draft since in principle we don't need to revert *all* of this, just the explicitly loaded `kernelModules` lists.~~ Done
