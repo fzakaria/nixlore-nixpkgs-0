@@ -1,19 +1,17 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "RalleKa" <RalleKa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-lighthouse: 12.7.0 -> 12.8.1
-Date: Sat, 02 Aug 2025 09:34:04 +0000
-Message-ID: <430320.r3080973253@nixpkgs.nixlore.dev>
-In-Reply-To: <430320@nixpkgs.nixlore.dev>
-References: <430320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kardolus-chatgpt-cli: 1.8.4 -> 1.8.5
+Date: Sat, 02 Aug 2025 09:36:02 +0000
+Message-ID: <430206.c3146392632@nixpkgs.nixlore.dev>
+In-Reply-To: <430206@nixpkgs.nixlore.dev>
+References: <430206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430320#pullrequestreview-3080973253
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430206#issuecomment-3146392632
+X-GitHub-Login: RalleKa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I have verified the package builds and works as expected.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: puiyq <puiyq@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
