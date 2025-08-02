@@ -1,15 +1,29 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] pnpm: 10.13.1 -> 10.14.0
-Date: Sat, 02 Aug 2025 19:13:27 +0000
-Message-ID: <430355.merged.1754162007@nixpkgs.nixlore.dev>
-In-Reply-To: <430355@nixpkgs.nixlore.dev>
-References: <430355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nucleus: init at 1
+Date: Sat, 02 Aug 2025 19:17:04 +0000
+Message-ID: <430432.rc2249364038@nixpkgs.nixlore.dev>
+In-Reply-To: <430432.patch.eaa197d9eb71@nixpkgs.nixlore.dev>
+References: <430432@nixpkgs.nixlore.dev> <430432.patch.eaa197d9eb71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430355
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430432#discussion_r2249364038
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e3e40b6a655eb5d6b079ea4e69fa82cdb20f64a0.
+> diff --git a/pkgs/by-name/nu/nucleus/package.nix b/pkgs/by-name/nu/nucleus/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  dontWrapGApps = true;
+> +  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Unoffical GNOME Periodic Table";
+
+```suggestion
+    description = "Unofficial GNOME Periodic Table";
+```
