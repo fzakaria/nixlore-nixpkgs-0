@@ -1,15 +1,23 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codex: 0.4.0 -> 0.10.0
-Date: Sat, 02 Aug 2025 15:03:32 +0000
-Message-ID: <428916.closed.1754147012@nixpkgs.nixlore.dev>
-In-Reply-To: <428916@nixpkgs.nixlore.dev>
-References: <428916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtgreet: 2.0.3.95 -> 2.0.4
+Date: Sat, 02 Aug 2025 15:11:34 +0000
+Message-ID: <428664.rc2249276803@nixpkgs.nixlore.dev>
+In-Reply-To: <428664.rc2233877663@nixpkgs.nixlore.dev>
+References: <428664@nixpkgs.nixlore.dev> <428664.rc2233877663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428916
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428664#discussion_r2249276803
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/display-managers/greetd/qtgreet.nix b/pkgs/applications/display-managers/greetd/qtgreet.nix
+> @@ -17,7 +17,7 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "qtgreet";
+> -  version = "2.0.3.95";
+> +  version = "2.0.4";
+
+Indeed, both point to the same commit, as 2.0.3.95 was a release candidate for 2.0.4.
