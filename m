@@ -1,30 +1,49 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] wttrbar: provide changelog
-Date: Sat, 02 Aug 2025 13:29:16 +0000
-Message-ID: <430376.patch.ba61e9e331d7@nixpkgs.nixlore.dev>
-In-Reply-To: <430376@nixpkgs.nixlore.dev>
-References: <430376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] etcd_3_5: 3.5.21 -> 3.5.22
+Date: Sat, 02 Aug 2025 13:32:53 +0000
+Message-ID: <430176.c3146504314@nixpkgs.nixlore.dev>
+In-Reply-To: <430176@nixpkgs.nixlore.dev>
+References: <430176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430376/commits/ba61e9e331d7e026844d24bbd2316dcbff3197e4
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430176#issuecomment-3146504314
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wt/wttrbar/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wt/wttrbar/package.nix b/pkgs/by-name/wt/wttrbar/package.nix
-index 36f65e308ded..3e306a7801ea 100644
---- a/pkgs/by-name/wt/wttrbar/package.nix
-+++ b/pkgs/by-name/wt/wttrbar/package.nix
-@@ -28,6 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   meta = {
-     description = "Simple but detailed weather indicator for Waybar using wttr.in";
-     homepage = "https://github.com/bjesus/wttrbar";
-+    changelog = "https://github.com/bjesus/wttrbar/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ khaneliman ];
-     mainProgram = "wttrbar";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430176`
+
+Logs: https://github.com/dtomvan/nixpkgs-review-gha/actions/runs/16693821471
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- etcd (etcd_3_5)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- etcd (etcd_3_5)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- etcd (etcd_3_5)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- etcd (etcd_3_5)
