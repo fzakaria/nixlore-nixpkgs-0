@@ -1,12 +1,12 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] audit: 4.1.0 -> 4.1.1, enable uring support and bash completions
-Date: Sat, 02 Aug 2025 07:26:30 +0000
-Message-ID: <429438.rc2249155539@nixpkgs.nixlore.dev>
-In-Reply-To: <429438.patch.025afda8d8ea@nixpkgs.nixlore.dev>
-References: <429438@nixpkgs.nixlore.dev> <429438.patch.025afda8d8ea@nixpkgs.nixlore.dev>
+Date: Sat, 02 Aug 2025 07:35:50 +0000
+Message-ID: <429438.rc2249157504@nixpkgs.nixlore.dev>
+In-Reply-To: <429438.rc2249155539@nixpkgs.nixlore.dev>
+References: <429438@nixpkgs.nixlore.dev> <429438.rc2249155539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429438#discussion_r2249155539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429438#discussion_r2249157504
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    moveToOutput libexec/libexec/initscripts/legacy-actions "$bin"
 > +  '';
 
-After the README updates upstream, i decided its probably best for now to keep the legacy scripts for people that are interested in compliance. I plan to remove them once i figured out a way to log who triggers systemctl commands. Systemd is already aware of who tries to do systemctl stuff, and it knows about audit. I imagine we could just add a piece of code that logs an audit entry whenever someone tries something funny. But that is a project for future me.
+Actually hold on, the legacy scripts point to `/sbin/auditctl`, so they never worked to begin with. We should just remove them, seems absolutely no one uses them or there'd have been a bug report about that.
