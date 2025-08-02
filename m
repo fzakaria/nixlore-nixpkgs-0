@@ -1,15 +1,31 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] dua: 2.29.4 -> 2.31.0
-Date: Sat, 02 Aug 2025 16:03:20 +0000
-Message-ID: <430375.merged.1754150600@nixpkgs.nixlore.dev>
-In-Reply-To: <430375@nixpkgs.nixlore.dev>
-References: <430375@nixpkgs.nixlore.dev>
+Subject: add manpage of wpaperd
+Date: Sat, 02 Aug 2025 16:08:14 +0000
+Message-ID: <430409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430375
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430409
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b6bab620d01810eef3ecb7a642ea12b0e3b13cec.
+the current wpaperd build just contains
+
+```
+➜ tree $(nix-build -A wpaperd)
+/nix/store/np7v3nslah07if4hp6z68yz63iwx00nl-wpaperd-1.2.1
+└── bin
+    ├── wpaperctl
+    └── wpaperd
+
+2 directories, 2 files
+```
+
+but there seems to be a manpage available in the man folder of https://github.com/danyspin97/wpaperd 
+
+cc      @DPDmancul
+      @fsnkty
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/430409
