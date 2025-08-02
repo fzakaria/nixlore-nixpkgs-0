@@ -1,12 +1,12 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/59] graphite-kde-theme: drop
-Date: Sat, 02 Aug 2025 07:02:24 +0000
-Message-ID: <430298.patch.20b86355fd7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/59] kde2-decoration: drop
+Date: Sat, 02 Aug 2025 07:02:25 +0000
+Message-ID: <430298.patch.12f2b218ffe9@nixpkgs.nixlore.dev>
 In-Reply-To: <430298@nixpkgs.nixlore.dev>
 References: <430298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/20b86355fd7d89f0daec230dc8f41d7906393ae1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/12f2b218ffe9bef18ad6bccf3dfc2241ea053be2
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,101 +14,73 @@ Content-Transfer-Encoding: 8bit
 
 Not ported to Plasma 6.
 ---
- .../themes/graphite-kde-theme/default.nix     | 61 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 63 deletions(-)
- delete mode 100644 pkgs/data/themes/graphite-kde-theme/default.nix
+ pkgs/data/themes/kde2/default.nix | 46 -------------------------------
+ pkgs/top-level/qt5-packages.nix   |  2 --
+ 2 files changed, 48 deletions(-)
+ delete mode 100644 pkgs/data/themes/kde2/default.nix
 
-diff --git a/pkgs/data/themes/graphite-kde-theme/default.nix b/pkgs/data/themes/graphite-kde-theme/default.nix
+diff --git a/pkgs/data/themes/kde2/default.nix b/pkgs/data/themes/kde2/default.nix
 deleted file mode 100644
-index 7d1d548f9031..000000000000
---- a/pkgs/data/themes/graphite-kde-theme/default.nix
+index 4eab64997811..000000000000
+--- a/pkgs/data/themes/kde2/default.nix
 +++ /dev/null
-@@ -1,61 +0,0 @@
+@@ -1,46 +0,0 @@
 -{
--  stdenv,
 -  lib,
 -  fetchFromGitHub,
--  kdeclarative,
--  plasma-framework,
--  plasma-workspace,
--  gitUpdater,
+-  mkDerivation,
+-  cmake,
+-  extra-cmake-modules,
+-  qtbase,
+-  kcoreaddons,
+-  kdecoration,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "graphite-kde-theme";
--  version = "unstable-2023-10-25";
+-mkDerivation rec {
+-  pname = "kde2-decoration";
+-  version = "1.1";
 -
 -  src = fetchFromGitHub {
--    owner = "vinceliuice";
--    repo = pname;
--    rev = "33cc85c49c424dfcba73e6ee84b0dc7fb9e52566";
--    hash = "sha256-iQGT2x0wY2EIuYw/a1MB8rT9BxiqWrOyBo6EGIJwsFw=";
+-    owner = "repos-holder";
+-    repo = "kdecoration2-kde2";
+-    rev = version;
+-    sha256 = "y2q1j36EURJc7k1huqhEH1Z82PnVSKlfx20bpQWY28c=";
 -  };
 -
--  # Propagate sddm theme dependencies to user env otherwise sddm does
--  # not find them. Putting them in buildInputs is not enough.
--  propagatedUserEnvPkgs = [
--    kdeclarative.bin
--    plasma-framework
--    plasma-workspace
+-  outputs = [
+-    "out"
+-    "dev"
 -  ];
 -
--  postPatch = ''
--    patchShebangs install.sh
+-  nativeBuildInputs = [
+-    cmake
+-    extra-cmake-modules
+-  ];
 -
--    substituteInPlace install.sh \
--      --replace '$HOME/.local' $out \
--      --replace '$HOME/.config' $out/share
--
--    substituteInPlace sddm/*/Main.qml \
--      --replace /usr $out
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    name= ./install.sh
--
--    mkdir -p $out/share/sddm/themes
--    cp -a sddm/Graphite* $out/share/sddm/themes/
--
--    runHook postInstall
--  '';
--
--  passthru.updateScript = gitUpdater { };
+-  buildInputs = [
+-    qtbase
+-    kcoreaddons
+-    kdecoration
+-  ];
 -
 -  meta = with lib; {
--    description = "Flat Design theme for KDE Plasma desktop";
--    homepage = "https://github.com/vinceliuice/Graphite-kde-theme";
--    license = licenses.gpl3Only;
--    platforms = platforms.all;
--    maintainers = [ maintainers.romildo ];
+-    description = "KDE 2 window decoration ported to Plasma 5";
+-    homepage = "https://github.com/repos-holder/kdecoration2-kde2";
+-    license = licenses.bsd2;
+-    platforms = platforms.linux;
+-    maintainers = [ ];
 -  };
 -}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index bb458d617b13..f262b3bfb2f7 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -875,6 +875,7 @@ mapAliases {
-   gradle_6 = throw "Gradle 6 has been removed, as it is end-of-life (https://endoflife.date/gradle) and has many vulnerabilities that are not resolved until Gradle 7."; # Added 2024-10-30
-   gradle_6-unwrapped = throw "Gradle 6 has been removed, as it is end-of-life (https://endoflife.date/gradle) and has many vulnerabilities that are not resolved until Gradle 7."; # Added 2024-10-30
-   grafana-agent = throw "'grafana-agent' has been removed, as it only works with an EOL compiler and will become EOL during the 25.05 release. Consider migrating to 'grafana-alloy' instead"; # Added 2025-04-02
-+  graphite-kde-theme = throw "'graphite-kde-theme' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 1624ace0a2c0..f7364604ea29 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -150,8 +150,6 @@ makeScopeWithSplicing' {
  
-   #godot
-   godot_4_3-export-templates = lib.warnOnInstantiate "godot_4_3-export-templates has been renamed to godot_4_3-export-templates-bin" godot_4_3-export-templates-bin;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 95ed0193511a..7a6cb7b3e606 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11202,8 +11202,6 @@ with pkgs;
-   font-awesome_6 = (callPackage ../data/fonts/font-awesome { }).v6;
-   font-awesome = font-awesome_6;
+         kdb = callPackage ../development/libraries/kdb { };
  
--  graphite-kde-theme = libsForQt5.callPackage ../data/themes/graphite-kde-theme { };
+-        kde2-decoration = callPackage ../data/themes/kde2 { };
 -
-   palenight-theme = callPackage ../data/themes/gtk-theme-framework { theme = "palenight"; };
+         kcolorpicker = callPackage ../development/libraries/kcolorpicker { };
  
-   amarena-theme = callPackage ../data/themes/gtk-theme-framework { theme = "amarena"; };
+         kdiagram = callPackage ../development/libraries/kdiagram { };
