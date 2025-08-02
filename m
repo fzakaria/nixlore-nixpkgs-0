@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groovy: 4.0.27 -> 4.0.28
-Date: Sat, 02 Aug 2025 09:00:28 +0000
-Message-ID: <427922.merged.1754125228@nixpkgs.nixlore.dev>
-In-Reply-To: <427922@nixpkgs.nixlore.dev>
-References: <427922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "coin3d: 4.0.3 -> 4.0.4"
+Date: Sat, 02 Aug 2025 15:51:43 +0000
+Message-ID: <428028.c3146579012@nixpkgs.nixlore.dev>
+In-Reply-To: <428028@nixpkgs.nixlore.dev>
+References: <428028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427922
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428028#issuecomment-3146579012
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 047423e2f99414d9fb701f64a714b150908d2071.
+Merging this for now @wolfgangwalther.
