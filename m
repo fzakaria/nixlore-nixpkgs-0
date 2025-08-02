@@ -1,16 +1,25 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.sas.sas-lsp: 1.15.0 -> 1.16.0
-Date: Sat, 02 Aug 2025 14:47:07 +0000
-Message-ID: <430149.c3146547115@nixpkgs.nixlore.dev>
-In-Reply-To: <430149@nixpkgs.nixlore.dev>
-References: <430149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: standardize descriptions according to style guide
+Date: Sat, 02 Aug 2025 14:47:13 +0000
+Message-ID: <430180.rc2249270285@nixpkgs.nixlore.dev>
+In-Reply-To: <430180.patch.a4e756ed03b1@nixpkgs.nixlore.dev>
+References: <430180@nixpkgs.nixlore.dev> <430180.patch.a4e756ed03b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430149#issuecomment-3146547115
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430180#discussion_r2249270285
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@scraptux merge not permitted (#305350): 
-pkgs/applications/editors/vscode/extensions/default.nix is not in pkgs/by-name/
+> diff --git a/pkgs/by-name/pa/pat/package.nix b/pkgs/by-name/pa/pat/package.nix
+> @@ -38,7 +38,7 @@ buildGoModule rec {
+>    '';
+>  
+>    meta = with lib; {
+> -    description = "Pat is a cross platform Winlink client written in Go";
+> +    description = "A cross platform Winlink client written in Go";
+
+```suggestion
+    description = "Cross platform Winlink client written in Go";
+```
