@@ -1,12 +1,12 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] crispy-doom: refactor, add missing dependencies, add optional truecolor support, add myself as maintainer
-Date: Sat, 02 Aug 2025 11:34:54 +0000
-Message-ID: <430346.rc2249218510@nixpkgs.nixlore.dev>
-In-Reply-To: <430346.patch.b4d2664f99b9@nixpkgs.nixlore.dev>
-References: <430346@nixpkgs.nixlore.dev> <430346.patch.b4d2664f99b9@nixpkgs.nixlore.dev>
+Date: Sat, 02 Aug 2025 11:35:11 +0000
+Message-ID: <430346.rc2249218550@nixpkgs.nixlore.dev>
+In-Reply-To: <430346.rc2249218510@nixpkgs.nixlore.dev>
+References: <430346@nixpkgs.nixlore.dev> <430346.rc2249218510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430346#discussion_r2249218510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430346#discussion_r2249218550
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [
 > +      Gliczy
 
-```suggestion
-      Gliczy
-      keenanweaver
-```
+I'd like to maintain crispy as well.
