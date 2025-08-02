@@ -1,61 +1,50 @@
-From: "dastarruer" <dastarruer@users.noreply.github.com>
+From: "Ayush Pramanik" <ayushpramanik399@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add review-heatmap Anki addon
-Date: Sat, 02 Aug 2025 02:39:29 +0000
-Message-ID: <430270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Add review heatmap file
+Date: Sat, 02 Aug 2025 02:39:30 +0000
+Message-ID: <430270.patch.e99b1a06086e@nixpkgs.nixlore.dev>
+In-Reply-To: <430270@nixpkgs.nixlore.dev>
+References: <430270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430270/commits/e99b1a06086e21000726651780a2410fb7cd968c
 X-GitHub-Login: dastarruer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaged the Review Heatmap Anki addon.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-## How to test
-With `anki` installed, build the package and run:
-```sh
-cp -r result/share/anki/addons/review-heatmap/* $HOME/.local/share/Anki2/addons21/999999999/
-```Then restart Anki and the heatmap should show up.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../anki/addons/review-heatmap/default.nix    | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+ create mode 100644 pkgs/games/anki/addons/review-heatmap/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430270
-base-commit: 6f88a2b0e21fadcf8987327f0142a9d7ebe29e63
+diff --git a/pkgs/games/anki/addons/review-heatmap/default.nix b/pkgs/games/anki/addons/review-heatmap/default.nix
+new file mode 100644
+index 000000000000..1e2003b8345e
+--- /dev/null
++++ b/pkgs/games/anki/addons/review-heatmap/default.nix
+@@ -0,0 +1,25 @@
++{
++  lib,
++  anki-utils,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++anki-utils.buildAnkiAddon (finalAttrs: {
++  pname = "review-heatmap";
++  version = "0-unstable-2025-8-1";
++  src = fetchFromGitHub {
++    owner = "glutanimate";
++    repo = "review-heatmap";
++    rev = finalAttrs.version;
++    sparseCheckout = [ "src/addon" ];
++    hash = "sha256-28DJq2l9DP8O6OsbNQCZ0pm4S6CQ3Yz0Vfvlj+iQw8Y=";
++  };
++  sourceRoot = "${finalAttrs.src.name}/src/addon";
++  passthru.updateScript = nix-update-script { };
++  meta = {
++    description = "Add a heatmap graph to Anki to visulaize your past and future card-review activity";
++    homepage = "https://github.com/glutanimate/review-heatmap";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ junestepp ];
++  };
++})
