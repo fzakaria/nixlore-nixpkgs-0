@@ -1,50 +1,61 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "dastarruer" <dastarruer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk=5F6=5F0:_2.48.3_=E2=86=92_2.48.5?=
-Date: Sat, 02 Aug 2025 02:37:35 +0000
-Message-ID: <430269.patch.16d0a7d0c6fa@nixpkgs.nixlore.dev>
-In-Reply-To: <430269@nixpkgs.nixlore.dev>
-References: <430269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Add review-heatmap Anki addon
+Date: Sat, 02 Aug 2025 02:39:29 +0000
+Message-ID: <430270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430269/commits/16d0a7d0c6fa24419795d64f442e904d4605d178
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430270
+X-GitHub-Login: dastarruer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/WebKit/WebKit/compare/webkitgtk-2.48.3...webkitgtk-2.48.5
-https://webkitgtk.org/security/WSA-2025-0005.html
-https://webkitgtk.org/2025/07/30/webkitgtk2.48.4-released.html
-https://webkitgtk.org/2025/08/01/webkitgtk2.48.5-released.html
+Packaged the Review Heatmap Anki addon.
 
-CVE-2025-31273 CVE-2025-31278 CVE-2025-43211 CVE-2025-43212
-CVE-2025-43216 CVE-2025-43227 CVE-2025-43228 CVE-2025-43240
-CVE-2025-43265 CVE-2025-6558
+## Things done
 
-(cherry picked from commit f1deb8b4ac88efed89ae5027bb5e8c57063268fa)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+## How to test
+With `anki` installed, build the package and run:
+```sh
+cp -r result/share/anki/addons/review-heatmap/* $HOME/.local/share/Anki2/addons21/999999999/
+```Then restart Anki and the heatmap should show up.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 5638e03f187c..9cf22fd7544c 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -80,7 +80,7 @@
- # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.48.3";
-+  version = "2.48.5";
-   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${
-     if lib.versionAtLeast gtk3.version "4.0" then
-       "6.0"
-@@ -100,7 +100,7 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-1NxZcPD8alKf9/1nvL+rK7tekb54my6SeWQLMhengsM=";
-+    hash = "sha256-u2TtnRz9WOi16JzK1x3TGt/tVjNrrXaVAxrQtmjhmHw=";
-   };
- 
-   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430270
+base-commit: 6f88a2b0e21fadcf8987327f0142a9d7ebe29e63
