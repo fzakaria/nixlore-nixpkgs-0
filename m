@@ -1,18 +1,23 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java 25 Support Tracking Issue
-Date: Sat, 02 Aug 2025 14:44:04 +0000
-Message-ID: <430389.c3146545710@nixpkgs.nixlore.dev>
-In-Reply-To: <430389@nixpkgs.nixlore.dev>
-References: <430389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: standardize descriptions according to style guide
+Date: Sat, 02 Aug 2025 14:44:39 +0000
+Message-ID: <430180.rc2249269664@nixpkgs.nixlore.dev>
+In-Reply-To: <430180@nixpkgs.nixlore.dev>
+References: <430180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430389#issuecomment-3146545710
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430180#discussion_r2249269664
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related issues that are not "Sub-issues" of this issue:
+> diff --git a/pkgs/by-name/it/itchiodl/package.nix b/pkgs/by-name/it/itchiodl/package.nix
+> @@ -29,7 +29,7 @@ python3Packages.buildPythonApplication rec {
+>  
+>    meta = with lib; {
+>      homepage = "https://github.com/Emersont1/itchio";
+> -    description = "itch.io download tool";
+> +    description = "Itch.io download tool";
 
-* Issue #313216
-* Issue #425860
+Probably don't change url
