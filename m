@@ -1,15 +1,15 @@
-From: "sayoran56" <sayoran56@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kando: 1.8.0 -> 2.0.0
-Date: Sat, 02 Aug 2025 04:25:04 +0000
-Message-ID: <425947.c3146202419@nixpkgs.nixlore.dev>
-In-Reply-To: <425947@nixpkgs.nixlore.dev>
-References: <425947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxflat: 1.33.0 -> 1.34.2
+Date: Sat, 02 Aug 2025 04:51:42 +0000
+Message-ID: <425895.c3146214579@nixpkgs.nixlore.dev>
+In-Reply-To: <425895@nixpkgs.nixlore.dev>
+References: <425895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425947#issuecomment-3146202419
-X-GitHub-Login: sayoran56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425895#issuecomment-3146214579
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is this the one that ads niri support?
+@NixOS/nixpkgs-merge-bot merge
