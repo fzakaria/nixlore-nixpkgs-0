@@ -1,41 +1,39 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/59] labplot: disable Cantor
-Date: Sat, 02 Aug 2025 07:02:10 +0000
-Message-ID: <430298.patch.bfc8e3c99a97@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/59] libsForQt5.purpose: remove kaccounts-integration dependency
+Date: Sat, 02 Aug 2025 07:02:11 +0000
+Message-ID: <430298.patch.aef268e8931e@nixpkgs.nixlore.dev>
 In-Reply-To: <430298@nixpkgs.nixlore.dev>
 References: <430298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/bfc8e3c99a9731289429cc12823fa0497816d259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/aef268e8931ed196418588b99a53f9f8ebf5044c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This uses the old Qt5 version which will be deleted soon.
+About to be dropped, not very useful.
 ---
- pkgs/applications/science/math/labplot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/kde-frameworks/purpose.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/applications/science/math/labplot/default.nix b/pkgs/applications/science/math/labplot/default.nix
-index a998b1c26016..1866c4eeb78f 100644
---- a/pkgs/applications/science/math/labplot/default.nix
-+++ b/pkgs/applications/science/math/labplot/default.nix
-@@ -33,7 +33,7 @@
-   netcdf,
-   cfitsio,
-   libcerf,
--  cantor,
-+  # cantor,
-   zlib,
-   lz4,
-   readstat,
-@@ -97,7 +97,7 @@ stdenv.mkDerivation rec {
-     netcdf
-     cfitsio
-     libcerf
--    cantor
-+    # cantor
-     zlib
-     lz4
-     readstat
+diff --git a/pkgs/development/libraries/kde-frameworks/purpose.nix b/pkgs/development/libraries/kde-frameworks/purpose.nix
+index da2990bff7a4..41de202c3eed 100644
+--- a/pkgs/development/libraries/kde-frameworks/purpose.nix
++++ b/pkgs/development/libraries/kde-frameworks/purpose.nix
+@@ -5,7 +5,6 @@
+   qtbase,
+   accounts-qt,
+   qtdeclarative,
+-  kaccounts-integration,
+   kconfig,
+   kcoreaddons,
+   ki18n,
+@@ -24,7 +23,6 @@ mkDerivation {
+     qtbase
+     accounts-qt
+     qtdeclarative
+-    kaccounts-integration
+     kconfig
+     kcoreaddons
+     ki18n
