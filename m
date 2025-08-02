@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.krohnkite: 0.9.9.1 -> 0.9.9.2
-Date: Sat, 02 Aug 2025 05:30:27 +0000
-Message-ID: <430292.patch.e95c6286dffd@nixpkgs.nixlore.dev>
-In-Reply-To: <430292@nixpkgs.nixlore.dev>
-References: <430292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] BK7231GUIFlashTool: init at 50
+Date: Sat, 02 Aug 2025 05:36:23 +0000
+Message-ID: <430231.rc2249131064@nixpkgs.nixlore.dev>
+In-Reply-To: <430231.rc2248943674@nixpkgs.nixlore.dev>
+References: <430231@nixpkgs.nixlore.dev> <430231.rc2248943674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430292/commits/e95c6286dffd93c33a6cff427307683a476df831
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430231#discussion_r2249131064
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/third-party/krohnkite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bk/BK7231GUIFlashTool/package.nix b/pkgs/by-name/bk/BK7231GUIFlashTool/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +    description = "GUI flashing tool for BK7231 chips used in smart home devices";
+> +    longDescription = ''
+> +      BK7231 GUI Flash Tool a simple Windows application that allows you to flash the
+> +      OpenBK firmware to Beken chipset (BK7231T or BK7231N, can also flash BK7231M,
+> +      BL2028N and BK7238) based devices without having extensive programming knowledge.
+> +    '';
+> +    homepage = "https://github.com/openshwprojects/BK7231GUIFlashTool";
+> +    license = licenses.mit;
 
-diff --git a/pkgs/kde/third-party/krohnkite/default.nix b/pkgs/kde/third-party/krohnkite/default.nix
-index 0b30a6806068..6c2ba0138b09 100644
---- a/pkgs/kde/third-party/krohnkite/default.nix
-+++ b/pkgs/kde/third-party/krohnkite/default.nix
-@@ -10,13 +10,13 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "krohnkite";
--  version = "0.9.9.1";
-+  version = "0.9.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "anametologin";
-     repo = "krohnkite";
-     tag = finalAttrs.version;
--    hash = "sha256-Famg/g+Qwux4dZa6+CMKP6dDHNHNvJDKTsWQDukHHGk=";
-+    hash = "sha256-gulKg23BeWL270B2omRYJIuAHIsKu1cBVpimgButM9I=";
-   };
- 
-   npmDepsHash = "sha256-Q/D6s0wOPSEziE1dBXgTakjhXCGvzhvLVS7zXcZlPCI=";
+While there's no license, it should be 
+```suggestion
+    license = licenses.unfree;
+```
