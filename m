@@ -1,12 +1,12 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/59] layan-kde: drop
-Date: Sat, 02 Aug 2025 07:02:29 +0000
-Message-ID: <430298.patch.ac817e245b4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/59] lightly-boehs: drop
+Date: Sat, 02 Aug 2025 07:02:30 +0000
+Message-ID: <430298.patch.f164d0957817@nixpkgs.nixlore.dev>
 In-Reply-To: <430298@nixpkgs.nixlore.dev>
 References: <430298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/ac817e245b4a63362bc7fbef51741309546f5a8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/f164d0957817033e61638ab5822ec9bebf4ca878
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,101 +14,84 @@ Content-Transfer-Encoding: 8bit
 
 Not ported to Plasma 6.
 ---
- pkgs/data/themes/layan-kde/default.nix | 61 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- pkgs/top-level/all-packages.nix        |  2 -
- 3 files changed, 1 insertion(+), 63 deletions(-)
- delete mode 100644 pkgs/data/themes/layan-kde/default.nix
+ pkgs/data/themes/lightly-boehs/default.nix | 44 ----------------------
+ pkgs/top-level/aliases.nix                 |  1 +
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 46 deletions(-)
+ delete mode 100644 pkgs/data/themes/lightly-boehs/default.nix
 
-diff --git a/pkgs/data/themes/layan-kde/default.nix b/pkgs/data/themes/layan-kde/default.nix
+diff --git a/pkgs/data/themes/lightly-boehs/default.nix b/pkgs/data/themes/lightly-boehs/default.nix
 deleted file mode 100644
-index 2f08b5ccdcaa..000000000000
---- a/pkgs/data/themes/layan-kde/default.nix
+index 145b7a22037d..000000000000
+--- a/pkgs/data/themes/lightly-boehs/default.nix
 +++ /dev/null
-@@ -1,61 +0,0 @@
+@@ -1,44 +0,0 @@
 -{
--  stdenv,
+-  mkDerivation,
 -  lib,
+-  kdecoration,
 -  fetchFromGitHub,
--  kdeclarative,
--  plasma-framework,
+-  cmake,
+-  extra-cmake-modules,
 -  plasma-workspace,
--  gitUpdater,
+-  qtbase,
+-  qt5,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "layan-kde";
--  version = "unstable-2023-09-30";
+-mkDerivation {
+-  pname = "lightly-boehs";
+-  version = "0.4.1";
 -
 -  src = fetchFromGitHub {
--    owner = "vinceliuice";
--    repo = pname;
--    rev = "7ab7cd7461dae8d8d6228d3919efbceea5f4272c";
--    hash = "sha256-Wh8tZcQEdTTlgtBf4ovapojHcpPBZDDkWOclmxZv9zA=";
+-    owner = "boehs";
+-    repo = "Lightly";
+-    rev = "1a831f7ff19ce93c04489faec74e389a216fdf11";
+-    sha256 = "Icw+xVmuCB59ltyZJKyIeHI/yGfM2SbPrVzTVLqHWd4=";
 -  };
 -
--  # Propagate sddm theme dependencies to user env otherwise sddm does
--  # not find them. Putting them in buildInputs is not enough.
--  propagatedUserEnvPkgs = [
--    kdeclarative.bin
--    plasma-framework
+-  buildInputs = [
+-    kdecoration
 -    plasma-workspace
+-    qtbase
+-    qt5.qtx11extras
 -  ];
 -
--  postPatch = ''
--    patchShebangs install.sh
--
--    substituteInPlace install.sh \
--      --replace '$HOME/.local' $out \
--      --replace '$HOME/.config' $out/share
--
--    substituteInPlace sddm/*/Main.qml \
--      --replace /usr $out
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    name= ./install.sh --dest $out/share/themes
--
--    mkdir -p $out/share/sddm/themes
--    cp -a sddm/Layan* $out/share/sddm/themes/
--
--    runHook postInstall
--  '';
--
--  passthru.updateScript = gitUpdater { };
+-  nativeBuildInputs = [
+-    cmake
+-    extra-cmake-modules
+-  ];
 -
 -  meta = with lib; {
--    description = "Flat Design theme for KDE Plasma desktop";
--    homepage = "https://github.com/vinceliuice/Layan-kde";
--    license = licenses.gpl3Only;
+-    description = "Fork of the Lightly breeze theme style that aims to be visually modern and minimalistic";
+-    mainProgram = "lightly-settings5";
+-    homepage = "https://github.com/boehs/Lightly";
+-    license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.hikari ];
 -    platforms = platforms.all;
--    maintainers = [ maintainers.romildo ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e2b3420761ff..86be9646e305 100644
+index 86be9646e305..55bee8a74ee4 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1041,6 +1041,7 @@ mapAliases {
-   latencytop = throw "'latencytop' has been removed due to lack of maintenance upstream."; # Added 2024-12-04
-   latinmodern-math = lmmath;
-   latte-dock = throw "'latte-dock' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
-+  layan-kde = throw "'layan-kde' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
-   lazarus-qt = lazarus-qt5; # Added 2024-12-25
-   leafpad = throw "'leafpad' has been removed due to lack of maintenance upstream. Consider using 'xfce.mousepad' instead"; # Added 2024-10-19
-   ledger_agent = ledger-agent; # Added 2024-01-07
+@@ -1071,6 +1071,7 @@ mapAliases {
+   libgadu = throw "'libgadu' has been removed as upstream is unmaintained and has no dependents or maintainers in Nixpkgs"; # Added 2025-05-17
+   libgcrypt_1_8 = throw "'libgcrypt_1_8' is end-of-life. Consider using 'libgcrypt' instead"; # Added 2025-01-05
+   libgda = lib.warnOnInstantiate "‘libgda’ has been renamed to ‘libgda5’" libgda5; # Added 2025-01-21
++  lightly-boehs = throw "'lightly-boehs' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+   libgme = game-music-emu; # Added 2022-07-20
+   libgnome-keyring3 = libgnome-keyring; # Added 2024-06-22
+   libgpgerror = throw "'libgpgerror' has been renamed to/replaced by 'libgpg-error'"; # Converted to throw 2024-10-17
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 386a6aaf61c9..71760a537d25 100644
+index 71760a537d25..1056256dc7a9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11251,8 +11251,6 @@ with pkgs;
-     inherit (pantheon) elementary-icon-theme;
-   };
+@@ -11259,8 +11259,6 @@ with pkgs;
  
--  layan-kde = libsForQt5.callPackage ../data/themes/layan-kde { };
+   lightly-qt = libsForQt5.callPackage ../data/themes/lightly-qt { };
+ 
+-  lightly-boehs = libsForQt5.callPackage ../data/themes/lightly-boehs { };
 -
-   inherit (callPackages ../data/fonts/liberation-fonts { })
-     liberation_ttf_v1
-     liberation_ttf_v2
+   # ltunifi and solaar both provide udev rules but solaar's rules are more
+   # up-to-date so we simply use that instead of having to maintain our own rules
+   logitech-udev-rules = solaar.udev;
