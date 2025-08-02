@@ -1,17 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] etcd_3_5: 3.5.21 -> 3.5.22
-Date: Sat, 02 Aug 2025 15:31:55 +0000
-Message-ID: <430176.c3146570143@nixpkgs.nixlore.dev>
-In-Reply-To: <430176@nixpkgs.nixlore.dev>
-References: <430176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: fix build on 32-bit systems with 64-bit inodes
+Date: Sat, 02 Aug 2025 15:32:22 +0000
+Message-ID: <430291.rc2249286001@nixpkgs.nixlore.dev>
+In-Reply-To: <430291.rc2249162489@nixpkgs.nixlore.dev>
+References: <430291@nixpkgs.nixlore.dev> <430291.rc2249162489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430176#issuecomment-3146570143
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430291#discussion_r2249286001
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtomvan Since you have an interest in this package. Would you accept being added to maintainers?
+> diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+> @@ -90,12 +92,24 @@ let
+>          # `$(..)` expanded by make alone
+>          "HOSTCC:=$(CC_FOR_BUILD)"
+>          "HOSTCXX:=$(CXX_FOR_BUILD)"
+> +      ]
+> +      ++ lib.optionals (stdenvNoCC.buildPlatform.is32bit || true) [
 
-@offlinehacker never answers. At least, I don't remember when he last did.
+Gah, good catch! I made it unconditional.
