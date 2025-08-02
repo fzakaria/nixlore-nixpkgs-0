@@ -1,19 +1,35 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm: 10.13.1 -> 10.14.0
-Date: Sat, 02 Aug 2025 09:33:16 +0000
-Message-ID: <430311.r3080973103@nixpkgs.nixlore.dev>
-In-Reply-To: <430311@nixpkgs.nixlore.dev>
-References: <430311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-lighthouse: 12.7.0 -> 12.8.1
+Date: Sat, 02 Aug 2025 09:34:03 +0000
+Message-ID: <430320.c3146391612@nixpkgs.nixlore.dev>
+In-Reply-To: <430320@nixpkgs.nixlore.dev>
+References: <430320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430311#pullrequestreview-3080973103
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430320#issuecomment-3146391612
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-See https://github.com/NixOS/nixpkgs/pull/430304#issuecomment-3146375757 for nixpgks-review
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Command: `nixpkgs-review pr 430320`
+
+Logs: https://github.com/yapxuan/nixpkgs-review-gha/actions/runs/16692240587
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-lighthouse
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-lighthouse
