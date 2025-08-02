@@ -1,15 +1,15 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trufflehog: 3.90.1 -> 3.90.2
-Date: Sat, 02 Aug 2025 05:05:49 +0000
-Message-ID: <430243.c3146222510@nixpkgs.nixlore.dev>
+Date: Sat, 02 Aug 2025 05:05:56 +0000
+Message-ID: <430243.merged.1754111156@nixpkgs.nixlore.dev>
 In-Reply-To: <430243@nixpkgs.nixlore.dev>
 References: <430243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430243#issuecomment-3146222510
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430243
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 227fe9e2c4ca76c30a97e64e1c07f99780dac965.
