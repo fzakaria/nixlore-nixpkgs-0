@@ -1,15 +1,17 @@
-From: "kivikakk" <kivikakk@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMix: add support for removing target config
-Date: Sat, 02 Aug 2025 03:00:07 +0000
-Message-ID: <429770.c3146160592@nixpkgs.nixlore.dev>
-In-Reply-To: <429770@nixpkgs.nixlore.dev>
-References: <429770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: update hash following upstream re-release
+Date: Sat, 02 Aug 2025 05:13:51 +0000
+Message-ID: <430036.r3080920871@nixpkgs.nixlore.dev>
+In-Reply-To: <430036@nixpkgs.nixlore.dev>
+References: <430036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429770#issuecomment-3146160592
-X-GitHub-Login: kivikakk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430036#pullrequestreview-3080920871
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, agreed. Replacement PR forthcoming shortly, just testing it carefully with some mix2nix- and deps_nix- using packages.
+Approved.
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
