@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: 0-unstable-2025-07-24 -> 0-unstable-2025-08-01
-Date: Sat, 02 Aug 2025 09:04:58 +0000
-Message-ID: <430295.merged.1754125498@nixpkgs.nixlore.dev>
-In-Reply-To: <430295@nixpkgs.nixlore.dev>
-References: <430295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] opencode: 0.3.110 -> 0.3.112
+Date: Sat, 02 Aug 2025 09:08:15 +0000
+Message-ID: <430318.r3080968151@nixpkgs.nixlore.dev>
+In-Reply-To: <430318@nixpkgs.nixlore.dev>
+References: <430318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430295
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430318#pullrequestreview-3080968151
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d7b12e32f6a2267a040dc4728661f34977f88f4.
+Approved.
+
+Reviewed-by: delafthi <delafthi@users.noreply.github.com>
