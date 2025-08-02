@@ -1,18 +1,26 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
-Date: Sat, 02 Aug 2025 06:50:23 +0000
-Message-ID: <428733.c3146274705@nixpkgs.nixlore.dev>
-In-Reply-To: <428733@nixpkgs.nixlore.dev>
-References: <428733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/immich: add support for VectorChord
+Date: Sat, 02 Aug 2025 07:08:04 +0000
+Message-ID: <428568.rc2249151383@nixpkgs.nixlore.dev>
+In-Reply-To: <428568.rc2246619725@nixpkgs.nixlore.dev>
+References: <428568@nixpkgs.nixlore.dev> <428568.rc2246619725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#issuecomment-3146274705
-X-GitHub-Login: bryanhonof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428568#discussion_r2249151383
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The amount of new failing tests is concerning, but otherwise LGTM.
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -233,7 +244,9 @@ in
+>        }
+>        {
+>          # When removing this assertion, please adjust the nixosTests accordingly.
+> -        assertion = cfg.database.enable -> lib.versionOlder config.services.postgresql.package.version "17";
+> +        assertion =
+> +          (cfg.database.enable && cfg.database.enableVectors)
+> +          -> lib.versionOlder config.services.postgresql.package.version "17";
+>          message = "Immich doesn't support PostgreSQL 17+, yet.";
 
-Is there something we could do about the failing tests?
-I have the feeling most of them are just flaky, but I'm not quite sure how to tackle these.
+That's why I added `enableVectors` to the condition. Users can disable it and use Postgres 18 for example.
