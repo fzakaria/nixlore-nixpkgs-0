@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bookstack: 25.05.2 -> 25.07
-Date: Sat, 02 Aug 2025 03:02:31 +0000
-Message-ID: <430276.patch.a82ec34b6462@nixpkgs.nixlore.dev>
-In-Reply-To: <430276@nixpkgs.nixlore.dev>
-References: <430276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: add FHS dependencies for extensions with embedded headless browsers
+Date: Sat, 02 Aug 2025 03:05:33 +0000
+Message-ID: <430254.c3146163584@nixpkgs.nixlore.dev>
+In-Reply-To: <430254@nixpkgs.nixlore.dev>
+References: <430254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430276/commits/a82ec34b6462ffcd149193c065402253ff726a28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430254#issuecomment-3146163584
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bookstack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> This is a long list.  Any reason we can't just use fhsWithPackages?
 
-diff --git a/pkgs/by-name/bo/bookstack/package.nix b/pkgs/by-name/bo/bookstack/package.nix
-index be288487c2a5..c570f4d75a35 100644
---- a/pkgs/by-name/bo/bookstack/package.nix
-+++ b/pkgs/by-name/bo/bookstack/package.nix
-@@ -8,16 +8,16 @@
- 
- php83.buildComposerProject2 (finalAttrs: {
-   pname = "bookstack";
--  version = "25.05.2";
-+  version = "25.07";
- 
-   src = fetchFromGitHub {
-     owner = "bookstackapp";
-     repo = "bookstack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TkqbrzF+WybD8zmVymFXHgzMPDPHlYd71Fg9Z6BVs4M=";
-+    hash = "sha256-NlG5b/uiXplvV4opL6+SMDh4UhHAhN1wuGX7eyEnTew=";
-   };
- 
--  vendorHash = "sha256-kpA00pJG7zzmpwUJsLvhCF/Q74iBmGbtTrelSex/9g0=";
-+  vendorHash = "sha256-8wnNHFo+faut7qqHHy9/jvcUfLFD45uapBFGP4xAYFs=";
- 
-   passthru = {
-     phpPackage = php83;
+Can't really use fhsWithPackage if we're using Cursor, right?
