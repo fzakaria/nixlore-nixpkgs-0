@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aoli-al" <aoli-al@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] json-fortran: 9.0.3 -> 9.0.4
-Date: Sat, 02 Aug 2025 19:55:07 +0000
-Message-ID: <430455.patch.ceac5080ea5f@nixpkgs.nixlore.dev>
-In-Reply-To: <430455@nixpkgs.nixlore.dev>
-References: <430455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk-no-jcef-17: enable `--disable-warnings-as-errors`.
+Date: Sat, 02 Aug 2025 19:56:36 +0000
+Message-ID: <430439.c3146696118@nixpkgs.nixlore.dev>
+In-Reply-To: <430439@nixpkgs.nixlore.dev>
+References: <430439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430455/commits/ceac5080ea5f001505ca38da96947821418122e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430439#issuecomment-3146696118
+X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/js/json-fortran/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/js/json-fortran/package.nix b/pkgs/by-name/js/json-fortran/package.nix
-index 924a018c3344..aa18a56a6899 100644
---- a/pkgs/by-name/js/json-fortran/package.nix
-+++ b/pkgs/by-name/js/json-fortran/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "json-fortran";
--  version = "9.0.3";
-+  version = "9.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "jacobwilliams";
-     repo = "json-fortran";
-     rev = version;
--    hash = "sha256-MMHMyEPZYz7dkYX1OA9D1kgRCTpzTVussJbh4rWHlyU=";
-+    hash = "sha256-tLDs/yh9xMfZd2m+jD6Mm3Lr4asI4SrBDOAU2vN5OfA=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430439`
+
+Logs: https://github.com/aoli-al/nixpkgs-review-gha/actions/runs/16696654706
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- jetbrains.idea-community (jetbrains.idea-community-src)
+- jetbrains.jdk-no-jcef-17
+- jetbrains.jdk-no-jcef-17.debug
+- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- jetbrains.idea-community-src
+- jetbrains.jdk-no-jcef-17
+- jetbrains.jdk-no-jcef-17.debug
+- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
