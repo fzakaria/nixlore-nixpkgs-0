@@ -1,8 +1,8 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] groovy: 4.0.27 -> 4.0.28
-Date: Sat, 02 Aug 2025 08:59:54 +0000
-Message-ID: <427922.reopened.1754125194@nixpkgs.nixlore.dev>
+Date: Sat, 02 Aug 2025 09:00:28 +0000
+Message-ID: <427922.merged.1754125228@nixpkgs.nixlore.dev>
 In-Reply-To: <427922@nixpkgs.nixlore.dev>
 References: <427922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 047423e2f99414d9fb701f64a714b150908d2071.
