@@ -1,119 +1,122 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/59] qcachegrind: drop
-Date: Sat, 02 Aug 2025 07:02:38 +0000
-Message-ID: <430298.patch.051cea054811@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/59] qt-video-wlr: drop
+Date: Sat, 02 Aug 2025 07:02:39 +0000
+Message-ID: <430298.patch.9b3073219892@nixpkgs.nixlore.dev>
 In-Reply-To: <430298@nixpkgs.nixlore.dev>
 References: <430298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/051cea054811b987d5091d2e209662004a4c3750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/9b307321989297cc0f5b64db3a5acdc3f8664edf
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds on old Qt5 version of kcachegrind, which itself is getting dropped.
+Not ported to Qt6.
 ---
- .../tools/analysis/qcachegrind/default.nix    | 66 -------------------
+ .../misc/qt-video-wlr/default.nix             | 69 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 68 deletions(-)
- delete mode 100644 pkgs/development/tools/analysis/qcachegrind/default.nix
+ 3 files changed, 1 insertion(+), 71 deletions(-)
+ delete mode 100644 pkgs/applications/misc/qt-video-wlr/default.nix
 
-diff --git a/pkgs/development/tools/analysis/qcachegrind/default.nix b/pkgs/development/tools/analysis/qcachegrind/default.nix
+diff --git a/pkgs/applications/misc/qt-video-wlr/default.nix b/pkgs/applications/misc/qt-video-wlr/default.nix
 deleted file mode 100644
-index b8bda7488a40..000000000000
---- a/pkgs/development/tools/analysis/qcachegrind/default.nix
+index 0c0b766ef817..000000000000
+--- a/pkgs/applications/misc/qt-video-wlr/default.nix
 +++ /dev/null
-@@ -1,66 +0,0 @@
+@@ -1,69 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  qmake,
--  qtbase,
--  perl,
--  php,
--  kcachegrind,
+-  lib,
+-  fetchFromGitHub,
+-  pkg-config,
+-  meson,
+-  cmake,
+-  ninja,
+-  gst_all_1,
 -  wrapQtAppsHook,
+-  qtbase,
+-  qtmultimedia,
+-  layer-shell-qt,
+-  wayland-scanner,
 -}:
--
+-let
+-  gstreamerPath =
+-    with gst_all_1;
+-    lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" [
+-      gstreamer
+-      gst-plugins-base
+-      gst-plugins-good
+-      gst-plugins-bad
+-      gst-plugins-ugly
+-    ];
+-in
 -stdenv.mkDerivation {
--  pname = "qcachegrind";
--  version = kcachegrind.version;
+-  pname = "qt-video-wlr";
+-  version = "2023-07-22";
 -
--  src = kcachegrind.src;
+-  src = fetchFromGitHub {
+-    owner = "xdavidwu";
+-    repo = "qt-video-wlr";
+-    rev = "1373c8eeb0a5d867927ba30a9a9bb2d5b0057a87";
+-    hash = "sha256-mg0ROD9kV88I5uCm+niAI5tJuhkmYC7Z8dixxrNow4c=";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    meson
+-    cmake # only used for find layer-shell-qt
+-    ninja
+-    wrapQtAppsHook
+-    wayland-scanner
+-  ];
 -
 -  buildInputs = [
 -    qtbase
--    perl
--    php
+-    qtmultimedia
+-    layer-shell-qt
 -  ];
 -
--  nativeBuildInputs = [
--    qmake
--    wrapQtAppsHook
+-  qtWrapperArgs = [
+-    "--prefix PATH : $out/bin/qt-video-wlr"
+-    "--prefix GST_PLUGIN_PATH : ${gstreamerPath}"
 -  ];
--
--  dontWrapQtApps = true;
--
--  postInstall = ''
--    mkdir -p $out/bin
--    cp -p converters/dprof2calltree $out/bin/dprof2calltree
--    cp -p converters/memprof2calltree $out/bin/memprof2calltree
--    cp -p converters/op2calltree $out/bin/op2calltree
--    cp -p converters/pprof2calltree $out/bin/pprof2calltree
--    chmod -R +x $out/bin/
--  ''
--  + (
--    if stdenv.hostPlatform.isDarwin then
--      ''
--        mkdir -p $out/Applications
--        cp cgview/cgview.app/Contents/MacOS/cgview $out/bin
--        cp -a qcachegrind/qcachegrind.app $out/Applications
--      ''
--    else
--      ''
--        install qcachegrind/qcachegrind cgview/cgview -t "$out/bin"
--        install -Dm644 qcachegrind/qcachegrind.desktop -t "$out/share/applications"
--        install -Dm644 kcachegrind/32-apps-kcachegrind.png "$out/share/icons/hicolor/32x32/apps/kcachegrind.png"
--        install -Dm644 kcachegrind/48-apps-kcachegrind.png "$out/share/icons/hicolor/48x48/apps/kcachegrind.png"
--      ''
--  );
--
--  preFixup = ''
--    wrapQtApp "$out/bin/qcachegrind"
--  '';
 -
 -  meta = with lib; {
--    broken = stdenv.hostPlatform.isDarwin;
--    description = "Qt GUI to visualize profiling data";
--    license = licenses.gpl2Plus;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ periklis ];
+-    description = "Qt pip-mode-like video player for wlroots-based wayland compositors";
+-    mainProgram = "qt-video-wlr";
+-    homepage = "https://github.com/xdavidwu/qt-video-wlr";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
+-      fionera
+-      rewine
+-    ];
+-    platforms = with platforms; linux;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ef67b6f9b243..b25fd55b9371 100644
+index b25fd55b9371..8b109118aa07 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1739,6 +1739,7 @@ mapAliases {
-   ### Q ###
- 
-   qbittorrent-qt5 = throw "'qbittorrent-qt5' has been removed as qBittorrent 5 dropped support for Qt 5. Please use 'qbittorrent'"; # Added 2024-09-30
-+  qcachegrind = throw "'qcachegrind' has been removed, as it depends on KDE Gear 5, which has reached EOL"; # Added 2025-08-20
-   qcsxcad = throw "'qcsxcad' has been renamed to/replaced by 'libsForQt5.qcsxcad'"; # Converted to throw 2024-10-17
-   qflipper = qFlipper; # Added 2022-02-11
+@@ -1745,6 +1745,7 @@ mapAliases {
    qnial = throw "'qnial' has been removed due to failing to build and being unmaintained"; # Added 2025-06-26
+   qscintilla = libsForQt5.qscintilla; # Added 2023-09-20
+   qscintilla-qt6 = qt6Packages.qscintilla; # Added 2023-09-20
++  qt-video-wlr = throw "'qt-video-wlr' has been removed, as it depends on KDE Gear 5, which has reached EOL"; # Added 2025-08-20
+   qt515 = qt5; # Added 2022-11-24
+   qt5ct = throw "'qt5ct' has been renamed to/replaced by 'libsForQt5.qt5ct'"; # Converted to throw 2024-10-17
+   qt6ct = qt6Packages.qt6ct; # Added 2023-03-07
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 372f34fb8282..72458ea3807a 100644
+index 72458ea3807a..d60379d6d759 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7455,8 +7455,6 @@ with pkgs;
-     };
-   });
+@@ -2084,8 +2084,6 @@ with pkgs;
  
--  qcachegrind = libsForQt5.callPackage ../development/tools/analysis/qcachegrind { };
+   futhark = haskell.lib.compose.justStaticExecutables haskellPackages.futhark;
+ 
+-  qt-video-wlr = libsForQt5.callPackage ../applications/misc/qt-video-wlr { };
 -
-   vcpkg-tool-unwrapped = vcpkg-tool.override { doWrap = false; };
+   g2o = libsForQt5.callPackage ../development/libraries/g2o { };
  
-   whatstyle = callPackage ../development/tools/misc/whatstyle {
+   inherit (go-containerregistry) crane gcrane;
