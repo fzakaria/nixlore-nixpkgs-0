@@ -1,43 +1,45 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] wttrbar: Add OpenSSL dependency
-Date: Sat, 02 Aug 2025 13:29:13 +0000
-Message-ID: <430376.patch.ce7f9692fa33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] wttrbar: use finalAttrs pattern
+Date: Sat, 02 Aug 2025 13:29:14 +0000
+Message-ID: <430376.patch.ed9891566015@nixpkgs.nixlore.dev>
 In-Reply-To: <430376@nixpkgs.nixlore.dev>
 References: <430376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430376/commits/ce7f9692fa33564e0ee7fb2b183ee64a9f531b07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430376/commits/ed9891566015036b07966de01110d8cab03606a9
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wttrbar requires OpenSSL through the following dependency chain:
-hyper-tls → native-tls (→ openssl) → openssl-sys.
 ---
- pkgs/by-name/wt/wttrbar/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/wt/wttrbar/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/wt/wttrbar/package.nix b/pkgs/by-name/wt/wttrbar/package.nix
-index 23f774a4510c..38e049f16206 100644
+index 38e049f16206..cf1a2f8c8e7b 100644
 --- a/pkgs/by-name/wt/wttrbar/package.nix
 +++ b/pkgs/by-name/wt/wttrbar/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
-+  pkg-config,
-+  openssl,
+@@ -7,14 +7,14 @@
    nix-update-script,
  }:
  
-@@ -18,6 +20,9 @@ rustPlatform.buildRustPackage rec {
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wttrbar";
+   version = "0.12.3";
  
-   cargoHash = "sha256-WMRDUAefYjXY03EqTZf3VNJuypxu07RTyDmdlB6a0kk=";
+   src = fetchFromGitHub {
+     owner = "bjesus";
+     repo = "wttrbar";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-gJJnmJ1dpKVCRZtzL1R86s607hOCHTpsFDPsQKOnvvA=";
+   };
  
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ openssl ];
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+@@ -32,4 +32,4 @@ rustPlatform.buildRustPackage rec {
+     maintainers = with lib.maintainers; [ khaneliman ];
+     mainProgram = "wttrbar";
+   };
+-}
++})
