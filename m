@@ -1,32 +1,20 @@
-From: "arthsmn" <arthsmn@proton.me>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qtgreet: 2.0.3.95 -> 2.0.4
-Date: Sat, 02 Aug 2025 15:13:44 +0000
-Message-ID: <430401.patch.b37b3a02d065@nixpkgs.nixlore.dev>
-In-Reply-To: <430401@nixpkgs.nixlore.dev>
-References: <430401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-25.05] ansible-lint: 25.4.0 -> 25.7.0
+Date: Sat, 02 Aug 2025 15:15:03 +0000
+Message-ID: <430402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430401/commits/b37b3a02d06581019c324c2094cb751a2a1c22a5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430402
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 14714421da278f0c6eefa1b7d3a4c0ba900102ba)
----
- pkgs/applications/display-managers/greetd/qtgreet.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Manual backport of #413135 #419706 #422235 #423853 #429747 to `release-25.05`.
 
-diff --git a/pkgs/applications/display-managers/greetd/qtgreet.nix b/pkgs/applications/display-managers/greetd/qtgreet.nix
-index 6a55cd307b1b..40068bec30ec 100644
---- a/pkgs/applications/display-managers/greetd/qtgreet.nix
-+++ b/pkgs/applications/display-managers/greetd/qtgreet.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qtgreet";
--  version = "2.0.3.95";
-+  version = "2.0.4";
- 
-   src = fetchFromGitLab {
-     owner = "marcusbritanicus";
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430402
+base-commit: eb3085f2304961161a7c4a2599573fc235a58a09
