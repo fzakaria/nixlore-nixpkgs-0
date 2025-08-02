@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeaders: fix build on 32-bit systems with 64-bit inodes
-Date: Sat, 02 Aug 2025 07:59:27 +0000
-Message-ID: <430291.r3080954869@nixpkgs.nixlore.dev>
-In-Reply-To: <430291@nixpkgs.nixlore.dev>
-References: <430291@nixpkgs.nixlore.dev>
+Subject: Re: qbittorrent-enhanced & qbittorrent: cannot launch
+Date: Sat, 02 Aug 2025 08:01:46 +0000
+Message-ID: <430307.c3146305525@nixpkgs.nixlore.dev>
+In-Reply-To: <430307@nixpkgs.nixlore.dev>
+References: <430307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430291#pullrequestreview-3080954869
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430307#issuecomment-3146305525
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Seems like a fine thing to do, although we'll be able to revert it when we have https://github.com/NixOS/nixpkgs/pull/420063.
+It was fine on nixpkgs 6027c30c8e9810896b92429f0092f624f7b1aace
