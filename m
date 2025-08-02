@@ -1,15 +1,19 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/oci-containers: Minor docs improvements
-Date: Sat, 02 Aug 2025 08:11:57 +0000
-Message-ID: <430058.c3146310544@nixpkgs.nixlore.dev>
-In-Reply-To: <430058@nixpkgs.nixlore.dev>
-References: <430058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easytier: 2.3.2 -> 2.4.0
+Date: Sat, 02 Aug 2025 09:23:30 +0000
+Message-ID: <430071.r3080971198@nixpkgs.nixlore.dev>
+In-Reply-To: <430071@nixpkgs.nixlore.dev>
+References: <430071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430058#issuecomment-3146310544
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430071#pullrequestreview-3080971198
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @Aleksanaa & @Yethal :green_heart:
+Approved.
+
+Tested on linux-x86_64
+
+Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>
