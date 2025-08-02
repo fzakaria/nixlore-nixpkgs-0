@@ -1,19 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gost: 3.1.0 -> 3.2.0
-Date: Sat, 02 Aug 2025 15:54:28 +0000
-Message-ID: <430399.r3081098892@nixpkgs.nixlore.dev>
-In-Reply-To: <430399@nixpkgs.nixlore.dev>
-References: <430399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discord: add equicord support; equicord: 2025-07-25 -> 2025-08-24
+Date: Sat, 02 Aug 2025 15:55:19 +0000
+Message-ID: <430391.c3146580551@nixpkgs.nixlore.dev>
+In-Reply-To: <430391@nixpkgs.nixlore.dev>
+References: <430391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430399#pullrequestreview-3081098892
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430391#issuecomment-3146580551
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> have you confirmed that the assertion works as intended?
 
-diff LGTM
-
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+Yes, I tested with all of them disabled, only one enabled, and 2 enabled
