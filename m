@@ -1,41 +1,20 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arpack-mpi: reduce thunks by self containing override attribute
-Date: Sat, 02 Aug 2025 15:13:34 +0000
-Message-ID: <430400.c3146559299@nixpkgs.nixlore.dev>
-In-Reply-To: <430400@nixpkgs.nixlore.dev>
-References: <430400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] qtgreet: 2.0.3.95 -> 2.0.4
+Date: Sat, 02 Aug 2025 15:13:43 +0000
+Message-ID: <430401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430400#issuecomment-3146559299
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430401
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #428664.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 430400`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16694892008
-
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/430401
+base-commit: eb3085f2304961161a7c4a2599573fc235a58a09
