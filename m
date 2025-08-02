@@ -1,241 +1,136 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/59] soundkonverter: drop
-Date: Sat, 02 Aug 2025 07:02:41 +0000
-Message-ID: <430298.patch.c469aa12187d@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/59] trojita: drop
+Date: Sat, 02 Aug 2025 07:02:42 +0000
+Message-ID: <430298.patch.5e1e6488ee60@nixpkgs.nixlore.dev>
 In-Reply-To: <430298@nixpkgs.nixlore.dev>
 References: <430298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/c469aa12187d65c7e66bf8d2dbe90fc3b9400f4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298/commits/5e1e6488ee606009e0899eeabb96b4a27bbabb45
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is dead, depends on very EOL KDE Gear libraries
+Upstream is dead, not ported to Qt6.
 ---
- .../audio/soundkonverter/default.nix          | 174 ------------------
- pkgs/top-level/aliases.nix                    |   1 +
- pkgs/top-level/all-packages.nix               |   2 -
- pkgs/top-level/qt5-packages.nix               |   2 -
- 4 files changed, 1 insertion(+), 178 deletions(-)
- delete mode 100644 pkgs/applications/audio/soundkonverter/default.nix
+ .../mailreaders/trojita/default.nix           | 83 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 85 deletions(-)
+ delete mode 100644 pkgs/applications/networking/mailreaders/trojita/default.nix
 
-diff --git a/pkgs/applications/audio/soundkonverter/default.nix b/pkgs/applications/audio/soundkonverter/default.nix
+diff --git a/pkgs/applications/networking/mailreaders/trojita/default.nix b/pkgs/applications/networking/mailreaders/trojita/default.nix
 deleted file mode 100644
-index 60e175984780..000000000000
---- a/pkgs/applications/audio/soundkonverter/default.nix
+index 685d78b0f50b..000000000000
+--- a/pkgs/applications/networking/mailreaders/trojita/default.nix
 +++ /dev/null
-@@ -1,174 +0,0 @@
--# currently needs to be installed into an environment and needs a `kbuildsycoca5` run afterwards for plugin discovery
+@@ -1,83 +0,0 @@
 -{
--  mkDerivation,
--  fetchFromGitHub,
--  fetchpatch,
--  lib,
--  makeWrapper,
+-  akonadi-contacts,
 -  cmake,
--  extra-cmake-modules,
+-  fetchFromGitLab,
+-  fetchsvn,
+-  gnupg,
+-  gpgme,
+-  kcontacts,
+-  kf5gpgmepp,
+-  lib,
+-  libsecret,
+-  mimetic,
+-  mkDerivation,
 -  pkg-config,
--  libkcddb,
--  kconfig,
--  kconfigwidgets,
--  ki18n,
--  kdelibs4support,
--  kio,
--  solid,
--  kwidgetsaddons,
--  kxmlgui,
+-  qgpgme,
 -  qtbase,
--  phonon,
--  taglib_1,
--  # optional backends
--  withCD ? true,
--  cdparanoia,
--  withFlac ? true,
--  flac,
--  withMidi ? true,
--  fluidsynth,
--  timidity,
--  withSpeex ? false,
--  speex,
--  withVorbis ? true,
--  vorbis-tools,
--  vorbisgain,
--  withMp3 ? true,
--  lame,
--  mp3gain,
--  withAac ? true,
--  faad2,
--  aacgain,
--  withUnfreeAac ? false,
--  faac,
--  withFfmpeg ? true,
--  ffmpeg-full,
--  withMplayer ? false,
--  mplayer,
--  withSox ? true,
--  sox,
--  withOpus ? true,
--  opusTools,
--  withTwolame ? false,
--  twolame,
--  withApe ? false,
--  monkeysAudio,
--  withWavpack ? false,
--  wavpack,
+-  qtkeychain,
+-  qttools,
+-  qtwebkit,
+-  withI18n ? false,
 -}:
 -
--assert withAac -> withFfmpeg || withUnfreeAac;
--assert withUnfreeAac -> withAac;
--
 -let
--  runtimeDeps =
--    [ ]
--    ++ lib.optional withCD cdparanoia
--    ++ lib.optional withFlac flac
--    ++ lib.optional withSpeex speex
--    ++ lib.optional withFfmpeg ffmpeg-full
--    ++ lib.optional withMplayer mplayer
--    ++ lib.optional withSox sox
--    ++ lib.optional withOpus opusTools
--    ++ lib.optional withTwolame twolame
--    ++ lib.optional withApe monkeysAudio
--    ++ lib.optional withWavpack wavpack
--    ++ lib.optional withUnfreeAac faac
--    ++ lib.optionals withMidi [
--      fluidsynth
--      timidity
--    ]
--    ++ lib.optionals withVorbis [
--      vorbis-tools
--      vorbisgain
--    ]
--    ++ lib.optionals withMp3 [
--      lame
--      mp3gain
--    ]
--    ++ lib.optionals withAac [
--      faad2
--      aacgain
--    ];
--
+-  l10n = fetchsvn {
+-    url = "svn://anonsvn.kde.org/home/kde/trunk/l10n-kf5";
+-    rev = "1566642";
+-    sha256 = "0y45fjib153za085la3hqpryycx33dkj3cz8kwzn2w31kvldfl1q";
+-  };
 -in
 -mkDerivation rec {
--  pname = "soundkonverter";
--  version = "3.0.1";
--  src = fetchFromGitHub {
--    owner = "dfaust";
--    repo = "soundkonverter";
--    rev = "v" + version;
--    sha256 = "1g2khdsjmsi4zzynkq8chd11cbdhjzmi37r9jhpal0b730nq9x7l";
+-  pname = "trojita";
+-  version = "unstable-2022-08-22";
+-
+-  src = fetchFromGitLab {
+-    domain = "invent.kde.org";
+-    owner = "pim";
+-    repo = "trojita";
+-    rev = "91087933c5e7a03a8097c0ffe5f7289abcfc123b";
+-    sha256 = "sha256-15G9YjT3qBKbeOKfb/IgXOO+DaJaTULP9NJn/MFYZS8=";
 -  };
--  patches = [
--    # already merged into master, so it can go during the next release
--    (fetchpatch {
--      url = "https://patch-diff.githubusercontent.com/raw/dfaust/soundkonverter/pull/87.patch";
--      sha256 = "sha256-XIpD4ZMTZVcu+F27OtpRy51H+uQgpd5l22IZ6XsD64w=";
--      name = "soundkonverter_taglib.patch";
--      stripLen = 1;
--    })
+-
+-  buildInputs = [
+-    akonadi-contacts
+-    gpgme
+-    kcontacts
+-    libsecret
+-    mimetic
+-    qgpgme
+-    qtbase
+-    qtkeychain
+-    qtwebkit
+-    mimetic
+-    kf5gpgmepp
 -  ];
 -
 -  nativeBuildInputs = [
 -    cmake
--    extra-cmake-modules
 -    pkg-config
--    kdelibs4support
--    makeWrapper
+-    qttools
+-    gnupg
 -  ];
--  propagatedBuildInputs = [
--    libkcddb
--    kconfig
--    kconfigwidgets
--    ki18n
--    kdelibs4support
--    kio
--    solid
--    kwidgetsaddons
--    kxmlgui
--    qtbase
--    phonon
--  ];
--  buildInputs = [ taglib_1 ] ++ runtimeDeps;
--  # encoder plugins go to ${out}/lib so they're found by kbuildsycoca5
--  cmakeFlags = [ "-DCMAKE_INSTALL_PREFIX=$out" ];
--  sourceRoot = "${src.name}/src";
--  # add runt-time deps to PATH
--  postInstall = ''
--    wrapProgram $out/bin/soundkonverter --prefix PATH : ${lib.makeBinPath runtimeDeps}
--  '';
--  meta = {
--    homepage = "https://github.com/dfaust/soundkonverter";
--    license = lib.licenses.gpl2;
--    maintainers = [ lib.maintainers.schmittlauch ];
--    description = "Audio file converter, CD ripper and Replay Gain tool";
--    mainProgram = "soundkonverter";
--    longDescription = ''
--      soundKonverter is a frontend to various audio converters.
 -
--      The key features are:
--      - Audio file conversion
--      - Replay Gain calculation
--      - CD ripping
--
--      soundKonverter supports reading and writing tags and covers for many formats, so they are preserved when converting files.
--
--      It is extendable by plugins and supports many backends including:
--
--      - Audio file conversion
--        Backends: faac, faad, ffmpeg, flac, lame, mplayer, neroaac, timidity, fluidsynth, vorbistools, opustools, sox, twolame,
--        flake, mac, shorten, wavpack and speex
--        Formats: ogg vorbis, mp3, flac, wma, aac, ac3, opus, alac, mp2, als, amr nb, amr wb, ape, speex, m4a, mp1, musepack shorten,
--        tta, wavpack, ra, midi, mod, 3gp, rm, avi, mkv, ogv, mpeg, mov, mp4, flv, wmv and rv
--
--      - Replay Gain calculation
--        Backends: aacgain, metaflac, mp3gain, vorbisgain, wvgain, mpcgain
--        Formats: aac, mp3, flac, ogg vorbis, wavpack, musepack
--
--      - CD ripping
--        Backends: cdparanoia
+-  postPatch =
+-    "echo ${version} > src/trojita-version"
+-    + lib.optionalString withI18n ''
+-      mkdir -p po
+-      for f in `find ${l10n} -name "trojita_common.po"`; do
+-        cp $f po/trojita_common_$(echo $f | cut -d/ -f5).po
+-      done
 -    '';
+-
+-  meta = with lib; {
+-    description = "Qt IMAP e-mail client";
+-    homepage = "http://trojita.flaska.net/";
+-    license = with licenses; [
+-      gpl2
+-      gpl3
+-    ];
+-    maintainers = with maintainers; [ ehmry ];
+-    platforms = platforms.linux;
 -  };
+-
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 80f4186a94bc..5c27c1a617bb 100644
+index 5c27c1a617bb..6bf5cb4dfbc7 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1890,6 +1890,7 @@ mapAliases {
-   snort2 = throw "snort2 has been removed as it is deprecated and unmaintained by upstream. Consider using snort (snort3) package instead."; # 2025-05-21
-   soldat-unstable = opensoldat; # Added 2022-07-02
-   soulseekqt = throw "'soulseekqt' has been removed due to lack of maintenance in Nixpkgs in a long time. Consider using 'nicotine-plus' or 'slskd' instead."; # Added 2025-06-07
-+  soundkonverter = throw "'soundkonverter' has been dropped as it depends on KDE Gear 5, and is unmaintained"; # Added 2025-08-20
-   soundOfSorting = sound-of-sorting; # Added 2023-07-07
-   SP800-90B_EntropyAssessment = sp800-90b-entropyassessment; # Added on 2024-06-12
-   SPAdes = spades; # Added 2024-06-12
+@@ -2070,6 +2070,7 @@ mapAliases {
+   transifex-client = transifex-cli; # Added 2023-12-29
+   trfl = throw "trfl has been removed, because it has not received an update for 3 years and was broken"; # Added 2024-07-25
+   trezor_agent = trezor-agent; # Added 2024-01-07
++  trojita = throw "'trojita' has been dropped as it depends on KDE Gear 5, and is unmaintained"; # Added 2025-08-20
+   trust-dns = hickory-dns; # Added 2024-08-07
+   ttyrec = throw "'ttyrec' has been renamed to/replaced by 'ovh-ttyrec'"; # Converted to throw 2024-10-17
+   tuic = throw "`tuic` has been removed due to lack of upstream maintenance, consider using other tuic implementations"; # Added 2025-02-08
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d003af18b1a..4e1cd9c6dd66 100644
+index 4e1cd9c6dd66..314d778cb83a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4226,8 +4226,6 @@ with pkgs;
+@@ -13505,8 +13505,6 @@ with pkgs;
+     wlroots = wlroots_0_19;
+   };
  
-   spoof-mac = python3Packages.callPackage ../tools/networking/spoof-mac { };
- 
--  soundkonverter = libsForQt5.soundkonverter;
+-  trojita = libsForQt5.callPackage ../applications/networking/mailreaders/trojita { };
 -
-   stm32loader = with python3Packages; toPythonApplication stm32loader;
- 
-   solc-select = with python3Packages; toPythonApplication solc-select;
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index 4abfa6f877c4..5ae8023b6b20 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -303,8 +303,6 @@ makeScopeWithSplicing' {
- 
-         signond = callPackage ../development/libraries/signond { };
- 
--        soundkonverter = callPackage ../applications/audio/soundkonverter { };
--
-         timed = callPackage ../applications/system/timed { };
- 
-         xp-pen-deco-01-v2-driver = callPackage ../os-specific/linux/xp-pen-drivers/deco-01-v2 { };
+   tuxclocker = libsForQt5.callPackage ../applications/misc/tuxclocker {
+     tuxclocker-plugins = tuxclocker-plugins-with-unfree;
+   };
