@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-cd-base: fix installer expecting LUKS devices
-Date: Sat, 02 Aug 2025 10:54:56 +0000
-Message-ID: <426005.merged.1754132096@nixpkgs.nixlore.dev>
-In-Reply-To: <426005@nixpkgs.nixlore.dev>
-References: <426005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.4.0 -> 0.7.0
+Date: Sat, 02 Aug 2025 15:03:08 +0000
+Message-ID: <425917.c3146554375@nixpkgs.nixlore.dev>
+In-Reply-To: <425917@nixpkgs.nixlore.dev>
+References: <425917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426005
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425917#issuecomment-3146554375
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c6f8f9bd4e20604ead2e3dd6d2fbd97b62db95d.
+Closed in favor of #430397
