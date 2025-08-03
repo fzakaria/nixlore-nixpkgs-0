@@ -1,17 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: 0.9.67 -> 0.9.69
-Date: Sun, 03 Aug 2025 07:56:37 +0000
-Message-ID: <430321.r3081864977@nixpkgs.nixlore.dev>
-In-Reply-To: <430321@nixpkgs.nixlore.dev>
-References: <430321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight: 1.3.24 -> 1.3.25
+Date: Sun, 03 Aug 2025 07:58:40 +0000
+Message-ID: <430202.merged.1754207920@nixpkgs.nixlore.dev>
+In-Reply-To: <430202@nixpkgs.nixlore.dev>
+References: <430202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430321#pullrequestreview-3081864977
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430202
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Merged into master as 69212a797ec72dfe6930eedefc8ea6fccd595457.
