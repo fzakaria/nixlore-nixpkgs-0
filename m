@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdigidoc: add myself as maintainer
-Date: Sun, 03 Aug 2025 20:10:59 +0000
-Message-ID: <430736.merged.1754251859@nixpkgs.nixlore.dev>
-In-Reply-To: <430736@nixpkgs.nixlore.dev>
-References: <430736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] nordic: 2.2.0-unstable-2025-03-21 -> 2.2.0-unstable-2025-05-05
+Date: Sun, 03 Aug 2025 20:13:03 +0000
+Message-ID: <430733.merged.1754251983@nixpkgs.nixlore.dev>
+In-Reply-To: <430733@nixpkgs.nixlore.dev>
+References: <430733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430736
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430733
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 130323cfcfdfe3a28da4f9ca4593f053f07c7487.
+Merged into release-25.05 as 6d1ebeedb537bb458e160c76f2d04dc2331616f2.
