@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinact: 3.3.0 -> 3.3.2
-Date: Sun, 03 Aug 2025 18:04:50 +0000
-Message-ID: <430707.patch.716cca4ed628@nixpkgs.nixlore.dev>
-In-Reply-To: <430707@nixpkgs.nixlore.dev>
-References: <430707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] calamares: 3.3.13 -> 3.4.0, qt6-ize, clean up
+Date: Sun, 03 Aug 2025 18:08:04 +0000
+Message-ID: <430636.c3148608003@nixpkgs.nixlore.dev>
+In-Reply-To: <430636@nixpkgs.nixlore.dev>
+References: <430636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430707/commits/716cca4ed6280ffd88a47ab28e2974df734a0fe0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636#issuecomment-3148608003
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pinact/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Strictly speaking, we're probably fine keeping this GPL, but it would be nice to get signoffs from everyone involved to just relicense as MIT and not think about it. So:
 
-diff --git a/pkgs/by-name/pi/pinact/package.nix b/pkgs/by-name/pi/pinact/package.nix
-index 0134285556d3..b65beae0d745 100644
---- a/pkgs/by-name/pi/pinact/package.nix
-+++ b/pkgs/by-name/pi/pinact/package.nix
-@@ -13,16 +13,16 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "pinact";
--  version = "3.3.0";
-+  version = "3.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "suzuki-shunsuke";
-     repo = "pinact";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aNRDz0mAc5fsS01W0PZxCGw0NgEcExtciTcv/Omdv3g=";
-+    hash = "sha256-epDtKwebVFCDZFwpOd2GWuY27EkD/xtkNE79XqTI9S0=";
-   };
- 
--  vendorHash = "sha256-eqT92vK8Ah7glS/O5rWp+wK/apGwC61/GIZRUtpmNFo=";
-+  vendorHash = "sha256-31XM13BwaIHfxS3mM3zRroAIku9wEM+ogR9qhG/OanY=";
- 
-   env.CGO_ENABLED = 0;
- 
+(please comment on the issue in addition to checking the box, just so everything is very clear)
+
+- [x] @vlinkz
+- [x] @FedericoSchonborn 
+- [x] @wineee 
+- [x] @ElvishJerricco 
+- [x] @eclairevoyant 
+- [x] @lulu-berlin 
+- [x] @FriedrichAltheide 
+- [x] @bjornfor
+
+The slideshow QML is technically GPLv3 as well, but it is also absolutely trivial so I don't think that's an issue.
