@@ -1,27 +1,19 @@
-From: "Acture" <Acture@users.noreply.github.com>
+From: "albertodonato" <albertodonato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flang: init at 20.x
-Date: Sun, 03 Aug 2025 10:03:07 +0000
-Message-ID: <428306.rc2249909642@nixpkgs.nixlore.dev>
-In-Reply-To: <428306.rc2249871820@nixpkgs.nixlore.dev>
-References: <428306@nixpkgs.nixlore.dev> <428306.rc2249871820@nixpkgs.nixlore.dev>
+Subject: Re: nordic: artifacts on expandable buttons of the top bar menu
+Date: Sun, 03 Aug 2025 10:32:57 +0000
+Message-ID: <428390.c3148327662@nixpkgs.nixlore.dev>
+In-Reply-To: <428390@nixpkgs.nixlore.dev>
+References: <428390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#discussion_r2249909642
-X-GitHub-Login: Acture
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428390#issuecomment-3148327662
+X-GitHub-Login: albertodonato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/flang/default.nix b/pkgs/development/compilers/llvm/common/flang/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +  buildInputs = [
-> +    libffi
-> +    libxml2
-> +    libllvm
-> +    libclang
-> +    mlir
-> +  ];
-> +  CXXFLAGS = "-Wno-stringop-overflow";
+I wonder if the difference in your case is due to using unstable. I have tweaks installed, and user themes enabled, and the nordic theme selected, but it still shows those cut corners...
 
-Sure, I’m just trying to test to see if there are any other issues at this point.
+https://github.com/user-attachments/assets/4e55a386-6a93-4fd1-9dc0-a07588242739
+
+https://github.com/user-attachments/assets/8b5a33de-2668-452f-8c72-b6b00be596a9
