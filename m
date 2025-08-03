@@ -1,69 +1,75 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] k3s: improve curl usage in update-script
-Date: Sun, 03 Aug 2025 19:18:31 +0000
-Message-ID: <430720.patch.acd25a81e0be@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] k3s: parametrize major version in update script
+Date: Sun, 03 Aug 2025 19:18:32 +0000
+Message-ID: <430720.patch.6784591591db@nixpkgs.nixlore.dev>
 In-Reply-To: <430720@nixpkgs.nixlore.dev>
 References: <430720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430720/commits/acd25a81e0be5e89c500b0e7a7d6d6f795e5c7cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430720/commits/6784591591dbe49e8ea338823afd19c17448ea2d
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/k3s/update-script.sh   | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ .../networking/cluster/k3s/update-script.sh           | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/k3s/update-script.sh b/pkgs/applications/networking/cluster/k3s/update-script.sh
-index 407658b4ee11..4c9889c18170 100755
+index 4c9889c18170..b1c7c2915d3c 100755
 --- a/pkgs/applications/networking/cluster/k3s/update-script.sh
 +++ b/pkgs/applications/networking/cluster/k3s/update-script.sh
-@@ -8,13 +8,15 @@ MINOR_VERSION="${1:?Must provide a minor version number, like '26', as the only
- WORKDIR=$(mktemp -d)
- trap "rm -rf ${WORKDIR}" EXIT
+@@ -3,6 +3,7 @@
  
-+# GitHub caps requests to GitHub API without GITHUB_TOKEN
-+CURL="curl --silent --fail --location ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"}"
-+
+ set -x -eu -o pipefail
+ 
++MAJOR_VERSION=1
+ MINOR_VERSION="${1:?Must provide a minor version number, like '26', as the only argument}"
+ 
+ WORKDIR=$(mktemp -d)
+@@ -13,7 +14,7 @@ CURL="curl --silent --fail --location ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"}"
+ 
  NIXPKGS_ROOT="$(git rev-parse --show-toplevel)"/
  NIXPKGS_K3S_PATH=$(cd $(dirname ${BASH_SOURCE[0]}); pwd -P)/
- OLD_VERSION="$(nix-instantiate --eval -E "with import $NIXPKGS_ROOT. {}; k3s_1_${MINOR_VERSION}.version or (builtins.parseDrvName k3s_1_${MINOR_VERSION}.name).version" | tr -d '"')"
+-OLD_VERSION="$(nix-instantiate --eval -E "with import $NIXPKGS_ROOT. {}; k3s_1_${MINOR_VERSION}.version or (builtins.parseDrvName k3s_1_${MINOR_VERSION}.name).version" | tr -d '"')"
++OLD_VERSION="$(nix-instantiate --eval -E "with import $NIXPKGS_ROOT. {}; k3s_${MAJOR_VERSION}_${MINOR_VERSION}.version or (builtins.parseDrvName k3s_${MAJOR_VERSION}_${MINOR_VERSION}.name).version" | tr -d '"')"
  
  LATEST_TAG_RAWFILE=${WORKDIR}/latest_tag.json
--curl --silent -f ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
--    https://api.github.com/repos/k3s-io/k3s/releases > ${LATEST_TAG_RAWFILE}
-+$CURL https://api.github.com/repos/k3s-io/k3s/releases > ${LATEST_TAG_RAWFILE}
- 
+ $CURL https://api.github.com/repos/k3s-io/k3s/releases > ${LATEST_TAG_RAWFILE}
+@@ -21,7 +22,7 @@ $CURL https://api.github.com/repos/k3s-io/k3s/releases > ${LATEST_TAG_RAWFILE}
  LATEST_TAG_NAME=$(cat ${LATEST_TAG_RAWFILE} | \
      jq -r 'map(select(.prerelease == false))' | \
-@@ -23,8 +25,7 @@ LATEST_TAG_NAME=$(cat ${LATEST_TAG_RAWFILE} | \
+     jq 'map(.tag_name)' | \
+-    grep -v -e rc -e engine | tail -n +2 | head -n -1 | sed 's|[", ]||g' | sort -rV | grep -E "^v1\.${MINOR_VERSION}\." | head -n1)
++    grep -v -e rc -e engine | tail -n +2 | head -n -1 | sed 's|[", ]||g' | sort -rV | grep -E "^v${MAJOR_VERSION}\.${MINOR_VERSION}\." | head -n1)
  
  K3S_VERSION=$(echo ${LATEST_TAG_NAME} | sed 's/^v//')
  
--K3S_COMMIT=$(curl --silent -f ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
--    https://api.github.com/repos/k3s-io/k3s/git/refs/tags \
-+K3S_COMMIT=$($CURL https://api.github.com/repos/k3s-io/k3s/git/refs/tags \
-     | jq -r "map(select(.ref == \"refs/tags/${LATEST_TAG_NAME}\")) | .[0] | .object.sha")
+@@ -57,7 +58,7 @@ if [[ "${#CHART_FILES[@]}" != "2" ]]; then
+     exit 1
+ fi
  
- PREFETCH_META=$(nix-prefetch-url --unpack --print-path https://github.com/k3s-io/k3s/archive/refs/tags/${LATEST_TAG_NAME}.tar.gz)
-@@ -77,13 +78,13 @@ mv chart-versions.nix.update chart-versions.nix
+-cd "${NIXPKGS_K3S_PATH}/1_${MINOR_VERSION}"
++cd "${NIXPKGS_K3S_PATH}/${MAJOR_VERSION}_${MINOR_VERSION}"
  
- # Concatenate all sha256sums, one entry per line
- SHA256_HASHES="\
--$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-amd64.txt")
--$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-arm64.txt")
--$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-arm.txt")
--$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/k3s-images.txt" | sha256sum | cut -d' ' -f1)  k3s-images.txt"
-+$($CURL "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-amd64.txt")
-+$($CURL "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-arm64.txt")
-+$($CURL "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-arm.txt")
-+$($CURL "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/k3s-images.txt" | sha256sum | cut -d' ' -f1)  k3s-images.txt"
+ CHARTS_URL=https://k3s.io/k3s-charts/assets
+ # Get metadata for both files
+@@ -123,7 +124,7 @@ cat >versions.nix <<EOF
+ EOF
  
- # Get all airgap images files associated with this release
--IMAGES_ARCHIVES=$(curl "https://api.github.com/repos/k3s-io/k3s/releases/tags/v${K3S_VERSION}" | \
-+IMAGES_ARCHIVES=$($CURL "https://api.github.com/repos/k3s-io/k3s/releases/tags/v${K3S_VERSION}" | \
-     # Filter the assets so that only zstd archives and text files that have "images" in their name remain
-     jq -r '.assets[] | select(.name | (contains("images") and (endswith(".tar.zst") or endswith("k3s-images.txt")))) |
-         "\(.name) \(.browser_download_url)"')
+ set +e
+-K3S_VENDOR_HASH=$(nurl -e "(import ${NIXPKGS_ROOT}. {}).k3s_1_${MINOR_VERSION}.goModules")
++K3S_VENDOR_HASH=$(nurl -e "(import ${NIXPKGS_ROOT}. {}).k3s_${MAJOR_VERSION}_${MINOR_VERSION}.goModules")
+ set -e
+ 
+ if [ -n "${K3S_VENDOR_HASH:-}" ]; then
+@@ -137,7 +138,7 @@ fi
+ # See https://nixos.org/manual/nixpkgs/stable/#var-passthru-updateScript-commit
+ cat <<EOF
+ [{
+-    "attrPath": "k3s_1_${MINOR_VERSION}",
++    "attrPath": "k3s_${MAJOR_VERSION}_${MINOR_VERSION}",
+     "oldVersion": "$OLD_VERSION",
+     "newVersion": "$K3S_VERSION",
+     "files": ["$PWD/versions.nix","$PWD/chart-versions.nix","$PWD/images-versions.json"]
