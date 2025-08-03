@@ -1,150 +1,192 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] orb: init at 1.2.0
-Date: Sun, 03 Aug 2025 15:03:47 +0000
-Message-ID: <430663.patch.a2275bb1e9a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/orb: init
+Date: Sun, 03 Aug 2025 15:03:48 +0000
+Message-ID: <430663.patch.2be17c14c22e@nixpkgs.nixlore.dev>
 In-Reply-To: <430663@nixpkgs.nixlore.dev>
 References: <430663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430663/commits/a2275bb1e9a02016604239c00113193b0c8ad6d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430663/commits/2be17c14c22e5efbf4a4bb91acecd1c79c3b443a
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/or/orb/package.nix  | 73 ++++++++++++++++++++++++++++++++
- pkgs/by-name/or/orb/sources.json | 10 +++++
- pkgs/by-name/or/orb/update.sh    | 26 ++++++++++++
- 3 files changed, 109 insertions(+)
- create mode 100644 pkgs/by-name/or/orb/package.nix
- create mode 100644 pkgs/by-name/or/orb/sources.json
- create mode 100755 pkgs/by-name/or/orb/update.sh
+ nixos/modules/module-list.nix             |  1 +
+ nixos/modules/services/networking/orb.nix | 92 +++++++++++++++++++++++
+ nixos/tests/all-tests.nix                 |  1 +
+ nixos/tests/orb.nix                       | 20 +++++
+ pkgs/by-name/or/orb/package.nix           |  2 +
+ 5 files changed, 116 insertions(+)
+ create mode 100644 nixos/modules/services/networking/orb.nix
+ create mode 100644 nixos/tests/orb.nix
 
-diff --git a/pkgs/by-name/or/orb/package.nix b/pkgs/by-name/or/orb/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index eb52b87a22b5..7cc35a42de76 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1278,6 +1278,7 @@
+   ./services/networking/openconnect.nix
+   ./services/networking/opengfw.nix
+   ./services/networking/openvpn.nix
++  ./services/networking/orb.nix
+   ./services/networking/ostinato.nix
+   ./services/networking/owamp.nix
+   ./services/networking/pdns-recursor.nix
+diff --git a/nixos/modules/services/networking/orb.nix b/nixos/modules/services/networking/orb.nix
 new file mode 100644
-index 000000000000..086c3a5fad56
+index 000000000000..1cbbdd3b2a50
 --- /dev/null
-+++ b/pkgs/by-name/or/orb/package.nix
-@@ -0,0 +1,73 @@
++++ b/nixos/modules/services/networking/orb.nix
+@@ -0,0 +1,92 @@
 +{
++  config,
 +  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  dpkg,
-+  autoPatchelfHook,
-+  versionCheckHook,
++  pkgs,
++  ...
 +}:
 +
 +let
-+  selectSystem =
-+    sources:
-+    sources.${stdenvNoCC.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
++  cfg = config.services.orb;
 +in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "orb";
-+  version = "1.2.0";
-+
-+  src = selectSystem {
-+    x86_64-linux = fetchurl {
-+      url = "https://pkgs.orb.net/stable/debian/pool/main/o/orb/orb_${finalAttrs.version}_amd64.deb";
-+      hash = "sha256-+jU8jqB1AwnEDdTOR9cD+Xh+9Rub5aBFUbc7wd9Cm6w=";
-+    };
-+    aarch64-linux = fetchurl {
-+      url = "https://pkgs.orb.net/stable/debian/pool/main/o/orb/orb_${finalAttrs.version}_arm64.deb";
-+      hash = "sha256-srpgConQS+kw0XDuJOVjvbwNtvMcfUPi9ThyX4sq3W8=";
-+    };
-+  };
-+
-+  nativeBuildInputs = [
-+    dpkg
-+    autoPatchelfHook
-+  ];
-+
-+  unpackPhase = ''
-+    dpkg-deb -x $src .
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+
-+    cp usr/bin/orb $out/bin/orb
-+  '';
-+
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "version";
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  passthru = {
-+    updateScript = ./update.sh;
-+  };
-+
-+  meta = {
-+    description = "Continous internet monitor by Ookla";
-+    longDescription = ''
-+      Orb continously monitors the quality of your internet connections,
-+      from any platform or device. Orb measures Responsiveness, Reliability & Speed,
-+      without disruption, with easy to understand scores.
-+    '';
-+    changelog = "https://orb.net/the-forge/changelog/linux_cli-${finalAttrs.version}";
-+    homepage = "https://orb.net";
-+    license = lib.licenses.unfree;
-+    mainProgram = "orb";
-+    maintainers = with lib.maintainers; [
-+      gepbird
-+    ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = with lib.platforms; linux; # upstream also supports darwin, open- and freebsd
-+  };
-+})
-diff --git a/pkgs/by-name/or/orb/sources.json b/pkgs/by-name/or/orb/sources.json
-new file mode 100644
-index 000000000000..43f645bcf50c
---- /dev/null
-+++ b/pkgs/by-name/or/orb/sources.json
-@@ -0,0 +1,10 @@
 +{
-+  "x86_64-linux": {
-+    "url": "https://pkgs.orb.net/stable/debian/pool/main/o/orb/orb_1.2.0_amd64.deb",
-+    "hash": "sha256-+jU8jqB1AwnEDdTOR9cD+Xh+9Rub5aBFUbc7wd9Cm6w="
-+  },
-+  "aarch64-linux": {
-+    "url": "https://pkgs.orb.net/stable/debian/pool/main/o/orb/orb_1.2.0_arm64.deb",
-+    "hash": "sha256-srpgConQS+kw0XDuJOVjvbwNtvMcfUPi9ThyX4sq3W8="
-+  }
++  meta.maintainers = with lib.maintainers; [
++    gepbird
++  ];
++
++  options.services.orb = {
++    enable = lib.mkEnableOption "orb sensor";
++
++    package = lib.mkPackageOption pkgs "orb" { };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [
++      pkgs.orb
++    ];
++
++    systemd.services.orb = {
++      description = "Orb Sensor Service";
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        DynamicUser = true;
++        ExecStart = "${lib.getExe cfg.package} sensor";
++        StateDirectory = "orb";
++        WorkingDirectory = "/var/lib/orb";
++
++        AmbientCapabilities = [
++          "CAP_NET_RAW"
++        ];
++
++        # TODO
++        # Hardening
++        #CapabilityBoundingSet = "";
++        #DeviceAllow = "";
++        #DevicePolicy = "closed";
++        ##IPAddressDeny = "any"; # provides the service through network
++        #LockPersonality = true;
++        #MemoryDenyWriteExecute = true;
++        #NoNewPrivileges = true;
++        #PrivateDevices = true;
++        #PrivateNetwork = false; # provides the service through network
++        #PrivateTmp = true;
++        #PrivateUsers = true;
++        #ProcSubset = "pid";
++        #ProtectClock = true;
++        #ProtectControlGroups = true;
++        #ProtectHome = true;
++        #ProtectHostname = true;
++        #ProtectKernelLogs = true;
++        #ProtectKernelModules = true;
++        #ProtectKernelTunables = true;
++        #ProtectProc = "invisible";
++        #ProtectSystem = "strict";
++        #ReadWritePaths = [ cfg.dataDir ];
++        #RemoveIPC = true;
++        #RestrictAddressFamilies = [
++        #  "AF_INET"
++        #  "AF_INET6"
++        #];
++        #RestrictNamespaces = true;
++        #RestrictRealtime = true;
++        #RestrictSUIDSGID = true;
++        #SystemCallArchitectures = "native";
++        #SystemCallFilter = lib.concatStringsSep " " [
++        #  "~"
++        #  "@clock"
++        #  "@cpu-emulation"
++        #  "@debug"
++        #  "@module"
++        #  "@mount"
++        #  "@obsolete"
++        #  "@privileged"
++        #  "@raw-io"
++        #  "@reboot"
++        #  "@resources"
++        #  "@swap"
++        #];
++        #UMask = "0077";
++      };
++    };
++  };
 +}
-diff --git a/pkgs/by-name/or/orb/update.sh b/pkgs/by-name/or/orb/update.sh
-new file mode 100755
-index 000000000000..643f2b2576a7
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 76867b74b49d..c58d80c6c477 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1110,6 +1110,7 @@ in
+   openvswitch = runTest ./openvswitch.nix;
+   optee = handleTestOn [ "aarch64-linux" ] ./optee.nix { };
+   orangefs = runTest ./orangefs.nix;
++  orb = runTest ./orb.nix;
+   os-prober = handleTestOn [ "x86_64-linux" ] ./os-prober.nix { };
+   osquery = handleTestOn [ "x86_64-linux" ] ./osquery.nix { };
+   osrm-backend = runTest ./osrm-backend.nix;
+diff --git a/nixos/tests/orb.nix b/nixos/tests/orb.nix
+new file mode 100644
+index 000000000000..0ca0973082ed
 --- /dev/null
-+++ b/pkgs/by-name/or/orb/update.sh
-@@ -0,0 +1,26 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell --pure -i bash -p bash cacert curl nix jq common-updater-scripts
-+set -euo pipefail
++++ b/nixos/tests/orb.nix
+@@ -0,0 +1,20 @@
++{ lib, ... }:
 +
-+currentVersion=$(nix eval --raw -f . orb.version)
++{
++  name = "orb";
++  meta.maintainers = with lib.maintainers; [
++    gepbird
++  ];
 +
-+for i in \
-+  "x86_64-linux https://pkgs.orb.net/stable/ubuntu/dists/orb/main/binary-amd64/Packages" \
-+  "aarch64-linux https://pkgs.orb.net/stable/ubuntu/dists/orb/main/binary-arm64/Packages"
-+do
-+  set -- $i
-+  system=$1
-+  metadataUrl=$2
++  nodes.machine =
++    { ... }:
++    {
++      services.orb = {
++        enable = true;
++      };
++    };
 +
-+  metadata=$(curl -s $metadataUrl)
-+  version=$(echo "$metadata" | grep "^Version:" | head -n1 | cut -d' ' -f2)
-+  sha256Hash=$(echo "$metadata" | grep "^SHA256:" | head -n1 | cut -d' ' -f2)
-+
-+  if [[ "$version" == "$currentVersion" ]]; then
-+    echo "package is up-to-date"
-+    exit 0
-+  fi
-+
-+  sriHash=$(nix hash convert --hash-algo sha256 --to sri $sha256Hash)
-+  update-source-version orb $version $sriHash --system=$system --ignore-same-version
-+done
++  testScript = ''
++    # TODO: can this be done offline?
++  '';
++}
+diff --git a/pkgs/by-name/or/orb/package.nix b/pkgs/by-name/or/orb/package.nix
+index 086c3a5fad56..756fc21589ed 100644
+--- a/pkgs/by-name/or/orb/package.nix
++++ b/pkgs/by-name/or/orb/package.nix
+@@ -5,6 +5,7 @@
+   dpkg,
+   autoPatchelfHook,
+   versionCheckHook,
++  nixosTests,
+ }:
+ 
+ let
+@@ -50,6 +51,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   ];
+ 
+   passthru = {
++    tests = nixosTests.orb;
+     updateScript = ./update.sh;
+   };
+ 
