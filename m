@@ -1,15 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.13.16 -> 0.13.17
-Date: Sun, 03 Aug 2025 15:47:38 +0000
-Message-ID: <430667.c3148506449@nixpkgs.nixlore.dev>
-In-Reply-To: <430667@nixpkgs.nixlore.dev>
-References: <430667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail: fix formatting
+Date: Sun, 03 Aug 2025 15:47:52 +0000
+Message-ID: <430675.c3148506572@nixpkgs.nixlore.dev>
+In-Reply-To: <430675@nixpkgs.nixlore.dev>
+References: <430675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430667#issuecomment-3148506449
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430675#issuecomment-3148506572
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's wrong here? nixfmt and treefmt seem satisfied
+Currently working through my backlog of mails after being away for a week. Did this happen more than twice by now?
