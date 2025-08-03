@@ -1,15 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: update script is broken at images-versions
-Date: Sun, 03 Aug 2025 17:32:10 +0000
-Message-ID: <430227.c3148589991@nixpkgs.nixlore.dev>
-In-Reply-To: <430227@nixpkgs.nixlore.dev>
-References: <430227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ec2-metadata: 2.14.0 -> 2.15.0
+Date: Sun, 03 Aug 2025 17:32:54 +0000
+Message-ID: <430175.r3082301256@nixpkgs.nixlore.dev>
+In-Reply-To: <430175@nixpkgs.nixlore.dev>
+References: <430175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430227#issuecomment-3148589991
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430175#pullrequestreview-3082301256
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rorosen Your feedback will be particularly important here.
+Approved.
+
+Diff: https://github.com/adamchainz/ec2-metadata/compare/2.14.0...2.15.0
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
