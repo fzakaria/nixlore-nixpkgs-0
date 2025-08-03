@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonschema-cli: 0.30.0 -> 0.32.0
-Date: Sun, 03 Aug 2025 15:09:14 +0000
-Message-ID: <430661.c3148485465@nixpkgs.nixlore.dev>
-In-Reply-To: <430661@nixpkgs.nixlore.dev>
-References: <430661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] floorp: disable LTO
+Date: Sun, 03 Aug 2025 15:09:22 +0000
+Message-ID: <430665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430661#issuecomment-3148485465
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430665
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-25.05`, triggered by a label in #422814.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430665
+base-commit: 5fd957183ade9fa3284fdbbe0eaa24fb9fcbe47e
