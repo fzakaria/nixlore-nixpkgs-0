@@ -1,36 +1,31 @@
-From: "Joyuv" <Joyuv@users.noreply.github.com>
+From: "Joyuv" <givanilsonmariz7@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fallout2-ce: fix patch hash
-Date: Sun, 03 Aug 2025 00:19:26 +0000
-Message-ID: <430496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fallout2-ce: fix patch hash
+Date: Sun, 03 Aug 2025 00:19:27 +0000
+Message-ID: <430496.patch.bbc8067bcf93@nixpkgs.nixlore.dev>
+In-Reply-To: <430496@nixpkgs.nixlore.dev>
+References: <430496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430496/commits/bbc8067bcf93029fe1a9bb4cee7c66c8749a9957
 X-GitHub-Login: Joyuv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The hash for the patch used in `fallout2-ce` no longer matches, likely due to upstream changes in GitHub's patch rendering.
-
-This PR updates the patch hash to the correct one, fixing the build.
-
-###### Things done
-
-- [x] Built on x86_64-linux
-- [ ] Tested execution of binary (not applicable)
-- [x] Ensured the patch still applies cleanly
-- [x] Ran `nixpkgs-review` (optional, but useful)
-
-###### Notes
-
-Let me know if maintainers want this patch to be vendored instead of fetched via `fetchpatch2`.
-
 ---
+ pkgs/games/fallout-ce/fallout2-ce.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-cc maintainers of the package (if any listed)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430496
-base-commit: 54b5c7b431c4ca500e6f1e139c66e0f91c61a15c
+diff --git a/pkgs/games/fallout-ce/fallout2-ce.nix b/pkgs/games/fallout-ce/fallout2-ce.nix
+index a1b4f28b1971..396ffb1394dc 100644
+--- a/pkgs/games/fallout-ce/fallout2-ce.nix
++++ b/pkgs/games/fallout-ce/fallout2-ce.nix
+@@ -20,7 +20,7 @@ callPackage ./build.nix rec {
+     # Fix case-sensitive filesystems issue when save/load games
+     (fetchpatch2 {
+       url = "https://github.com/alexbatalov/fallout2-ce/commit/d843a662b3ceaf01ac363e9abb4bfceb8b805c36.patch";
+-      sha256 = "sha256-u4E9+DE6sGYikIGwKDmSBj3ErCfIo6YzIw2eMiqXw/E=";
++      sha256 = "sha256-r4sfl1JolWRNd2xcf4BMCxZw3tbN21UJW4TdyIbQzgs=";
+     })
+   ];
+ 
