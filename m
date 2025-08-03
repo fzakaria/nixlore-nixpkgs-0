@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] php83: 8.3.23 -> 8.3.24
-Date: Sun, 03 Aug 2025 15:53:10 +0000
-Message-ID: <430679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php83: 8.3.23 -> 8.3.24
+Date: Sun, 03 Aug 2025 15:53:11 +0000
+Message-ID: <430662.c3148509409@nixpkgs.nixlore.dev>
+In-Reply-To: <430662@nixpkgs.nixlore.dev>
+References: <430662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430662#issuecomment-3148509409
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #430662.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430679
-base-commit: 070dd0f2c46abbfab70aae9b0edf6aaf54e51c35
+Successfully created backport PR for `release-25.05`:
+- #430679
