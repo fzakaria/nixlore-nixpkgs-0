@@ -1,48 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] render50: 9.2.8 -> 9.2.10
-Date: Sun, 03 Aug 2025 19:40:19 +0000
-Message-ID: <430727.patch.4cb122183f4d@nixpkgs.nixlore.dev>
-In-Reply-To: <430727@nixpkgs.nixlore.dev>
-References: <430727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/freshrss: fix loading extensions' static content
+Date: Sun, 03 Aug 2025 19:40:21 +0000
+Message-ID: <430651.c3148655980@nixpkgs.nixlore.dev>
+In-Reply-To: <430651@nixpkgs.nixlore.dev>
+References: <430651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430727/commits/4cb122183f4d0da06ed5956eadd0a546acf14c2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430651#issuecomment-3148655980
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/render50/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/re/render50/package.nix b/pkgs/by-name/re/render50/package.nix
-index 132d1a76af3e..22d62f2db5e1 100644
---- a/pkgs/by-name/re/render50/package.nix
-+++ b/pkgs/by-name/re/render50/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "render50";
--  version = "9.2.8";
-+  version = "9.2.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cs50";
-     repo = "render50";
-     tag = "v${version}";
--    hash = "sha256-ZCSd1Y7PPVkMQWkEgcaqh3Ypy8OrWxI9iM2HMVT/VeA=";
-+    hash = "sha256-YaLLWrae8vgOYLmfFlPa6WkKGNlUj+n76NRpg0qm6QI=";
-   };
- 
-   build-system = [
-@@ -44,7 +44,7 @@ python3Packages.buildPythonApplication rec {
-     description = "Generate syntax-highlighted PDFs of source code";
-     homepage = "https://cs50.readthedocs.io/render50/";
-     downloadPage = "https://github.com/cs50/render50";
--    changelog = "https://github.com/cs50/render50/releases/tag/v${version}";
-+    changelog = "https://github.com/cs50/render50/releases/tag/${src.tag}";
-     license = lib.licenses.gpl3Only;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ ethancedwards8 ];
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-430651-to-release-25.05 origin/release-25.05
+cd .worktree/backport-430651-to-release-25.05
+git switch --create backport-430651-to-release-25.05
+git cherry-pick -x 637fc3652907625f645a297dcbcb004d7e8f551b
+```
