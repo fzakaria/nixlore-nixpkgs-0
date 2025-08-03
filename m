@@ -1,15 +1,15 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lixPackageSets.git.lix
-Date: Sun, 03 Aug 2025 16:37:02 +0000
-Message-ID: <430689.c3148538917@nixpkgs.nixlore.dev>
-In-Reply-To: <430689@nixpkgs.nixlore.dev>
-References: <430689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corestore: 7.1.0 -> 7.4.5
+Date: Sun, 03 Aug 2025 16:38:52 +0000
+Message-ID: <430630.merged.1754239132@nixpkgs.nixlore.dev>
+In-Reply-To: <430630@nixpkgs.nixlore.dev>
+References: <430630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430689#issuecomment-3148538917
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430630
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this issue is already fixed upstream, so the only thing that needs to be done is https://github.com/NixOS/nixpkgs/pull/424775 being merged.
+Merged into master as 395084d8d14788531cfd9615b09d6d7f21ccef0e.
