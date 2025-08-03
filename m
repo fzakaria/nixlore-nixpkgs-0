@@ -1,51 +1,62 @@
 From: "Bryan Honof" <bryanhonof@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.fastapi-mcp: 0.3.4 -> 0.3.7
-Date: Sun, 03 Aug 2025 14:40:11 +0000
-Message-ID: <430657.patch.389e504538a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.openai-agents: 0.0.13 -> 0.2.3
+Date: Sun, 03 Aug 2025 14:40:12 +0000
+Message-ID: <430657.patch.002f1f0d603f@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/389e504538a107903ed912044ba24405dad024ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/002f1f0d603fba5072f9bc6733ca8116ca7552cc
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Got rid of nix-update-script, since it didn't seem to be doing anything?
 ---
- pkgs/development/python-modules/fastapi-mcp/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/openai-agents/default.nix         | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastapi-mcp/default.nix b/pkgs/development/python-modules/fastapi-mcp/default.nix
-index 2d6e76197162..0767727a927b 100644
---- a/pkgs/development/python-modules/fastapi-mcp/default.nix
-+++ b/pkgs/development/python-modules/fastapi-mcp/default.nix
-@@ -27,14 +27,14 @@
+diff --git a/pkgs/development/python-modules/openai-agents/default.nix b/pkgs/development/python-modules/openai-agents/default.nix
+index 2babf44d6a9d..a4de7640d1bb 100644
+--- a/pkgs/development/python-modules/openai-agents/default.nix
++++ b/pkgs/development/python-modules/openai-agents/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  nix-update-script,
+   buildPythonPackage,
+   fetchPypi,
+   hatchling,
+@@ -15,20 +14,15 @@
  
  buildPythonPackage rec {
-   pname = "fastapi-mcp";
--  version = "0.3.4";
-+  version = "0.3.7";
+   pname = "openai-agents";
+-  version = "0.0.13";
++  version = "0.2.3";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "tadata-org";
-     repo = "fastapi_mcp";
-     tag = "v${version}";
--    hash = "sha256-t6p/jXQjbhUmIlwoqszRj3GGSrLS0Gcoh1BtizNaw8o=";
-+    hash = "sha256-WQ+Y/TM5fz0lHjCKvEuYGY6hzxo2ePcgRnq7piNC+KQ=";
+   src = fetchPypi {
+     inherit version;
+     pname = "openai_agents";
+-    hash = "sha256-a4AxXnXAa1MCxfKtui+eo4RflGFdrtRwa/uHF0D1YaU=";
++    hash = "sha256-ldStGUxcDPGkADjLcB7ujs2q92mNh7sT48LFz/gMS00=";
    };
  
+-  # OpenAI 1.76.0 seems to not build currently
+-  postPatch = ''
+-    substituteInPlace pyproject.toml --replace-fail "openai>=1.76.0" "openai"
+-  '';
+-
    build-system = [
-@@ -64,6 +64,11 @@ buildPythonPackage rec {
-     pytestCheckHook
+     hatchling
+   ];
+@@ -47,8 +41,6 @@ buildPythonPackage rec {
+     "agents"
    ];
  
-+  disabledTestPaths = [
-+    # Flaky, would try to allocate a port on Darwin
-+    "tests/test_sse_real_transport.py"
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
- 
+-  passthru.updateScript = nix-update-script { };
+-
    meta = {
+     changelog = "https://github.com/openai/openai-agents-python/releases/tag/${version}";
+     homepage = "https://github.com/openai/openai-agents-python";
