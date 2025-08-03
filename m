@@ -1,36 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.environs: 14.2.0 -> 14.3.0
-Date: Sun, 03 Aug 2025 06:42:19 +0000
-Message-ID: <430536.c3147511742@nixpkgs.nixlore.dev>
-In-Reply-To: <430536@nixpkgs.nixlore.dev>
-References: <430536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdncheck: 1.1.29 -> 1.1.30
+Date: Sun, 03 Aug 2025 06:43:17 +0000
+Message-ID: <430503.r3081778924@nixpkgs.nixlore.dev>
+In-Reply-To: <430503@nixpkgs.nixlore.dev>
+References: <430503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430536#issuecomment-3147511742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430503#pullrequestreview-3081778924
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 430536`
-Commit: `44b8e71f4077269c477e6fb77aa99fde467d0de3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- ansible-doctor
-- ansible-doctor.dist
-- python312Packages.deezer-python
-- python312Packages.deezer-python.dist
-- python312Packages.environs
-- python312Packages.environs.dist
-- python313Packages.deezer-python
-- python313Packages.deezer-python.dist
-- python313Packages.environs
-- python313Packages.environs.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
