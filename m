@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.denonavr: 1.1.1 -> 1.1.2
-Date: Sun, 03 Aug 2025 06:40:24 +0000
-Message-ID: <430535.c3147494531@nixpkgs.nixlore.dev>
-In-Reply-To: <430535@nixpkgs.nixlore.dev>
-References: <430535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250724 -> 1.0.2.20250802
+Date: Sun, 03 Aug 2025 06:41:18 +0000
+Message-ID: <430537.c3147502122@nixpkgs.nixlore.dev>
+In-Reply-To: <430537@nixpkgs.nixlore.dev>
+References: <430537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430535#issuecomment-3147494531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430537#issuecomment-3147502122
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 430535`
-Commit: `908d46ba814dc39430c507fe50e58d235bfc3d56`
+Command: `nixpkgs-review pr 430537`
+Commit: `b523a0237a26aa11725c70feb9077ede31e887aa`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 15 packages built:
 
-- home-assistant-component-tests.denonavr
-- python312Packages.denonavr
-- python312Packages.denonavr.dist
-- python313Packages.denonavr
-- python313Packages.denonavr.dist
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist
