@@ -1,10 +1,12 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] carla: 2.5.9 -> 2.5.10
-Date: Sun, 03 Aug 2025 16:18:48 +0000
-Message-ID: <430688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] carla: 2.5.9 -> 2.5.10
+Date: Sun, 03 Aug 2025 16:18:49 +0000
+Message-ID: <430688.patch.fd2190fbc3ed@nixpkgs.nixlore.dev>
+In-Reply-To: <430688@nixpkgs.nixlore.dev>
+References: <430688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430688/commits/fd2190fbc3ed34db0aaf234d79d4bb8b82ff60ed
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,63 +15,38 @@ Content-Transfer-Encoding: 8bit
 Removed the pyliblo3 patch, as it was integrated upstream
 
 Release notes: https://github.com/falkTX/Carla/releases/tag/v2.5.10
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/audio/carla/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `fd2190fbc3ed34db0aaf234d79d4bb8b82ff60ed`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- carla
-- lmms
-- zrythm
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430688
-base-commit: 6af1ec2d4ff4552c423c3f47480a479ceaad8abe
+diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
+index 2bd1c7308dfa..c1ed83bc9bb4 100644
+--- a/pkgs/applications/audio/carla/default.nix
++++ b/pkgs/applications/audio/carla/default.nix
+@@ -28,24 +28,15 @@ assert withQt -> wrapQtAppsHook != null;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "carla";
+-  version = "2.5.9";
++  version = "2.5.10";
+ 
+   src = fetchFromGitHub {
+     owner = "falkTX";
+     repo = "carla";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-FM/6TtNhDml1V9C5VisjLcZ3CzXsuwCZrsoz4yP3kI8=";
++    hash = "sha256-21QaFCIjGjRTcJtf2nwC5RcVJF8JgcFPIbS8apvf9tw=";
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      # https://github.com/falkTX/Carla/pull/1933
+-      name = "prefer-pyliblo3-over-pyliblo.patch";
+-      url = "https://github.com/falkTX/Carla/commit/a81a2a545d2529233a6e0faa776fbd2d851442fb.patch?full_index=1";
+-      hash = "sha256-CHK3Aq/W9PdfMGsJunLN/WAxOmWJHc0jr/3TdEaIcMM=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     python3Packages.wrapPython
+     pkg-config
