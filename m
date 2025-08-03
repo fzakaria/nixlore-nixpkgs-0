@@ -1,60 +1,237 @@
-From: "Jost Alemann" <jost_alemann@me.com>
+From: "thtrf" <r3769.tv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] tinymist: 0.13.16 -> 0.13.18
-Date: Sun, 03 Aug 2025 14:39:54 +0000
-Message-ID: <430657.patch.ec289d75f66e@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] wails: move to by-name
+Date: Sun, 03 Aug 2025 14:39:55 +0000
+Message-ID: <430657.patch.390533afeee9@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/ec289d75f66e3e8542d4af923fb6b85d9969913a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/390533afeee977b26ac80221c22502cd3db79038
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/Myriad-Dreamin/tinymist/releases/tag/v0.13.18
-Diff:
-https://github.com/Myriad-Dreamin/tinymist/compare/v0.13.16...v0.13.18
 ---
- .../vscode/extensions/myriad-dreamin.tinymist/default.nix   | 2 +-
- pkgs/by-name/ti/tinymist/package.nix                        | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/wa/wails/package.nix        | 94 ++++++++++++++++++++++++
+ pkgs/development/tools/wails/default.nix | 94 ------------------------
+ pkgs/top-level/all-packages.nix          |  4 -
+ 3 files changed, 94 insertions(+), 98 deletions(-)
+ create mode 100644 pkgs/by-name/wa/wails/package.nix
+ delete mode 100644 pkgs/development/tools/wails/default.nix
 
-diff --git a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
-index ba99d9eee2f7..607ef0444273 100644
---- a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
-@@ -11,7 +11,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     name = "tinymist";
-     publisher = "myriad-dreamin";
-     inherit (tinymist) version;
--    hash = "sha256-9F/+IuX/5IMIEa8zXYBZsK3QNZCCuCDvXQ7C7WbwuFo=";
-+    hash = "sha256-v/85T/MIEVrbXDDgIa6cBXPjpMmxZFXDglUEZvyRZSc=";
+diff --git a/pkgs/by-name/wa/wails/package.nix b/pkgs/by-name/wa/wails/package.nix
+new file mode 100644
+index 000000000000..674281f43885
+--- /dev/null
++++ b/pkgs/by-name/wa/wails/package.nix
+@@ -0,0 +1,94 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  pkg-config,
++  makeWrapper,
++  go,
++  nodejs,
++  zlib,
++  # Linux specific dependencies
++  gtk3,
++  webkitgtk_4_0,
++}:
++
++buildGoModule rec {
++  pname = "wails";
++  version = "2.10.1";
++
++  src =
++    fetchFromGitHub {
++      owner = "wailsapp";
++      repo = "wails";
++      tag = "v${version}";
++      hash = "sha256-PLlr2iBvYwJBvozQGvM68Xp3ts7Pt75hGhNZmMhNqbI=";
++    }
++    + "/v2";
++
++  vendorHash = "sha256-7f7QJv2PM7/CG30bWSDP4+wuhi5Aa9rXT5voHm+QivE=";
++
++  proxyVendor = true;
++
++  subPackages = [ "cmd/wails" ];
++
++  # These packages are needed to build wails
++  # and will also need to be used when building a wails app.
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ];
++
++  # Wails apps are built with Go, so we need to be able to
++  # add it in propagatedBuildInputs.
++  allowGoReference = true;
++
++  # Following packages are required when wails used as a builder.
++  propagatedBuildInputs = [
++    pkg-config
++    go
++    stdenv.cc
++    nodejs
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    gtk3
++    webkitgtk_4_0
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  # As Wails calls a compiler, certain apps and libraries need to be made available.
++  postFixup = ''
++    wrapProgram $out/bin/wails \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          pkg-config
++          go
++          stdenv.cc
++          nodejs
++        ]
++      } \
++      --prefix LD_LIBRARY_PATH : "${
++        lib.makeLibraryPath (
++          lib.optionals stdenv.hostPlatform.isLinux [
++            gtk3
++            webkitgtk_4_0
++          ]
++        )
++      }" \
++      --set PKG_CONFIG_PATH "$PKG_CONFIG_PATH" \
++      --set CGO_LDFLAGS "-L${lib.makeLibraryPath [ zlib ]}"
++  '';
++
++  meta = {
++    description = "Build applications using Go + HTML + CSS + JS";
++    homepage = "https://wails.io";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ];
++    mainProgram = "wails";
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/development/tools/wails/default.nix b/pkgs/development/tools/wails/default.nix
+deleted file mode 100644
+index 674281f43885..000000000000
+--- a/pkgs/development/tools/wails/default.nix
++++ /dev/null
+@@ -1,94 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  buildGoModule,
+-  fetchFromGitHub,
+-  pkg-config,
+-  makeWrapper,
+-  go,
+-  nodejs,
+-  zlib,
+-  # Linux specific dependencies
+-  gtk3,
+-  webkitgtk_4_0,
+-}:
+-
+-buildGoModule rec {
+-  pname = "wails";
+-  version = "2.10.1";
+-
+-  src =
+-    fetchFromGitHub {
+-      owner = "wailsapp";
+-      repo = "wails";
+-      tag = "v${version}";
+-      hash = "sha256-PLlr2iBvYwJBvozQGvM68Xp3ts7Pt75hGhNZmMhNqbI=";
+-    }
+-    + "/v2";
+-
+-  vendorHash = "sha256-7f7QJv2PM7/CG30bWSDP4+wuhi5Aa9rXT5voHm+QivE=";
+-
+-  proxyVendor = true;
+-
+-  subPackages = [ "cmd/wails" ];
+-
+-  # These packages are needed to build wails
+-  # and will also need to be used when building a wails app.
+-  nativeBuildInputs = [
+-    pkg-config
+-    makeWrapper
+-  ];
+-
+-  # Wails apps are built with Go, so we need to be able to
+-  # add it in propagatedBuildInputs.
+-  allowGoReference = true;
+-
+-  # Following packages are required when wails used as a builder.
+-  propagatedBuildInputs = [
+-    pkg-config
+-    go
+-    stdenv.cc
+-    nodejs
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    gtk3
+-    webkitgtk_4_0
+-  ];
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-  ];
+-
+-  # As Wails calls a compiler, certain apps and libraries need to be made available.
+-  postFixup = ''
+-    wrapProgram $out/bin/wails \
+-      --prefix PATH : ${
+-        lib.makeBinPath [
+-          pkg-config
+-          go
+-          stdenv.cc
+-          nodejs
+-        ]
+-      } \
+-      --prefix LD_LIBRARY_PATH : "${
+-        lib.makeLibraryPath (
+-          lib.optionals stdenv.hostPlatform.isLinux [
+-            gtk3
+-            webkitgtk_4_0
+-          ]
+-        )
+-      }" \
+-      --set PKG_CONFIG_PATH "$PKG_CONFIG_PATH" \
+-      --set CGO_LDFLAGS "-L${lib.makeLibraryPath [ zlib ]}"
+-  '';
+-
+-  meta = {
+-    description = "Build applications using Go + HTML + CSS + JS";
+-    homepage = "https://wails.io";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ ];
+-    mainProgram = "wails";
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9717bff66782..06da1e6c9cca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7589,10 +7589,6 @@ with pkgs;
+ 
+   vcpkg-tool-unwrapped = vcpkg-tool.override { doWrap = false; };
+ 
+-  wails = callPackage ../development/tools/wails {
+-    stdenv = gccStdenv;
+-  };
+-
+   whatstyle = callPackage ../development/tools/misc/whatstyle {
+     inherit (llvmPackages) clang-unwrapped;
    };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/ti/tinymist/package.nix b/pkgs/by-name/ti/tinymist/package.nix
-index 90aba4cc78b6..2b048f1b12b0 100644
---- a/pkgs/by-name/ti/tinymist/package.nix
-+++ b/pkgs/by-name/ti/tinymist/package.nix
-@@ -15,16 +15,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tinymist";
-   # Please update the corresponding vscode extension when updating
-   # this derivation.
--  version = "0.13.16";
-+  version = "0.13.18";
- 
-   src = fetchFromGitHub {
-     owner = "Myriad-Dreamin";
-     repo = "tinymist";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4ffFIqF+UYFKTl4dQadr2mCKDYnpIdaKKBQ/tXonfAA=";
-+    hash = "sha256-WMbXdNa5MoaWliIlonn4tL6Myyx2nSAjgyOb/wqR7PA=";
-   };
- 
--  cargoHash = "sha256-cQTfyzvnrxdcYOnmJGAqwLN4Ueqh9PkYZsiGljmcrY8=";
-+  cargoHash = "sha256-fU4b99mvLc1SgN2DgHqW27Agocc9NH3wQBPVFkGU0HY=";
- 
-   nativeBuildInputs = [
-     installShellFiles
