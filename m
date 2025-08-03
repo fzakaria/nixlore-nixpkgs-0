@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] gallery-dl: 1.30.0 -> 1.30.2
-Date: Sun, 03 Aug 2025 14:39:35 +0000
-Message-ID: <430657.patch.3d89a8431e23@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] zxtune: 5100 -> 5101
+Date: Sun, 03 Aug 2025 14:39:36 +0000
+Message-ID: <430657.patch.e0245504c91f@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/3d89a8431e235bcde6aff7c2838455f3c6770a49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/e0245504c91ff4ef03c3b47836880dbb442d5b1c
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ga/gallery-dl/package.nix | 4 ++--
+ pkgs/by-name/zx/zxtune/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ga/gallery-dl/package.nix b/pkgs/by-name/ga/gallery-dl/package.nix
-index 98ba4ecb8d3d..cb9d40d3f03a 100644
---- a/pkgs/by-name/ga/gallery-dl/package.nix
-+++ b/pkgs/by-name/ga/gallery-dl/package.nix
-@@ -8,7 +8,7 @@
- 
- let
-   pname = "gallery-dl";
--  version = "1.30.0";
-+  version = "1.30.2";
+diff --git a/pkgs/by-name/zx/zxtune/package.nix b/pkgs/by-name/zx/zxtune/package.nix
+index 6b43bd5ae54f..a1e95af55ab6 100644
+--- a/pkgs/by-name/zx/zxtune/package.nix
++++ b/pkgs/by-name/zx/zxtune/package.nix
+@@ -49,7 +49,7 @@ let
  in
- python3Packages.buildPythonApplication {
-   inherit pname version;
-@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication {
-     owner = "mikf";
-     repo = "gallery-dl";
-     tag = "v${version}";
--    hash = "sha256-puxkxrAkYu8oBmMltr1IfjNIAuoOu7yv6UZo6VqC6L8=";
-+    hash = "sha256-/z4ozgukl54/GdZbf3aF+JxPsp5Fh/2/JzsYHdDcT5c=";
+ stdenv.mkDerivation rec {
+   pname = "zxtune";
+-  version = "5100";
++  version = "5101";
+ 
+   outputs = [ "out" ];
+ 
+@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
+     owner = "zxtune";
+     repo = "zxtune";
+     rev = "r${version}";
+-    hash = "sha256-SNHnpLAbiHCo11V090EY/vLH4seoZWpMHMMBLGkr88E=";
++    hash = "sha256-C+1tmQ8cKGpigWDh5p0mqv9B7/Tv8iJ4JVc835Q4y40=";
    };
  
-   build-system = [ python3Packages.setuptools ];
+   passthru.updateScript = nix-update-script {
