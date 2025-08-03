@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xtf: 0-unstable-2025-07-24 -> 0-unstable-2025-07-26
-Date: Sun, 03 Aug 2025 13:55:53 +0000
-Message-ID: <430647.patch.e776ad34b04b@nixpkgs.nixlore.dev>
-In-Reply-To: <430647@nixpkgs.nixlore.dev>
-References: <430647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashcat: patch helper scripts
+Date: Sun, 03 Aug 2025 13:58:56 +0000
+Message-ID: <430633.rc2249989245@nixpkgs.nixlore.dev>
+In-Reply-To: <430633.patch.fcf423533e4c@nixpkgs.nixlore.dev>
+References: <430633@nixpkgs.nixlore.dev> <430633.patch.fcf423533e4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430647/commits/e776ad34b04b8018cc06381e182f7ed39d50ea1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430633#discussion_r2249989245
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xt/xtf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ha/hashcat/package.nix b/pkgs/by-name/ha/hashcat/package.nix
+> @@ -86,10 +92,31 @@ stdenv.mkDerivation rec {
+> [...]
+> +          # leveldb # Required for bitwarden2hashcat.py, broken since python 3.12 https://github.com/NixOS/nixpkgs/pull/342756
+> +          protobuf
+> +          pyasn1
+> +          pycryptodome
+> +          python-snappy
+> +          simplejson
+> +        ]
+> +      );
 
-diff --git a/pkgs/by-name/xt/xtf/package.nix b/pkgs/by-name/xt/xtf/package.nix
-index e7d1f2c9ac6c..f34e9964506e 100644
---- a/pkgs/by-name/xt/xtf/package.nix
-+++ b/pkgs/by-name/xt/xtf/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation {
-   pname = "xtf";
--  version = "0-unstable-2025-07-24";
-+  version = "0-unstable-2025-07-26";
- 
-   outputs = [
-     "out" # xtf-runner and test suite.
-@@ -20,8 +20,8 @@ stdenv.mkDerivation {
- 
-   src = fetchgit {
-     url = "https://xenbits.xenproject.org/git-http/xtf.git";
--    rev = "1f7323571e7be793a2f969eaf95273564f323b0d";
--    hash = "sha256-cqechUi+UbrvNni9wryxWCtXw2+rDGfqpq0DE4INlPw=";
-+    rev = "0cbf4c35b06b2b285fc325b8458132e844c5cf0e";
-+    hash = "sha256-sCNHhh6ZkMder1PSokfukKfcP8cVIIz8NiHH/4Yx3sE=";
-   };
- 
-   nativeBuildInputs =
+Adding `pythonEnv` and `perl` to `buildInputs` should do the same trick. You may not even need the patch.
