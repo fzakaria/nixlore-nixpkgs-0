@@ -1,17 +1,27 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: remove to point users towards ryubing
-Date: Sun, 03 Aug 2025 07:28:15 +0000
-Message-ID: <430476.r3081799673@nixpkgs.nixlore.dev>
-In-Reply-To: <430476@nixpkgs.nixlore.dev>
-References: <430476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.64.1 -> 0.65.0
+Date: Sun, 03 Aug 2025 07:34:16 +0000
+Message-ID: <430548.c3148080492@nixpkgs.nixlore.dev>
+In-Reply-To: <430548@nixpkgs.nixlore.dev>
+References: <430548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430476#pullrequestreview-3081799673
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430548#issuecomment-3148080492
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Kek5chen <Kek5chen@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430548`
+Commit: `12e68006499b664cbc07140b3842fa7dc6c8bdc2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trivy
