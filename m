@@ -1,37 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] flrig: 2.0.07 -> 2.0.08
-Date: Sun, 03 Aug 2025 14:39:48 +0000
-Message-ID: <430657.patch.68b7075df5a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] youtrack: 2025.1.82518 -> 2025.1.86199
+Date: Sun, 03 Aug 2025 14:39:49 +0000
+Message-ID: <430657.patch.8a83bb1bb4e1@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/68b7075df5a6f50ef3b2eb3533064b858998e9e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/8a83bb1bb4e1ae6e8d7ab5891849a48e6682e697
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flrig/package.nix | 4 ++--
+ pkgs/by-name/yo/youtrack/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fl/flrig/package.nix b/pkgs/by-name/fl/flrig/package.nix
-index 3951bf1d30f4..84db6d5f18ac 100644
---- a/pkgs/by-name/fl/flrig/package.nix
-+++ b/pkgs/by-name/fl/flrig/package.nix
-@@ -9,12 +9,12 @@
- }:
+diff --git a/pkgs/by-name/yo/youtrack/package.nix b/pkgs/by-name/yo/youtrack/package.nix
+index d9695edac7e5..2b7a94b95cea 100644
+--- a/pkgs/by-name/yo/youtrack/package.nix
++++ b/pkgs/by-name/yo/youtrack/package.nix
+@@ -10,11 +10,11 @@
  
- stdenv.mkDerivation rec {
--  version = "2.0.07";
-+  version = "2.0.08";
-   pname = "flrig";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "youtrack";
+-  version = "2025.1.82518";
++  version = "2025.1.86199";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/fldigi/${pname}-${version}.tar.gz";
--    sha256 = "sha256-Rls6w9DWaepmJrppH2j+gVF2C3bSirnlBHcFMrGA9e8=";
-+    sha256 = "sha256-+erxQBZKHzMOQPM/VAk+Iw9ItPZnW9Ndiu0HQ08Szm8=";
+   src = fetchzip {
+     url = "https://download.jetbrains.com/charisma/youtrack-${finalAttrs.version}.zip";
+-    hash = "sha256-xltAkkD6JuRk+Bl3yP9l44ix/6+rTVuhgKqlroIUIFs=";
++    hash = "sha256-+sHxagy9+H6DEnpdtRTNMy6GLSSCopaeqlXWJodAim0=";
    };
  
-   buildInputs = [
+   nativeBuildInputs = [ makeBinaryWrapper ];
