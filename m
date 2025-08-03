@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.dnfile: 0.15.1 -> 0.16.4
-Date: Sun, 03 Aug 2025 13:42:38 +0000
-Message-ID: <429019.merged.1754228558@nixpkgs.nixlore.dev>
-In-Reply-To: <429019@nixpkgs.nixlore.dev>
-References: <429019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsign: init at 0.7
+Date: Sun, 03 Aug 2025 13:45:52 +0000
+Message-ID: <428702.c3148434369@nixpkgs.nixlore.dev>
+In-Reply-To: <428702@nixpkgs.nixlore.dev>
+References: <428702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429019
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428702#issuecomment-3148434369
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1f12c86b09ae345a87bd870e6b574eb5f9c1470.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428702`
+Commit: `cfb99f1c895b6999f2e77cb088882a499f3006c3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zsign
