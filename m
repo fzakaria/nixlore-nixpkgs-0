@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.polyline: 2.0.1 -> 2.0.3
-Date: Sun, 03 Aug 2025 17:50:13 +0000
-Message-ID: <430301.merged.1754243413@nixpkgs.nixlore.dev>
-In-Reply-To: <430301@nixpkgs.nixlore.dev>
-References: <430301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.60.7 -> 0.60.8
+Date: Sun, 03 Aug 2025 17:51:03 +0000
+Message-ID: <430290.r3082306433@nixpkgs.nixlore.dev>
+In-Reply-To: <430290@nixpkgs.nixlore.dev>
+References: <430290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430290#pullrequestreview-3082306433
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1bda4b8de22ab2d03867068ea213f56525d9cd0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
