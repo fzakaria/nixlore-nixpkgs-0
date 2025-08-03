@@ -1,57 +1,130 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electron-fiddle: 0.36.5-unstable-2025-07-17 -> 0.37.2
-Date: Sun, 03 Aug 2025 17:48:55 +0000
-Message-ID: <430704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron-fiddle: 0.36.5-unstable-2025-07-17 -> 0.37.2
+Date: Sun, 03 Aug 2025 17:48:56 +0000
+Message-ID: <430704.patch.1b33b9cfac81@nixpkgs.nixlore.dev>
+In-Reply-To: <430704@nixpkgs.nixlore.dev>
+References: <430704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430704/commits/1b33b9cfac81653ba14293675d99fa60b6833098
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed the old `releasesJson` usage, since the new fiddle-core update seems to have started trying to fetch it again during build-time.
-
-Instead I just patched out the build-time fetching completely and let it do its thing during runtime.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../dont-use-initial-releases-json.patch      | 32 +++++++++++++++++++
+ pkgs/by-name/el/electron-fiddle/package.nix   | 27 ++++++----------
+ 2 files changed, 41 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/by-name/el/electron-fiddle/dont-use-initial-releases-json.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430704
-base-commit: 44e1a36219ea7ee19203898f2f570939d953b838
+diff --git a/pkgs/by-name/el/electron-fiddle/dont-use-initial-releases-json.patch b/pkgs/by-name/el/electron-fiddle/dont-use-initial-releases-json.patch
+new file mode 100644
+index 000000000000..fce56ea3ef87
+--- /dev/null
++++ b/pkgs/by-name/el/electron-fiddle/dont-use-initial-releases-json.patch
+@@ -0,0 +1,32 @@
++diff --git a/src/main/versions.ts b/src/main/versions.ts
++index 501ba1a..0c11ff7 100644
++--- a/src/main/versions.ts
+++++ b/src/main/versions.ts
++@@ -5,7 +5,6 @@ import { IpcMainInvokeEvent, app } from 'electron';
++ import fs from 'fs-extra';
++ 
++ import { ipcMainManager } from './ipc';
++-import releases from '../../static/releases.json';
++ import { InstallState, Version } from '../interfaces';
++ import { IpcEvents } from '../ipc-events';
++ 
++@@ -72,7 +71,6 @@ export async function fetchVersions(): Promise<Version[]> {
++ 
++ export async function setupVersions() {
++   knownVersions = await ElectronVersions.create({
++-    initialVersions: releases,
++     paths: {
++       versionsCache: path.join(app.getPath('userData'), 'releases.json'),
++     },
++diff --git a/tools/fetch-releases.ts b/tools/fetch-releases.ts
++index 744b814..94fd971 100644
++--- a/tools/fetch-releases.ts
+++++ b/tools/fetch-releases.ts
++@@ -6,6 +6,7 @@ import { ElectronVersions } from '@electron/fiddle-core';
++ const file = path.join(__dirname, '..', 'static', 'releases.json');
++ 
++ export async function populateReleases() {
+++  return;
++   const elves = await ElectronVersions.create({ ignoreCache: true });
++   const releases = elves.versions.map(({ version }) =>
++     elves.getReleaseInfo(version),
+diff --git a/pkgs/by-name/el/electron-fiddle/package.nix b/pkgs/by-name/el/electron-fiddle/package.nix
+index 43e2699a7c6d..1670b582f877 100644
+--- a/pkgs/by-name/el/electron-fiddle/package.nix
++++ b/pkgs/by-name/el/electron-fiddle/package.nix
+@@ -3,7 +3,6 @@
+   electron_36,
+   fetchFromGitHub,
+   fetchYarnDeps,
+-  fetchurl,
+   git,
+   lib,
+   makeDesktopItem,
+@@ -17,32 +16,26 @@
+ 
+ let
+   pname = "electron-fiddle";
+-  version = "0.36.5-unstable-2025-07-17";
++  version = "0.37.2";
+ 
+   src = fetchFromGitHub {
+     owner = "electron";
+     repo = "fiddle";
+-    rev = "0f3cd3007a336562a3c49ce95469022e6a729121"; # a revision that uses electron_36 instead of electron_33
+-    hash = "sha256-1q8bDpEPrQNbngrGZj6/AQFFo06ED6uJ4Z/XVg6KNXw=";
++    tag = "v${version}";
++    hash = "sha256-e9PLgkqWBNLBw7uuNpPluOQ6+aGLYQLyTzcLa+LMOzs=";
+   };
+ 
+   electron = electron_36;
+ 
+-  # As of https://github.com/electron/fiddle/pull/1316 this is fetched
+-  # from the network and has no stable hash.  Grab an old version from
+-  # the repository.
+-  releasesJson = fetchurl {
+-    url = "https://raw.githubusercontent.com/electron/fiddle/v0.32.4~18/static/releases.json";
+-    hash = "sha256-1sxd3eJ6/WjXS6XQbrgKUTNUmrhuc1dAvy+VAivGErg=";
+-  };
+-
+   unwrapped = stdenvNoCC.mkDerivation {
+     pname = "${pname}-unwrapped";
+     inherit version src;
+ 
++    patches = [ ./dont-use-initial-releases-json.patch ];
++
+     offlineCache = fetchYarnDeps {
+-      yarnLock = "${src}/yarn.lock";
+-      hash = "sha256-n6rzi4VohVaX+IIE1NITDsxXGyw0Z6Fx1WJb15YT9Sg=";
++      inherit src;
++      hash = "sha256-mB8WG6tX204u6AJ8qLbWrA+pSN3oDihHqj0t3bWcuAI=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -67,9 +60,7 @@ let
+ 
+       # force @electron/packager to use our electron instead of downloading it, even if it is a different version
+       substituteInPlace node_modules/@electron/packager/dist/packager.js \
+-          --replace-fail 'await this.getElectronZipPath(downloadOpts)' '"electron.zip"'
+-
+-      ln -s ${releasesJson} static/releases.json
++        --replace-fail 'await this.getElectronZipPath(downloadOpts)' '"electron.zip"'
+     '';
+ 
+     yarnBuildScript = "package";
+@@ -105,7 +96,7 @@ let
+ in
+ buildFHSEnv {
+   inherit pname version;
+-  runScript = "${electron}/bin/electron ${unwrapped}/lib/electron-fiddle/resources/app.asar";
++  runScript = "${lib.getExe electron} ${unwrapped}/lib/electron-fiddle/resources/app.asar";
+ 
+   extraInstallCommands = ''
+     mkdir -p "$out/share/icons/hicolor/scalable/apps"
