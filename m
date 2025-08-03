@@ -1,40 +1,47 @@
-From: "thtrf" <r3769.tv@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] satisfactorymodmanager: use webkitgtk2-4.1
-Date: Sun, 03 Aug 2025 14:39:57 +0000
-Message-ID: <430657.patch.08379c60e41d@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] benthos: 4.53.0 -> 4.54.0
+Date: Sun, 03 Aug 2025 14:39:58 +0000
+Message-ID: <430657.patch.bf4e3c0462ab@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/08379c60e41d7b26337124aa28ba9b530d7e20ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/bf4e3c0462abcf673e0ca51e79aec460ebd3e1b4
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sa/satisfactorymodmanager/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/be/benthos/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sa/satisfactorymodmanager/package.nix b/pkgs/by-name/sa/satisfactorymodmanager/package.nix
-index 248a1b3fe428..3f1b73e63d3f 100644
---- a/pkgs/by-name/sa/satisfactorymodmanager/package.nix
-+++ b/pkgs/by-name/sa/satisfactorymodmanager/package.nix
-@@ -65,7 +65,7 @@ buildGoModule rec {
-   # running this caches some additional dependencies for the FOD
-   overrideModAttrs = {
-     preBuild = ''
--      wails build
-+      wails build -tags webkit2_41 # 4.0 EOL
-     '';
+diff --git a/pkgs/by-name/be/benthos/package.nix b/pkgs/by-name/be/benthos/package.nix
+index a6d44799fd9c..17de945b0754 100644
+--- a/pkgs/by-name/be/benthos/package.nix
++++ b/pkgs/by-name/be/benthos/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule rec {
+   pname = "benthos";
+-  version = "4.53.0";
++  version = "4.54.0";
+ 
+   src = fetchFromGitHub {
+     owner = "redpanda-data";
+     repo = "benthos";
+     tag = "v${version}";
+-    hash = "sha256-IcyU7YjAEqQnCDrUNnyBAQmnum8C17zQTbN0YWVyodA=";
++    hash = "sha256-+49Gb+5mPCbeNcnFHckNCyWRvdpOP+xy34bn0I97tWc=";
    };
  
-@@ -75,7 +75,7 @@ buildGoModule rec {
+   proxyVendor = true;
+@@ -22,7 +22,7 @@ buildGoModule rec {
+     "cmd/benthos"
+   ];
  
-   buildPhase = ''
-     runHook preBuild
--    wails build
-+    wails build -tags webkit2_41 # 4.0 EOL
-     runHook postBuild
-   '';
+-  vendorHash = "sha256-4Za0meD/cI20rLU79oUdwaKCGBLgQQhkisKUNX/Koow=";
++  vendorHash = "sha256-g1jqVJfpH2EsTYoXMGp0HiUEqKlprgMYqmzecGWKmoo=";
+ 
+   #  doCheck = false;
  
