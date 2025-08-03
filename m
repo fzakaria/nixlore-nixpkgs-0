@@ -1,39 +1,64 @@
-From: "Adrian Pistol" <vifino@posteo.net>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfssl: 5.7.6 -> 5.8.2
-Date: Sun, 03 Aug 2025 16:05:42 +0000
-Message-ID: <430686.patch.b2e9c3752703@nixpkgs.nixlore.dev>
-In-Reply-To: <430686@nixpkgs.nixlore.dev>
-References: <430686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] postgresqlPackages.pg_net: 0.19.3 -> 0.19.4
+Date: Sun, 03 Aug 2025 16:06:57 +0000
+Message-ID: <430683.c3148518920@nixpkgs.nixlore.dev>
+In-Reply-To: <430683@nixpkgs.nixlore.dev>
+References: <430683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430686/commits/b2e9c3752703f444ee0552b292db9950af0ab483
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430683#issuecomment-3148518920
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e57a010e1e23e65063f4f6ca82bd97065876818)
----
- pkgs/by-name/wo/wolfssl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wo/wolfssl/package.nix b/pkgs/by-name/wo/wolfssl/package.nix
-index 417e804d0776..1d698b10f604 100644
---- a/pkgs/by-name/wo/wolfssl/package.nix
-+++ b/pkgs/by-name/wo/wolfssl/package.nix
-@@ -17,13 +17,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wolfssl-${variant}";
--  version = "5.7.6";
-+  version = "5.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "wolfSSL";
-     repo = "wolfssl";
-     tag = "v${finalAttrs.version}-stable";
--    hash = "sha256-q3V2cxk7dBRJoE8EpfWxkYmXPfDzoMwrX1JLazrHOuA=";
-+    hash = "sha256-rWBfpI6tdpKvQA/XdazBvU5hzyai5PtKRBpM4iplZDU=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430683`
+Commit: `a2818d9eb6b5c2907ffff5628c48c7163b0eaa18`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.pg_net
+- postgresql14Packages.pg_net
+- postgresql15Packages.pg_net
+- postgresql16Packages.pg_net
+- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.pg_net
+- postgresql14Packages.pg_net
+- postgresql15Packages.pg_net
+- postgresql16Packages.pg_net
+- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.pg_net
+- postgresql14Packages.pg_net
+- postgresql15Packages.pg_net
+- postgresql16Packages.pg_net
+- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.pg_net
+- postgresql14Packages.pg_net
+- postgresql15Packages.pg_net
+- postgresql16Packages.pg_net
+- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
