@@ -1,54 +1,22 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix darwin build
-Date: Sun, 03 Aug 2025 21:55:11 +0000
-Message-ID: <430766.c3148723362@nixpkgs.nixlore.dev>
-In-Reply-To: <430766@nixpkgs.nixlore.dev>
-References: <430766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradia: add passthru.updateScript, 1.7.1 -> 1.9.0
+Date: Sun, 03 Aug 2025 21:55:17 +0000
+Message-ID: <430765.rc2250149602@nixpkgs.nixlore.dev>
+In-Reply-To: <430765.rc2250141911@nixpkgs.nixlore.dev>
+References: <430765@nixpkgs.nixlore.dev> <430765.rc2250141911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430766#issuecomment-3148723362
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430765#discussion_r2250149602
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/gr/gradia/package.nix b/pkgs/by-name/gr/gradia/package.nix
+> @@ -56,7 +57,6 @@ python3Packages.buildPythonApplication rec {
+>    ];
+>  
+>    postInstall = ''
+> -    substituteInPlace $out/share/gradia/gradia/ui/image_exporters.py --replace-fail "/bin/bash" "${lib.getExe bash}"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 430766`
-Commit: `5f5ab96aa65be84bc84cf1e82b7edf52196a1025`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 28 packages built:
-
-- froide-govplan
-- froide-govplan.dist
-- md2pdf (python313Packages.md2pdf)
-- md2pdf.dist (python313Packages.md2pdf.dist)
-- python312Packages.django-weasyprint
-- python312Packages.django-weasyprint.dist
-- python312Packages.dnachisel
-- python312Packages.dnachisel.dist
-- python312Packages.flametree
-- python312Packages.flametree.dist
-- python312Packages.md2pdf
-- python312Packages.md2pdf.dist
-- python312Packages.presenterm-export
-- python312Packages.presenterm-export.dist
-- python312Packages.weasyprint
-- python312Packages.weasyprint.dist
-- python313Packages.django-weasyprint
-- python313Packages.django-weasyprint.dist
-- python313Packages.dnachisel
-- python313Packages.dnachisel.dist
-- python313Packages.flametree
-- python313Packages.flametree.dist
-- python313Packages.presenterm-export
-- python313Packages.presenterm-export.dist
-- python313Packages.weasyprint
-- python313Packages.weasyprint.dist
-- render50
-- render50.dist
+Yep!
