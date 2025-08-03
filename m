@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swaylock: 1.8.2 -> 1.8.3
-Date: Sun, 03 Aug 2025 12:58:49 +0000
-Message-ID: <430629.patch.8188559e944a@nixpkgs.nixlore.dev>
-In-Reply-To: <430629@nixpkgs.nixlore.dev>
-References: <430629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.199 -> 2.216
+Date: Sun, 03 Aug 2025 12:59:58 +0000
+Message-ID: <430627.c3148408708@nixpkgs.nixlore.dev>
+In-Reply-To: <430627@nixpkgs.nixlore.dev>
+References: <430627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430629/commits/8188559e944a3217d19547e1b2b0ae7bc25dc595
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430627#issuecomment-3148408708
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swaylock/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sw/swaylock/package.nix b/pkgs/by-name/sw/swaylock/package.nix
-index be4d8de92b1c..de20c0274a0f 100644
---- a/pkgs/by-name/sw/swaylock/package.nix
-+++ b/pkgs/by-name/sw/swaylock/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "swaylock";
--  version = "1.8.2";
-+  version = "1.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "swaywm";
-     repo = "swaylock";
-     tag = "v${version}";
--    hash = "sha256-VZxUyASWyg+UMTTYeuyRIO+++ZKL0nAqjNS6nJ756yk=";
-+    hash = "sha256-5JAA8mCY3vOsauvRK2zquBrzA2ROakEfahzp4a6j/Ac=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430627`
+Commit: `e74e1f53bf5180e08857fad91de076b3a119a009`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ed-odyssey-materials-helper
