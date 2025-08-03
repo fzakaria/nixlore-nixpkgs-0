@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.qbusmqttapi: 1.3.0 -> 1.4.2
-Date: Sun, 03 Aug 2025 11:12:30 +0000
-Message-ID: <430591.c3148348064@nixpkgs.nixlore.dev>
-In-Reply-To: <430591@nixpkgs.nixlore.dev>
-References: <430591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yamlfmt: correct commit reference in version flag and add versionCheckHook
+Date: Sun, 03 Aug 2025 11:14:35 +0000
+Message-ID: <430598.c3148349431@nixpkgs.nixlore.dev>
+In-Reply-To: <430598@nixpkgs.nixlore.dev>
+References: <430598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430591#issuecomment-3148348064
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430598#issuecomment-3148349431
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 430591`
-Commit: `b65f0f7dcef767185e92df4c208dd3fb0f476d95`
+Command: `nixpkgs-review pr 430598`
+Commit: `06ad68fa17a6522fa3d89d71b465372a7962f04b`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- home-assistant-component-tests.qbus
-- python312Packages.qbusmqttapi
-- python312Packages.qbusmqttapi.dist
-- python313Packages.qbusmqttapi
-- python313Packages.qbusmqttapi.dist
+- yamlfmt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yamlfmt
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yamlfmt
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yamlfmt
