@@ -1,15 +1,29 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-3ds: 0.1.4 -> 0.1.5
-Date: Sun, 03 Aug 2025 10:11:59 +0000
-Message-ID: <430583.c3148318040@nixpkgs.nixlore.dev>
-In-Reply-To: <430583@nixpkgs.nixlore.dev>
-References: <430583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: init at 0.2.1
+Date: Sun, 03 Aug 2025 10:12:43 +0000
+Message-ID: <430571.rc2249912806@nixpkgs.nixlore.dev>
+In-Reply-To: <430571.rc2249825813@nixpkgs.nixlore.dev>
+References: <430571@nixpkgs.nixlore.dev> <430571.rc2249825813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430583#issuecomment-3148318040
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430571#discussion_r2249912806
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X=github.com/charmbracelet/crush/internal/version.Version=${finalAttrs.version}"
+> +  ];
+> +
+> +  doCheck = false;
+
+Okay, and now that very test fails for a different reason. Feel free to skip just it and see if any other fail too
+
+https://nixos.org/manual/nixpkgs/stable/#ssec-skip-go-tests
