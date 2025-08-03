@@ -1,15 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: fix formatting
-Date: Sun, 03 Aug 2025 15:47:52 +0000
-Message-ID: <430675.c3148506572@nixpkgs.nixlore.dev>
-In-Reply-To: <430675@nixpkgs.nixlore.dev>
-References: <430675@nixpkgs.nixlore.dev>
+Subject: Re: chromium: xslt rendering broken, gives white (blank) page
+Date: Sun, 03 Aug 2025 15:48:08 +0000
+Message-ID: <430666.c3148506693@nixpkgs.nixlore.dev>
+In-Reply-To: <430666@nixpkgs.nixlore.dev>
+References: <430666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430675#issuecomment-3148506572
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430666#issuecomment-3148506693
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently working through my backlog of mails after being away for a week. Did this happen more than twice by now?
+I am able to reproduce this with `chromium` `138.0.7204.183` on `release-25.05` but not on `master`.
+
+I expect this is because #418055 already reached `master` (and the unstable channels), but its backport #422011 is still in `staging-next-25.05` (#429274).
+
+We could temporarily move `chromium` (and all of `electron-source`) away from our `libxslt` and `libxml` to the vendored versions, but I would prefer if we don't. At least not for this short period. I would blindly guess this time's `staging-next-25.05` cycle will reach `release-25.05` in roughtly a week from now.
+
+I will start two `chromium` builds in the meantime to validate the theory.
