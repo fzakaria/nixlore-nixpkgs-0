@@ -1,37 +1,35 @@
-From: "Bryan Honof" <bryanhonof@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] home-assistant: ignore Pydantic deprecation warnigns for mcp package
-Date: Sun, 03 Aug 2025 14:40:17 +0000
-Message-ID: <430657.patch.985665b881d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] bootstrap-studio: 7.1.1 -> 7.1.2
+Date: Sun, 03 Aug 2025 14:40:18 +0000
+Message-ID: <430657.patch.7c15f0ae333b@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/985665b881d0986eeef4e8a2a3e625f4f8c0c73e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/7c15f0ae333b471e4e92a1015cdd413f24ccac75
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We bumped the python3Packages.mcp package, and were able to remove this set of
-flags due to the Pydantic library also being updated. However, since
-home-assistant still seems to be using 1.5.0, and overriding it here, these
-flags are still needed in this particular case.
 ---
- pkgs/servers/home-assistant/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/bo/bootstrap-studio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 07f5c52d45f7..6d91fdd0b4ae 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -147,6 +147,10 @@ let
-           tag = "v${version}";
-           hash = "sha256-Z2NN6k4mD6NixDON1MUOELpBZW9JvMvFErcCbFPdg2o=";
-         };
-+        pytestFlagsArray = [
-+          "-W"
-+          "ignore::pydantic.warnings.PydanticDeprecatedSince211"
-+        ];
-       });
+diff --git a/pkgs/by-name/bo/bootstrap-studio/package.nix b/pkgs/by-name/bo/bootstrap-studio/package.nix
+index c98eb7e5e54c..da5c80cd647e 100644
+--- a/pkgs/by-name/bo/bootstrap-studio/package.nix
++++ b/pkgs/by-name/bo/bootstrap-studio/package.nix
+@@ -6,10 +6,10 @@
  
-       notifications-android-tv = super.notifications-android-tv.overridePythonAttrs (oldAttrs: rec {
+ let
+   pname = "bootstrap-studio";
+-  version = "7.1.1";
++  version = "7.1.2";
+   src = fetchurl {
+     url = "https://releases.bootstrapstudio.io/${version}/Bootstrap%20Studio.AppImage";
+-    sha256 = "sha256-R9cgCLJGFO8B1PB/7YHtWyXidElW84hJCwxRME5kYGc=";
++    sha256 = "sha256-tn5MkRSS2SLqVU5SQOH0WYN15wll7nREFA9rkXTPAtQ=";
+   };
+   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+ in
