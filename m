@@ -1,15 +1,15 @@
-From: "f2k1de" <f2k1de@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherpad-lite: 2.3.2 -> 2.4.1
-Date: Sun, 03 Aug 2025 14:48:14 +0000
-Message-ID: <430468.c3148473463@nixpkgs.nixlore.dev>
-In-Reply-To: <430468@nixpkgs.nixlore.dev>
-References: <430468@nixpkgs.nixlore.dev>
+Subject: Re: nixos/system/service/systemd: bash here-document syntax causes inconsistent behavior
+Date: Sun, 03 Aug 2025 14:48:16 +0000
+Message-ID: <430135.c3148473489@nixpkgs.nixlore.dev>
+In-Reply-To: <430135@nixpkgs.nixlore.dev>
+References: <430135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430468#issuecomment-3148473463
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430135#issuecomment-3148473489
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+If you're suggesting that the systemd options experience different Nix language semantics that's wrong. I'm not sure what to tell you other than what you're describing doesn't make sense to me.
