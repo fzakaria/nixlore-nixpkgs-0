@@ -1,23 +1,56 @@
-From: "gfsd3v" <gfsd3v@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] updating hyprshade to 4.0.0
-Date: Sun, 03 Aug 2025 16:24:10 +0000
-Message-ID: <430611.c3148532068@nixpkgs.nixlore.dev>
-In-Reply-To: <430611@nixpkgs.nixlore.dev>
-References: <430611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: 0.13.16 -> 0.13.17
+Date: Sun, 03 Aug 2025 16:24:13 +0000
+Message-ID: <430667.r3082240711@nixpkgs.nixlore.dev>
+In-Reply-To: <430667@nixpkgs.nixlore.dev>
+References: <430667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430611#issuecomment-3148532068
-X-GitHub-Login: gfsd3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430667#pullrequestreview-3082240711
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since you pushed the [fixing sha256 hash](https://github.com/NixOS/nixpkgs/pull/430611/commits/9741f9de716a09d4c7d26758ed46fd0a4b69f602) commit after creating the PR, The `Tested basic functionality of all binary files, usually in ./result/bin/.`, or `Built on platform` were run on the old version, not on the updated version, so you need to redo those.
-> 
-> 
-> 
-> Please review https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions for our commit conventions such as naming and squashing commits which fix something in the previous commit.
+Approved.
 
-got it, will look into these in a few minutes
+LGTM 👍
 
-thx for the heads up
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430667`
+Commit: `31e6de2a6d9dde8e0474ed08b2ff880cfd245d34`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
