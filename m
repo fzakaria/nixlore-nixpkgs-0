@@ -1,15 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qdigidoc: 4.7.0 -> 4.8.0, libdigidoc cleanups
-Date: Sun, 03 Aug 2025 19:55:20 +0000
-Message-ID: <430215.c3148662477@nixpkgs.nixlore.dev>
-In-Reply-To: <430215@nixpkgs.nixlore.dev>
-References: <430215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] orca-slicer, wxGTK31: remove dependency on libsoup2
+Date: Sun, 03 Aug 2025 20:12:25 +0000
+Message-ID: <430171.r3082345467@nixpkgs.nixlore.dev>
+In-Reply-To: <430171@nixpkgs.nixlore.dev>
+References: <430171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430215#issuecomment-3148662477
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430171#pullrequestreview-3082345467
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-296a1fcc90b127cc16d99fbd55e3896d64db6698 also needs cherry-picking, I'll open a PR manually.
+Approved.
+
+I was able to build and run it as well. 👍
+
+Using en_US.UTF-8, I have no pop up errors. LGTM :)
+
+Reviewed-by: 74k1 <74k1@users.noreply.github.com>
