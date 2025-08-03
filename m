@@ -1,47 +1,33 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yamlfmt: prefer versionCheckHook over testers.testVersion
-Date: Sun, 03 Aug 2025 11:06:19 +0000
-Message-ID: <430598.patch.06ad68fa17a6@nixpkgs.nixlore.dev>
-In-Reply-To: <430598@nixpkgs.nixlore.dev>
-References: <430598@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_w3m:_0.5.3+git20230121_=E2=86=92_0.5.4;_add_toa?= =?utf-8?q?stal_to_maintainers?=
+Date: Sun, 03 Aug 2025 11:07:23 +0000
+Message-ID: <430585.rc2249928491@nixpkgs.nixlore.dev>
+In-Reply-To: <430585.patch.76d0ab5d7479@nixpkgs.nixlore.dev>
+References: <430585@nixpkgs.nixlore.dev> <430585.patch.76d0ab5d7479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430598/commits/06ad68fa17a6522fa3d89d71b465372a7962f04b
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430585#discussion_r2249928491
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yamlfmt/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/w3/w3m/package.nix b/pkgs/by-name/w3/w3m/package.nix
+> @@ -40,13 +40,13 @@ let
+> [...]
+> +  version = "0.5.4";
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "tats";
+> +  src = fetchFromSourcehut {
+> +    owner = "~rkta";
+>      repo = "w3m";
+>      rev = "v${version}";
 
-diff --git a/pkgs/by-name/ya/yamlfmt/package.nix b/pkgs/by-name/ya/yamlfmt/package.nix
-index 5e7219f4cf28..4e5cea9eae03 100644
---- a/pkgs/by-name/ya/yamlfmt/package.nix
-+++ b/pkgs/by-name/ya/yamlfmt/package.nix
-@@ -2,8 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
--  testers,
--  yamlfmt,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -38,9 +37,11 @@ buildGoModule (finalAttrs: {
-   # https://github.com/google/yamlfmt/issues/256
-   checkFlags = [ "-run=!S/TestNodeRoundtrip" ];
- 
--  passthru.tests.version = testers.testVersion {
--    package = yamlfmt;
--  };
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "--version";
- 
-   meta = {
-     description = "Extensible command line tool or library to format yaml files";
+Could you please change `rev` to `tag`, please?
+
+```suggestion
+    tag = "v${version}";
+```
+
+It is now recommended to use tag directly: https://github.com/NixOS/nixpkgs/pull/355973
