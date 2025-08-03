@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xrizer: 0.2 -> 0.3
-Date: Sun, 03 Aug 2025 12:41:00 +0000
-Message-ID: <430623.patch.71602948dc34@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xrizer: support aarch64-linux and i686-linux
+Date: Sun, 03 Aug 2025 12:41:01 +0000
+Message-ID: <430623.patch.9e72d5556bd1@nixpkgs.nixlore.dev>
 In-Reply-To: <430623@nixpkgs.nixlore.dev>
 References: <430623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430623/commits/71602948dc344989e599425b787c114ab15c4636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430623/commits/9e72d5556bd14477bc41951132f7c93eb4b23f94
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +14,54 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/xr/xrizer/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/by-name/xr/xrizer/package.nix | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/xr/xrizer/package.nix b/pkgs/by-name/xr/xrizer/package.nix
-index e22ef2cd5902..fd53cea749ca 100644
+index fd53cea749ca..40796824ac14 100644
 --- a/pkgs/by-name/xr/xrizer/package.nix
 +++ b/pkgs/by-name/xr/xrizer/package.nix
-@@ -1,5 +1,6 @@
- {
-   fetchFromGitHub,
-+  fetchpatch2,
-   lib,
-   libGL,
-   libxkbcommon,
-@@ -12,16 +13,24 @@
+@@ -10,6 +10,7 @@
+   rustPlatform,
+   shaderc,
+   vulkan-loader,
++  stdenv,
  }:
  rustPlatform.buildRustPackage rec {
    pname = "xrizer";
--  version = "0.2";
-+  version = "0.3";
+@@ -52,10 +53,18 @@ rustPlatform.buildRustPackage rec {
+   '';
  
-   src = fetchFromGitHub {
-     owner = "Supreeeme";
-     repo = "xrizer";
-     tag = "v${version}";
--    hash = "sha256-0RICNxF8RBHthve69Z9msTg2+jegg5K4aHYRF0YZ8a4=";
-+    hash = "sha256-o6/uGbczYp5t6trjFIltZAMSM61adn+BvNb1fBhBSsk=";
-   };
+   postInstall = ''
+-    mkdir -p $out/lib/xrizer/bin/linux64
+-    ln -s "$out/lib/libxrizer.so" "$out/lib/xrizer/bin/linux64/vrclient.so"
++    mkdir -p $out/lib/xrizer/$platformPath
++    ln -s "$out/lib/libxrizer.so" "$out/lib/xrizer/$platformPath/vrclient.so"
+   '';
  
--  cargoHash = "sha256-87JcULH1tAA487VwKVBmXhYTXCdMoYM3gOQTkM53ehE=";
-+  patches = [
-+    (fetchpatch2 {
-+      name = "xrizer-fix-flaky-tests.patch";
-+      url = "https://github.com/Supreeeme/xrizer/commit/f58d797e75a8d920982abeaeedee83877dd3c493.diff?full_index=1";
-+      hash = "sha256-TI++ZY7QX1iaj3WT0woXApSY2Tairraao5kzF77ewYY=";
-+    })
-+  ];
++  platformPath =
++    {
++      "aarch64-linux" = "bin/linuxarm64";
++      "i686-linux" = "bin";
++      "x86_64-linux" = "bin/linux64";
++    }
++    ."${stdenv.hostPlatform.system}";
 +
-+  cargoHash = "sha256-kXcnD98ZaqRAA3jQvIoWSRC37Uq8l5PUYEzubxfMuUI=";
+   passthru.updateScript = nix-update-script { };
  
-   nativeBuildInputs = [
-     pkg-config
+   meta = {
+@@ -63,9 +72,10 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/Supreeeme/xrizer";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ Scrumplex ];
+-    # TODO: support more systems
+-    # To do so, we need to map systems to the format openvr expects.
+-    # i.e. x86_64-linux -> linux64, aarch64-linux -> linuxarm64
+-    platforms = [ "x86_64-linux" ];
++    platforms = [
++      "x86_64-linux"
++      "i686-linux"
++      "aarch64-linux"
++    ];
+   };
+ }
