@@ -1,15 +1,33 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.33.2 -> 1.33.3
-Date: Sun, 03 Aug 2025 12:46:55 +0000
-Message-ID: <430297.merged.1754225215@nixpkgs.nixlore.dev>
-In-Reply-To: <430297@nixpkgs.nixlore.dev>
-References: <430297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultrastardx: 2025.6.0 -> 2025.8.0
+Date: Sun, 03 Aug 2025 12:47:51 +0000
+Message-ID: <430315.r3082159574@nixpkgs.nixlore.dev>
+In-Reply-To: <430315@nixpkgs.nixlore.dev>
+References: <430315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430297
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430315#pullrequestreview-3082159574
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30b0c9aeda3d113f3a590380b69d4ec079f19cb9.
+Approved.
+
+Seems to work fine locally
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430315`
+Commit: `029fc42bf9377a07debb92153dd4547c9a37893e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ultrastardx
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
