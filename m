@@ -1,23 +1,35 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] ubootAppleM1: init at 2025.07
-Date: Sun, 03 Aug 2025 10:01:39 +0000
-Message-ID: <430267.c3148311404@nixpkgs.nixlore.dev>
-In-Reply-To: <430267@nixpkgs.nixlore.dev>
-References: <430267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.luma-core: init at 2.5.1
+Date: Sun, 03 Aug 2025 10:02:03 +0000
+Message-ID: <430477.rc2249909371@nixpkgs.nixlore.dev>
+In-Reply-To: <430477.patch.8b9255a3e085@nixpkgs.nixlore.dev>
+References: <430477@nixpkgs.nixlore.dev> <430477.patch.8b9255a3e085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430267#issuecomment-3148311404
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430477#discussion_r2249909371
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're not going to make nixos-apple-silicon switch to `ubootAppleM1`, at least not immediately. That would be entirely opt-in on the user's part. So...
+> diff --git a/pkgs/development/python-modules/luma-core/default.nix b/pkgs/development/python-modules/luma-core/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  ] ++ optional-dependencies.complete;
+> +
+> +  optional-dependencies = lib.fix (self: {
+> +    gpio = [ rpi-gpio ];
+> +    spi = [ spidev ];
+> +    ftdi = [ pyftdi ];
+> +    complete = self.gpio ++ self.spi ++ self.ftdi;
+> +  });
 
-> It'll be worse than what we have in nixos-apple-silicon (because it's lacking features)
-
-... what I said, as long as downstream has development it will *always* be better than upstream...
-
-> it'll confuse users thinking it might be something it's not.
-
-It's upstream U-Boot for Apple M1... If you know what this is, you can just get the pieces together. If you don't know, there's no obvious way to replace uboot-asahi shipped in nixos-apple-silicon with this. I don't see how it would confuse users.
+no need to use lib.fix, as the top-level attrs are recursive:
+```suggestion
+  optional-dependencies = {
+    gpio = [ rpi-gpio ];
+    spi = [ spidev ];
+    ftdi = [ pyftdi ];
+    complete = with optional-dependencies; gpio ++ spi ++ ftdi;
+  };
+```
