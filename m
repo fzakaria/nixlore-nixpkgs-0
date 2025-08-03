@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pylitterbot: 2024.2.2 -> 2024.2.3
-Date: Sun, 03 Aug 2025 06:35:19 +0000
-Message-ID: <430534.c3147453470@nixpkgs.nixlore.dev>
-In-Reply-To: <430534@nixpkgs.nixlore.dev>
-References: <430534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.swanstation: 0-unstable-2025-05-26 -> 0-unstable-2025-08-02
+Date: Sun, 03 Aug 2025 06:39:18 +0000
+Message-ID: <430538.c3147485357@nixpkgs.nixlore.dev>
+In-Reply-To: <430538@nixpkgs.nixlore.dev>
+References: <430538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430534#issuecomment-3147453470
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430538#issuecomment-3147485357
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 430534`
-Commit: `b2b36dc0d5df4ac1edeff9db771ee04fae121cbc`
+Command: `nixpkgs-review pr 430538`
+Commit: `52e13941f4edb48ea3d9bd70b89e6e77305f393c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 3 packages built:
 
-- home-assistant-component-tests.litterrobot
-- python312Packages.pylitterbot
-- python312Packages.pylitterbot.dist
-- python313Packages.pylitterbot
-- python313Packages.pylitterbot.dist
+- libretro.swanstation
+- retroarch-free
+- retroarch-full
