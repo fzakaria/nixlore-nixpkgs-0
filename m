@@ -1,17 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: disable tests on loongarch64
-Date: Sat, 02 Aug 2025 20:57:43 +0000
-Message-ID: <427295.r3081234016@nixpkgs.nixlore.dev>
-In-Reply-To: <427295@nixpkgs.nixlore.dev>
-References: <427295@nixpkgs.nixlore.dev>
+Subject: Re: nixos/freshrss-extensions: Extensions Broken
+Date: Sun, 03 Aug 2025 02:11:14 +0000
+Message-ID: <427211.c3146916017@nixpkgs.nixlore.dev>
+In-Reply-To: <427211@nixpkgs.nixlore.dev>
+References: <427211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427295#pullrequestreview-3081234016
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427211#issuecomment-3146916017
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+This appears to be an issue with how upstream handles loading symlinked content in the extensions directory. I'm trying to work out a solution.
