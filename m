@@ -1,46 +1,53 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "undefined-moe" <undefined-moe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: init at 0.2.1
-Date: Sun, 03 Aug 2025 09:26:49 +0000
-Message-ID: <430571.rc2249872423@nixpkgs.nixlore.dev>
-In-Reply-To: <430571.rc2249825813@nixpkgs.nixlore.dev>
-References: <430571@nixpkgs.nixlore.dev> <430571.rc2249825813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mongodb: fix pkgsCross.riscv64.mongodb build
+Date: Sun, 03 Aug 2025 09:27:08 +0000
+Message-ID: <430577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430571#discussion_r2249872423
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430577
+X-GitHub-Login: undefined-moe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X=github.com/charmbracelet/crush/internal/version.Version=${finalAttrs.version}"
-> +  ];
-> +
-> +  doCheck = false;
+## Things done
 
-The testing/checks causes some failures related to homeless shelter mkdir, not sure how to fix. I'll add a comment but welcome if you have any idea how it can be fixed.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
-       > Running phase: checkPhase
-       > ok   github.com/charmbracelet/crush/internal/config  0.168s
-       > ok       github.com/charmbracelet/crush/internal/csync   0.254s
-       > ok       github.com/charmbracelet/crush/internal/env     0.146s
-       > ok       github.com/charmbracelet/crush/internal/fsext   0.151s
-       > ok       github.com/charmbracelet/crush/internal/llm/prompt      0.208s
-       > panic: Failed to initialize config: failed to load providers: failed to create directory for provider cache: mkdir /homeless-shelter: read-only file system
-       >
-       > goroutine 1 [running]:
-       > github.com/charmbracelet/crush/internal/llm/provider.TestMain(0x1400027a780)
-       >  /private/tmp/nix-build-crush-0.2.1.drv-0/source/internal/llm/provider/openai_test.go:22 +0x88
-       > main.main()
-       >       _testmain.go:47 +0x98
-       > FAIL      github.com/charmbracelet/crush/internal/llm/provider    0.589s
-       > FAIL
-       For full logs, run:
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430577
+base-commit: 567b89cd9457764b06a0156fe46c2e6ac9b33890
