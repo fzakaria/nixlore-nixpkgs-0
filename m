@@ -1,17 +1,31 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] calamares: 3.3.13 -> 3.4.0, qt6-ize, clean up
-Date: Sun, 03 Aug 2025 21:07:55 +0000
-Message-ID: <430636.c3148699043@nixpkgs.nixlore.dev>
-In-Reply-To: <430636@nixpkgs.nixlore.dev>
-References: <430636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jol-cli: init at 0.17
+Date: Sun, 03 Aug 2025 21:08:23 +0000
+Message-ID: <430726.rc2250136560@nixpkgs.nixlore.dev>
+In-Reply-To: <430726.patch.d5144089f445@nixpkgs.nixlore.dev>
+References: <430726@nixpkgs.nixlore.dev> <430726.patch.d5144089f445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636#issuecomment-3148699043
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430726#discussion_r2250136560
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it would be nice to get signoffs from everyone involved to just relicense as MIT
+> diff --git a/pkgs/by-name/jo/jol-cli/package.nix b/pkgs/by-name/jo/jol-cli/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  dontUnpack = true;
+> +  phases = [ "installPhase" ];
+> +
+> +  installPhase = ''
 
-Sure.
+phases must remain adjustable
+```suggestion
+  installPhase = ''
+    runHook preInstall
+```
