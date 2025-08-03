@@ -1,57 +1,36 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wireguard-networkd: fix 'cannot find device' error
-Date: Sun, 03 Aug 2025 21:17:57 +0000
-Message-ID: <430762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wireguard-networkd: fix 'cannot find device' error
+Date: Sun, 03 Aug 2025 21:17:58 +0000
+Message-ID: <430762.patch.e338c7b8dc84@nixpkgs.nixlore.dev>
+In-Reply-To: <430762@nixpkgs.nixlore.dev>
+References: <430762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430762/commits/e338c7b8dc84e4f91a991d22506c3809a1dfec86
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In some situations, the dynamic refresh can fail to bring up the wireguard interface. If that happens, all subsequent refresh attempts will fail because the 'ip link delete' command fails with "Cannot find device". If this happens, we now proceed with the networkctl reload anyway.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] armv7l-linux
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-    - [x] `wireguard-dynamic-refresh-networkd`
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+In some situations, the dynamic refresh can fail to bring up the
+wireguard interface. If that happens, all subsequent refresh attempts
+will fail because the 'ip link delete' command fails with "Cannot find
+device". If this happens, we now proceed with the networkctl reload
+anyway.
 ---
+ nixos/modules/services/networking/wireguard-networkd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430762
-base-commit: 989995c08797f588ca884a01a187b9f46f7991a5
+diff --git a/nixos/modules/services/networking/wireguard-networkd.nix b/nixos/modules/services/networking/wireguard-networkd.nix
+index be069328c66f..0dc9f5b8d91c 100644
+--- a/nixos/modules/services/networking/wireguard-networkd.nix
++++ b/nixos/modules/services/networking/wireguard-networkd.nix
+@@ -105,7 +105,7 @@ let
+       # See: https://github.com/systemd/systemd/issues/9911
+       # This hack does the job but takes down the whole interface to do it.
+       script = ''
+-        ip link delete ${name}
++        ip link delete ${name} || :
+         networkctl reload
+       '';
+     };
