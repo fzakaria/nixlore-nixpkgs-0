@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: make `dumpVars` test if `$NIX_BUILD_TOP` is a directory
-Date: Sun, 03 Aug 2025 13:19:05 +0000
-Message-ID: <430464.r3082171676@nixpkgs.nixlore.dev>
-In-Reply-To: <430464@nixpkgs.nixlore.dev>
-References: <430464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] orca-slicer, wxGTK31: remove dependency on libsoup2
+Date: Sun, 03 Aug 2025 13:25:54 +0000
+Message-ID: <430171.c3148423840@nixpkgs.nixlore.dev>
+In-Reply-To: <430171@nixpkgs.nixlore.dev>
+References: <430171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430464#pullrequestreview-3082171676
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430171#issuecomment-3148423840
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+oh hmm; probably needs to be fixed upstream then? could we bundle en_GB? not sure if thats even possible
