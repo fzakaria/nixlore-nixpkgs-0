@@ -1,48 +1,29 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yamlfmt: correct commit reference in version flag and add versionCheckHook
-Date: Sun, 03 Aug 2025 11:14:35 +0000
-Message-ID: <430598.c3148349431@nixpkgs.nixlore.dev>
-In-Reply-To: <430598@nixpkgs.nixlore.dev>
-References: <430598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ip2asn: init at 0.1.2
+Date: Sun, 03 Aug 2025 11:16:21 +0000
+Message-ID: <430592.rc2249931353@nixpkgs.nixlore.dev>
+In-Reply-To: <430592.patch.0162d1179e02@nixpkgs.nixlore.dev>
+References: <430592@nixpkgs.nixlore.dev> <430592.patch.0162d1179e02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430598#issuecomment-3148349431
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430592#discussion_r2249931353
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ip/ip2asn/package.nix b/pkgs/by-name/ip/ip2asn/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    repo = "ip2asn";
+> +    tag = "${finalAttrs.version}";
+> +    hash = "sha256-2wuxBwllrkPdmmBCt7DPQ38E2k3igAjbICun51bhopY=";
+> +  };
+> +
+> +  cargoHash = "sha256-fYg0aIU8usueMg6cMWUcwMIFCinHdm6H7k9ywZGYfg8=";
+> +
+> +  updateScript = nix-update-script { };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 430598`
-Commit: `06ad68fa17a6522fa3d89d71b465372a7962f04b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yamlfmt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yamlfmt
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yamlfmt
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yamlfmt
+```suggestion
+  passthru.updateScript = nix-update-script { };
+```
