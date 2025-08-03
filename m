@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oath-toolkit: 2.6.12 -> 2.6.13
-Date: Sun, 03 Aug 2025 14:06:32 +0000
-Message-ID: <430405.c3148446866@nixpkgs.nixlore.dev>
-In-Reply-To: <430405@nixpkgs.nixlore.dev>
-References: <430405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fontc: init at 0.3.0, googlesans-code: init at 6.000
+Date: Sun, 03 Aug 2025 14:07:13 +0000
+Message-ID: <430178.rc2249992374@nixpkgs.nixlore.dev>
+In-Reply-To: <430178.patch.d8c4d45f7fa0@nixpkgs.nixlore.dev>
+References: <430178@nixpkgs.nixlore.dev> <430178.patch.d8c4d45f7fa0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430405#issuecomment-3148446866
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430178#discussion_r2249992374
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/fo/fontc/package.nix b/pkgs/by-name/fo/fontc/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "fontc";
+> +  version = "0.3.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "googlefonts";
+> +    repo = "fontc";
+> +    rev = "fontc-v${version}";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2495
+```suggestion
+    tag = "fontc-v${version}";
+```
