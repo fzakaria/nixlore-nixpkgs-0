@@ -1,38 +1,56 @@
 From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_m1n1:_1.4.21_=E2=86=92_1.5.0?=
-Date: Sun, 03 Aug 2025 20:09:41 +0000
-Message-ID: <430738.patch.c6de7f54e1e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] m1n1: enable tests
+Date: Sun, 03 Aug 2025 20:09:42 +0000
+Message-ID: <430738.patch.81adf0a3f314@nixpkgs.nixlore.dev>
 In-Reply-To: <430738@nixpkgs.nixlore.dev>
 References: <430738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430738/commits/c6de7f54e1e4ca1eb4df5a284dc2958a95ad9de6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430738/commits/81adf0a3f314fe17b46b521f6fb9f3e0354044ff
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/m1/m1n1/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/m1/m1n1/package.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/by-name/m1/m1n1/package.nix b/pkgs/by-name/m1/m1n1/package.nix
-index 229f6522cbbd..aa96c0576b30 100644
+index aa96c0576b30..6fa864b85772 100644
 --- a/pkgs/by-name/m1/m1n1/package.nix
 +++ b/pkgs/by-name/m1/m1n1/package.nix
-@@ -8,13 +8,13 @@
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   imagemagick,
+   source-code-pro,
++  python3Packages,
+   nix-update-script,
  }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "m1n1";
--  version = "1.4.21";
-+  version = "1.5.0";
+@@ -47,6 +48,25 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-   src = fetchFromGitHub {
-     owner = "AsahiLinux";
-     repo = "m1n1";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0ZnDexY/Sf2TJFfUv/YelCctFJVENffWqBU0r0azD0M=";
-+    hash = "sha256-J1PZVaEdI6gx/qzsoVW1ehRQ/ZDKzdC1NgIGgBqxQ+0=";
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  nativeCheckInputs = with python3Packages; [
++    pytest
++  ];
++
++  checkInputs = with python3Packages; [
++    construct
++    pyserial
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    pytest
++
++    runHook postCheck
++  '';
++
+   passthru = {
+     updateScript = nix-update-script { };
    };
- 
-   nativeBuildInputs = [
