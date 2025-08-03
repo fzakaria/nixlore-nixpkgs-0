@@ -1,55 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-esr: migrate to 140 ESR
-Date: Sun, 03 Aug 2025 14:32:23 +0000
-Message-ID: <430656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-esr: migrate to 140 ESR
+Date: Sun, 03 Aug 2025 14:32:24 +0000
+Message-ID: <430656.patch.1f33658aa9a0@nixpkgs.nixlore.dev>
+In-Reply-To: <430656@nixpkgs.nixlore.dev>
+References: <430656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430656/commits/1f33658aa9a0c848d06c042c193984eb0456e920
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're one month before the EOL of 128 ESR, so a good time to make the switch.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430656
-base-commit: 057d9082fddcf8b090ee7251ef9a46fa83c76a9d
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb2b8144aadd..6f9dad965964 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12154,7 +12154,7 @@ with pkgs;
+           buildMozillaMach
+           ;
+       };
+-  firefox-esr-unwrapped = firefox-esr-128-unwrapped;
++  firefox-esr-unwrapped = firefox-esr-140-unwrapped;
+ 
+   firefox = wrapFirefox firefox-unwrapped { };
+   firefox-beta = wrapFirefox firefox-beta-unwrapped { };
+@@ -12172,7 +12172,7 @@ with pkgs;
+     wmClass = "firefox-esr";
+     icon = "firefox-esr";
+   };
+-  firefox-esr = firefox-esr-128;
++  firefox-esr = firefox-esr-140;
+ 
+   firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
+     inherit (firefox-unwrapped.passthru) applicationName;
