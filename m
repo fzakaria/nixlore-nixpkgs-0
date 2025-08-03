@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jost Alemann" <jost_alemann@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] clementine: 1.4.1-45-g34eb666c0 -> 1.4.1-48-g12e851937
-Date: Sun, 03 Aug 2025 14:39:53 +0000
-Message-ID: <430657.patch.1ac150727966@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] tinymist: 0.13.16 -> 0.13.18
+Date: Sun, 03 Aug 2025 14:39:54 +0000
+Message-ID: <430657.patch.ec289d75f66e@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/1ac150727966808913798901d5bf4cf0d5def6f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/ec289d75f66e3e8542d4af923fb6b85d9969913a
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog:
+https://github.com/Myriad-Dreamin/tinymist/releases/tag/v0.13.18
+Diff:
+https://github.com/Myriad-Dreamin/tinymist/compare/v0.13.16...v0.13.18
 ---
- pkgs/applications/audio/clementine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../vscode/extensions/myriad-dreamin.tinymist/default.nix   | 2 +-
+ pkgs/by-name/ti/tinymist/package.nix                        | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
-index 55ccaffa5ae1..666777ce9f4a 100644
---- a/pkgs/applications/audio/clementine/default.nix
-+++ b/pkgs/applications/audio/clementine/default.nix
-@@ -49,13 +49,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clementine";
--  version = "1.4.1-45-g34eb666c0";
-+  version = "1.4.1-48-g12e851937";
- 
-   src = fetchFromGitHub {
-     owner = "clementine-player";
-     repo = "Clementine";
-     tag = finalAttrs.version;
--    hash = "sha256-5qZpQW8ZsyKpIww51sqghcrkhhh78TcpmMoctHgcoQo=";
-+    hash = "sha256-L8ANz4lGXO7q9MyFJjhZr4cQpOkAl7NHbrzOm7lPVBs=";
+diff --git a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
+index ba99d9eee2f7..607ef0444273 100644
+--- a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
+@@ -11,7 +11,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     name = "tinymist";
+     publisher = "myriad-dreamin";
+     inherit (tinymist) version;
+-    hash = "sha256-9F/+IuX/5IMIEa8zXYBZsK3QNZCCuCDvXQ7C7WbwuFo=";
++    hash = "sha256-v/85T/MIEVrbXDDgIa6cBXPjpMmxZFXDglUEZvyRZSc=";
    };
  
    nativeBuildInputs = [
+diff --git a/pkgs/by-name/ti/tinymist/package.nix b/pkgs/by-name/ti/tinymist/package.nix
+index 90aba4cc78b6..2b048f1b12b0 100644
+--- a/pkgs/by-name/ti/tinymist/package.nix
++++ b/pkgs/by-name/ti/tinymist/package.nix
+@@ -15,16 +15,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tinymist";
+   # Please update the corresponding vscode extension when updating
+   # this derivation.
+-  version = "0.13.16";
++  version = "0.13.18";
+ 
+   src = fetchFromGitHub {
+     owner = "Myriad-Dreamin";
+     repo = "tinymist";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4ffFIqF+UYFKTl4dQadr2mCKDYnpIdaKKBQ/tXonfAA=";
++    hash = "sha256-WMbXdNa5MoaWliIlonn4tL6Myyx2nSAjgyOb/wqR7PA=";
+   };
+ 
+-  cargoHash = "sha256-cQTfyzvnrxdcYOnmJGAqwLN4Ueqh9PkYZsiGljmcrY8=";
++  cargoHash = "sha256-fU4b99mvLc1SgN2DgHqW27Agocc9NH3wQBPVFkGU0HY=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
