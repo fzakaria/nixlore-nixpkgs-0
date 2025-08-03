@@ -1,27 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sncli: init at 0.4.4
-Date: Sun, 03 Aug 2025 22:22:38 +0000
-Message-ID: <427228.rc2250157345@nixpkgs.nixlore.dev>
-In-Reply-To: <427228.rc2221070524@nixpkgs.nixlore.dev>
-References: <427228@nixpkgs.nixlore.dev> <427228.rc2221070524@nixpkgs.nixlore.dev>
+Date: Sun, 03 Aug 2025 22:22:50 +0000
+Message-ID: <427228.rc2250157412@nixpkgs.nixlore.dev>
+In-Reply-To: <427228.patch.fd12678744fa@nixpkgs.nixlore.dev>
+References: <427228@nixpkgs.nixlore.dev> <427228.patch.fd12678744fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427228#discussion_r2250157345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427228#discussion_r2250157412
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/simperium3/default.nix b/pkgs/development/python-modules/simperium3/default.nix
-> @@ -0,0 +1,25 @@
+> @@ -0,0 +1,32 @@
 > [...]
-> +    inherit pname version;
-> +    hash = "0dyi2h0s3673kngns3rx8x7sv51bxi8dv0syv1gsssc8w5miif3q";
+> +    hash = "sha256-eLgYa+GIaa1f2F6D3VDsK5StT0c9D22fneOYoQEU0Tc=";
 > +  };
 > +
 > +  dependencies = [
-> +    pkgs.python3Packages.requests
+> +    requests
 > +  ];
 > +
+> +  build-system = [ setuptools ];
 
-This is still missing.
+This should go before `dependencies`.
