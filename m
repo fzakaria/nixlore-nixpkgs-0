@@ -1,15 +1,24 @@
-From: "ony" <ony@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure:linuxKernel.packages.linux_6_16.openrazer
-Date: Sun, 03 Aug 2025 17:08:31 +0000
-Message-ID: <429710.c3148566038@nixpkgs.nixlore.dev>
-In-Reply-To: <429710@nixpkgs.nixlore.dev>
-References: <429710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] systemd: remove bash
+Date: Sun, 03 Aug 2025 17:13:12 +0000
+Message-ID: <429972.rc2250055908@nixpkgs.nixlore.dev>
+In-Reply-To: <429972.rc2247684987@nixpkgs.nixlore.dev>
+References: <429972@nixpkgs.nixlore.dev> <429972.rc2247684987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429710#issuecomment-3148566038
-X-GitHub-Login: ony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429972#discussion_r2250055908
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is open https://github.com/NixOS/nixpkgs/pull/426784 that likely will resolve for both 6.15 and 6.16 releases
+> diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
+> @@ -81,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      # capability dropping, currently mostly for plugins as those get spawned as root
+>      # see auditd-plugins(5)
+>      "--with-libcap-ng=yes"
+> +    "--libexecdir=${placeholder "bin"}/libexec"
+
+See this comment: https://github.com/NixOS/nixpkgs/pull/429438#discussion_r2249157504
+
+Rebasing when https://github.com/NixOS/nixpkgs/pull/429438 is merged.
