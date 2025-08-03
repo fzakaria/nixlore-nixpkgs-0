@@ -1,86 +1,57 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ip2asn: init at 0.1.2
-Date: Sun, 03 Aug 2025 10:46:12 +0000
-Message-ID: <430592.patch.0162d1179e02@nixpkgs.nixlore.dev>
-In-Reply-To: <430592@nixpkgs.nixlore.dev>
-References: <430592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amarok: remove unused pcre dependency
+Date: Sun, 03 Aug 2025 10:47:15 +0000
+Message-ID: <430593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430592/commits/0162d1179e0205a17fd7bd70772c76500b537e7b
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430593
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ip2asn/package.nix | 61 ++++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/ip/ip2asn/package.nix
+The upstream repo doesn't have any mention of PCRE. It also builds fine without PCRE and doesn't contain a mention of it in its build output.
 
-diff --git a/pkgs/by-name/ip/ip2asn/package.nix b/pkgs/by-name/ip/ip2asn/package.nix
-new file mode 100644
-index 000000000000..cac2fd031c1e
---- /dev/null
-+++ b/pkgs/by-name/ip/ip2asn/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ip2asn";
-+  version = "0.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "x123";
-+    repo = "ip2asn";
-+    tag = finalAttrs.version;
-+    hash = "sha256-2wuxBwllrkPdmmBCt7DPQ38E2k3igAjbICun51bhopY=";
-+  };
-+
-+  cargoHash = "sha256-fYg0aIU8usueMg6cMWUcwMIFCinHdm6H7k9ywZGYfg8=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "ip2asn-cli"
-+  ];
-+
-+  # disable network based tests that download data
-+  cargoTestFlags = [
-+    "-p"
-+    "ip2asn-cli"
-+    "--"
-+    "--skip"
-+    "auto_update_tests::test_auto_update_triggers_download"
-+    "--skip"
-+    "auto_update_tests::test_auto_update_skips_check_for_recent_cache"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  meta = {
-+    description = "CLI tool for mapping IP addresses to Autonomous System information";
-+    homepage = "https://github.com/x123/ip2asn/tree/master/ip2asn-cli";
-+    changelog = "https://github.com/x123/ip2asn/blob/${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ x123 ];
-+    mainProgram = "ip2asn";
-+  };
-+})
+Relates to https://github.com/NixOS/nixpkgs/issues/356387
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430593
+base-commit: 013a936cac40b2da8203ef3da584cc3f3e5115ff
