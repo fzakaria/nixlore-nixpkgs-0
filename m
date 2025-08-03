@@ -1,55 +1,49 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.perf: remove perl dependency
-Date: Sun, 03 Aug 2025 19:48:03 +0000
-Message-ID: <430729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.perf: remove perl dependency
+Date: Sun, 03 Aug 2025 19:48:04 +0000
+Message-ID: <430729.patch.9477764afafa@nixpkgs.nixlore.dev>
+In-Reply-To: <430729@nixpkgs.nixlore.dev>
+References: <430729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430729/commits/9477764afafa572cdae9de5fdadc952a69681a59
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`perf` was one of the packages breaking in my perlless experiments, so lets move the tests to its own output to fix that.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+remove installed test files, they are unused in nixpkgs.
+If anyone actually cares about them, they can be reinstated in their own output.
 ---
+ pkgs/os-specific/linux/kernel/perf/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430729
-base-commit: 4ba1fc66d50fe32662df54202121b613e7133f2b
+diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
+index d0caa28e1432..7a3f5160bf5f 100644
+--- a/pkgs/os-specific/linux/kernel/perf/default.nix
++++ b/pkgs/os-specific/linux/kernel/perf/default.nix
+@@ -6,7 +6,6 @@
+   kernelModuleMakeFlags,
+   elfutils,
+   python3,
+-  perl,
+   newt,
+   slang,
+   asciidoc,
+@@ -137,7 +136,6 @@ stdenv.mkDerivation {
+     openssl
+     numactl
+     python3
+-    perl
+     babeltrace
+   ]
+   ++ (
+@@ -177,7 +175,7 @@ stdenv.mkDerivation {
+   doCheck = false; # requires "sparse"
+ 
+   installTargets = [
+-    "install"
++    "install-tools" # don't install tests, as those depend on perl
+     "install-man"
+   ];
+ 
