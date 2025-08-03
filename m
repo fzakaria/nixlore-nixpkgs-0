@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.30.0 -> 1.30.2
-Date: Sun, 03 Aug 2025 22:19:47 +0000
-Message-ID: <430740.c3148735820@nixpkgs.nixlore.dev>
-In-Reply-To: <430740@nixpkgs.nixlore.dev>
-References: <430740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {nukeReferences,removeReferencesTo}: simplify and fix quoting
+Date: Sun, 03 Aug 2025 22:21:27 +0000
+Message-ID: <430768.c3148736609@nixpkgs.nixlore.dev>
+In-Reply-To: <430768@nixpkgs.nixlore.dev>
+References: <430768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430740#issuecomment-3148735820
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430768#issuecomment-3148736609
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I already built a ton of stuff on Darwin. I didn’t check if it bootstraps on Linux, although it really ought to considering it’s just rearranging nop conditions. (I also didn’t test whether it fixes filenames with spaces in it, but the `eval` that broke that was removed.)
