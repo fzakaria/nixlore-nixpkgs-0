@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgsql-http: 1.6.3 -> 1.7.0
-Date: Sun, 03 Aug 2025 15:29:10 +0000
-Message-ID: <430668.patch.f43edb8d263b@nixpkgs.nixlore.dev>
-In-Reply-To: <430668@nixpkgs.nixlore.dev>
-References: <430668@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_mozillavpn:_2.29.0_?= =?utf-8?q?=E2=86=92_2.30.0?=
+Date: Sun, 03 Aug 2025 15:30:47 +0000
+Message-ID: <430655.c3148497636@nixpkgs.nixlore.dev>
+In-Reply-To: <430655@nixpkgs.nixlore.dev>
+References: <430655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430668/commits/f43edb8d263bb72be59579be167867e8146fcc94
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430655#issuecomment-3148497636
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 492a3e5b2145db98becd387807a6aed4dcd0a7e2)
----
- pkgs/servers/sql/postgresql/ext/pgsql-http.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgsql-http.nix b/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
-index 6ea4fb13b678..c1ab46736b9f 100644
---- a/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
-@@ -8,13 +8,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pgsql-http";
--  version = "1.6.3";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "pramsey";
-     repo = "pgsql-http";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ij8BaNj2SOwDfjgLxrpLFvvPCzSahXyyckRPGmcqKtE=";
-+    hash = "sha256-tgmty8ZYpSEccwQouI/Ho2M495k6DizbMaaJ0+aW03Q=";
-   };
- 
-   buildInputs = [ curl ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430655`
+Commit: `ef25968c8a9f26f33e3d5fe7740ea19ba12fad80`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mozillavpn
