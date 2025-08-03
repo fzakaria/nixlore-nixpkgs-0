@@ -1,52 +1,40 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] opencode: 0.3.112 -> 0.3.122
-Date: Sun, 03 Aug 2025 14:40:26 +0000
-Message-ID: <430657.patch.028c95ee9324@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] redux: 1.3.5 -> 1.4.1
+Date: Sun, 03 Aug 2025 14:40:27 +0000
+Message-ID: <430657.patch.b1bc0d6b5ba8@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/028c95ee9324a1f1817a55b5ac8043eb1838248e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/b1bc0d6b5ba86908c58a6b16da5386aea73b1675
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opencode/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/re/redux/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 465a4287c8fe..0f8d2d9733d6 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -13,10 +13,10 @@
+diff --git a/pkgs/by-name/re/redux/package.nix b/pkgs/by-name/re/redux/package.nix
+index 5c282338ec1d..898ab2d94097 100644
+--- a/pkgs/by-name/re/redux/package.nix
++++ b/pkgs/by-name/re/redux/package.nix
+@@ -18,7 +18,7 @@
  
- let
-   opencode-node-modules-hash = {
--    "aarch64-darwin" = "sha256-QfsPK6iPuXXKpT3z1SUDdvCx3uT+U2IZy4msH8UiFg8=";
--    "aarch64-linux" = "sha256-/BpbECRBxLOz+YEQrEHNrtHSr/BaLOrAkJXH0TBHjFE=";
--    "x86_64-darwin" = "sha256-KA3jaU7BD7lueKBuM9cTJuEby6AC0E03JYZMKRxceqY=";
--    "x86_64-linux" = "sha256-us6m4Iwaf+zS3NBSoOEAVBpHoyXPDnt+P9/D/Qbui+Y=";
-+    "aarch64-darwin" = "sha256-AM+4jX1lroqBxslGK1by2q8MRsox4xrtlN95qPj0x2Y=";
-+    "aarch64-linux" = "sha256-iQIqv6r6uo9zj8kiQDJuPyFdySNHIj+F4C286K6icv0=";
-+    "x86_64-darwin" = "sha256-L6ae0C8AVzwMVfob38wdwNZoK02FMokzPGC2209r7NU=";
-+    "x86_64-linux" = "sha256-oZa8O0iK5uSJjl6fOdnjqjIuG//ihrj4six3FUdfob8=";
-   };
-   bun-target = {
-     "aarch64-darwin" = "bun-darwin-arm64";
-@@ -27,12 +27,12 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "0.3.112";
-+  version = "0.3.122";
-   src = fetchFromGitHub {
-     owner = "sst";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BeUgZUzuphQ1gqPnDnKP2HMy5nyoD5au4AekGT2deIc=";
-+    hash = "sha256-JsyUXRfMQ40qQwtaW0Ebh/HlHqzb2D8AvsyJm5Yjm8E=";
-   };
+ stdenv.mkDerivation rec {
+   pname = "redux";
+-  version = "1.3.5";
++  version = "1.4.1";
  
-   tui = buildGoModule {
+   src =
+     if releasePath != null then
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+             lib.replaceStrings [ "." ] [ "_" ] version
+           }_Demo_Linux_x86_64.tar.gz"
+         ];
+-        sha256 = "sha256-eznsdLzgdJ7MyWe5WAEg1MHId5VlfyanoZ6+I9nI/0I=";
++        sha256 = "sha256-q9hxDI8tgjIFaZyrguXn57C4vh0oeSQBY8koq8cPDlg=";
+       };
+ 
+   nativeBuildInputs = [
