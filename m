@@ -1,40 +1,52 @@
-From: "Jaakko Paju" <36770267+JPaju@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metals: 1.6.0 -> 1.6.1
-Date: Sun, 03 Aug 2025 19:52:53 +0000
-Message-ID: <430732.patch.8d9cc12abd77@nixpkgs.nixlore.dev>
-In-Reply-To: <430732@nixpkgs.nixlore.dev>
-References: <430732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2025-07-25 -> 0-unstable-2025-08-01
+Date: Sun, 03 Aug 2025 19:55:28 +0000
+Message-ID: <430725.r3082338327@nixpkgs.nixlore.dev>
+In-Reply-To: <430725@nixpkgs.nixlore.dev>
+References: <430725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430732/commits/8d9cc12abd77fb47f32c8880d4339349b71a59c1
-X-GitHub-Login: jpaju
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430725#pullrequestreview-3082338327
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/metals/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/me/metals/package.nix b/pkgs/by-name/me/metals/package.nix
-index a913e17d150b..de24f24167c5 100644
---- a/pkgs/by-name/me/metals/package.nix
-+++ b/pkgs/by-name/me/metals/package.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "metals";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   deps = stdenv.mkDerivation {
-     name = "metals-deps-${finalAttrs.version}";
-@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-+6u/nnaoCBEQCwhvPs1WQzMnppz7KEWWd1TlzbKYpAU=";
-+    outputHash = "sha256-OsA+AWNYBmQ9wfUq1O4WKTf4ANCvBErKLUXH6NRfMss=";
-   };
- 
-   nativeBuildInputs = [
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430725`
+Commit: `3f8caf5e67c94489c77b71f1135c2124f4a33b40`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
