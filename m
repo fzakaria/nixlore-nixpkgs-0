@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.nicegui: 2.22.0 -> 2.22.1
-Date: Sun, 03 Aug 2025 06:41:54 +0000
-Message-ID: <430539.c3147507466@nixpkgs.nixlore.dev>
-In-Reply-To: <430539@nixpkgs.nixlore.dev>
-References: <430539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.environs: 14.2.0 -> 14.3.0
+Date: Sun, 03 Aug 2025 06:42:19 +0000
+Message-ID: <430536.c3147511742@nixpkgs.nixlore.dev>
+In-Reply-To: <430536@nixpkgs.nixlore.dev>
+References: <430536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430539#issuecomment-3147507466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430536#issuecomment-3147511742
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 430539`
-Commit: `ca5f051bb14f7145af5aef368b33794e7c58bf68`
+Command: `nixpkgs-review pr 430536`
+Commit: `44b8e71f4077269c477e6fb77aa99fde467d0de3`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 10 packages built:
 
-- python312Packages.nicegui
-- python312Packages.nicegui-highcharts
-- python312Packages.nicegui-highcharts.dist
-- python312Packages.nicegui.dist
-- python313Packages.nicegui
-- python313Packages.nicegui-highcharts
-- python313Packages.nicegui-highcharts.dist
-- python313Packages.nicegui.dist
+- ansible-doctor
+- ansible-doctor.dist
+- python312Packages.deezer-python
+- python312Packages.deezer-python.dist
+- python312Packages.environs
+- python312Packages.environs.dist
+- python313Packages.deezer-python
+- python313Packages.deezer-python.dist
+- python313Packages.environs
+- python313Packages.environs.dist
