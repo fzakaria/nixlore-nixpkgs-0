@@ -1,39 +1,57 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.swanstation: 0-unstable-2025-05-26 -> 0-unstable-2025-08-02
-Date: Sun, 03 Aug 2025 06:22:42 +0000
-Message-ID: <430538.patch.52e13941f4ed@nixpkgs.nixlore.dev>
-In-Reply-To: <430538@nixpkgs.nixlore.dev>
-References: <430538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.nicegui: 2.22.0 -> 2.22.1
+Date: Sun, 03 Aug 2025 06:33:56 +0000
+Message-ID: <430539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430538/commits/52e13941f4edb48ea3d9bd70b89e6e77305f393c
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430539
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/swanstation.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/zauberzeug/nicegui/compare/refs/tags/v2.22.0...refs/tags/v2.22.1
 
-diff --git a/pkgs/applications/emulators/libretro/cores/swanstation.nix b/pkgs/applications/emulators/libretro/cores/swanstation.nix
-index 47d74a9bed5c..7bd2bdb8bd17 100644
---- a/pkgs/applications/emulators/libretro/cores/swanstation.nix
-+++ b/pkgs/applications/emulators/libretro/cores/swanstation.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "swanstation";
--  version = "0-unstable-2025-05-26";
-+  version = "0-unstable-2025-08-02";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "swanstation";
--    rev = "05cee5f56c37eaa3a243e0906d2082b025598056";
--    hash = "sha256-Cwf6hZKl+rE00C0rFq7VhTj3qG4rszQ+8qZQMZ+H7e8=";
-+    rev = "4d309c05fd7bdc503d91d267bd542edb8d192b09";
-+    hash = "sha256-v51xgsyVtyipss0VWqMTI69MLTJ4Eb37hJfbQfid/0Q=";
-   };
- 
-   extraNativeBuildInputs = [ cmake ];
+Changelog: https://github.com/zauberzeug/nicegui/releases/tag/v2.22.1
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430539
+base-commit: c148f7b964703d485652125eecc126b0a83cb5a7
