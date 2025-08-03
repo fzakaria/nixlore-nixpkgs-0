@@ -1,34 +1,23 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grub2: refactor platforms logic, avoid abusing `meta.broken`
-Date: Sun, 03 Aug 2025 16:41:49 +0000
-Message-ID: <428878.rc2250044780@nixpkgs.nixlore.dev>
-In-Reply-To: <428878.patch.f92169c861c2@nixpkgs.nixlore.dev>
-References: <428878@nixpkgs.nixlore.dev> <428878.patch.f92169c861c2@nixpkgs.nixlore.dev>
+Date: Sun, 03 Aug 2025 16:44:44 +0000
+Message-ID: <428878.r3082251160@nixpkgs.nixlore.dev>
+In-Reply-To: <428878@nixpkgs.nixlore.dev>
+References: <428878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428878#discussion_r2250044780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428878#pullrequestreview-3082251160
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
-> @@ -653,16 +659,13 @@ stdenv.mkDerivation rec {
-> [...]
-> -        [
-> -          "x86_64-linux"
-> -          "i686-linux"
-> -        ]
-> +      if efiSupport then
-> +        (lib.mapAttrsToList (name: _: name) efiSystemsBuild)
-> +      else if xenSupport then
-> +        (lib.mapAttrsToList (name: _: name) xenSystemsBuild)
+Approved.
 
-I think these can just be:
+> Do you think we should give loud, early assertion failures if they do not harm CI?
 
-```suggestion
-      if efiSupport then
-        lib.attrNames efiSystemsBuild
-      else if xenSupport then
-        lib.attrNames xenSystemsBuild
-```
+I think using asserts for this purpose is fine, actually. The problem with "asserts should not be hit in CI" is not so much with these asserts themselves, but more with the fact that if we hit them, we'd let CI produce invalid combinations of arguments.
+
+So yes, I'm fine with moving these back to asserts, if we're not hitting them.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
