@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprutils: 0.8.1 -> 0.8.2
-Date: Sun, 03 Aug 2025 20:56:13 +0000
-Message-ID: <430752.patch.77afb3183891@nixpkgs.nixlore.dev>
-In-Reply-To: <430752@nixpkgs.nixlore.dev>
-References: <430752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsstail-py: init at 0.6.0
+Date: Sun, 03 Aug 2025 20:56:29 +0000
+Message-ID: <430751.rc2250133370@nixpkgs.nixlore.dev>
+In-Reply-To: <430751.r3082357116@nixpkgs.nixlore.dev>
+References: <430751@nixpkgs.nixlore.dev> <430751.r3082357116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430752/commits/77afb31838913cf03eb3cccf6949c5a93268da6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430751#discussion_r2250133370
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/rsstail-py/default.nix b/pkgs/development/python-modules/rsstail-py/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    pname = "rsstail";
+> +    inherit version;
+> +    hash = "sha256-nAqk8qomG02SVq2cbQAO0MidGbxCHCk2kPNB+7YgGOQ=";
+> +  };
+> +
+> +  build-system = [setuptools];
+> +
+> +  propagatedBuildInputs = [feedparser];
 
-diff --git a/pkgs/by-name/hy/hyprutils/package.nix b/pkgs/by-name/hy/hyprutils/package.nix
-index b270e2f3785c..aefb3383ec63 100644
---- a/pkgs/by-name/hy/hyprutils/package.nix
-+++ b/pkgs/by-name/hy/hyprutils/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprutils";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprutils";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F2SV9WGqgtRsXIdUrl3sRe0wXlQD+kRRZcSfbepjPJY=";
-+    hash = "sha256-W0xgXsaqGa/5/7IBzKNhf0+23MqGPymYYfqT7ECqeTE=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  dependencies = [ feedparser ];
+```
