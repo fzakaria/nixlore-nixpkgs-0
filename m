@@ -1,45 +1,31 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] palemoon-bin: 33.8.0 -> 33.8.1.1
-Date: Sun, 03 Aug 2025 11:53:38 +0000
-Message-ID: <430612.patch.174d72c9529b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] palemoon-gtk2-bin: init at 33.8.1.1
+Date: Sun, 03 Aug 2025 11:53:39 +0000
+Message-ID: <430612.patch.0258f52c9e23@nixpkgs.nixlore.dev>
 In-Reply-To: <430612@nixpkgs.nixlore.dev>
 References: <430612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430612/commits/174d72c9529be1655464d1472b5d7ec46881a7bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430612/commits/0258f52c9e23c15bd95a6c7fa32f6cf1babc9254
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+To make testing the variant override more convenient.
 ---
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index 20658e875909..c974e96d7119 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 19ea2ce1706d..891390e70348 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13242,6 +13242,7 @@ with pkgs;
+   };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "33.8.0";
-+  version = "33.8.1.1";
+   palemoon-bin = callPackage ../applications/networking/browsers/palemoon/bin.nix { };
++  palemoon-gtk2-bin = palemoon-bin.override { withGTK3 = false; };
  
-   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
- 
-@@ -173,11 +173,11 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         gtk3 = fetchzip {
-           urls = urlRegionVariants "gtk3";
--          hash = "sha256-cdPFMYlVEr6D+0mH7Mg5nGpf0KvePGLm3Y/ZytdFHHA=";
-+          hash = "sha256-zUStYcCOwiP/LHDUVzu1E8Req0Erk96/Pp1zu+FvK5s=";
-         };
-         gtk2 = fetchzip {
-           urls = urlRegionVariants "gtk2";
--          hash = "sha256-dgWKmkHl5B1ri3uev63MNz/+E767ip9wJ/YzSog8vdQ=";
-+          hash = "sha256-OfShUQiFtX+3cb035EbE4FgpohDcNXqOa5i75IxGo0o=";
-         };
-       };
+   pantalaimon = callPackage ../applications/networking/instant-messengers/pantalaimon { };
  
