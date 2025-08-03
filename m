@@ -1,15 +1,127 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Adriaan de Groot" <groot@kde.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] Merge pull request #8 from Undef-a/upstream/fs_selection
-Date: Sun, 03 Aug 2025 13:22:12 +0000
-Message-ID: <430636.patch.bb0fb981a0de@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] CI: add the style tool from calamares
+Date: Sun, 03 Aug 2025 13:22:13 +0000
+Message-ID: <430636.patch.a64e4305e022@nixpkgs.nixlore.dev>
 In-Reply-To: <430636@nixpkgs.nixlore.dev>
 References: <430636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636/commits/bb0fb981a0de66d49e7f3b5f269aab37d0ced2ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636/commits/a64e4305e0221cd3f9610290f3c9f0a6e9408bba
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bb0fb981a0de66d49e7f3b5f269aab37d0ced2ce is a merge and has no patch of its own.]
+---
+ .../src/ci/astylerc                           | 17 ++++
+ .../src/ci/calamaresstyle                     | 77 +++++++++++++++++++
+ 2 files changed, 94 insertions(+)
+ create mode 100644 pkgs/by-name/ca/calamares-nixos-extensions/src/ci/astylerc
+ create mode 100755 pkgs/by-name/ca/calamares-nixos-extensions/src/ci/calamaresstyle
+
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/ci/astylerc b/pkgs/by-name/ca/calamares-nixos-extensions/src/ci/astylerc
+new file mode 100644
+index 000000000000..01eda2522fc7
+--- /dev/null
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/ci/astylerc
+@@ -0,0 +1,17 @@
++#   SPDX-FileCopyrightText: 2014 Aurélien Gâteau <agateau@kde.org>
++#   SPDX-FileCopyrightText: 2019 Adriaan de Groot <groot@kde.org>
++#   SPDX-License-Identifier: BSD-2-Clause
++
++# Do not create a backup file
++suffix=none
++
++indent=spaces=4
++
++# Brackets
++style=break
++add-brackets
++
++# Spaces
++pad-paren-in
++pad-header
++align-pointer=type
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/ci/calamaresstyle b/pkgs/by-name/ca/calamares-nixos-extensions/src/ci/calamaresstyle
+new file mode 100755
+index 000000000000..42adc33cc38e
+--- /dev/null
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/ci/calamaresstyle
+@@ -0,0 +1,77 @@
++#!/bin/sh
++#
++#   SPDX-FileCopyrightText: 2014 Aurélien Gâteau <agateau@kde.org>
++#   SPDX-FileCopyrightText: 2019 Adriaan de Groot <groot@kde.org>
++#   SPDX-License-Identifier: BSD-2-Clause
++#
++# Calls astyle with settings matching Calamares coding style
++# Requires astyle >= 2.04 and clang-format-7 -8 or -9
++#
++# Clang-format-10 is **not** supported, since it changes a default
++# that re-introduces a space into empty function bodies; this
++# can be turned off with a style setting, but that breaks
++# older format versions which don't recognize the setting.
++#
++# You can pass in directory names, in which case the files
++# in that directory (NOT below it) are processed.
++#
++LANG=C
++LC_ALL=C
++LC_NUMERIC=C
++export LANG LC_ALL LC_NUMERIC
++
++AS=$( which astyle )
++
++CF_VERSIONS="clang-format-7 clang-format-8 clang-format70 clang-format80 clang-format90 clang-format-9.0.1 clang-format"
++for _cf in $CF_VERSIONS
++do
++	# Not an error if this particular clang-format isn't found
++	CF=$( which $_cf 2> /dev/null || true )
++	test -n "$CF" && break
++done
++
++test -n "$AS" || { echo "! No astyle found in PATH"; exit 1 ; }
++test -n "$CF" || { echo "! No clang-format ($CF_VERSIONS) found in PATH"; exit 1 ; }
++test -x "$AS" || { echo "! $AS is not executable."; exit 1 ; }
++test -x "$CF" || { echo "! $CF is not executable."; exit 1 ; }
++
++unmangle_clang_format=""
++if expr `"$CF" --version | tr -dc '[^.0-9]' | cut  -d . -f 1` '<' 10 > /dev/null ; then
++	:
++else
++	unmangle_clang_format=$( dirname $0 )/../.clang-format
++	echo "SpaceInEmptyBlock: false" >> "$unmangle_clang_format"
++fi
++
++set -e
++
++any_dirs=no
++for d in "$@"
++do
++	test -d "$d" && any_dirs=yes
++done
++
++style_some()
++{
++	if test -n "$*" ; then
++		$AS --options=$(dirname $0)/astylerc --quiet "$@"
++		$CF -i -style=file "$@"
++	fi
++}
++
++if test "x$any_dirs" = "xyes" ; then
++	for d in "$@"
++	do
++		if test -d "$d"  ; then
++			style_some $( find "$d" -maxdepth 1 -type f -name '*.cpp' -o -name '*.h' )
++		else
++			style_some "$d"
++		fi
++	done
++else
++	style_some "$@"
++fi
++
++if test -n "$unmangle_clang_format" ; then
++	sed -i.bak '/^SpaceInEmptyBlock/d' "$unmangle_clang_format"
++fi
