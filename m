@@ -1,34 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] linux-manual: make kernel-doc.py and split-man.pl executable so patchShebangs doesn't skip them
-Date: Sun, 03 Aug 2025 20:01:42 +0000
-Message-ID: <430657.c3148665314@nixpkgs.nixlore.dev>
-In-Reply-To: <430657@nixpkgs.nixlore.dev>
-References: <430657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] nordic: 2.2.0-unstable-2025-03-21 -> 2.2.0-unstable-2025-05-05
+Date: Sun, 03 Aug 2025 20:01:51 +0000
+Message-ID: <430733.c3148665377@nixpkgs.nixlore.dev>
+In-Reply-To: <430733@nixpkgs.nixlore.dev>
+References: <430733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657#issuecomment-3148665314
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430733#issuecomment-3148665377
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 430657`
-Commit: `83612371fd8faf318b42ac52d41940c50d0d3d72`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- linux-manual
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- linux-manual
+Should fix https://github.com/NixOS/nixpkgs/issues/428390
