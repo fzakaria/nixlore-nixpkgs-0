@@ -1,48 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] strictdoc: 0.9.3 -> 0.10.1
-Date: Sun, 03 Aug 2025 14:40:28 +0000
-Message-ID: <430657.patch.5928e0a14fe0@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] gauge-unwrapped: 1.6.18 -> 1.6.19
+Date: Sun, 03 Aug 2025 14:40:29 +0000
+Message-ID: <430657.patch.fa475d175f01@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/5928e0a14fe0118efee3d2145f2fe0380a66caa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/fa475d175f01878c95e3529a37a92fff64b8956f
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/strictdoc/package.nix | 6 +++---
+ pkgs/by-name/ga/gauge-unwrapped/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/st/strictdoc/package.nix b/pkgs/by-name/st/strictdoc/package.nix
-index 60dee552dbf3..9e234753ccc9 100644
---- a/pkgs/by-name/st/strictdoc/package.nix
-+++ b/pkgs/by-name/st/strictdoc/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/by-name/ga/gauge-unwrapped/package.nix b/pkgs/by-name/ga/gauge-unwrapped/package.nix
+index 46df45b420ea..f8204659afe1 100644
+--- a/pkgs/by-name/ga/gauge-unwrapped/package.nix
++++ b/pkgs/by-name/ga/gauge-unwrapped/package.nix
+@@ -6,7 +6,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "strictdoc";
--  version = "0.9.3";
-+  version = "0.10.1";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "gauge";
+-  version = "1.6.18";
++  version = "1.6.19";
  
-   src = fetchFromGitHub {
-     owner = "strictdoc-project";
-     repo = "strictdoc";
-     tag = version;
--    hash = "sha256-3bZfyjylNrCK2UFXgCoNI/LckSa8FkVWD/kBopFIbec=";
-+    hash = "sha256-TXrSv6V5fMhcx4YolTfsFwgGL5qxNp67iv62KDC5H00=";
+   patches = [
+     # adds a check which adds an error message when trying to
+@@ -18,10 +18,10 @@ buildGoModule rec {
+     owner = "getgauge";
+     repo = "gauge";
+     tag = "v${version}";
+-    hash = "sha256-kO+cTpRBmtWHfHNWYBFMatrB+YmdfI1l0dgx4WdLkCo=";
++    hash = "sha256-bfmzRZliLU6p/pbKhdXrwukwp0ApsPeOMRUWvovIZ3Q=";
    };
  
-   build-system = [
-@@ -74,7 +74,7 @@ python3.pkgs.buildPythonApplication rec {
-   meta = {
-     description = "Software for technical documentation and requirements management";
-     homepage = "https://github.com/strictdoc-project/strictdoc";
--    changelog = "https://github.com/strictdoc-project/strictdoc/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/strictdoc-project/strictdoc/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ yuu ];
-     mainProgram = "strictdoc";
+-  vendorHash = "sha256-bOsuFGxYTxQ2qju4JsXFsk8/SrDxo5/PthwuLZSMfsI=";
++  vendorHash = "sha256-c9uYVxlC2YEgSsNkte3yJpX8HmTnTMjw2PJAe5IROmY=";
+ 
+   excludedPackages = [
+     "build"
