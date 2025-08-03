@@ -1,72 +1,43 @@
-From: "Matt Christ" <matt@christ.systems>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] nixos/freshrss: fix loading extensions' static content
-Date: Sun, 03 Aug 2025 14:38:52 +0000
-Message-ID: <430657.patch.39cce76df0a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] picocrypt-cli: 1.48 -> 1.49
+Date: Sun, 03 Aug 2025 14:38:53 +0000
+Message-ID: <430657.patch.34add23ae7ff@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/39cce76df0a08cf94f4fcf02bd970a7d55433f2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/34add23ae7ffc4cdefb2b9e3d36cdff86a7b5d1f
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this change, the THIRDPARTY_EXTENSIONS_PATH would end up with a
-double-slash in the path, which was breaking FreshRSS's is_valid_path
-detection.
 ---
- nixos/modules/services/web-apps/freshrss.nix |  2 +-
- nixos/tests/freshrss/extensions.nix          | 20 ++++++++++++++++++--
- 2 files changed, 19 insertions(+), 3 deletions(-)
+ pkgs/by-name/pi/picocrypt-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
-index 1cacfdcbac95..786961827312 100644
---- a/nixos/modules/services/web-apps/freshrss.nix
-+++ b/nixos/modules/services/web-apps/freshrss.nix
-@@ -18,7 +18,7 @@ let
-     DATA_PATH = cfg.dataDir;
-   }
-   // lib.optionalAttrs (cfg.extensions != [ ]) {
--    THIRDPARTY_EXTENSIONS_PATH = "${extension-env}/share/freshrss/";
-+    THIRDPARTY_EXTENSIONS_PATH = "${extension-env}/share/freshrss";
-   };
- in
- {
-diff --git a/nixos/tests/freshrss/extensions.nix b/nixos/tests/freshrss/extensions.nix
-index 8b0d306e6b01..d956d4fe32fb 100644
---- a/nixos/tests/freshrss/extensions.nix
-+++ b/nixos/tests/freshrss/extensions.nix
-@@ -8,14 +8,30 @@
-         enable = true;
-         baseUrl = "http://localhost";
-         authType = "none";
--        extensions = [ pkgs.freshrss-extensions.youtube ];
-+        extensions = [
-+          pkgs.freshrss-extensions.youtube
-+          pkgs.freshrss-extensions.title-wrap
-+        ];
-       };
-     };
-+  extraPythonPackages = p: [
-+    p.lxml
-+    p.lxml-stubs
-+  ];
-+  skipTypeCheck = true;
+diff --git a/pkgs/by-name/pi/picocrypt-cli/package.nix b/pkgs/by-name/pi/picocrypt-cli/package.nix
+index 37496753a2e2..5c0a61a5e3f0 100644
+--- a/pkgs/by-name/pi/picocrypt-cli/package.nix
++++ b/pkgs/by-name/pi/picocrypt-cli/package.nix
+@@ -6,17 +6,17 @@
  
-   testScript = ''
-     machine.wait_for_unit("multi-user.target")
-     machine.wait_for_open_port(80)
--    response = machine.succeed("curl -vvv -s http://localhost:80/i/?c=extension")
-+    response = machine.succeed("curl -s http://localhost:80/i/?c=extension")
-     assert '<span class="ext_name disabled">YouTube Video Feed</span>' in response, "Extension not present in extensions page."
-+
-+    # enable Title-Wrap extension
-+    from lxml import etree
-+    tree = etree.HTML(response)
-+    csrf = tree.xpath("/html/body/header/nav/form/input/@value")[0]
-+    response = machine.succeed(f"curl --fail-with-body -s 'http://localhost:80/i/?c=extension&a=enable&e=Title-Wrap' -d '_csrf={csrf}'")
-+    # verify that the Title-Wrap css is accessible.
-+    machine.succeed("curl --fail-with-body -s 'http://localhost:80/ext.php?1=&f=xExtension-TitleWrap/static/title_wrap.css'")
-   '';
- }
+ buildGoModule (finalAttrs: {
+   pname = "picocrypt-cli";
+-  version = "1.48";
++  version = "1.49";
+ 
+   src = fetchFromGitHub {
+     owner = "Picocrypt";
+     repo = "CLI";
+     tag = finalAttrs.version;
+-    hash = "sha256-A/04tuDwB2nAGWOWNEPt87lwAR/5Co/IjjV7xIcRxUo=";
++    hash = "sha256-r+ySKCVRPYHY+8s6uCj2ZQyMArccPjpa4d4lvYjrmmU=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/picocrypt";
+-  vendorHash = "sha256-iVbfvV3BqK40uU9kQaqgIsHmX8i7w1M1MIxnknDP6AM=";
++  vendorHash = "sha256-HscCZ6z/tGLNlm6AjYmAG156LS3VGeye12eyeqYVGtw=";
+ 
+   ldflags = [
+     "-s"
