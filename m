@@ -1,15 +1,36 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-pce-fast: 0-unstable-2025-07-18 -> 0-unstable-2025-08-01
-Date: Sun, 03 Aug 2025 05:34:18 +0000
-Message-ID: <430395.merged.1754199258@nixpkgs.nixlore.dev>
-In-Reply-To: <430395@nixpkgs.nixlore.dev>
-References: <430395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gamma-launcher: init at 2.5
+Date: Sun, 03 Aug 2025 05:36:42 +0000
+Message-ID: <430510.rc2249532663@nixpkgs.nixlore.dev>
+In-Reply-To: <430510.patch.f8acacb9ad37@nixpkgs.nixlore.dev>
+References: <430510@nixpkgs.nixlore.dev> <430510.patch.f8acacb9ad37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430395
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430510#discussion_r2249532663
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfb7d3f4457de762e2f28cb57285a3f11830e937.
+> diff --git a/pkgs/by-name/ga/gamma-launcher/package.nix b/pkgs/by-name/ga/gamma-launcher/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    py7zr
+> +    python-unrar
+> +    requests
+> +    tenacity
+> +    tqdm
+> +  ];
+> +
+> +  meta = {
+
+Sorry, I forgot this one. Since there aren't any tests, this just verifies that it is working.
+```suggestion
+  ];
+ 
+ nativeInstallCheckInputs = [ versionCheckHook ];
+ doInstallCheck = true;
+ 
+ 
+  meta = {
+```
