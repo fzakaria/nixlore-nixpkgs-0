@@ -1,24 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferron: 1.3.4 -> 1.3.5
-Date: Sun, 03 Aug 2025 21:31:55 +0000
-Message-ID: <430710.rc2250142833@nixpkgs.nixlore.dev>
-In-Reply-To: <430710.patch.784ff588e072@nixpkgs.nixlore.dev>
-References: <430710@nixpkgs.nixlore.dev> <430710.patch.784ff588e072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] render50: 9.2.8 -> 9.2.10
+Date: Sun, 03 Aug 2025 21:34:31 +0000
+Message-ID: <430727.c3148713111@nixpkgs.nixlore.dev>
+In-Reply-To: <430727@nixpkgs.nixlore.dev>
+References: <430727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430710#discussion_r2250142833
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430727#issuecomment-3148713111
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/ferron/package.nix b/pkgs/by-name/fe/ferron/package.nix
-> @@ -41,14 +43,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->    passthru = {
->      updateScript = nix-update-script { };
-> +    tests.version = testers.testVersion {
-> +      package = finalAttrs.finalPackage;
-> +    };
-
-Is that really helpful as we already have `versionCheckHook`.
+@NixOS/nixpkgs-merge-bot merge
