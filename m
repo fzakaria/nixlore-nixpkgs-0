@@ -1,27 +1,15 @@
-From: "redchess64" <redchess64@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_6_16.nvidia_x11_latest_open
-Date: Sun, 03 Aug 2025 21:02:09 +0000
-Message-ID: <429624.c3148696289@nixpkgs.nixlore.dev>
-In-Reply-To: <429624@nixpkgs.nixlore.dev>
-References: <429624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove-references-to: Fix sanitizing headers when filenames have spaces in
+Date: Sun, 03 Aug 2025 21:43:11 +0000
+Message-ID: <429882.c3148716807@nixpkgs.nixlore.dev>
+In-Reply-To: <429882@nixpkgs.nixlore.dev>
+References: <429882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429624#issuecomment-3148696289
-X-GitHub-Login: redchess64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429882#issuecomment-3148716807
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so i looked through some other driver versions because you pointed out other failures and here are the results i found:
-
-fails:
-linuxKernel.packages.linux_6_15.nvidia_x11_beta
-linuxKernel.packages.linux_6_15.nvidia_x11_beta_open
-linuxKernel.packages.linux_6_16.nvidia_x11_beta
-linuxKernel.packages.linux_6_16.nvidia_x11_beta_open
-linuxKernel.packages.linux_6_16.nvidia_x11_latest_open
-
-succeeds:
-linuxKernel.packages.linux_6_15.nvidia_x11_latest
-linuxKernel.packages.linux_6_15.nvidia_x11_latest_open
-linuxKernel.packages.linux_6_16.nvidia_x11_latest    (note that this is *not* the recommended driver by nvidia)
+I’ve put up my version at https://github.com/NixOS/nixpkgs/pull/430768 and tested that it bootstraps successfully, could you take a look? Sorry for not mentioning it when I ran into the failure sooner :)
