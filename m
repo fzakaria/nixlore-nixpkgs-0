@@ -1,57 +1,45 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] palemoon-bin: 33.8.0 -> 33.8.1.2
-Date: Sun, 03 Aug 2025 11:53:37 +0000
-Message-ID: <430612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] palemoon-bin: 33.8.0 -> 33.8.1.1
+Date: Sun, 03 Aug 2025 11:53:38 +0000
+Message-ID: <430612.patch.174d72c9529b@nixpkgs.nixlore.dev>
+In-Reply-To: <430612@nixpkgs.nixlore.dev>
+References: <430612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430612/commits/174d72c9529be1655464d1472b5d7ec46881a7bc
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And init the GTK2-only variant, to make testing & using it easier.
-
-https://github.com/user-attachments/assets/3800b95c-c1df-46b5-8ab2-a5f8b164c523
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430612
-base-commit: 53c766aff17166404ccdf31c687ac63eab9f2457
+diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
+index 20658e875909..c974e96d7119 100644
+--- a/pkgs/applications/networking/browsers/palemoon/bin.nix
++++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
+@@ -23,7 +23,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+-  version = "33.8.0";
++  version = "33.8.1.1";
+ 
+   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
+ 
+@@ -173,11 +173,11 @@ stdenv.mkDerivation (finalAttrs: {
+       {
+         gtk3 = fetchzip {
+           urls = urlRegionVariants "gtk3";
+-          hash = "sha256-cdPFMYlVEr6D+0mH7Mg5nGpf0KvePGLm3Y/ZytdFHHA=";
++          hash = "sha256-zUStYcCOwiP/LHDUVzu1E8Req0Erk96/Pp1zu+FvK5s=";
+         };
+         gtk2 = fetchzip {
+           urls = urlRegionVariants "gtk2";
+-          hash = "sha256-dgWKmkHl5B1ri3uev63MNz/+E767ip9wJ/YzSog8vdQ=";
++          hash = "sha256-OfShUQiFtX+3cb035EbE4FgpohDcNXqOa5i75IxGo0o=";
+         };
+       };
+ 
