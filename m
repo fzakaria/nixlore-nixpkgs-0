@@ -1,18 +1,28 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] etcd_3_5: 3.5.21 -> 3.5.22
-Date: Sun, 03 Aug 2025 00:29:36 +0000
-Message-ID: <430176.c3146876310@nixpkgs.nixlore.dev>
-In-Reply-To: <430176@nixpkgs.nixlore.dev>
-References: <430176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] orca-slicer, wxGTK31: remove dependency on libsoup2
+Date: Sun, 03 Aug 2025 00:32:07 +0000
+Message-ID: <430171.c3146877799@nixpkgs.nixlore.dev>
+In-Reply-To: <430171@nixpkgs.nixlore.dev>
+References: <430171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430176#issuecomment-3146876310
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430171#issuecomment-3146877799
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtomvan Using the nixpkgs darwin community builder I was able to build. Maybe it is an issue with the GitHub Action you are using instead?
+## `nixpkgs-review` result
 
-GitHub CI here seems good:
-https://github.com/user-attachments/assets/58fb1198-b366-4b96-ad56-56964f394162
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430171`
+Commit: `3f49f2d9783151520ac0b9a588581454b60fd2ad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- orca-slicer
+- orca-slicer.debug
