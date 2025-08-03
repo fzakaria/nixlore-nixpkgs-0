@@ -1,27 +1,22 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tmux-sessionizer: 0.4.5 -> 0.5.0
-Date: Sun, 03 Aug 2025 19:56:29 +0000
-Message-ID: <430621.c3148662970@nixpkgs.nixlore.dev>
-In-Reply-To: <430621@nixpkgs.nixlore.dev>
-References: <430621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] nordic: 2.2.0-unstable-2025-03-21 -> 2.2.0-unstable-2025-05-05
+Date: Sun, 03 Aug 2025 19:57:47 +0000
+Message-ID: <430733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430621#issuecomment-3148662970
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430733
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #407363.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 430621`
-Commit: `a91823e83339fcf571b2b5efea0a9fbc668b8cc8`
+Closes https://github.com/NixOS/nixpkgs/issues/428390
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tmux-sessionizer
+GitHub: https://github.com/NixOS/nixpkgs/pull/430733
+base-commit: 3535321020f5617f3ca73065118984b1325331ab
