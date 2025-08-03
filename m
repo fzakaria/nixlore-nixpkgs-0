@@ -1,17 +1,17 @@
-From: "Voxi0" <Voxi0@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-bongocat: 1.2.2 -> 1.2.3
-Date: Sun, 03 Aug 2025 18:42:22 +0000
-Message-ID: <430705.r3082318339@nixpkgs.nixlore.dev>
-In-Reply-To: <430705@nixpkgs.nixlore.dev>
-References: <430705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] signal-desktop: 7.62.0 -> 7.64.0
+Date: Sun, 03 Aug 2025 18:55:32 +0000
+Message-ID: <430644.r3082322569@nixpkgs.nixlore.dev>
+In-Reply-To: <430644@nixpkgs.nixlore.dev>
+References: <430644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430705#pullrequestreview-3082318339
-X-GitHub-Login: Voxi0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430644#pullrequestreview-3082322569
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Voxi0 <Voxi0@users.noreply.github.com>
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
