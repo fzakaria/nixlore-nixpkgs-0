@@ -1,55 +1,47 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Camille_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agdaPackages.cubical: 0.8 -> 0.9
-Date: Sun, 03 Aug 2025 08:39:01 +0000
-Message-ID: <430565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agdaPackages.cubical: 0.8 -> 0.9
+Date: Sun, 03 Aug 2025 08:39:02 +0000
+Message-ID: <430565.patch.b4ff9b540c2f@nixpkgs.nixlore.dev>
+In-Reply-To: <430565@nixpkgs.nixlore.dev>
+References: <430565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430565/commits/b4ff9b540c2fc348075a6b0b57030e02740e121b
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/agda/cubical/releases/tag/v0.9
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/agda/cubical/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430565
-base-commit: 556405fcd63953f473099c69fd8320612ac15e7a
+diff --git a/pkgs/development/libraries/agda/cubical/default.nix b/pkgs/development/libraries/agda/cubical/default.nix
+index 72bb3c3a501d..2e08044738ae 100644
+--- a/pkgs/development/libraries/agda/cubical/default.nix
++++ b/pkgs/development/libraries/agda/cubical/default.nix
+@@ -6,21 +6,15 @@
+ 
+ mkDerivation rec {
+   pname = "cubical";
+-  version = "0.8";
++  version = "0.9";
+ 
+   src = fetchFromGitHub {
+     repo = pname;
+     owner = "agda";
+     rev = "v${version}";
+-    hash = "sha256-KwwN2g2naEo4/rKTz2L/0Guh5LxymEYP53XQzJ6eMjM=";
++    hash = "sha256-Lmzofq2rKFmfsAoH3zIFB2QLeUhFmIO44JsF+dDrubw=";
+   };
+ 
+-  postPatch = ''
+-    # This imports the Everything files, which we don't generate.
+-    # TODO: remove for the next release
+-    rm -rf Cubical/README.agda Cubical/Talks/EPA2020.agda
+-  '';
+-
+   meta = with lib; {
+     description = "A cubical type theory library for use with the Agda compiler";
+     homepage = src.meta.homepage;
