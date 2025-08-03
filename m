@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.29.0_=E2=86=92_2.30.0?=
-Date: Sun, 03 Aug 2025 14:26:54 +0000
-Message-ID: <428755.c3148461267@nixpkgs.nixlore.dev>
-In-Reply-To: <428755@nixpkgs.nixlore.dev>
-References: <428755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove empty with lib.maintainers and lib.maintainers
+Date: Sun, 03 Aug 2025 14:45:00 +0000
+Message-ID: <428974.c3148471610@nixpkgs.nixlore.dev>
+In-Reply-To: <428974@nixpkgs.nixlore.dev>
+References: <428974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428755#issuecomment-3148461267
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428974#issuecomment-3148471610
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #430655
+Last time when we tried to add nixd as a diagnose tool on review, @pbsds had issue with `maintainers = [];` because it seemed to be less welcoming. Although that opinion is debatable, I'd say this change is even worse, because people won't find the fact that there's no maintainers, and will be given an impression that a maintainer isn't needed for the package.
