@@ -1,42 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] marp-cli: 4.2.0 -> 4.2.1
-Date: Sun, 03 Aug 2025 14:40:30 +0000
-Message-ID: <430657.patch.7db4578e1a56@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] dpkg: 1.22.20 -> 1.22.21
+Date: Sun, 03 Aug 2025 14:40:31 +0000
+Message-ID: <430657.patch.f9674e5ed064@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/7db4578e1a5619cf4102e4bba0d839bdd0a3a22d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/f9674e5ed064b80d76d2e024f3b18b0789d5cb47
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/marp-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/dp/dpkg/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/marp-cli/package.nix b/pkgs/by-name/ma/marp-cli/package.nix
-index dc2672df0f23..0e5bcd309322 100644
---- a/pkgs/by-name/ma/marp-cli/package.nix
-+++ b/pkgs/by-name/ma/marp-cli/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/dp/dpkg/package.nix b/pkgs/by-name/dp/dpkg/package.nix
+index ba081f159197..0f379aae9c51 100644
+--- a/pkgs/by-name/dp/dpkg/package.nix
++++ b/pkgs/by-name/dp/dpkg/package.nix
+@@ -19,12 +19,12 @@
  
- buildNpmPackage rec {
-   pname = "marp-cli";
--  version = "4.2.0";
-+  version = "4.2.1";
+ stdenv.mkDerivation rec {
+   pname = "dpkg";
+-  version = "1.22.20";
++  version = "1.22.21";
  
-   src = fetchFromGitHub {
-     owner = "marp-team";
-     repo = "marp-cli";
-     rev = "v${version}";
--    hash = "sha256-LWKPwrpcpsZ/KtNu2p7go1MgyXUtgFIRGsThKnagu3c=";
-+    hash = "sha256-M1ixUaL/CvzeDi59TA3+1qdn6/t2P/BvrINi0i3BCUM=";
+   src = fetchgit {
+     url = "https://git.launchpad.net/ubuntu/+source/dpkg";
+     rev = "applied/${version}";
+-    hash = "sha256-Sw4darMZNFWwvDVBuf0EEdG5Qo2ceiooBrbXWJfCw4o=";
++    hash = "sha256-UiXZfwvgsgyXR6olNzKelt/3Fgtp7KU8UbTRRkDl8wY=";
    };
  
--  npmDepsHash = "sha256-7on+dJWOUW43miopZKvJ2B1bs0jvTiQOe30yaN6e9lc=";
-+  npmDepsHash = "sha256-+17trU4goJgimTYPXbZQVwZyDtyOJIRtXjzduAxxR4o=";
-   npmPackFlags = [ "--ignore-scripts" ];
-   makeCacheWritable = true;
- 
+   configureFlags = [
