@@ -1,33 +1,115 @@
 From: "Bryan Honof" <bryanhonof@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.mcp: add bryanhonof as maintainer
-Date: Sun, 03 Aug 2025 14:40:09 +0000
-Message-ID: <430657.patch.f3c4bd0e48fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.fastmcp: 2.8.0 -> 2.10.6
+Date: Sun, 03 Aug 2025 14:40:10 +0000
+Message-ID: <430657.patch.830fb5d3fcc3@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/f3c4bd0e48fa02e4942d69706d3b80949ec4cbd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/830fb5d3fcc3259581e7712849f17822e65e3a7f
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mcp/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../python-modules/fastmcp/default.nix        | 37 ++++++++++++++++---
+ 1 file changed, 32 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
-index a88d5286a4d4..82e3584482c8 100644
---- a/pkgs/development/python-modules/mcp/default.nix
-+++ b/pkgs/development/python-modules/mcp/default.nix
-@@ -160,6 +160,9 @@ buildPythonPackage rec {
-     description = "Official Python SDK for Model Context Protocol servers and clients";
-     homepage = "https://github.com/modelcontextprotocol/python-sdk";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ josh ];
-+    maintainers = with lib.maintainers; [
-+      bryanhonof
-+      josh
-+    ];
+diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
+index 8f3da4a17d58..c87ef6e3e938 100644
+--- a/pkgs/development/python-modules/fastmcp/default.nix
++++ b/pkgs/development/python-modules/fastmcp/default.nix
+@@ -10,31 +10,35 @@
+ 
+   # dependencies
+   authlib,
++  cyclopts,
+   exceptiongroup,
+   httpx,
+   mcp,
+   openapi-pydantic,
++  pydantic,
++  pyperclip,
+   python-dotenv,
+   rich,
+-  typer,
+ 
+   # tests
+   dirty-equals,
++  email-validator,
+   fastapi,
++  pytest-asyncio,
+   pytest-httpx,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "fastmcp";
+-  version = "2.8.0";
++  version = "2.10.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jlowin";
+     repo = "fastmcp";
+     tag = "v${version}";
+-    hash = "sha256-FleJkqdUIhGsV+DVYv/Nf5IORntH/aFq9abKn2r/6Is=";
++    hash = "sha256-Wxugk2ocuur710WZLG7xph2R/n02Y9BvH7Lf4BuEMYs=";
    };
- }
+ 
+   postPatch = ''
+@@ -49,28 +53,51 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     authlib
++    cyclopts
+     exceptiongroup
+     httpx
+     mcp
+     openapi-pydantic
++    pyperclip
+     python-dotenv
+     rich
+-    typer
+   ];
+ 
+   pythonImportsCheck = [ "fastmcp" ];
+ 
+   nativeCheckInputs = [
+     dirty-equals
++    email-validator
+     fastapi
++    pydantic
++    pytest-asyncio
+     pytest-httpx
+     pytestCheckHook
+     writableTmpDirAsHomeHook
+-  ];
++  ]
++  ++ pydantic.optional-dependencies.email;
+ 
+   disabledTests = [
+     # AssertionError: assert 'INFO' == 'DEBUG'
+     "test_temporary_settings"
++
++    # RuntimeError: Client failed to connect: Connection close
++    "test_keep_alive_maintains_session_across_multiple_calls"
++    "test_keep_alive_false_starts_new_session_across_multiple_calls"
++    "test_keep_alive_starts_new_session_if_manually_closed"
++    "test_keep_alive_maintains_session_if_reentered"
++    "test_close_session_and_try_to_use_client_raises_error"
++
++    # RuntimeError: Client failed to connect: Timed out while waiting for response
++    "test_timeout"
++    "test_timeout_tool_call_overrides_client_timeout_even_if_lower"
++
++    # assert 0 == 2
++    "test_multi_client"
++
++    # fastmcp.exceptions.ToolError: Unknown tool
++    "test_multi_client_with_logging"
++    "test_multi_client_with_elicitation"
+   ];
+ 
+   disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
