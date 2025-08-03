@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] ubootAppleM1: init at 2025.07
-Date: Sun, 03 Aug 2025 10:46:22 +0000
-Message-ID: <430267.c3148333777@nixpkgs.nixlore.dev>
-In-Reply-To: <430267@nixpkgs.nixlore.dev>
-References: <430267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-dns: 1.3.4 -> 1.3.5
+Date: Sun, 03 Aug 2025 10:46:35 +0000
+Message-ID: <430407.r3082120240@nixpkgs.nixlore.dev>
+In-Reply-To: <430407@nixpkgs.nixlore.dev>
+References: <430407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430267#issuecomment-3148333777
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430407#pullrequestreview-3082120240
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there's any reason not to let users make that choice for themselves.  They'll have to explicitly opt in anyway.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
