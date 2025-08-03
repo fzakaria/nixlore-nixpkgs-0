@@ -1,31 +1,27 @@
-From: "Dustin Frisch" <fooker@lab.sh>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perses: do not update to beta releases
-Date: Sun, 03 Aug 2025 14:13:38 +0000
-Message-ID: <430652.patch.8574495e9332@nixpkgs.nixlore.dev>
-In-Reply-To: <430652@nixpkgs.nixlore.dev>
-References: <430652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashcat: patch helper scripts
+Date: Sun, 03 Aug 2025 14:15:33 +0000
+Message-ID: <430633.rc2249995252@nixpkgs.nixlore.dev>
+In-Reply-To: <430633.rc2249989245@nixpkgs.nixlore.dev>
+References: <430633@nixpkgs.nixlore.dev> <430633.rc2249989245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430652/commits/8574495e9332e374a143caf25c4e4e2361681248
-X-GitHub-Login: fooker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430633#discussion_r2249995252
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/perses/update.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ha/hashcat/package.nix b/pkgs/by-name/ha/hashcat/package.nix
+> @@ -86,10 +92,31 @@ stdenv.mkDerivation rec {
+> [...]
+> +          # leveldb # Required for bitwarden2hashcat.py, broken since python 3.12 https://github.com/NixOS/nixpkgs/pull/342756
+> +          protobuf
+> +          pyasn1
+> +          pycryptodome
+> +          python-snappy
+> +          simplejson
+> +        ]
+> +      );
 
-diff --git a/pkgs/by-name/pe/perses/update.sh b/pkgs/by-name/pe/perses/update.sh
-index 092727655033..68e4ec1fc08b 100755
---- a/pkgs/by-name/pe/perses/update.sh
-+++ b/pkgs/by-name/pe/perses/update.sh
-@@ -3,7 +3,7 @@
- 
- set -euo pipefail
- 
--nix-update "${UPDATE_NIX_ATTR_PATH}" --version=unstable
-+nix-update "${UPDATE_NIX_ATTR_PATH}"
- 
- src="$(nix-build -A "${UPDATE_NIX_ATTR_PATH}".src --no-out-link)"
- 
+Will scripts without shebang be imported by other python scripts instead of being called directly?
