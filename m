@@ -1,55 +1,54 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hashcat: 6.2.6 -> 7.0.0
-Date: Sun, 03 Aug 2025 10:52:58 +0000
-Message-ID: <430594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sse2neon: fix output path
+Date: Sun, 03 Aug 2025 10:52:59 +0000
+Message-ID: <430594.patch.a9702387500a@nixpkgs.nixlore.dev>
+In-Reply-To: <430594@nixpkgs.nixlore.dev>
+References: <430594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430594/commits/a9702387500a09adc2f89dc8d561cf3eb3af3440
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- this PR also includes fix in output path of sse2neon
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bl/blender/package.nix  | 2 +-
+ pkgs/by-name/ss/sse2neon/package.nix | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430594
-base-commit: 013a936cac40b2da8203ef3da584cc3f3e5115ff
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index 9cae88fc7820..f019544394cf 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -194,7 +194,7 @@ stdenv'.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "-DLIBDIR=/does-not-exist"
+-    "-DSSE2NEON_INCLUDE_DIR=${sse2neon}/lib"
++    "-DSSE2NEON_INCLUDE_DIR=${sse2neon}/include"
+   ]
+   ++ lib.optional stdenv.cc.isClang "-DPYTHON_LINKFLAGS=" # Clang doesn't support "-export-dynamic"
+   ++ lib.optionals cudaSupport [
+diff --git a/pkgs/by-name/ss/sse2neon/package.nix b/pkgs/by-name/ss/sse2neon/package.nix
+index fc5ec88908dc..b93c25a53c56 100644
+--- a/pkgs/by-name/ss/sse2neon/package.nix
++++ b/pkgs/by-name/ss/sse2neon/package.nix
+@@ -27,13 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
+   # use postBuild instead of installPhase, because the build
+   # in itself doesn't produce any ($out) output
+   postBuild = ''
+-    mkdir -p $out/lib
+-    install -m444 sse2neon.h $out/lib/
++    mkdir -p $out/include
++    install -m444 sse2neon.h $out/include/
+   '';
+ 
+   meta = {
+-    description = "Mono library that provides a GDI+-compatible API on non-Windows operating systems";
+-    homepage = "https://www.mono-project.com/docs/gui/libgdiplus/";
++    description = "Translator from Intel SSE intrinsics to Arm/Aarch64 NEON implementation";
++    homepage = "https://github.com/DLTcollab/sse2neon";
+     platforms = lib.platforms.unix;
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.gador ];
