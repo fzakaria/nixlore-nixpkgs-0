@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Gigahawk" <Gigahawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_c-intro-and-ref:_0-unstable-2025-03-09_?= =?utf-8?q?=E2=86=92_0.1;_add_myself_as_maintainer?=
-Date: Sun, 03 Aug 2025 01:28:04 +0000
-Message-ID: <428197.c3146899598@nixpkgs.nixlore.dev>
-In-Reply-To: <428197@nixpkgs.nixlore.dev>
-References: <428197@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: KVMD
+Date: Sun, 03 Aug 2025 02:37:13 +0000
+Message-ID: <428203.c3146927638@nixpkgs.nixlore.dev>
+In-Reply-To: <428203@nixpkgs.nixlore.dev>
+References: <428203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428197#issuecomment-3146899598
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428203#issuecomment-3146927638
+X-GitHub-Login: Gigahawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@crabdancing I've been using https://github.com/Gigahawk/nixos-kvmd for on a [BliKVM PCIE](https://www.blicube.com/blikvm-v2-pcie/) quite a while now with mostly minimal issues.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5735
+See
+- https://github.com/Gigahawk/nixos-config/blob/master/hosts/haro/hw-config.nix
+- https://github.com/Gigahawk/nixos-config/blob/a2330c142ae6627ef28e4c58769a1194a2edc0ae/hosts/haro/configuration.nix#L33-L68
+
+for some ideas on how to set it up
+
+Notes:
+- MSD image creation only works during initial SD image build, you can't modify it after the fact
+- Basically the only thing supported is KVM over the web interface, never bothered to implement anything else (VNC, console) because I don't use it
+- If you need to enable tc358743 support with 4 lanes for proper 1080p support you need to use my fork of nixos-hardware
+- I haven't updated it in a while so it's quite old
