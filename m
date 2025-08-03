@@ -1,19 +1,53 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradia: add passthru.updateScript, 1.7.1 -> 1.9.0
-Date: Sun, 03 Aug 2025 21:53:52 +0000
-Message-ID: <430765.r3082371454@nixpkgs.nixlore.dev>
-In-Reply-To: <430765@nixpkgs.nixlore.dev>
-References: <430765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.13.16 -> 0.13.18
+Date: Sun, 03 Aug 2025 21:54:11 +0000
+Message-ID: <430742.c3148722940@nixpkgs.nixlore.dev>
+In-Reply-To: <430742@nixpkgs.nixlore.dev>
+References: <430742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430765#pullrequestreview-3082371454
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430742#issuecomment-3148722940
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, tested locally and works.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+Command: `nixpkgs-review pr 430742`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16709595870
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
