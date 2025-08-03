@@ -1,15 +1,30 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basalt: init at 0.9.0
-Date: Sun, 03 Aug 2025 14:24:51 +0000
-Message-ID: <429432.merged.1754231091@nixpkgs.nixlore.dev>
-In-Reply-To: <429432@nixpkgs.nixlore.dev>
-References: <429432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inlyne: install .desktop file
+Date: Sun, 03 Aug 2025 14:29:33 +0000
+Message-ID: <429131.rc2250000759@nixpkgs.nixlore.dev>
+In-Reply-To: <429131.patch.1970193638a5@nixpkgs.nixlore.dev>
+References: <429131@nixpkgs.nixlore.dev> <429131.patch.1970193638a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429131#discussion_r2250000759
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2e8f68b3779c6792dbd23db896db93acd4d4815.
+> diff --git a/pkgs/by-name/in/inlyne/package.nix b/pkgs/by-name/in/inlyne/package.nix
+> @@ -55,6 +55,9 @@ rustPlatform.buildRustPackage rec {
+>        --bash completions/inlyne.bash \
+>        --fish completions/inlyne.fish \
+>        --zsh completions/_inlyne
+> +
+> +    mkdir -p $out/share/applications
+> +    cp assets/inlyne.desktop $out/share/applications
+>    '';
+
+```suggestion
+  '' +
+  ''
+    install -Dm444 assets/inlyne.desktop -t $out/share/applications
+ '';
+```
