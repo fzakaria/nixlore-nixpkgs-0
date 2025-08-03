@@ -1,49 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkquake: properly enable user directory support
-Date: Sun, 03 Aug 2025 13:05:15 +0000
-Message-ID: <430140.c3148411550@nixpkgs.nixlore.dev>
-In-Reply-To: <430140@nixpkgs.nixlore.dev>
-References: <430140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: make `dumpVars` test if `$NIX_BUILD_TOP` is a directory
+Date: Sun, 03 Aug 2025 13:19:05 +0000
+Message-ID: <430464.r3082171676@nixpkgs.nixlore.dev>
+In-Reply-To: <430464@nixpkgs.nixlore.dev>
+References: <430464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430140#issuecomment-3148411550
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430464#pullrequestreview-3082171676
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 430140`
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/16705273376
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vkquake
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vkquake
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vkquake
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vkquake
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
