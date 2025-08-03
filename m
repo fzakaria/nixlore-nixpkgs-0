@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] windows.mingw_w64: 12.0.0 -> 13.0.0
-Date: Sun, 03 Aug 2025 20:20:55 +0000
-Message-ID: <430515.c3148676391@nixpkgs.nixlore.dev>
-In-Reply-To: <430515@nixpkgs.nixlore.dev>
-References: <430515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultrastardx: 2025.6.0 -> 2025.8.0
+Date: Sun, 03 Aug 2025 20:33:27 +0000
+Message-ID: <430315.c3148682166@nixpkgs.nixlore.dev>
+In-Reply-To: <430315@nixpkgs.nixlore.dev>
+References: <430315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430515#issuecomment-3148676391
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430315#issuecomment-3148682166
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has been merged, rebase your pr and it should be fixed.
+@NixOS/nixpkgs-merge-bot merge
