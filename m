@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_net: 0.19.3 -> 0.19.4
-Date: Sun, 03 Aug 2025 15:57:04 +0000
-Message-ID: <430683.patch.a2818d9eb6b5@nixpkgs.nixlore.dev>
-In-Reply-To: <430683@nixpkgs.nixlore.dev>
-References: <430683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmensamenu: migrate to by-name, modernize
+Date: Sun, 03 Aug 2025 15:58:12 +0000
+Message-ID: <430631.rc2250030162@nixpkgs.nixlore.dev>
+In-Reply-To: <430631.patch.374fe458ca3e@nixpkgs.nixlore.dev>
+References: <430631@nixpkgs.nixlore.dev> <430631.patch.374fe458ca3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430683/commits/a2818d9eb6b5c2907ffff5628c48c7163b0eaa18
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430631#discussion_r2250030162
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d242203a661b0e37fa1b41355a3fda95a57f7a33)
----
- pkgs/servers/sql/postgresql/ext/pg_net.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/dm/dmensamenu/package.nix b/pkgs/by-name/dm/dmensamenu/package.nix
+> @@ -25,18 +24,18 @@ buildPythonApplication rec {
+>      })
+>    ];
+>  
+> -  propagatedBuildInputs = [
+> +  propagatedBuildInputs = with python3Packages; [
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_net.nix b/pkgs/servers/sql/postgresql/ext/pg_net.nix
-index 9186a6b4efa5..af3745667aec 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_net.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_net.nix
-@@ -8,13 +8,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pg_net";
--  version = "0.19.3";
-+  version = "0.19.4";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "pg_net";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PZYIwkXp1rOzRCDZivJFMuEQBYJaaibUN/WkL+6crSg=";
-+    hash = "sha256-uHsfRQ5RKhTvqokF94s/RzTQ23BRTBV+yyIW41Djjgo=";
-   };
- 
-   buildInputs = [ curl ];
+We could replace `propagatedBuildInputs` with `dependencies` while we're at it.
