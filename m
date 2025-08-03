@@ -1,17 +1,19 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.vmware: workstation-17.6.3-20250608 -> workstation-17.6.3-20250728
-Date: Sun, 03 Aug 2025 06:55:57 +0000
-Message-ID: <430415.r3081789344@nixpkgs.nixlore.dev>
-In-Reply-To: <430415@nixpkgs.nixlore.dev>
-References: <430415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hashcat: 6.2.6 -> 7.0.0
+Date: Sun, 03 Aug 2025 06:59:07 +0000
+Message-ID: <430494.r3081790847@nixpkgs.nixlore.dev>
+In-Reply-To: <430494@nixpkgs.nixlore.dev>
+References: <430494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430415#pullrequestreview-3081789344
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430494#pullrequestreview-3081790847
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
