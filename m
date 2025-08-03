@@ -1,53 +1,41 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] upsies: 2025.04.21 -> 2025.08.23
-Date: Sun, 03 Aug 2025 21:04:47 +0000
-Message-ID: <430760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] upsies: add 'updateScript'
+Date: Sun, 03 Aug 2025 21:04:48 +0000
+Message-ID: <430760.patch.5f1e4580972e@nixpkgs.nixlore.dev>
+In-Reply-To: <430760@nixpkgs.nixlore.dev>
+References: <430760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430760/commits/5f1e4580972e622b40a8a0c1eb566097f94de517
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/up/upsies/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430760
-base-commit: 3ce8806f8aa5999cf6924a5de90359db17c43e58
+diff --git a/pkgs/by-name/up/upsies/package.nix b/pkgs/by-name/up/upsies/package.nix
+index 14345ea5a0da..bcaf5ef11cad 100644
+--- a/pkgs/by-name/up/upsies/package.nix
++++ b/pkgs/by-name/up/upsies/package.nix
+@@ -4,6 +4,7 @@
+   fetchpatch,
+   ffmpeg-headless,
+   mediainfo,
++  nix-update-script,
+   oxipng,
+   python3Packages,
+ }:
+@@ -91,6 +92,10 @@ python3Packages.buildPythonApplication rec {
+     (lib.makeBinPath runtimeDeps)
+   ];
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = with lib; {
+     description = "a toolkit for collecting, generating, normalizing and sharing video metadata";
+     homepage = "https://upsies.readthedocs.io/";
