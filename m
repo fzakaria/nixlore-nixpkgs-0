@@ -1,49 +1,215 @@
 From: "Adriaan de Groot" <groot@kde.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] CMake: add version target for release script
-Date: Sun, 03 Aug 2025 13:21:40 +0000
-Message-ID: <430636.patch.24980f347bf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] CMake: add -C to pass extra arguments to release-cmake
+Date: Sun, 03 Aug 2025 13:21:41 +0000
+Message-ID: <430636.patch.b2df3eb0da46@nixpkgs.nixlore.dev>
 In-Reply-To: <430636@nixpkgs.nixlore.dev>
 References: <430636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636/commits/24980f347bf477378b3e0e9016ba6268939a2660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636/commits/b2df3eb0da46890095cfe67ee4b84b70ad694545
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../src/CMakeLists.txt                           | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ .../src/ci/RELEASE.sh                         | 190 ++++++++++++++++++
+ 1 file changed, 190 insertions(+)
+ create mode 100755 pkgs/by-name/ca/calamares-nixos-extensions/src/ci/RELEASE.sh
 
-diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/CMakeLists.txt b/pkgs/by-name/ca/calamares-nixos-extensions/src/CMakeLists.txt
-index d928885e86a0..2b2136ea1658 100644
---- a/pkgs/by-name/ca/calamares-nixos-extensions/src/CMakeLists.txt
-+++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/CMakeLists.txt
-@@ -25,7 +25,10 @@
- # customisation package in tandem.
- #
- cmake_minimum_required(VERSION 3.3 FATAL_ERROR)
--project(calamares-branding LANGUAGES CXX)
-+project(calamares-extensions
-+    VERSION 1.0.0
-+    LANGUAGES CXX
-+)
- 
- find_package(Calamares 3.2.26 REQUIRED)
- 
-@@ -64,3 +67,14 @@ calamares_add_module_subdirectory( modules/slowpython )  # Python job
- # which builds a list of explanations; show that list.
- calamares_explain_skipped_modules( ${SKIPPED_MODULES} )
- 
-+set( CALAMARES_VERSION ${calamares-extensions_VERSION_MAJOR}.${calamares-extensions_VERSION_MINOR}.${calamares-extensions_VERSION_PATCH} )
-+# In rare cases we have hotfix-releases with a tweak
-+if( calamares-extensions_VERSION_TWEAK )
-+    set( CALAMARES_VERSION "${calamares-extensions_VERSION}.${calamares-extensions_VERSION_TWEAK}" )
-+endif()
-+set( CALAMARES_VERSION_SHORT "${CALAMARES_VERSION}" )
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/ci/RELEASE.sh b/pkgs/by-name/ca/calamares-nixos-extensions/src/ci/RELEASE.sh
+new file mode 100755
+index 000000000000..c4a38c3dffe9
+--- /dev/null
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/ci/RELEASE.sh
+@@ -0,0 +1,190 @@
++#! /bin/sh
++#
++#   SPDX-FileCopyrightText: 2018 Adriaan de Groot <groot@kde.org>
++#   SPDX-License-Identifier: BSD-2-Clause
++#
++### USAGE
++#
++# Release script for Calamares-Extensions
++#
++# NOTE: this is largely a copy of the release script for Calamares,
++#       with not-applicable parts (such as translation-freeze) either
++#       commented-out, or skipped with if(false).
++#
++# This attempts to perform the different steps of the RELEASE.md
++# document automatically. It's not tested on other machines or
++# setups other than [ade]'s development VM.
++#
++# Assumes that the version in CMakeLists.txt has been bumped,
++# and that a release of that version is desired.
++#
++# None of the "update stuff" is done by this script; in preparation
++# for the release, you should have already done:
++#   * updating the version
++#   * pulling translations
++#   * updating the language list
++#   * switching to the right branch
++# The release can fail for various reasons: doesn't build, tests fail,
++# or the string freeze has been violated.
++#
++# You can influence the script a little with these options:
++#   * `-B` do not build (before tagging)
++#   * `-P` do not package (tag, sign, tarball)
++#   * `-T` do not respect string freeze
++#
++# The build / package settings can be influenced via environment variables:
++#   * BUILD_DEFAULT set to `false` to avoid first build with gcc
++#   * BUILD_CLANG   set to `false` to avoid second build with clang
++#   * BUILD_ONLY    set to `true` to break after building
++#
++### END USAGE
 +
-+add_custom_target(show-version
-+    ${CMAKE_COMMAND} -E echo CALAMARES_VERSION=${CALAMARES_VERSION_SHORT}
-+    USES_TERMINAL
-+)
++PROJECT_NAME=calamares-extensions
++# Directory to check for
++EXPECTED_SOURCEDIR=modules
++# If non-empty, set string-freeze to this regardless of -T
++FORCE_STRING_FREEZE=false
++# Run tests?
++MAKE_TEST=false
++# (prefix) of the tarball name
++TARBALL_PREFIX="$PROJECT_NAME"
++# Extra arguments to CMake
++CMAKE_ARGS=""
++
++test -d .git || { echo "Not at top-level." ; exit 1 ; }
++test -d "$EXPECTED_SOURCEDIR" || { echo "No ${EXPECTED_SOURCEDIR}." ; exit 1 ; }
++
++which cmake > /dev/null 2>&1 || { echo "No cmake(1) available." ; exit 1 ; }
++
++test -z "$BUILD_DEFAULT" && BUILD_DEFAULT=true
++test -z "$BUILD_CLANG" && BUILD_CLANG=true
++test -z "$BUILD_ONLY" && BUILD_ONLY=false
++STRING_FREEZE=true
++
++while getopts "hBPTC:" opt ; do
++    case "$opt" in
++    h|\?)
++        sed -e '1,/USAGE/d' -e '/END.USAGE/,$d' < "$0"
++        return 0
++        ;;
++    B)
++        BUILD_DEFAULT=false
++        BUILD_CLANG=false
++        ;;
++    P)
++        BUILD_ONLY=true
++        ;;
++    T)
++        STRING_FREEZE=false
++        ;;
++    C)
++        CMAKE_ARGS="$OPTARG"
++        ;;
++    esac
++done
++test -n "$FORCE_STRING_FREEZE" && STRING_FREEZE="$FORCE_STRING_FREEZE"
++
++if $STRING_FREEZE ; then
++	sh ci/txcheck.sh || { echo "! String freeze failed." ; exit 1 ; }
++fi
++
++### Setup
++#
++#
++BUILDDIR=$(mktemp -d --suffix=-build --tmpdir=.)
++
++### Build with default compiler
++#
++#
++if test "x$BUILD_DEFAULT" = "xtrue" ; then
++    rm -rf "$BUILDDIR"
++    mkdir "$BUILDDIR" || { echo "Could not create build directory." ; exit 1 ; }
++    ( cd "$BUILDDIR" && cmake .. $CMAKE_ARGS && make -j4 ) || { echo "Could not perform test-build in $BUILDDIR." ; exit 1 ; }
++    if $MAKE_TEST ; then
++        ( cd "$BUILDDIR" && make test ) || { echo "Tests failed in $BUILDDIR ." ; exit 1 ; }
++    fi
++fi
++
++### Build with clang
++#
++#
++if test "x$BUILD_CLANG" = "xtrue" ; then
++    if which clang++ > /dev/null 2>&1 ; then
++        # Do build again with clang
++        rm -rf "$BUILDDIR"
++        mkdir "$BUILDDIR" || { echo "Could not create build directory." ; exit 1 ; }
++        ( cd "$BUILDDIR" && CC=clang CXX=clang++ cmake .. $CMAKE_ARGS && make -j4 ) || { echo "Could not perform test-build in $BUILDDIR." ; exit 1 ; }
++        if $MAKE_TEST ; then
++            ( cd "$BUILDDIR" && make test ) || { echo "Tests failed in $BUILDDIR (clang)." ; exit 1 ; }
++        fi
++    fi
++fi
++
++if test "x$BUILD_ONLY" = "xtrue" ; then
++    echo "Builds completed, release stopped. Build remains in $BUILDDIR ."
++    exit 1
++fi
++
++if test -f "$BUILDDIR/CMakeCache.txt" ; then
++    # Some build has created it, so that's good
++    :
++else
++    # Presumably -B was given; just do the cmake part
++    rm -rf "$BUILDDIR"
++    mkdir "$BUILDDIR" || { echo "Could not create build directory." ; exit 1 ; }
++    ( cd "$BUILDDIR" && cmake .. $CMAKE_ARGS ) || { echo "Could not run cmake in $BUILDDIR ." ; exit 1 ; }
++fi
++
++### Get version number for this release
++#
++#
++V=$( cd "$BUILDDIR" && make show-version | grep ^CALAMARES_VERSION | sed s/^[A-Z_]*=// )
++test -n "$V" || { echo "Could not obtain version in $BUILDDIR ." ; exit 1 ; }
++
++### Create signed tag
++#
++# This is the signing key ID associated with the GitHub account adriaandegroot,
++# which is used to create all "verified" tags in the Calamares repo.
++KEY_ID="CFDDC96F12B1915C"
++git tag -u "$KEY_ID" -m "Release v$V" "v$V" || { echo "Could not sign tag v$V." ; exit 1 ; }
++
++### Create the tarball
++#
++#
++TAR_V="$TARBALL_PREFIX-$V"
++TAR_FILE="$TAR_V.tar.gz"
++git archive -o "$TAR_FILE" --prefix "$TAR_V/" "v$V" || { echo "Could not create tarball." ; exit 1 ; }
++test -f "$TAR_FILE" || { echo "Tarball was not created." ; exit 1 ; }
++SHA256=$(sha256sum "$TAR_FILE" | cut -d" " -f1)
++
++### Build the tarball
++#
++#
++D=$(date +%Y%m%d-%H%M%S)
++TMPDIR=$(mktemp -d --suffix="-calamares-$D")
++test -d "$TMPDIR" || { echo "Could not create tarball-build directory." ; exit 1 ; }
++tar xzf "$TAR_FILE" -C "$TMPDIR" || { echo "Could not unpack tarball." ; exit 1 ; }
++test -d "$TMPDIR/$TAR_V" || { echo "Tarball did not contain source directory." ; exit 1 ; }
++( cd "$TMPDIR/$TAR_V" && cmake . $CMAKE_ARGS && make -j4 ) || { echo "Tarball build failed in $TMPDIR ." ; exit 1 ; }
++if $MAKE_TEST ; then
++    ( cd "$TMPDIR/$TAR_V" && make test ) || { echo "Tarball test failed in $TMPDIR ." ; exit 1 ; }
++fi
++
++### Cleanup
++#
++rm -rf "$BUILDDIR"  # From test-builds
++rm -rf "$TMPDIR"  # From tarball
++
++### Print subsequent instructions
++#
++#
++cat <<EOF
++# Next steps for this release:
++  git push origin v$V
++  gpg -s -u $KEY_ID --detach --armor $TAR_FILE  # Sign the tarball
++  # Upload tarball $TAR_FILE and the signature $TAR_FILE.asc
++  # Announce via https://github.com/calamares/$PROJECT_NAME/releases/new
++  # SHA256: $SHA256
++EOF
++
++exit 0
