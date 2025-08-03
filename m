@@ -1,43 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] picocrypt-cli: 1.48 -> 1.49
-Date: Sun, 03 Aug 2025 14:38:53 +0000
-Message-ID: <430657.patch.34add23ae7ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] typescript-go: 0-unstable-2025-07-25 -> 0-unstable-2025-08-01
+Date: Sun, 03 Aug 2025 14:38:54 +0000
+Message-ID: <430657.patch.a937c664df46@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/34add23ae7ffc4cdefb2b9e3d36cdff86a7b5d1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/a937c664df46bced0be49ec7fca4901edc7b99e9
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/picocrypt-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ty/typescript-go/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/pi/picocrypt-cli/package.nix b/pkgs/by-name/pi/picocrypt-cli/package.nix
-index 37496753a2e2..5c0a61a5e3f0 100644
---- a/pkgs/by-name/pi/picocrypt-cli/package.nix
-+++ b/pkgs/by-name/pi/picocrypt-cli/package.nix
-@@ -6,17 +6,17 @@
+diff --git a/pkgs/by-name/ty/typescript-go/package.nix b/pkgs/by-name/ty/typescript-go/package.nix
+index 9ec4e9d3b91f..f1a8a9defa9d 100644
+--- a/pkgs/by-name/ty/typescript-go/package.nix
++++ b/pkgs/by-name/ty/typescript-go/package.nix
+@@ -7,17 +7,17 @@
  
- buildGoModule (finalAttrs: {
-   pname = "picocrypt-cli";
--  version = "1.48";
-+  version = "1.49";
+ buildGoModule {
+   pname = "typescript-go";
+-  version = "0-unstable-2025-07-25";
++  version = "0-unstable-2025-08-01";
  
    src = fetchFromGitHub {
-     owner = "Picocrypt";
-     repo = "CLI";
-     tag = finalAttrs.version;
--    hash = "sha256-A/04tuDwB2nAGWOWNEPt87lwAR/5Co/IjjV7xIcRxUo=";
-+    hash = "sha256-r+ySKCVRPYHY+8s6uCj2ZQyMArccPjpa4d4lvYjrmmU=";
+     owner = "microsoft";
+     repo = "typescript-go";
+-    rev = "c05da65ec4298d5930c59b559e9d5e00dfab8af3";
+-    hash = "sha256-6zFBooMgdUHsKP5qOd7GOCBj3+NS0ckzWFIeO+0V2Fw=";
++    rev = "644bde28939733580cbef96adaa7253f9faa54ac";
++    hash = "sha256-5oU3tTZ8jvc85jzgh14ICLlz0VgQ7v2ofeMADRMW5O4=";
+     fetchSubmodules = false;
    };
  
-   sourceRoot = "${finalAttrs.src.name}/picocrypt";
--  vendorHash = "sha256-iVbfvV3BqK40uU9kQaqgIsHmX8i7w1M1MIxnknDP6AM=";
-+  vendorHash = "sha256-HscCZ6z/tGLNlm6AjYmAG156LS3VGeye12eyeqYVGtw=";
+-  vendorHash = "sha256-ORetO5VTo94KJfC/q7TDSWoQjZUKYjrMcSMecVpu8Pw=";
++  vendorHash = "sha256-nOro2EARm/4LZ0BfX10nuhCAlPi6T91EpXGP0F9Rm04=";
  
    ldflags = [
      "-s"
