@@ -1,21 +1,15 @@
-From: "norpol" <norpol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquibase: disable analytics/telemetry which is on by default since `v4.30` (since NixOS 25.05)
-Date: Sat, 02 Aug 2025 21:42:32 +0000
-Message-ID: <426771.rc2249410416@nixpkgs.nixlore.dev>
-In-Reply-To: <426771.rc2249406652@nixpkgs.nixlore.dev>
-References: <426771@nixpkgs.nixlore.dev> <426771.rc2249406652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screen: disable tests on loongarch64
+Date: Sun, 03 Aug 2025 02:13:39 +0000
+Message-ID: <426840.merged.1754187219@nixpkgs.nixlore.dev>
+In-Reply-To: <426840@nixpkgs.nixlore.dev>
+References: <426840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426771#discussion_r2249410416
-X-GitHub-Login: norpol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426840
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/liquibase/package.nix b/pkgs/by-name/li/liquibase/package.nix
-> @@ -65,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
->        cat > $out/bin/liquibase <<EOF
->        #!/usr/bin/env bash
->        # taken from the executable script in the source
-
-Will adjust it, thought the same after commiting 😆
+Merged into master as 4c6aea256a998c83f69115a3c2e8832288dc7e11.
