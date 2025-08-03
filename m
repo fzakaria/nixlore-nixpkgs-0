@@ -1,48 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.array-api-strict: 2.4 -> 2.4.1
-Date: Sun, 03 Aug 2025 22:09:19 +0000
-Message-ID: <430779.patch.356ef43b8efc@nixpkgs.nixlore.dev>
-In-Reply-To: <430779@nixpkgs.nixlore.dev>
-References: <430779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.basswood-av: drop
+Date: Sun, 03 Aug 2025 22:11:36 +0000
+Message-ID: <430780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430779/commits/356ef43b8efce968938e202f59147007c41d7157
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430780
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/array-api-strict/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`basswood-av` has been abandoned in favor of the normal `av` package, so I dropped it.
 
-diff --git a/pkgs/development/python-modules/array-api-strict/default.nix b/pkgs/development/python-modules/array-api-strict/default.nix
-index b51a977f68c6..0fabcf0d2367 100644
---- a/pkgs/development/python-modules/array-api-strict/default.nix
-+++ b/pkgs/development/python-modules/array-api-strict/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "array-api-strict";
--  version = "2.4";
-+  version = "2.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "data-apis";
-     repo = "array-api-strict";
-     tag = version;
--    hash = "sha256-NofL9F3pQSKN9RpOlHPigLadIu5ELokwUuUMCZyhr3s=";
-+    hash = "sha256-m0uWaeUwHsWyAOxS7nxY8c+HWUhz+mOKNE4M0DsiClI=";
-   };
- 
-   postPatch = ''
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     homepage = "https://data-apis.org/array-api-strict";
--    changelog = "https://github.com/data-apis/array-api-strict/releases/tag/${version}";
-+    changelog = "https://github.com/data-apis/array-api-strict/releases/tag/${src.tag}";
-     description = "Strict, minimal implementation of the Python array API";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ berquist ];
+It was made mainly to be used by `auto-editor`, which has since been rewritten in a non-python language.
+
+IMO it is fine to drop this package without warning, but I can add a warning if anyone thinks it's needed.
+
+https://github.com/basswood-io/BasswoodAV/blob/20e21cb2e2760c22e69c2b4f46c3f0cbb1ade7dc/README.md?plain=1#L1-L2
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430780
+base-commit: 640a4169558a38dabd6801554cd72377d356a0ba
