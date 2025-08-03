@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freefilesync: 14.3 -> 14.4
-Date: Sun, 03 Aug 2025 17:08:10 +0000
-Message-ID: <429460.merged.1754240890@nixpkgs.nixlore.dev>
-In-Reply-To: <429460@nixpkgs.nixlore.dev>
-References: <429460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] audit: 4.1.0 -> 4.1.1, enable uring support and bash completions
+Date: Sun, 03 Aug 2025 17:10:38 +0000
+Message-ID: <429438.c3148567494@nixpkgs.nixlore.dev>
+In-Reply-To: <429438@nixpkgs.nixlore.dev>
+References: <429438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429460
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429438#issuecomment-3148567494
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39bea2edc47aedc541de163673429954b01ad889.
+It would be awesome if we could add a disallowedRequisites to the `lib` output so that we won't silently reintroduce bash. Thinking of this basically (not a blocker for this PR ofc): 
+
+```patch
++  __structuredAttrs = true;
++
++  outputChecks.lib.disallowedRequisites = [
++    bash
++    bashNonInteractive
++  ];
+```
