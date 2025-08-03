@@ -1,41 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whois: 5.6.3 -> 5.6.4
-Date: Sun, 03 Aug 2025 16:34:28 +0000
-Message-ID: <430691.patch.b9e9c8d7c2a3@nixpkgs.nixlore.dev>
-In-Reply-To: <430691@nixpkgs.nixlore.dev>
-References: <430691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] wolfssl: 5.7.6 -> 5.8.2
+Date: Sun, 03 Aug 2025 16:34:32 +0000
+Message-ID: <430686.r3082243883@nixpkgs.nixlore.dev>
+In-Reply-To: <430686@nixpkgs.nixlore.dev>
+References: <430686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430691/commits/b9e9c8d7c2a38684a824f525496e949882ff91d3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430686#pullrequestreview-3082243883
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/rfc1036/whois/compare/v5.6.3...v5.6.4
-(cherry picked from commit edf469d8fd8794e676de9a9b5c149a567d2440f1)
----
- pkgs/by-name/wh/whois/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wh/whois/package.nix b/pkgs/by-name/wh/whois/package.nix
-index d40fd71bc8fc..44d87d25a7b6 100644
---- a/pkgs/by-name/wh/whois/package.nix
-+++ b/pkgs/by-name/wh/whois/package.nix
-@@ -11,14 +11,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "5.6.3";
-+  version = "5.6.4";
-   pname = "whois";
- 
-   src = fetchFromGitHub {
-     owner = "rfc1036";
-     repo = "whois";
-     rev = "v${version}";
--    hash = "sha256-YJAd6s1kq2IJcR7qf7ljntLb5HgsaTH0wsoPKIMxHdg=";
-+    hash = "sha256-9c67LrpJu3cW/j1hfNhatB4nkCxMTCfHpszawGtU7ko=";
-   };
- 
-   patches = [
+Reviewed-by: vifino <vifino@users.noreply.github.com>
