@@ -1,71 +1,59 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.qbusmqttapi: 1.3.0 -> 1.4.2
-Date: Sun, 03 Aug 2025 10:45:12 +0000
-Message-ID: <430591.patch.b65f0f7dcef7@nixpkgs.nixlore.dev>
-In-Reply-To: <430591@nixpkgs.nixlore.dev>
-References: <430591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ip2asn: init at 0.1.2
+Date: Sun, 03 Aug 2025 10:46:11 +0000
+Message-ID: <430592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430591/commits/b65f0f7dcef767185e92df4c208dd3fb0f476d95
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430592
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Qbus-iot/qbusmqttapi/releases/tag/v1.4.2
----
- .../python-modules/qbusmqttapi/default.nix    | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+adds ip2asn utility for enriching IP addresses with ASN information:
+```
+$ ip2asn 8.8.8.8 1.1.1.1
+15169 | 8.8.8.8 | 8.8.8.0/24 | GOOGLE | US
+13335 | 1.1.1.1 | 1.1.1.0/24 | CLOUDFLARENET | US
+```
+## Things done
 
-diff --git a/pkgs/development/python-modules/qbusmqttapi/default.nix b/pkgs/development/python-modules/qbusmqttapi/default.nix
-index 8d32386b2047..81afcca88ab0 100644
---- a/pkgs/development/python-modules/qbusmqttapi/default.nix
-+++ b/pkgs/development/python-modules/qbusmqttapi/default.nix
-@@ -2,22 +2,35 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   lib,
--  setuptools,
-+  hatchling,
-+  aiohttp,
-+  yarl,
- }:
- 
- buildPythonPackage rec {
-   pname = "qbusmqttapi";
--  version = "1.3.0";
-+  version = "1.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Qbus-iot";
-     repo = "qbusmqttapi";
-     tag = "v${version}";
--    hash = "sha256-1Srp1FOnTw7TwE0OTY+q6R1d/M7/LH9leCUZMADE++Y=";
-+    hash = "sha256-8TNtfBxJcSwlcAgKF6Gvn+e4NGbOIE3JWBAgFKmNyKA=";
-   };
- 
--  build-system = [ setuptools ];
-+  postPatch = ''
-+    # Upstream uses a placeholder version in pyproject.toml
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '"0.0.0"' '"${version}"'
-+  '';
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    aiohttp
-+    yarl
-+  ];
- 
-   pythonImportsCheck = [ "qbusmqttapi" ];
- 
-@@ -27,6 +40,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "MQTT API for Qbus Home Automation";
-     homepage = "https://github.com/Qbus-iot/qbusmqttapi";
-+    changelog = "https://github.com/Qbus-iot/qbusmqttapi/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430592
+base-commit: 44e1a36219ea7ee19203898f2f570939d953b838
