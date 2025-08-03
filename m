@@ -1,62 +1,67 @@
 From: "Adriaan de Groot" <groot@kde.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] CMake: behave a little more modern
-Date: Sun, 03 Aug 2025 13:22:00 +0000
-Message-ID: <430636.patch.d6426b9edf44@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] Changes: pre-release housekeeping
+Date: Sun, 03 Aug 2025 13:22:01 +0000
+Message-ID: <430636.patch.bafb9c0506b5@nixpkgs.nixlore.dev>
 In-Reply-To: <430636@nixpkgs.nixlore.dev>
 References: <430636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636/commits/d6426b9edf44f6f4dcc0df356a41735c6327f261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636/commits/bafb9c0506b5d74ec11ed8533d49fa7aa2c93ad4
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- This copies in some more settings from Calamares-proper
 ---
- .../src/CMakeLists.txt                        | 25 ++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+ .../ca/calamares-nixos-extensions/src/CHANGES | 28 +++++++++++++++++++
+ .../src/CMakeLists.txt                        |  2 +-
+ 2 files changed, 29 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ca/calamares-nixos-extensions/src/CHANGES
 
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/CHANGES b/pkgs/by-name/ca/calamares-nixos-extensions/src/CHANGES
+new file mode 100644
+index 000000000000..0772b0b6ead5
+--- /dev/null
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/CHANGES
+@@ -0,0 +1,28 @@
++<!-- SPDX-FileCopyrightText: no
++     SPDX-License-Identifier: CC0-1.0
++-->
++
++This is the changelog for Calamares-Extensions. For each release, the major
++changes and contributors are listed. Note that Calamares-Extensions does not
++have a historical changelog -- this log starts with version 1.0.0.
++
++
++# 1.1.0 (2021-01-04) #
++
++This release contains contributions from (alphabetically by first name):
++ - Oliver Smith
++
++Changes and new modules in this release:
++ - *mobile* module bugfixes
++ - *mobile* module SSH daemon can be disabled
++
++
++# 1.0.0 (2020-12-05) #
++
++This release contains contributions from (alphabetically by first name):
++ - Oliver Smith
++ - ShalokShalom
++
++Initial release of Calamares-Extensions as such, with one new module
++ - *mobile*, for PostmarketOS initial configuration
++
 diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/CMakeLists.txt b/pkgs/by-name/ca/calamares-nixos-extensions/src/CMakeLists.txt
-index 2b2136ea1658..aea23327c835 100644
+index aea23327c835..f38a11734992 100644
 --- a/pkgs/by-name/ca/calamares-nixos-extensions/src/CMakeLists.txt
 +++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/CMakeLists.txt
-@@ -32,7 +32,27 @@ project(calamares-extensions
- 
- find_package(Calamares 3.2.26 REQUIRED)
- 
--find_package(YAMLCPP REQUIRED)
-+find_package(YAMLCPP REQUIRED)  # Needed to untangle some dependencies before Calamares 3.2.36
-+
-+### CMAKE SETUP
-+#
-+# Enable IN_LIST
-+if( POLICY CMP0057 )
-+    cmake_policy( SET CMP0057 NEW )
-+endif()
-+# Let ``AUTOMOC`` and ``AUTOUIC`` process ``GENERATED`` files.
-+if( POLICY CMP0071 )
-+    cmake_policy( SET CMP0071 NEW )
-+endif()
-+# Recognize more macros to trigger automoc
-+if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.10.0")
-+    list(APPEND CMAKE_AUTOMOC_MACRO_NAMES
-+        "K_PLUGIN_FACTORY_WITH_JSON"
-+        "K_EXPORT_PLASMA_DATAENGINE_WITH_JSON"
-+        "K_EXPORT_PLASMA_RUNNER"
-+    )
-+endif()
-+
- 
- ### BRANDING
+@@ -26,7 +26,7 @@
  #
-@@ -67,6 +87,9 @@ calamares_add_module_subdirectory( modules/slowpython )  # Python job
- # which builds a list of explanations; show that list.
- calamares_explain_skipped_modules( ${SKIPPED_MODULES} )
+ cmake_minimum_required(VERSION 3.3 FATAL_ERROR)
+ project(calamares-extensions
+-    VERSION 1.0.0
++    VERSION 1.1.0
+     LANGUAGES CXX
+ )
  
-+### RELEASE SUPPORT
-+#
-+#
- set( CALAMARES_VERSION ${calamares-extensions_VERSION_MAJOR}.${calamares-extensions_VERSION_MINOR}.${calamares-extensions_VERSION_PATCH} )
- # In rare cases we have hotfix-releases with a tweak
- if( calamares-extensions_VERSION_TWEAK )
