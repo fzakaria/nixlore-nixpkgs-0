@@ -1,44 +1,27 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nordic: remove broken symlinks
-Date: Sun, 03 Aug 2025 19:57:49 +0000
-Message-ID: <430733.patch.a3bf1ae457c5@nixpkgs.nixlore.dev>
-In-Reply-To: <430733@nixpkgs.nixlore.dev>
-References: <430733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: fix update script
+Date: Sun, 03 Aug 2025 19:58:35 +0000
+Message-ID: <430720.rc2250113286@nixpkgs.nixlore.dev>
+In-Reply-To: <430720.patch.6784591591db@nixpkgs.nixlore.dev>
+References: <430720@nixpkgs.nixlore.dev> <430720.patch.6784591591db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430733/commits/a3bf1ae457c5c3b4bf03c2d1f6cfd8d4f913c600
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430720#discussion_r2250113286
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 98b05e942d4649e9d97dada99c93ed6f18d32bf1)
----
- pkgs/data/themes/nordic/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/k3s/update-script.sh b/pkgs/applications/networking/cluster/k3s/update-script.sh
+> @@ -76,15 +78,16 @@ EOF
+> [...]
+> -SHA256_HASHES="$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-amd64.txt")
+> -    \n$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-arm64.txt")
+> -    \n$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-arm.txt")"
+> +SHA256_HASHES="\
+> +$($CURL "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-amd64.txt")
+> +$($CURL "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-arm64.txt")
+> +$($CURL "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-arm.txt")
+> +$($CURL "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/k3s-images.txt" | sha256sum | cut -d' ' -f1)  k3s-images.txt"
 
-diff --git a/pkgs/data/themes/nordic/default.nix b/pkgs/data/themes/nordic/default.nix
-index acd2651e5609..071b18e3a7ba 100644
---- a/pkgs/data/themes/nordic/default.nix
-+++ b/pkgs/data/themes/nordic/default.nix
-@@ -92,9 +92,6 @@ stdenvNoCC.mkDerivation rec {
- 
-   dontWrapQtApps = true;
- 
--  # FIXME: https://github.com/EliverLara/Nordic/issues/331
--  dontCheckForBrokenSymlinks = true;
--
-   installPhase = ''
-     runHook preInstall
- 
-@@ -146,6 +143,10 @@ stdenvNoCC.mkDerivation rec {
-     # each set of duplicates, reducing the installed size in about 53%
-     jdupes --quiet --link-soft --recurse $out/share
- 
-+    # FIXME: https://github.com/EliverLara/Nordic/issues/331
-+    echo "Removing broken symlinks ..."
-+    find $out -xtype l -print -delete
-+
-     runHook postInstall
-   '';
- 
+We could even think about removing the txt file in the future, it provides little value but makes things more complicated. However, it's fine for now.
