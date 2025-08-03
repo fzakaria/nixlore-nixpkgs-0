@@ -1,42 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vunnel: 0.35.1 -> 0.36.0
-Date: Sun, 03 Aug 2025 07:06:17 +0000
-Message-ID: <430549.patch.98a17f91a655@nixpkgs.nixlore.dev>
-In-Reply-To: <430549@nixpkgs.nixlore.dev>
-References: <430549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mubeng: 0.22.0 -> 0.23.0
+Date: Sun, 03 Aug 2025 07:07:09 +0000
+Message-ID: <430543.c3147783386@nixpkgs.nixlore.dev>
+In-Reply-To: <430543@nixpkgs.nixlore.dev>
+References: <430543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430549/commits/98a17f91a655c0f1e0142af560614677ce0dc6bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430543#issuecomment-3147783386
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/anchore/vunnel/compare/refs/tags/v0.35.1...refs/tags/v0.36.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/anchore/vunnel/releases/tag/v0.36.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430543`
+Commit: `03ea0c764f9087d941dc8cce6e7aaa1caeebdf3e`
+
 ---
- pkgs/by-name/vu/vunnel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/vu/vunnel/package.nix b/pkgs/by-name/vu/vunnel/package.nix
-index 5c207297b785..df133b516303 100644
---- a/pkgs/by-name/vu/vunnel/package.nix
-+++ b/pkgs/by-name/vu/vunnel/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "vunnel";
--  version = "0.35.1";
-+  version = "0.36.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = "vunnel";
-     tag = "v${version}";
--    hash = "sha256-Qxf9nUAk2NIdLhy1n//pY6RHq1Rg+PIGqN0NDuS4xj4=";
-+    hash = "sha256-dT6tBIaY2Vv/YjOkgeAIA4cYP8+BebKmMaZT1ImO7AY=";
-     leaveDotGit = true;
-   };
- 
+  :white_check_mark: 1 package built:
+
+- mubeng
