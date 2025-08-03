@@ -1,41 +1,32 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] upsies: add 'updateScript'
-Date: Sun, 03 Aug 2025 21:04:48 +0000
-Message-ID: <430760.patch.5f1e4580972e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] upsies: expose 'runtimeDeps' as passthru
+Date: Sun, 03 Aug 2025 21:04:49 +0000
+Message-ID: <430760.patch.c1cc00c2c7e2@nixpkgs.nixlore.dev>
 In-Reply-To: <430760@nixpkgs.nixlore.dev>
 References: <430760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430760/commits/5f1e4580972e622b40a8a0c1eb566097f94de517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430760/commits/c1cc00c2c7e254bb56a9a27da3c21ce9ab0d5b39
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Should make overrides easier, if someone ever needs to.
 ---
- pkgs/by-name/up/upsies/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/up/upsies/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/up/upsies/package.nix b/pkgs/by-name/up/upsies/package.nix
-index 14345ea5a0da..bcaf5ef11cad 100644
+index bcaf5ef11cad..9bdea09aefe8 100644
 --- a/pkgs/by-name/up/upsies/package.nix
 +++ b/pkgs/by-name/up/upsies/package.nix
-@@ -4,6 +4,7 @@
-   fetchpatch,
-   ffmpeg-headless,
-   mediainfo,
-+  nix-update-script,
-   oxipng,
-   python3Packages,
- }:
-@@ -91,6 +92,10 @@ python3Packages.buildPythonApplication rec {
-     (lib.makeBinPath runtimeDeps)
+@@ -93,6 +93,8 @@ python3Packages.buildPythonApplication rec {
    ];
  
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
+   passthru = {
++    inherit runtimeDeps;
 +
-   meta = with lib; {
-     description = "a toolkit for collecting, generating, normalizing and sharing video metadata";
-     homepage = "https://upsies.readthedocs.io/";
+     updateScript = nix-update-script { };
+   };
+ 
