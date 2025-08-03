@@ -1,53 +1,72 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meson: 1.8.3 -> 1.9.0
-Date: Sun, 03 Aug 2025 11:07:37 +0000
-Message-ID: <430599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meson: 1.8.3 -> 1.9.0
+Date: Sun, 03 Aug 2025 11:07:38 +0000
+Message-ID: <430599.patch.e39f60640cc9@nixpkgs.nixlore.dev>
+In-Reply-To: <430599@nixpkgs.nixlore.dev>
+References: <430599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430599/commits/e39f60640cc9215f6c5880987342f731c4560888
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/me/meson/001-fix-rpath.patch | 19 ++++++++++---------
+ pkgs/by-name/me/meson/package.nix         |  4 ++--
+ 2 files changed, 12 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430599
-base-commit: 3351f5411d0a369df8d1ca6a8ed1af59dce3cd0f
+diff --git a/pkgs/by-name/me/meson/001-fix-rpath.patch b/pkgs/by-name/me/meson/001-fix-rpath.patch
+index 29bec7903ca9..ea72b869317b 100644
+--- a/pkgs/by-name/me/meson/001-fix-rpath.patch
++++ b/pkgs/by-name/me/meson/001-fix-rpath.patch
+@@ -1,10 +1,11 @@
+---- a/mesonbuild/backend/backends.py
+-+++ b/mesonbuild/backend/backends.py
+-@@ -723,6 +723,21 @@
+-     @staticmethod
+-     def get_rpath_dirs_from_link_args(args: T.List[str]) -> T.Set[str]:
++diff --git a/mesonbuild/build.py b/mesonbuild/build.py
++index 9014d09fb..4dda63a96 100644
++--- a/mesonbuild/build.py
+++++ b/mesonbuild/build.py
++@@ -1888,6 +1888,20 @@ class BuildTarget(Target):
++     def get_rpath_dirs_from_link_args(cls, args: T.List[str]) -> T.Set[str]:
+          dirs: T.Set[str] = set()
+-+
++ 
+ +        nix_ldflags = os.environ.get('NIX_LDFLAGS', '').split()
+ +        next_is_path = False
+ +        # Try to add rpaths set by user or ld-wrapper so that they are not removed.
+@@ -19,6 +20,6 @@
+ +                    dirs.add(flag)
+ +                next_is_path = False
+ +
+-         # Match rpath formats:
+-         # -Wl,-rpath=
+-         # -Wl,-rpath,
++         for arg in args:
++             if not arg.startswith('-Wl,'):
++                 continue
+diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
+index ca0071b30231..52b186fcf432 100644
+--- a/pkgs/by-name/me/meson/package.nix
++++ b/pkgs/by-name/me/meson/package.nix
+@@ -16,14 +16,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "meson";
+-  version = "1.8.3";
++  version = "1.9.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "mesonbuild";
+     repo = "meson";
+     tag = version;
+-    hash = "sha256-Htjr/gZ4G53XY/kuGsbToZOo+ptDoNA737aaqDT1AUo=";
++    hash = "sha256-VMLcGtyJIH3jsTkHrIUhCpjwm6ljsRSyRECYhaafjD8=";
+   };
+ 
+   patches = [
