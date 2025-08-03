@@ -1,51 +1,40 @@
-From: "Defelo" <mail@defelo.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] psitransfer: 2.2.0 -> 2.3.0
-Date: Sun, 03 Aug 2025 14:39:01 +0000
-Message-ID: <430657.patch.494d0b53d9fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python313Packages.cxxheaderparser: 1.5.0 -> 1.5.4
+Date: Sun, 03 Aug 2025 14:39:02 +0000
+Message-ID: <430657.patch.cc7285d3fcc4@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/494d0b53d9fd80a3ea99dfb45d606f0f86ced49c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/cc7285d3fcc4fc2b0ee831bc24ac10ab2f35a067
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/psi-4ward/psitransfer/releases/tag/v2.3.0
-Diff: https://github.com/psi-4ward/psitransfer/compare/v2.2.0...v2.3.0
+Diff: https://github.com/robotpy/cxxheaderparser/compare/1.5.0...1.5.4
 ---
- pkgs/by-name/ps/psitransfer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/cxxheaderparser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ps/psitransfer/package.nix b/pkgs/by-name/ps/psitransfer/package.nix
-index 529d71891438..64779298eaca 100644
---- a/pkgs/by-name/ps/psitransfer/package.nix
-+++ b/pkgs/by-name/ps/psitransfer/package.nix
-@@ -8,22 +8,22 @@
+diff --git a/pkgs/development/python-modules/cxxheaderparser/default.nix b/pkgs/development/python-modules/cxxheaderparser/default.nix
+index e5e27c7c9be5..dac17827d693 100644
+--- a/pkgs/development/python-modules/cxxheaderparser/default.nix
++++ b/pkgs/development/python-modules/cxxheaderparser/default.nix
+@@ -9,14 +9,14 @@
  
- buildNpmPackage (finalAttrs: {
-   pname = "psitransfer";
--  version = "2.2.0";
-+  version = "2.3.0";
+ buildPythonPackage rec {
+   pname = "cxxheaderparser";
+-  version = "1.5.0";
++  version = "1.5.4";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "psi-4ward";
-     repo = "psitransfer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5o4QliAXgSZekIy0CNWfEuOxNl0uetL8C8RKUJ8HsNA=";
-+    hash = "sha256-XUEvR8dWwFBbZdwVM8PQnYBc17SvGF5uO04vb/nAR2A=";
+     owner = "robotpy";
+     repo = "cxxheaderparser";
+     rev = version;
+-    hash = "sha256-+Q8EaVhx8/e+37GEHW3In5tMTIMl+5MySuCLgAzTypo=";
++    hash = "sha256-56u7JPlms6ep53LsrDEkwctG2VQzmIVQyjSFLZaK95g=";
    };
  
--  npmDepsHash = "sha256-EW/Fej58LE/nbJomPtWvEjDveAUdo0jIWwC+ziN0gy0=";
-+  npmDepsHash = "sha256-BZpd/fsuV77uj2bGZcqBpIuOq3YlUw2bxovOfu8b9iE=";
- 
-   app = buildNpmPackage {
-     pname = "psitransfer-app";
-     inherit (finalAttrs) version src;
- 
--    npmDepsHash = "sha256-q7E+osWIf6VZ3JvxCXoZYeF28aMgmKP6EzQkksUUjeY=";
-+    npmDepsHash = "sha256-zEGYv6TaHzgPCB3mHP2UMh8VkFqSBdrLuP5KjuEU0p8=";
- 
-     postPatch = ''
-       # https://github.com/psi-4ward/psitransfer/pull/284
+   postPatch = ''
