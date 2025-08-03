@@ -1,29 +1,36 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobuf-language-server: init at 0.1.1
-Date: Sun, 03 Aug 2025 21:00:36 +0000
-Message-ID: <430739.rc2250134477@nixpkgs.nixlore.dev>
-In-Reply-To: <430739.patch.c9c9027c71e0@nixpkgs.nixlore.dev>
-References: <430739@nixpkgs.nixlore.dev> <430739.patch.c9c9027c71e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.cxxheaderparser: 1.5.0 -> 1.5.4
+Date: Sun, 03 Aug 2025 21:01:22 +0000
+Message-ID: <430746.c3148695861@nixpkgs.nixlore.dev>
+In-Reply-To: <430746@nixpkgs.nixlore.dev>
+References: <430746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430739#discussion_r2250134477
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430746#issuecomment-3148695861
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protobuf-language-server/package.nix b/pkgs/by-name/pr/protobuf-language-server/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "protobuf-language-server";
-> +  version = "0.1.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "lasorda";
-> +    repo = "protobuf-language-server";
-> +    rev = "v${version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430746`
+Commit: `a72966c367a28bfc111097218658e5391aafb87c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.angr
+- python312Packages.angr.dist
+- python312Packages.angrcli
+- python312Packages.angrcli.dist
+- python312Packages.angrop
+- python312Packages.angrop.dist
+- python312Packages.cxxheaderparser
+- python312Packages.cxxheaderparser.dist
+- python313Packages.cxxheaderparser
+- python313Packages.cxxheaderparser.dist
