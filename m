@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] postgresqlPackages.pgsql-http: 1.6.3 -> 1.7.0
-Date: Sun, 03 Aug 2025 15:29:09 +0000
-Message-ID: <430668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pgsql-http: 1.6.3 -> 1.7.0
+Date: Sun, 03 Aug 2025 15:29:10 +0000
+Message-ID: <430668.patch.f43edb8d263b@nixpkgs.nixlore.dev>
+In-Reply-To: <430668@nixpkgs.nixlore.dev>
+References: <430668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430668/commits/f43edb8d263bb72be59579be167867e8146fcc94
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #430329.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 492a3e5b2145db98becd387807a6aed4dcd0a7e2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/430668
-base-commit: 5fd957183ade9fa3284fdbbe0eaa24fb9fcbe47e
+ pkgs/servers/sql/postgresql/ext/pgsql-http.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pgsql-http.nix b/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
+index 6ea4fb13b678..c1ab46736b9f 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
+@@ -8,13 +8,13 @@
+ 
+ postgresqlBuildExtension (finalAttrs: {
+   pname = "pgsql-http";
+-  version = "1.6.3";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pramsey";
+     repo = "pgsql-http";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ij8BaNj2SOwDfjgLxrpLFvvPCzSahXyyckRPGmcqKtE=";
++    hash = "sha256-tgmty8ZYpSEccwQouI/Ho2M495k6DizbMaaJ0+aW03Q=";
+   };
+ 
+   buildInputs = [ curl ];
