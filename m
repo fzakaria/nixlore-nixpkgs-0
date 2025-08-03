@@ -1,43 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picocrypt-cli: 1.48 -> 1.49
-Date: Sun, 03 Aug 2025 19:18:59 +0000
-Message-ID: <430721.patch.102d152ac424@nixpkgs.nixlore.dev>
-In-Reply-To: <430721@nixpkgs.nixlore.dev>
-References: <430721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: fix update script
+Date: Sun, 03 Aug 2025 19:20:16 +0000
+Message-ID: <430720.rc2250101799@nixpkgs.nixlore.dev>
+In-Reply-To: <430720.patch.6784591591db@nixpkgs.nixlore.dev>
+References: <430720@nixpkgs.nixlore.dev> <430720.patch.6784591591db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430721/commits/102d152ac42478d176f49c262e7bf2663d8ad0f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430720#discussion_r2250101799
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picocrypt-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/k3s/update-script.sh b/pkgs/applications/networking/cluster/k3s/update-script.sh
+> @@ -76,15 +76,16 @@ EOF
+> [...]
+> -SHA256_HASHES="$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-amd64.txt")
+> -    \n$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-arm64.txt")
+> -    \n$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-arm.txt")"
+> +SHA256_HASHES="\
+> +$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-amd64.txt")
+> +$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-arm64.txt")
+> +$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/sha256sum-arm.txt")
+> +$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/k3s-images.txt" | sha256sum | cut -d' ' -f1)  k3s-images.txt"
 
-diff --git a/pkgs/by-name/pi/picocrypt-cli/package.nix b/pkgs/by-name/pi/picocrypt-cli/package.nix
-index 37496753a2e2..5c0a61a5e3f0 100644
---- a/pkgs/by-name/pi/picocrypt-cli/package.nix
-+++ b/pkgs/by-name/pi/picocrypt-cli/package.nix
-@@ -6,17 +6,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "picocrypt-cli";
--  version = "1.48";
-+  version = "1.49";
- 
-   src = fetchFromGitHub {
-     owner = "Picocrypt";
-     repo = "CLI";
-     tag = finalAttrs.version;
--    hash = "sha256-A/04tuDwB2nAGWOWNEPt87lwAR/5Co/IjjV7xIcRxUo=";
-+    hash = "sha256-r+ySKCVRPYHY+8s6uCj2ZQyMArccPjpa4d4lvYjrmmU=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/picocrypt";
--  vendorHash = "sha256-iVbfvV3BqK40uU9kQaqgIsHmX8i7w1M1MIxnknDP6AM=";
-+  vendorHash = "sha256-HscCZ6z/tGLNlm6AjYmAG156LS3VGeye12eyeqYVGtw=";
- 
-   ldflags = [
-     "-s"
+```suggestion
+$(curl -L "https://github.com/k3s-io/k3s/releases/download/v${K3S_VERSION}/k3s-images.txt" | sha256sum | cut -d' ' -f1)  k3s-images.txt"
+```
+I manually inject `k3s-images.txt` hash here. Is this expected? I have no idea how this hash was being generated before. I don't know how the hash was being injected without the hash here. If you know, please let me know! I'm slow at these things.
