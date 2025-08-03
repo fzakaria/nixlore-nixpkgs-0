@@ -1,53 +1,71 @@
-From: "thattemperature" <thattemperature@users.noreply.github.com>
+From: "thattemperature" <2719023332@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.eaf-pyqterminal: init at 0-unstable-2025-05-05
-Date: Sun, 03 Aug 2025 13:51:51 +0000
-Message-ID: <430645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.eaf-pyqterminal: init at 0-unstable-2025-05-05
+Date: Sun, 03 Aug 2025 13:51:52 +0000
+Message-ID: <430645.patch.d002177cd337@nixpkgs.nixlore.dev>
+In-Reply-To: <430645@nixpkgs.nixlore.dev>
+References: <430645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430645/commits/d002177cd33765d25eee9f3dd72c08af160039cc
 X-GitHub-Login: thattemperature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../eaf-pyqterminal/package.nix               | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-pyqterminal/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430645
-base-commit: 5ae03280732f3c19cc112264313902fc97218ad2
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-pyqterminal/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-pyqterminal/package.nix
+new file mode 100644
+index 000000000000..0a2c88784518
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-pyqterminal/package.nix
+@@ -0,0 +1,46 @@
++{
++  # Basic
++  lib,
++  melpaBuild,
++  fetchFromGitHub,
++  # Updater
++  unstableGitUpdater,
++}:
++
++melpaBuild {
++
++  pname = "eaf-pyqterminal";
++  version = "0-unstable-2025-05-05";
++
++  src = fetchFromGitHub {
++    owner = "mumu-lhl";
++    repo = "eaf-pyqterminal";
++    rev = "db947f136660adc4c3883b332f4465af82e4c9da";
++    hash = "sha256-0BH29XvBzJPgJBFSKHiKSLo/dpj5rixg7+u+LDpB5+U=";
++  };
++
++  files = ''
++    ("*.el"
++     "*.py")
++  '';
++
++  passthru = {
++    updateScript = unstableGitUpdater { };
++    eafPythonDeps =
++      ps: with ps; [
++        pyte
++        psutil
++      ];
++    eafOtherDeps = [ ];
++  };
++
++  meta = {
++    description = "Terminal written in PyQt6 for the EAF";
++    homepage = "https://github.com/mumu-lhl/eaf-pyqterminal";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
++      thattemperature
++    ];
++  };
++
++}
