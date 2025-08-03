@@ -1,62 +1,58 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] w3m: use finalAttrs
-Date: Sun, 03 Aug 2025 10:05:00 +0000
-Message-ID: <430585.patch.76d0ab5d7479@nixpkgs.nixlore.dev>
-In-Reply-To: <430585@nixpkgs.nixlore.dev>
-References: <430585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amazonka: 2.0-unstable-2025-01-23 -> 2.0-unstable-2025-04-16
+Date: Sun, 03 Aug 2025 10:09:04 +0000
+Message-ID: <430586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430585/commits/76d0ab5d74796392aabd37454c4dfee142f99a4e
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430586
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/w3/w3m/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+This is the most conservative update to include the containers >= 0.7 change which we need. From the commit messages in between, changes seemed harmless:
+https://github.com/brendanhay/amazonka/compare/f3a7fca02fdbb...7645bd335f0089
 
-diff --git a/pkgs/by-name/w3/w3m/package.nix b/pkgs/by-name/w3/w3m/package.nix
-index 45c1d92b7b83..7e26071c6dc6 100644
---- a/pkgs/by-name/w3/w3m/package.nix
-+++ b/pkgs/by-name/w3/w3m/package.nix
-@@ -38,14 +38,14 @@ let
-     '';
-   };
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "w3m";
-   version = "0.5.4";
- 
-   src = fetchFromSourcehut {
-     owner = "~rkta";
-     repo = "w3m";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-A11vHFiyotFncqWRiljRJbHO1wEzmWTEh1DOel803q4=";
-   };
- 
-@@ -120,14 +120,14 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = false;
- 
-   passthru.tests.version = testers.testVersion {
--    inherit version;
-+    inherit (finalAttrs) version;
-     package = w3m;
-     command = "w3m -version";
-   };
- 
-   meta = {
-     homepage = "https://git.sr.ht/~rkta/w3m";
--    changelog = "https://git.sr.ht/~rkta/w3m/tree/v${version}/item/NEWS";
-+    changelog = "https://git.sr.ht/~rkta/w3m/tree/v${finalAttrs.version}/item/NEWS";
-     description = "Text-mode web browser";
-     maintainers = with lib.maintainers; [
-       anthonyroussel
-@@ -137,4 +137,4 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.mit;
-     mainProgram = "w3m";
-   };
--}
-+})
+cc @akshaymankar
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430586
+base-commit: 5fa8956b96019c043c6ef8876d1372481a13a362
