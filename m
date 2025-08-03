@@ -1,57 +1,92 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages.tblgen: only install the tools we use
-Date: Sun, 03 Aug 2025 21:44:14 +0000
-Message-ID: <430770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages.tblgen: only install the tools we use
+Date: Sun, 03 Aug 2025 21:44:15 +0000
+Message-ID: <430770.patch.cbe92242d016@nixpkgs.nixlore.dev>
+In-Reply-To: <430770@nixpkgs.nixlore.dev>
+References: <430770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430770/commits/cbe92242d016a6d87f17411ab1286a50d5d30b48
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise we install a weird `update_core_linalg_named_ops.sh` maintainer script that refers to the build directory.
+Otherwise we install a weird `update_core_linalg_named_ops.sh`
+maintainer script that refers to the build directory.
 
-There are explicit install targets for some of these and probably better ways we could install the others, but the Clang derivation also just explicitly copies a bunch of them, so meh.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+There are explicit install targets for some of these and probably
+better ways we could install the others, but the Clang derivation
+also just explicitly copies a bunch of them, so meh.
 ---
+ .../compilers/llvm/common/tblgen.nix          | 42 +++++++++++--------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430770
-base-commit: f17dc1e31b29a4d06821640972efccafba4117f6
+diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
+index beebce95d021..33409745e0d4 100644
+--- a/pkgs/development/compilers/llvm/common/tblgen.nix
++++ b/pkgs/development/compilers/llvm/common/tblgen.nix
+@@ -56,12 +56,31 @@ let
+     else
+       src;
+ 
++  # List of tablegen targets.
++  targets = [
++    "clang-tblgen"
++    "llvm-tblgen"
++  ]
++  ++ lib.optionals (lib.versionAtLeast release_version "15") [
++    "clang-tidy-confusable-chars-gen"
++  ]
++  ++ lib.optionals (lib.versionAtLeast release_version "16") [
++    "mlir-tblgen"
++  ]
++  ++
++    lib.optionals ((lib.versionAtLeast release_version "15") && (lib.versionOlder release_version "20"))
++      [
++        "clang-pseudo-gen" # Removed in LLVM 20 @ ed8f78827895050442f544edef2933a60d4a7935.
++      ];
++
+   self = stdenv.mkDerivation (finalAttrs: {
+     inherit pname version patches;
+ 
+     src = src';
+     sourceRoot = "${finalAttrs.src.name}/llvm";
+ 
++    __structuredAttrs = true;
++
+     postPatch = ''
+       (
+         cd ../clang
+@@ -100,26 +119,13 @@ let
+     ]
+     ++ devExtraCmakeFlags;
+ 
+-    # List of tablegen targets.
+-    ninjaFlags = [
+-      "clang-tblgen"
+-      "llvm-tblgen"
+-    ]
+-    ++ lib.optionals (lib.versionAtLeast release_version "15") [
+-      "clang-tidy-confusable-chars-gen"
+-    ]
+-    ++ lib.optionals (lib.versionAtLeast release_version "16") [
+-      "mlir-tblgen"
+-    ]
+-    ++
+-      lib.optionals ((lib.versionAtLeast release_version "15") && (lib.versionOlder release_version "20"))
+-        [
+-          "clang-pseudo-gen" # Removed in LLVM 20 @ ed8f78827895050442f544edef2933a60d4a7935.
+-        ];
++    ninjaFlags = targets;
++
++    inherit targets;
+ 
+     installPhase = ''
+-      mkdir -p $out
+-      cp -ar bin $out/bin
++      mkdir -p $out/bin
++      cp "''${targets[@]/#/bin/}" $out/bin
+     '';
+   });
+ in
