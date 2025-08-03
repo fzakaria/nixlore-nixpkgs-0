@@ -1,19 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "AlexNabokikh" <AlexNabokikh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] floorp: disable LTO
-Date: Sun, 03 Aug 2025 18:57:59 +0000
-Message-ID: <430665.r3082323504@nixpkgs.nixlore.dev>
-In-Reply-To: <430665@nixpkgs.nixlore.dev>
-References: <430665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ulauncher: Fix insecure dependencies
+Date: Sun, 03 Aug 2025 18:58:02 +0000
+Message-ID: <430713.closed.1754247482@nixpkgs.nixlore.dev>
+In-Reply-To: <430713@nixpkgs.nixlore.dev>
+References: <430713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430665#pullrequestreview-3082323504
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430713
+X-GitHub-Login: AlexNabokikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Usual smoke-testing.
-
-Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
+Closed without merging.
