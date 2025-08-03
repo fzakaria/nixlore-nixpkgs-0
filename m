@@ -1,110 +1,32 @@
-From: "Felix Albrigtsen" <felix@albrigtsen.it>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hashcat: patch helper scripts
-Date: Sun, 03 Aug 2025 13:07:52 +0000
-Message-ID: <430633.patch.fcf423533e4c@nixpkgs.nixlore.dev>
-In-Reply-To: <430633@nixpkgs.nixlore.dev>
-References: <430633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.automower-ble: 0.2.1 -> 0.2.7
+Date: Sun, 03 Aug 2025 13:08:00 +0000
+Message-ID: <430601.c3148413061@nixpkgs.nixlore.dev>
+In-Reply-To: <430601@nixpkgs.nixlore.dev>
+References: <430601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430633/commits/fcf423533e4c1378ebc4c6e79801a0eab3b6bff7
-X-GitHub-Login: felixalbrigtsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430601#issuecomment-3148413061
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ha/hashcat/0001-python-shebangs.patch     | 42 +++++++++++++++++++
- pkgs/by-name/ha/hashcat/package.nix           | 17 ++++++++
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/ha/hashcat/0001-python-shebangs.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/hashcat/0001-python-shebangs.patch b/pkgs/by-name/ha/hashcat/0001-python-shebangs.patch
-new file mode 100644
-index 000000000000..d9715b864036
---- /dev/null
-+++ b/pkgs/by-name/ha/hashcat/0001-python-shebangs.patch
-@@ -0,0 +1,42 @@
-+diff --git a/tools/bitlocker2hashcat.py b/tools/bitlocker2hashcat.py
-+index f7501a37b..a72fb8c78 100755
-+--- a/tools/bitlocker2hashcat.py
-++++ b/tools/bitlocker2hashcat.py
-+@@ -1,3 +1,5 @@
-++#!/usr/bin/env python3
-++
-+ # Construct a hash for use with hashcat mode 22100
-+ # Usage: python3 bitlocker2hashcat.py <bitlocker_image> -o <bitlocker_partition_offset>
-+ # Hashcat supports modes $bitlocker$0$ and $bitlocker$1$ and therefore this script will output hashes that relate to a VMK protected by a user password only.
-+diff --git a/tools/keybag2hashcat.py b/tools/keybag2hashcat.py
-+index 83da25c5e..6a30384ac 100755
-+--- a/tools/keybag2hashcat.py
-++++ b/tools/keybag2hashcat.py
-+@@ -1,3 +1,5 @@
-++#!/usr/bin/env python3
-++
-+ import argparse
-+ import logging
-+ import sys
-+diff --git a/tools/shiro1-to-hashcat.py b/tools/shiro1-to-hashcat.py
-+old mode 100755
-+new mode 100644
-+index 9619530ef..86ee8e502
-+--- a/tools/shiro1-to-hashcat.py
-++++ b/tools/shiro1-to-hashcat.py
-+@@ -1,3 +1,5 @@
-++#!/usr/bin/env python3
-++
-+ import os
-+ import re
-+ import glob
-+diff --git a/tools/veeamvbk2hashcat.py b/tools/veeamvbk2hashcat.py
-+index e8d6ac05c..5f6d1977a 100755
-+--- a/tools/veeamvbk2hashcat.py
-++++ b/tools/veeamvbk2hashcat.py
-+@@ -1,3 +1,5 @@
-++#!/usr/bin/env python3
-++
-+ import argparse
-+ import binascii
-+ 
-diff --git a/pkgs/by-name/ha/hashcat/package.nix b/pkgs/by-name/ha/hashcat/package.nix
-index ddc90d75be08..c4f8f9f6b295 100644
---- a/pkgs/by-name/ha/hashcat/package.nix
-+++ b/pkgs/by-name/ha/hashcat/package.nix
-@@ -10,6 +10,8 @@
-   minizip,
-   opencl-headers,
-   ocl-icd,
-+  perl,
-+  python3,
-   xxHash,
-   zlib,
-   libiconv,
-@@ -24,6 +26,10 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-hCtx0NNLAgAFiCR6rp/smg/BMnfyzTpqSSWw8Jszv3U=";
-   };
- 
-+  patches = [
-+    ./0001-python-shebangs.patch
-+  ];
-+
-   postPatch = ''
-      # MACOSX_DEPLOYMENT_TARGET is defined by the enviroment
-      # Remove hardcoded paths on darwin
-@@ -44,6 +50,17 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     minizip
-     opencl-headers
-+    perl
-+    (python3.withPackages (
-+      ps: with ps; [
-+        # leveldb # Required for bitwarden2hashcat.py, broken since python 3.12 https://github.com/NixOS/nixpkgs/pull/342756
-+        protobuf
-+        pyasn1
-+        pycryptodome
-+        python-snappy
-+        simplejson
-+      ]
-+    ))
-     xxHash
-     zlib
-   ]
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430601`
+Commit: `9c81a9073fda5cdb2c10fe20ec8378561b69e3ab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- home-assistant-component-tests.gardena_bluetooth
+- home-assistant-component-tests.husqvarna_automower_ble
+- python312Packages.automower-ble
+- python312Packages.automower-ble.dist
+- python313Packages.automower-ble
+- python313Packages.automower-ble.dist
