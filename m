@@ -1,33 +1,33 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Linux Kernel 6.16
-Date: Sun, 03 Aug 2025 18:31:12 +0000
-Message-ID: <429888.c3148619602@nixpkgs.nixlore.dev>
-In-Reply-To: <429888@nixpkgs.nixlore.dev>
-References: <429888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-authenticator: init at 1.0.0
+Date: Sun, 03 Aug 2025 18:35:55 +0000
+Message-ID: <429909.rc2250088049@nixpkgs.nixlore.dev>
+In-Reply-To: <429909.rc2246767698@nixpkgs.nixlore.dev>
+References: <429909@nixpkgs.nixlore.dev> <429909.rc2246767698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429888#issuecomment-3148619602
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429909#discussion_r2250088049
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I found that overriding the nativeBuildInputs and the postPatch hooks fixes the error and installs the package correctly.
+> diff --git a/pkgs/by-name/pr/proton-authenticator/package.nix b/pkgs/by-name/pr/proton-authenticator/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Two-factor authentication manager with optional sync";
+> +    homepage = "https://proton.me/authenticator";
+> +    license = lib.licenses.gpl3Plus;
 
-Thanks!  Using your approach I was able to create the following, which works without an overlay:
-```nix
-  environment.systemPackages =
-    (with pkgs; [
-      (linux-manual.overrideAttrs {
-        nativeBuildInputs = with pkgs; [
-          perl
-          python3
-        ];
-        postPatch = ''
-          chmod +x scripts/kernel-doc.py scripts/split-man.pl
-          patchShebangs --build \
-            scripts/kernel-doc.py \
-            scripts/split-man.pl
-        '';
-      })
-```
+The code for common libraries as well as Android & iOS apps is available here under GPL 3.0:
+https://github.com/protonpass/proton-pass-common/tree/main
+https://github.com/protonpass/android-authenticator
+https://github.com/protonpass/ios-authenticator
+
+What's missing is the Tauri wrapper for the desktop app, however.
+To be on the safe side I marked it as unfree for now.
