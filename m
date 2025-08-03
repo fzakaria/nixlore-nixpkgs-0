@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] ocamlPackages.fmt: 0.10.0 -> 0.11.0
-Date: Sun, 03 Aug 2025 14:39:08 +0000
-Message-ID: <430657.patch.351a39d931f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] gnome-commander: fix build by temporarily disable gtest
+Date: Sun, 03 Aug 2025 14:39:09 +0000
+Message-ID: <430657.patch.d4e87784e014@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/351a39d931f6a6e32ef67263f26efa904e878f61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/d4e87784e01453c3b50ca9c9fe759a51b3ab0441
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/fmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gn/gnome-commander/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/fmt/default.nix b/pkgs/development/ocaml-modules/fmt/default.nix
-index b46f9acd8800..d33e709f731a 100644
---- a/pkgs/development/ocaml-modules/fmt/default.nix
-+++ b/pkgs/development/ocaml-modules/fmt/default.nix
-@@ -14,12 +14,12 @@ if lib.versionOlder ocaml.version "4.08" then
- else
+diff --git a/pkgs/by-name/gn/gnome-commander/package.nix b/pkgs/by-name/gn/gnome-commander/package.nix
+index faab9a0cfadf..d714f1ea93c4 100644
+--- a/pkgs/by-name/gn/gnome-commander/package.nix
++++ b/pkgs/by-name/gn/gnome-commander/package.nix
+@@ -53,9 +53,14 @@ stdenv.mkDerivation (finalAttrs: {
+     taglib
+     poppler
+     samba
+-    gtest
+   ];
  
-   stdenv.mkDerivation rec {
--    version = "0.10.0";
-+    version = "0.11.0";
-     pname = "ocaml${ocaml.version}-fmt";
- 
-     src = fetchurl {
-       url = "https://erratique.ch/software/fmt/releases/fmt-${version}.tbz";
--      sha256 = "sha256-eDgec+FW2F85LzfkKFqsmYd3MWWZsBIXMhlXT3xdKZc=";
-+      sha256 = "sha256-hXz9R6VLUkKc2bPiZl5EFzzRvTtDW+znFy+YStU3ahs=";
-     };
- 
-     nativeBuildInputs = [
++  mesonFlags = [ (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck) ];
++
++  checkInputs = [ gtest ];
++
++  doCheck = false; # gtest requires C/C++17 but the project is written in C/C++11
++
+   meta = {
+     description = "Fast and powerful twin-panel file manager for the Linux desktop";
+     homepage = "https://gcmd.github.io";
