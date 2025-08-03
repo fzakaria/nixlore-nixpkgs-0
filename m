@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes: 25.7.8 -> 25.7.9
-Date: Sun, 03 Aug 2025 03:02:46 +0000
-Message-ID: <430519.patch.a26223668fd0@nixpkgs.nixlore.dev>
-In-Reply-To: <430519@nixpkgs.nixlore.dev>
-References: <430519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gamma-launcher: init at 2.5
+Date: Sun, 03 Aug 2025 03:02:52 +0000
+Message-ID: <430510.rc2249501069@nixpkgs.nixlore.dev>
+In-Reply-To: <430510.patch.d24a50147c89@nixpkgs.nixlore.dev>
+References: <430510@nixpkgs.nixlore.dev> <430510.patch.d24a50147c89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430519/commits/a26223668fd0830249592ed6cacad4c89cbf4f19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430510#discussion_r2249501069
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qo/qownnotes/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/python-unrar/default.nix b/pkgs/development/python-modules/python-unrar/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  pname = "python-unrar";
+> +  version = "0.4";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    pname = "unrar";
+> +    inherit version;
+> +    sha256 = "sha256-skRHpbkwJL5gDvglVmi6I6MPRRF2V3tpFVnqE1n30WQ=";
 
-diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
-index 264c54b95217..f3cf89c0ef7c 100644
---- a/pkgs/by-name/qo/qownnotes/package.nix
-+++ b/pkgs/by-name/qo/qownnotes/package.nix
-@@ -18,11 +18,11 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qownnotes";
-   appname = "QOwnNotes";
--  version = "25.7.8";
-+  version = "25.7.9";
- 
-   src = fetchurl {
-     url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
--    hash = "sha256-NPejWX8/Wekbp6ht1i0MayC6R/9TBykQ2cqXAsqR1CY=";
-+    hash = "sha256-rcBuGkoRel998i34e1kO8h/lqMZtgKnAipKGEF6xrhs=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    hash = "sha256-skRHpbkwJL5gDvglVmi6I6MPRRF2V3tpFVnqE1n30WQ=";
+```
