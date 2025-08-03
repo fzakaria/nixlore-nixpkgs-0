@@ -1,61 +1,92 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.basswood-av: drop
-Date: Sun, 03 Aug 2025 22:11:36 +0000
-Message-ID: <430780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.basswood-av: drop
+Date: Sun, 03 Aug 2025 22:11:37 +0000
+Message-ID: <430780.patch.eb25c872ac7e@nixpkgs.nixlore.dev>
+In-Reply-To: <430780@nixpkgs.nixlore.dev>
+References: <430780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430780/commits/eb25c872ac7e627a3b20ff59aa33b7d44cc2d4e5
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`basswood-av` has been abandoned in favor of the normal `av` package, so I dropped it.
-
-It was made mainly to be used by `auto-editor`, which has since been rewritten in a non-python language.
-
-IMO it is fine to drop this package without warning, but I can add a warning if anyone thinks it's needed.
-
-https://github.com/basswood-io/BasswoodAV/blob/20e21cb2e2760c22e69c2b4f46c3f0cbb1ade7dc/README.md?plain=1#L1-L2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/basswood-av/default.nix    | 40 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/basswood-av/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430780
-base-commit: 640a4169558a38dabd6801554cd72377d356a0ba
+diff --git a/pkgs/development/python-modules/basswood-av/default.nix b/pkgs/development/python-modules/basswood-av/default.nix
+deleted file mode 100644
+index 4772e40358bb..000000000000
+--- a/pkgs/development/python-modules/basswood-av/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  setuptools,
+-  pkg-config,
+-  cython,
+-  ffmpeg,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "basswood-av";
+-  version = "15.2.1";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "basswood-io";
+-    repo = "BasswoodAV";
+-    tag = version;
+-    hash = "sha256-GWNMPiNk8nSSm45EaRm1Te0PpCNPSYf62WbPYFY/9H8=";
+-  };
+-
+-  build-system = [
+-    setuptools
+-    cython
+-  ];
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [ ffmpeg ];
+-
+-  pythonImportsCheck = [ "bv" ];
+-
+-  meta = {
+-    description = "Python bindings for ffmpeg libraries";
+-    homepage = "https://github.com/basswood-io/BasswoodAV";
+-    license = lib.licenses.bsd3;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 912f98d9518d..03ffbcee148f 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -72,6 +72,7 @@ mapAliases {
+   autotrash = throw "'autotrash' has been renamed to/replaced by 'super.pkgs.autotrash'"; # Converted to throw 2025-10-29
+   Babel = throw "'Babel' has been renamed to/replaced by 'babel'"; # Converted to throw 2025-10-29
+   backports_shutil_get_terminal_size = throw "'backports_shutil_get_terminal_size' has been renamed to/replaced by 'backports-shutil-get-terminal-size'"; # Converted to throw 2025-10-29
++  basewood-av = throw "'basewood-av' has been removed due to being archived upstream and unused"; # added 2025-11-26
+   bash_kernel = throw "'bash_kernel' has been renamed to/replaced by 'bash-kernel'"; # Converted to throw 2025-10-29
+   beancount_docverif = throw "'beancount_docverif' has been renamed to/replaced by 'beancount-docverif'"; # Converted to throw 2025-10-29
+   beets-stable = lib.warn "beets-stable was aliased to beets, since upstream releases are frequent nowadays" self.beets; # added 2025-10-16
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f22805eed7cc..dc0495a10c4c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1750,8 +1750,6 @@ self: super: with self; {
+ 
+   basiciw = callPackage ../development/python-modules/basiciw { };
+ 
+-  basswood-av = callPackage ../development/python-modules/basswood-av { };
+-
+   batchgenerators = callPackage ../development/python-modules/batchgenerators { };
+ 
+   batchspawner = callPackage ../development/python-modules/batchspawner { };
