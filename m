@@ -1,17 +1,17 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql18Packages: fix build or mark as broken
-Date: Sun, 03 Aug 2025 16:26:37 +0000
-Message-ID: <429371.c3148533236@nixpkgs.nixlore.dev>
-In-Reply-To: <429371@nixpkgs.nixlore.dev>
-References: <429371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] [haskell-updates] ghc: 9.8.4 -> 9.10.2 / stackage LTS 23.27 -> LTS 24.2
+Date: Sun, 03 Aug 2025 16:29:54 +0000
+Message-ID: <429212.c3148535404@nixpkgs.nixlore.dev>
+In-Reply-To: <429212@nixpkgs.nixlore.dev>
+References: <429212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429371#issuecomment-3148533236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429212#issuecomment-3148535404
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We currently have not marked *any* extension as broken on PG 18, except when they were broken on PG 17 already. I'd say we can either keep all of them without the broken marker to see where they end up after PG 18 progresses through RCs and the final release - or we mark *all* of them as broken now.
+> The question is whether we want to do this right away.
 
-I'm in favor of not marking them broken right now.
+I know I'm late to the party, but I am concerned about the increasing drift between `haskellPackages` and `pkgsStatic.haskellPackages`, because the latter is still pinned to GHC 9.4. I think we should fix TH on `pkgsStatic` first, before doing another bump of the default GHC version, especially considering that we have a ready to go PR for the fix by now.
