@@ -1,19 +1,15 @@
-From: "themadbit" <themadbit@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corestore: 7.1.0 -> 7.4.5
-Date: Sun, 03 Aug 2025 16:35:53 +0000
-Message-ID: <430630.r3082245538@nixpkgs.nixlore.dev>
-In-Reply-To: <430630@nixpkgs.nixlore.dev>
-References: <430630@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lixPackageSets.git.lix
+Date: Sun, 03 Aug 2025 16:37:02 +0000
+Message-ID: <430689.c3148538917@nixpkgs.nixlore.dev>
+In-Reply-To: <430689@nixpkgs.nixlore.dev>
+References: <430689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430630#pullrequestreview-3082245538
-X-GitHub-Login: themadbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430689#issuecomment-3148538917
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Yes, upstream is not willing to maintain the lock file. Diff LGTM
-
-Reviewed-by: themadbit <themadbit@users.noreply.github.com>
+I believe this issue is already fixed upstream, so the only thing that needs to be done is https://github.com/NixOS/nixpkgs/pull/424775 being merged.
