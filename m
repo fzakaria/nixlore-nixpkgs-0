@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sipsimple: init at 5.3.3.2
-Date: Sun, 03 Aug 2025 23:13:39 +0000
-Message-ID: <428896.c3148764362@nixpkgs.nixlore.dev>
-In-Reply-To: <428896@nixpkgs.nixlore.dev>
-References: <428896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.mcp: 1.9.4 -> 1.12.2, and fix dependent packages build failures
+Date: Sun, 03 Aug 2025 23:21:12 +0000
+Message-ID: <428733.c3148768672@nixpkgs.nixlore.dev>
+In-Reply-To: <428733@nixpkgs.nixlore.dev>
+References: <428733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428896#issuecomment-3148764362
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428733#issuecomment-3148768672
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe add `"aarch64-linux"` to `meta.badPlatforms` along with a comment mentioning the error message.
+💥 Nice work @bryanhonof!
