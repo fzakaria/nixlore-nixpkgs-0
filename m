@@ -1,20 +1,32 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] signal-desktop: 7.62.0 -> 7.64.0
-Date: Sun, 03 Aug 2025 13:43:01 +0000
-Message-ID: <430644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] signal-desktop: remove useFetchCargoVendor usage
+Date: Sun, 03 Aug 2025 13:43:02 +0000
+Message-ID: <430644.patch.b688c0aae68e@nixpkgs.nixlore.dev>
+In-Reply-To: <430644@nixpkgs.nixlore.dev>
+References: <430644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430644/commits/b688c0aae68efb1153b15a414472126445749bee
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #429982 (and part of a treewide) to `release-25.05`.
-
-- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 398b16e16cc688d8ffcf820d1ec50a55da44a108)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/430644
-base-commit: 1d7a93f804c9c50a57f8530006bf9adaf71e5e97
+ pkgs/by-name/si/signal-desktop/libsignal-node.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/si/signal-desktop/libsignal-node.nix b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
+index 4af072e02a88..5bcff1b97190 100644
+--- a/pkgs/by-name/si/signal-desktop/libsignal-node.nix
++++ b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     tag = "v${finalAttrs.version}";
+     hash = "sha256-8V+q28hv7LDsS3SdH27PVHtnAneB55xYqFkhRapkcOI=";
+   };
+-  useFetchCargoVendor = true;
++
+   cargoHash = "sha256-z8PbpE+kID+kOmlimuvxTrzoWpbWTKpP6HHnhZDATWM=";
+ 
+   npmRoot = "node";
