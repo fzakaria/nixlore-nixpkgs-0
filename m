@@ -1,15 +1,27 @@
-From: "dyfrgi" <dyfrgi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Linux Kernel 6.16
-Date: Sun, 03 Aug 2025 19:10:34 +0000
-Message-ID: <429888.c3148641010@nixpkgs.nixlore.dev>
-In-Reply-To: <429888@nixpkgs.nixlore.dev>
-References: <429888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] prosody: 0.12.4 -> 13.0.2, fix nixos test
+Date: Sun, 03 Aug 2025 19:15:16 +0000
+Message-ID: <429967.rc2250100500@nixpkgs.nixlore.dev>
+In-Reply-To: <429967.rc2249246009@nixpkgs.nixlore.dev>
+References: <429967@nixpkgs.nixlore.dev> <429967.rc2249246009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429888#issuecomment-3148641010
-X-GitHub-Login: dyfrgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429967#discussion_r2250100500
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this, along with a bunch of other related bugs, is fixed by https://github.com/NixOS/nixpkgs/pull/430657. Ah, and that's a PR from a commenter above here.
+> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+> @@ -989,12 +972,14 @@ in
+> [...]
+>            User = cfg.user;
+>            Group = cfg.group;
+> -          Type = "forking";
+> +          Type = "simple";
+>            RuntimeDirectory = [ "prosody" ];
+>            PIDFile = "/run/prosody/prosody.pid";
+> -          ExecStart = "${cfg.package}/bin/prosodyctl start";
+> +          ExecStart = "${lib.getExe cfg.package} -F";
+
+This would break prosodyctl
