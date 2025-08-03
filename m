@@ -1,30 +1,33 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "fcodes0" <fcodes0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v4l-utils: fix cross-compilation
-Date: Sun, 03 Aug 2025 15:50:01 +0000
-Message-ID: <429900.rc2250027466@nixpkgs.nixlore.dev>
-In-Reply-To: <429900.rc2249993482@nixpkgs.nixlore.dev>
-References: <429900@nixpkgs.nixlore.dev> <429900.rc2249993482@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Linux Kernel 6.16
+Date: Sun, 03 Aug 2025 15:51:39 +0000
+Message-ID: <429888.c3148508646@nixpkgs.nixlore.dev>
+In-Reply-To: <429888@nixpkgs.nixlore.dev>
+References: <429888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429900#discussion_r2250027466
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429888#issuecomment-3148508646
+X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/v4l-utils/default.nix b/pkgs/os-specific/linux/v4l-utils/default.nix
-> @@ -19,10 +19,10 @@
->    withUtils ? true,
->    withGUI ? true,
->    alsa-lib,
-> -  qt5compat,
-> -  qtbase,
->    libGLU,
-> -  wrapQtAppsHook,
-> +  qt6Packages,
-
-@bjornfor  It already qt6, I just streamlined it to plain callPackages (it correct if I remember right, and allow move to `by-name` hierarchy in future)
+I found that overriding the nativeBuildInputs and the postPatch hooks fixes the error and installs the package correctly.
 ```
--   v4l-utils = qt6.callPackage ../os-specific/linux/v4l-utils { };
-+   v4l-utils = callPackage ../os-specific/linux/v4l-utils { };
+nixpkgs.overlays = [ 
+   (final: prev: {
+      linux-manual = prev.linux-manual.overrideAttrs (old: {
+        nativeBuildInputs = [
+          prev.perl
+          prev.python3
+        ];
+        postPatch = ''
+          chmod +x scripts/kernel-doc.py scripts/split-man.pl
+          patchShebangs --build \
+            scripts/kernel-doc.py \
+            scripts/split-man.pl
+          '';
+      });
+    })
+];
 ```
