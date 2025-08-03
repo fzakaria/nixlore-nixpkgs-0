@@ -1,43 +1,32 @@
 From: "Adriaan de Groot" <groot@kde.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] Docs: badge for Matrix
-Date: Sun, 03 Aug 2025 13:22:55 +0000
-Message-ID: <430636.patch.e5fb6e71508e@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] CMake: bump required Calamares version
+Date: Sun, 03 Aug 2025 13:22:56 +0000
+Message-ID: <430636.patch.eae41d0bf67d@nixpkgs.nixlore.dev>
 In-Reply-To: <430636@nixpkgs.nixlore.dev>
 References: <430636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636/commits/e5fb6e71508e0086bd5b18023034b9da1aa99fac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636/commits/eae41d0bf67d16110a4537775a09e6a60f61c2f4
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We need the latest version with new failure-enum values.
 ---
- .../by-name/ca/calamares-nixos-extensions/src/CONTRIBUTING.md | 4 ++--
- pkgs/by-name/ca/calamares-nixos-extensions/src/README.md      | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ca/calamares-nixos-extensions/src/CMakeLists.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/CONTRIBUTING.md b/pkgs/by-name/ca/calamares-nixos-extensions/src/CONTRIBUTING.md
-index 4eabe60bae43..86d9ec8f3dc6 100644
---- a/pkgs/by-name/ca/calamares-nixos-extensions/src/CONTRIBUTING.md
-+++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/CONTRIBUTING.md
-@@ -37,5 +37,5 @@ that chat window open because it can easily take a few hours for
- someone to notice a message.
- The Matrix room is relatively new.
- 
--- [![Visit our IRC channel](https://kiwiirc.com/buttons/webchat.freenode.net/calamares.png)](https://webchat.freenode.net/?channel=#calamares?nick=guest)
--- [Join us on Matrix](https://webchat.kde.org/#/room/%23calamares:kde.org)
-+* [![Chat on IRC](https://img.shields.io/badge/IRC-Freenode%20%23calamares-green)](https://webchat.freenode.net/?randomnick=1&channels=%23calamares)
-+* [![Join us on Matrix](https://img.shields.io/badge/Matrix-%23calamares:kde.org-blue)](https://webchat.kde.org/#/room/%23calamares:kde.org)
-diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/README.md b/pkgs/by-name/ca/calamares-nixos-extensions/src/README.md
-index 5f8b1f05a372..c729014fa909 100644
---- a/pkgs/by-name/ca/calamares-nixos-extensions/src/README.md
-+++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/README.md
-@@ -218,5 +218,5 @@ Regular Calamares development chit-chat happens on old-school IRC
- (no registration required). Responsiveness is best during the day
- in Europe, but feel free to idle. The Matrix room is relatively new.
- 
--- [![Visit our IRC channel](https://kiwiirc.com/buttons/webchat.freenode.net/calamares.png)](https://webchat.freenode.net/?channel=#calamares?nick=guest|)
--- [Join us on Matrix](https://webchat.kde.org/#/room/%23calamares:kde.org)
-+* [![Chat on IRC](https://img.shields.io/badge/IRC-Freenode%20%23calamares-green)](https://webchat.freenode.net/?randomnick=1&channels=%23calamares)
-+* [![Join us on Matrix](https://img.shields.io/badge/Matrix-%23calamares:kde.org-blue)](https://webchat.kde.org/#/room/%23calamares:kde.org)
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/CMakeLists.txt b/pkgs/by-name/ca/calamares-nixos-extensions/src/CMakeLists.txt
+index 94a3112985cf..8f478042249e 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/CMakeLists.txt
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/CMakeLists.txt
+@@ -49,7 +49,7 @@ set( CMAKE_CXX_STANDARD_REQUIRED ON )
+ # consumers by loading the developer's config from a build
+ # directory (which doesn't have the rest of the config
+ # installed inside it).
+-find_package(Calamares 3.2.26 REQUIRED NO_CMAKE_PACKAGE_REGISTRY)
++find_package(Calamares 3.2.40 REQUIRED NO_CMAKE_PACKAGE_REGISTRY)
+ if (NOT TARGET Calamares::calamares OR NOT TARGET Calamares::calamaresui)
+     message(FATAL_ERROR "Calamares found with missing CMake targets")
+ endif()
