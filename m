@@ -1,112 +1,76 @@
 From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] cjdns: 21.4 -> 22.1
-Date: Sun, 03 Aug 2025 12:58:19 +0000
-Message-ID: <430628.patch.1aecbd9daac2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/cjdns: update for cjdns 22.1 compatibility
+Date: Sun, 03 Aug 2025 12:58:20 +0000
+Message-ID: <430628.patch.afc55247219a@nixpkgs.nixlore.dev>
 In-Reply-To: <430628@nixpkgs.nixlore.dev>
 References: <430628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430628/commits/1aecbd9daac22ed6c390572378a108290f0436e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430628/commits/afc55247219a54542546a05e54146ea7caa553e0
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 15e8c2a2f2d222a50c23f9fdfcea5ca27637bba1)
+(cherry picked from commit 7476494b3b16a4861035ef4a876d47050b7f1505)
 ---
- pkgs/by-name/cj/cjdns/package.nix | 40 +++++++++++++++++++++----------
- 1 file changed, 28 insertions(+), 12 deletions(-)
+ nixos/modules/services/networking/cjdns.nix |  4 ++--
+ nixos/tests/cjdns.nix                       | 14 +++++++-------
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/cj/cjdns/package.nix b/pkgs/by-name/cj/cjdns/package.nix
-index e095b3f3b35f..5c90ca7b4714 100644
---- a/pkgs/by-name/cj/cjdns/package.nix
-+++ b/pkgs/by-name/cj/cjdns/package.nix
-@@ -2,11 +2,10 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   rustPlatform,
-   nodejs,
-   which,
--  python3,
--  libuv,
-   util-linux,
-   nixosTests,
-   libsodium,
-@@ -16,26 +15,34 @@
+diff --git a/nixos/modules/services/networking/cjdns.nix b/nixos/modules/services/networking/cjdns.nix
+index 1b9f53c9b28a..43ea76d5d710 100644
+--- a/nixos/modules/services/networking/cjdns.nix
++++ b/nixos/modules/services/networking/cjdns.nix
+@@ -49,7 +49,7 @@ let
+         k: v:
+         lib.optionalString (
+           v.hostname != ""
+-        ) "echo $(${pkgs.cjdns}/bin/publictoip6 ${v.publicKey}) ${v.hostname}"
++        ) "echo $(${pkgs.cjdns}/bin/cjdnstool util key2ip6 ${v.publicKey}) ${v.hostname}"
+       ) (cfg.ETHInterface.connectTo // cfg.UDPInterface.connectTo)
+     )}
+   '';
+@@ -268,7 +268,7 @@ in
  
- rustPlatform.buildRustPackage rec {
-   pname = "cjdns";
--  version = "21.4";
-+  version = "22.1";
+         if [ -z "$CJDNS_PRIVATE_KEY" ]; then
+             shopt -s lastpipe
+-            ${pkg}/bin/makekeys | { read private ipv6 public; }
++            ${pkg}/bin/cjdnstool util keygen | { read private ipv6 public; }
  
-   src = fetchFromGitHub {
-     owner = "cjdelisle";
-     repo = "cjdns";
--    rev = "cjdns-v${version}";
--    sha256 = "sha256-vI3uHZwmbFqxGasKqgCl0PLEEO8RNEhwkn5ZA8K7bxU=";
-+    tag = "cjdns-v${version}";
-+    hash = "sha256-0imQrkcvIA+2Eq/zlC65USMR7T3OUKwQxrB1KtVexyU=";
-   };
+             install -m 600 <(echo "CJDNS_PRIVATE_KEY=$private") /etc/cjdns.keys
+             install -m 444 <(echo -e "CJDNS_IPV6=$ipv6\nCJDNS_PUBLIC_KEY=$public") /etc/cjdns.public
+diff --git a/nixos/tests/cjdns.nix b/nixos/tests/cjdns.nix
+index 52762f853e20..4bff3b15035f 100644
+--- a/nixos/tests/cjdns.nix
++++ b/nixos/tests/cjdns.nix
+@@ -105,7 +105,7 @@ in
  
-   patches = [
-     (replaceVars ./system-libsodium.patch {
-       libsodium_include_dir = "${libsodium.dev}/include";
-     })
-+    # Remove mkpasswd since it is failing the build
-+    (fetchpatch {
-+      url = "https://github.com/cjdelisle/cjdns/commit/6391dba3f5fdab45df4b4b6b71dbe9620286ce32.patch";
-+      hash = "sha256-XVA4tdTVMLrV6zuGoBCkOgQq6NXh0x7u8HgmaxFeoRI=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/cjdelisle/cjdns/commit/436d9a9784bae85734992c2561c778fbd2f5ac32.patch";
-+      hash = "sha256-THcYNGVbMx/xf3/5UIxEhz3OlODE0qiYgDBOlHunhj8=";
-+    })
-   ];
+     def cjdns_ip(machine):
+         res = machine.succeed("ip -o -6 addr show dev tun0")
+-        ip = re.split("\s+|/", res)[3]
++        ip = re.split("\\s+|/", res)[3]
+         machine.log("has ip {}".format(ip))
+         return ip
  
--  cargoHash = "sha256-LJEKjhyAsK6b7mKObX8tNJdKt53iagMD/YLzoY5GVPw=";
-+  cargoHash = "sha256-f96y6ZW0HxC+73ts5re8GIo2aigQgK3gXyF7fMrcJ0o=";
+@@ -116,14 +116,14 @@ in
  
-   nativeBuildInputs = [
-     which
--    python3
-     nodejs
-     pkg-config
-   ]
-@@ -43,10 +50,7 @@ rustPlatform.buildRustPackage rec {
-     # for flock
-     lib.optional stdenv.hostPlatform.isLinux util-linux;
+     # ping a few times each to let the routing table establish itself
  
--  buildInputs = [
--    libuv
--    libsodium
--  ];
-+  buildInputs = [ libsodium ];
+-    alice.succeed("ping -c 4 {}".format(carol_ip6))
+-    bob.succeed("ping -c 4 {}".format(carol_ip6))
++    alice.wait_until_succeeds("ping -c 4 {}".format(carol_ip6))
++    bob.wait_until_succeeds("ping -c 4 {}".format(carol_ip6))
  
-   env.SODIUM_USE_PKG_CONFIG = 1;
-   env.NIX_CFLAGS_COMPILE = toString (
-@@ -61,10 +65,22 @@ rustPlatform.buildRustPackage rec {
-     ]
-   );
+-    carol.succeed("ping -c 4 {}".format(alice_ip6))
+-    carol.succeed("ping -c 4 {}".format(bob_ip6))
++    carol.wait_until_succeeds("ping -c 4 {}".format(alice_ip6))
++    carol.wait_until_succeeds("ping -c 4 {}".format(bob_ip6))
  
-+  cargoTestFlags = [
-+    # don't run doctests since they fail with "cannot find type `Ctx` in this scope"
-+    "--lib"
-+    "--bins"
-+    "--tests"
-+  ];
-+
-+  checkFlags = [
-+    # Tests don't seem to work - "called `Result::unwrap()` on an `Err` value: DecryptErr: NO_SESSION"
-+    "--skip=crypto::crypto_auth::tests::test_wireguard_iface_encrypt_decrypt"
-+    "--skip=crypto::crypto_auth::tests::test_wireguard_iface_encrypt_decrypt_with_auth"
-+  ];
-+
-   passthru.tests.basic = nixosTests.cjdns;
+-    alice.succeed("ping -c 4 {}".format(bob_ip6))
+-    bob.succeed("ping -c 4 {}".format(alice_ip6))
++    alice.wait_until_succeeds("ping -c 4 {}".format(bob_ip6))
++    bob.wait_until_succeeds("ping -c 4 {}".format(alice_ip6))
  
-   meta = with lib; {
--    broken = true; # outdated, incompatible with supported python versions
-     homepage = "https://github.com/cjdelisle/cjdns";
-     description = "Encrypted networking for regular people";
-     license = licenses.gpl3Plus;
+     alice.wait_for_unit("httpd.service")
+ 
