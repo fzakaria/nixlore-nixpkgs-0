@@ -1,76 +1,40 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Adriaan de Groot" <groot@kde.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] calamares: 3.3.13 -> 3.4.0, qt6-ize, clean up
-Date: Sun, 03 Aug 2025 13:21:22 +0000
-Message-ID: <430636@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Docs: mention the specific module examples
+Date: Sun, 03 Aug 2025 13:21:23 +0000
+Message-ID: <430636.patch.76cf47fb3d14@nixpkgs.nixlore.dev>
+In-Reply-To: <430636@nixpkgs.nixlore.dev>
+References: <430636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636/commits/76cf47fb3d14e0bb0642a8ae0bcfd8e9d717515b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- vendor calamares-nixos-extensions
-- remove all the /run hardcoding
-- remove run as non-root bullshit
-- drop patches:
-  - 0002 - replaced with wrapper args
-  - 0003 - no, we're not doing this downstream
-  - 0004 - replaced with custom page + tiny patch
-  - 0005 - too much effort
-  - 0007 - upstream fixed this better
-  - 0008 - we can just set it in the config instead
-
-TODO:
-- [x] does this actually fucking work
-- [x] make commit history pretty
-- [x] make unfree page look tolerable
-- [x] late wrap calamares with extensions
-- [x] fix pkexec nonsense
-- die
-
-TODO (later):
-- [ ] figure out what the luks patch is for
-- [ ] upstream patches???
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ca/calamares-nixos-extensions/src/README.md       | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430636
-base-commit: d2e0ffe571c58c3cf1017d0e5216576bc38f74f6
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/README.md b/pkgs/by-name/ca/calamares-nixos-extensions/src/README.md
+index d1e78f460d37..7a45927179a6 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/README.md
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/README.md
+@@ -135,6 +135,17 @@ listed in the *show* phase, and may run jobs if listed in the
+ *exec*  phase) and a Python job module (no UI, runs in the *exec*
+ phase).
+ 
++- [filekeeper](modules/filekeeper/CMakeLists.txt) is a C++ **job** module
++  to copy files from the host (live) system to the target system at
++  the end of installation, like logfiles. (This module is made obsolete
++  by the *preservefiles* module included with Calamares proper)
++- [freebsddisk](modules/freebsddisk/CMakeLists.txt) is a C++ **view**
++  module with a QML-based UI. It has no actual functionality, and serves
++  as a test that view modules can be built out-of-tree.
++- [slowpython](modules/slowpython/module.desc) is a Python **job**
++  module that just serves to slow down an installation by delaying
++  a configurable (default 30 seconds) amount of time.
++
+ ### CMake Preparation
+ 
+ The single macro `calamares_add_module_subdirectory()`
