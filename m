@@ -1,41 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.google-cloud-securitycenter: 1.38.1 -> 1.39.0
-Date: Sun, 03 Aug 2025 20:59:47 +0000
-Message-ID: <430758.patch.1c4abea5c6e6@nixpkgs.nixlore.dev>
-In-Reply-To: <430758@nixpkgs.nixlore.dev>
-References: <430758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protobuf-language-server: init at 0.1.1
+Date: Sun, 03 Aug 2025 20:59:53 +0000
+Message-ID: <430739.rc2250134280@nixpkgs.nixlore.dev>
+In-Reply-To: <430739.patch.c9c9027c71e0@nixpkgs.nixlore.dev>
+References: <430739@nixpkgs.nixlore.dev> <430739.patch.c9c9027c71e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430758/commits/1c4abea5c6e649f83c48b671118ff0f76419b1bc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430739#discussion_r2250134280
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-securitycenter-v1.39.0/packages/google-cloud-securitycenter/CHANGELOG.md
----
- .../python-modules/google-cloud-securitycenter/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pr/protobuf-language-server/package.nix b/pkgs/by-name/pr/protobuf-language-server/package.nix
+> @@ -0,0 +1,30 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule rec {
 
-diff --git a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-index 6e16c2775a7f..b680ce0e7ca2 100644
---- a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-securitycenter";
--  version = "1.38.1";
-+  version = "1.39.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_securitycenter";
-     inherit version;
--    hash = "sha256-XsR+gNtFCWhe0PEmaS8lIgGl0+ri7MR/omK+bch4Too=";
-+    hash = "sha256-F3yEa7DTppVr2X9ufWVOQ/kkeytGKZmeOY661gUlzP8=";
-   };
- 
-   build-system = [ setuptools ];
+```suggestion
+buildGoModule (finalAttrs: {
+```
+Whenever possible, more desired than rec
