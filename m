@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytransportnswv2: 0.8.7 -> 0.8.10
-Date: Sun, 03 Aug 2025 14:08:49 +0000
-Message-ID: <430650.patch.6bb4d5d44d32@nixpkgs.nixlore.dev>
-In-Reply-To: <430650@nixpkgs.nixlore.dev>
-References: <430650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] signal-desktop: 7.62.0 -> 7.64.0
+Date: Sun, 03 Aug 2025 14:12:31 +0000
+Message-ID: <430644.c3148450352@nixpkgs.nixlore.dev>
+In-Reply-To: <430644@nixpkgs.nixlore.dev>
+References: <430644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430650/commits/6bb4d5d44d326b63416a2a962830d55f7363bf60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430644#issuecomment-3148450352
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytransportnswv2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#430644](https://github.com/NixOS/nixpkgs/pull/430644)
 
-diff --git a/pkgs/development/python-modules/pytransportnswv2/default.nix b/pkgs/development/python-modules/pytransportnswv2/default.nix
-index f512ae5cb7ab..eba1a0311454 100644
---- a/pkgs/development/python-modules/pytransportnswv2/default.nix
-+++ b/pkgs/development/python-modules/pytransportnswv2/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytransportnswv2";
--  version = "0.8.7";
-+  version = "0.8.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "PyTransportNSWv2";
-     inherit version;
--    hash = "sha256-Jg/oEgbxn0eGf9Bn9wte6Wqc1TYVb8GjzU1mLWk1qtE=";
-+    hash = "sha256-/9NtytE2zjIfrhVz1gTMLXtiSWlICjhQUFHtVCeg7FA=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430644 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16705652817
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
