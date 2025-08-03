@@ -1,136 +1,99 @@
-From: "Adriaan de Groot" <groot@kde.org>
+From: "Oliver Smith" <ollieparanoid@postmarketos.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] [unpackfsc] Load and log configuration
-Date: Sun, 03 Aug 2025 13:22:28 +0000
-Message-ID: <430636.patch.8ea06c3c9a9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] [mobile] add option builtinVirtualKeyboard
+Date: Sun, 03 Aug 2025 13:22:29 +0000
+Message-ID: <430636.patch.cf98b93df09d@nixpkgs.nixlore.dev>
 In-Reply-To: <430636@nixpkgs.nixlore.dev>
 References: <430636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636/commits/8ea06c3c9a9efbc4b93fa153c81fb1210fb1e67a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636/commits/cf98b93df09d29f8f3ec72eaf9b49cdba7ca9c80
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../src/modules/unpackfsc/Config.cpp          | 46 ++++++++++++++++++-
- .../src/modules/unpackfsc/Config.h            |  6 ++-
- .../src/modules/unpackfsc/UnpackFSCJob.cpp    |  8 ++++
- 3 files changed, 58 insertions(+), 2 deletions(-)
+Allow to always hide the built-in qtvirtualkeyboard to support using a
+different keyboard.
 
-diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/unpackfsc/Config.cpp b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/unpackfsc/Config.cpp
-index a324cb596c7b..7c486d273f7a 100644
---- a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/unpackfsc/Config.cpp
-+++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/unpackfsc/Config.cpp
-@@ -9,7 +9,9 @@
+Related: https://gitlab.com/postmarketOS/postmarketos-ondev/-/issues/47
+---
+ .../src/modules/mobile/Config.cpp                        | 2 ++
+ .../src/modules/mobile/Config.h                          | 9 +++++++++
+ .../src/modules/mobile/mobile.conf                       | 4 ++++
+ .../src/modules/mobile/mobile.qml                        | 1 +
+ 4 files changed, 16 insertions(+)
+
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/Config.cpp b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/Config.cpp
+index 772f8d4ec896..e6078b7be9f3 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/Config.cpp
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/Config.cpp
+@@ -26,6 +26,8 @@ Config::setConfigurationMap( const QVariantMap& cfgMap )
+     m_version = getString( cfgMap, "version", "(unknown)" );
+     m_username = getString( cfgMap, "username", "user" );
  
- #include "Config.h"
- 
--#include "utils/NamedEnum.h"
-+#include <utils/Logger.h>
-+#include <utils/NamedEnum.h>
-+#include <utils/Variant.h>
- 
- Config::Config( QObject* parent )
-     : Calamares::ModuleSystem::Config( parent )
-@@ -18,7 +20,49 @@ Config::Config( QObject* parent )
- 
- Config::~Config() {}
- 
-+static const NamedEnumTable< UnpackEntry::Type > typeNames()
-+{
-+    using T = UnpackEntry::Type;
++    m_builtinVirtualKeyboard = getBool( cfgMap, "builtinVirtualKeyboard", true );
 +
-+    static const NamedEnumTable< T > names {
-+        { "none", T::None },
-+        { "fsarchiver", T::FSArchive },
-+        { "fsarchive", T::FSArchive },
-+        { "fsa", T::FSArchive }
-+    };
-+
-+    return names;
-+}
-+
- void
- Config::setConfigurationMap( const QVariantMap& map )
- {
-+    Logger::Once o;
-+
-+    const auto items = map["unpack"].toList();
-+    for( const auto& i : items )
-+    {
-+        QVariantMap entryData = i.toMap();
-+        QString source = CalamaresUtils::getString(entryData, "source" );
-+        QString sourceTypeName = CalamaresUtils::getString(entryData, "sourcefs" );
-+        if ( source.isEmpty() || sourceTypeName.isEmpty() )
-+        {
-+            cDebug() << o << "Skipping item with bad source data:" << entryData;
-+            continue;
-+        }
-+        bool bogus = false;
-+        UnpackEntry::Type sourceType = typeNames().find( sourceTypeName, bogus );
-+        if ( sourceType == UnpackEntry::Type::None )
-+        {
-+            cDebug() << o << "Skipping item with source type None";
-+            continue;
-+        }
-+        QString destination = CalamaresUtils::getString(entryData, "destination" );
-+        if ( destination.isEmpty() )
-+        {
-+            cDebug() << o << "Skipping item with empty destination";
-+            continue;
-+        }
-+        m_entries.append( { source, destination, sourceType } );
-+    }
- }
-diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/unpackfsc/Config.h b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/unpackfsc/Config.h
-index a17a7f820dbd..08cd0810c155 100644
---- a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/unpackfsc/Config.h
-+++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/unpackfsc/Config.h
-@@ -27,6 +27,8 @@ struct UnpackEntry
-     Type type;
- };
+     m_featureSshd = getBool( cfgMap, "featureSshd", true );
+     m_featureFsType = getBool( cfgMap, "featureFsType", false );
  
-+using UnpackEntryList = QList< UnpackEntry >;
-+
- class Config : public Calamares::ModuleSystem::Config
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/Config.h b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/Config.h
+index ea304ecfa8c5..5c39c7794d64 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/Config.h
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/Config.h
+@@ -10,6 +10,9 @@
+ class Config : public QObject
  {
      Q_OBJECT
-@@ -36,8 +38,10 @@ public:
- 
-     void setConfigurationMap( const QVariantMap& map ) override;
- 
-+    const UnpackEntryList entries() const { return m_entries; }
++    /* installer UI */
++    Q_PROPERTY( bool builtinVirtualKeyboard READ builtinVirtualKeyboard CONSTANT FINAL )
 +
+     /* welcome */
+     Q_PROPERTY( QString osName READ osName CONSTANT FINAL )
+     Q_PROPERTY( QString arch READ arch CONSTANT FINAL )
+@@ -58,6 +61,9 @@ public:
+     void setConfigurationMap( const QVariantMap& );
+     Calamares::JobList createJobs();
+ 
++    /* installer UI */
++    bool builtinVirtualKeyboard() { return m_builtinVirtualKeyboard; }
++
+     /* welcome */
+     QString osName() const { return m_osName; }
+     QString arch() const { return m_arch; }
+@@ -117,6 +123,9 @@ public:
+     QString cmdSshdUseradd() const { return m_cmdSshdUseradd; }
+ 
  private:
--    QList< UnpackEntry > m_entries;
-+    UnpackEntryList m_entries;
- };
- 
- #endif
-diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/unpackfsc/UnpackFSCJob.cpp b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/unpackfsc/UnpackFSCJob.cpp
-index a337c31cb192..70b9435733f9 100644
---- a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/unpackfsc/UnpackFSCJob.cpp
-+++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/unpackfsc/UnpackFSCJob.cpp
-@@ -9,6 +9,8 @@
- 
- #include "UnpackFSCJob.h"
- 
-+#include <utils/Logger.h>
++    /* installer UI */
++    bool m_builtinVirtualKeyboard;
 +
- UnpackFSCJob::UnpackFSCJob( QObject* parent )
-     : Calamares::CppJob( parent )
- {
-@@ -25,6 +27,12 @@ UnpackFSCJob::prettyName() const
- Calamares::JobResult
- UnpackFSCJob::exec()
- {
-+    cDebug() << "Unpacking" << m_config.entries().count() << "entries";
-+    for ( const auto& i : m_config.entries() )
-+    {
-+        cDebug() << Logger::SubEntry << i.source << "->" << i.destination;
-+    }
-+
-     return Calamares::JobResult::ok();
- }
+     /* welcome */
+     QString m_osName;
+     QString m_arch;
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/mobile.conf b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/mobile.conf
+index dbae56c09260..7b9dbd50f79e 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/mobile.conf
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/mobile.conf
+@@ -64,6 +64,10 @@
+ ## this gets used without asking the user.
+ # defaultFs: ext4
  
++## Start Qt's virtual keyboard within the mobile module. Disable if you bring
++## your own virtual keyboard (e.g. svkbd).
++# builtinVirtualKeyboard: true
++
+ #######
+ ### Commands running in the installer OS
+ #######
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/mobile.qml b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/mobile.qml
+index 8411a393f813..3821345d0400 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/mobile.qml
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/mobile/mobile.qml
+@@ -142,6 +142,7 @@ Page
+     InputPanel {
+         id: inputPanel
+         y: Qt.inputMethod.visible ? parent.height - inputPanel.height : parent.height
++        visible: config.builtinVirtualKeyboard
+         anchors.left: parent.left
+         anchors.right: parent.right
+     }
