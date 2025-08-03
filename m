@@ -1,45 +1,55 @@
-From: "Emily" <vcs@emily.moe>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-mail: fix formatting
-Date: Sun, 03 Aug 2025 15:43:58 +0000
-Message-ID: <430675.patch.e26b4861479b@nixpkgs.nixlore.dev>
-In-Reply-To: <430675@nixpkgs.nixlore.dev>
-References: <430675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ArchiSteamFarm: 6.1.7.8 -> 6.2.0.5
+Date: Sun, 03 Aug 2025 15:44:33 +0000
+Message-ID: <430676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430675/commits/e26b4861479b22d4a276a46ba0871312ca206c6d
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430676
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart-mail/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Changelog: https://github.com/JustArchiNET/ArchiSteamFarm/releases/tag/6.2.0.5
 
-diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-index fb8852c01c9d..b147be39f8d8 100644
---- a/pkgs/by-name/st/stalwart-mail/package.nix
-+++ b/pkgs/by-name/st/stalwart-mail/package.nix
-@@ -59,14 +59,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ++ lib.optionals withFoundationdb [ "foundationdb" ]
-   ++ lib.optionals stalwartEnterprise [ "enterprise" ];
- 
--  env =
--    {
--      OPENSSL_NO_VENDOR = true;
--      ZSTD_SYS_USE_PKG_CONFIG = true;
--      ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
--      ROCKSDB_LIB_DIR = "${rocksdb}/lib";
--    }
--    // lib.optionalAttrs
-+  env = {
-+    OPENSSL_NO_VENDOR = true;
-+    ZSTD_SYS_USE_PKG_CONFIG = true;
-+    ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
-+    ROCKSDB_LIB_DIR = "${rocksdb}/lib";
-+  }
-+  //
-+    lib.optionalAttrs
-       (stdenv.hostPlatform.isLinux && (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isArmv7))
-       {
-         JEMALLOC_SYS_WITH_LG_PAGE = 16;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430676
+base-commit: 4bf617675f043c4a47b0ca811a70c81ae6eb8e91
