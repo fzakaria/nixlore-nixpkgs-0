@@ -1,29 +1,19 @@
-From: "blurgyy" <blurgyy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.3.112 -> 0.3.122
-Date: Sun, 03 Aug 2025 17:01:55 +0000
-Message-ID: <430634.c3148558416@nixpkgs.nixlore.dev>
-In-Reply-To: <430634@nixpkgs.nixlore.dev>
-References: <430634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail: fix formatting
+Date: Sun, 03 Aug 2025 17:02:22 +0000
+Message-ID: <430675.c3148559428@nixpkgs.nixlore.dev>
+In-Reply-To: <430675@nixpkgs.nixlore.dev>
+References: <430675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430634#issuecomment-3148558416
-X-GitHub-Login: blurgyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430675#issuecomment-3148559428
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this fix the error about tree-sitter in bash tool? I know #430317 and it does not fix it.
+> Currently working through my backlog of mails after being away for a week. Did this happen more than twice by now?
 
-To replicate, prompt claude-sonnet-4 with
+Hope you had a good break!
 
-> Please try running a simple echo command and see if the tool is problematic
-
-And it gives
-
-```
-Bash Test echo command functionality
-
-ResolveMessage: Cannot find module '/$bunfs/root/../../../tree-sitter-zw03zjvh.node' from '/$bunfs/root/opencode'
-```
-
-I'm using opencode v0.3.112 from nixpkgs.
+This is only the second time I’ve been aware of, but I’m not sure I would reliably observe all such occurrences (I caused this one and the other one was raised on Matrix when I was paying attention).
