@@ -1,15 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "KainAlive" <KainAlive@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_COSMIC_Desktop:_Panel_and_Bar_do_not_show_some_icons_when_u?= =?utf-8?q?sing_the_COSMIC_icon_pack=E2=80=94no_icons_for_COSMIC_apps_appe?= =?utf-8?q?ar_when_using_another_icon_pack?=
-Date: Sun, 03 Aug 2025 09:22:42 +0000
-Message-ID: <428005.c3148287903@nixpkgs.nixlore.dev>
+Date: Sun, 03 Aug 2025 09:24:20 +0000
+Message-ID: <428005.c3148288988@nixpkgs.nixlore.dev>
 In-Reply-To: <428005@nixpkgs.nixlore.dev>
 References: <428005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428005#issuecomment-3148287903
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428005#issuecomment-3148288988
+X-GitHub-Login: KainAlive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you substitute `:` with a whitespace in the output or did you copy paste it without modifications?
+I guess that's just fish doing its thing. Running it in bash has the `:`
