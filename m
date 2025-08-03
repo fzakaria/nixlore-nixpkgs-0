@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-mongodb: 0.2.0 -> 0.2.0.dev1
-Date: Sun, 03 Aug 2025 07:17:28 +0000
-Message-ID: <430553.patch.956fa440b5de@nixpkgs.nixlore.dev>
-In-Reply-To: <430553@nixpkgs.nixlore.dev>
-References: <430553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.05] asterisk: version updates
+Date: Sun, 03 Aug 2025 07:22:24 +0000
+Message-ID: <430554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430553/commits/956fa440b5deb3b0ae4e1c806856628a0f83e9ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430554
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-mongodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #429640.
 
-diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
-index 978bfffbc6ed..2519a2803759 100644
---- a/pkgs/development/python-modules/langchain-mongodb/default.nix
-+++ b/pkgs/development/python-modules/langchain-mongodb/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-mongodb";
--  version = "0.2.0";
-+  version = "0.2.0.dev1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-mongodb==${version}";
--    hash = "sha256-Jd9toXkS9dGtSIrJQ/5W+swV1z2BJOJKBtkyGzj3oSc=";
-+    hash = "sha256-WWWOs0hg0hTWUGA7e8lkl4oUI1yVL0HJEq+wyx9YYcE=";
-   };
- 
-   sourceRoot = "${src.name}/libs/partners/mongodb";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430554
+base-commit: e3e40b6a655eb5d6b079ea4e69fa82cdb20f64a0
