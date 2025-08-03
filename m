@@ -1,19 +1,29 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nordic: artifacts on expandable buttons of the top bar menu
-Date: Sun, 03 Aug 2025 20:12:43 +0000
-Message-ID: <428390.c3148672048@nixpkgs.nixlore.dev>
-In-Reply-To: <428390@nixpkgs.nixlore.dev>
-References: <428390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installShellFiles: Add nushell support to installShellCompletion
+Date: Sun, 03 Aug 2025 22:33:45 +0000
+Message-ID: <428168.rc2250160755@nixpkgs.nixlore.dev>
+In-Reply-To: <428168.patch.c2f9c14b9d24@nixpkgs.nixlore.dev>
+References: <428168@nixpkgs.nixlore.dev> <428168.patch.c2f9c14b9d24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428390#issuecomment-3148672048
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428168#discussion_r2250160755
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce the bug in branch release-25.05.
+> diff --git a/doc/hooks/installShellFiles.section.md b/doc/hooks/installShellFiles.section.md
+> @@ -78,8 +78,9 @@ zsh).
+>      installShellCompletion --bash --name foobar.bash share/completions.bash
+>      installShellCompletion --fish --name foobar.fish share/completions.fish
+>      installShellCompletion --zsh --name _foobar share/completions.zsh
+> +    installShellCompletion --nushell --name foobar share/completions.nu
+>      # implicit behavior
+> -    installShellCompletion share/completions/foobar.{bash,fish,zsh}
+> +    installShellCompletion share/completions/foobar.{bash,fish,zsh, nu}
 
-The fixes is to update to a new version of nordic. See https://github.com/NixOS/nixpkgs/pull/430733
+Is the space intentional?
 
-https://github.com/user-attachments/assets/0b11ef6d-14c7-4a1f-851f-dfffad56f621
+```suggestion
+    installShellCompletion share/completions/foobar.{bash,fish,zsh,nu}
+```
