@@ -1,43 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 2.42.0 -> 2.45.0
-Date: Sun, 03 Aug 2025 01:26:42 +0000
-Message-ID: <430507.patch.d7ba59ac61af@nixpkgs.nixlore.dev>
-In-Reply-To: <430507@nixpkgs.nixlore.dev>
-References: <430507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graalvm-oracle_25-ea: init at 25-ea-32
+Date: Sun, 03 Aug 2025 01:32:04 +0000
+Message-ID: <430508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430507/commits/d7ba59ac61af362805b6f983ad86a6d94d76611a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430508
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/werf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This introduces a `graalvmPackages.graalvm-oracle_25-ea` package that can be used for development and testing with JDK 25 and/or native-image 25.
 
-diff --git a/pkgs/by-name/we/werf/package.nix b/pkgs/by-name/we/werf/package.nix
-index 4d66aaadb0b6..d9c2163c0c0c 100644
---- a/pkgs/by-name/we/werf/package.nix
-+++ b/pkgs/by-name/we/werf/package.nix
-@@ -10,17 +10,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "werf";
--  version = "2.42.0";
-+  version = "2.45.0";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HZT8MYPnSe6BQtGNiCCB/MfAsj1HQz9oXyZlKgBzbBg=";
-+    hash = "sha256-tTWhGaKEYrZAQnIkuRcTMLlYooexhRIc0rJ4wzqJCWM=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-IlXE1mNSc/CFN5lSXvXonGQanyDS+XH8Wa3FCLM/gXc=";
-+  vendorHash = "sha256-5OSt0oMFb0MjJDXTFJKtaintOhnCShBOHfjllWbwb6Y=";
- 
-   subPackages = [ "cmd/werf" ];
- 
+If the community doesn't want to merge an EA version, I will try to maintain this version in a separate flake until GaalVM 25 EA is "GA" (General Availability.)
+
+Note that I chose to use the `-oracle` version because binary releases are provided (and I don't think they are provided for the community version.)
+
+This is based on PR #423224 by @farnoy
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430508
+base-commit: dfe54c9cd99959e62b9aa87da98ddad86bbf2165
