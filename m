@@ -1,15 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_libation_12.3.1_=E2=86=92_14.4.9?=
-Date: Sun, 03 Aug 2025 09:16:53 +0000
-Message-ID: <428391.closed.1754212613@nixpkgs.nixlore.dev>
-In-Reply-To: <428391@nixpkgs.nixlore.dev>
-References: <428391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flang: init at 20.x
+Date: Sun, 03 Aug 2025 09:26:35 +0000
+Message-ID: <428306.rc2249871820@nixpkgs.nixlore.dev>
+In-Reply-To: <428306.patch.0075e5fa7952@nixpkgs.nixlore.dev>
+References: <428306@nixpkgs.nixlore.dev> <428306.patch.0075e5fa7952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428391
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#discussion_r2249871820
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/compilers/llvm/common/flang/default.nix b/pkgs/development/compilers/llvm/common/flang/default.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +  buildInputs = [
+> +    libffi
+> +    libxml2
+> +    libllvm
+> +    libclang
+> +    mlir
+> +  ];
+> +  CXXFLAGS = "-Wno-stringop-overflow";
+
+If you're getting stringop overflow warnings, we should backport a patch to fix them, or send one if it hasn't been done yet.
