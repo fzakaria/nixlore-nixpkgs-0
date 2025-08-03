@@ -1,58 +1,55 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.29.0_=E2=86=92_2.30.0?=
-Date: Sun, 03 Aug 2025 14:26:54 +0000
-Message-ID: <430655.patch.ef25968c8a9f@nixpkgs.nixlore.dev>
-In-Reply-To: <430655@nixpkgs.nixlore.dev>
-References: <430655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-esr: migrate to 140 ESR
+Date: Sun, 03 Aug 2025 14:32:23 +0000
+Message-ID: <430656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430655/commits/ef25968c8a9f26f33e3d5fe7740ea19ba12fad80
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430656
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit 222178f5b2c6c9926137855a36373e942ac14ab3)
----
- pkgs/by-name/mo/mozillavpn/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+We're one month before the EOL of 128 ESR, so a good time to make the switch.
 
-diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
-index 4fc9428ab227..9b8bf69fa8a2 100644
---- a/pkgs/by-name/mo/mozillavpn/package.nix
-+++ b/pkgs/by-name/mo/mozillavpn/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mozillavpn";
--  version = "2.29.0";
-+  version = "2.30.0";
-   src = fetchFromGitHub {
-     owner = "mozilla-mobile";
-     repo = "mozilla-vpn-client";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-Oh3qV5/fQNLjv3qnhRrgRV0d+homlGmEpTSeou3lZfE=";
-+    hash = "sha256-dwVgwEs1prEXOYuYlO1m5lJD5AKolW0Stj2HOZC+Y+o=";
-   };
-   patches = [ ];
- 
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src patches;
--    hash = "sha256-Flsa93Nko/sHr9z+YW7xDFMVLOzJE4oJFAl841gpPpw=";
-+    hash = "sha256-dap2t7nINWaTTahiPUFVkgAlkDuVt0w0mz13ycqwLcI=";
-   };
- 
-   buildInputs = [
-@@ -90,6 +90,8 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail '${"$"}{SYSTEMD_UNIT_DIR}' "$out/lib/systemd/system"
- 
-     ln -s '${finalAttrs.netfilter.goModules}' linux/netfilter/vendor
-+
-+    patchShebangs scripts/utils/xlifftool.py
-   '';
- 
-   cmakeFlags = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430656
+base-commit: 057d9082fddcf8b090ee7251ef9a46fa83c76a9d
