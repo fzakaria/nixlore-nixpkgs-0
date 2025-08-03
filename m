@@ -1,40 +1,49 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komikku: 1.83.0 -> 1.84.0
-Date: Sun, 03 Aug 2025 09:09:41 +0000
-Message-ID: <430573.patch.78545d5ec031@nixpkgs.nixlore.dev>
-In-Reply-To: <430573@nixpkgs.nixlore.dev>
-References: <430573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: init at 0.2.1
+Date: Sun, 03 Aug 2025 09:11:04 +0000
+Message-ID: <430571.c3148279509@nixpkgs.nixlore.dev>
+In-Reply-To: <430571@nixpkgs.nixlore.dev>
+References: <430571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430573/commits/78545d5ec031c6d294d5d7960009220943df9d08
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430571#issuecomment-3148279509
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komikku/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
-index 83603a29bb42..3a86a338e38b 100644
---- a/pkgs/by-name/ko/komikku/package.nix
-+++ b/pkgs/by-name/ko/komikku/package.nix
-@@ -23,7 +23,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.83.0";
-+  version = "1.84.0";
-   pyproject = false;
- 
-   src = fetchFromGitea {
-@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     tag = "v${version}";
--    hash = "sha256-cwNSjzCy4lv71O3XAcDXVF+75MhQ6gMrMz/IuePCdak=";
-+    hash = "sha256-bzz49ILpqzOStBdRGMhBKkxI4RlVuDjCqhcIjQGGQmk=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430571`
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16703326225
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- crush
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- crush
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- crush
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- crush
