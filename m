@@ -1,41 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.typer-shell: 0.1.12 -> 0.2.1
-Date: Sun, 03 Aug 2025 06:39:53 +0000
-Message-ID: <430545.patch.bffc1e8dbd45@nixpkgs.nixlore.dev>
-In-Reply-To: <430545@nixpkgs.nixlore.dev>
-References: <430545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.denonavr: 1.1.1 -> 1.1.2
+Date: Sun, 03 Aug 2025 06:40:24 +0000
+Message-ID: <430535.c3147494531@nixpkgs.nixlore.dev>
+In-Reply-To: <430535@nixpkgs.nixlore.dev>
+References: <430535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430545/commits/bffc1e8dbd453555e429ab24e644753579fed9dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430535#issuecomment-3147494531
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/FergusFettes/typer-shell/compare/refs/tags/v0.1.12...refs/tags/v0.2.1
----
- pkgs/development/python-modules/typer-shell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/typer-shell/default.nix b/pkgs/development/python-modules/typer-shell/default.nix
-index 07f3ea5528ec..cdc436273118 100644
---- a/pkgs/development/python-modules/typer-shell/default.nix
-+++ b/pkgs/development/python-modules/typer-shell/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "typer-shell";
--  version = "0.1.12";
-+  version = "0.2.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "FergusFettes";
-     repo = "typer-shell";
-     tag = "v${version}";
--    hash = "sha256-fnqI+nKMaQocBWd9i/lqq8OzKwFdxJ8+7aYG5sNQ55E=";
-+    hash = "sha256-ch5xElSIIIYNtE1Wb6aWUvbV0gT5MU1sLIY+suYzjHE=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430535`
+Commit: `908d46ba814dc39430c507fe50e58d235bfc3d56`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.denonavr
+- python312Packages.denonavr
+- python312Packages.denonavr.dist
+- python313Packages.denonavr
+- python313Packages.denonavr.dist
