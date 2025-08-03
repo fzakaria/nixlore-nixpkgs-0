@@ -1,42 +1,41 @@
-From: "Bert Proesmans" <bproesmans@hotmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] nixos/kanidm: bind ca-bundle to validate url on provisioning
+Subject: [PATCH 1/1] firefox-esr: migrate to 140 ESR
 Date: Sun, 03 Aug 2025 14:39:06 +0000
-Message-ID: <430657.patch.6c3f66e73e37@nixpkgs.nixlore.dev>
-In-Reply-To: <430657@nixpkgs.nixlore.dev>
-References: <430657@nixpkgs.nixlore.dev>
+Message-ID: <430658.patch.dda27a7d18da@nixpkgs.nixlore.dev>
+In-Reply-To: <430658@nixpkgs.nixlore.dev>
+References: <430658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/6c3f66e73e37105a1135af1883160b4aef6abbef
-X-GitHub-Login: fcodes0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430658/commits/dda27a7d18da81d8e92effa31a28e354b5d61287
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The provisioning script can be configured to validate the server certificate,
-but the unit lockdown prevents access to the trusted certificate authority
-(ca) bundle.
-The system trusted ca store path is added to the bind paths as solution.
+(cherry picked from commit 1f33658aa9a0c848d06c042c193984eb0456e920)
 ---
- nixos/modules/services/security/kanidm.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-index 77aa6bafebab..fb2fa625e67b 100644
---- a/nixos/modules/services/security/kanidm.nix
-+++ b/nixos/modules/services/security/kanidm.nix
-@@ -888,7 +888,14 @@ in
-         (
-           defaultServiceConfig
-           // {
--            BindReadOnlyPaths = mergePaths (defaultServiceConfig.BindReadOnlyPaths ++ secretPaths);
-+            BindReadOnlyPaths = mergePaths (
-+              defaultServiceConfig.BindReadOnlyPaths
-+              ++ secretPaths
-+              ++ (lib.optionals (cfg.provision.enable && !cfg.provision.acceptInvalidCerts) [
-+                "-/etc/ssl"
-+                "-/etc/static/ssl"
-+              ])
-+            );
-           }
-         )
-         {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e3be6c08d568..434eb08f7c60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12500,7 +12500,7 @@ with pkgs;
+           buildMozillaMach
+           ;
+       };
+-  firefox-esr-unwrapped = firefox-esr-128-unwrapped;
++  firefox-esr-unwrapped = firefox-esr-140-unwrapped;
+ 
+   firefox = wrapFirefox firefox-unwrapped { };
+   firefox-beta = wrapFirefox firefox-beta-unwrapped { };
+@@ -12518,7 +12518,7 @@ with pkgs;
+     wmClass = "firefox-esr";
+     icon = "firefox-esr";
+   };
+-  firefox-esr = firefox-esr-128;
++  firefox-esr = firefox-esr-140;
+ 
+   firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
+     inherit (firefox-unwrapped.passthru) applicationName;
