@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: disable tests on loongarch64
-Date: Sun, 03 Aug 2025 16:04:50 +0000
-Message-ID: <427295.merged.1754237090@nixpkgs.nixlore.dev>
-In-Reply-To: <427295@nixpkgs.nixlore.dev>
-References: <427295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 5.7.6 -> 5.8.2
+Date: Sun, 03 Aug 2025 16:05:42 +0000
+Message-ID: <427106.c3148516885@nixpkgs.nixlore.dev>
+In-Reply-To: <427106@nixpkgs.nixlore.dev>
+References: <427106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427295
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427106#issuecomment-3148516885
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93e1cd92a95db1abe60e13f40c92062ed90b8071.
+Successfully created backport PR for `release-25.05`:
+- #430686
