@@ -1,10 +1,12 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brakeman: 6.1.2 -> 7.1.0, migrate to by-name
-Date: Sun, 03 Aug 2025 12:52:38 +0000
-Message-ID: <430626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brakeman: migrate to by-name
+Date: Sun, 03 Aug 2025 12:52:39 +0000
+Message-ID: <430626.patch.2ccf06c42e1e@nixpkgs.nixlore.dev>
+In-Reply-To: <430626@nixpkgs.nixlore.dev>
+References: <430626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430626/commits/2ccf06c42e1e9f5b27cda04ccf45a47bf8e53313
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,216 @@ Content-Transfer-Encoding: 8bit
 brakeman: 6.1.2 -> 7.1.0
 
 brakeman: fix changelog version with let binding
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/br/brakeman/Gemfile              |  2 ++
+ pkgs/by-name/br/brakeman/Gemfile.lock         | 15 ++++++++++
+ pkgs/by-name/br/brakeman/gemset.nix           | 23 +++++++++++++++
+ pkgs/by-name/br/brakeman/package.nix          | 28 +++++++++++++++++++
+ .../tools/analysis/brakeman/Gemfile           |  2 --
+ .../tools/analysis/brakeman/Gemfile.lock      | 15 ----------
+ .../tools/analysis/brakeman/default.nix       | 24 ----------------
+ .../tools/analysis/brakeman/gemset.nix        | 23 ---------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 9 files changed, 68 insertions(+), 66 deletions(-)
+ create mode 100644 pkgs/by-name/br/brakeman/Gemfile
+ create mode 100644 pkgs/by-name/br/brakeman/Gemfile.lock
+ create mode 100644 pkgs/by-name/br/brakeman/gemset.nix
+ create mode 100644 pkgs/by-name/br/brakeman/package.nix
+ delete mode 100644 pkgs/development/tools/analysis/brakeman/Gemfile
+ delete mode 100644 pkgs/development/tools/analysis/brakeman/Gemfile.lock
+ delete mode 100644 pkgs/development/tools/analysis/brakeman/default.nix
+ delete mode 100644 pkgs/development/tools/analysis/brakeman/gemset.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430626
-base-commit: 66f60a89799bcdfaac5e109fee255b1213636fb6
+diff --git a/pkgs/by-name/br/brakeman/Gemfile b/pkgs/by-name/br/brakeman/Gemfile
+new file mode 100644
+index 000000000000..1ff5490b0a77
+--- /dev/null
++++ b/pkgs/by-name/br/brakeman/Gemfile
+@@ -0,0 +1,2 @@
++source "https://rubygems.org"
++gem "brakeman"
+diff --git a/pkgs/by-name/br/brakeman/Gemfile.lock b/pkgs/by-name/br/brakeman/Gemfile.lock
+new file mode 100644
+index 000000000000..a6603a1c1bed
+--- /dev/null
++++ b/pkgs/by-name/br/brakeman/Gemfile.lock
+@@ -0,0 +1,15 @@
++GEM
++  remote: https://rubygems.org/
++  specs:
++    brakeman (7.1.0)
++      racc
++    racc (1.8.1)
++
++PLATFORMS
++  ruby
++
++DEPENDENCIES
++  brakeman
++
++BUNDLED WITH
++   2.6.9
+diff --git a/pkgs/by-name/br/brakeman/gemset.nix b/pkgs/by-name/br/brakeman/gemset.nix
+new file mode 100644
+index 000000000000..fdb42970c776
+--- /dev/null
++++ b/pkgs/by-name/br/brakeman/gemset.nix
+@@ -0,0 +1,23 @@
++{
++  brakeman = {
++    dependencies = [ "racc" ];
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "1bs8bm3qj2wfy5h1bp8qi1d3vjw5zabhnq5rr288802kbakhiixv";
++      type = "gem";
++    };
++    version = "7.1.0";
++  };
++  racc = {
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "0byn0c9nkahsl93y9ln5bysq4j31q8xkf2ws42swighxd4lnjzsa";
++      type = "gem";
++    };
++    version = "1.8.1";
++  };
++}
+diff --git a/pkgs/by-name/br/brakeman/package.nix b/pkgs/by-name/br/brakeman/package.nix
+new file mode 100644
+index 000000000000..3ea856f75b79
+--- /dev/null
++++ b/pkgs/by-name/br/brakeman/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  ruby,
++  bundlerApp,
++  bundlerUpdateScript,
++}:
++
++let
++  gems = import ./gemset.nix;
++  version = gems.brakeman.version;
++in
++bundlerApp {
++  pname = "brakeman";
++  exes = [ "brakeman" ];
++  gemdir = ./.;
++
++  passthru.updateScript = bundlerUpdateScript "brakeman";
++
++  meta = {
++    description = "Static analysis security scanner for Ruby on Rails";
++    homepage = "https://brakemanscanner.org/";
++    changelog = "https://github.com/presidentbeef/brakeman/blob/v${version}/CHANGES.md";
++    license = lib.licenses.unfreeRedistributable;
++    platforms = ruby.meta.platforms;
++    maintainers = [ ];
++    mainProgram = "brakeman";
++  };
++}
+diff --git a/pkgs/development/tools/analysis/brakeman/Gemfile b/pkgs/development/tools/analysis/brakeman/Gemfile
+deleted file mode 100644
+index 1ff5490b0a77..000000000000
+--- a/pkgs/development/tools/analysis/brakeman/Gemfile
++++ /dev/null
+@@ -1,2 +0,0 @@
+-source "https://rubygems.org"
+-gem "brakeman"
+diff --git a/pkgs/development/tools/analysis/brakeman/Gemfile.lock b/pkgs/development/tools/analysis/brakeman/Gemfile.lock
+deleted file mode 100644
+index 3a2065935c38..000000000000
+--- a/pkgs/development/tools/analysis/brakeman/Gemfile.lock
++++ /dev/null
+@@ -1,15 +0,0 @@
+-GEM
+-  remote: https://rubygems.org/
+-  specs:
+-    brakeman (6.1.2)
+-      racc
+-    racc (1.7.3)
+-
+-PLATFORMS
+-  ruby
+-
+-DEPENDENCIES
+-  brakeman
+-
+-BUNDLED WITH
+-   2.5.5
+diff --git a/pkgs/development/tools/analysis/brakeman/default.nix b/pkgs/development/tools/analysis/brakeman/default.nix
+deleted file mode 100644
+index e8532a81d03b..000000000000
+--- a/pkgs/development/tools/analysis/brakeman/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{
+-  lib,
+-  ruby,
+-  bundlerApp,
+-  bundlerUpdateScript,
+-}:
+-
+-bundlerApp {
+-  pname = "brakeman";
+-  exes = [ "brakeman" ];
+-  gemdir = ./.;
+-
+-  passthru.updateScript = bundlerUpdateScript "brakeman";
+-
+-  meta = with lib; {
+-    description = "Static analysis security scanner for Ruby on Rails";
+-    homepage = "https://brakemanscanner.org/";
+-    changelog = "https://github.com/presidentbeef/brakeman/blob/v${version}/CHANGES.md";
+-    license = [ licenses.unfreeRedistributable ];
+-    platforms = ruby.meta.platforms;
+-    maintainers = [ ];
+-    mainProgram = "brakeman";
+-  };
+-}
+diff --git a/pkgs/development/tools/analysis/brakeman/gemset.nix b/pkgs/development/tools/analysis/brakeman/gemset.nix
+deleted file mode 100644
+index b77d22a54027..000000000000
+--- a/pkgs/development/tools/analysis/brakeman/gemset.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  brakeman = {
+-    dependencies = [ "racc" ];
+-    groups = [ "default" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "1lylig4vgnw9l1ybwgxdi9nw9q2bc5dcplklg8nsbi7j32f7c5kp";
+-      type = "gem";
+-    };
+-    version = "6.1.2";
+-  };
+-  racc = {
+-    groups = [ "default" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "01b9662zd2x9bp4rdjfid07h09zxj7kvn7f5fghbqhzc625ap1dp";
+-      type = "gem";
+-    };
+-    version = "1.7.3";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb2b8144aadd..a6dc25b4dbfa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1608,8 +1608,6 @@ with pkgs;
+ 
+   azure-cli-extensions = recurseIntoAttrs azure-cli.extensions;
+ 
+-  brakeman = callPackage ../development/tools/analysis/brakeman { };
+-
+   # Derivation's result is not used by nixpkgs. Useful for validation for
+   # regressions of bootstrapTools on hydra and on ofborg. Example:
+   #     pkgsCross.aarch64-multiplatform.freshBootstrapTools.build
