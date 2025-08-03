@@ -1,44 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "debling" <debling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typescript-go: 0-unstable-2025-07-25 -> 0-unstable-2025-08-01
-Date: Sun, 03 Aug 2025 19:34:04 +0000
-Message-ID: <430725.patch.3f8caf5e67c9@nixpkgs.nixlore.dev>
-In-Reply-To: <430725@nixpkgs.nixlore.dev>
-References: <430725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jol-cli: init at 0.17
+Date: Sun, 03 Aug 2025 19:36:01 +0000
+Message-ID: <430726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430725/commits/3f8caf5e67c94489c77b71f1135c2124f4a33b40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430726
+X-GitHub-Login: debling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typescript-go/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Closes #430724
 
-diff --git a/pkgs/by-name/ty/typescript-go/package.nix b/pkgs/by-name/ty/typescript-go/package.nix
-index 9ec4e9d3b91f..f1a8a9defa9d 100644
---- a/pkgs/by-name/ty/typescript-go/package.nix
-+++ b/pkgs/by-name/ty/typescript-go/package.nix
-@@ -7,17 +7,17 @@
- 
- buildGoModule {
-   pname = "typescript-go";
--  version = "0-unstable-2025-07-25";
-+  version = "0-unstable-2025-08-01";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "typescript-go";
--    rev = "c05da65ec4298d5930c59b559e9d5e00dfab8af3";
--    hash = "sha256-6zFBooMgdUHsKP5qOd7GOCBj3+NS0ckzWFIeO+0V2Fw=";
-+    rev = "644bde28939733580cbef96adaa7253f9faa54ac";
-+    hash = "sha256-5oU3tTZ8jvc85jzgh14ICLlz0VgQ7v2ofeMADRMW5O4=";
-     fetchSubmodules = false;
-   };
- 
--  vendorHash = "sha256-ORetO5VTo94KJfC/q7TDSWoQjZUKYjrMcSMecVpu8Pw=";
-+  vendorHash = "sha256-nOro2EARm/4LZ0BfX10nuhCAlPi6T91EpXGP0F9Rm04=";
- 
-   ldflags = [
-     "-s"
+This PR adds jol-cli (Java Object Layout). I packaged following the example of existing Java CLI projects, mainly the spring-boot-cli and the jmx-prometheus-javaagent.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430726
+base-commit: 2a23638be470a7fea94f06fa293aff201184cbfb
