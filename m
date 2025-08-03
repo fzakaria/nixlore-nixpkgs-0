@@ -1,49 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gfsd3v" <gfsd3v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.inquirer: 3.4.0 -> 3.4.1
-Date: Sun, 03 Aug 2025 16:23:59 +0000
-Message-ID: <430690.patch.79b58002f1e1@nixpkgs.nixlore.dev>
-In-Reply-To: <430690@nixpkgs.nixlore.dev>
-References: <430690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] updating hyprshade to 4.0.0
+Date: Sun, 03 Aug 2025 16:24:10 +0000
+Message-ID: <430611.c3148532068@nixpkgs.nixlore.dev>
+In-Reply-To: <430611@nixpkgs.nixlore.dev>
+References: <430611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430690/commits/79b58002f1e12942895f1f3e03d2001aebe5c1d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430611#issuecomment-3148532068
+X-GitHub-Login: gfsd3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/inquirer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Since you pushed the [fixing sha256 hash](https://github.com/NixOS/nixpkgs/pull/430611/commits/9741f9de716a09d4c7d26758ed46fd0a4b69f602) commit after creating the PR, The `Tested basic functionality of all binary files, usually in ./result/bin/.`, or `Built on platform` were run on the old version, not on the updated version, so you need to redo those.
+> 
+> 
+> 
+> Please review https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions for our commit conventions such as naming and squashing commits which fix something in the previous commit.
 
-diff --git a/pkgs/development/python-modules/inquirer/default.nix b/pkgs/development/python-modules/inquirer/default.nix
-index 0bf8b97d9740..469697052380 100644
---- a/pkgs/development/python-modules/inquirer/default.nix
-+++ b/pkgs/development/python-modules/inquirer/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "inquirer";
--  version = "3.4.0";
-+  version = "3.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "magmax";
-     repo = "python-inquirer";
-     tag = "v${version}";
--    hash = "sha256-vIW/rD22PFND9EPjS0YPbIauKgh9KHh1gXf1L8g/f10=";
-+    hash = "sha256-xVHmdJGN5yOxbEkZIiOLqeUwcfdj+o7jTTWBD75szII=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -51,7 +51,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Collection of common interactive command line user interfaces, based on Inquirer.js";
-     homepage = "https://github.com/magmax/python-inquirer";
--    changelog = "https://github.com/magmax/python-inquirer/releases/tag/v${version}";
-+    changelog = "https://github.com/magmax/python-inquirer/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ mmahut ];
-   };
+got it, will look into these in a few minutes
+
+thx for the heads up
