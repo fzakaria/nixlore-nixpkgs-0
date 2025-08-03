@@ -1,32 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python313Packages.ciscoconfparse2: mark as broken
-Date: Sun, 03 Aug 2025 06:34:28 +0000
-Message-ID: <430542.patch.8c34ca893acc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python313Packages.scrypt: 0.8.29 -> 0.9.4
+Date: Sun, 03 Aug 2025 06:34:29 +0000
+Message-ID: <430542.patch.d214d34b9c8b@nixpkgs.nixlore.dev>
 In-Reply-To: <430542@nixpkgs.nixlore.dev>
 References: <430542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430542/commits/8c34ca893accb7a77529616e5f8228c50411cacb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430542/commits/d214d34b9c8b7b2a53399f502a70da4820351dea
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missing support for hier_config > 3
-https://github.com/mpenning/ciscoconfparse2/issues/19
----
- pkgs/development/python-modules/ciscoconfparse2/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Diff: https://github.com/holgern/py-scrypt/compare/refs/tags/v0.8.29...refs/tags/v0.9.4
 
-diff --git a/pkgs/development/python-modules/ciscoconfparse2/default.nix b/pkgs/development/python-modules/ciscoconfparse2/default.nix
-index 3134599b8b40..731c78292b68 100644
---- a/pkgs/development/python-modules/ciscoconfparse2/default.nix
-+++ b/pkgs/development/python-modules/ciscoconfparse2/default.nix
-@@ -84,5 +84,7 @@ buildPythonPackage rec {
-     changelog = "https://github.com/mpenning/ciscoconfparse2/blob/${src.tag}/CHANGES.md";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ fab ];
-+    # https://github.com/mpenning/ciscoconfparse2/issues/19
-+    broken = lib.versionAtLeast hier-config.version "3";
+Changelog: https://github.com/holgern/py-scrypt/releases/tag/v0.9.4
+---
+ pkgs/development/python-modules/scrypt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/scrypt/default.nix b/pkgs/development/python-modules/scrypt/default.nix
+index 431d1e0da634..d85aaa43cb71 100644
+--- a/pkgs/development/python-modules/scrypt/default.nix
++++ b/pkgs/development/python-modules/scrypt/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "scrypt";
+-  version = "0.8.29";
++  version = "0.9.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "holgern";
+     repo = "py-scrypt";
+     tag = "v${version}";
+-    hash = "sha256-vO7TLLF+TMp8sr55sLaUWA9erwaHj5YipqchmIX6EOE=";
++    hash = "sha256-4jVXaPD57RMe4ef1PVgZwPGAhEHL3RGlu2DSC6lGuR4=";
    };
- }
+ 
+   build-system = [ setuptools ];
