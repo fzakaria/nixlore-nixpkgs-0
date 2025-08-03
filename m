@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "lorenz" <lorenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acd-cli: migrate to by-name
-Date: Sat, 02 Aug 2025 22:13:28 +0000
-Message-ID: <428863.c3146785855@nixpkgs.nixlore.dev>
-In-Reply-To: <428863@nixpkgs.nixlore.dev>
-References: <428863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc2538-bsl: 2.1-unstable-2025-01-14 -> 2.1-unstable-2025-03-28
+Date: Sun, 03 Aug 2025 00:15:54 +0000
+Message-ID: <428557.r3081588957@nixpkgs.nixlore.dev>
+In-Reply-To: <428557@nixpkgs.nixlore.dev>
+References: <428557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428863#issuecomment-3146785855
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428557#pullrequestreview-3081588957
+X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this seems to accidentally rename the package from `acd-cli` to `acd_cli`
+Approved.
+
+The version number hack is ugly, but I don't see a better solution. Upstream is just doing something very questionable here.
+
+Reviewed-by: lorenz <lorenz@users.noreply.github.com>
