@@ -1,27 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jol-cli: init at 0.17
-Date: Sun, 03 Aug 2025 21:12:06 +0000
-Message-ID: <430726.rc2250137516@nixpkgs.nixlore.dev>
-In-Reply-To: <430726.patch.d5144089f445@nixpkgs.nixlore.dev>
-References: <430726@nixpkgs.nixlore.dev> <430726.patch.d5144089f445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.05] psitransfer: 2.2.0 -> 2.3.0, add updateScript, modernize
+Date: Sun, 03 Aug 2025 21:14:32 +0000
+Message-ID: <430761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430726#discussion_r2250137516
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430761
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jo/jol-cli/package.nix b/pkgs/by-name/jo/jol-cli/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  dontUnpack = true;
-> +  phases = [ "installPhase" ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/libexec
-> +    mkdir -p $out/bin
-> +    cp $src $out/libexec/${finalAttrs.jarName}
+Bot-based backport to `release-25.05`, triggered by a label in #429226.
 
-Ah yes, the jar belongs to `$out/share` (or `$out/share/PNAME`; see the Java section in the manual on specifics)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430761
+base-commit: 28ed6d490989e0b57cb96d4f16116c07011d6d04
