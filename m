@@ -1,40 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] tarlz: 0.28 -> 0.28.1
-Date: Sun, 03 Aug 2025 14:39:18 +0000
-Message-ID: <430657.patch.c7a64a3d69cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] google-alloydb-auth-proxy: 1.13.3 -> 1.13.4
+Date: Sun, 03 Aug 2025 14:39:19 +0000
+Message-ID: <430657.patch.a49ee3e12a7c@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/c7a64a3d69cb9aafeaa73969ea8f908dbad32eb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/a49ee3e12a7cba6b59f8eb26ce164eaa6ee28f64
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tarlz/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/go/google-alloydb-auth-proxy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tarlz/package.nix b/pkgs/by-name/ta/tarlz/package.nix
-index ceb5cf32e3a7..5ce46b3cb209 100644
---- a/pkgs/by-name/ta/tarlz/package.nix
-+++ b/pkgs/by-name/ta/tarlz/package.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix b/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
+index eb476c93d1e9..af99a05038e3 100644
+--- a/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
++++ b/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
+@@ -7,18 +7,18 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tarlz";
--  version = "0.28";
-+  version = "0.28.1";
-   outputs = [
-     "out"
-     "man"
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+ buildGoModule rec {
+   pname = "google-alloydb-auth-proxy";
+-  version = "1.13.3";
++  version = "1.13.4";
  
-   src = fetchurl {
-     url = "mirror://savannah/lzip/tarlz/tarlz-${finalAttrs.version}.tar.lz";
--    sha256 = "sha256-6kE/UanxWMuqqidFGiA10ukyInXarPI39/aENHwJ8ik=";
-+    sha256 = "sha256-qzySt/fxDJU5vHvmkfumSK8h1MieVdgexm12H43Ytak=";
+   src = fetchFromGitHub {
+     owner = "GoogleCloudPlatform";
+     repo = "alloydb-auth-proxy";
+     tag = "v${version}";
+-    hash = "sha256-NqsIx3+dlDY/WPZJloezZDdFrs/IQ3aqcTKYBD9k3Hk=";
++    hash = "sha256-swohqZFzVvaXy84Y7aKwcSr4YfmZuZ63zyHgjit9oJI=";
    };
  
-   enableParallelBuilding = true;
+   subPackages = [ "." ];
+ 
+-  vendorHash = "sha256-aRnrn9D561OMlfMQiPwTSUyflozU5D/zzApoITiAH7E=";
++  vendorHash = "sha256-ng2BLLlTu5X30GSELWbmRSRzZAaF21T2u3fLK6fE1kM=";
+ 
+   checkFlags = [
+     "-short"
