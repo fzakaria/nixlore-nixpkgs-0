@@ -1,17 +1,29 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] orca-slicer, wxGTK31: remove dependency on libsoup2
-Date: Sun, 03 Aug 2025 02:51:37 +0000
-Message-ID: <430171.c3146932975@nixpkgs.nixlore.dev>
-In-Reply-To: <430171@nixpkgs.nixlore.dev>
-References: <430171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gamma-launcher: init at 2.5
+Date: Sun, 03 Aug 2025 02:52:04 +0000
+Message-ID: <430510.rc2249497389@nixpkgs.nixlore.dev>
+In-Reply-To: <430510.patch.f8acacb9ad37@nixpkgs.nixlore.dev>
+References: <430510@nixpkgs.nixlore.dev> <430510.patch.f8acacb9ad37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430171#issuecomment-3146932975
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430510#discussion_r2249497389
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taciturnaxolotl I managed to repro the issue by setting my locale to en_US like yours. 
+> diff --git a/pkgs/by-name/ga/gamma-launcher/package.nix b/pkgs/by-name/ga/gamma-launcher/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  disabled = python3Packages.pythonOlder "3.10";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Mord3rca";
+> +    repo = "gamma-launcher";
+> +    rev = "v${version}";
 
-What's your setting for `app.language` in `~/.config/OrcaSlicer/OrcaSlicer.conf` or if it is present at all?
+```suggestion
+    tag = "v${version}";
+```
