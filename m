@@ -1,15 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobuf-language-server: init at 0.1.1
-Date: Sun, 03 Aug 2025 21:02:44 +0000
-Message-ID: <430739.r3082357895@nixpkgs.nixlore.dev>
-In-Reply-To: <430739@nixpkgs.nixlore.dev>
-References: <430739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.cxxheaderparser: 1.5.0 -> 1.5.4
+Date: Sun, 03 Aug 2025 21:03:01 +0000
+Message-ID: <430746.r3082358669@nixpkgs.nixlore.dev>
+In-Reply-To: <430746@nixpkgs.nixlore.dev>
+References: <430746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430739#pullrequestreview-3082357895
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430746#pullrequestreview-3082358669
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi and welcome to Nixpkgs. Here are some recent conventions that you might've missed. Make sure to amend the edits to the "init" commit
+Approved.
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
