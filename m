@@ -1,45 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mubeng: 0.22.0 -> 0.23.0
-Date: Sun, 03 Aug 2025 06:34:46 +0000
-Message-ID: <430543.patch.84afbb9bf217@nixpkgs.nixlore.dev>
-In-Reply-To: <430543@nixpkgs.nixlore.dev>
-References: <430543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pylitterbot: 2024.2.2 -> 2024.2.3
+Date: Sun, 03 Aug 2025 06:35:19 +0000
+Message-ID: <430534.c3147453470@nixpkgs.nixlore.dev>
+In-Reply-To: <430534@nixpkgs.nixlore.dev>
+References: <430534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430543/commits/84afbb9bf217ea0d7fb46d053a897742ee69b36f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430534#issuecomment-3147453470
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kitabisa/mubeng/compare/refs/tags/v0.22.0...refs/tags/v0.23.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/kitabisa/mubeng/releases/tag/v0.23.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430534`
+Commit: `b2b36dc0d5df4ac1edeff9db771ee04fae121cbc`
+
 ---
- pkgs/by-name/mu/mubeng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/mu/mubeng/package.nix b/pkgs/by-name/mu/mubeng/package.nix
-index c0f0d801d1be..00371de9e1ad 100644
---- a/pkgs/by-name/mu/mubeng/package.nix
-+++ b/pkgs/by-name/mu/mubeng/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "mubeng";
--  version = "0.22.0";
-+  version = "0.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "mubeng";
-     repo = "mubeng";
-     tag = "v${version}";
--    hash = "sha256-YK3a975l/gMCaWxTB4gEQWAzzX+GRnYSvKksPmp3ZRA=";
-+    hash = "sha256-Zd9Cl4sFf1neDHgydxp24k84JKTAkkLB9DKRfTnKHgc=";
-   };
- 
--  vendorHash = "sha256-qv8gAq7EohMNbwTfLeNhucKAzkYKzRbTpkoG5jTgKI0=";
-+  vendorHash = "sha256-1YO4NOxHHoSF9waI7x7yRvO4HOrs3qqaQxo3tiCp4t4=";
- 
-   ldflags = [
-     "-s"
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.litterrobot
+- python312Packages.pylitterbot
+- python312Packages.pylitterbot.dist
+- python313Packages.pylitterbot
+- python313Packages.pylitterbot.dist
