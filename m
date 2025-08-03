@@ -1,15 +1,15 @@
-From: "ms0503" <ms0503@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gimp3: bundled python is not in PATH
-Date: Sun, 03 Aug 2025 14:43:21 +0000
-Message-ID: <430587.c3148470642@nixpkgs.nixlore.dev>
-In-Reply-To: <430587@nixpkgs.nixlore.dev>
-References: <430587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] firefox-esr: migrate to 140 ESR
+Date: Sun, 03 Aug 2025 14:44:29 +0000
+Message-ID: <430658.merged.1754232269@nixpkgs.nixlore.dev>
+In-Reply-To: <430658@nixpkgs.nixlore.dev>
+References: <430658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430587#issuecomment-3148470642
-X-GitHub-Login: ms0503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430658
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The plugins in user directory (e.g. `$XDG_CONFIG_HOME/GIMP/3.0/plug-ins`) uses system python.
+Merged into release-25.05 as e1bf0a9b8db7121a770c6827492f649e3af71c42.
