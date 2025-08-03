@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Acture" <Acture@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flang: init at 20.x
-Date: Sun, 03 Aug 2025 09:26:35 +0000
-Message-ID: <428306.rc2249871820@nixpkgs.nixlore.dev>
-In-Reply-To: <428306.patch.0075e5fa7952@nixpkgs.nixlore.dev>
-References: <428306@nixpkgs.nixlore.dev> <428306.patch.0075e5fa7952@nixpkgs.nixlore.dev>
+Date: Sun, 03 Aug 2025 10:03:07 +0000
+Message-ID: <428306.rc2249909642@nixpkgs.nixlore.dev>
+In-Reply-To: <428306.rc2249871820@nixpkgs.nixlore.dev>
+References: <428306@nixpkgs.nixlore.dev> <428306.rc2249871820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#discussion_r2249871820
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#discussion_r2249909642
+X-GitHub-Login: Acture
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +  CXXFLAGS = "-Wno-stringop-overflow";
 
-If you're getting stringop overflow warnings, we should backport a patch to fix them, or send one if it hasn't been done yet.
+Sure, I’m just trying to test to see if there are any other issues at this point.
