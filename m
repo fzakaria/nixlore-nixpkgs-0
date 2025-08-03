@@ -1,52 +1,15 @@
-From: "Defelo" <mail@defelo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] psitransfer: 2.2.0 -> 2.3.0
-Date: Sun, 03 Aug 2025 21:14:37 +0000
-Message-ID: <430761.patch.b2ae779108f4@nixpkgs.nixlore.dev>
-In-Reply-To: <430761@nixpkgs.nixlore.dev>
-References: <430761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.cxxheaderparser: 1.5.0 -> 1.5.4
+Date: Sun, 03 Aug 2025 21:15:27 +0000
+Message-ID: <430746.merged.1754255727@nixpkgs.nixlore.dev>
+In-Reply-To: <430746@nixpkgs.nixlore.dev>
+References: <430746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430761/commits/b2ae779108f4b613d384a00ee3e64dd3d6a9cdff
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430746
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/psi-4ward/psitransfer/releases/tag/v2.3.0
-Diff: https://github.com/psi-4ward/psitransfer/compare/v2.2.0...v2.3.0
-(cherry picked from commit 61a2aa95f771d7b01ddc1c38a9910bdd5771845a)
----
- pkgs/by-name/ps/psitransfer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ps/psitransfer/package.nix b/pkgs/by-name/ps/psitransfer/package.nix
-index 529d71891438..64779298eaca 100644
---- a/pkgs/by-name/ps/psitransfer/package.nix
-+++ b/pkgs/by-name/ps/psitransfer/package.nix
-@@ -8,22 +8,22 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "psitransfer";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "psi-4ward";
-     repo = "psitransfer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5o4QliAXgSZekIy0CNWfEuOxNl0uetL8C8RKUJ8HsNA=";
-+    hash = "sha256-XUEvR8dWwFBbZdwVM8PQnYBc17SvGF5uO04vb/nAR2A=";
-   };
- 
--  npmDepsHash = "sha256-EW/Fej58LE/nbJomPtWvEjDveAUdo0jIWwC+ziN0gy0=";
-+  npmDepsHash = "sha256-BZpd/fsuV77uj2bGZcqBpIuOq3YlUw2bxovOfu8b9iE=";
- 
-   app = buildNpmPackage {
-     pname = "psitransfer-app";
-     inherit (finalAttrs) version src;
- 
--    npmDepsHash = "sha256-q7E+osWIf6VZ3JvxCXoZYeF28aMgmKP6EzQkksUUjeY=";
-+    npmDepsHash = "sha256-zEGYv6TaHzgPCB3mHP2UMh8VkFqSBdrLuP5KjuEU0p8=";
- 
-     postPatch = ''
-       # https://github.com/psi-4ward/psitransfer/pull/284
+Merged into master as bf9b0d344d3dd072739c51d437207be020195b64.
