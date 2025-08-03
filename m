@@ -1,15 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_mozillavpn:_2.29.0_?= =?utf-8?q?=E2=86=92_2.30.0?=
-Date: Sun, 03 Aug 2025 15:31:07 +0000
-Message-ID: <430655.merged.1754235067@nixpkgs.nixlore.dev>
-In-Reply-To: <430655@nixpkgs.nixlore.dev>
-References: <430655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.eaf-airshare: init at 0-unstable-2023-07-11
+Date: Sun, 03 Aug 2025 15:32:17 +0000
+Message-ID: <430639.rc2250021554@nixpkgs.nixlore.dev>
+In-Reply-To: <430639.patch.51a2268242b6@nixpkgs.nixlore.dev>
+References: <430639@nixpkgs.nixlore.dev> <430639.patch.51a2268242b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430655
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430639#discussion_r2250021554
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 78a2cc69f8b2d3529c6dae914bef07294a48de83.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-airshare/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-airshare/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +     "*.py")
+> +  '';
+> +
+> +  passthru = {
+> +    updateScript = unstableGitUpdater { };
+> +    eafPythonDeps =
+> +      ps: with ps; [
+> +        pillow
+
+Where/How is `pillow` used?  It is not listed as a dependency, but removing it does cause breakage.
