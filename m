@@ -1,36 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] gnu-shepherd: 1.0.5 -> 1.0.6
-Date: Sun, 03 Aug 2025 14:39:28 +0000
-Message-ID: <430657.patch.1d64992ab352@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] angie: 1.9.1 -> 1.10.1
+Date: Sun, 03 Aug 2025 14:39:29 +0000
+Message-ID: <430657.patch.2c73d3ad172c@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/1d64992ab35212b4f4cad325990db37cbaf6ca1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/2c73d3ad172c049b6239bf4aabe635b8d870b731
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnu-shepherd/package.nix | 4 ++--
+ pkgs/servers/http/angie/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnu-shepherd/package.nix b/pkgs/by-name/gn/gnu-shepherd/package.nix
-index 24a3df668951..16b0c584e9ec 100644
---- a/pkgs/by-name/gn/gnu-shepherd/package.nix
-+++ b/pkgs/by-name/gn/gnu-shepherd/package.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
+index 3f0fd90f7034..8df5eeb09b1c 100644
+--- a/pkgs/servers/http/angie/default.nix
++++ b/pkgs/servers/http/angie/default.nix
+@@ -9,12 +9,12 @@
+ }@args:
  
- stdenv.mkDerivation rec {
-   pname = "gnu-shepherd";
--  version = "1.0.5";
-+  version = "1.0.6";
+ callPackage ../nginx/generic.nix args rec {
+-  version = "1.9.1";
++  version = "1.10.1";
+   pname = if withQuic then "angieQuic" else "angie";
  
    src = fetchurl {
-     url = "mirror://gnu/shepherd/shepherd-${version}.tar.gz";
--    hash = "sha256-PEdQaaArSQGEkeWlu6tbekJNdsega9v0ev0AXchoBfg=";
-+    hash = "sha256-/HTf2kmaaV5lD8WDnTmtU44uMjlJuJBK/Pr/o0FxvjM=";
+     url = "https://download.angie.software/files/angie-${version}.tar.gz";
+-    hash = "sha256-rxHMBt/r58F4MjdbNIqNeGrwUs785f+vqqiYSE4YzjY=";
++    hash = "sha256-VxhmxhN56wB57x5/vJEeLddv5USsXv8oNLSVh+XO4+8=";
    };
  
-   configureFlags = [ "--localstatedir=/" ];
+   configureFlags =
