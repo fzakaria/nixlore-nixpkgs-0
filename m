@@ -1,57 +1,39 @@
-From: "gfsd3v" <gfsd3v@users.noreply.github.com>
+From: "gabriel" <36668882+gfsd3v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] updating hyprshade to 4.0.0
-Date: Sun, 03 Aug 2025 11:52:50 +0000
-Message-ID: <430611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] updating hyprshade to 4.0.0
+Date: Sun, 03 Aug 2025 11:52:51 +0000
+Message-ID: <430611.patch.309f0f3d3406@nixpkgs.nixlore.dev>
+In-Reply-To: <430611@nixpkgs.nixlore.dev>
+References: <430611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430611/commits/309f0f3d3406c163d5fe3313a62b4757eaa82af2
 X-GitHub-Login: gfsd3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updates `hyprshade` to version `4.0.0`. This release updates the shaders to use GLES version 3.0.
-
-Changelog: https://github.com/loqusion/hyprshade/compare/3.2.1...4.0.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../window-managers/hyprwm/hyprshade/default.nix             | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430611
-base-commit: 94def634a20494ee057c76998843c015909d6311
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprshade/default.nix b/pkgs/applications/window-managers/hyprwm/hyprshade/default.nix
+index 8eaaadb3a86e..eb4786e322b2 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprshade/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprshade/default.nix
+@@ -11,14 +11,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "hyprshade";
+-  version = "3.2.1";
++  version = "4.0.0";
+   format = "pyproject";
+-
+   src = fetchFromGitHub {
+     owner = "loqusion";
+     repo = "hyprshade";
+     tag = version;
+-    hash = "sha256-MlbNE9n//Qb6OJc3DMkOpnPtoodfV8JlG/I5rOfWMtQ=";
++    hash = "sha256-11waygndqycnbhan0ks3f4dqgi6lx81cw1x82afs6f6000ia2win=";
+   };
+ 
+   nativeBuildInputs = [
