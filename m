@@ -1,61 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.find-libpython: refactor
-Date: Sun, 03 Aug 2025 20:47:46 +0000
-Message-ID: <430748.patch.3407a2e98656@nixpkgs.nixlore.dev>
-In-Reply-To: <430748@nixpkgs.nixlore.dev>
-References: <430748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.findpython: 0.6.3 -> 0.7.0
+Date: Sun, 03 Aug 2025 20:49:02 +0000
+Message-ID: <430749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430748/commits/3407a2e98656e3cdbc116ff9a381c7ae73656ee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430749
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/find-libpython/default.nix            | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+Changelog: https://github.com/frostming/findpython/releases/tag/0.7.0
 
-diff --git a/pkgs/development/python-modules/find-libpython/default.nix b/pkgs/development/python-modules/find-libpython/default.nix
-index 645029023d1f..7c438afc8340 100644
---- a/pkgs/development/python-modules/find-libpython/default.nix
-+++ b/pkgs/development/python-modules/find-libpython/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
-   setuptools-scm,
- }:
-@@ -13,8 +12,6 @@ buildPythonPackage rec {
-   version = "0.4.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "ktbarrett";
-     repo = "find_libpython";
-@@ -22,7 +19,7 @@ buildPythonPackage rec {
-     hash = "sha256-6VRUkRACtZt8n2VT5MwxZ51/ep+Lt/jmEGyfI1zseJw=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-   ];
-@@ -33,10 +30,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Finds the libpython associated with your environment, wherever it may be hiding";
--    mainProgram = "find_libpython";
--    changelog = "https://github.com/ktbarrett/find_libpython/releases/tag/v${version}";
-+    changelog = "https://github.com/ktbarrett/find_libpython/releases/tag/${src.tag}";
-     homepage = "https://github.com/ktbarrett/find_libpython";
-     license = licenses.mit;
-     maintainers = with maintainers; [ jleightcap ];
-+    mainProgram = "find_libpython";
-   };
- }
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430749
+base-commit: 77a52192a7502c2385027651c81d269cb106dbde
