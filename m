@@ -1,130 +1,36 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] isle-portable: init at 0-unstable-2025-07-25
-Date: Sun, 03 Aug 2025 14:39:31 +0000
-Message-ID: <430657.patch.97c9dcfb40c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] mdk-sdk: 0.33.0 -> 0.33.1
+Date: Sun, 03 Aug 2025 14:39:32 +0000
+Message-ID: <430657.patch.32dce8a32c92@nixpkgs.nixlore.dev>
 In-Reply-To: <430657@nixpkgs.nixlore.dev>
 References: <430657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/97c9dcfb40c22d128a42b1d04b65610d87f703a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430657/commits/32dce8a32c92f29d6c64947159c68b2bf460cb3d
 X-GitHub-Login: fcodes0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/is/isle-portable/package.nix | 105 ++++++++++++++++++++++
- 1 file changed, 105 insertions(+)
- create mode 100644 pkgs/by-name/is/isle-portable/package.nix
+ pkgs/by-name/md/mdk-sdk/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/is/isle-portable/package.nix b/pkgs/by-name/is/isle-portable/package.nix
-new file mode 100644
-index 000000000000..51ae8c09c832
---- /dev/null
-+++ b/pkgs/by-name/is/isle-portable/package.nix
-@@ -0,0 +1,105 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenv,
-+  unstableGitUpdater,
-+
-+  # Native Build Inputs
-+  cmake,
-+  python3,
-+  pkg-config,
-+
-+  # Build Inputs
-+  xorg,
-+  wayland,
-+  libxkbcommon,
-+  wayland-protocols,
-+  glew,
-+  qt6,
-+  mesa,
-+  alsa-lib,
-+  sdl3,
-+  iniparser,
-+
-+  # Options
-+  imguiDebug ? false,
-+  addrSan ? false,
-+  emscriptenHost ? "",
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  strictDeps = true;
-+  name = "isle-portable";
-+  version = "0-unstable-2025-07-25";
-+
-+  src = fetchFromGitHub {
-+    owner = "isledecomp";
-+    repo = "isle-portable";
-+    rev = "89f2f5cefee1a107330bbf93048f7da73f5754f7";
-+    hash = "sha256-h+IkzDSZjt8Kcjb5RMOjCCJh9a0gkMBAYXzIYMv6mZM=";
-+    fetchSubmodules = true;
-+  };
-+
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace packaging/macos/CMakeLists.txt \
-+      --replace-fail "fixup_bundle" "#fixup_bundle"
-+  '';
-+
-+  outputs = [
-+    "out"
-+    "lib"
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    qt6.wrapQtAppsHook
-+    python3
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    sdl3
-+    iniparser
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    xorg.libX11
-+    xorg.libXext
-+    xorg.libXrandr
-+    xorg.libXrender
-+    xorg.libXfixes
-+    xorg.libXi
-+    xorg.libXinerama
-+    xorg.libXcursor
-+    wayland
-+    libxkbcommon
-+    wayland-protocols
-+    glew
-+    mesa
-+    alsa-lib
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "DOWNLOAD_DEPENDENCIES" false)
-+    (lib.cmakeBool "ISLE_DEBUG" imguiDebug)
-+    (lib.cmakeFeature "ISLE_EMSCRIPTEN_HOST" emscriptenHost)
-+  ];
-+
-+  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
-+
-+  meta = {
-+    description = "Portable decompilation of Lego Island";
-+    homepage = "https://github.com/isledecomp/isle-portable";
-+    license = with lib.licenses; [
-+      # The original code for the portable project
-+      lgpl3Plus
-+      # The decompilation code
-+      mit
-+      unfree
-+    ];
-+    platforms = with lib.platforms; windows ++ linux ++ darwin;
-+    mainProgram = "isle";
-+    maintainers = with lib.maintainers; [
-+      RossSmyth
-+    ];
-+  };
-+})
+diff --git a/pkgs/by-name/md/mdk-sdk/package.nix b/pkgs/by-name/md/mdk-sdk/package.nix
+index c4a53d41703c..f9cd7f5295a7 100644
+--- a/pkgs/by-name/md/mdk-sdk/package.nix
++++ b/pkgs/by-name/md/mdk-sdk/package.nix
+@@ -33,11 +33,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "mdk-sdk";
+-  version = "0.33.0";
++  version = "0.33.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/wang-bin/mdk-sdk/releases/download/v${version}/mdk-sdk-linux.tar.xz";
+-    hash = "sha256-d23Mq1uJg4LpbcxywOKZbwyUs3DIRtGrUZY1qBV85VE=";
++    hash = "sha256-4pxH9ZytnAAyBIRP72f64jBOBBSQ6MY0HpdkCy1kFHg=";
+   };
+ 
+   nativeBuildInputs = [ autoPatchelfHook ];
