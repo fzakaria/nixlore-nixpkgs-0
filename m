@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 1.8.3 -> 1.9.0
-Date: Sun, 03 Aug 2025 11:08:06 +0000
-Message-ID: <430599.c3148345748@nixpkgs.nixlore.dev>
-In-Reply-To: <430599@nixpkgs.nixlore.dev>
-References: <430599@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_w3m:_0.5.3+git20230121_=E2=86=92_0.5.4;_add_toa?= =?utf-8?q?stal_to_maintainers?=
+Date: Sun, 03 Aug 2025 11:08:53 +0000
+Message-ID: <430585.c3148346150@nixpkgs.nixlore.dev>
+In-Reply-To: <430585@nixpkgs.nixlore.dev>
+References: <430585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430599#issuecomment-3148345748
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430585#issuecomment-3148346150
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/darwin-core in case you want a head start — always nice if regressions can be fixed before we end up needing to backport a patch.
-
-(I'm running a big build on Linux with this.)
+The PR should target `staging` branch because it causes mass rebuilds: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging
