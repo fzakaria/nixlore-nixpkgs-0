@@ -1,49 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyogrio: 0.11.0 -> 0.11.1
-Date: Sun, 03 Aug 2025 11:19:49 +0000
-Message-ID: <430605.patch.f441c08dc04b@nixpkgs.nixlore.dev>
-In-Reply-To: <430605@nixpkgs.nixlore.dev>
-References: <430605@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_w3m:_0.5.3+git20230121_=E2=86=92_0.5.4;_add_toa?= =?utf-8?q?stal_to_maintainers?=
+Date: Sun, 03 Aug 2025 11:21:53 +0000
+Message-ID: <430585.rc2249933241@nixpkgs.nixlore.dev>
+In-Reply-To: <430585.patch.76d0ab5d7479@nixpkgs.nixlore.dev>
+References: <430585@nixpkgs.nixlore.dev> <430585.patch.76d0ab5d7479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430605/commits/f441c08dc04b1a3c7f6b379c19bfbd0f80c84348
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430585#discussion_r2249933241
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyogrio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/w3/w3m/package.nix b/pkgs/by-name/w3/w3m/package.nix
+> @@ -40,13 +40,13 @@ let
+> [...]
+> +    owner = "~rkta";
+>      repo = "w3m";
+>      rev = "v${version}";
+> -    hash = "sha256-upb5lWqhC1jRegzTncIz5e21v4Pw912FyVn217HucFs=";
+> +    hash = "sha256-A11vHFiyotFncqWRiljRJbHO1wEzmWTEh1DOel803q4=";
+>    };
+>  
+>    NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isSunOS "-lsocket -lnsl";
 
-diff --git a/pkgs/development/python-modules/pyogrio/default.nix b/pkgs/development/python-modules/pyogrio/default.nix
-index 8c3ed073d9f0..330fcd31225c 100644
---- a/pkgs/development/python-modules/pyogrio/default.nix
-+++ b/pkgs/development/python-modules/pyogrio/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyogrio";
--  version = "0.11.0";
-+  version = "0.11.1";
-   pyproject = true;
-   disabled = pythonOlder "3.9";
- 
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "geopandas";
-     repo = "pyogrio";
-     tag = "v${version}";
--    hash = "sha256-3XrP3/sqGRtA+sfaoOV/ByGAtfpGZB5RYRr5lyYZUj0=";
-+    hash = "sha256-F6XfkihN3k2xquYS8jJMlqtLXzaTORaduJ2Q9LhSQGM=";
-   };
- 
-   postPatch = ''
-@@ -66,7 +66,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Vectorized spatial vector file format I/O using GDAL/OGR";
-     homepage = "https://pyogrio.readthedocs.io/";
--    changelog = "https://github.com/geopandas/pyogrio/blob/${src.rev}/CHANGES.md";
-+    changelog = "https://github.com/geopandas/pyogrio/blob/${src.tag}/CHANGES.md";
-     license = lib.licenses.mit;
-     teams = [ lib.teams.geospatial ];
-   };
+I think we can move the environment variables to `env`
+
+```suggestion
+  env = {
+    NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isSunOS "-lsocket -lnsl";
+    
+    # we must set these so that the generated files (e.g. w3mhelp.cgi) contain the correct paths.
+    PERL = "${perl}/bin/perl";
+    MAN = "${man}/bin/man";
+    
+    # for w3mimgdisplay
+    # see: https://bbs.archlinux.org/viewtopic.php?id=196093
+    LIBS = lib.optionalString x11Support "-lX11";
+  };
+```
