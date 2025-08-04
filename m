@@ -1,81 +1,55 @@
-From: "jjy" <jjyruby@gmail.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ckb: init at 0.202.0
-Date: Mon, 04 Aug 2025 06:58:15 +0000
-Message-ID: <430842.patch.ecbf80d159ec@nixpkgs.nixlore.dev>
-In-Reply-To: <430842@nixpkgs.nixlore.dev>
-References: <430842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] novelwriter: 2.6.3 -> 2.7.4
+Date: Mon, 04 Aug 2025 07:04:28 +0000
+Message-ID: <430843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430842/commits/ecbf80d159ec748f11be4e793dd1c34a8730c345
-X-GitHub-Login: jjyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430843
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ck/ckb/package.nix | 56 +++++++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/ck/ckb/package.nix
+Changelog: https://github.com/vkbo/novelWriter/releases/tag/v2.7.4
 
-diff --git a/pkgs/by-name/ck/ckb/package.nix b/pkgs/by-name/ck/ckb/package.nix
-new file mode 100644
-index 000000000000..55511478c88c
---- /dev/null
-+++ b/pkgs/by-name/ck/ckb/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  cmake,
-+  fetchFromGitHub,
-+  lib,
-+  ckb,
-+  openssl,
-+  pkg-config,
-+  rustPlatform,
-+  stdenv,
-+  versionCheckHook,
-+  testers,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ckb";
-+  version = "0.202.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "nervosnetwork";
-+    repo = "ckb";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-LE+w5RHkDk+1Zu2RZgPyHbHJ92C1oAxGEcVc3Qo2lQc=";
-+  };
-+
-+  cargoHash = "sha256-R7XV//e6n6afbad7HgwlcNwQRdO0xFZ0UGy1SU294Fs=";
-+
-+  buildFeatures = lib.optionals (stdenv.hostPlatform.isDarwin) [ "portable" ];
-+
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  env.OPENSSL_NO_VENDOR = true;
-+  __darwinAllowLocalNetworking = true;
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    description = "The Nervos CKB is a public permissionless blockchain, and the layer 1 of Nervos network.";
-+    homepage = "https://www.nervos.org/";
-+    downloadPage = "https://github.com/nervosnetwork/ckb";
-+    changelog = "https://github.com/nervosnetwork/ckb/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      jjy
-+    ];
-+    mainProgram = "ckb";
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430843
+base-commit: 3bb08e5ffa0f2a7449efe459f99eedd0305bc505
