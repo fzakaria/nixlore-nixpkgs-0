@@ -1,48 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opkssh: init service
-Date: Mon, 04 Aug 2025 18:00:10 +0000
-Message-ID: <426493.rc2252231233@nixpkgs.nixlore.dev>
-In-Reply-To: <426493.patch.5d653c251fcd@nixpkgs.nixlore.dev>
-References: <426493@nixpkgs.nixlore.dev> <426493.patch.5d653c251fcd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {python3Packages.,}monosat: modernize
+Date: Mon, 04 Aug 2025 20:00:06 +0000
+Message-ID: <426471.rc2252459610@nixpkgs.nixlore.dev>
+In-Reply-To: <426471.patch.b974faef7c98@nixpkgs.nixlore.dev>
+References: <426471@nixpkgs.nixlore.dev> <426471.patch.b974faef7c98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426493#discussion_r2252231233
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426471#discussion_r2252459610
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/opkssh/opkssh.nix b/nixos/modules/services/networking/opkssh/opkssh.nix
-> @@ -0,0 +1,166 @@
+> diff --git a/pkgs/by-name/mo/monosat/package.nix b/pkgs/by-name/mo/monosat/package.nix
+> @@ -14,18 +14,14 @@
 > [...]
-> +          inherit (config.services.opkssh.providers.google) issuer;
-> +        }
-> +        {
-> +          user = "bob";
-> +          principal = "repo:NixOs/nixpkgs:environment:production";
-> +          inherit (config.services.opkssh.providers.github) issuer;
-> +        }
-> +      ];
+> +  version = "1.8.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "sambayless";
+>      repo = "monosat";
+> -    inherit rev sha256;
+> +    tag = version;
+> +    sha256 = "0q3a8x3iih25xkp2bm842sm2hxlb8hxlls4qmvj7vzwrh4lvsl7b";
 
-```suggestion
-      example = lib.literalExpression ''
-        # This example refers to values in the providers example
-        # adjust your expressions as necessary
-        [
-          {
-            user = "alice";
-            principal = "alice@gmail.com";
-            inherit (config.services.opkssh.providers.google) issuer;
-          }
-          {
-            user = "bob";
-            principal = "repo:NixOs/nixpkgs:environment:production";
-            inherit (config.services.opkssh.providers.github) issuer;
-          }
-        ];
-      '';
-```
-
-Since there's real nix that want's resolve the values in `config` (rather than just a simple object) in the example it's breaking things. `literalExpression` & feeding it a string of the nix is the best way to end up with a nice example when the manual is built.
-
-Also added a comment to avoid confusion incase people don't understand the origin of those values.
+We might want to use SRI hash here
