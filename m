@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_sfizz_1.2.1_=E2=86=92_1.2.3?=
-Date: Mon, 04 Aug 2025 08:47:59 +0000
-Message-ID: <430714.closed.1754297279@nixpkgs.nixlore.dev>
-In-Reply-To: <430714@nixpkgs.nixlore.dev>
-References: <430714@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.logs:_0.8.0_=E2=86=92_0.9.0;_refa?= =?utf-8?q?ctor_to_buildTokpkg?=
+Date: Mon, 04 Aug 2025 08:50:46 +0000
+Message-ID: <430848.c3149691085@nixpkgs.nixlore.dev>
+In-Reply-To: <430848@nixpkgs.nixlore.dev>
+References: <430848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430714
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430848#issuecomment-3149691085
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Gonna rewrite this to use buildTopkgs
