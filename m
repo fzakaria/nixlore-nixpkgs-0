@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.plpgsql_check: 2.8.1 -> 2.8.2
-Date: Mon, 04 Aug 2025 14:51:28 +0000
-Message-ID: <430954.merged.1754319088@nixpkgs.nixlore.dev>
-In-Reply-To: <430954@nixpkgs.nixlore.dev>
-References: <430954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.199 -> 2.216
+Date: Mon, 04 Aug 2025 14:52:02 +0000
+Message-ID: <430627.c3151113365@nixpkgs.nixlore.dev>
+In-Reply-To: <430627@nixpkgs.nixlore.dev>
+References: <430627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430954
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430627#issuecomment-3151113365
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0990adabfd8dbb91025350efd68bf82da8ee3a4d.
+There's a hash mismatch, I think you forgot to update the hash while updating.
+
+And unfortunately I still got some gradle erros (both network timeouts and not-found errors) with the patched updatescript, something is very wrong with the nexus.jixxed.nl source. Since it seems to be operated by the developer of edomh, I might open an issue there.
