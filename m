@@ -1,17 +1,16 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paraview: 5.13.2 -> 6.0.0
-Date: Mon, 04 Aug 2025 20:14:46 +0000
-Message-ID: <429266.r3085626385@nixpkgs.nixlore.dev>
-In-Reply-To: <429266@nixpkgs.nixlore.dev>
-References: <429266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-manual: Handle scripts/kernel-doc.py
+Date: Mon, 04 Aug 2025 20:16:40 +0000
+Message-ID: <429461.c3152217474@nixpkgs.nixlore.dev>
+In-Reply-To: <429461@nixpkgs.nixlore.dev>
+References: <429461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429266#pullrequestreview-3085626385
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429461#issuecomment-3152217474
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dguibert <dguibert@users.noreply.github.com>
+Successfully created backport PR for `release-25.05`:
+- #431012
