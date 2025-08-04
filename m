@@ -1,58 +1,124 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] payloadsallthethings: 3.0 -> 4.2 (2025.1), render using mkdocs
-Date: Mon, 04 Aug 2025 19:16:27 +0000
-Message-ID: <431002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] payloadsallthethings: 3.0 -> 4.2 (2025.1)
+Date: Mon, 04 Aug 2025 19:16:28 +0000
+Message-ID: <431002.patch.dfa3804378ff@nixpkgs.nixlore.dev>
+In-Reply-To: <431002@nixpkgs.nixlore.dev>
+References: <431002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431002/commits/dfa3804378fff88e6c73228bb64aa34a6f12a19b
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @shard77.  I was thinking: Maybe we should render the files directly into HTML using MkDocs.
-That way, they can be served directly by a web server, or accessed locally using something like `python2.7 -m SimpleHttpServer`, `python3 -m http.server`, `php -S localhost:8080`, or any other local webserver.
-
-Also I updated to the latest version (4.2 aka. 2025.1)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../pa/payloadsallthethings/mkdocs.patch      | 21 +++++++++
+ .../pa/payloadsallthethings/package.nix       | 47 ++++++++++++++++---
+ 2 files changed, 61 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/by-name/pa/payloadsallthethings/mkdocs.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431002
-base-commit: 22ae0b20d009c3228d863d0c495302e64eabf8e1
+diff --git a/pkgs/by-name/pa/payloadsallthethings/mkdocs.patch b/pkgs/by-name/pa/payloadsallthethings/mkdocs.patch
+new file mode 100644
+index 000000000000..6f1d41ed7840
+--- /dev/null
++++ b/pkgs/by-name/pa/payloadsallthethings/mkdocs.patch
+@@ -0,0 +1,21 @@
++diff --git a/mkdocs.yml b/mkdocs.yml
++index 1c4cd92..9af93f0 100644
++--- a/mkdocs.yml
+++++ b/mkdocs.yml
++@@ -59,14 +59,9 @@ markdown_extensions:
++       anchor_linenums: true
++   - pymdownx.tasklist:
++       custom_checkbox: true
++-  - pymdownx.emoji:
++-      emoji_index: !!python/name:material.extensions.emoji.twemoji
++-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
++   # - mdx_truly_sane_lists:
++   #     nested_indent: 2
++   #     truly_sane: True
++- 
+++
++ plugins:
++   - search
++-  - git-revision-date-localized
++-  - social
++\ No newline at end of file
+diff --git a/pkgs/by-name/pa/payloadsallthethings/package.nix b/pkgs/by-name/pa/payloadsallthethings/package.nix
+index 2fd0fb3d7602..e3402065b523 100644
+--- a/pkgs/by-name/pa/payloadsallthethings/package.nix
++++ b/pkgs/by-name/pa/payloadsallthethings/package.nix
+@@ -2,24 +2,54 @@
+   lib,
+   fetchFromGitHub,
+   stdenvNoCC,
++  python3Packages,
++  yq,
+ }:
+-
++let
++  inherit (python3Packages) mkdocs mkdocs-material pymdown-extensions;
++in
+ stdenvNoCC.mkDerivation {
+   pname = "payloadsallthethings";
+-  version = "3.0-unstable-2024-01-21";
++  version = "2025.1";
+ 
+   src = fetchFromGitHub {
+     owner = "swisskyrepo";
+     repo = "PayloadsAllTheThings";
+-    rev = "97cfeee270395a838802fa1fcb8a4d5ffc6d6b48";
+-    hash = "sha256-LRS60v0o5nPSLfGFH6P0Y5roN8Mk5/KyRF4SWTv/7Hw=";
++    tag = "4.2";
++    hash = "sha256-LBPlGfmIyzgRhUdAJmPxjDB7D8iRHcSA8Tf5teMnFzA=";
+   };
+ 
++  patches = [ ./mkdocs.patch ];
++
++  nativeBuildInputs = [
++    mkdocs
++    mkdocs-material
++    pymdown-extensions
++
++    yq
++  ];
++
++  outputs = [
++    "out"
++    "doc"
++  ];
++
++  buildPhase = ''
++    yq -yi '.docs_dir = "source"' mkdocs.yml
++    mkdir overrides
++    mv mkdocs.yml ..
++    cd ..
++    mkdocs build --theme material
++  '';
++
+   installPhase = ''
+     runHook preInstall
++    mkdir -p $doc/share/payloadsallthethings
++    cp -r site/* $doc/share/payloadsallthethings
++
+     mkdir -p $out/share/payloadsallthethings
+-    rm CONTRIBUTING.md mkdocs.yml custom.css
+-    cp -a * $out/share/payloadsallthethings
++    rm source/CONTRIBUTING.md source/custom.css
++    cp -r source/* $out/share/payloadsallthethings
+     runHook postInstall
+   '';
+ 
+@@ -27,7 +57,10 @@ stdenvNoCC.mkDerivation {
+     homepage = "https://github.com/swisskyrepo/PayloadsAllTheThings";
+     description = "List of useful payloads and bypass for Web Application Security and Pentest/CTF";
+     license = with lib.licenses; [ mit ];
+-    maintainers = with lib.maintainers; [ shard7 ];
++    maintainers = with lib.maintainers; [
++      shard7
++      felbinger
++    ];
+     platforms = lib.platforms.all;
+     sourceProvenance = with lib.sourceTypes; [ fromSource ];
+   };
