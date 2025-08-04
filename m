@@ -1,15 +1,57 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "MaxWipfli" <MaxWipfli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 1.8.3 -> 1.9.0
-Date: Mon, 04 Aug 2025 07:40:20 +0000
-Message-ID: <430599.c3149476146@nixpkgs.nixlore.dev>
-In-Reply-To: <430599@nixpkgs.nixlore.dev>
-References: <430599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] icestorm: 2020.12.04 -> 0-unstable-2025-06-03
+Date: Mon, 04 Aug 2025 07:40:31 +0000
+Message-ID: <430846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430599#issuecomment-3149476146
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430846
+X-GitHub-Login: MaxWipfli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found one regression in my large build. Probably doesn't affect anything in-tree since not much uses the Rust stuff in Meson and Mesa built fine. https://github.com/mesonbuild/meson/issues/14869
+- Updated `icestorm` package.
+- Removed no longer needed patches.
+- Added simple integration test that runs all the [examples from upstream](https://github.com/YosysHQ/icestorm/tree/master/examples).
+
+Project Icestorm does not have any releases. However, given the almost 5 years since the last update, this bump should be considered breaking and not backported.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430846
+base-commit: b7f5ba43a2deb4a72aaf63987dec61af37ba5859
