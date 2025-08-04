@@ -1,45 +1,50 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] electron-chromedriver_37: 37.2.5 -> 37.2.6
-Date: Mon, 04 Aug 2025 13:50:20 +0000
-Message-ID: <430934.patch.ca9e8ed1a506@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] electron-source.electron_35: 35.7.2 -> 35.7.4
+Date: Mon, 04 Aug 2025 13:50:21 +0000
+Message-ID: <430934.patch.3f9a45927c14@nixpkgs.nixlore.dev>
 In-Reply-To: <430934@nixpkgs.nixlore.dev>
 References: <430934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430934/commits/ca9e8ed1a5069a8b0801acdd6864f6ff897cc033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430934/commits/3f9a45927c14ad1239c7cb9e95513a736a8aef22
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v37.2.6
-- Diff: https://github.com/electron/electron/compare/refs/tags/v37.2.5...v37.2.6
+- Changelog: https://github.com/electron/electron/releases/tag/v35.7.4
+- Diff: https://github.com/electron/electron/compare/refs/tags/v35.7.2...v35.7.4
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/electron/info.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 3945dfca9f8e..4a3cfd1bbb32 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -23,13 +23,13 @@
-     },
-     "37": {
-         "hashes": {
--            "aarch64-darwin": "180636faf7b9eff3e40082da201d851a39c5d15c555c56b257e205f08a848902",
--            "aarch64-linux": "eb4185fefc1e67ed351f5e4e3937f648ab6a4fe7f8bfdce7897c4c678343050a",
--            "armv7l-linux": "835cd50630fb20bd693c829a5a0bba052b14819e980177a93d05de71c3c81182",
--            "headers": "10w8x8gn54ix85j7kw557s00rqpg7mdk7s60ys8nvkkx7k71z7gh",
--            "x86_64-darwin": "07d35252016fdada02113ea17161a975de2e8591b6024b68272b9bc0b08ce47e",
--            "x86_64-linux": "b24b57becdcf5965d6221bd9445f135f4e07133250315fb72aa2b06b0348e00b"
-+            "aarch64-darwin": "184952f8898742f26f18e0735eb3fe2d3c48252d484f64d84cbc718f44065a5b",
-+            "aarch64-linux": "62d15b12c2c1d8708370447a5c8ac411bc6693f081decf611628b26976a7a74f",
-+            "armv7l-linux": "eaefa0e6330f2dce48ee64274bb58306ccb221175418da51fcca8cc932fb7369",
-+            "headers": "1fnisy6zs2s7bmbvnvl05rg2rxcs0i50aivz8ipgr8lfhgqkg0pq",
-+            "x86_64-darwin": "1c29e44ae4c67a9f9ba12b3fd761ac331ed7f295b9660134fd45032ae2e03ef9",
-+            "x86_64-linux": "3b08b1cf455222f652114163c13efd3ee4092749e5a01be2faaac8a7b75cfaaa"
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 80237b54dd21..55c54f08c4fc 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -57,10 +57,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-8dTfWg8fn3KIwk88/Bm01To1G+6UQGjQ/4lMUQvl0Js=",
++                    "hash": "sha256-+YuOe+2em9eZA8uKAuVUl9YkLk7Axo2bSMdwZK9BCM0=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v35.7.2"
++                    "tag": "v35.7.4"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1303,10 +1303,10 @@
+                 "fetcher": "fetchFromGitiles"
+             }
          },
--        "version": "37.2.5"
-+        "version": "37.2.6"
-     }
- }
+-        "electron_yarn_hash": "0knjrmn5kcr72s8zz642fyy0g1f8780v15f8pb8xbhs5bwa3c4m8",
++        "electron_yarn_hash": "0kiknh04rr87yzd5k13ghvk36kb7a4pcfwwinpqcsdvgka62kf1c",
+         "modules": "133",
+         "node": "22.16.0",
+-        "version": "35.7.2"
++        "version": "35.7.4"
+     },
+     "36": {
+         "chrome": "136.0.7103.177",
