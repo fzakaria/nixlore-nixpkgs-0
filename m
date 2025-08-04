@@ -1,48 +1,31 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.symbolic: 12.15.5 -> 12.16.1
-Date: Mon, 04 Aug 2025 15:11:28 +0000
-Message-ID: <430962.patch.d4b47b4aa278@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] glitchtip: 5.0.9 -> 5.1.0
+Date: Mon, 04 Aug 2025 15:11:29 +0000
+Message-ID: <430962.patch.3a9fd05d9dc9@nixpkgs.nixlore.dev>
 In-Reply-To: <430962@nixpkgs.nixlore.dev>
 References: <430962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430962/commits/d4b47b4aa27810ef62b4c819449c91e049868d5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430962/commits/3a9fd05d9dc984f35479d9524c1fabe06a0d2cb3
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/getsentry/symbolic/blob/12.16.1/CHANGELOG.md
-Diff: https://github.com/getsentry/symbolic/compare/12.15.5...12.16.1
+Changelog: https://gitlab.com/glitchtip/glitchtip-backend/-/blob/v5.1.0/CHANGELOG
+Diff: https://gitlab.com/glitchtip/glitchtip-backend/-/compare/v5.0.9...v5.1.0
+Diff: https://gitlab.com/glitchtip/glitchtip-frontend/-/compare/v5.0.9...v5.1.0
 ---
- pkgs/development/python-modules/symbolic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gl/glitchtip/frontend.nix        |   10 +-
+ pkgs/by-name/gl/glitchtip/package.nix         |    4 +-
+ .../by-name/gl/glitchtip/update_esbuild.patch | 6764 -----------------
+ 3 files changed, 6 insertions(+), 6772 deletions(-)
+ delete mode 100644 pkgs/by-name/gl/glitchtip/update_esbuild.patch
 
-diff --git a/pkgs/development/python-modules/symbolic/default.nix b/pkgs/development/python-modules/symbolic/default.nix
-index fe4b7cff9408..2c81f6870591 100644
---- a/pkgs/development/python-modules/symbolic/default.nix
-+++ b/pkgs/development/python-modules/symbolic/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "symbolic";
--  version = "12.15.5";
-+  version = "12.16.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -23,12 +23,12 @@ buildPythonPackage rec {
-     tag = version;
-     # the `py` directory is not included in the tarball, so we fetch the source via git instead
-     forceFetchGit = true;
--    hash = "sha256-hHAMWXY05chd3sJCMGixytabZ1G0uzZRLg0KmutRJEY=";
-+    hash = "sha256-Y24IreRP/YZEugvro8PxMh32qAdEbFWhMxQLfeR1clM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-JGq3VYZwEsp4+MiQftf1k2T/48KSD7SqnbRcwgAcaDE=";
-+    hash = "sha256-IUh+6lKGsVqrmbYKEu0kahiQeMGJ3cN5lu1DIj9Hd48=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: this patch is 274382 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/gl/glitchtip/frontend.nix b/pkgs/by-name/gl/glitchtip/frontend.nix
+diff --git a/pkgs/by-name/gl/glitchtip/package.nix b/pkgs/by-name/gl/glitchtip/package.nix
+diff --git a/pkgs/by-name/gl/glitchtip/update_esbuild.patch b/pkgs/by-name/gl/glitchtip/update_esbuild.patch
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/3a9fd05d9dc984f35479d9524c1fabe06a0d2cb3.patch
