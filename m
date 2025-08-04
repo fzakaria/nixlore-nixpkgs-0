@@ -1,17 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duckstation: remove due to lack of viable upstream
-Date: Mon, 04 Aug 2025 21:57:42 +0000
-Message-ID: <430501.r3085877034@nixpkgs.nixlore.dev>
-In-Reply-To: <430501@nixpkgs.nixlore.dev>
-References: <430501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] windows.mingw_w64: 12.0.0 -> 13.0.0
+Date: Mon, 04 Aug 2025 22:35:26 +0000
+Message-ID: <430515.c3152629889@nixpkgs.nixlore.dev>
+In-Reply-To: <430515@nixpkgs.nixlore.dev>
+References: <430515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430501#pullrequestreview-3085877034
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430515#issuecomment-3152629889
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+I attempted to build the wine tests on my computer, but I just killed the build after 12 hours. Just building wine serially is fine, but I guess when it builds like four or five concurrently the scheduler can't handle it well.
