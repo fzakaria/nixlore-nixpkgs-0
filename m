@@ -1,34 +1,92 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aqbanking: 6.6.0 -> 6.6.1
-Date: Mon, 04 Aug 2025 21:12:52 +0000
-Message-ID: <431028.patch.4eaccb1e4fd6@nixpkgs.nixlore.dev>
-In-Reply-To: <431028@nixpkgs.nixlore.dev>
-References: <431028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyyaml-include: 1.3.1 -> 2.2
+Date: Mon, 04 Aug 2025 21:16:55 +0000
+Message-ID: <431015.c3152432058@nixpkgs.nixlore.dev>
+In-Reply-To: <431015@nixpkgs.nixlore.dev>
+References: <431015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431028/commits/4eaccb1e4fd6ccfe2e3f824af02841e4719cea7a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431015#issuecomment-3152432058
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aqbanking/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/aqbanking/sources.nix b/pkgs/development/libraries/aqbanking/sources.nix
-index bdaa76ced6a5..05d37faa4994 100644
---- a/pkgs/development/libraries/aqbanking/sources.nix
-+++ b/pkgs/development/libraries/aqbanking/sources.nix
-@@ -15,8 +15,8 @@
- 
-   # https://www.aquamaniac.de/rdm/projects/aqbanking/files
-   aqbanking = {
--    version = "6.6.0";
--    hash = "sha256-N2NEh7lbrXKxshOXvOCMtLFeE8slOIZ2fJjzFxLkC/s=";
--    releaseId = "531";
-+    version = "6.6.1";
-+    hash = "sha256-MlD6bYk/gW0pwZrzX+X8y3TAgOIXU/2eUleaeS3UhWc=";
-+    releaseId = "535";
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431015`
+Commit: `bf4ddc3afc0274ed870bf2d2b158c615d3902e73`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- copier (python313Packages.copier)
+- copier.dist (python313Packages.copier.dist)
+- python312Packages.copier
+- python312Packages.copier-template-tester
+- python312Packages.copier-template-tester.dist
+- python312Packages.copier.dist
+- python312Packages.pyyaml-include
+- python312Packages.pyyaml-include.dist
+- python313Packages.copier-template-tester
+- python313Packages.copier-template-tester.dist
+- python313Packages.pyyaml-include
+- python313Packages.pyyaml-include.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- copier (python313Packages.copier)
+- copier.dist (python313Packages.copier.dist)
+- python312Packages.copier
+- python312Packages.copier-template-tester
+- python312Packages.copier-template-tester.dist
+- python312Packages.copier.dist
+- python312Packages.pyyaml-include
+- python312Packages.pyyaml-include.dist
+- python313Packages.copier-template-tester
+- python313Packages.copier-template-tester.dist
+- python313Packages.pyyaml-include
+- python313Packages.pyyaml-include.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- copier (python313Packages.copier)
+- copier.dist (python313Packages.copier.dist)
+- python312Packages.copier
+- python312Packages.copier-template-tester
+- python312Packages.copier-template-tester.dist
+- python312Packages.copier.dist
+- python312Packages.pyyaml-include
+- python312Packages.pyyaml-include.dist
+- python313Packages.copier-template-tester
+- python313Packages.copier-template-tester.dist
+- python313Packages.pyyaml-include
+- python313Packages.pyyaml-include.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- copier (python313Packages.copier)
+- copier.dist (python313Packages.copier.dist)
+- python312Packages.copier
+- python312Packages.copier-template-tester
+- python312Packages.copier-template-tester.dist
+- python312Packages.copier.dist
+- python312Packages.pyyaml-include
+- python312Packages.pyyaml-include.dist
+- python313Packages.copier-template-tester
+- python313Packages.copier-template-tester.dist
+- python313Packages.pyyaml-include
+- python313Packages.pyyaml-include.dist
