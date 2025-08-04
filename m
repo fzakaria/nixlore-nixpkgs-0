@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jay: 1.10.0 -> 1.11.0
-Date: Mon, 04 Aug 2025 07:29:24 +0000
-Message-ID: <428619.merged.1754292564@nixpkgs.nixlore.dev>
-In-Reply-To: <428619@nixpkgs.nixlore.dev>
-References: <428619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub2: refactor platforms logic, avoid abusing `meta.broken`
+Date: Mon, 04 Aug 2025 11:17:53 +0000
+Message-ID: <428878.merged.1754306273@nixpkgs.nixlore.dev>
+In-Reply-To: <428878@nixpkgs.nixlore.dev>
+References: <428878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428619
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428878
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f06fa7dc76bfa37d905f3136765b46343a59a7e5.
+Merged into master as b52a58d10f5daeb827237edb066872c73116f33b.
