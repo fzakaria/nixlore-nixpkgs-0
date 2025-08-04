@@ -1,60 +1,56 @@
-From: "Angus Houston" <mail@guhou.dev>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.msjsdiag.vscode-react-native: init at 1.13.0
-Date: Mon, 04 Aug 2025 12:49:11 +0000
-Message-ID: <430914.patch.1bc8dda9f6ac@nixpkgs.nixlore.dev>
-In-Reply-To: <430914@nixpkgs.nixlore.dev>
-References: <430914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nfft: fix build
+Date: Mon, 04 Aug 2025 12:49:42 +0000
+Message-ID: <430915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430914/commits/1bc8dda9f6ac8b4415a3a410920f6950c7530675
-X-GitHub-Login: guhou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430915
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix     |  2 ++
- .../msjsdiag.vscode-react-native/default.nix  | 21 +++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/msjsdiag.vscode-react-native/default.nix
+- #388196
+- #356812
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 7d50caf4e7e9..6a793abf6f10 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3573,6 +3573,8 @@ let
-         };
-       };
- 
-+      msjsdiag.vscode-react-native = callPackage ./msjsdiag.vscode-react-native { };
-+
-       mskelton.one-dark-theme = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "one-dark-theme";
-diff --git a/pkgs/applications/editors/vscode/extensions/msjsdiag.vscode-react-native/default.nix b/pkgs/applications/editors/vscode/extensions/msjsdiag.vscode-react-native/default.nix
-new file mode 100644
-index 000000000000..611eb5d6d5c9
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/msjsdiag.vscode-react-native/default.nix
-@@ -0,0 +1,21 @@
-+{
-+  lib,
-+  vscode-utils,
-+}:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    publisher = "msjsdiag";
-+    name = "vscode-react-native";
-+    version = "1.13.0";
-+    hash = "sha256-zryzoO9sb1+Kszwup5EhnN/YDmAPz7TOQW9I/K28Fmg=";
-+  };
-+
-+  meta = {
-+    changelog = "https://github.com/microsoft/vscode-react-native/releases";
-+    description = "Development environment for React Native projects for Visual Studio Code";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=msjsdiag.vscode-react-native";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.guhou ];
-+  };
-+}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430915
+base-commit: dd33b55c2b5ddd7c10d3aab0a08f06ac5dff0f29
