@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] windows.mingw_w64: 12.0.0 -> 13.0.0
-Date: Mon, 04 Aug 2025 03:38:47 +0000
-Message-ID: <430515.c3149028078@nixpkgs.nixlore.dev>
-In-Reply-To: <430515@nixpkgs.nixlore.dev>
-References: <430515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] qq: 6.9.75-2025.6.26 -> 6.9.77-2025-07-24 (darwin); qq: 3.2.18-2025.6.26 -> 3.2.18-2025-07-24 (linux)
+Date: Mon, 04 Aug 2025 04:46:32 +0000
+Message-ID: <430388.r3082670278@nixpkgs.nixlore.dev>
+In-Reply-To: <430388@nixpkgs.nixlore.dev>
+References: <430388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430515#issuecomment-3149028078
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430388#pullrequestreview-3082670278
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like you changed the test now, but I was thinking that you could simply have the test use the current package set, and if you didn't pull tests from this package in a host=mingw package set they would fail to eval because unsupported system.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
