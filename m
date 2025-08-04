@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppcheck: 2.17.1 -> 2.18.0
-Date: Mon, 04 Aug 2025 08:47:47 +0000
-Message-ID: <428449.merged.1754297267@nixpkgs.nixlore.dev>
-In-Reply-To: <428449@nixpkgs.nixlore.dev>
-References: <428449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flang: init at 20.x
+Date: Mon, 04 Aug 2025 10:09:59 +0000
+Message-ID: <428306.rc2251026471@nixpkgs.nixlore.dev>
+In-Reply-To: <428306.rc2249871820@nixpkgs.nixlore.dev>
+References: <428306@nixpkgs.nixlore.dev> <428306.rc2249871820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428449
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#discussion_r2251026471
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60beda514b52b37b74c2def89035ba11af117756.
+> diff --git a/pkgs/development/compilers/llvm/common/flang/default.nix b/pkgs/development/compilers/llvm/common/flang/default.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +  buildInputs = [
+> +    libffi
+> +    libxml2
+> +    libllvm
+> +    libclang
+> +    mlir
+> +  ];
+> +  CXXFLAGS = "-Wno-stringop-overflow";
+
+If OfBorg can't build it, we can work with that, as long as Hydra can, and Hydra has a lot of memory.  I wouldn't add any contortions just for OfBorg.
