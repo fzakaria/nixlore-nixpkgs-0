@@ -1,20 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arc-browser: drop `donteatoreo` from maintainers
-Date: Mon, 04 Aug 2025 15:42:25 +0000
-Message-ID: <430967.c3151287812@nixpkgs.nixlore.dev>
+Date: Mon, 04 Aug 2025 15:44:00 +0000
+Message-ID: <430967.c3151292173@nixpkgs.nixlore.dev>
 In-Reply-To: <430967@nixpkgs.nixlore.dev>
 References: <430967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430967#issuecomment-3151287812
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430967#issuecomment-3151292173
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I'll set a reminder to drop the package if no one picks it up by the end of the month
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+<del>Why not drop it now?</del>
 
-Command: `nixpkgs-review pr 430967 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
-Commit: `0c34cdb87dcf0cef93c4c6101b1691e3743221a0`
+Nvm, a grace period of a month is probably better for our users.
