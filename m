@@ -1,15 +1,48 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.logs:_0.8.0_=E2=86=92_0.9.0;_refa?= =?utf-8?q?ctor_to_buildTokpkg?=
-Date: Mon, 04 Aug 2025 09:15:53 +0000
-Message-ID: <430848.c3149766197@nixpkgs.nixlore.dev>
-In-Reply-To: <430848@nixpkgs.nixlore.dev>
-References: <430848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferron: 1.3.4 -> 1.3.5
+Date: Mon, 04 Aug 2025 09:16:40 +0000
+Message-ID: <430710.c3149768830@nixpkgs.nixlore.dev>
+In-Reply-To: <430710@nixpkgs.nixlore.dev>
+References: <430710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430848#issuecomment-3149766197
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430710#issuecomment-3149768830
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed my rewrite WIP, but I will walk back & get both of these versions in
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430710`
+Commit: `784ff588e0722663bd017dcbe3cc68385bcc399e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ferron
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ferron
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ferron
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ferron
