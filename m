@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pff-tools: init at 0-unstable-2025-07-22
-Date: Mon, 04 Aug 2025 08:58:49 +0000
-Message-ID: <427431.c3149715160@nixpkgs.nixlore.dev>
-In-Reply-To: <427431@nixpkgs.nixlore.dev>
-References: <427431@nixpkgs.nixlore.dev>
+Subject: Re: yubioath-flutter : (not working) ModuleNotFoundError: No module named 'smartcard.pcsc.PCSCContext'
+Date: Mon, 04 Aug 2025 09:01:39 +0000
+Message-ID: <427416.c3149723756@nixpkgs.nixlore.dev>
+In-Reply-To: <427416@nixpkgs.nixlore.dev>
+References: <427416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427431#issuecomment-3149715160
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427416#issuecomment-3149723756
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #430863
+> The UI loads after deleting `~.local/share/com.yubico.yubioath/shared_preferences.json`, but the app is still broken. The `ModuleNotFoundError: No module named 'smartcard.pcsc.PCSCContext'` error persists, and the app fails to create a smartcard connection. Pcsd is running and shows no relevant logs.
+
+I had the exact same issue, but using the master branch I didn't have any issues with it. Can you recheck? Maybe clone out nixpkgs, and `nix-build -A yubioath-flutter` and see.
