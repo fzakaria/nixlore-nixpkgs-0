@@ -1,49 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ckb: init at 0.202.0
-Date: Mon, 04 Aug 2025 08:44:57 +0000
-Message-ID: <430842.c3149674454@nixpkgs.nixlore.dev>
-In-Reply-To: <430842@nixpkgs.nixlore.dev>
-References: <430842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfizz: 1.2.1 -> 1.2.3
+Date: Mon, 04 Aug 2025 08:47:51 +0000
+Message-ID: <430832.r3083268499@nixpkgs.nixlore.dev>
+In-Reply-To: <430832@nixpkgs.nixlore.dev>
+References: <430832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430842#issuecomment-3149674454
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430832#pullrequestreview-3083268499
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 430842`
-
-Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16717694461
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ckb
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ckb
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ckb
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ckb
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
