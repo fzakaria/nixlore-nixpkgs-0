@@ -1,15 +1,39 @@
-From: "Apollo-sudo767" <Apollo-sudo767@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Niri won't launch from login manager
-Date: Mon, 04 Aug 2025 05:39:35 +0000
-Message-ID: <430230.c3149192195@nixpkgs.nixlore.dev>
-In-Reply-To: <430230@nixpkgs.nixlore.dev>
-References: <430230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: standardize descriptions according to style guide
+Date: Mon, 04 Aug 2025 05:40:20 +0000
+Message-ID: <430180.c3149193737@nixpkgs.nixlore.dev>
+In-Reply-To: <430180@nixpkgs.nixlore.dev>
+References: <430180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430230#issuecomment-3149192195
-X-GitHub-Login: Apollo-sudo767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430180#issuecomment-3149193737
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This problem is seemingly affecting many other nixos users, across a few different display managers. I have personally tested UWSM, GreetD, and GDM. This has been typical for niri users using AMD CPU's & Nvidia GPU's for the past few days. After talking to other niri users on Arch, I can confirm that they do not share a similar problem. This has only been persistent on nixpkgs. If there is any way that I can assist you, I would love to.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430180`
+Commit: `f1fd154807346ccfee5b30ffd2d15f6c2c4adc65`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- epgstation
+
+  :white_check_mark: 9 packages built:
+
+- bitwuzla
+- cvc5
+- experienced-pixel-dungeon
+- key
+- mirakurun
+- rat-king-adventure
+- shorter-pixel-dungeon
+- summoning-pixel-dungeon
+- symfpu
