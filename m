@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webex: 45.6.1.32593 -> 45.6.2.32823
-Date: Mon, 04 Aug 2025 23:33:13 +0000
-Message-ID: <430788.merged.1754350393@nixpkgs.nixlore.dev>
-In-Reply-To: <430788@nixpkgs.nixlore.dev>
-References: <430788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] android-udev-rules: move usage to longDescription, cleanup
+Date: Mon, 04 Aug 2025 23:33:56 +0000
+Message-ID: <431037.r3086089152@nixpkgs.nixlore.dev>
+In-Reply-To: <431037@nixpkgs.nixlore.dev>
+References: <431037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430788
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431037#pullrequestreview-3086089152
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b316e2a28e4ce93fe498e302798f3410f4f2e3c7.
+Approved.
+
+Reviewed-by: hadilq <hadilq@users.noreply.github.com>
