@@ -1,12 +1,12 @@
 From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] feishin: 0.12.6 -> 0.20.0
-Date: Mon, 04 Aug 2025 15:22:13 +0000
-Message-ID: <428283.rc2251824865@nixpkgs.nixlore.dev>
+Date: Mon, 04 Aug 2025 15:22:51 +0000
+Message-ID: <428283.rc2251826466@nixpkgs.nixlore.dev>
 In-Reply-To: <428283.patch.5a6811ccfe7b@nixpkgs.nixlore.dev>
 References: <428283@nixpkgs.nixlore.dev> <428283.patch.5a6811ccfe7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428283#discussion_r2251824865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428283#discussion_r2251826466
 X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
 > @@ -143,17 +125,18 @@ buildNpmPackage {
 > [...]
-> -    license = lib.licenses.gpl3Plus;
-> -    platforms = lib.platforms.unix;
-> +    sourceProvenance = with sourceTypes; [ fromSource ];
-> +    license = licenses.gpl3Plus;
-> +    platforms = platforms.unix;
->      mainProgram = "feishin";
 > -    maintainers = with lib.maintainers; [
 > +    maintainers = with maintainers; [
+>        onny
+>        jlbribeiro
+>      ];
+>    };
+> -}
+> +
 
 ```suggestion
-    maintainers = with lib.maintainers; [
 ```
+empty line
