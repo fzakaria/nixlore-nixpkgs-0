@@ -1,17 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfft: fix build
-Date: Mon, 04 Aug 2025 13:37:12 +0000
-Message-ID: <430915.r3084263987@nixpkgs.nixlore.dev>
-In-Reply-To: <430915@nixpkgs.nixlore.dev>
-References: <430915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce.xfce4-alsa-plugin: init at 0.4.0
+Date: Mon, 04 Aug 2025 13:37:47 +0000
+Message-ID: <430904.r3084149306@nixpkgs.nixlore.dev>
+In-Reply-To: <430904@nixpkgs.nixlore.dev>
+References: <430904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430915#pullrequestreview-3084263987
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430904#pullrequestreview-3084149306
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hmenke <hmenke@users.noreply.github.com>
+Hi and welcome to Nixpkgs. A couple of notes to consider. Make sure to amend/squash your next edits to the respective commit
