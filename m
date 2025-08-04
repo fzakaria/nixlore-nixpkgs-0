@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-kwin-decoration: migrate to by-name
-Date: Mon, 04 Aug 2025 19:27:04 +0000
-Message-ID: <429365.merged.1754335624@nixpkgs.nixlore.dev>
-In-Reply-To: <429365@nixpkgs.nixlore.dev>
-References: <429365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] open-vm-tools: fix dlopen path to libguestStoreClient.so.0, fix vm-support script
+Date: Mon, 04 Aug 2025 19:28:08 +0000
+Message-ID: <429110.r3085494659@nixpkgs.nixlore.dev>
+In-Reply-To: <429110@nixpkgs.nixlore.dev>
+References: <429110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429365
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429110#pullrequestreview-3085494659
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50f075a5f6d10c5438953cfafa71c818f9861709.
+Approved.
+
+Reviewed-by: kjeremy <kjeremy@users.noreply.github.com>
