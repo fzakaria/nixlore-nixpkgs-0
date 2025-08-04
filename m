@@ -1,55 +1,60 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tests: recourse into
-Date: Mon, 04 Aug 2025 08:17:52 +0000
-Message-ID: <430856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests: recourse into
+Date: Mon, 04 Aug 2025 08:17:53 +0000
+Message-ID: <430856.patch.ee6ba1c420cf@nixpkgs.nixlore.dev>
+In-Reply-To: <430856@nixpkgs.nixlore.dev>
+References: <430856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430856/commits/ee6ba1c420cff7a641f7b60134bdbe428ae06405
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 makes it so nixpkgs-review is running tests
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/top-level/all-packages.nix    | 2 +-
+ pkgs/top-level/packages-config.nix | 3 +++
+ pkgs/top-level/release.nix         | 2 --
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430856
-base-commit: d7d16d6bf0709afa891d5aef63eb3bb8ab54ecd8
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 15b7b79653f4..69c3ee1a00ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -119,7 +119,7 @@ with pkgs;
+     You should not evaluate entire Nixpkgs without measures to handle failing packages.
+   '';
+ 
+-  tests = callPackages ../test { };
++  tests = lib.recurseIntoAttrs (callPackages ../test { });
+ 
+   defaultPkgConfigPackages =
+     # We don't want nix-env -q to enter this, because all of these are aliases.
+diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
+index 7cf415ac8050..b90bbcb080a8 100644
+--- a/pkgs/top-level/packages-config.nix
++++ b/pkgs/top-level/packages-config.nix
+@@ -43,5 +43,8 @@
+       # show up in search results or repository tracking services that consume our
+       # packages.json https://github.com/NixOS/nixpkgs/issues/244966
+       minimal-bootstrap = { };
++
++      # This makes it so that tests are not appering on search.nixos.org
++      tests = { };
+     };
+ }
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index ce84a3b25f42..79912d1cdab3 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -419,8 +419,6 @@ let
+           "aarch64-linux"
+         ];
+ 
+-        tests = packagePlatforms pkgs.tests;
+-
+         # Language packages disabled in https://github.com/NixOS/nixpkgs/commit/ccd1029f58a3bb9eca32d81bf3f33cb4be25cc66
+ 
+         #emacsPackages = packagePlatforms pkgs.emacsPackages;
