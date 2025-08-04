@@ -1,48 +1,15 @@
-From: "francisco belliard" <fcodes0@proton.me>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-manual: ensure kernel-doc.py and split-man.pl are executable for patchShebangs
-Date: Mon, 04 Aug 2025 10:20:01 +0000
-Message-ID: <430879.patch.5b84c7501029@nixpkgs.nixlore.dev>
-In-Reply-To: <430879@nixpkgs.nixlore.dev>
-References: <430879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.authlib: 1.6.0 -> 1.6.1
+Date: Mon, 04 Aug 2025 10:22:20 +0000
+Message-ID: <430602.merged.1754302940@nixpkgs.nixlore.dev>
+In-Reply-To: <430602@nixpkgs.nixlore.dev>
+References: <430602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430879/commits/5b84c75010292b4eba584445614014c4f3919646
-X-GitHub-Login: fcodes0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430602
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/linux-manual/package.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/li/linux-manual/package.nix b/pkgs/by-name/li/linux-manual/package.nix
-index d16ed1c9e82f..d792776f2c92 100644
---- a/pkgs/by-name/li/linux-manual/package.nix
-+++ b/pkgs/by-name/li/linux-manual/package.nix
-@@ -21,14 +21,17 @@ stdenv.mkDerivation {
-   dontBuild = true;
-   doInstallCheck = true;
- 
--  postPatch = ''
--    # Use scripts/kernel-doc.py here, not scripts/kernel-doc because
--    # patchShebangs skips symlinks
--
--    patchShebangs --build \
--      scripts/kernel-doc.py \
--      scripts/split-man.pl
--  '';
-+  postPatch =
-+    let
-+      scripts = lib.escapeShellArgs [
-+        "scripts/kernel-doc.py"
-+        "scripts/split-man.pl"
-+      ];
-+    in
-+    ''
-+      chmod +x ${scripts}
-+      patchShebangs --build ${scripts}
-+    '';
- 
-   installPhase = ''
-     runHook preInstall
+Merged into master as f435f4662c9e95094c6e8022e1279a243eb8d75e.
