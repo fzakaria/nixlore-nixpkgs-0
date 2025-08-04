@@ -1,38 +1,112 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-docutils: 0.21.0.20250722 -> 0.21.0.20250728
-Date: Mon, 04 Aug 2025 02:18:03 +0000
-Message-ID: <430807.patch.3abce8dc8cc5@nixpkgs.nixlore.dev>
-In-Reply-To: <430807@nixpkgs.nixlore.dev>
-References: <430807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cudaPackages: remove 11.0-11.7
+Date: Mon, 04 Aug 2025 02:26:33 +0000
+Message-ID: <430797.c3148940658@nixpkgs.nixlore.dev>
+In-Reply-To: <430797@nixpkgs.nixlore.dev>
+References: <430797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430807/commits/3abce8dc8cc597b505c751f782b4b4f342c200db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430797#issuecomment-3148940658
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-docutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+None of the failures look weird, except for the Jetson failures -- nsight_systems isn't supported on the Jetson, and it shouldn't build by way of being either broken or having `meta.badPlatforms` set. The error about `src` is because we set it to `null` on unsupported platforms, since there's no binary for us to point to.
 
-diff --git a/pkgs/development/python-modules/types-docutils/default.nix b/pkgs/development/python-modules/types-docutils/default.nix
-index c9be2e363e47..8f1d8edd525b 100644
---- a/pkgs/development/python-modules/types-docutils/default.nix
-+++ b/pkgs/development/python-modules/types-docutils/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-docutils";
--  version = "0.21.0.20250722";
-+  version = "0.21.0.20250728";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_docutils";
-     inherit version;
--    hash = "sha256-DctNgRChRbpfnHe+R8/AO1U4f3vVO6KWTrCoMOyxtKk=";
-+    hash = "sha256-+/5ESWyYxxQ3zZrCDXHfLqRIeAhPYElgr3zzaW1WK6s=";
-   };
- 
-   build-system = [ setuptools ];
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430797 --extra-nixpkgs-config '{
+  allowUnfree = true;
+  cudaSupport = true;
+  cudaCapabilities = [ "8.9" ];
+}'`
+Commit: `b21e0a58d3f628e0ee446b2887fced278071e5f9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cudaPackages.nsight_compute
+- cudaPackages.nsight_systems
+- cudaPackages_11.nsight_compute
+- cudaPackages_11.nsight_systems
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cudaPackages.nsight_compute
+- cudaPackages.nsight_systems
+- cudaPackages_11.nsight_compute
+- cudaPackages_11.nsight_systems
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430797 --extra-nixpkgs-config '{
+  allowUnfree = true;
+  cudaSupport = true;
+  cudaCapabilities = [ "8.7" ];
+}'`
+Commit: `b21e0a58d3f628e0ee446b2887fced278071e5f9`
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- cudaPackages.nsight_systems
+- cudaPackages_11.nsight_systems
+
+  :white_check_mark: 2 packages built:
+
+- cudaPackages.nsight_compute
+- cudaPackages_11.nsight_compute
+
+---
+
+Error logs: `aarch64-linux`
+
+cudaPackages.nsight_systems
+<pre>structuredAttrs is enabled
+Sourcing auto-add-driver-runpath-hook
+Using autoAddDriverRunpath
+Sourcing fix-elf-files.sh
+Sourcing mark-for-cudatoolkit-root-hook
+Sourcing auto-add-cuda-compat-runpath-hook
+Running phase: qtPreHook
+Running phase: unpackPhase
+variable $src or $srcs should point to the source</pre>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430797`
+Commit: `b21e0a58d3f628e0ee446b2887fced278071e5f9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cudaPackages.nsight_compute
+- cudaPackages.nsight_systems
+- cudaPackages_11.nsight_compute
+- cudaPackages_11.nsight_systems
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cudaPackages.nsight_compute
+- cudaPackages.nsight_systems
+- cudaPackages_11.nsight_compute
+- cudaPackages_11.nsight_systems
