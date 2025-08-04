@@ -1,16 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 7.5.3735.56 -> 7.5.3735.58
+Subject: [PATCH 1/1] vivaldi: 7.5.3735.56 -> 7.5.3735.58
 Date: Mon, 04 Aug 2025 14:34:06 +0000
-Message-ID: <430862.c3151008620@nixpkgs.nixlore.dev>
-In-Reply-To: <430862@nixpkgs.nixlore.dev>
-References: <430862@nixpkgs.nixlore.dev>
+Message-ID: <430950.patch.7664d249e732@nixpkgs.nixlore.dev>
+In-Reply-To: <430950@nixpkgs.nixlore.dev>
+References: <430950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430862#issuecomment-3151008620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430950/commits/7664d249e732b0ca02b5019f1e95a667c5098b6f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #430950
+(cherry picked from commit b7be3ee751ac1b88b45f8146745e657b6b6efbcc)
+---
+ pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
+index 6d774e0541fe..7574a27ce328 100644
+--- a/pkgs/by-name/vi/vivaldi/package.nix
++++ b/pkgs/by-name/vi/vivaldi/package.nix
+@@ -66,7 +66,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "7.5.3735.56";
++  version = "7.5.3735.58";
+ 
+   suffix =
+     {
+@@ -79,8 +79,8 @@ stdenv.mkDerivation rec {
+     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
+     hash =
+       {
+-        aarch64-linux = "sha256-bHOmd5+YtSd8ZupIPOlPtTIJ5OrDcDMQSk6xq2Y811M=";
+-        x86_64-linux = "sha256-yFaHtPTYAK/dOOTyWN8tDs7XJX93mg4OCt8dPd3ScJ8=";
++        aarch64-linux = "sha256-/S1vN8JakjRuB8s9SrDfA8wTwKu1tSs/+g7IoYglSmg=";
++        x86_64-linux = "sha256-5dNdJuApccRQDiZOF2+a8sTqJJLIGLpUPevPVx7Fyfw=";
+       }
+       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
