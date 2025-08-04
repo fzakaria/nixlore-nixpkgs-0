@@ -1,18 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidious: 2.20250504.0 -> 2.20250517.0
-Date: Mon, 04 Aug 2025 20:53:23 +0000
-Message-ID: <430891.c3152380066@nixpkgs.nixlore.dev>
-In-Reply-To: <430891@nixpkgs.nixlore.dev>
-References: <430891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.65.0 -> 0.65.1
+Date: Mon, 04 Aug 2025 20:55:34 +0000
+Message-ID: <431011.c3152384438@nixpkgs.nixlore.dev>
+In-Reply-To: <431011@nixpkgs.nixlore.dev>
+References: <431011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430891#issuecomment-3152380066
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431011#issuecomment-3152384438
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We intentionally reverted `invidious` to the previous version:
-https://github.com/NixOS/nixpkgs/pull/428833
+> lua53Packages.fzf-lua
 
-Marking this PR as a draft to block r-ryantm from opening new PRs.
+Looks like a regression. Converting to `draft` for now.
