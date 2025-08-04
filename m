@@ -1,46 +1,44 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "pcboy" <david.hagege@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oscar: add passthru.updateScript
-Date: Mon, 04 Aug 2025 03:51:38 +0000
-Message-ID: <430817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oscar: add passthru.updateScript
+Date: Mon, 04 Aug 2025 03:51:39 +0000
+Message-ID: <430817.patch.135174108c49@nixpkgs.nixlore.dev>
+In-Reply-To: <430817@nixpkgs.nixlore.dev>
+References: <430817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430817/commits/135174108c4981d777442a05334e2a918e9cd430
 X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just adding the nix-update-script so we get more frequent updates.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/430817
-base-commit: 0c6730477ece3f0b4ec3a72fb10796f12d711bd2
+ pkgs/by-name/os/oscar/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/os/oscar/package.nix b/pkgs/by-name/os/oscar/package.nix
+index 566a14cce6bb..13809dfad369 100644
+--- a/pkgs/by-name/os/oscar/package.nix
++++ b/pkgs/by-name/os/oscar/package.nix
+@@ -4,6 +4,7 @@
+   qt5,
+   fetchFromGitLab,
+   libGLU,
++  nix-update-script,
+ }:
+ stdenv.mkDerivation rec {
+   pname = "oscar";
+@@ -50,6 +51,13 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v([0-9.]+)$"
++    ];
++  };
++
+   meta = with lib; {
+     homepage = "https://www.sleepfiles.com/OSCAR/";
+     description = "Software for reviewing and exploring data produced by CPAP and related machines used in the treatment of sleep apnea";
