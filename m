@@ -1,20 +1,27 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] homarr: init at 1.31.0
-Date: Mon, 04 Aug 2025 23:22:25 +0000
-Message-ID: <430235.c3152774572@nixpkgs.nixlore.dev>
-In-Reply-To: <430235@nixpkgs.nixlore.dev>
-References: <430235@nixpkgs.nixlore.dev>
+Date: Mon, 04 Aug 2025 23:23:47 +0000
+Message-ID: <430235.rc2252782468@nixpkgs.nixlore.dev>
+In-Reply-To: <430235.patch.714bda6a2b37@nixpkgs.nixlore.dev>
+References: <430235@nixpkgs.nixlore.dev> <430235.patch.714bda6a2b37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430235#issuecomment-3152774572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430235#discussion_r2252782468
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acid-bong @jackrosenberg ok this is incredibly messy. I have it _working_ with an (also messy) module currently in my nix config repo: https://frodux.dev/Frodux/nixos/pulls/557
+> diff --git a/pkgs/by-name/ho/homarr/package.nix b/pkgs/by-name/ho/homarr/package.nix
+> @@ -0,0 +1,186 @@
+> [...]
+> +    # any call to with-env will fail without .env present
+> +    touch $out/lib/.env
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  postFixup = ''
+> +    makeWrapper ${lib.getExe bash} $out/bin/homarr-shell \
 
-either of you want to:
-1. re-review this, I think I'm so deep in the weeds I'm missing things?
-2. test it?
-3. be added to the maintainers list of the package?
+created this for debugging, will likely delete before merge
