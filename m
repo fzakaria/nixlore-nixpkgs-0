@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gwyddion: 2.68 -> 2.69
-Date: Mon, 04 Aug 2025 08:43:29 +0000
-Message-ID: <429232.merged.1754297009@nixpkgs.nixlore.dev>
-In-Reply-To: <429232@nixpkgs.nixlore.dev>
-References: <429232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] audit: 4.1.0 -> 4.1.1, enable uring support and bash completions
+Date: Mon, 04 Aug 2025 08:56:12 +0000
+Message-ID: <429438.merged.1754297772@nixpkgs.nixlore.dev>
+In-Reply-To: <429438@nixpkgs.nixlore.dev>
+References: <429438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429232
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429438
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd9606828cbe6f779357e11d59c7392a75b6a471.
+Merged into staging as 517a7491161c1199f3cddfe1d6d78a7740a3f3d1.
