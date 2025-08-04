@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shogihome: 1.24.2 -> 1.24.3
-Date: Mon, 04 Aug 2025 03:11:06 +0000
-Message-ID: <430813.patch.62d44f3e48df@nixpkgs.nixlore.dev>
-In-Reply-To: <430813@nixpkgs.nixlore.dev>
-References: <430813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 14.11.1 -> 14.11.2
+Date: Mon, 04 Aug 2025 03:11:25 +0000
+Message-ID: <430812.c3148998319@nixpkgs.nixlore.dev>
+In-Reply-To: <430812@nixpkgs.nixlore.dev>
+References: <430812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430813/commits/62d44f3e48df6f178685141db61a9696aeffed01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430812#issuecomment-3148998319
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shogihome/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
-index 67098fb93a3b..7e85e0a67fc6 100644
---- a/pkgs/by-name/sh/shogihome/package.nix
-+++ b/pkgs/by-name/sh/shogihome/package.nix
-@@ -22,16 +22,16 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "shogihome";
--  version = "1.24.2";
-+  version = "1.24.3";
- 
-   src = fetchFromGitHub {
-     owner = "sunfish-shogi";
-     repo = "shogihome";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nQ7BqFTLzGSq65nd8zGD2Y1wF4Qjt6iLkEYCA5SL4TY=";
-+    hash = "sha256-q0d+SKCLtT/gv9mrx0o8qIdWYVwNM2x8/LfRsG4J4rw=";
-   };
- 
--  npmDepsHash = "sha256-Qe9g0bOSLQBV8pVyi3WlG7qoAyJeR1sTOLLwW78Hark=";
-+  npmDepsHash = "sha256-mCECqh2iRVD4lsCWYdf15VMuaH8dqpDfWWs/6q4H6Lo=";
- 
-   postPatch = ''
-     substituteInPlace package.json \
+@NixOS/nixpkgs-merge-bot merge
