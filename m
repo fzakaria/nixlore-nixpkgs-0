@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timewall: 2.0.1 -> 2.0.2
-Date: Mon, 04 Aug 2025 15:54:54 +0000
-Message-ID: <430871.c3151327467@nixpkgs.nixlore.dev>
-In-Reply-To: <430871@nixpkgs.nixlore.dev>
-References: <430871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] zipline: 4.2.0 -> 4.2.1, set git sha
+Date: Mon, 04 Aug 2025 15:54:57 +0000
+Message-ID: <430974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430871#issuecomment-3151327467
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430974
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-25.05`, triggered by a label in #429660.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430974
+base-commit: 16474aaad97be0b6ba861d2425c02d8beacbaaa9
