@@ -1,43 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.python-telegram-bot: 22.1 -> 22.3
-Date: Mon, 04 Aug 2025 14:37:02 +0000
-Message-ID: <430952.patch.7784c900e994@nixpkgs.nixlore.dev>
-In-Reply-To: <430952@nixpkgs.nixlore.dev>
-References: <430952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flips: change src repo
+Date: Mon, 04 Aug 2025 14:37:13 +0000
+Message-ID: <430946.c3151030185@nixpkgs.nixlore.dev>
+In-Reply-To: <430946@nixpkgs.nixlore.dev>
+References: <430946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430952/commits/7784c900e994dcb2204949df842cadee87326d9b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430946#issuecomment-3151030185
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-telegram-bot/python-telegram-bot/compare/refs/tags/v22.1...refs/tags/v22.3
+## `nixpkgs-review` result for [#430946](https://github.com/NixOS/nixpkgs/pull/430946)
 
-Changelog: https://github.com/python-telegram-bot/python-telegram-bot/blob/v22.3/CHANGES.rst
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430946`
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/16725923734
+
+
 ---
- .../python-modules/python-telegram-bot/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
-index c815561a0b03..8340153612d8 100644
---- a/pkgs/development/python-modules/python-telegram-bot/default.nix
-+++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-telegram-bot";
--  version = "22.1";
-+  version = "22.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "python-telegram-bot";
-     repo = "python-telegram-bot";
-     tag = "v${version}";
--    hash = "sha256-zysqE1WZCHdoJUr9+yE7L5xY5pInNUKC4qw4v3zPSRg=";
-+    hash = "sha256-mckCkz5DBRjO4iFvRpkqLa7H8GBE/Lwi9CQ902pQ1nQ=";
-   };
- 
-   build-system = [
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
