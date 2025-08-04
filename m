@@ -1,18 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.msjsdiag.vscode-react-native: init at 1.13.0
-Date: Mon, 04 Aug 2025 13:10:23 +0000
-Message-ID: <430914.c3150652732@nixpkgs.nixlore.dev>
-In-Reply-To: <430914@nixpkgs.nixlore.dev>
-References: <430914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiomealie: 0.10.0 -> 0.10.1
+Date: Mon, 04 Aug 2025 13:10:38 +0000
+Message-ID: <430827.r3084141105@nixpkgs.nixlore.dev>
+In-Reply-To: <430827@nixpkgs.nixlore.dev>
+References: <430827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430914#issuecomment-3150652732
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430827#pullrequestreview-3084141105
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!IMPORTANT]
-> PR and commit titles adhere to the same conventions.
+Approved.
 
-Make the PR match the second commit of yours
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
