@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fbneo: 0-unstable-2025-07-24 -> 0-unstable-2025-08-01
-Date: Mon, 04 Aug 2025 19:08:05 +0000
-Message-ID: <430998.patch.f48a088a3a27@nixpkgs.nixlore.dev>
-In-Reply-To: <430998@nixpkgs.nixlore.dev>
-References: <430998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open62541: 1.4.12 -> 1.4.13
+Date: Mon, 04 Aug 2025 19:08:07 +0000
+Message-ID: <430995.r3085432601@nixpkgs.nixlore.dev>
+In-Reply-To: <430995@nixpkgs.nixlore.dev>
+References: <430995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430998/commits/f48a088a3a2733eca18addcc56758b5c172adf13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430995#pullrequestreview-3085432601
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/fbneo.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/fbneo.nix b/pkgs/applications/emulators/libretro/cores/fbneo.nix
-index bc9abb5316b0..dde0fe4bedff 100644
---- a/pkgs/applications/emulators/libretro/cores/fbneo.nix
-+++ b/pkgs/applications/emulators/libretro/cores/fbneo.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "fbneo";
--  version = "0-unstable-2025-07-24";
-+  version = "0-unstable-2025-08-01";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "fbneo";
--    rev = "ae41c16e10a1996e71ac7dd9a5484b725b8d1a51";
--    hash = "sha256-mBlk4tjMd67dOw/+oYC0ly7u2Soqva4MxiODGXPjBrM=";
-+    rev = "e90b821fc0507a6bdde3596ec32b7b59feae1d1a";
-+    hash = "sha256-DbY+bQ4vNj4q2Q/tmEZXngdlUHqfZXTl16m14VG5gYY=";
-   };
- 
-   makefile = "Makefile";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430995`
+Commit: `42e35a4edce79c80aca54df64ed006891612bbde`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- open62541
+- open62541pp
+
+Reviewed-by: dstremur <dstremur@users.noreply.github.com>
