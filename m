@@ -1,54 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boogie: 3.5.4 -> 3.5.5
-Date: Mon, 04 Aug 2025 12:41:40 +0000
-Message-ID: <430909.patch.269c84bc2135@nixpkgs.nixlore.dev>
-In-Reply-To: <430909@nixpkgs.nixlore.dev>
-References: <430909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.craft-application: 5.6.0 -> 5.6.2
+Date: Mon, 04 Aug 2025 12:42:07 +0000
+Message-ID: <430907.c3150513376@nixpkgs.nixlore.dev>
+In-Reply-To: <430907@nixpkgs.nixlore.dev>
+References: <430907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430909/commits/269c84bc2135e9a5cd4ac513e99636ac546f21c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430907#issuecomment-3150513376
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boogie/deps.json   | 4 ++--
- pkgs/by-name/bo/boogie/package.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bo/boogie/deps.json b/pkgs/by-name/bo/boogie/deps.json
-index 0f2b839942d4..0e9ee99f73dd 100644
---- a/pkgs/by-name/bo/boogie/deps.json
-+++ b/pkgs/by-name/bo/boogie/deps.json
-@@ -1,8 +1,8 @@
- [
-   {
-     "pname": "CocoR",
--    "version": "2014.12.24",
--    "hash": "sha256-Qh3bhGKcXHD7FQa9KvXbN4D1KR0BWgxCCoxNrtSBSF8="
-+    "version": "2014.12.25",
-+    "hash": "sha256-qxTcnqh7jziriMHwos5/YArRYUG2+3nNoYYmFyPo8E0="
-   },
-   {
-     "pname": "Microsoft.Bcl.AsyncInterfaces",
-diff --git a/pkgs/by-name/bo/boogie/package.nix b/pkgs/by-name/bo/boogie/package.nix
-index 8e890766cba1..960cbd64c5db 100644
---- a/pkgs/by-name/bo/boogie/package.nix
-+++ b/pkgs/by-name/bo/boogie/package.nix
-@@ -9,13 +9,13 @@
- 
- buildDotnetModule rec {
-   pname = "Boogie";
--  version = "3.5.4";
-+  version = "3.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "boogie-org";
-     repo = "boogie";
-     tag = "v${version}";
--    hash = "sha256-aTt8lZgGRp+9rFldEJUWlXHosjhRhgj/jfb+N7s1E7I=";
-+    hash = "sha256-OuNzxzcoWrDCmUfQNXEif5wIY+L5jql14231m7nNBe4=";
-   };
- 
-   dotnet-sdk = dotnetCorePackages.sdk_8_0;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430907`
+Commit: `b126db4e85df410476b98835b44aa6dceb258891`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- charmcraft
+- charmcraft.dist
+- python312Packages.craft-application
+- python312Packages.craft-application.dist
+- python312Packages.craft-parts
+- python312Packages.craft-parts.dist
+- python313Packages.craft-application
+- python313Packages.craft-application.dist
+- python313Packages.craft-parts
+- python313Packages.craft-parts.dist
+- rockcraft
+- rockcraft.dist
+- snapcraft
+- snapcraft.dist
