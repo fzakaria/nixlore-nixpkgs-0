@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: Remove extra merge operator in meta
-Date: Mon, 04 Aug 2025 16:38:00 +0000
-Message-ID: <430132.merged.1754325480@nixpkgs.nixlore.dev>
-In-Reply-To: <430132@nixpkgs.nixlore.dev>
-References: <430132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.openafs: Patch for Linux kernel 6.16
+Date: Mon, 04 Aug 2025 17:27:17 +0000
+Message-ID: <430219.c3151750007@nixpkgs.nixlore.dev>
+In-Reply-To: <430219@nixpkgs.nixlore.dev>
+References: <430219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430132
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430219#issuecomment-3151750007
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85b1221c453f75bda7ef4dfd4114ed3ea76af1e2.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5738
