@@ -1,61 +1,54 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] discourse: 3.4.4 -> 3.4.6
-Date: Mon, 04 Aug 2025 14:07:25 +0000
-Message-ID: <430940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discourse: 3.4.4 -> 3.4.6
+Date: Mon, 04 Aug 2025 14:07:26 +0000
+Message-ID: <430940.patch.e568c635eb7b@nixpkgs.nixlore.dev>
+In-Reply-To: <430940@nixpkgs.nixlore.dev>
+References: <430940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430940/commits/e568c635eb7b436a17db2e6b9db1819bcae29b9f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport package update from #430928.
-
-https://meta.discourse.org/t/3-4-5-security-fixes-release/369347 https://meta.discourse.org/t/3-4-6-security-fix-release/370631
+https://meta.discourse.org/t/3-4-5-security-fixes-release/369347
+https://meta.discourse.org/t/3-4-6-security-fix-release/370631
 
 Fixes: CVE-2025-48877, CVE-2025-48062, CVE-2025-48053, CVE-2025-49845
-
 (cherry picked from commit 37c67710b78f6639f7d4686f865e77dade90bfb3)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/servers/web-apps/discourse/default.nix          | 4 ++--
+ pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430940
-base-commit: 03f192b67c09cf53182129c6863eef3e716f4748
+diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+index aa6ebedb657c..19a2e55bb959 100644
+--- a/pkgs/servers/web-apps/discourse/default.nix
++++ b/pkgs/servers/web-apps/discourse/default.nix
+@@ -46,13 +46,13 @@
+ }@args:
+ 
+ let
+-  version = "3.4.4";
++  version = "3.4.6";
+ 
+   src = fetchFromGitHub {
+     owner = "discourse";
+     repo = "discourse";
+     rev = "v${version}";
+-    sha256 = "sha256-rA42fOhSJVrNPcFSB2+On7JVeZch8t2yNo+36UK+QcA=";
++    sha256 = "sha256-HS13jNhSrPo7CHAk2zZEKSt54lBTw1PdMCIJUO0rjLc=";
+   };
+ 
+   ruby = ruby_3_3;
+diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
+index 92f647c7d9de..c05f581c03f3 100644
+--- a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
++++ b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
+@@ -745,4 +745,4 @@ DEPENDENCIES
+   zeitwerk
+ 
+ BUNDLED WITH
+-   2.6.6
++   2.6.9
