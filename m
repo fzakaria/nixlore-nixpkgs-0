@@ -1,33 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ocamllabs.ocaml-platform: 1.30.1 -> 1.32.0
-Date: Mon, 04 Aug 2025 04:25:26 +0000
-Message-ID: <430822.patch.410780274cb5@nixpkgs.nixlore.dev>
-In-Reply-To: <430822@nixpkgs.nixlore.dev>
-References: <430822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.05] psitransfer: 2.2.0 -> 2.3.0, add updateScript, modernize
+Date: Mon, 04 Aug 2025 04:32:15 +0000
+Message-ID: <430761.c3149093410@nixpkgs.nixlore.dev>
+In-Reply-To: <430761@nixpkgs.nixlore.dev>
+References: <430761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430822/commits/410780274cb55322cc0dd3b355d60022b01879a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430761#issuecomment-3149093410
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 1773c4273489..983da388bee4 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3735,8 +3735,8 @@ let
-         mktplcRef = {
-           name = "ocaml-platform";
-           publisher = "ocamllabs";
--          version = "1.30.1";
--          hash = "sha256-N6GPqUKMW5VC2oxKvRQWQjKtcIlvvf7M00nj8O6e4xw=";
-+          version = "1.32.0";
-+          hash = "sha256-tLGHAEvKy+83PcF35zMABV7HtdXZGwCBdhMB+EG1El0=";
-         };
-       };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430761`
+Commit: [`b2ae779108f4b613d384a00ee3e64dd3d6a9cdff`](https://github.com/NixOS/nixpkgs/commit/b2ae779108f4b613d384a00ee3e64dd3d6a9cdff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b2ae779108f4b613d384a00ee3e64dd3d6a9cdff..pull/430761/head))
+Merge: [`1f6f0923ad82213334b925b3d1b60c13529ccd37`](https://github.com/NixOS/nixpkgs/commit/1f6f0923ad82213334b925b3d1b60c13529ccd37)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16713934428
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- psitransfer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- psitransfer
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- psitransfer
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- psitransfer
