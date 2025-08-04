@@ -1,15 +1,19 @@
-From: "icetan" <icetan@users.noreply.github.com>
+From: "ojsef39" <ojsef39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forge-mtg: 1.6.65 -> 2.0.05
-Date: Mon, 04 Aug 2025 09:28:36 +0000
-Message-ID: <429955.c3149806832@nixpkgs.nixlore.dev>
-In-Reply-To: <429955@nixpkgs.nixlore.dev>
-References: <429955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] container 0.2.0 -> 0.3.0
+Date: Mon, 04 Aug 2025 09:39:45 +0000
+Message-ID: <429749.r3083428681@nixpkgs.nixlore.dev>
+In-Reply-To: <429749@nixpkgs.nixlore.dev>
+References: <429749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429955#issuecomment-3149806832
-X-GitHub-Login: icetan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429749#pullrequestreview-3083428681
+X-GitHub-Login: ojsef39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing due to duplicate https://github.com/NixOS/nixpkgs/pull/420657
+Approved.
+
+LGTM :)
+
+Reviewed-by: ojsef39 <ojsef39@users.noreply.github.com>
