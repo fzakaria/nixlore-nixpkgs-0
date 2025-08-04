@@ -1,53 +1,76 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tpnotes: switch to finalAttrs
-Date: Mon, 04 Aug 2025 05:59:02 +0000
-Message-ID: <430834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tpnotes: switch to finalAttrs
+Date: Mon, 04 Aug 2025 05:59:03 +0000
+Message-ID: <430834.patch.35e23fd71a06@nixpkgs.nixlore.dev>
+In-Reply-To: <430834@nixpkgs.nixlore.dev>
+References: <430834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430834/commits/35e23fd71a0605f40509ab47c060e9edf9e56bb8
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/tp/tpnote/package.nix | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430834
-base-commit: 114484ca7213ac06fa7907e58dd8ef9d801d39f0
+diff --git a/pkgs/by-name/tp/tpnote/package.nix b/pkgs/by-name/tp/tpnote/package.nix
+index d770c2e190d1..d81707fe938b 100644
+--- a/pkgs/by-name/tp/tpnote/package.nix
++++ b/pkgs/by-name/tp/tpnote/package.nix
+@@ -7,17 +7,18 @@
+   oniguruma,
+   installShellFiles,
+   tpnote,
+-  testers,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tpnote";
+   version = "1.25.14";
+ 
+   src = fetchFromGitHub {
+     owner = "getreu";
+     repo = "tp-note";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-CgC4aLg1GdqDXzuWfV4i5C4//I3GJ2RJa0y3oFOM0II=";
+   };
+ 
+@@ -39,19 +40,27 @@ rustPlatform.buildRustPackage rec {
+ 
+   RUSTONIG_SYSTEM_LIBONIG = true;
+ 
+-  passthru.tests.version = testers.testVersion { package = tpnote; };
+-
+   # The `tpnote` crate has no unit tests. All tests are in `tpnote-lib`.
+   checkType = "debug";
+   cargoTestFlags = "--package tpnote-lib";
+   doCheck = true;
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+-    changelog = "https://github.com/getreu/tp-note/releases/tag/v${version}";
++    changelog = "https://github.com/getreu/tp-note/releases/tag/v${finalAttrs.version}";
+     description = "Markup enhanced granular note-taking";
+     homepage = "https://blog.getreu.net/projects/tp-note/";
+     license = lib.licenses.mit;
+     mainProgram = "tpnote";
+     maintainers = with lib.maintainers; [ getreu ];
+   };
+-}
++})
