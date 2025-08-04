@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zipline: 4.2.0 -> 4.2.1, set git sha
-Date: Mon, 04 Aug 2025 15:54:59 +0000
-Message-ID: <429660.c3151327735@nixpkgs.nixlore.dev>
-In-Reply-To: <429660@nixpkgs.nixlore.dev>
-References: <429660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] prosody: 0.12.4 -> 13.0.2, fix nixos test
+Date: Mon, 04 Aug 2025 16:03:13 +0000
+Message-ID: <429967.rc2251930053@nixpkgs.nixlore.dev>
+In-Reply-To: <429967.rc2249246009@nixpkgs.nixlore.dev>
+References: <429967@nixpkgs.nixlore.dev> <429967.rc2249246009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429660#issuecomment-3151327735
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429967#discussion_r2251930053
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #430974
+> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+> @@ -989,12 +972,14 @@ in
+> [...]
+>            User = cfg.user;
+>            Group = cfg.group;
+> -          Type = "forking";
+> +          Type = "simple";
+>            RuntimeDirectory = [ "prosody" ];
+>            PIDFile = "/run/prosody/prosody.pid";
+> -          ExecStart = "${cfg.package}/bin/prosodyctl start";
+> +          ExecStart = "${lib.getExe cfg.package} -F";
+
+I don't feel like this would be an improvement at this point 😅
