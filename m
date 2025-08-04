@@ -1,17 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.65.0 -> 0.65.1
-Date: Mon, 04 Aug 2025 20:55:34 +0000
-Message-ID: <431011.c3152384438@nixpkgs.nixlore.dev>
-In-Reply-To: <431011@nixpkgs.nixlore.dev>
-References: <431011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: disable auto-update
+Date: Mon, 04 Aug 2025 20:56:04 +0000
+Message-ID: <431022.c3152385501@nixpkgs.nixlore.dev>
+In-Reply-To: <431022@nixpkgs.nixlore.dev>
+References: <431022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431011#issuecomment-3152384438
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431022#issuecomment-3152385501
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> lua53Packages.fzf-lua
+## `nixpkgs-review` result
 
-Looks like a regression. Converting to `draft` for now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431022 --package ruff`
+Commit: `8b4789290de8a8d2c4b52b33a350e253926c8c32`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ruff
