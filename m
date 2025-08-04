@@ -1,27 +1,22 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gren: 0.6.1 -> 0.6.2
-Date: Mon, 04 Aug 2025 20:58:48 +0000
-Message-ID: <431013.c3152391207@nixpkgs.nixlore.dev>
-In-Reply-To: <431013@nixpkgs.nixlore.dev>
-References: <431013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: disable auto-update
+Date: Mon, 04 Aug 2025 20:59:07 +0000
+Message-ID: <431022.rc2252571257@nixpkgs.nixlore.dev>
+In-Reply-To: <431022.rc2252557077@nixpkgs.nixlore.dev>
+References: <431022@nixpkgs.nixlore.dev> <431022.rc2252557077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431013#issuecomment-3152391207
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431022#discussion_r2252571257
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+> @@ -81,6 +81,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
+>        nixos-test-driver-busybox = nixosTests.nixos-test-driver.busybox;
+>      };
+> +    # Updating ruff needs to be done on staging. Disabling r-ryantm update bot:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431013`
-Commit: `a34aad40dbbb4a6813f61ac6796d053a32f3535c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gren
+Sister PR for uv is now open at  #431025, it should cover `python3Packages.{uv,uv-build}` too.
