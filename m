@@ -1,53 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autobase: 7.7.0 -> 7.17.0
-Date: Mon, 04 Aug 2025 13:39:25 +0000
-Message-ID: <430622.r3084271458@nixpkgs.nixlore.dev>
-In-Reply-To: <430622@nixpkgs.nixlore.dev>
-References: <430622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xtf: 0-unstable-2025-07-24 -> 0-unstable-2025-07-26
+Date: Mon, 04 Aug 2025 13:39:35 +0000
+Message-ID: <430647.r3084272052@nixpkgs.nixlore.dev>
+In-Reply-To: <430647@nixpkgs.nixlore.dev>
+References: <430647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430622#pullrequestreview-3084271458
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430647#pullrequestreview-3084272052
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
+No new XTF failures.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 430622`
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16724583358
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- autobase
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- autobase
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- autobase
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- autobase
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
