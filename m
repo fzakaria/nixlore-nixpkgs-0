@@ -1,17 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh{,_hpn,_gssapi}: use PAM_RHOST patch from fedora
-Date: Mon, 04 Aug 2025 11:56:11 +0000
-Message-ID: <430737.c3150312964@nixpkgs.nixlore.dev>
-In-Reply-To: <430737@nixpkgs.nixlore.dev>
-References: <430737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] emscripten: 4.0.8 -> 4.0.10
+Date: Mon, 04 Aug 2025 11:56:38 +0000
+Message-ID: <430795.r3083851883@nixpkgs.nixlore.dev>
+In-Reply-To: <430795@nixpkgs.nixlore.dev>
+References: <430795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430737#issuecomment-3150312964
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430795#pullrequestreview-3083851883
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch looks simple enough (presumably, the timeout is for DNS resolution of "UNKNOWN")?
+Approved.
 
-In any case, while it's a nice QoL improvement, I'd like to see this upstreamed. (Can we figure out why this has been sitting for a couple years upstream instead of just YOLOing things [like Fedora previously did?](https://www.redhat.com/en/blog/urgent-security-alert-fedora-40-and-rawhide-users))
+Reviewed-by: willcohen <willcohen@users.noreply.github.com>
