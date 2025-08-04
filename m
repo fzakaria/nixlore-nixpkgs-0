@@ -1,333 +1,61 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ml-dtypes: 0.5.2 -> 0.5.3
-Date: Mon, 04 Aug 2025 00:33:00 +0000
-Message-ID: <429448.c3148817665@nixpkgs.nixlore.dev>
-In-Reply-To: <429448@nixpkgs.nixlore.dev>
-References: <429448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] force-riscv: init at 0.9.0-unstable-2023-10-17
+Date: Mon, 04 Aug 2025 02:16:47 +0000
+Message-ID: <429179.c3148928892@nixpkgs.nixlore.dev>
+In-Reply-To: <429179@nixpkgs.nixlore.dev>
+References: <429179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429448#issuecomment-3148817665
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429179#issuecomment-3148928892
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 429448`
-Commit: `78318bc94ddf174d7eb2001182adbb97fb280504`
+Command: `nixpkgs-review pr 429179`
+
+Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/16712358668
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 3 packages marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- private-gpt
-- python312Packages.private-gpt
-- python313Packages.private-gpt
+- force-riscv
 
-  :x: 2 packages failed to build:
+---
+### `aarch64-linux`
 
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
+  :x: 1 package failed to build:
 
-  :white_check_mark: 296 packages built:
+- force-riscv
 
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- deface
-- deface.dist
-- exo
-- exo.dist
-- frigate
-- immich-machine-learning
-- immich-machine-learning.dist
-- open-webui
-- open-webui.dist
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.anndata
-- python312Packages.anndata.dist
-- python312Packages.array-api-compat
-- python312Packages.array-api-compat.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.augmax
-- python312Packages.augmax.dist
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.baselines
-- python312Packages.baselines.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.chex
-- python312Packages.chex.dist
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.dm-haiku
-- python312Packages.dm-haiku.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
-- python312Packages.edward
-- python312Packages.edward.dist
-- python312Packages.energyflow
-- python312Packages.energyflow.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowjax
-- python312Packages.flowjax.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.gpt-2-simple
-- python312Packages.gpt-2-simple.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.imgcat
-- python312Packages.imgcat.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
-- python312Packages.jax
-- python312Packages.jax.dist
-- python312Packages.jaxlib (python312Packages.jaxlib-bin)
-- python312Packages.jaxlib.dist (python312Packages.jaxlib-bin.dist)
-- python312Packages.jaxlib-build
-- python312Packages.jaxlib-build.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.jmp
-- python312Packages.jmp.dist
-- python312Packages.keras
-- python312Packages.keras.dist
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.llama-index-embeddings-huggingface
-- python312Packages.llama-index-embeddings-huggingface.dist
-- python312Packages.llm-sentence-transformers
-- python312Packages.llm-sentence-transformers.dist
-- python312Packages.manifest-ml
-- python312Packages.manifest-ml.dist
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.ml-dtypes
-- python312Packages.ml-dtypes.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.mujoco-mjx
-- python312Packages.mujoco-mjx.dist
-- python312Packages.nifty8
-- python312Packages.nifty8.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.onnx
-- python312Packages.onnx.dist
-- python312Packages.onnxconverter-common
-- python312Packages.onnxconverter-common.dist
-- python312Packages.onnxmltools
-- python312Packages.onnxmltools.dist
-- python312Packages.onnxruntime-tools
-- python312Packages.onnxruntime-tools.dist
-- python312Packages.onnxslim
-- python312Packages.onnxslim.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python312Packages.paddle2onnx
-- python312Packages.paddle2onnx.dist
-- python312Packages.paramax
-- python312Packages.paramax.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python312Packages.pymanopt
-- python312Packages.pymanopt.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-- python312Packages.pytorch-pfn-extras
-- python312Packages.pytorch-pfn-extras.dist
-- python312Packages.pyvers
-- python312Packages.pyvers.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
-- python312Packages.sentence-transformers
-- python312Packages.sentence-transformers.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skl2onnx
-- python312Packages.skl2onnx.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.sparsezoo
-- python312Packages.sparsezoo.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python312Packages.tensorflow (python312Packages.tensorflow-bin, python312Packages.tensorflowWithoutCuda)
-- python312Packages.tensorflow.dist (python312Packages.tensorflow-bin.dist, python312Packages.tensorflowWithoutCuda.dist)
-- python312Packages.tensorflow-datasets
-- python312Packages.tensorflow-datasets.dist
-- python312Packages.tensorflow-probability
-- python312Packages.tensorflow-probability.dist
-- python312Packages.tensorflowWithCuda
-- python312Packages.tensorflowWithCuda.dist
-- python312Packages.tensorstore
-- python312Packages.tensorstore.dist
-- python312Packages.tf-keras
-- python312Packages.tf-keras.dist
-- python312Packages.tf2onnx
-- python312Packages.tf2onnx.dist
-- python312Packages.tflearn
-- python312Packages.tflearn.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
-- python312Packages.treescope
-- python312Packages.treescope.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
-- python313Packages.anndata
-- python313Packages.anndata.dist
-- python313Packages.array-api-compat
-- python313Packages.array-api-compat.dist
-- python313Packages.augmax
-- python313Packages.augmax.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.chex
-- python313Packages.chex.dist
-- python313Packages.equinox
-- python313Packages.equinox.dist
-- python313Packages.flowmc
-- python313Packages.flowmc.dist
-- python313Packages.insightface
-- python313Packages.insightface.dist
-- python313Packages.jax
-- python313Packages.jax.dist
-- python313Packages.jaxlib (python313Packages.jaxlib-bin)
-- python313Packages.jaxlib.dist (python313Packages.jaxlib-bin.dist)
-- python313Packages.jaxlib-build
-- python313Packages.jaxlib-build.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.jmp
-- python313Packages.jmp.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
-- python313Packages.lineax
-- python313Packages.lineax.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
-- python313Packages.llm-sentence-transformers
-- python313Packages.llm-sentence-transformers.dist
-- python313Packages.manifest-ml
-- python313Packages.manifest-ml.dist
-- python313Packages.ml-dtypes
-- python313Packages.ml-dtypes.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mujoco-mjx
-- python313Packages.mujoco-mjx.dist
-- python313Packages.nifty8
-- python313Packages.nifty8.dist
-- python313Packages.onnx
-- python313Packages.onnx.dist
-- python313Packages.onnxconverter-common
-- python313Packages.onnxconverter-common.dist
-- python313Packages.onnxmltools
-- python313Packages.onnxmltools.dist
-- python313Packages.onnxruntime-tools
-- python313Packages.onnxruntime-tools.dist
-- python313Packages.onnxslim
-- python313Packages.onnxslim.dist
-- python313Packages.optax
-- python313Packages.optax.dist
-- python313Packages.optax.testsout
-- python313Packages.optimistix
-- python313Packages.optimistix.dist
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
-- python313Packages.paramax
-- python313Packages.paramax.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
-- python313Packages.pytorch-pfn-extras
-- python313Packages.pytorch-pfn-extras.dist
-- python313Packages.pyvers
-- python313Packages.pyvers.dist
-- python313Packages.sentence-transformers
-- python313Packages.sentence-transformers.dist
-- python313Packages.skl2onnx
-- python313Packages.skl2onnx.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
-- python313Packages.tensorstore
-- python313Packages.tensorstore.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
-- python313Packages.treescope
-- python313Packages.treescope.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-- rocmPackages.migraphx (rocmPackages_6.migraphx)
-- rocmPackages.mivisionx (rocmPackages.mivisionx-hip, rocmPackages_6.mivisionx, rocmPackages_6.mivisionx-hip)
-- rocmPackages.mivisionx-cpu (rocmPackages_6.mivisionx-cpu)
-- unstructured-api
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
-- wyoming-openwakeword
-- wyoming-openwakeword.dist
+---
+
+Error logs: `aarch64-linux`
+
+force-riscv
+<pre>g++: error: unrecognized command-line option '-m64'
+c++ -Wall -std=c++11 -gdwarf-3 -m64 -Werror -O2  -fvisibility=hidden -D 'ARCH_ENUM_HEADER="EnumsRISCV.h"' -Wno-error=range-loop-construct -I./inc -I../base/inc -I../3rd_party/inc -I/nix/store/hcxg05wns518lm0spvw6b5vpi1mpv08b-python3-3.13.5-env/include/python3.13 -MM -MT 'make_area/obj/VmMappingStrategy.o' ../base/src/VmMappingStrategy.cc -MF make_area/dep/VmMappingStrategy.d
+g++: error: unrecognized command-line option '-m64'
+c++ -Wall -std=c++11 -gdwarf-3 -m64 -Werror -O2  -fvisibility=hidden -D 'ARCH_ENUM_HEADER="EnumsRISCV.h"' -Wno-error=range-loop-construct -I./inc -I../base/inc -I../3rd_party/inc -I/nix/store/hcxg05wns518lm0spvw6b5vpi1mpv08b-python3-3.13.5-env/include/python3.13 -MM -MT 'make_area/obj/VmUtils.o' ../base/src/VmUtils.cc -MF make_area/dep/VmUtils.d
+g++: error: unrecognized command-line option '-m64'
+c++ -Wall -std=c++11 -gdwarf-3 -m64 -Werror -O2  -fvisibility=hidden -D 'ARCH_ENUM_HEADER="EnumsRISCV.h"' -Wno-error=range-loop-construct -I./inc -I../base/inc -I../3rd_party/inc -I/nix/store/hcxg05wns518lm0spvw6b5vpi1mpv08b-python3-3.13.5-env/include/python3.13 -MM -MT 'make_area/obj/VmasControlBlock.o' ../base/src/VmasControlBlock.cc -MF make_area/dep/VmasControlBlock.d
+g++: error: unrecognized command-line option '-m64'
+c++ -Wall -std=c++11 -gdwarf-3 -m64 -Werror -O2  -fvisibility=hidden -D 'ARCH_ENUM_HEADER="EnumsRISCV.h"' -Wno-error=range-loop-construct -I./inc -I../base/inc -I../3rd_party/inc -I/nix/store/hcxg05wns518lm0spvw6b5vpi1mpv08b-python3-3.13.5-env/include/python3.13 -MM -MT 'make_area/obj/XmlTreeWalker.o' ../base/src/XmlTreeWalker.cc -MF make_area/dep/XmlTreeWalker.d
+c++ -Wall -std=c++11 -gdwarf-3 -m64 -Werror -O2  -fvisibility=hidden -D 'ARCH_ENUM_HEADER="EnumsRISCV.h"' -Wno-error=range-loop-construct -I./inc -I../base/inc -I../3rd_party/inc -I/nix/store/hcxg05wns518lm0spvw6b5vpi1mpv08b-python3-3.13.5-env/include/python3.13 -MM -MT 'make_area/obj/../utils/handcar/UopInterface.o' ../utils/handcar/UopInterface.cc -MF make_area/dep/../utils/handcar/UopInterface.d
+g++: error: unrecognized command-line option '-m64'
+g++: error: unrecognized command-line option '-m64'
+g++: error: unrecognized command-line option '-m64'
+g++: error: unrecognized command-line option '-m64'
+make[3]: *** No rule to make target 'make_area/dep/AddressFilteringRegulatorRISCV.d', needed by 'make_area/obj/AddressFilteringRegulatorRISCV.o'.  Stop.
+make[3]: Leaving directory '/build/source/riscv'
+make[2]: *** [Makefile:37: all] Error 2
+make[2]: Leaving directory '/build/source/riscv'
+make[1]: *** [Makefile:32: riscv] Error 2
+make[1]: Leaving directory '/build/source'
+make: *** [Makefile:27: all] Error 2</pre>
