@@ -1,48 +1,60 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabienengels" <fabienengels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferron: 1.3.4 -> 1.3.5
-Date: Mon, 04 Aug 2025 09:16:40 +0000
-Message-ID: <430710.c3149768830@nixpkgs.nixlore.dev>
-In-Reply-To: <430710@nixpkgs.nixlore.dev>
-References: <430710@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_rio_0.2.23_=E2=86=92_0.2.25?=
+Date: Mon, 04 Aug 2025 09:18:00 +0000
+Message-ID: <430867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430710#issuecomment-3149768830
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430867
+X-GitHub-Login: fabienengels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 430710`
-Commit: `784ff588e0722663bd017dcbe3cc68385bcc399e`
+### Package name
+
+rio
+
+### Upstream version
+
+0.2.25
+
+### Nixpkgs version
+
+0.2.23
+
+### Changelog
+
+https://github.com/raphamorim/rio/releases/tag/v0.2.25
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@TornaxO7 @otavio @oluceps
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- ferron
 
----
-### `aarch64-linux`
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 1 package built:
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- ferron
+### Is this issue important to you?
 
----
-### `x86_64-darwin`
+Add a :+1: [reaction] to [issues you find important].
 
-  :white_check_mark: 1 package built:
-
-- ferron
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ferron
+GitHub: https://github.com/NixOS/nixpkgs/issues/430867
