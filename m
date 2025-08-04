@@ -1,15 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve{,studio}: 20.0 -> 20.0.1
-Date: Mon, 04 Aug 2025 01:33:40 +0000
-Message-ID: <427309.c3148879165@nixpkgs.nixlore.dev>
-In-Reply-To: <427309@nixpkgs.nixlore.dev>
-References: <427309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sncli: init at 0.4.4
+Date: Mon, 04 Aug 2025 05:20:41 +0000
+Message-ID: <427228.c3149160217@nixpkgs.nixlore.dev>
+In-Reply-To: <427228@nixpkgs.nixlore.dev>
+References: <427228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427309#issuecomment-3148879165
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427228#issuecomment-3149160217
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jshcmpbll This should help, I think: https://github.com/NixOS/nixpkgs/pull/430805
+The commit order is still incorrect.
