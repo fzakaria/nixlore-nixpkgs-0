@@ -1,24 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve `security.audit{,d}`
-Date: Mon, 04 Aug 2025 10:22:47 +0000
-Message-ID: <429553.rc2251058323@nixpkgs.nixlore.dev>
-In-Reply-To: <429553.rc2244821357@nixpkgs.nixlore.dev>
-References: <429553@nixpkgs.nixlore.dev> <429553.rc2244821357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] angle: init at 7258
+Date: Mon, 04 Aug 2025 10:24:38 +0000
+Message-ID: <429389.rc2251063311@nixpkgs.nixlore.dev>
+In-Reply-To: <429389.patch.e77bf38e5f9e@nixpkgs.nixlore.dev>
+References: <429389@nixpkgs.nixlore.dev> <429389.patch.e77bf38e5f9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429553#discussion_r2251058323
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429389#discussion_r2251063311
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
-> @@ -9,12 +9,13 @@
->    options.security.auditd.enable = lib.mkEnableOption "the Linux Audit daemon";
->  
->    config = lib.mkIf config.security.auditd.enable {
-> -    boot.kernelParams = [ "audit=1" ];
+> diff --git a/pkgs/by-name/an/angle/package.nix b/pkgs/by-name/an/angle/package.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +      mkdir -p $out/lib/clang/${llvmMajorVersion}/lib/
+> +      ln -s $out/resource-root/lib/linux \
+> +        $out/lib/clang/${llvmMajorVersion}/lib/${triplet}
+> +    '';
+> +  };
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  name = "angle";
 
-from the `auditd` docs they do say:
-
-> A boot param of audit=1 should be added to ensure that all processes that run before the audit daemon starts is marked as auditable by the kernel. Not doing that will make a few processes impossible to properly audit.
+That should be pname
