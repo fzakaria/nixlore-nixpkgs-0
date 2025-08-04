@@ -1,31 +1,53 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/repart-verity-store: use nix-store-veritysetup
-Date: Mon, 04 Aug 2025 21:08:27 +0000
-Message-ID: <431027.rc2252584684@nixpkgs.nixlore.dev>
-In-Reply-To: <431027.patch.84a86230a414@nixpkgs.nixlore.dev>
-References: <431027@nixpkgs.nixlore.dev> <431027.patch.84a86230a414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aqbanking: 6.6.0 -> 6.6.1
+Date: Mon, 04 Aug 2025 21:12:51 +0000
+Message-ID: <431028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431027#discussion_r2252584684
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431028
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
-> @@ -92,25 +93,36 @@ in
-> [...]
-> +      "/nix/store" = lib.mkImageMediaOverride {
-> +        device = "/dev/mapper/nix-store";
-> +        fsType = "erofs";
-> +      };
-> +    };
->      system.build = {
->  
->        # intermediate system image without ESP
+## Things done
 
-this `image/intermediateImage/finalImage` stuff remains extremely awkward in my opinion.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Especially because `nixos-rebuild build-image` insists on the final output to be `config.system.build.image` which makes this module incompatible with it.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I'm wondering if we should do this stuff in one derivation. Then we don't need the whole `assert_uki_repart_match.py` hack either.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431028
+base-commit: cab778239e705082fe97bb4990e0d24c50924c04
