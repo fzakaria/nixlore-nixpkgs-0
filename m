@@ -1,57 +1,139 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "Neyts Zupan" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paretosecurity: 0.2.39 -> 0.3.2
-Date: Mon, 04 Aug 2025 18:19:15 +0000
-Message-ID: <430991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paretosecurity: 0.2.39 -> 0.3.2
+Date: Mon, 04 Aug 2025 18:19:16 +0000
+Message-ID: <430991.patch.a667834a5fe2@nixpkgs.nixlore.dev>
+In-Reply-To: <430991@nixpkgs.nixlore.dev>
+References: <430991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430991/commits/a667834a5fe2e18dd4405ddc19679dae7566c4b1
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test for linking had to be removed because now the linking is more complex and it would take too much mocking to test it.
+Test for linking had to be removed because now the linking is more
+complex and it would take too much mocking to test it.
 
-The test in question was moved to the dashboard codebase that is closed-source, if that helps in any way.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The test in question was moved to the dashboard codebase that is
+closed-source, if that helps in any way.
 ---
+ nixos/tests/paretosecurity.nix             | 50 +++-------------------
+ pkgs/by-name/pa/paretosecurity/package.nix |  6 +--
+ 2 files changed, 9 insertions(+), 47 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430991
-base-commit: 16a1a88381499a5c05e7ef3fa3c681030a45346d
+diff --git a/nixos/tests/paretosecurity.nix b/nixos/tests/paretosecurity.nix
+index 0ed86e57a89e..9c4c51271ad5 100644
+--- a/nixos/tests/paretosecurity.nix
++++ b/nixos/tests/paretosecurity.nix
+@@ -8,36 +8,9 @@
+     {
+       imports = [ ./common/user-account.nix ];
+ 
+-      networking.firewall.enable = true;
+-      services.paretosecurity = {
+-        enable = true;
+-
+-        # Create a patched version of the package that points to the local dashboard
+-        # for easier testing
+-        package = pkgs.paretosecurity.overrideAttrs (oldAttrs: {
+-          postPatch = oldAttrs.postPatch or "" + ''
+-            substituteInPlace team/report.go \
+-              --replace-warn 'const reportURL = "https://cloud.paretosecurity.com"' \
+-                             'const reportURL = "http://cloud"'
+-          '';
+-        });
+-      };
+-
+-    };
+-
+-  nodes.cloud = {
+-    networking.firewall.allowedTCPPorts = [ 80 ];
++      services.paretosecurity.enable = true;
+ 
+-    services.nginx = {
+-      enable = true;
+-      virtualHosts."cloud" = {
+-        locations."/api/v1/team/".extraConfig = ''
+-          add_header Content-Type application/json;
+-          return 200 '{"message": "Linked device."}';
+-        '';
+-      };
+     };
+-  };
+ 
+   nodes.xfce =
+     { pkgs, ... }:
+@@ -70,9 +43,8 @@
+   testScript = ''
+     # Test setup
+     terminal.succeed("su - alice -c 'mkdir -p /home/alice/.config'")
+-    for m in [terminal, cloud]:
+-      m.systemctl("start network-online.target")
+-      m.wait_for_unit("network-online.target")
++    terminal.systemctl("start network-online.target")
++    terminal.wait_for_unit("network-online.target")
+ 
+     # Test 1: Test the systemd socket is installed & enabled
+     terminal.succeed('systemctl is-enabled paretosecurity.socket')
+@@ -91,17 +63,7 @@
+       + "'"
+     )
+ 
+-    # Test 3: Test linking
+-    terminal.succeed("su - alice -c 'paretosecurity link"
+-    + " paretosecurity://enrollTeam/?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
+-    + "eyJ0b2tlbiI6ImR1bW15LXRva2VuIiwidGVhbUlEIjoiZHVtbXktdGVhbS1pZCIsImlhdCI6"
+-    + "MTcwMDAwMDAwMCwiZXhwIjoxOTAwMDAwMDAwfQ.WgnL6_S0EBJHwF1wEVUG8GtIcoVvK5IjWbZpUeZr4Qw'")
+-
+-    config = terminal.succeed("cat /home/alice/.config/pareto.toml")
+-    assert 'AuthToken = "dummy-token"' in config
+-    assert 'TeamID = "dummy-team-id"' in config
+-
+-    # Test 4: Test the tray icon
++    # Test 3: Test the tray icon
+     xfce.wait_for_x()
+     for unit in [
+         'paretosecurity-trayicon',
+@@ -115,7 +77,7 @@
+     xfce.succeed("xdotool click 1")
+     xfce.wait_for_text("Run Checks")
+ 
+-    # Test 5: Desktop entry
++    # Test 4: Desktop entry
+     xfce.succeed("xdotool mousemove 10 10")
+     xfce.succeed("xdotool click 1")  # hide the tray icon window
+     xfce.succeed("xdotool click 1")  # show the Applications menu
+@@ -123,7 +85,7 @@
+     xfce.succeed("xdotool click 1")
+     xfce.wait_for_text("Pareto Security")
+ 
+-    # Test 6: paretosecurity:// URL handler is registered
++    # Test 5: paretosecurity:// URL handler is registered
+     xfce.succeed("su - alice -c 'xdg-open paretosecurity://foo'")
+   '';
+ }
+diff --git a/pkgs/by-name/pa/paretosecurity/package.nix b/pkgs/by-name/pa/paretosecurity/package.nix
+index 57767ca3bff0..791b7cba2f04 100644
+--- a/pkgs/by-name/pa/paretosecurity/package.nix
++++ b/pkgs/by-name/pa/paretosecurity/package.nix
+@@ -17,16 +17,16 @@ buildGoModule (finalAttrs: {
+     webkitgtk_4_1
+   ];
+   pname = "paretosecurity";
+-  version = "0.2.39";
++  version = "0.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ParetoSecurity";
+     repo = "agent";
+     rev = finalAttrs.version;
+-    hash = "sha256-goINqrt4ZEC5/WklC4D35wMTpjfJ0dZWfGU3vLWTLjM=";
++    hash = "sha256-TXKymCFr2lrbgmbCxI3vIKx61nbOaRmuUTwNn7k0Hm0=";
+   };
+ 
+-  vendorHash = "sha256-tYpTXCx0vp+JX7keu+m5ePrPlGVJZen38HSfQHS4f7s=";
++  vendorHash = "sha256-DlCGCheJHa4HPM7kfX/UbOfLukAiaoP7QZnabkZVASM=";
+   proxyVendor = true;
+ 
+   # Skip building the Windows installer
