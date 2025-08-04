@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5: fix svg loading
-Date: Mon, 04 Aug 2025 16:40:57 +0000
-Message-ID: <428697.rc2252014451@nixpkgs.nixlore.dev>
-In-Reply-To: <428697.patch.ddc6508e611f@nixpkgs.nixlore.dev>
-References: <428697@nixpkgs.nixlore.dev> <428697.patch.ddc6508e611f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
+Date: Mon, 04 Aug 2025 17:01:59 +0000
+Message-ID: <428972.c3151594964@nixpkgs.nixlore.dev>
+In-Reply-To: <428972@nixpkgs.nixlore.dev>
+References: <428972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428697#discussion_r2252014451
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972#issuecomment-3151594964
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-> @@ -25,10 +26,15 @@ symlinkJoin {
-> [...]
-> +    librsvg
-> +  ];
-> +
->    nativeBuildInputs = [ makeBinaryWrapper ];
->  
->    postBuild = ''
->      wrapProgram $out/bin/fcitx5 \
-> +      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+`autovt@tty1.service` should be pulled in to `getty.target` [as long as `console.enable` is switched on and `systemd.services.display-manager.enable` isn’t](https://github.com/NixOS/nixpkgs/blob/ae82e8bd3154c9cff3b6128c103183808709573d/nixos/modules/services/ttys/getty.nix#L151-L158). Maybe:
 
-Should we use the gapps wrapper here? That might also replace XDG_DATA_DIRS
+* You have `console.enable = false;`, perhaps via `boot.isContainer`.
+* You’re aliasing `autovt@.service` to something other than `getty@.service`, perhaps through another module (KMSCON?).
+* Something is switching on `systemd.services.display-manager.enable` for you (other than third party modules, looking at [the default](https://github.com/NixOS/nixpkgs/blob/ae82e8bd3154c9cff3b6128c103183808709573d/nixos/modules/services/display-managers/default.nix#L254-L268) and your statement of not enabling a DM, maybe `services.xserver.displayManager.xpra.enable`? That isn’t exactly a display manager and probably shouldn’t be included in the condition…).
+* You’re not importing every NixOS module.
+* `getty.target` isn’t working properly somehow?
