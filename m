@@ -1,23 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sing-box: 1.11.15 -> 1.12.3, nixos/sing-box: add user and group, nixosTests.sing-box: migrate config
-Date: Mon, 04 Aug 2025 23:19:19 +0000
-Message-ID: <430835.rc2252778623@nixpkgs.nixlore.dev>
-In-Reply-To: <430835.patch.d41641601594@nixpkgs.nixlore.dev>
-References: <430835@nixpkgs.nixlore.dev> <430835.patch.d41641601594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.inquirer: 3.4.0 -> 3.4.1
+Date: Mon, 04 Aug 2025 23:22:51 +0000
+Message-ID: <430690.r3086077660@nixpkgs.nixlore.dev>
+In-Reply-To: <430690@nixpkgs.nixlore.dev>
+References: <430690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430835#discussion_r2252778623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430690#pullrequestreview-3086077660
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-> @@ -50,6 +49,10 @@ buildGoModule (finalAttrs: {
->        --replace-fail "/usr/bin/sing-box" "$out/bin/sing-box" \
->        --replace-fail "/bin/kill" "${coreutils}/bin/kill"
->      install -Dm444 -t "$out/lib/systemd/system/" release/config/sing-box{,@}.service
-> +
-> +    install -Dm444 release/config/sing-box.sysusers $out/lib/sysusers.d/sing-box.conf
+Approved.
 
-Is this even used on nixos systems by default?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
