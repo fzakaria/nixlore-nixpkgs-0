@@ -1,22 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradia: add passthru.updateScript, 1.7.1 -> 1.9.0
-Date: Mon, 04 Aug 2025 15:38:12 +0000
-Message-ID: <430765.rc2251860852@nixpkgs.nixlore.dev>
-In-Reply-To: <430765.rc2251305731@nixpkgs.nixlore.dev>
-References: <430765@nixpkgs.nixlore.dev> <430765.rc2251305731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.2.24 -> 0.2.25
+Date: Mon, 04 Aug 2025 15:41:55 +0000
+Message-ID: <430902.r3084769186@nixpkgs.nixlore.dev>
+In-Reply-To: <430902@nixpkgs.nixlore.dev>
+References: <430902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430765#discussion_r2251860852
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430902#pullrequestreview-3084769186
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gradia/package.nix b/pkgs/by-name/gr/gradia/package.nix
-> @@ -71,6 +71,8 @@ python3Packages.buildPythonApplication rec {
->  
->    makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
->  
-> +  passthru.updateScript = nix-update-script { };
+Approved.
 
-From what I've seen `nix-update-script` (wrapper for nix-update) is usually used and preferred when custom logic isn't needed to update a package
+Reviewed-by: oluceps <oluceps@users.noreply.github.com>
