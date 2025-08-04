@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abiword: 3.0.6 -> 3.0.7
-Date: Mon, 04 Aug 2025 13:27:39 +0000
-Message-ID: <430926.patch.433575f27d31@nixpkgs.nixlore.dev>
-In-Reply-To: <430926@nixpkgs.nixlore.dev>
-References: <430926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] novelwriter: 2.6.3 -> 2.7.4
+Date: Mon, 04 Aug 2025 13:31:46 +0000
+Message-ID: <430843.c3150737670@nixpkgs.nixlore.dev>
+In-Reply-To: <430843@nixpkgs.nixlore.dev>
+References: <430843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430926/commits/433575f27d31a4416964d8742af3555cedd68dc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430843#issuecomment-3150737670
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ab/abiword/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ab/abiword/package.nix b/pkgs/by-name/ab/abiword/package.nix
-index 08a8ced24788..4dba895b52bf 100644
---- a/pkgs/by-name/ab/abiword/package.nix
-+++ b/pkgs/by-name/ab/abiword/package.nix
-@@ -25,14 +25,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abiword";
--  version = "3.0.6";
-+  version = "3.0.7";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "AbiWord";
-     rev = "refs/tags/release-${version}";
--    hash = "sha256-PPK4O+NKXdl7DKPOgGlVyCFTol8hhmtq0wdTTtwKQ/4=";
-+    hash = "sha256-dYbJ726Zuxs7+VTTCWHYQLsVZ/86hRUBQRac6toO4UI=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430843`
+
+Logs: https://github.com/JacoMalan1/nixpkgs-review-gha/actions/runs/16724522544
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- novelwriter
+- novelwriter.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- novelwriter
+- novelwriter.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
