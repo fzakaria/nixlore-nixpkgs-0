@@ -1,27 +1,29 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tests: run more of them in ci and hydra
-Date: Mon, 04 Aug 2025 20:18:58 +0000
-Message-ID: <428706.rc2252503157@nixpkgs.nixlore.dev>
-In-Reply-To: <428706.rc2251947935@nixpkgs.nixlore.dev>
-References: <428706@nixpkgs.nixlore.dev> <428706.rc2251947935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/waydroid-script: init
+Date: Mon, 04 Aug 2025 23:16:25 +0000
+Message-ID: <428862.rc2252776086@nixpkgs.nixlore.dev>
+In-Reply-To: <428862.rc2234031040@nixpkgs.nixlore.dev>
+References: <428862@nixpkgs.nixlore.dev> <428862.rc2234031040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428706#discussion_r2252503157
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428862#discussion_r2252776086
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
-> @@ -222,5 +222,10 @@ in
+> diff --git a/pkgs/by-name/wa/waydroid-script/package.nix b/pkgs/by-name/wa/waydroid-script/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
->    );
->  
-> -  inherit mbuffer sanity;
-> +  sanity = pkgs.buildEnv {
-> +    name = "sanity";
-> +    paths = sanity;
-> +    ignoreCollisions = true;
-> +  };
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/libexec
+> +    cp -r . $out/libexec/waydroid_script
+> +    mkdir -p $out/bin
+> +    ln -s $out/libexec/waydroid_script/main.py $out/bin/${name}
+> +  '';
 
-Hydra does not build drv in lists, so the intention was to create an env with all the packages in the list so that Hydra builds all of them for testing.
+> This code (the program's, not yours) is ass, i opened an issue about proper pythonic packaging: [casualsnek/waydroid_script#240](https://github.com/casualsnek/waydroid_script/issues/240)
+
+Honestly, this script is simple enough that I think doing it just like they did it on their repo should be fine. It's like wrapping a bash script, but on python.
