@@ -1,23 +1,68 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gcsfs: 2025.3.2 -> 2025.7.0
-Date: Mon, 04 Aug 2025 14:39:12 +0000
-Message-ID: <426554.rc2251709163@nixpkgs.nixlore.dev>
-In-Reply-To: <426554@nixpkgs.nixlore.dev>
-References: <426554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgmq: 1.5.1 -> 1.6.1
+Date: Mon, 04 Aug 2025 14:48:09 +0000
+Message-ID: <426170.c3151099017@nixpkgs.nixlore.dev>
+In-Reply-To: <426170@nixpkgs.nixlore.dev>
+References: <426170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426554#discussion_r2251709163
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426170#issuecomment-3151099017
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/adlfs/default.nix b/pkgs/development/python-modules/adlfs/default.nix
-> @@ -15,7 +15,7 @@
->  
->  buildPythonPackage rec {
->    pname = "adlfs";
-> -  version = "2024.12.0";
-> +  version = "2024.7.0";
+## `nixpkgs-review` result
 
-Is this intentional that we downgrade here?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426170`
+Commit: `2a358e658589eb9e9981f0a79623ab133f3c80c3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pgmq
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pgmq
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pgmq
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pgmq
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
