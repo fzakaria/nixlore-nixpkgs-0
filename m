@@ -1,48 +1,57 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "DPDmancul" <DPDmancul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] android-udev-rules: move usage to longDescription
-Date: Mon, 04 Aug 2025 21:50:59 +0000
-Message-ID: <431037.patch.7bbdfa8c74d2@nixpkgs.nixlore.dev>
-In-Reply-To: <431037@nixpkgs.nixlore.dev>
-References: <431037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpaperd: add man pages and shell completions
+Date: Mon, 04 Aug 2025 21:53:57 +0000
+Message-ID: <431038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431037/commits/7bbdfa8c74d2ea67e9c3813fde2c3b738e8e9722
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431038
+X-GitHub-Login: DPDmancul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/android-udev-rules/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Added man pages and shell completions to derivation output.
 
-diff --git a/pkgs/by-name/an/android-udev-rules/package.nix b/pkgs/by-name/an/android-udev-rules/package.nix
-index cd8ea374e53f..0feccf16cc1f 100644
---- a/pkgs/by-name/an/android-udev-rules/package.nix
-+++ b/pkgs/by-name/an/android-udev-rules/package.nix
-@@ -4,11 +4,6 @@
-   fetchFromGitHub,
-   udevCheckHook,
- }:
--
--## Usage
--# In NixOS, simply add this package to services.udev.packages:
--#   services.udev.packages = [ pkgs.android-udev-rules ];
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "android-udev-rules";
-   version = "20250525";
-@@ -34,6 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     homepage = "https://github.com/M0Rf30/android-udev-rules";
-     description = "Android udev rules list aimed to be the most comprehensive on the net";
-+    longDescription = ''
-+      Android udev rules list aimed to be the most comprehensive on the net.
-+      To use on NixOS, simply add this package to services.udev.packages:
-+      ```nix
-+      services.udev.packages = [ pkgs.android-udev-rules ];
-+      ```
-+    '';
-     platforms = lib.platforms.linux;
-     license = lib.licenses.gpl3Plus;
-     maintainers = [ lib.maintainers.abbradar ];
+Fixes #430409
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431038
+base-commit: cab778239e705082fe97bb4990e0d24c50924c04
