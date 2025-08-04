@@ -1,69 +1,155 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: Replace "// optionalAttrs" with nullable attr name
-Date: Mon, 04 Aug 2025 15:30:01 +0000
-Message-ID: <430969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: Replace "// optionalAttrs" with nullable attr name
+Date: Mon, 04 Aug 2025 15:30:02 +0000
+Message-ID: <430969.patch.1d4489dc3265@nixpkgs.nixlore.dev>
+In-Reply-To: <430969@nixpkgs.nixlore.dev>
+References: <430969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430969/commits/1d4489dc3265771fd11f8b3d0422036d39b44b0f
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As in https://github.com/NixOS/nixpkgs/pull/430132, it saves a lot of set allocations and merge operations, but makes code harder to read.
+As in https://github.com/NixOS/nixpkgs/pull/430132, it saves a lot of
+set allocations and merge operations, but makes code harder to read.
 
-I've tried introducing a function like this to make code cleaner, but it increases number of envs and space taken by them significantly:
-```nix
+I've tried introducing a function like this to make code cleaner, but it
+increases number of envs and space taken by them significantly:
+
   optionalAttr = cond: name: if cond then name else null;
-```
-I've also tried applying this logic to the section with `isDarwin`, but it makes things measurably worse for `x86_64-linux` eval.
 
-Here are significant metrics gathered for `x86_64-linux` eval on my machines:
-
-| metric | mean_before | mean_after | mean_diff | mean_%_change | p_value | t_stat |
-| - | - | - | - | - | - | - |
-| cpuTime | 38.1802 | 37.8518 | -0.3284 | -1.2641 | 0.5332 | -0.6454 |
-| envs.bytes | 893432387.6364 | 866216152.7273 | -27216234.9091 | -3.2010 | 0.0001 | -6.4520 |
-| envs.elements | 65051632.1818 | 63350762.0909 | -1700870.0909 | -2.7357 | 0.0001 | -6.4520 |
-| envs.number | 46627416.2727 | 44926257.0000 | -1701159.2727 | -3.8583 | 0.0001 | -6.4519 |
-| gc.cycles | 10.9091 | 10.7273 | -0.1818 | -1.2554 | 0.1669 | -1.4907 |
-| gc.heapSize | 3793414330.1818 | 3808570647.2727 | 15156317.0909 | 0.3018 | 0.7473 | 0.3313 |
-| gc.totalBytes | 6934161339.6364 | 6792827748.3636 | -141333591.2727 | -2.1639 | 0.0001 | -6.5707 |
-| nrFunctionCalls | 42352816.8182 | 40651657.5455 | -1701159.2727 | -4.2193 | 0.0001 | -6.4519 |
-| nrOpUpdateValuesCopied | 112653866.8182 | 108331752.7273 | -4322114.0909 | -4.0958 | 0.0001 | -6.5699 |
-| nrOpUpdates | 5010432.6364 | 4033244.9091 | -977187.7273 | -19.3867 | 0.0001 | -6.4689 |
-| nrThunks | 56828714.1818 | 55127844.0909 | -1700870.0909 | -3.1665 | 0.0001 | -6.4520 |
-| sets.bytes | 2586801697.4545 | 2535201988.3636 | -51599709.0909 | -2.1743 | 0.0001 | -6.5502 |
-| sets.elements | 151548136.5455 | 148559516.3636 | -2988620.1818 | -2.1445 | 0.0001 | -6.5267 |
-| sets.number | 10126969.5455 | 9890607.9091 | -236361.6364 | -2.6579 | 0.0000 | -6.8169 |
-| time.cpu | 38.1802 | 37.8518 | -0.3284 | -1.2641 | 0.5332 | -0.6454 |
-| time.gc | 8.1961 | 7.7776 | -0.4185 | -2.8841 | 0.4146 | -0.8511 |
-| time.gcFraction | 0.2630 | 0.2505 | -0.0125 | -2.2664 | 0.2787 | -1.1456 |
-| values.bytes | 1919952840.0000 | 1879131957.8182 | -40820882.1818 | -2.3468 | 0.0001 | -6.4520 |
-| values.number | 79998035.0000 | 78297164.9091 | -1700870.0909 | -2.3468 | 0.0001 | -6.4520 |
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+I've also tried applying this logic to the section with isDarwin, but
+it makes things measurably worse for x86_64-linux eval.
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 85 +++++++++++++------------
+ 1 file changed, 45 insertions(+), 40 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430969
-base-commit: c02976ad5fbd7c2ba6ddb251fcb45543247bb90c
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index f453e61510c3..aed866aa454b 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -202,17 +202,15 @@ let
+     # to be built eventually, we would still like to get the error early and without
+     # having to wait while nix builds a derivation that might not be used.
+     # See also https://github.com/NixOS/nix/issues/4629
+-    optionalAttrs (attrs ? disallowedReferences) {
+-      disallowedReferences = map unsafeDerivationToUntrackedOutpath attrs.disallowedReferences;
+-    }
+-    // optionalAttrs (attrs ? disallowedRequisites) {
+-      disallowedRequisites = map unsafeDerivationToUntrackedOutpath attrs.disallowedRequisites;
+-    }
+-    // optionalAttrs (attrs ? allowedReferences) {
+-      allowedReferences = mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedReferences;
+-    }
+-    // optionalAttrs (attrs ? allowedRequisites) {
+-      allowedRequisites = mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedRequisites;
++    {
++      ${if (attrs ? disallowedReferences) then "disallowedReferences" else null} =
++        map unsafeDerivationToUntrackedOutpath attrs.disallowedReferences;
++      ${if (attrs ? disallowedRequisites) then "disallowedRequisites" else null} =
++        map unsafeDerivationToUntrackedOutpath attrs.disallowedRequisites;
++      ${if (attrs ? allowedReferences) then "allowedReferences" else null} =
++        mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedReferences;
++      ${if (attrs ? allowedRequisites) then "allowedRequisites" else null} =
++        mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedRequisites;
+     };
+ 
+   makeDerivationArgument =
+@@ -478,8 +476,8 @@ let
+ 
+         derivationArg =
+           removeAttrs attrs removedOrReplacedAttrNames
+-          // (optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+-            name =
++          // {
++            ${if (attrs ? name || (attrs ? pname && attrs ? version)) then "name" else null} =
+               let
+                 # Indicate the host platform of the derivation if cross compiling.
+                 # Fixed-output derivations like source tarballs shouldn't get a host
+@@ -507,8 +505,7 @@ let
+                   ) "The `version` attribute cannot be null.";
+                   "${attrs.pname}${staticMarker}${hostSuffix}-${attrs.version}"
+               );
+-          })
+-          // {
++
+             builder = attrs.realBuilder or stdenv.shell;
+             args =
+               attrs.args or [
+@@ -556,28 +553,33 @@ let
+             inherit doCheck doInstallCheck;
+ 
+             inherit outputs;
+-          }
+-          // optionalAttrs (__contentAddressed) {
+-            inherit __contentAddressed;
+-            # Provide default values for outputHashMode and outputHashAlgo because
+-            # most people won't care about these anyways
+-            outputHashAlgo = attrs.outputHashAlgo or "sha256";
+-            outputHashMode = attrs.outputHashMode or "recursive";
+-          }
+-          // optionalAttrs (enableParallelBuilding) {
+-            inherit enableParallelBuilding;
+-            enableParallelChecking = attrs.enableParallelChecking or true;
+-            enableParallelInstalling = attrs.enableParallelInstalling or true;
+-          }
+-          // optionalAttrs (hardeningDisable != [ ] || hardeningEnable != [ ] || stdenv.hostPlatform.isMusl) {
+-            NIX_HARDENING_ENABLE = builtins.concatStringsSep " " enabledHardeningOptions;
+-          }
+-          //
++
++            # When the derivations is content addressed provide default values
++            # for outputHashMode and outputHashAlgo because most people won't
++            # care about these anyways
++            ${if __contentAddressed then "__contentAddressed" else null} = __contentAddressed;
++            ${if __contentAddressed then "outputHashAlgo" else null} = attrs.outputHashAlgo or "sha256";
++            ${if __contentAddressed then "outputHashMode" else null} = attrs.outputHashMode or "recursive";
++
++            ${if enableParallelBuilding then "enableParallelBuilding" else null} = enableParallelBuilding;
++            ${if enableParallelBuilding then "enableParallelChecking" else null} =
++              attrs.enableParallelChecking or true;
++            ${if enableParallelBuilding then "enableParallelInstalling" else null} =
++              attrs.enableParallelInstalling or true;
++
++            ${
++              if (hardeningDisable != [ ] || hardeningEnable != [ ] || stdenv.hostPlatform.isMusl) then
++                "NIX_HARDENING_ENABLE"
++              else
++                null
++            } =
++              builtins.concatStringsSep " " enabledHardeningOptions;
++
+             # TODO: remove platform condition
+             # Enabling this check could be a breaking change as it requires to edit nix.conf
+             # NixOS module already sets gccarch, unsure of nix installers and other distributions
+-            optionalAttrs
+-              (
++            ${
++              if
+                 stdenv.buildPlatform ? gcc.arch
+                 && !(
+                   stdenv.buildPlatform.isAarch64
+@@ -589,12 +591,15 @@ let
+                       stdenv.buildPlatform.gcc.arch == "armv8-a"
+                   )
+                 )
+-              )
+-              {
+-                requiredSystemFeatures = attrs.requiredSystemFeatures or [ ] ++ [
+-                  "gccarch-${stdenv.buildPlatform.gcc.arch}"
+-                ];
+-              }
++              then
++                "requiredSystemFeatures"
++              else
++                null
++            } =
++              attrs.requiredSystemFeatures or [ ] ++ [
++                "gccarch-${stdenv.buildPlatform.gcc.arch}"
++              ];
++          }
+           // optionalAttrs (stdenv.buildPlatform.isDarwin) (
+             let
+               allDependencies = concatLists (concatLists dependencies);
