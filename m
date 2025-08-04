@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 7.5.3735.56 -> 7.5.3735.58
-Date: Mon, 04 Aug 2025 08:54:51 +0000
-Message-ID: <430862.patch.b7be3ee751ac@nixpkgs.nixlore.dev>
-In-Reply-To: <430862@nixpkgs.nixlore.dev>
-References: <430862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferron: 1.3.4 -> 1.3.5
+Date: Mon, 04 Aug 2025 08:58:42 +0000
+Message-ID: <430710.rc2250857295@nixpkgs.nixlore.dev>
+In-Reply-To: <430710.patch.784ff588e072@nixpkgs.nixlore.dev>
+References: <430710@nixpkgs.nixlore.dev> <430710.patch.784ff588e072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430862/commits/b7be3ee751ac1b88b45f8146745e657b6b6efbcc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430710#discussion_r2250857295
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/fe/ferron/package.nix b/pkgs/by-name/fe/ferron/package.nix
+> @@ -48,7 +48,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      homepage = "https://github.com/ferronweb/ferron";
+>      changelog = "https://github.com/ferronweb/ferron/releases/tag/${finalAttrs.version}";
+>      license = lib.licenses.mit;
+> -    maintainers = with lib.maintainers; [ GaetanLepage ];
+> +    maintainers = with lib.maintainers; [
+> +      _0x4A6F
+> +      GaetanLepage
+> +    ];
 
-diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
-index 6d774e0541fe..7574a27ce328 100644
---- a/pkgs/by-name/vi/vivaldi/package.nix
-+++ b/pkgs/by-name/vi/vivaldi/package.nix
-@@ -66,7 +66,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "7.5.3735.56";
-+  version = "7.5.3735.58";
- 
-   suffix =
-     {
-@@ -79,8 +79,8 @@ stdenv.mkDerivation rec {
-     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
-     hash =
-       {
--        aarch64-linux = "sha256-bHOmd5+YtSd8ZupIPOlPtTIJ5OrDcDMQSk6xq2Y811M=";
--        x86_64-linux = "sha256-yFaHtPTYAK/dOOTyWN8tDs7XJX93mg4OCt8dPd3ScJ8=";
-+        aarch64-linux = "sha256-/S1vN8JakjRuB8s9SrDfA8wTwKu1tSs/+g7IoYglSmg=";
-+        x86_64-linux = "sha256-5dNdJuApccRQDiZOF2+a8sTqJJLIGLpUPevPVx7Fyfw=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
+Ideally, this would be in its own commit. Not a big deal.
