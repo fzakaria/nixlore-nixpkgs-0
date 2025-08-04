@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tests: run more of them in ci and hydra
-Date: Mon, 04 Aug 2025 16:09:42 +0000
-Message-ID: <428706.rc2251947935@nixpkgs.nixlore.dev>
-In-Reply-To: <428706.patch.4a79d7eb6db0@nixpkgs.nixlore.dev>
-References: <428706@nixpkgs.nixlore.dev> <428706.patch.4a79d7eb6db0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5: fix svg loading
+Date: Mon, 04 Aug 2025 16:40:57 +0000
+Message-ID: <428697.rc2252014451@nixpkgs.nixlore.dev>
+In-Reply-To: <428697.patch.ddc6508e611f@nixpkgs.nixlore.dev>
+References: <428697@nixpkgs.nixlore.dev> <428697.patch.ddc6508e611f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428706#discussion_r2251947935
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428697#discussion_r2252014451
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
-> @@ -222,5 +222,10 @@ in
+> diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
+> @@ -25,10 +26,15 @@ symlinkJoin {
 > [...]
->    );
+> +    librsvg
+> +  ];
+> +
+>    nativeBuildInputs = [ makeBinaryWrapper ];
 >  
-> -  inherit mbuffer sanity;
-> +  sanity = pkgs.buildEnv {
-> +    name = "sanity";
-> +    paths = sanity;
-> +    ignoreCollisions = true;
-> +  };
+>    postBuild = ''
+>      wrapProgram $out/bin/fcitx5 \
+> +      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
 
-Could you elaborate on this change? I don't quite understand it, yet.
+Should we use the gapps wrapper here? That might also replace XDG_DATA_DIRS
