@@ -1,72 +1,55 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crush: fix build on darwin
-Date: Mon, 04 Aug 2025 21:18:43 +0000
-Message-ID: <431029.patch.bd853b70ffc0@nixpkgs.nixlore.dev>
-In-Reply-To: <431029@nixpkgs.nixlore.dev>
-References: <431029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-25.05] cudaPackages.{nsight_compute,nsight_systems}: fixups from 430797
+Date: Mon, 04 Aug 2025 21:19:51 +0000
+Message-ID: <431030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431029/commits/bd853b70ffc083b67c314df50b3c0fa69aeb1f10
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431030
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crush/package.nix | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+Backports fixups largely from #430797.
 
-diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
-index 816a2b4b183f..771261fa1c21 100644
---- a/pkgs/by-name/cr/crush/package.nix
-+++ b/pkgs/by-name/cr/crush/package.nix
-@@ -18,19 +18,21 @@ buildGoModule (finalAttrs: {
-     hash = "sha256-SjrkQFSjJrPNynARE92uKA53hkstIUBSvQbqcYSsnaM=";
-   };
- 
-+  # rename TestMain to prevent it from running, as it panics in the sandbox.
-+  postPatch = ''
-+    substituteInPlace internal/llm/provider/openai_test.go \
-+      --replace-fail \
-+        "func TestMain" \
-+        "func DisabledTestMain"
-+  '';
-+
-   vendorHash = "sha256-aI3MSaQYUOLJxBxwCoVg13HpxK46q6ZITrw1osx5tiE=";
- 
-   ldflags = [
-     "-s"
--    "-w"
-     "-X=github.com/charmbracelet/crush/internal/version.Version=${finalAttrs.version}"
-   ];
- 
--  # rename TestMain to prevent it from running, as it panics in the sandbox.
--  postPatch = ''
--    sed -i 's/func TestMain/func DisabledTestMain/' internal/llm/provider/openai_test.go
--  '';
--
-   checkFlags =
-     let
-       # these tests fail in the sandbox
-@@ -42,15 +44,20 @@ buildGoModule (finalAttrs: {
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
- 
--  doInstallCheck = true;
-+  __darwinAllowLocalNetworking = true;
-+
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
- 
-   updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Glamourous AI coding agent for your favourite terminal";
-     homepage = "https://github.com/charmbracelet/crush";
-+    changelog = "https://github.com/charmbracelet/crush/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.fsl11Mit;
-     maintainers = with lib.maintainers; [ x123 ];
-     mainProgram = "crush";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431030
+base-commit: 44bde9ac3c1fab9252dd3f7f87f723ae820d4cb0
