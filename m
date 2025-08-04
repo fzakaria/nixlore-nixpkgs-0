@@ -1,22 +1,17 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "shard77" <shard77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: 0.10.13 -> 0.10.14
-Date: Mon, 04 Aug 2025 20:38:46 +0000
-Message-ID: <430753.r3085688489@nixpkgs.nixlore.dev>
-In-Reply-To: <430753@nixpkgs.nixlore.dev>
-References: <430753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] payloadsallthethings: 3.0 -> 4.2 (2025.1), render using mkdocs
+Date: Mon, 04 Aug 2025 20:38:52 +0000
+Message-ID: <431002.c3152345254@nixpkgs.nixlore.dev>
+In-Reply-To: <431002@nixpkgs.nixlore.dev>
+References: <431002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430753#pullrequestreview-3085688489
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431002#issuecomment-3152345254
+X-GitHub-Login: shard77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I just had another idea: how about this, to allow the user to choose from just the markdown sources (out) of the rendered html files (doc)?
 
-LGTM. 
-Tested on Nixos.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: hakan-demirli <hakan-demirli@users.noreply.github.com>
+Yes that's perfect!
