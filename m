@@ -1,213 +1,138 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/repart-verity-store: use nix-store-veritysetup
-Date: Mon, 04 Aug 2025 21:06:11 +0000
-Message-ID: <431027.patch.84a86230a414@nixpkgs.nixlore.dev>
-In-Reply-To: <431027@nixpkgs.nixlore.dev>
-References: <431027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: 1.11.0 -> 1.12.0
+Date: Mon, 04 Aug 2025 21:07:15 +0000
+Message-ID: <431021.c3152409020@nixpkgs.nixlore.dev>
+In-Reply-To: <431021@nixpkgs.nixlore.dev>
+References: <431021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431027/commits/84a86230a41410f212617f1709c2b083437515ce
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431021#issuecomment-3152409020
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/image/assert_uki_repart_match.py  | 10 ++---
- nixos/modules/image/repart-verity-store.nix   | 44 ++++++++++++-------
- .../appliance-repart-image-verity-store.nix   | 19 +-------
- 3 files changed, 34 insertions(+), 39 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/image/assert_uki_repart_match.py b/nixos/modules/image/assert_uki_repart_match.py
-index e0f266cf15bf..fb0c0d309e22 100644
---- a/nixos/modules/image/assert_uki_repart_match.py
-+++ b/nixos/modules/image/assert_uki_repart_match.py
-@@ -7,7 +7,7 @@ store_verity_type = "@NIX_STORE_VERITY@"  # replaced at import by Nix
- def extract_uki_cmdline_params(ukify_json: dict) -> dict[str, str]:
-     """
-     Return a dict of the parameters in the .cmdline section of the UKI
--    Exits early if "usrhash" is not included.
-+    Exits early if "storehash" is not included.
-     """
-     cmdline = ukify_json.get(".cmdline", {}).get("text")
-     if cmdline is None:
-@@ -18,9 +18,9 @@ def extract_uki_cmdline_params(ukify_json: dict) -> dict[str, str]:
-         key, val = param.partition("=")[::2]
-         params[key] = val
- 
--    if "usrhash" not in params:
-+    if "storehash" not in params:
-         print(
--            f"UKI cmdline does not contain a usrhash:\n{cmdline}"
-+            f"UKI cmdline does not contain a storehash:\n{cmdline}"
-         )
-         exit(1)
- 
-@@ -45,12 +45,12 @@ def check_partitions(
-     partitions: list[dict], uki_params: dict[str, str]
- ) -> bool:
-     """
--    Checks if the usrhash from `uki_params` has a matching roothash
-+    Checks if the storehash from `uki_params` has a matching roothash
-     for the corresponding partition in `partitions`.
-     """
-     for part in partitions:
-         if part.get("type") == store_verity_type:
--            expected = uki_params["usrhash"]
-+            expected = uki_params["storehash"]
-             return hashes_match(part, expected)
- 
-     return False
-diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
-index 15d0ce88872f..11be9c73da2d 100644
---- a/nixos/modules/image/repart-verity-store.nix
-+++ b/nixos/modules/image/repart-verity-store.nix
-@@ -13,17 +13,17 @@ let
- 
-   # TODO: make these and other arch mappings available from systemd-lib for example
-   partitionTypes = {
--    usr =
-+    nix-store =
-       {
--        "x86_64" = "usr-x86-64";
--        "arm64" = "usr-arm64";
-+        "x86_64" = "83df5f3c-3378-484c-b61a-eb6035de90c1";
-+        "arm64" = "dd7c5f84-7f48-484e-945c-bc8067417ab2";
-       }
-       ."${pkgs.stdenv.hostPlatform.linuxArch}";
- 
--    usr-verity =
-+    nix-store-verity =
-       {
--        "x86_64" = "usr-x86-64-verity";
--        "arm64" = "usr-arm64-verity";
-+        "x86_64" = "6c190700-0c79-4e3b-b010-f370fc989f01";
-+        "arm64" = "247d5fbc-a73d-4940-a416-4b8b16788eaf";
-       }
-       ."${pkgs.stdenv.hostPlatform.linuxArch}";
-   };
-@@ -37,7 +37,7 @@ let
-         builtins.replaceStrings
-           [ "@NIX_STORE_VERITY@" ]
-           [
--            partitionTypes.usr-verity
-+            partitionTypes.nix-store-verity
-           ]
-           (builtins.readFile ./assert_uki_repart_match.py)
-       );
-@@ -83,6 +83,7 @@ in
-   config = lib.mkIf cfg.enable {
-     boot.initrd = {
-       systemd.dmVerity.enable = true;
-+      nix-store-veritysetup.enable = true;
-       supportedFilesystems = {
-         ${config.image.repart.partitions.${cfg.partitionIds.store}.repartConfig.Format} =
-           lib.mkDefault true;
-@@ -92,25 +93,36 @@ in
-     image.repart.partitions = {
-       # dm-verity hash partition
-       ${cfg.partitionIds.store-verity}.repartConfig = {
--        Type = lib.mkDefault partitionTypes.usr-verity;
-+        Type = partitionTypes.nix-store-verity;
-         Verity = "hash";
-         VerityMatchKey = lib.mkDefault verityMatchKey;
-         Label = lib.mkDefault "store-verity";
-       };
-       # dm-verity data partition that contains the nix store
-       ${cfg.partitionIds.store} = {
-+        stripNixStorePrefix = true;
-         storePaths = [ config.system.build.toplevel ];
-         repartConfig = {
--          Type = lib.mkDefault partitionTypes.usr;
-+          Type = partitionTypes.nix-store;
-           Verity = "data";
-           Format = lib.mkDefault "erofs";
-           VerityMatchKey = lib.mkDefault verityMatchKey;
-           Label = lib.mkDefault "store";
-         };
-       };
--
-     };
- 
-+    fileSystems = {
-+      "/" = lib.mkDefault {
-+        device = "tmpfs";
-+        fsType = "tmpfs";
-+        options = [ "mode=0755" ];
-+      };
-+      "/nix/store" = lib.mkImageMediaOverride {
-+        device = "/dev/mapper/nix-store";
-+        fsType = "erofs";
-+      };
-+    };
-     system.build = {
- 
-       # intermediate system image without ESP
-@@ -129,7 +141,7 @@ in
-             }
-           );
- 
--      # UKI with embedded usrhash from intermediateImage
-+      # UKI with embedded storehash from intermediateImage
-       uki =
-         let
-           inherit (config.system.boot.loader) ukiFile;
-@@ -147,16 +159,16 @@ in
-             ''
-               mkdir -p $out
- 
--              # Extract the usrhash from the output of the systemd-repart invocation for the intermediate image.
--              usrhash=$(jq -r \
--                '.[] | select(.type=="${partitionTypes.usr-verity}") | .roothash' \
-+              # Extract the storehash from the output of the systemd-repart invocation for the intermediate image.
-+              storehash=$(jq -r \
-+                '.[] | select(.type=="${partitionTypes.nix-store-verity}") | .roothash' \
-                 ${config.system.build.intermediateImage}/repart-output.json
-               )
- 
--              # Build UKI with the embedded usrhash.
-+              # Build UKI with the embedded storehash.
-               ukify build \
-                   --config=${config.boot.uki.configFile} \
--                  --cmdline="${cmdline} usrhash=$usrhash" \
-+                  --cmdline="${cmdline} storehash=$storehash" \
-                   --output="$out/${ukiFile}"
-             ''
-         );
-diff --git a/nixos/tests/appliance-repart-image-verity-store.nix b/nixos/tests/appliance-repart-image-verity-store.nix
-index ef0fda4f780d..925df32ca08b 100644
---- a/nixos/tests/appliance-repart-image-verity-store.nix
-+++ b/nixos/tests/appliance-repart-image-verity-store.nix
-@@ -22,19 +22,7 @@
-     in
-     {
-       imports = [ ../modules/image/repart.nix ];
--
--      virtualisation.fileSystems = lib.mkVMOverride {
--        "/" = {
--          fsType = "tmpfs";
--          options = [ "mode=0755" ];
--        };
--
--        # bind-mount the store
--        "/nix/store" = {
--          device = "/usr/nix/store";
--          options = [ "bind" ];
--        };
--      };
-+      virtualisation.fileSystems = lib.mkForce {};
- 
-       image.repart = {
-         verityStore = {
-@@ -78,11 +66,6 @@
-         id = "nixos-appliance";
-         version = "1";
-       };
--
--      # don't create /usr/bin/env
--      # this would require some extra work on read-only /usr
--      # and it is not a strict necessity
--      system.activationScripts.usrbinenv = lib.mkForce "";
-     };
- 
-   testScript =
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431021`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16733935287
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- chirpstack-concentratord
+- crush
+- gcalcli
+- gcalcli.dist
+- kcl
+- mdwatch
+- mlv-app
+- nix-update
+- nix-update.dist
+- sus-compiler
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- chirpstack-concentratord
+- crush
+- gcalcli
+- gcalcli.dist
+- kcl
+- mdwatch
+- nix-update
+- nix-update.dist
+- sus-compiler
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- crush
+
+  :white_check_mark: 7 packages built:
+
+- gcalcli
+- gcalcli.dist
+- kcl
+- mdwatch
+- nix-update
+- nix-update.dist
+- sus-compiler
+
+---
+
+Error logs: `x86_64-darwin`
+
+crush
+<pre>testing.tRunner.func1.2({0x5d773a0, 0xc000034580})
+	/nix/store/b72n20ixzl5ja9vciwahkr30bhmsn5jc-go-1.24.5/share/go/src/testing/testing.go:1734 +0x21c
+testing.tRunner.func1()
+	/nix/store/b72n20ixzl5ja9vciwahkr30bhmsn5jc-go-1.24.5/share/go/src/testing/testing.go:1737 +0x35e
+panic({0x5d773a0?, 0xc000034580?})
+	/nix/store/b72n20ixzl5ja9vciwahkr30bhmsn5jc-go-1.24.5/share/go/src/runtime/panic.go:792 +0x132
+net/http/httptest.newLocalListener()
+	/nix/store/b72n20ixzl5ja9vciwahkr30bhmsn5jc-go-1.24.5/share/go/src/net/http/httptest/server.go:71 +0xda
+net/http/httptest.NewUnstartedServer(...)
+	/nix/store/b72n20ixzl5ja9vciwahkr30bhmsn5jc-go-1.24.5/share/go/src/net/http/httptest/server.go:119
+net/http/httptest.NewServer({0x5df99c0, 0x5df6260})
+	/nix/store/b72n20ixzl5ja9vciwahkr30bhmsn5jc-go-1.24.5/share/go/src/net/http/httptest/server.go:106 +0x25
+github.com/charmbracelet/crush/internal/log.TestHTTPRoundTripLogger(0xc000003a40)
+	/nix/build/nix-build-crush-0.2.1.drv-4056-1178943280/source/internal/log/http_test.go:12 +0x46
+testing.tRunner(0xc000003a40, 0x5df61d0)
+	/nix/store/b72n20ixzl5ja9vciwahkr30bhmsn5jc-go-1.24.5/share/go/src/testing/testing.go:1792 +0xf4
+created by testing.(*T).Run in goroutine 1
+	/nix/store/b72n20ixzl5ja9vciwahkr30bhmsn5jc-go-1.24.5/share/go/src/testing/testing.go:1851 +0x413
+FAIL	github.com/charmbracelet/crush/internal/log	0.505s
+FAIL</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- crush
+
+  :white_check_mark: 7 packages built:
+
+- gcalcli
+- gcalcli.dist
+- kcl
+- mdwatch
+- nix-update
+- nix-update.dist
+- sus-compiler
+
+---
+
+Error logs: `aarch64-darwin`
+
+crush
+<pre>testing.tRunner.func1.2({0x102795280, 0x14000184520})
+	/nix/store/kw1vd98s15vj700m3gx2x2xca2z477i3-go-1.24.5/share/go/src/testing/testing.go:1734 +0x1ac
+testing.tRunner.func1()
+	/nix/store/kw1vd98s15vj700m3gx2x2xca2z477i3-go-1.24.5/share/go/src/testing/testing.go:1737 +0x334
+panic({0x102795280?, 0x14000184520?})
+	/nix/store/kw1vd98s15vj700m3gx2x2xca2z477i3-go-1.24.5/share/go/src/runtime/panic.go:792 +0x124
+net/http/httptest.newLocalListener()
+	/nix/store/kw1vd98s15vj700m3gx2x2xca2z477i3-go-1.24.5/share/go/src/net/http/httptest/server.go:71 +0xdc
+net/http/httptest.NewUnstartedServer(...)
+	/nix/store/kw1vd98s15vj700m3gx2x2xca2z477i3-go-1.24.5/share/go/src/net/http/httptest/server.go:119
+net/http/httptest.NewServer({0x102817640, 0x102813ee0})
+	/nix/store/kw1vd98s15vj700m3gx2x2xca2z477i3-go-1.24.5/share/go/src/net/http/httptest/server.go:106 +0x28
+github.com/charmbracelet/crush/internal/log.TestHTTPRoundTripLogger(0x14000190540)
+	/nix/build/nix-build-crush-0.2.1.drv-4329-524692429/source/internal/log/http_test.go:12 +0x44
+testing.tRunner(0x14000190540, 0x102813e50)
+	/nix/store/kw1vd98s15vj700m3gx2x2xca2z477i3-go-1.24.5/share/go/src/testing/testing.go:1792 +0xe4
+created by testing.(*T).Run in goroutine 1
+	/nix/store/kw1vd98s15vj700m3gx2x2xca2z477i3-go-1.24.5/share/go/src/testing/testing.go:1851 +0x374
+FAIL	github.com/charmbracelet/crush/internal/log	0.026s
+FAIL</pre>
