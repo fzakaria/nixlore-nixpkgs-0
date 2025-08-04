@@ -1,53 +1,40 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tests: fix some tests
-Date: Mon, 04 Aug 2025 09:04:11 +0000
-Message-ID: <430864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tests.fetchDebianPatch: fix patch name
+Date: Mon, 04 Aug 2025 09:04:12 +0000
+Message-ID: <430864.patch.7b4572ca905a@nixpkgs.nixlore.dev>
+In-Reply-To: <430864@nixpkgs.nixlore.dev>
+References: <430864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430864/commits/7b4572ca905a01ad7363eeea484ed39436825dd6
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/build-support/fetchdebianpatch/tests.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430864
-base-commit: 1fe998c905f6c4d127fb650c0cca8a99e530aa99
+diff --git a/pkgs/build-support/fetchdebianpatch/tests.nix b/pkgs/build-support/fetchdebianpatch/tests.nix
+index 58f3b395d1fc..9cc4c6dd844d 100644
+--- a/pkgs/build-support/fetchdebianpatch/tests.nix
++++ b/pkgs/build-support/fetchdebianpatch/tests.nix
+@@ -5,7 +5,7 @@
+     pname = "pysimplesoap";
+     version = "1.16.2";
+     debianRevision = "5";
+-    patch = "Add-quotes-to-SOAPAction-header-in-SoapClient";
++    patch = "Add-quotes-to-SOAPAction-header-in-SoapClient.patch";
+     hash = "sha256-xA8Wnrpr31H8wy3zHSNfezFNjUJt1HbSXn3qUMzeKc0=";
+   };
+ 
+@@ -13,7 +13,7 @@
+     pname = "libfile-pid-perl";
+     version = "1.01";
+     debianRevision = "2";
+-    patch = "missing-pidfile";
++    patch = "missing-pidfile.patch";
+     hash = "sha256-VBsIYyCnjcZLYQ2Uq2MKPK3kF2wiMKvnq0m727DoavM=";
+   };
+ }
