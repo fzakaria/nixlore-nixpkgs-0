@@ -1,19 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lagerstrom" <lagerstrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
-Date: Mon, 04 Aug 2025 19:09:05 +0000
-Message-ID: <428076.c3152025129@nixpkgs.nixlore.dev>
-In-Reply-To: <428076@nixpkgs.nixlore.dev>
-References: <428076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: 0.12.6 -> 0.20.0
+Date: Mon, 04 Aug 2025 19:49:02 +0000
+Message-ID: <428283.rc2252435983@nixpkgs.nixlore.dev>
+In-Reply-To: <428283.rc2251832214@nixpkgs.nixlore.dev>
+References: <428283@nixpkgs.nixlore.dev> <428283.rc2251832214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#issuecomment-3152025129
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428283#discussion_r2252435983
+X-GitHub-Login: lagerstrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here some traffic statistics from cache.nixos.org to drive the decision:
+> diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
+> @@ -1,98 +1,82 @@
+> [...]
+> +  ]
+> +  ++ lib.optionals (stdenv.hostPlatform.isLinux) [ copyDesktopItems ]
+> +  ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ darwin.autoSignDarwinBinariesHook ];
+>  
+> -  nativeBuildInputs =
+> -    lib.optionals (stdenv.hostPlatform.isLinux) [ copyDesktopItems ]
+> -    ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.autoSignDarwinBinariesHook ];
+> +  ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
 
-Ah, nice, thank you!
-
-Nix 2.3 at 0.58% is used less than 9 other Nix versions, all of which have already been removed from Nixpkgs: 2.13, 2.15, 2.17, 2.18, 2.19, 2.20, 2.22, 2.23 and 2.26. Given that all of these must be on older releases of Nixpkgs, where these versions are still available, we can assume that a fair share of this 0.58% is *also* on older Nixpkgs revisions, so not affected by the removal. The number of users with (Nix 2.3, Nixpkgs unstable 25.11) should be really small...
+Great catch, it should still be there. Added `env.` back.
