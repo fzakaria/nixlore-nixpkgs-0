@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] qq: 3.2.18-2025-07-10 -> 3.2.18-2025-07-24
-Date: Mon, 04 Aug 2025 01:58:30 +0000
-Message-ID: <428473.closed.1754272710@nixpkgs.nixlore.dev>
-In-Reply-To: <428473@nixpkgs.nixlore.dev>
-References: <428473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installShellFiles: Add nushell support to installShellCompletion
+Date: Mon, 04 Aug 2025 02:33:46 +0000
+Message-ID: <428168.c3148949478@nixpkgs.nixlore.dev>
+In-Reply-To: <428168@nixpkgs.nixlore.dev>
+References: <428168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428473
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428168#issuecomment-3148949478
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> My understanding is that this would require farming symlinks into a directory in the [vendor-autoload-dirs](https://www.nushell.sh/book/configuration.html#configuration-overview) list, right?
+
+Yeah I think so.
