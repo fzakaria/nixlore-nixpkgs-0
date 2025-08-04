@@ -1,20 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] arc-browser: use `xmlstartlet` for `passthru.updateScript`, 1.101.0-64746 -> 1.106.0-66192
-Date: Mon, 04 Aug 2025 12:43:38 +0000
-Message-ID: <430910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] arc-browser: use `xmlstartlet` for `passthru.updateScript`
+Date: Mon, 04 Aug 2025 12:43:39 +0000
+Message-ID: <430910.patch.41300da938b6@nixpkgs.nixlore.dev>
+In-Reply-To: <430910@nixpkgs.nixlore.dev>
+References: <430910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430910/commits/41300da938b69800de50beb23593490d4eb7b8d7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #422767.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 51d4adf6c8fe74e6b95083019187f7b644db9dc8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/430910
-base-commit: 4a59193cedbd56e81ef5d938b8a1bb113b8711b3
+ pkgs/by-name/ar/arc-browser/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
+index ebe4fc34719f..e365130286dd 100644
+--- a/pkgs/by-name/ar/arc-browser/package.nix
++++ b/pkgs/by-name/ar/arc-browser/package.nix
+@@ -6,6 +6,7 @@
+   writeShellApplication,
+   curl,
+   common-updater-scripts,
++  xmlstarlet,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -37,14 +38,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runtimeInputs = [
+       curl
+       common-updater-scripts
++      xmlstarlet
+     ];
+     text = ''
+-      redirect_url="$(curl -s -L -f "https://releases.arc.net/release/Arc-latest.dmg" -o /dev/null -w '%{url_effective}')"
+-      # The url scheme is: https://releases.arc.net/release/Arc-1.23.4-56789.dmg
+-      # We strip everything before 'Arc-' and after '.dmg'
+-      version="''${redirect_url##*/Arc-}"
+-      version="''${version%.dmg}"
+-      update-source-version arc-browser "$version" --file=./pkgs/by-name/ar/arc-browser/package.nix
++      latest_version_string="$(curl -s "https://releases.arc.net/updates.xml" | xmlstarlet sel -N sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" -t -v "//item[1]/sparkle:shortVersionString" -n)"
++      version_part="''${latest_version_string%% (*}"
++      build_part="''${latest_version_string##*\(}"
++      build_part="''${build_part%\)*}"
++      version="''${version_part}-''${build_part}"
++
++      update-source-version arc-browser "$version"
+     '';
+   });
+ 
