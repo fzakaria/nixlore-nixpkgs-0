@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakatime-cli: 1.124.1 -> 1.129.1
-Date: Mon, 04 Aug 2025 20:33:29 +0000
-Message-ID: <431014.merged.1754339609@nixpkgs.nixlore.dev>
-In-Reply-To: <431014@nixpkgs.nixlore.dev>
-References: <431014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] payloadsallthethings: 3.0 -> 4.2 (2025.1), render using mkdocs
+Date: Mon, 04 Aug 2025 20:34:33 +0000
+Message-ID: <431002.c3152333985@nixpkgs.nixlore.dev>
+In-Reply-To: <431002@nixpkgs.nixlore.dev>
+References: <431002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431014
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431002#issuecomment-3152333985
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ed09ca90550d8d5f8bc0bef3fb943fd23bec2ee.
+> @felbinger Another note: seems like the releases on the github are now more consistent, the original reason I have used the latest commit hash instead of versioning was because the latest edition dated from several years.. Actually, I'm just wondering if we should keep building with the latest commit? I only see upsides by doing so tbh. I'm not sure if they will be consistent enough with releases in the future. What do you think?
+
+The advantage of using a tag would be automatic update by the bot, right? I'm not quiet sure if this would work with the latest hash too...
