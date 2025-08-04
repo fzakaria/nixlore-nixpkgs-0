@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "denisfalqueto" <denisfalqueto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] angle: init at 7258
-Date: Mon, 04 Aug 2025 10:24:38 +0000
-Message-ID: <429389.rc2251063311@nixpkgs.nixlore.dev>
-In-Reply-To: <429389.patch.e77bf38e5f9e@nixpkgs.nixlore.dev>
-References: <429389@nixpkgs.nixlore.dev> <429389.patch.e77bf38e5f9e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm-gps-map:_patch_libsoup_2.4_=E2=86=92_3.0?=
+Date: Mon, 04 Aug 2025 10:51:27 +0000
+Message-ID: <429473.c3150098759@nixpkgs.nixlore.dev>
+In-Reply-To: <429473@nixpkgs.nixlore.dev>
+References: <429473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429389#discussion_r2251063311
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429473#issuecomment-3150098759
+X-GitHub-Login: denisfalqueto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/angle/package.nix b/pkgs/by-name/an/angle/package.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +      mkdir -p $out/lib/clang/${llvmMajorVersion}/lib/
-> +      ln -s $out/resource-root/lib/linux \
-> +        $out/lib/clang/${llvmMajorVersion}/lib/${triplet}
-> +    '';
-> +  };
-> +in
-> +stdenv.mkDerivation (finalAttrs: {
-> +  name = "angle";
-
-That should be pname
+This PR is very important for other packages as well. Hope this gets merged as quickly as possible. Upstream is seeking for a new maintainer, so maybe it's a waste of time to wait for a new release.
