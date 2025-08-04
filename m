@@ -1,40 +1,27 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "debling" <debling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.craft-application: 5.6.0 -> 5.6.2
-Date: Mon, 04 Aug 2025 12:42:07 +0000
-Message-ID: <430907.c3150513376@nixpkgs.nixlore.dev>
-In-Reply-To: <430907@nixpkgs.nixlore.dev>
-References: <430907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jol-cli: init at 0.17
+Date: Mon, 04 Aug 2025 12:42:49 +0000
+Message-ID: <430726.rc2251373320@nixpkgs.nixlore.dev>
+In-Reply-To: <430726.rc2250753565@nixpkgs.nixlore.dev>
+References: <430726@nixpkgs.nixlore.dev> <430726.rc2250753565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430907#issuecomment-3150513376
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430726#discussion_r2251373320
+X-GitHub-Login: debling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/jo/jol-cli/package.nix b/pkgs/by-name/jo/jol-cli/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  stdenv,
+> +  fetchurl,
+> +  gitUpdater,
+> +  jre_headless,
+> +  makeWrapper,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 430907`
-Commit: `b126db4e85df410476b98835b44aa6dceb258891`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- charmcraft
-- charmcraft.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python312Packages.craft-parts
-- python312Packages.craft-parts.dist
-- python313Packages.craft-application
-- python313Packages.craft-application.dist
-- python313Packages.craft-parts
-- python313Packages.craft-parts.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
+Thanks, changed to noCC
