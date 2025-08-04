@@ -1,19 +1,17 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feishin: 0.12.6 -> 0.20.0
-Date: Mon, 04 Aug 2025 15:37:09 +0000
-Message-ID: <428283.r3084457363@nixpkgs.nixlore.dev>
-In-Reply-To: <428283@nixpkgs.nixlore.dev>
-References: <428283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installShellFiles: Add nushell support to installShellCompletion
+Date: Mon, 04 Aug 2025 16:02:24 +0000
+Message-ID: <428168.c3151358011@nixpkgs.nixlore.dev>
+In-Reply-To: <428168@nixpkgs.nixlore.dev>
+References: <428168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428283#pullrequestreview-3084457363
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428168#issuecomment-3151358011
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Are there a lot of applications out there providing nushell completions?
 
-Hello,
-
-Please squash all commits into a single one: `Feishin: 0.12.6 -> 0.19.0`.
+Not a lot I'd say, but some definitely are.
