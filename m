@@ -1,15 +1,17 @@
-From: "secufoe" <secufoe@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: use finalAttrs for overriding doInstallCheck
-Date: Mon, 04 Aug 2025 11:17:35 +0000
-Message-ID: <430884.c3150190768@nixpkgs.nixlore.dev>
-In-Reply-To: <430884@nixpkgs.nixlore.dev>
-References: <430884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2025-07-18 -> 0-unstable-2025-08-03
+Date: Mon, 04 Aug 2025 11:18:45 +0000
+Message-ID: <430777.r3083746369@nixpkgs.nixlore.dev>
+In-Reply-To: <430777@nixpkgs.nixlore.dev>
+References: <430777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430884#issuecomment-3150190768
-X-GitHub-Login: secufoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430777#pullrequestreview-3083746369
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR does not change anything for a non overridden package (same store path).
+Approved.
+
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
