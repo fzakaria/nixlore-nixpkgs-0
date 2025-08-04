@@ -1,12 +1,12 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sfizz: 1.2.1 -> 1.2.3
-Date: Mon, 04 Aug 2025 06:02:02 +0000
-Message-ID: <430832.c3149232317@nixpkgs.nixlore.dev>
-In-Reply-To: <430832@nixpkgs.nixlore.dev>
-References: <430832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpnotes: switch to finalAttrs
+Date: Mon, 04 Aug 2025 06:06:21 +0000
+Message-ID: <430834.c3149241903@nixpkgs.nixlore.dev>
+In-Reply-To: <430834@nixpkgs.nixlore.dev>
+References: <430834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430832#issuecomment-3149232317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430834#issuecomment-3149241903
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 430832`
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16715164415
+Command: `nixpkgs-review pr 430834`
+Commit: `35e23fd71a0605f40509ab47c060e9edf9e56bb8`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- sfizz
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sfizz
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- tpnote
