@@ -1,30 +1,40 @@
-From: "S0AndS0" <S0AndS0@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ycmd: unstable-2023-11-06 -> unstable-2025-06-16
-Date: Mon, 04 Aug 2025 13:53:00 +0000
-Message-ID: <430772.c3150813151@nixpkgs.nixlore.dev>
-In-Reply-To: <430772@nixpkgs.nixlore.dev>
-References: <430772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icestudio: 0.12-unstable-2025-03-08 -> 0.12-unstable-2025-08-03
+Date: Mon, 04 Aug 2025 13:54:56 +0000
+Message-ID: <430682.c3150819434@nixpkgs.nixlore.dev>
+In-Reply-To: <430682@nixpkgs.nixlore.dev>
+References: <430682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430772#issuecomment-3150813151
-X-GitHub-Login: S0AndS0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430682#issuecomment-3150819434
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Moin and welcome to Nixpkgs. This PR of yours must be divided in 3 commits (the following aren't title examples btw):
-> 
->     * version bump + dependencies
-> 
->     * new maintainer entry
-> 
->     * add yourself to the package maintainers
-> 
-> 
-> Any other edit should be amended to/squashed with its respective commit. You can force-push the resulting commits into the branch without closing the PR.
+## `nixpkgs-review` result
 
-Thanks for the rapid response!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I've got the commit history adjusted as instructed, titles be based on examples found in commit history, and have corrected the `sha256`/`hash` attribute...  and tested things still "work on my machine" too ;-)
+Command: `nixpkgs-review pr 430682`
 
-If there be any other mistakes I've made, then please do call me out on 'em!
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16724631156
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- icestudio
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
