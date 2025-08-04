@@ -1,21 +1,15 @@
-From: "Simon-Laux" <Simon-Laux@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vital: missing icon and desktop file
-Date: Mon, 04 Aug 2025 11:14:53 +0000
-Message-ID: <430221.c3150177367@nixpkgs.nixlore.dev>
-In-Reply-To: <430221@nixpkgs.nixlore.dev>
-References: <430221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.2.23 -> 0.2.24
+Date: Mon, 04 Aug 2025 11:28:43 +0000
+Message-ID: <430495.merged.1754306923@nixpkgs.nixlore.dev>
+In-Reply-To: <430495@nixpkgs.nixlore.dev>
+References: <430495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430221#issuecomment-3150177367
-X-GitHub-Login: Simon-Laux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430495
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Right now, we're getting VitalInstaller.zip, but all it takes to get the .deb file is to point it at VitalInstaller.deb.
-
-not so easy unfortunately, already looked into https://builds.vital.audio/VitalAudio/vital/1_5_5/VitalInstaller.deb, it basically has the same problem that `VitalInstaller.zip` has, the screenshot in my post is comparing this debian package, with the official debian package that you get when you login to the vital website.
-
-I planned to make a pr, but I gave up once I got stuck.
-To continue I would need to know more about the history of this package, like where does `builds.vital.audio` come from?
-would it be a good or a bad idea to contact the vital developer and ask them if they could provide the icons somewhere?
+Merged into master as a8359492f2b2b6e423579abaf3f0539f8b11a1d7.
