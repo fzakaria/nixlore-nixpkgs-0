@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-awscrt: 0.27.4 -> 0.27.5
-Date: Mon, 04 Aug 2025 04:04:32 +0000
-Message-ID: <430818.patch.5336130fa698@nixpkgs.nixlore.dev>
-In-Reply-To: <430818@nixpkgs.nixlore.dev>
-References: <430818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jol-cli: init at 0.17
+Date: Mon, 04 Aug 2025 04:10:07 +0000
+Message-ID: <430726.c3149065488@nixpkgs.nixlore.dev>
+In-Reply-To: <430726@nixpkgs.nixlore.dev>
+References: <430726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430818/commits/5336130fa698cfc326b3ed2839a18d31af0a5ab6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430726#issuecomment-3149065488
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/types-awscrt/default.nix b/pkgs/development/python-modules/types-awscrt/default.nix
-index db869d0e41ba..d15ba2d262ea 100644
---- a/pkgs/development/python-modules/types-awscrt/default.nix
-+++ b/pkgs/development/python-modules/types-awscrt/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "types-awscrt";
--  version = "0.27.4";
-+  version = "0.27.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "types_awscrt";
-     inherit version;
--    hash = "sha256-wBm6kaCX6KMdaUj2F27eExKWP0HNys+CSCrId8u885A=";
-+    hash = "sha256-ju/lDRcJUgZjt302Q6dyw1rOPYrPyylvhXYnYiyEy0w=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430726`
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16713709053
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jol-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jol-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jol-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jol-cli
