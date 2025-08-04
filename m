@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dircolors-solarized: 0-unstable-2025-02-03 -> 0-unstable-2025-08-01
-Date: Mon, 04 Aug 2025 13:15:44 +0000
-Message-ID: <430816.c3150672615@nixpkgs.nixlore.dev>
-In-Reply-To: <430816@nixpkgs.nixlore.dev>
-References: <430816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] high-tide: 0.1.7 -> 0.1.8
+Date: Mon, 04 Aug 2025 13:16:45 +0000
+Message-ID: <430741.c3150676285@nixpkgs.nixlore.dev>
+In-Reply-To: <430741@nixpkgs.nixlore.dev>
+References: <430741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430816#issuecomment-3150672615
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430741#issuecomment-3150676285
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> @nyabinary Did pinning the python-tidal version to 0.8.3 work? If so, should we also do it here?
+
+I think updating python-tidal to its latest rev would be a better move here
