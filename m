@@ -1,17 +1,27 @@
-From: "MaxWipfli" <MaxWipfli@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] icestorm: 2020.12.04 -> 0-unstable-2025-06-03
-Date: Mon, 04 Aug 2025 09:20:46 +0000
-Message-ID: <430846.c3149782566@nixpkgs.nixlore.dev>
-In-Reply-To: <430846@nixpkgs.nixlore.dev>
-References: <430846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeekstd: 0.4.0 -> 0.4.1
+Date: Mon, 04 Aug 2025 09:21:37 +0000
+Message-ID: <430866.c3149785420@nixpkgs.nixlore.dev>
+In-Reply-To: <430866@nixpkgs.nixlore.dev>
+References: <430866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430846#issuecomment-3149782566
-X-GitHub-Login: MaxWipfli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430866#issuecomment-3149785420
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Make sure to squash the first two commits, as one change can't exist without another
+## `nixpkgs-review` result
 
-Done, thanks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430866`
+Commit: `7c8d2c388d58d73dca205a4a831eb76f5d62df9d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zeekstd
