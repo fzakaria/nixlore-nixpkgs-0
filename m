@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cyans-nya" <cyans-nya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timewall: 2.0.1 -> 2.0.2
-Date: Mon, 04 Aug 2025 09:37:40 +0000
-Message-ID: <430871.patch.83eebf506419@nixpkgs.nixlore.dev>
-In-Reply-To: <430871@nixpkgs.nixlore.dev>
-References: <430871@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_sing-box_1.11.15_=E2=86=92_1.12.0?=
+Date: Mon, 04 Aug 2025 09:39:03 +0000
+Message-ID: <430872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430871/commits/83eebf506419ff3bed8676023b4976492b794393
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430872
+X-GitHub-Login: cyans-nya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/timewall/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ti/timewall/package.nix b/pkgs/by-name/ti/timewall/package.nix
-index 75d91181e7ad..13b2e2574622 100644
---- a/pkgs/by-name/ti/timewall/package.nix
-+++ b/pkgs/by-name/ti/timewall/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "timewall";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "bcyran";
-     repo = "timewall";
-     rev = version;
--    hash = "sha256-+9C8wLsaPEfmJfnjyrUkTKMCNrgTRartrlFNq0/U+rA=";
-+    hash = "sha256-+jQ8cQENxTgCyekF65tr4d2a7OwbJvagUX01DiJ8ytg=";
-   };
- 
--  cargoHash = "sha256-viUtr+F1aUE+ZXSa6P9PKRUkKxIYy006GilENdQvvMY=";
-+  cargoHash = "sha256-HjwBpUhepF2bGQvzIMrNuwjNuh48V+Uv9eS4/ZbxT1c=";
- 
-   nativeBuildInputs = [
-     pkg-config
+- Unstable (25.11)
+
+### Package name
+
+sing-box
+
+### Upstream version
+
+v1.12.0
+
+### Nixpkgs version
+
+v1.11.15
+
+### Changelog
+
+https://github.com/SagerNet/sing-box/releases/tag/v1.12.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@NickCao @Prince213 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/430872
