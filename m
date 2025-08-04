@@ -1,19 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "TonioGela" <TonioGela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.wasmcert: init at 2.1.0
-Date: Mon, 04 Aug 2025 08:12:56 +0000
-Message-ID: <429920.r3083160630@nixpkgs.nixlore.dev>
-In-Reply-To: <429920@nixpkgs.nixlore.dev>
-References: <429920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.0.10 -> 2.0.12
+Date: Mon, 04 Aug 2025 08:29:46 +0000
+Message-ID: <429678.c3149629140@nixpkgs.nixlore.dev>
+In-Reply-To: <429678@nixpkgs.nixlore.dev>
+References: <429678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429920#pullrequestreview-3083160630
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429678#issuecomment-3149629140
+X-GitHub-Login: TonioGela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/377
-
-Reviewed-by: proux01 <proux01@users.noreply.github.com>
+I'm not sure what it takes to propagate the artifact, if a build is enough, but it doesn't still seem available on unstable yet
