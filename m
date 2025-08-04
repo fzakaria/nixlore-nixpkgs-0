@@ -1,25 +1,20 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.axisregistry: 0.4.12 -> 0.4.16
-Date: Mon, 04 Aug 2025 00:33:04 +0000
-Message-ID: <430701.c3148817716@nixpkgs.nixlore.dev>
-In-Reply-To: <430701@nixpkgs.nixlore.dev>
-References: <430701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] emscripten: 4.0.8 -> 4.0.10
+Date: Mon, 04 Aug 2025 00:33:15 +0000
+Message-ID: <430795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430701#issuecomment-3148817716
-X-GitHub-Login: danc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430795
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changelog link from `meta.changelog` does not exist. It seems like upstream does not maintain a separate changelog in a file, and also did not write any proper release notes in the Github release this time around either.
+Bot-based backport to `release-25.05`, triggered by a label in #419969.
 
-https://github.com/googlefonts/axisregistry/releases/tag/v0.4.16
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-> Fixes v0.4.15. Forgot to pull in changes
-
-Reviewing the actual changes:
-https://github.com/googlefonts/axisregistry/compare/v0.4.12...v0.4.16
-there seems to be just some minor test fixes *but* it also introduces a new dependency `fontations` and drops `write-fonts` and `skrifa` dependencies.
-
-So we will need to update the package properly in a separate PR.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430795
+base-commit: 28ed6d490989e0b57cb96d4f16116c07011d6d04
