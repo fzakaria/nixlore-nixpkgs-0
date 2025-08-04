@@ -1,22 +1,23 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradia: add passthru.updateScript, 1.7.1 -> 1.9.0
-Date: Mon, 04 Aug 2025 16:21:24 +0000
-Message-ID: <430765.rc2251976692@nixpkgs.nixlore.dev>
-In-Reply-To: <430765.rc2251305731@nixpkgs.nixlore.dev>
-References: <430765@nixpkgs.nixlore.dev> <430765.rc2251305731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-manual: ensure kernel-doc.py and split-man.pl are executable for patchShebangs
+Date: Mon, 04 Aug 2025 16:21:56 +0000
+Message-ID: <430879.rc2251977908@nixpkgs.nixlore.dev>
+In-Reply-To: <430879.patch.5b84c7501029@nixpkgs.nixlore.dev>
+References: <430879@nixpkgs.nixlore.dev> <430879.patch.5b84c7501029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430765#discussion_r2251976692
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430879#discussion_r2251977908
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gradia/package.nix b/pkgs/by-name/gr/gradia/package.nix
-> @@ -71,6 +71,8 @@ python3Packages.buildPythonApplication rec {
+> diff --git a/pkgs/by-name/li/linux-manual/package.nix b/pkgs/by-name/li/linux-manual/package.nix
+> @@ -21,14 +21,17 @@ stdenv.mkDerivation {
+>    dontBuild = true;
+>    doInstallCheck = true;
 >  
->    makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
->  
-> +  passthru.updateScript = nix-update-script { };
+> -  postPatch = ''
+> -    # Use scripts/kernel-doc.py here, not scripts/kernel-doc because
 
-Yep, same thing with monophony. I think this PR is good to be merged.
+This comment still feels valuable.
