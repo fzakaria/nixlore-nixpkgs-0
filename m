@@ -1,40 +1,38 @@
 From: "Joseph LaFreniere" <git@lafreniere.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] oxlint: Add versionCheckHook
-Date: Mon, 04 Aug 2025 10:18:19 +0000
-Message-ID: <430878.patch.d3a64e492ba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] oxlint: add updateScript
+Date: Mon, 04 Aug 2025 10:18:20 +0000
+Message-ID: <430878.patch.8b289ae763c7@nixpkgs.nixlore.dev>
 In-Reply-To: <430878@nixpkgs.nixlore.dev>
 References: <430878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430878/commits/d3a64e492ba3efe0724237b57d76c0234c089785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430878/commits/8b289ae763c73234b039a2eb02032d8a496f9424
 X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ox/oxlint/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ox/oxlint/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ox/oxlint/package.nix b/pkgs/by-name/ox/oxlint/package.nix
-index 78913e2b48d2..7aa525e3a523 100644
+index 7aa525e3a523..027d965aa245 100644
 --- a/pkgs/by-name/ox/oxlint/package.nix
 +++ b/pkgs/by-name/ox/oxlint/package.nix
-@@ -3,6 +3,7 @@
+@@ -2,6 +2,7 @@
+   lib,
    rustPlatform,
    fetchFromGitHub,
++  nix-update-script,
    rust-jemalloc-sys,
-+  versionCheckHook,
+   versionCheckHook,
  }:
+@@ -35,6 +36,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
  
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -30,6 +31,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
-   cargoTestFlags = finalAttrs.cargoBuildFlags;
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
++  passthru.updateScript = nix-update-script { };
 +
    meta = {
      description = "Collection of JavaScript tools written in Rust";
