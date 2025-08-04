@@ -1,39 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgmq: 1.5.1 -> 1.6.1
-Date: Mon, 04 Aug 2025 14:48:58 +0000
-Message-ID: <430956.patch.be560eb4795f@nixpkgs.nixlore.dev>
-In-Reply-To: <430956@nixpkgs.nixlore.dev>
-References: <430956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.plpgsql_check: 2.8.1 -> 2.8.2
+Date: Mon, 04 Aug 2025 14:49:15 +0000
+Message-ID: <430954.c3151103393@nixpkgs.nixlore.dev>
+In-Reply-To: <430954@nixpkgs.nixlore.dev>
+References: <430954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430956/commits/be560eb4795f2940e5ee3b12668daeb5a9983e74
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430954#issuecomment-3151103393
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2a358e658589eb9e9981f0a79623ab133f3c80c3)
----
- pkgs/servers/sql/postgresql/ext/pgmq.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgmq.nix b/pkgs/servers/sql/postgresql/ext/pgmq.nix
-index b3bd9d4c8b74..827239f0ae60 100644
---- a/pkgs/servers/sql/postgresql/ext/pgmq.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgmq.nix
-@@ -7,13 +7,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pgmq";
--  version = "1.5.1";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "tembo-io";
-     repo = "pgmq";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IU+i6ONPwtgsFKdzya6E+222ualR66gkbb0lDr+7Rb8=";
-+    hash = "sha256-ddlExWqAJXijLl9skEkZu5ZH9X+cTreT38pZ3izt8j0=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/pgmq-extension";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430954`
+Commit: `7f45d9f9576835c185163af2b4a393cc694d9715`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.plpgsql_check
+- postgresql15Packages.plpgsql_check
+- postgresql16Packages.plpgsql_check
+- postgresqlPackages.plpgsql_check (postgresql17Packages.plpgsql_check)
+- postgresql18Packages.plpgsql_check
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.plpgsql_check
+- postgresql15Packages.plpgsql_check
+- postgresql16Packages.plpgsql_check
+- postgresqlPackages.plpgsql_check (postgresql17Packages.plpgsql_check)
+- postgresql18Packages.plpgsql_check
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.plpgsql_check
+- postgresql15Packages.plpgsql_check
+- postgresql16Packages.plpgsql_check
+- postgresqlPackages.plpgsql_check (postgresql17Packages.plpgsql_check)
+- postgresql18Packages.plpgsql_check
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.plpgsql_check
+- postgresql15Packages.plpgsql_check
+- postgresql16Packages.plpgsql_check
+- postgresqlPackages.plpgsql_check (postgresql17Packages.plpgsql_check)
+- postgresql18Packages.plpgsql_check
