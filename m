@@ -1,17 +1,15 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "Apollo-sudo767" <Apollo-sudo767@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.05] ansible-lint: 25.4.0 -> 25.7.0
-Date: Mon, 04 Aug 2025 05:37:23 +0000
-Message-ID: <430402.r3082744104@nixpkgs.nixlore.dev>
-In-Reply-To: <430402@nixpkgs.nixlore.dev>
-References: <430402@nixpkgs.nixlore.dev>
+Subject: Re: Niri won't launch from login manager
+Date: Mon, 04 Aug 2025 05:39:35 +0000
+Message-ID: <430230.c3149192195@nixpkgs.nixlore.dev>
+In-Reply-To: <430230@nixpkgs.nixlore.dev>
+References: <430230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430402#pullrequestreview-3082744104
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430230#issuecomment-3149192195
+X-GitHub-Login: Apollo-sudo767
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: robsliwi <robsliwi@users.noreply.github.com>
+This problem is seemingly affecting many other nixos users, across a few different display managers. I have personally tested UWSM, GreetD, and GDM. This has been typical for niri users using AMD CPU's & Nvidia GPU's for the past few days. After talking to other niri users on Arch, I can confirm that they do not share a similar problem. This has only been persistent on nixpkgs. If there is any way that I can assist you, I would love to.
