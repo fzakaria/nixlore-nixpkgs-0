@@ -1,41 +1,19 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utterly-nord-plasma: migrate to by-name
-Date: Mon, 04 Aug 2025 15:56:55 +0000
-Message-ID: <430971.c3151334261@nixpkgs.nixlore.dev>
-In-Reply-To: <430971@nixpkgs.nixlore.dev>
-References: <430971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] glitchtip: 5.0.9 -> 5.1.0
+Date: Mon, 04 Aug 2025 15:57:25 +0000
+Message-ID: <430962.r3084824086@nixpkgs.nixlore.dev>
+In-Reply-To: <430962@nixpkgs.nixlore.dev>
+References: <430962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430971#issuecomment-3151334261
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430962#pullrequestreview-3084824086
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+diff lgtm, didn't test
 
-Command: `nixpkgs-review pr 430971`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16727965765
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
