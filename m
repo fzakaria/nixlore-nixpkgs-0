@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dircolors-solarized: 0-unstable-2025-02-03 -> 0-unstable-2025-08-01
-Date: Mon, 04 Aug 2025 03:40:07 +0000
-Message-ID: <430816.patch.da84c514d6bd@nixpkgs.nixlore.dev>
-In-Reply-To: <430816@nixpkgs.nixlore.dev>
-References: <430816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oscar: add passthru.updateScript
+Date: Mon, 04 Aug 2025 03:51:38 +0000
+Message-ID: <430817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430816/commits/da84c514d6bdb17e589f84f823527cb417332137
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430817
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dircolors-solarized/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Just adding the nix-update-script so we get more frequent updates.
 
-diff --git a/pkgs/by-name/di/dircolors-solarized/package.nix b/pkgs/by-name/di/dircolors-solarized/package.nix
-index 3b02cd7adbcd..594910b05728 100644
---- a/pkgs/by-name/di/dircolors-solarized/package.nix
-+++ b/pkgs/by-name/di/dircolors-solarized/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation {
-   pname = "dircolors-solarized";
--  version = "0-unstable-2025-02-03";
-+  version = "0-unstable-2025-08-01";
- 
-   src = fetchFromGitHub {
-     owner = "seebi";
-     repo = "dircolors-solarized";
--    rev = "52bfa164e4388ee232f6a9235f62e8482e1f1767";
--    hash = "sha256-+2t9OsyD9QkamsFbgmgehBrfszBQmv1Y0C94T4g16GI=";
-+    rev = "13c1af03d398f46957e22cec6b001e5663ed473e";
-+    hash = "sha256-abaFq/8+UAQLfbzCuFH2uglN8ugafTp2Evk4+dchylo=";
-   };
- 
-   dontBuild = true;
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430817
+base-commit: 0c6730477ece3f0b4ec3a72fb10796f12d711bd2
