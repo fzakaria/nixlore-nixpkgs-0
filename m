@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] cudaPackages: remove 11.0-11.7
-Date: Mon, 04 Aug 2025 00:47:10 +0000
-Message-ID: <430797.patch.584554351e3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] cudaPackages.nsight_compute: fixup for x86_64-linux
+Date: Mon, 04 Aug 2025 00:47:11 +0000
+Message-ID: <430797.patch.a5b920f455a7@nixpkgs.nixlore.dev>
 In-Reply-To: <430797@nixpkgs.nixlore.dev>
 References: <430797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430797/commits/584554351e3cc3f4a70f057f6ab5724b80af9cc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430797/commits/a5b920f455a7f9380e152f9c3589e788286c4a8c
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,83 +14,79 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- .../cuda-modules/_cuda/db/bootstrap/nvcc.nix  |  105 --
- .../cuda-modules/_cuda/fixups/cudnn.nix       |   21 +-
- .../cuda-modules/_cuda/fixups/libcufile.nix   |    6 -
- .../_cuda/fixups/libcusparse_lt.nix           |   24 +-
- .../cuda-modules/_cuda/fixups/libcutensor.nix |   24 +-
- .../_cuda/fixups/nsight_compute.nix           |   20 +-
- .../_cuda/fixups/nsight_systems.nix           |   43 +-
- .../cuda-modules/_cuda/fixups/tensorrt.nix    |    1 -
- .../cuda-library-samples/generic.nix          |    5 -
- .../cuda-modules/cuda-samples/extension.nix   |   11 -
- .../cuda-modules/cuda-samples/generic.nix     |    9 -
- .../cuda-modules/cuda/extension.nix           |    4 -
- .../cuda/manifests/feature_11.4.4.json        | 1212 ----------------
- .../cuda/manifests/feature_11.5.2.json        | 1224 ----------------
- .../cuda/manifests/feature_11.6.2.json        | 1224 ----------------
- .../cuda/manifests/feature_11.7.1.json        | 1244 -----------------
- .../cuda/manifests/redistrib_11.4.4.json      |  862 ------------
- .../cuda/manifests/redistrib_11.5.2.json      |  873 ------------
- .../cuda/manifests/redistrib_11.6.2.json      |  873 ------------
- .../cuda/manifests/redistrib_11.7.1.json      |  885 ------------
- .../cuda-modules/cudatoolkit/default.nix      |   45 +-
- .../cudatoolkit/redist-wrapper.nix            |   36 +-
- .../cuda-modules/cudatoolkit/releases.nix     |   48 -
- .../cuda-modules/cudnn/releases.nix           |   63 -
- .../generic/manifests/feature/manifest.nix    |    2 +-
- .../generic/manifests/redistrib/manifest.nix  |    2 +-
- .../autoAddCudaCompatRunpath/package.nix      |    2 +-
- .../cuda-modules/packages/nccl-tests.nix      |   13 +-
- .../cuda-modules/packages/nccl.nix            |   34 +-
- .../cuda-modules/packages/saxpy/package.nix   |   26 +-
- .../cuda-modules/tensorrt/releases.nix        |   42 -
- pkgs/test/cuda/default.nix                    |    8 -
- pkgs/top-level/all-packages.nix               |    8 -
- 33 files changed, 92 insertions(+), 8907 deletions(-)
- delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_11.4.4.json
- delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_11.5.2.json
- delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_11.6.2.json
- delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_11.7.1.json
- delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_11.4.4.json
- delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_11.5.2.json
- delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_11.6.2.json
- delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_11.7.1.json
+ .../_cuda/fixups/nsight_compute.nix           | 42 +++++++++++++++----
+ 1 file changed, 35 insertions(+), 7 deletions(-)
 
-[nixlore: this patch is 314695 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/cuda-modules/_cuda/db/bootstrap/nvcc.nix b/pkgs/development/cuda-modules/_cuda/db/bootstrap/nvcc.nix
-diff --git a/pkgs/development/cuda-modules/_cuda/fixups/cudnn.nix b/pkgs/development/cuda-modules/_cuda/fixups/cudnn.nix
-diff --git a/pkgs/development/cuda-modules/_cuda/fixups/libcufile.nix b/pkgs/development/cuda-modules/_cuda/fixups/libcufile.nix
-diff --git a/pkgs/development/cuda-modules/_cuda/fixups/libcusparse_lt.nix b/pkgs/development/cuda-modules/_cuda/fixups/libcusparse_lt.nix
-diff --git a/pkgs/development/cuda-modules/_cuda/fixups/libcutensor.nix b/pkgs/development/cuda-modules/_cuda/fixups/libcutensor.nix
 diff --git a/pkgs/development/cuda-modules/_cuda/fixups/nsight_compute.nix b/pkgs/development/cuda-modules/_cuda/fixups/nsight_compute.nix
-diff --git a/pkgs/development/cuda-modules/_cuda/fixups/nsight_systems.nix b/pkgs/development/cuda-modules/_cuda/fixups/nsight_systems.nix
-diff --git a/pkgs/development/cuda-modules/_cuda/fixups/tensorrt.nix b/pkgs/development/cuda-modules/_cuda/fixups/tensorrt.nix
-diff --git a/pkgs/development/cuda-modules/cuda-library-samples/generic.nix b/pkgs/development/cuda-modules/cuda-library-samples/generic.nix
-diff --git a/pkgs/development/cuda-modules/cuda-samples/extension.nix b/pkgs/development/cuda-modules/cuda-samples/extension.nix
-diff --git a/pkgs/development/cuda-modules/cuda-samples/generic.nix b/pkgs/development/cuda-modules/cuda-samples/generic.nix
-diff --git a/pkgs/development/cuda-modules/cuda/extension.nix b/pkgs/development/cuda-modules/cuda/extension.nix
-diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_11.4.4.json b/pkgs/development/cuda-modules/cuda/manifests/feature_11.4.4.json
-diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_11.5.2.json b/pkgs/development/cuda-modules/cuda/manifests/feature_11.5.2.json
-diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_11.6.2.json b/pkgs/development/cuda-modules/cuda/manifests/feature_11.6.2.json
-diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_11.7.1.json b/pkgs/development/cuda-modules/cuda/manifests/feature_11.7.1.json
-diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.4.4.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.4.4.json
-diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.5.2.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.5.2.json
-diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.6.2.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.6.2.json
-diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.7.1.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.7.1.json
-diff --git a/pkgs/development/cuda-modules/cudatoolkit/default.nix b/pkgs/development/cuda-modules/cudatoolkit/default.nix
-diff --git a/pkgs/development/cuda-modules/cudatoolkit/redist-wrapper.nix b/pkgs/development/cuda-modules/cudatoolkit/redist-wrapper.nix
-diff --git a/pkgs/development/cuda-modules/cudatoolkit/releases.nix b/pkgs/development/cuda-modules/cudatoolkit/releases.nix
-diff --git a/pkgs/development/cuda-modules/cudnn/releases.nix b/pkgs/development/cuda-modules/cudnn/releases.nix
-diff --git a/pkgs/development/cuda-modules/modules/generic/manifests/feature/manifest.nix b/pkgs/development/cuda-modules/modules/generic/manifests/feature/manifest.nix
-diff --git a/pkgs/development/cuda-modules/modules/generic/manifests/redistrib/manifest.nix b/pkgs/development/cuda-modules/modules/generic/manifests/redistrib/manifest.nix
-diff --git a/pkgs/development/cuda-modules/packages/autoAddCudaCompatRunpath/package.nix b/pkgs/development/cuda-modules/packages/autoAddCudaCompatRunpath/package.nix
-diff --git a/pkgs/development/cuda-modules/packages/nccl-tests.nix b/pkgs/development/cuda-modules/packages/nccl-tests.nix
-diff --git a/pkgs/development/cuda-modules/packages/nccl.nix b/pkgs/development/cuda-modules/packages/nccl.nix
-diff --git a/pkgs/development/cuda-modules/packages/saxpy/package.nix b/pkgs/development/cuda-modules/packages/saxpy/package.nix
-diff --git a/pkgs/development/cuda-modules/tensorrt/releases.nix b/pkgs/development/cuda-modules/tensorrt/releases.nix
-diff --git a/pkgs/test/cuda/default.nix b/pkgs/test/cuda/default.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/584554351e3cc3f4a70f057f6ab5724b80af9cc4.patch
+index ff500c375251..a45d8420f010 100644
+--- a/pkgs/development/cuda-modules/_cuda/fixups/nsight_compute.nix
++++ b/pkgs/development/cuda-modules/_cuda/fixups/nsight_compute.nix
+@@ -1,8 +1,15 @@
+ {
++  cudaAtLeast,
++  cudaMajorMinorVersion,
++  cudaOlder,
++  e2fsprogs,
++  elfutils,
++  gst_all_1,
+   lib,
+   qt6,
+   rdma-core,
+   stdenv,
++  ucx,
+ }:
+ prevAttrs:
+ let
+@@ -16,15 +23,36 @@ let
+     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ in
+ {
++  outputs = [ "out" ]; # NOTE(@connorbaker): Force a single output so relative lookups work.
+   nativeBuildInputs = prevAttrs.nativeBuildInputs or [ ] ++ [ wrapQtAppsHook ];
+-  buildInputs = prevAttrs.buildInputs or [ ] ++ [
+-    qtwayland
+-    qtwebview
+-    (qt6.qtwebengine or qt6.full)
+-    rdma-core
+-  ];
++  buildInputs =
++    prevAttrs.buildInputs or [ ]
++    ++ [
++      qtwayland
++      qtwebview
++      (qt6.qtwebengine or qt6.full)
++      rdma-core
++    ]
++    ++ lib.optionals (cudaAtLeast "12.1" && cudaOlder "12.4") [
++      gst_all_1.gstreamer
++      gst_all_1.gst-plugins-base
++    ]
++    ++ lib.optionals (cudaAtLeast "12.0" && cudaOlder "12.7") [
++      e2fsprogs
++      ucx
++    ]
++    ++ lib.optionals (cudaMajorMinorVersion == "12.9") [
++      elfutils
++    ];
+   dontWrapQtApps = true;
+   preInstall = prevAttrs.preInstall or "" + ''
++    if [[ -d nsight-compute ]]; then
++      nixLog "Lifting components of Nsight Compute to the top level"
++      mv -v nsight-compute/*/* .
++      nixLog "Removing empty directories"
++      rmdir -pv nsight-compute/*
++    fi
++
+     rm -rf host/${archDir}/Mesa/
+   '';
+   postInstall = prevAttrs.postInstall or "" + ''
+@@ -34,8 +62,8 @@ in
+     moveToOutput 'target/${archDir}' "''${!outputBin}/bin"
+     wrapQtApp "''${!outputBin}/bin/host/${archDir}/ncu-ui.bin"
+   '';
++  # lib needs libtiff.so.5, but nixpkgs provides libtiff.so.6
+   preFixup = prevAttrs.preFixup or "" + ''
+-    # lib needs libtiff.so.5, but nixpkgs provides libtiff.so.6
+     patchelf --replace-needed libtiff.so.5 libtiff.so "''${!outputBin}/bin/host/${archDir}/Plugins/imageformats/libqtiff.so"
+   '';
+   autoPatchelfIgnoreMissingDeps = prevAttrs.autoPatchelfIgnoreMissingDeps or [ ] ++ [
