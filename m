@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvmPackages.truffleruby: 24.2.1 -> 24.2.2
-Date: Mon, 04 Aug 2025 17:28:35 +0000
-Message-ID: <427627.merged.1754328515@nixpkgs.nixlore.dev>
-In-Reply-To: <427627@nixpkgs.nixlore.dev>
-References: <427627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hue: init at 1.0.0
+Date: Mon, 04 Aug 2025 20:01:54 +0000
+Message-ID: <427730.rc2252463898@nixpkgs.nixlore.dev>
+In-Reply-To: <427730.patch.6db58be14539@nixpkgs.nixlore.dev>
+References: <427730@nixpkgs.nixlore.dev> <427730.patch.6db58be14539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427627
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427730#discussion_r2252463898
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c866ee2fc55a570e7c1f1db22b147d0fb91336f.
+> diff --git a/pkgs/by-name/hu/hue/package.nix b/pkgs/by-name/hu/hue/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +     cp -r target/bundled/hue.vst3 $out/lib/vst3
+> +     install -Dm755 target/bundled/hue.clap $out/lib/clap
+> +
+> +     runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Hue is an audio plugin that helps mix different noise types into an audio signal.";
+
+```suggestion
+    description = "Audio plugin that helps mix different noise types into an audio signal";
+```
