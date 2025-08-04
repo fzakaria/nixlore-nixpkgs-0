@@ -1,21 +1,55 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: increase the maximum length of test logs
-Date: Mon, 04 Aug 2025 13:18:11 +0000
-Message-ID: <430767.c3150681478@nixpkgs.nixlore.dev>
-In-Reply-To: <430767@nixpkgs.nixlore.dev>
-References: <430767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] honeyfetch: init at 1.5.0
+Date: Mon, 04 Aug 2025 13:18:28 +0000
+Message-ID: <430924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430767#issuecomment-3150681478
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430924
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, sorry @eli-schwartz – that was very much a sentence written for the context of Nixpkgs maintenance rather than Meson maintenance :) In our case, we have the unstructured build log, and the final outputs if the build is successful, and nothing else. Keeping the build directory around after failure is possible, but requires interactive intervention and isn’t an option on our public CI like ofborg and Hydra (they would be too big to keep around, anyway).
+A fetch application (for system information) in Rust and I am the maintainer/developer.
 
-More structured build artefacts separate from outputs would of course be nice, but this is what we have to work with. The result is that a failed build where Meson doesn’t print any error logs (before we added `--print-errorlogs`) does not give us very helpful information and requires annoying manual to work to even start diagnosing the problem. Discovering that GoogleTest in at least some configurations doesn’t deign to repeat the logs from failed tests at the end of the output is how I ended up finding `--max-lines` and making this PR.
+## Things done
 
-A lot of this is of course our fault and the legacy of a design from before modern CI artefact and structured tracing systems, but it means that we would generally like build tools to print all the context they have in the case of failure. I can understand why `--print-errorlogs` would truncate – although, if it’s truncating for the convenience of interactive use, then it seems like it’d be good to turn it on by default, too – but in our case we want a `--really-print-errorlogs` that just dumps the whole thing in case of failure.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-We could adjust our Meson test hook to detect the failure case and `cat` the log, but it seems like it would be better for Meson – which already has the logic to decide when test logs ought to be printed, and already keeps track of where they are – to be able to do it for us, which it can… as long as there’s a cap on how many lines you’ll ever need. I agree that `--max-lines` doesn’t seem that useful other than for a hack like this and would not complain if it was replaced with something that more directly achieves our goal here. But this works, at a pinch.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/430924
+base-commit: fe160d408a55b77bf10830b39e5f4c5ea8fc6314
