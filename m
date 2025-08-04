@@ -1,64 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.plpgsql_check: 2.8.1 -> 2.8.2
-Date: Mon, 04 Aug 2025 14:49:15 +0000
-Message-ID: <430954.c3151103393@nixpkgs.nixlore.dev>
-In-Reply-To: <430954@nixpkgs.nixlore.dev>
-References: <430954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icestudio: 0.12-unstable-2025-03-08 -> 0.12-unstable-2025-08-03
+Date: Mon, 04 Aug 2025 14:50:21 +0000
+Message-ID: <430682.c3151107326@nixpkgs.nixlore.dev>
+In-Reply-To: <430682@nixpkgs.nixlore.dev>
+References: <430682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430954#issuecomment-3151103393
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430682#issuecomment-3151107326
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The software itself supports AArch64, and the platform incompatibility isn't in the `icestudio` package itself, so I think it should stay as-is.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/user-attachments/assets/e42b89ee-83a6-4219-a35f-4ae8270c4c23
 
-Command: `nixpkgs-review pr 430954`
-Commit: `7f45d9f9576835c185163af2b4a393cc694d9715`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.plpgsql_check
-- postgresql15Packages.plpgsql_check
-- postgresql16Packages.plpgsql_check
-- postgresqlPackages.plpgsql_check (postgresql17Packages.plpgsql_check)
-- postgresql18Packages.plpgsql_check
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.plpgsql_check
-- postgresql15Packages.plpgsql_check
-- postgresql16Packages.plpgsql_check
-- postgresqlPackages.plpgsql_check (postgresql17Packages.plpgsql_check)
-- postgresql18Packages.plpgsql_check
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.plpgsql_check
-- postgresql15Packages.plpgsql_check
-- postgresql16Packages.plpgsql_check
-- postgresqlPackages.plpgsql_check (postgresql17Packages.plpgsql_check)
-- postgresql18Packages.plpgsql_check
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.plpgsql_check
-- postgresql15Packages.plpgsql_check
-- postgresql16Packages.plpgsql_check
-- postgresqlPackages.plpgsql_check (postgresql17Packages.plpgsql_check)
-- postgresql18Packages.plpgsql_check
+If `nwjs` ever gets expanded to support aarch64, then this will either Just Work :tm: and everyone's happy, or it'll fail loudly and draw our attention for a fix.
