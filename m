@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "datosh" <datosh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opkssh: init service
-Date: Mon, 04 Aug 2025 17:18:15 +0000
-Message-ID: <426493.rc2252142953@nixpkgs.nixlore.dev>
-In-Reply-To: <426493.patch.bc661b67431e@nixpkgs.nixlore.dev>
-References: <426493@nixpkgs.nixlore.dev> <426493.patch.bc661b67431e@nixpkgs.nixlore.dev>
+Date: Mon, 04 Aug 2025 17:26:34 +0000
+Message-ID: <426493.rc2252171700@nixpkgs.nixlore.dev>
+In-Reply-To: <426493.rc2252142953@nixpkgs.nixlore.dev>
+References: <426493@nixpkgs.nixlore.dev> <426493.rc2252142953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426493#discussion_r2252142953
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426493#discussion_r2252171700
+X-GitHub-Login: datosh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    };
 > +  datosh = {
 
-Sorry, if you can split off your maintainer addition to it's own commit that'd be ideal: The change to the maintainer list, then the addition of the module (with you as it's maintainer).
+that makes sense - changed :)
