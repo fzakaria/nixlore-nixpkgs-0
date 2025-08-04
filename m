@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercure: 0.19.2 -> 0.20.0
-Date: Mon, 04 Aug 2025 07:32:51 +0000
-Message-ID: <427035.merged.1754292771@nixpkgs.nixlore.dev>
-In-Reply-To: <427035@nixpkgs.nixlore.dev>
-References: <427035@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.ocsipersist:_1.1.0_=E2=86=92_2.0.?= =?utf-8?q?0?=
+Date: Mon, 04 Aug 2025 07:37:10 +0000
+Message-ID: <427052.merged.1754293030@nixpkgs.nixlore.dev>
+In-Reply-To: <427052@nixpkgs.nixlore.dev>
+References: <427052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427035
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427052
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 157df7b194d53b23042648266fe87b5d7d12a341.
+Merged into master as e2e7d2b3b07e7c2abd14e888b0be0ecaf4ef3353.
