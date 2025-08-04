@@ -1,12 +1,12 @@
 From: "datosh" <datosh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opkssh: init service
-Date: Mon, 04 Aug 2025 15:36:16 +0000
-Message-ID: <426493.rc2251856761@nixpkgs.nixlore.dev>
-In-Reply-To: <426493.rc2247046649@nixpkgs.nixlore.dev>
-References: <426493@nixpkgs.nixlore.dev> <426493.rc2247046649@nixpkgs.nixlore.dev>
+Date: Mon, 04 Aug 2025 15:42:56 +0000
+Message-ID: <426493.rc2251870896@nixpkgs.nixlore.dev>
+In-Reply-To: <426493.rc2247065725@nixpkgs.nixlore.dev>
+References: <426493@nixpkgs.nixlore.dev> <426493.rc2247065725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426493#discussion_r2251856761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426493#discussion_r2251870896
 X-GitHub-Login: datosh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/opkssh/opkssh.nix b/nixos/modules/services/networking/opkssh/opkssh.nix
 > @@ -0,0 +1,171 @@
 > [...]
+> +            clientId = mkOption {
+> +              type = types.str;
+> +              description = "OAuth client ID";
+> +            };
 > +
-> +  config = mkIf cfg.enable {
-> +    users.groups.${cfg.group} = { };
-> +    users.users.${cfg.user} = {
-> +      isSystemUser = true;
-> +      description = "OpenPubkey OpenID Connect SSH User";
-> +      group = cfg.group;
-> +    };
+> +            lifetime = mkOption {
+> +              type = types.str;
+> +              default = "24h";
 
-In the linked document it states: "If DynamicUser is problematic consider making a `isSystemUser=true` user with the uid and gid unset and let NixOS pick dynamic persistent ids on activation."
+opkssh [only supports a few values here](https://github.com/openpubkey/opkssh?tab=readme-ov-file#etcopkproviders), and the documentation generally uses `24h` as a default.
 
-So I guess what we are doing here is fine? and we do not need to add a static ID to the list..
+Do you think it makes sense to leave this empty and link out to the opkssh documentation instead?
