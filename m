@@ -1,58 +1,24 @@
-From: "dramforever" <dramforever@live.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-manual: Handle scripts/kernel-doc.py
-Date: Mon, 04 Aug 2025 20:16:40 +0000
-Message-ID: <431012.patch.09fe6f80caf4@nixpkgs.nixlore.dev>
-In-Reply-To: <431012@nixpkgs.nixlore.dev>
-References: <431012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tests: fix some tests
+Date: Mon, 04 Aug 2025 20:16:55 +0000
+Message-ID: <430864.rc2252499725@nixpkgs.nixlore.dev>
+In-Reply-To: <430864.rc2251954670@nixpkgs.nixlore.dev>
+References: <430864@nixpkgs.nixlore.dev> <430864.rc2251954670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431012/commits/09fe6f80caf4dfa86bcfba6f44630342a459e699
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430864#discussion_r2252499725
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream switched the script to Python in 6.16, so handle that.
+> diff --git a/pkgs/test/auto-patchelf-hook/package.nix b/pkgs/test/auto-patchelf-hook/package.nix
+> @@ -100,4 +100,7 @@ stdenv.mkDerivation {
+>  
+>    doInstallCheck = true;
+>    inherit __structuredAttrs;
+> +  meta = {
+> +    platforms = [ "x86_64-linux" ];
+> +  };
 
-(cherry picked from commit 40d78d58e3f6e3ee382e97f67dbb893a29d5aa68)
----
- pkgs/by-name/li/linux-manual/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/linux-manual/package.nix b/pkgs/by-name/li/linux-manual/package.nix
-index 62111043d782..d16ed1c9e82f 100644
---- a/pkgs/by-name/li/linux-manual/package.nix
-+++ b/pkgs/by-name/li/linux-manual/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   linuxPackages_latest,
-   perl,
-+  python3,
-   man,
- }:
- 
-@@ -10,7 +11,10 @@ stdenv.mkDerivation {
-   pname = "linux-manual";
-   inherit (linuxPackages_latest.kernel) version src;
- 
--  nativeBuildInputs = [ perl ];
-+  nativeBuildInputs = [
-+    perl
-+    python3
-+  ];
-   nativeInstallCheckInputs = [ man ];
- 
-   dontConfigure = true;
-@@ -18,8 +22,11 @@ stdenv.mkDerivation {
-   doInstallCheck = true;
- 
-   postPatch = ''
-+    # Use scripts/kernel-doc.py here, not scripts/kernel-doc because
-+    # patchShebangs skips symlinks
-+
-     patchShebangs --build \
--      scripts/kernel-doc \
-+      scripts/kernel-doc.py \
-       scripts/split-man.pl
-   '';
- 
+No the binary file we download is x86_64 only, and patchelf will complain that there is an architecture mismatch.
