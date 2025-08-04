@@ -1,47 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMix: default to removing target config
-Date: Mon, 04 Aug 2025 21:03:56 +0000
-Message-ID: <430275.c3152401992@nixpkgs.nixlore.dev>
-In-Reply-To: <430275@nixpkgs.nixlore.dev>
-References: <430275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duckstation: remove due to lack of viable upstream
+Date: Mon, 04 Aug 2025 21:57:42 +0000
+Message-ID: <430501.r3085877034@nixpkgs.nixlore.dev>
+In-Reply-To: <430501@nixpkgs.nixlore.dev>
+References: <430501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430275#issuecomment-3152401992
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430501#pullrequestreview-3085877034
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 430275`
-Commit: `6c8c88c6229534778cfa03a8a1fd83aa198a79de`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- mobilizon
-- pinchflat
-- pleroma
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- mobilizon
-- pinchflat
-- pleroma
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- mobilizon
-- pinchflat
-- pleroma
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
