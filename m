@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.identify: remove editdistance-s dependency; python3Packages.editdistance-s: remove
-Date: Mon, 04 Aug 2025 19:25:40 +0000
-Message-ID: <430024.r3085488446@nixpkgs.nixlore.dev>
-In-Reply-To: <430024@nixpkgs.nixlore.dev>
-References: <430024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: fix pkgsLLVM
+Date: Mon, 04 Aug 2025 19:26:33 +0000
+Message-ID: <429745.rc2252396595@nixpkgs.nixlore.dev>
+In-Reply-To: <429745.rc2251320166@nixpkgs.nixlore.dev>
+References: <429745@nixpkgs.nixlore.dev> <429745.rc2251320166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430024#pullrequestreview-3085488446
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429745#discussion_r2252396595
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you add an entry into `pgks/top-level/python-aliases`?
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -101,7 +101,9 @@ stdenv.mkDerivation (finalAttrs: {
+>          (stdenv.hostPlatform.isLinux && !withBundledLLVM && !stdenv.targetPlatform.isFreeBSD && useLLVM)
+>          "--push-state --as-needed -L${llvmPackages.libcxx}/lib -lc++ -lc++abi -lLLVM-${lib.versions.major llvmPackages.llvm.version} --pop-state"
+>      ++ optional (stdenv.hostPlatform.isDarwin && !withBundledLLVM) "-lc++ -lc++abi"
+> -    ++ optional stdenv.hostPlatform.isFreeBSD "-rpath ${llvmPackages.libunwind}/lib"
+> +    ++ optional (
+> +      with stdenv.hostPlatform; isFreeBSD || (isLinux && useLLVM && !withBundledLLVM)
+
+@rhelmot WDYT?
