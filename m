@@ -1,40 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: standardize descriptions according to style guide
-Date: Mon, 04 Aug 2025 05:35:19 +0000
-Message-ID: <430180.c3149183121@nixpkgs.nixlore.dev>
-In-Reply-To: <430180@nixpkgs.nixlore.dev>
-References: <430180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.05] ansible-lint: 25.4.0 -> 25.7.0
+Date: Mon, 04 Aug 2025 05:37:23 +0000
+Message-ID: <430402.r3082744104@nixpkgs.nixlore.dev>
+In-Reply-To: <430402@nixpkgs.nixlore.dev>
+References: <430402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430180#issuecomment-3149183121
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430402#pullrequestreview-3082744104
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 430180`
-Commit: `f1fd154807346ccfee5b30ffd2d15f6c2c4adc65`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- epgstation
-
-  :white_check_mark: 10 packages built:
-
-- bitwuzla
-- cvc5
-- experienced-pixel-dungeon
-- jprofiler
-- key
-- mirakurun
-- rat-king-adventure
-- shorter-pixel-dungeon
-- summoning-pixel-dungeon
-- symfpu
+Reviewed-by: robsliwi <robsliwi@users.noreply.github.com>
