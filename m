@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Tarinaky" <Tarinaky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamworks: Various fixes
-Date: Mon, 04 Aug 2025 09:19:27 +0000
-Message-ID: <430711.merged.1754299167@nixpkgs.nixlore.dev>
-In-Reply-To: <430711@nixpkgs.nixlore.dev>
-References: <430711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LycheeSlicer: 7.4.0 -> 7.4.2
+Date: Mon, 04 Aug 2025 09:19:41 +0000
+Message-ID: <430826.r3083364922@nixpkgs.nixlore.dev>
+In-Reply-To: <430826@nixpkgs.nixlore.dev>
+References: <430826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430711
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430826#pullrequestreview-3083364922
+X-GitHub-Login: Tarinaky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70f04128071aebd3a7d1850b18d0674e8baec4b1.
+Approved.
+
+Reviewed-by: Tarinaky <Tarinaky@users.noreply.github.com>
