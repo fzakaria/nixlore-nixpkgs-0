@@ -1,17 +1,32 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvm-oracle_25-ea: init at 25-ea-32
-Date: Mon, 04 Aug 2025 03:08:38 +0000
-Message-ID: <430508.c3148995449@nixpkgs.nixlore.dev>
-In-Reply-To: <430508@nixpkgs.nixlore.dev>
-References: <430508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vivaldi-ffmpeg-codecs: 119293 -> 120726
+Date: Mon, 04 Aug 2025 03:18:50 +0000
+Message-ID: <430504.c3149005949@nixpkgs.nixlore.dev>
+In-Reply-To: <430504@nixpkgs.nixlore.dev>
+References: <430504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430508#issuecomment-3148995449
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430504#issuecomment-3149005949
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `autoPatchelfIgnoreMissingDeps = [ "*" ];`  makes it work: 9e52b39c8487b1a66b5f9155a9b005f89e05c24a
+## `nixpkgs-review` result
 
-I know this is just a workaround, but I have now tested this package on x86_64-linux, aarch64-linux, and aarch64-darwin
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430504`
+Commit: `7c786e0360449301ec3aac0ce32d3cda4594f05b`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- exodus
+
+  :white_check_mark: 2 packages built:
+
+- nextcloud-talk-desktop
+- vivaldi-ffmpeg-codecs
