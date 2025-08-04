@@ -1,41 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jdt-language-server: 1.48.0 -> 1.49.0
-Date: Mon, 04 Aug 2025 08:10:44 +0000
-Message-ID: <430855.patch.1188a0857c41@nixpkgs.nixlore.dev>
-In-Reply-To: <430855@nixpkgs.nixlore.dev>
-References: <430855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2025-07-18 -> 0-unstable-2025-08-03
+Date: Mon, 04 Aug 2025 08:10:48 +0000
+Message-ID: <430777.c3149573845@nixpkgs.nixlore.dev>
+In-Reply-To: <430777@nixpkgs.nixlore.dev>
+References: <430777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430855/commits/1188a0857c4160ab4615a3b56064b024e34ad4b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430777#issuecomment-3149573845
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jd/jdt-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/jd/jdt-language-server/package.nix b/pkgs/by-name/jd/jdt-language-server/package.nix
-index 76a1dd4e1114..b2ee06595b5c 100644
---- a/pkgs/by-name/jd/jdt-language-server/package.nix
-+++ b/pkgs/by-name/jd/jdt-language-server/package.nix
-@@ -7,15 +7,15 @@
- }:
- 
- let
--  timestamp = "202506271502";
-+  timestamp = "202507311558";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jdt-language-server";
--  version = "1.48.0";
-+  version = "1.49.0";
- 
-   src = fetchurl {
-     url = "https://download.eclipse.org/jdtls/milestones/${finalAttrs.version}/jdt-language-server-${finalAttrs.version}-${timestamp}.tar.gz";
--    hash = "sha256-sKf6EkDiyvEpbVnqcJxSXUpjH779pJ5xguB+AMHeYsk=";
-+    hash = "sha256-o/n7WSH1Jz0Pj+Q2WzY/utG9wuhpkdsxSbLXbxJlvNc=";
-   };
- 
-   sourceRoot = ".";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430777`
+Commit: `18d98edade1411408d2ddbdc9935aa9bf3839d34`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- searxng
+- searxng.dist
