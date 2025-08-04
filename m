@@ -1,17 +1,27 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow-control: 0.4.0 -> 0.5.0
+Subject: Re: [PATCH 0/1] honeyfetch: init at 1.5.0
 Date: Mon, 04 Aug 2025 14:01:10 +0000
-Message-ID: <430750.r3084359676@nixpkgs.nixlore.dev>
-In-Reply-To: <430750@nixpkgs.nixlore.dev>
-References: <430750@nixpkgs.nixlore.dev>
+Message-ID: <430924.rc2251595281@nixpkgs.nixlore.dev>
+In-Reply-To: <430924.rc2251565017@nixpkgs.nixlore.dev>
+References: <430924@nixpkgs.nixlore.dev> <430924.rc2251565017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430750#pullrequestreview-3084359676
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430924#discussion_r2251595281
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ho/honeyfetch/package.nix b/pkgs/by-name/ho/honeyfetch/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "honeyfetch";
+> +    tag = "v${finalAttrs.version}";
+> +    sha256 = "sha256-lFp7L3tcqZ1jAL7V7tfUJDPKO2WCvMekUx+p12fNlcM=";
+> +  };
+> +
+> +  cargoHash = "sha256-u+OF4ali7GoHktY8jihgqUQ+4kFuKQNbiaRUdOJrQfA=";
+> +
+> +  buildInputs = [libdrm];
 
-Reviewed-by: genga898 <genga898@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/actions/runs/16724281047/job/47335787899
