@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kube-linter: 0.7.4 -> 0.7.5
-Date: Mon, 04 Aug 2025 13:59:56 +0000
-Message-ID: <430937.patch.bdebe5b697cd@nixpkgs.nixlore.dev>
-In-Reply-To: <430937@nixpkgs.nixlore.dev>
-References: <430937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icestudio: 0.12-unstable-2025-03-08 -> 0.12-unstable-2025-08-03
+Date: Mon, 04 Aug 2025 14:00:48 +0000
+Message-ID: <430682.c3150844237@nixpkgs.nixlore.dev>
+In-Reply-To: <430682@nixpkgs.nixlore.dev>
+References: <430682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430937/commits/bdebe5b697cd5c86cc8e0da207952b4df49a38a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430682#issuecomment-3150844237
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kube-linter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ku/kube-linter/package.nix b/pkgs/by-name/ku/kube-linter/package.nix
-index 716282cfd080..286b802889b4 100644
---- a/pkgs/by-name/ku/kube-linter/package.nix
-+++ b/pkgs/by-name/ku/kube-linter/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "kube-linter";
--  version = "0.7.4";
-+  version = "0.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "stackrox";
-     repo = "kube-linter";
-     rev = "v${version}";
--    sha256 = "sha256-19roNwTRyP28YTIwkDDXlvsg7yY4vRLHUnBRREOe7iQ=";
-+    sha256 = "sha256-akuyMSgEtIV1+dxFlAgoVdhnKO4SyVP3pIABCjT52Kc=";
-   };
- 
--  vendorHash = "sha256-wCYEgQ+mm50ESQOs7IivTUhjTDiaGETogLOHcJtNfaM=";
-+  vendorHash = "sha256-TETt2USmpKolx3nXk9kXknxoXpa/nRj4XZWeDvWFRZQ=";
- 
-   excludedPackages = [ "tool-imports" ];
- 
+The `nwjs` dependency only builds on [{i686,x86_64}-linux](https://github.com/NixOS/nixpkgs/blob/5b09dc45f24cf32316283e62aec81ffee3c3e376/pkgs/development/tools/nwjs/default.nix#L157-L160). Perhaps we should set `icestudio`'s `meta.platforms` accordingly.
