@@ -1,27 +1,59 @@
-From: "ProxyVT" <ProxyVT@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xfce.xfce4-alsa-plugin: init at 0.4.0
-Date: Mon, 04 Aug 2025 13:21:51 +0000
-Message-ID: <430904.c3150694584@nixpkgs.nixlore.dev>
-In-Reply-To: <430904@nixpkgs.nixlore.dev>
-References: <430904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isle-portable: 0-unstable-2025-07-25 -> 0-unstable-2025-08-01
+Date: Mon, 04 Aug 2025 13:23:53 +0000
+Message-ID: <430911.r3084192930@nixpkgs.nixlore.dev>
+In-Reply-To: <430911@nixpkgs.nixlore.dev>
+References: <430911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430904#issuecomment-3150694584
-X-GitHub-Login: ProxyVT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430911#pullrequestreview-3084192930
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Working as expected (x86_64-linux)
 
-Command: `nixpkgs-review pr 430904`
-Commit: `0fb5447d081596c2fc764a04ea16796fe669c346`
+## `nixpkgs-review` result for [#430911](https://github.com/NixOS/nixpkgs/pull/430911)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430911`
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/16724088295
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- xfce.xfce4-alsa-plugin
+- isle-portable
+- isle-portable.lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- isle-portable
+- isle-portable.lib
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- isle-portable
+- isle-portable.lib
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- isle-portable
+- isle-portable.lib
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
