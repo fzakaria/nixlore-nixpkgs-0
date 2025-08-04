@@ -1,54 +1,21 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.build: 1.2.2.post1 -> 1.3.0
-Date: Mon, 04 Aug 2025 16:35:35 +0000
-Message-ID: <430981.patch.8224920a141a@nixpkgs.nixlore.dev>
-In-Reply-To: <430981@nixpkgs.nixlore.dev>
-References: <430981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-manual: ensure kernel-doc.py and split-man.pl are executable for patchShebangs
+Date: Mon, 04 Aug 2025 16:37:00 +0000
+Message-ID: <430879.c3151470333@nixpkgs.nixlore.dev>
+In-Reply-To: <430879@nixpkgs.nixlore.dev>
+References: <430879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430981/commits/8224920a141abffdd7ec047978712478be1b5bb3
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430879#issuecomment-3151470333
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/build/blob/1.3.0/CHANGELOG.rst
+> Referring to Sandro’s comment on #430657:
+> 
+> As an alternative to `lib.escapeShellArgs` one could simply use `toString` (which is equivalent to `lib.concatStringsSep " "` for lists), that assumes however that the strings in the list do not contain any characters requiring shell escaping.
+> 
+> This is certainly the case for the list as it is specified _now_. I believe however that this is bad practice even if it is very common in nixpkgs. The list will be used as arguments to a shell command and as such they should be escaped, even if we know that the _current_ list definition does not contain characters requiring escaping.
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/development/python-modules/build/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/build/default.nix b/pkgs/development/python-modules/build/default.nix
-index ae2fe86d38f6..3cee8e114862 100644
---- a/pkgs/development/python-modules/build/default.nix
-+++ b/pkgs/development/python-modules/build/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "build";
--  version = "1.2.2.post1";
-+  version = "1.3.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -29,8 +29,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = "build";
--    rev = "refs/tags/${version}";
--    hash = "sha256-PHS7CjdKo5u4VTpbo409zLQAOmslV9bX0j0S83Gdv1U=";
-+    tag = version;
-+    hash = "sha256-w2YKQzni8e6rpnQJH2J0bHzRigjWOlWiI8Po5d3ZqS8=";
-   };
- 
-   postPatch = ''
-@@ -107,7 +107,7 @@ buildPythonPackage rec {
-       is a simple build tool and does not perform any dependency management.
-     '';
-     homepage = "https://github.com/pypa/build";
--    changelog = "https://github.com/pypa/build/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/pypa/build/blob/${src.tag}/CHANGELOG.rst";
-     license = licenses.mit;
-     maintainers = [ maintainers.fab ];
-     teams = [ teams.python ];
+I was more thinking of just running chmod +x on all files in that directory to not miss any.
