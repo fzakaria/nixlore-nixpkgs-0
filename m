@@ -1,30 +1,27 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] nixos/olm: init; nixos/{olm,newt,pangolin,gerbil}: add documentation chapters
-Date: Mon, 04 Aug 2025 16:01:51 +0000
-Message-ID: <428592.rc2251924823@nixpkgs.nixlore.dev>
-In-Reply-To: <428592@nixpkgs.nixlore.dev>
-References: <428592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tests: run more of them in ci and hydra
+Date: Mon, 04 Aug 2025 16:09:42 +0000
+Message-ID: <428706.rc2251947935@nixpkgs.nixlore.dev>
+In-Reply-To: <428706.patch.4a79d7eb6db0@nixpkgs.nixlore.dev>
+References: <428706@nixpkgs.nixlore.dev> <428706.patch.4a79d7eb6db0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428592#discussion_r2251924823
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428706#discussion_r2251947935
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pangolin/clients.nix b/nixos/modules/services/networking/pangolin/clients.nix
-> @@ -0,0 +1,232 @@
+> diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+> @@ -222,5 +222,10 @@ in
 > [...]
-> +        [
-> +          "newt"
-> +          "olm"
-> +        ]
-> +      )
-> +      ++ [
-> +        {
-> +          assertion = cfg.newt.enable -> !cfg.olm.enable;
+>    );
+>  
+> -  inherit mbuffer sanity;
+> +  sanity = pkgs.buildEnv {
+> +    name = "sanity";
+> +    paths = sanity;
+> +    ignoreCollisions = true;
+> +  };
 
-```suggestion
-          assertion = !(cfg.newt.enable && cfg.olm.enable);
-```
-Nix doesn't have Bi-implication, so this is the shortest this can get :(
+Could you elaborate on this change? I don't quite understand it, yet.
