@@ -1,45 +1,48 @@
 From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] android-udev-rules: use finalAttrs
-Date: Mon, 04 Aug 2025 21:50:58 +0000
-Message-ID: <431037.patch.72b7dfccf416@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] android-udev-rules: move usage to longDescription
+Date: Mon, 04 Aug 2025 21:50:59 +0000
+Message-ID: <431037.patch.7bbdfa8c74d2@nixpkgs.nixlore.dev>
 In-Reply-To: <431037@nixpkgs.nixlore.dev>
 References: <431037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431037/commits/72b7dfccf416ae75c1aa3a6405c7d60644243ff7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431037/commits/7bbdfa8c74d2ea67e9c3813fde2c3b738e8e9722
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/android-udev-rules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/an/android-udev-rules/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/an/android-udev-rules/package.nix b/pkgs/by-name/an/android-udev-rules/package.nix
-index 6a32d1422112..cd8ea374e53f 100644
+index cd8ea374e53f..0feccf16cc1f 100644
 --- a/pkgs/by-name/an/android-udev-rules/package.nix
 +++ b/pkgs/by-name/an/android-udev-rules/package.nix
-@@ -9,14 +9,14 @@
- # In NixOS, simply add this package to services.udev.packages:
- #   services.udev.packages = [ pkgs.android-udev-rules ];
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+@@ -4,11 +4,6 @@
+   fetchFromGitHub,
+   udevCheckHook,
+ }:
+-
+-## Usage
+-# In NixOS, simply add this package to services.udev.packages:
+-#   services.udev.packages = [ pkgs.android-udev-rules ];
+-
+ stdenv.mkDerivation (finalAttrs: {
    pname = "android-udev-rules";
    version = "20250525";
- 
-   src = fetchFromGitHub {
-     owner = "M0Rf30";
-     repo = "android-udev-rules";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-4ODU9EoVYV+iSu6+M9ePed45QkOZgWkDUlFTlWJ8ttQ=";
-   };
- 
-@@ -39,4 +39,4 @@ stdenv.mkDerivation rec {
+@@ -34,6 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://github.com/M0Rf30/android-udev-rules";
+     description = "Android udev rules list aimed to be the most comprehensive on the net";
++    longDescription = ''
++      Android udev rules list aimed to be the most comprehensive on the net.
++      To use on NixOS, simply add this package to services.udev.packages:
++      ```nix
++      services.udev.packages = [ pkgs.android-udev-rules ];
++      ```
++    '';
+     platforms = lib.platforms.linux;
+     license = lib.licenses.gpl3Plus;
      maintainers = [ lib.maintainers.abbradar ];
-     teams = [ lib.teams.android ];
-   };
--}
-+})
