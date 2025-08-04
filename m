@@ -1,57 +1,67 @@
-From: "hgl" <hgl@users.noreply.github.com>
+From: "Glen Huang" <me@glenhuang.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caddy: make withPlugins support replacements
-Date: Mon, 04 Aug 2025 14:08:22 +0000
-Message-ID: <430941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caddy: make withPlugins support replacements
+Date: Mon, 04 Aug 2025 14:08:23 +0000
+Message-ID: <430941.patch.fc19ef859691@nixpkgs.nixlore.dev>
+In-Reply-To: <430941@nixpkgs.nixlore.dev>
+References: <430941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430941/commits/fc19ef859691f93e87589383a6420f638833e22f
 X-GitHub-Login: hgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xcaddy support a syntax like `--with path1=path2@ver`. withPlugins prevously almost supported it. It only failed during checking. This fix makes it pass the check.
+xcaddy support a syntax like --with path1=path2@ver. withPlugins prevously almost supported it. It only failed during checking. This fix makes it pass the check.
 
 Shell variable quoting also has been simplified.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ca/caddy/plugins.nix | 33 +++++++++++++++++++++++--------
+ 1 file changed, 25 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/430941
-base-commit: 66635ccd3cf86d9877a852e05f4dc06365ef4d39
+diff --git a/pkgs/by-name/ca/caddy/plugins.nix b/pkgs/by-name/ca/caddy/plugins.nix
+index e46a98167eae..f8414f79c289 100644
+--- a/pkgs/by-name/ca/caddy/plugins.nix
++++ b/pkgs/by-name/ca/caddy/plugins.nix
+@@ -87,16 +87,33 @@ caddy.overrideAttrs (
+     installCheckPhase = ''
+       runHook preInstallCheck
+ 
+-      ${toShellVar "notfound" pluginsSorted}
++      ${toShellVar "notfound" (
++        map (
++          plugin:
++          let
++            result = lib.match "([^=]*)(=[^@]*)?@(.*)" plugin;
++            replacement = lib.elemAt result 1;
++          in
++          "${
++            if replacement == null then lib.head result else lib.substring 1 (-1) replacement
++          }@${lib.last result}"
++        ) pluginsSorted
++      )}
+ 
+       while read kind module version; do
+-        [[ "$kind" = "dep" ]] || continue
+-        module="''${module}@''${version}"
+-        for i in "''${!notfound[@]}"; do
+-          if [[ ''${notfound[i]} = ''${module} ]]; then
+-            unset 'notfound[i]'
+-          fi
+-        done
++        case $kind in
++        dep | '=>')
++          module=$module@$version
++          for i in "''${!notfound[@]}"; do
++            if [[ ''${notfound[i]} = "$module" ]]; then
++              unset 'notfound[i]'
++            fi
++          done
++          ;;
++        *)
++          continue
++          ;;
++        esac
+       done < <($out/bin/caddy build-info)
+ 
+       if (( ''${#notfound[@]} )); then
