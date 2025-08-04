@@ -1,17 +1,29 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] installShellFiles: Add nushell support to installShellCompletion
-Date: Mon, 04 Aug 2025 02:33:46 +0000
-Message-ID: <428168.c3148949478@nixpkgs.nixlore.dev>
-In-Reply-To: <428168@nixpkgs.nixlore.dev>
-References: <428168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flang: init at 20.x
+Date: Mon, 04 Aug 2025 03:44:52 +0000
+Message-ID: <428306.rc2250334230@nixpkgs.nixlore.dev>
+In-Reply-To: <428306.patch.0075e5fa7952@nixpkgs.nixlore.dev>
+References: <428306@nixpkgs.nixlore.dev> <428306.patch.0075e5fa7952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428168#issuecomment-3148949478
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428306#discussion_r2250334230
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My understanding is that this would require farming symlinks into a directory in the [vendor-autoload-dirs](https://www.nushell.sh/book/configuration.html#configuration-overview) list, right?
+> diff --git a/pkgs/development/compilers/llvm/common/flang/default.nix b/pkgs/development/compilers/llvm/common/flang/default.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +    echo "CXXFLAGS=$CXXFLAGS"
+> +    ls -l ${libllvm.dev}/lib/cmake/llvm/LLVMConfig.cmake
+> +    ls -l ${libclang.dev}/lib/cmake/clang/ClangConfig.cmake
+> +    ls -l ${mlir.dev}/lib/cmake/mlir/MLIRConfig.cmake
+> +  '';
+> +  preBuild = ''
+> +    echo "Setting GCC memory limit"
+> +    ulimit -v $((6 * 1024 * 1024)) # 限制为 6GB
 
-Yeah I think so.
+Now I'm curious how many languages Nixpkgs contains comments in.
+
+I hate to be that guy, but it probably should be in English.
