@@ -1,124 +1,81 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.05] cudaPackages.{nsight_compute,nsight_systems}: fixups from 430797
-Date: Mon, 04 Aug 2025 21:57:48 +0000
-Message-ID: <431030.c3152517094@nixpkgs.nixlore.dev>
-In-Reply-To: <431030@nixpkgs.nixlore.dev>
-References: <431030@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: veloren
+Date: Mon, 04 Aug 2025 21:59:53 +0000
+Message-ID: <431034.c3152522794@nixpkgs.nixlore.dev>
+In-Reply-To: <431034@nixpkgs.nixlore.dev>
+References: <431034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431030#issuecomment-3152517094
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431034#issuecomment-3152522794
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reported errors are the same as those in https://github.com/NixOS/nixpkgs/pull/430797#issuecomment-3148940658, nothing to worry about.
+Seams like your internet connection is the issue here. To be specific the connection to gitlab.com.
+The download works for me, but the compilation fails with:
+```
+veloren> error[E0076]: SIMD vector's only field must be an array
+veloren>     --> /build/veloren-0.16.0-vendor/vek-0.17.0/src/vec.rs:3212:13
+veloren>      |
+veloren> 3212 |             pub struct Vec2<T> { pub x:T, pub y:T }
+veloren>      |             ^^^^^^^^^^^^^^^^^^   ------- not an array
+veloren> ...
+veloren> 3712 |     vec_impl_all_vecs!{simd #[repr(simd)] c #[repr(C)] repr_simd}
+veloren>      |     ------------------------------------------------------------- in this macro invocation
+veloren>      |
+veloren>      = note: this error originates in the macro `vec_impl_all_vecs` (in Nightly builds, run with -Z macro-backtrace for more info)
+veloren> 
+veloren> error[E0076]: SIMD vector's only field must be an array
+veloren>     --> /build/veloren-0.16.0-vendor/vek-0.17.0/src/vec.rs:3348:13
+veloren>      |
+veloren> 3348 |             pub struct Vec4<T> {
+veloren>      |             ^^^^^^^^^^^^^^^^^^
+veloren> 3349 |                 pub x:T, pub y:T, pub z:T,
+veloren>      |                 ------- not an array
+veloren> ...
+veloren> 3712 |     vec_impl_all_vecs!{simd #[repr(simd)] c #[repr(C)] repr_simd}
+veloren>      |     ------------------------------------------------------------- in this macro invocation
+veloren>      |
+veloren>      = note: this error originates in the macro `vec_impl_all_vecs` (in Nightly builds, run with -Z macro-backtrace for more info)
+veloren> 
+veloren> error[E0076]: SIMD vector's only field must be an array
+veloren>     --> /build/veloren-0.16.0-vendor/vek-0.17.0/src/vec.rs:3565:13
+veloren>      |
+veloren> 3565 |             pub struct Extent2<T> { pub w:T, pub h:T }
+veloren>      |             ^^^^^^^^^^^^^^^^^^^^^   ------- not an array
+veloren> ...
+veloren> 3712 |     vec_impl_all_vecs!{simd #[repr(simd)] c #[repr(C)] repr_simd}
+veloren>      |     ------------------------------------------------------------- in this macro invocation
+veloren>      |
+veloren>      = note: this error originates in the macro `vec_impl_all_vecs` (in Nightly builds, run with -Z macro-backtrace for more info)
+veloren> 
+veloren> error[E0076]: SIMD vector's only field must be an array
+veloren>     --> /build/veloren-0.16.0-vendor/vek-0.17.0/src/vec.rs:3589:13
+veloren>      |
+veloren> 3589 |             pub struct Rgba<T> { pub r:T, pub g:T, pub b:T, pub a:T }
+veloren>      |             ^^^^^^^^^^^^^^^^^^   ------- not an array
+veloren> ...
+veloren> 3712 |     vec_impl_all_vecs!{simd #[repr(simd)] c #[repr(C)] repr_simd}
+veloren>      |     ------------------------------------------------------------- in this macro invocation
+veloren>      |
+veloren>      = note: this error originates in the macro `vec_impl_all_vecs` (in Nightly builds, run with -Z macro-backtrace for more info)
+veloren> 
+veloren> error[E0076]: SIMD vector's only field must be an array
+veloren>    --> /build/veloren-0.16.0-vendor/vek-0.17.0/src/quaternion.rs:132:9
+veloren>     |
+veloren> 132 |         pub struct Quaternion<T> { pub x: T, pub y: T, pub z: T, pub w: T }
+veloren>     |         ^^^^^^^^^^^^^^^^^^^^^^^^   -------- not an array
+veloren> ...
+veloren> 766 |     quaternion_complete_mod!(repr_simd #[repr(simd)]);
+veloren>     |     ------------------------------------------------- in this macro invocation
+veloren>     |
+veloren>     = note: this error originates in the macro `quaternion_complete_mod` (in Nightly builds, run with -Z macro-backtrace for more info)
+veloren> 
 
-## `nixpkgs-review` result
+...
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+For more information about this error, try `rustc --explain E0076`.
+error: could not compile `vek` (lib) due to 5 previous errors
 
-Command: `nixpkgs-review pr 431030 --extra-nixpkgs-config '{
-  allowUnfree = true;
-  cudaSupport = true;
-  cudaCapabilities = [ "8.9" ];
-}'`
-Commit: `14636cb1163df50e6e366743eca092df18b1ebff`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- cudaPackages.nsight_compute
-- cudaPackages.nsight_systems
-- cudaPackages_11.nsight_compute
-- cudaPackages_11.nsight_systems
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- cudaPackages.nsight_compute
-- cudaPackages.nsight_systems
-- cudaPackages_11.nsight_compute
-- cudaPackages_11.nsight_systems
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431030 --extra-nixpkgs-config '{
-  allowUnfree = true;
-  cudaSupport = true;
-  cudaCapabilities = [ "8.7" ];
-}'`
-Commit: `14636cb1163df50e6e366743eca092df18b1ebff`
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- cudaPackages.nsight_systems
-- cudaPackages_11.nsight_systems
-
-  :white_check_mark: 2 packages built:
-
-- cudaPackages.nsight_compute
-- cudaPackages_11.nsight_compute
-
----
-
-Error logs: `aarch64-linux`
-
-cudaPackages.nsight_systems
-<pre>copying path '/nix/store/y6gqi0f0ckzvzrmh7jrl8ywdf11a4gf9-stdenv-linux' from 'https://cache.nixos.org'...
-structuredAttrs is enabled
-Sourcing auto-add-driver-runpath-hook
-Using autoAddDriverRunpath
-Sourcing fix-elf-files.sh
-Sourcing mark-for-cudatoolkit-root-hook
-Sourcing auto-add-cuda-compat-runpath-hook
-Running phase: qtPreHook
-Running phase: unpackPhase
-variable $src or $srcs should point to the source</pre>
-
-cudaPackages_11.nsight_systems
-<pre>structuredAttrs is enabled
-Sourcing auto-add-driver-runpath-hook
-Using autoAddDriverRunpath
-Sourcing fix-elf-files.sh
-Sourcing mark-for-cudatoolkit-root-hook
-Sourcing auto-add-cuda-compat-runpath-hook
-Running phase: qtPreHook
-Running phase: unpackPhase
-variable $src or $srcs should point to the source</pre>
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431030`
-Commit: `14636cb1163df50e6e366743eca092df18b1ebff`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- cudaPackages.nsight_compute
-- cudaPackages.nsight_systems
-- cudaPackages_11.nsight_compute
-- cudaPackages_11.nsight_systems
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- cudaPackages.nsight_compute
-- cudaPackages.nsight_systems
-- cudaPackages_11.nsight_compute
-- cudaPackages_11.nsight_systems
+```
