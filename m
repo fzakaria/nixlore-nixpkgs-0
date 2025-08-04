@@ -1,27 +1,17 @@
-From: "miampf" <miampf@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun-krun: init at 1.22
-Date: Mon, 04 Aug 2025 10:09:21 +0000
-Message-ID: <427259.rc2251025022@nixpkgs.nixlore.dev>
-In-Reply-To: <427259.rc2246865494@nixpkgs.nixlore.dev>
-References: <427259@nixpkgs.nixlore.dev> <427259.rc2246865494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scipopt-papilo: 2.4.2 -> 2.4.3
+Date: Mon, 04 Aug 2025 11:35:06 +0000
+Message-ID: <427250.r3083790361@nixpkgs.nixlore.dev>
+In-Reply-To: <427250@nixpkgs.nixlore.dev>
+References: <427250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427259#discussion_r2251025022
-X-GitHub-Login: miampf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427250#pullrequestreview-3083790361
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crun-krun/package.nix b/pkgs/by-name/cr/crun-krun/package.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +      e: "substituteInPlace Makefile.am --replace 'tests/${e}' ''"
-> +    ) disabledTests}
-> +  '';
-> +
-> +  doCheck = true;
-> +
-> +  passthru.tests = { inherit (nixosTests) podman; };
-> +
+Approved.
 
-I don't quite understand why you want to remove this here? I assumed that you wanted me to move this line below the `configurePhase` for some reason, if I'm wrong feel free to unresolve the conversation :)
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
