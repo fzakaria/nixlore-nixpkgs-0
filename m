@@ -1,21 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun-krun: init at 1.22
-Date: Mon, 04 Aug 2025 15:18:10 +0000
-Message-ID: <427259.c3151210590@nixpkgs.nixlore.dev>
-In-Reply-To: <427259@nixpkgs.nixlore.dev>
-References: <427259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve{,studio}: 20.0 -> 20.0.1
+Date: Mon, 04 Aug 2025 15:21:52 +0000
+Message-ID: <427309.c3151222683@nixpkgs.nixlore.dev>
+In-Reply-To: <427309@nixpkgs.nixlore.dev>
+References: <427309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427259#issuecomment-3151210590
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427309#issuecomment-3151222683
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I decided to put this in an extra package to not interfer with the existing `crun` package, even tho `crun` is also an output binary (due to `krun` being a symlink to `crun` linked with appropriate libraries).
->
-> If this should instead be an option enabled by a variable flag in crun, I can change it accordingly :)
-
-Can you give an example of what would interfere there?
-
-From a reviewer perspective this seems at first sight unnecessary as we duplicate quite some code and need to update both, so we would want to put it in the crun package. Also do we even need a flag for it?
+Whats the state of the package w.r.t. https://github.com/NixOS/nixpkgs/pull/427309#issuecomment-3146170783?
+Is this a build issue, a runtime issue or what?
