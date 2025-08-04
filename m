@@ -1,40 +1,29 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icestudio: 0.12-unstable-2025-03-08 -> 0.12-unstable-2025-08-03
-Date: Mon, 04 Aug 2025 13:54:56 +0000
-Message-ID: <430682.c3150819434@nixpkgs.nixlore.dev>
-In-Reply-To: <430682@nixpkgs.nixlore.dev>
-References: <430682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] honeyfetch: init at 1.5.0
+Date: Mon, 04 Aug 2025 13:55:53 +0000
+Message-ID: <430924.rc2251578419@nixpkgs.nixlore.dev>
+In-Reply-To: <430924.patch.3b24ca134a58@nixpkgs.nixlore.dev>
+References: <430924@nixpkgs.nixlore.dev> <430924.patch.3b24ca134a58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430682#issuecomment-3150819434
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430924#discussion_r2251578419
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ho/honeyfetch/package.nix b/pkgs/by-name/ho/honeyfetch/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-u+OF4ali7GoHktY8jihgqUQ+4kFuKQNbiaRUdOJrQfA=";
+> +
+> +  buildInputs = [libdrm];
+> +
+> +  meta = {
+> +    description = "A classy neofetch but in Rust";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Starting with `A ` seems not be fit with this guide
 
-Command: `nixpkgs-review pr 430682`
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16724631156
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- icestudio
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+https://github.com/NixOS/nixpkgs/blob/66023e4de2495a69792a2b72bd131358b824d2e3/pkgs/README.md?plain=1#L472C4-L472C58
