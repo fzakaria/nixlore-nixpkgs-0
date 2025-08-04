@@ -1,19 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppcheck: 2.17.1 -> 2.18.0
-Date: Mon, 04 Aug 2025 13:24:35 +0000
-Message-ID: <428449.c3150708005@nixpkgs.nixlore.dev>
-In-Reply-To: <428449@nixpkgs.nixlore.dev>
-References: <428449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: 0.12.6 -> 0.20.0
+Date: Mon, 04 Aug 2025 14:24:08 +0000
+Message-ID: <428283.rc2251660392@nixpkgs.nixlore.dev>
+In-Reply-To: <428283.patch.5a6811ccfe7b@nixpkgs.nixlore.dev>
+References: <428283@nixpkgs.nixlore.dev> <428283.patch.5a6811ccfe7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428449#issuecomment-3150708005
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428283#discussion_r2251660392
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ❌ 1 package failed to build:
->
->  * libsForQt5.kdev-python
+> diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
+> @@ -143,17 +125,18 @@ buildNpmPackage {
+>      })
+>    ];
+>  
+> -  meta = {
+> +  meta = with lib; {
 
-Not a regression :-)
+```suggestion
+  meta = {
+```
