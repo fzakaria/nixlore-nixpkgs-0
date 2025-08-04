@@ -2,7 +2,7 @@ From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/3]_w3m:_0.5.3+git20230121_=E2=86=92_0.5.4;_add_toa?= =?utf-8?q?stal_to_maintainers?=
 Date: Mon, 04 Aug 2025 06:29:24 +0000
-Message-ID: <430585.closed.1754288964@nixpkgs.nixlore.dev>
+Message-ID: <430585.reopened.1754288964@nixpkgs.nixlore.dev>
 In-Reply-To: <430585@nixpkgs.nixlore.dev>
 References: <430585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
