@@ -1,45 +1,41 @@
-From: "Defelo" <mail@defelo.de>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zipline: set git sha
-Date: Mon, 04 Aug 2025 15:55:00 +0000
-Message-ID: <430974.patch.17943bb11c25@nixpkgs.nixlore.dev>
-In-Reply-To: <430974@nixpkgs.nixlore.dev>
-References: <430974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utterly-nord-plasma: migrate to by-name
+Date: Mon, 04 Aug 2025 15:56:55 +0000
+Message-ID: <430971.c3151334261@nixpkgs.nixlore.dev>
+In-Reply-To: <430971@nixpkgs.nixlore.dev>
+References: <430971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430974/commits/17943bb11c25f776e2801cdcf3a0df72ed35ade8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430971#issuecomment-3151334261
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ec82ddc977dc3121e7fc601af1b90838375f6e14)
----
- pkgs/by-name/zi/zipline/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
-index da66d9b9bc8f..dbc471813148 100644
---- a/pkgs/by-name/zi/zipline/package.nix
-+++ b/pkgs/by-name/zi/zipline/package.nix
-@@ -38,7 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "diced";
-     repo = "zipline";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tNI+iiutziSfymNwEJEcR74E9/t817LOIE517hmNy9I=";
-+    hash = "sha256-16D44QQHrXn6y+3IRsWh6iHSr+o4l3zHDW7SOFMsHnc=";
-+    leaveDotGit = true;
-+    postFetch = ''
-+      git -C $out rev-parse --short HEAD > $out/.git_head
-+      rm -rf $out/.git
-+    '';
-   };
- 
-   pnpmDeps = pnpm_10.fetchDeps {
-@@ -88,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
-       makeWrapper ${lib.getExe nodejs_24} "$out/bin/$1" \
-         --chdir "$out/share/zipline" \
-         --set NODE_ENV production \
-+        --set ZIPLINE_GIT_SHA "$(<$src/.git_head)" \
-         --prefix PATH : ${lib.makeBinPath [ openssl ]} \
-         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ openssl ]} \
-         ${
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430971`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16727965765
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
