@@ -1,15 +1,15 @@
-From: "jinluchang" <jinluchang@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmpi: fix cuda-aware mpi support
-Date: Mon, 04 Aug 2025 15:25:24 +0000
-Message-ID: <429641.c3151234763@nixpkgs.nixlore.dev>
-In-Reply-To: <429641@nixpkgs.nixlore.dev>
-References: <429641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] ghc: 9.8.4 -> 9.10.3; Stackage LTS: 23.27 -> 24.9
+Date: Mon, 04 Aug 2025 15:27:53 +0000
+Message-ID: <429810.c3151243316@nixpkgs.nixlore.dev>
+In-Reply-To: <429810@nixpkgs.nixlore.dev>
+References: <429810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429641#issuecomment-3151234763
-X-GitHub-Login: jinluchang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810#issuecomment-3151243316
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar Sure! Commits squashed.
+~~Most likely.~~ bf2e1e9c2bf0581da50b88ded1e8328cd49ac538
