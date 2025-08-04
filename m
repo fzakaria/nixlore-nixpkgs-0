@@ -1,15 +1,27 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_6_16.nvidia_x11_latest_open
-Date: Sun, 03 Aug 2025 23:10:12 +0000
-Message-ID: <429624.c3148762379@nixpkgs.nixlore.dev>
-In-Reply-To: <429624@nixpkgs.nixlore.dev>
-References: <429624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-authenticator: init at 1.0.0
+Date: Mon, 04 Aug 2025 00:05:21 +0000
+Message-ID: <429909.rc2250194792@nixpkgs.nixlore.dev>
+In-Reply-To: <429909.patch.88ec70018bd1@nixpkgs.nixlore.dev>
+References: <429909@nixpkgs.nixlore.dev> <429909.patch.88ec70018bd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429624#issuecomment-3148762379
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429909#discussion_r2250194792
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I can't get 6.16+latest on release-25.05, but I got it to build on master, and it does appear to work for my card now.  Though I still have the issue with some web pages embedded in other apps (maybe using WebGL?) cause programs to abend.
+> diff --git a/pkgs/by-name/pr/proton-authenticator/package.nix b/pkgs/by-name/pr/proton-authenticator/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Two-factor authentication manager with optional sync";
+> +    homepage = "https://proton.me/authenticator";
+> +    license = lib.licenses.unfree; # source not yet published
+> +    maintainers = with lib.maintainers; [ felschr ];
+> +    platforms = [ "x86_64-linux" ];
+
+I'm not sure if this should be `platforms = lib.platforms.linux;` instead.  Does it not work on non-x86 Linux?
