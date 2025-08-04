@@ -1,43 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] veryl: 0.16.2 -> 0.16.3
-Date: Mon, 04 Aug 2025 03:30:25 +0000
-Message-ID: <430815.patch.2fa52c7a0d48@nixpkgs.nixlore.dev>
-In-Reply-To: <430815@nixpkgs.nixlore.dev>
-References: <430815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shogihome: 1.24.2 -> 1.24.3
+Date: Mon, 04 Aug 2025 03:32:09 +0000
+Message-ID: <430813.r3082580180@nixpkgs.nixlore.dev>
+In-Reply-To: <430813@nixpkgs.nixlore.dev>
+References: <430813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430815/commits/2fa52c7a0d48ef5d165155e3b2f51da94eea0be4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430813#pullrequestreview-3082580180
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/veryl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ve/veryl/package.nix b/pkgs/by-name/ve/veryl/package.nix
-index 590471ebcde5..c4e3fa5109e2 100644
---- a/pkgs/by-name/ve/veryl/package.nix
-+++ b/pkgs/by-name/ve/veryl/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "veryl";
--  version = "0.16.2";
-+  version = "0.16.3";
- 
-   src = fetchFromGitHub {
-     owner = "veryl-lang";
-     repo = "veryl";
-     rev = "v${version}";
--    hash = "sha256-YMJUxeCc9b7EObkQHTkP34JCYVFYhh6aUp4fLBQINP0=";
-+    hash = "sha256-oAA9EG06MTd88oiW93qIpnzjTWV2SoIDec/SLzI0ouQ=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-2+3UlnIZIRJv+pZhFa8NU+S6/D5eHhuYZ095HUygPSk=";
-+  cargoHash = "sha256-TtK8qGlioJ0yOrLhe2kQ/DrQmnz9wDJjRMS1r24HLE4=";
- 
-   nativeBuildInputs = [
-     pkg-config
+```console
+> uname -srm
+Linux 6.12.39 x86_64
+
+> nix run github:r-ryantm/nixpkgs/62d44f3e48df6f178685141db61a9696aeffed01#shogihome
+[2025-08-04T12:26:39.124] [INFO] app - start main process: linux /nix/store/wgizmhdfxjbr8mlm9fmyg7prx4r8f616-electron-unwrapped-37.2.4/libexec/electron/electron 1555138
+[2025-08-04T12:26:39.125] [INFO] app - app: electron-shogi 1.24.3
+[2025-08-04T12:26:39.125] [INFO] app - process argv: /nix/store/wgizmhdfxjbr8mlm9fmyg7prx4r8f616-electron-unwrapped-37.2.4/libexec/electron/electron /nix/store/ycfiz6lahzfs0ad2nfaf3pczhgvzf7kb-shogihome-1.24.3/share/lib/shogihome/resources/app.asar --ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --inherit-argv0
+[2025-08-04T12:26:39.206] [INFO] app - on will-finish-launching
+[2025-08-04T12:26:39.214] [INFO] app - create BrowserWindow
+```
+https://github.com/user-attachments/assets/72a96dd2-b43f-4096-bbfd-96f6774a1b62
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430813`
+Commit: `62d44f3e48df6f178685141db61a9696aeffed01`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
