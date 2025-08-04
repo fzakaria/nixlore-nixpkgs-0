@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] postgresqlPackages.pgmq: 1.5.1 -> 1.6.1
-Date: Mon, 04 Aug 2025 14:48:57 +0000
-Message-ID: <430956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pgmq: 1.5.1 -> 1.6.1
+Date: Mon, 04 Aug 2025 14:48:58 +0000
+Message-ID: <430956.patch.be560eb4795f@nixpkgs.nixlore.dev>
+In-Reply-To: <430956@nixpkgs.nixlore.dev>
+References: <430956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430956/commits/be560eb4795f2940e5ee3b12668daeb5a9983e74
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #426170.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 2a358e658589eb9e9981f0a79623ab133f3c80c3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/430956
-base-commit: f0b6a77586a37e97c89b411362370941707297c0
+ pkgs/servers/sql/postgresql/ext/pgmq.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pgmq.nix b/pkgs/servers/sql/postgresql/ext/pgmq.nix
+index b3bd9d4c8b74..827239f0ae60 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgmq.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgmq.nix
+@@ -7,13 +7,13 @@
+ 
+ postgresqlBuildExtension (finalAttrs: {
+   pname = "pgmq";
+-  version = "1.5.1";
++  version = "1.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tembo-io";
+     repo = "pgmq";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IU+i6ONPwtgsFKdzya6E+222ualR66gkbb0lDr+7Rb8=";
++    hash = "sha256-ddlExWqAJXijLl9skEkZu5ZH9X+cTreT38pZ3izt8j0=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/pgmq-extension";
