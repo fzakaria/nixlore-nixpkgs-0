@@ -1,17 +1,15 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] globalplatform: 2.4.0-unstable-2025-03-23 -> 2.4.2
-Date: Mon, 04 Aug 2025 09:41:49 +0000
-Message-ID: <429960.r3083434706@nixpkgs.nixlore.dev>
-In-Reply-To: <429960@nixpkgs.nixlore.dev>
-References: <429960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: fix cuda-aware mpi support
+Date: Mon, 04 Aug 2025 10:44:05 +0000
+Message-ID: <429641.c3150078104@nixpkgs.nixlore.dev>
+In-Reply-To: <429641@nixpkgs.nixlore.dev>
+References: <429641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429960#pullrequestreview-3083434706
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429641#issuecomment-3150078104
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: StarGate01 <StarGate01@users.noreply.github.com>
+@jinluchang could you squash the commits?
