@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ben-Miller0" <Ben-Miller0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiomealie: 0.10.0 -> 0.10.1
-Date: Mon, 04 Aug 2025 13:10:54 +0000
-Message-ID: <430827.merged.1754313054@nixpkgs.nixlore.dev>
-In-Reply-To: <430827@nixpkgs.nixlore.dev>
-References: <430827@nixpkgs.nixlore.dev>
+Subject: Re: kicad: Could not use OpenGL
+Date: Mon, 04 Aug 2025 13:11:15 +0000
+Message-ID: <430923.c3150656603@nixpkgs.nixlore.dev>
+In-Reply-To: <430923@nixpkgs.nixlore.dev>
+References: <430923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430827
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430923#issuecomment-3150656603
+X-GitHub-Login: Ben-Miller0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd33b55c2b5ddd7c10d3aab0a08f06ac5dff0f29.
+There is no ouput in the log to be clear
