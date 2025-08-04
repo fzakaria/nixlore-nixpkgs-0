@@ -1,15 +1,29 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunasvg: 3.3.0 -> 3.4.0
-Date: Mon, 04 Aug 2025 15:48:45 +0000
-Message-ID: <428774.c3151307522@nixpkgs.nixlore.dev>
-In-Reply-To: <428774@nixpkgs.nixlore.dev>
-References: <428774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos/olm: init; nixos/{olm,newt,pangolin,gerbil}: add documentation chapters
+Date: Mon, 04 Aug 2025 16:01:25 +0000
+Message-ID: <428592.rc2251923491@nixpkgs.nixlore.dev>
+In-Reply-To: <428592@nixpkgs.nixlore.dev>
+References: <428592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428774#issuecomment-3151307522
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428592#discussion_r2251923491
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tis merged now
+> diff --git a/nixos/modules/services/networking/pangolin/clients.nix b/nixos/modules/services/networking/pangolin/clients.nix
+> @@ -0,0 +1,232 @@
+> [...]
+> +    };
+> +  });
+> +
+> +  config = mkIf (cfg.newt.enable || cfg.olm.enable) {
+> +    assertions =
+> +      (map
+> +        (pkg: {
+> +          assertion = cfg.${pkg}.enable -> cfg.${pkg}.environmentFile != null;
+
+```suggestion
+          assertion = cfg.${pkg}.environmentFile != null;
+```
