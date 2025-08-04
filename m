@@ -1,17 +1,17 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloop: 2.0.10 -> 2.0.12
-Date: Mon, 04 Aug 2025 11:53:38 +0000
-Message-ID: <429678.c3150305742@nixpkgs.nixlore.dev>
-In-Reply-To: <429678@nixpkgs.nixlore.dev>
-References: <429678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker_28: 28.3.2 -> 28.3.3, docker_25: 25.0.11 -> 25.0.12
+Date: Mon, 04 Aug 2025 11:56:47 +0000
+Message-ID: <429659.c3150314627@nixpkgs.nixlore.dev>
+In-Reply-To: <429659@nixpkgs.nixlore.dev>
+References: <429659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429678#issuecomment-3150305742
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429659#issuecomment-3150314627
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure what it takes to propagate the artifact, if a build is enough, but it doesn't still seem available on unstable yet
-
-I believe `unstable` is updated every 3-4 weeks. I don't know how/who/when. Probably some scheduled automation...
+@sentientmonkey We usually stick to the versions used by upstream, which is still on ` v1.7.27`:
+https://github.com/moby/moby/tree/v28.3.3/hack/dockerfile/install/
+IMO the correct place to bump this dependency would be in the upstream project.
