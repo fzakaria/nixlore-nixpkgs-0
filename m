@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-browser: drop `donteatoreo` from maintainers
-Date: Mon, 04 Aug 2025 15:32:46 +0000
-Message-ID: <430967.c3151259336@nixpkgs.nixlore.dev>
-In-Reply-To: <430967@nixpkgs.nixlore.dev>
-References: <430967@nixpkgs.nixlore.dev>
+Subject: Re: xidlehook: Unmaintained upstream
+Date: Mon, 04 Aug 2025 15:38:03 +0000
+Message-ID: <430931.c3151275434@nixpkgs.nixlore.dev>
+In-Reply-To: <430931@nixpkgs.nixlore.dev>
+References: <430931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430967#issuecomment-3151259336
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430931#issuecomment-3151275434
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll set a reminder to drop the package if no one picks it up by the end of the month
+Possibly relevant: https://github.com/jD91mZM2/xidlehook/network
