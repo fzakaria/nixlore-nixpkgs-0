@@ -1,120 +1,54 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "panicgh" <79252025+panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python3Packages.pynitrokey: 0.9.3 -> 0.10.0
-Date: Tue, 05 Aug 2025 02:52:44 +0000
-Message-ID: <431074.patch.34f9c7ae4fe6@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.fido2: skip device tests (#431308)
+Date: Tue, 05 Aug 2025 02:52:45 +0000
+Message-ID: <431074.patch.2e11500ee74a@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/34f9c7ae4fe62935c8480b30ea899d0aee27738b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/2e11500ee74a6079c6bbddd4d80cd9c79d26614f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Nitrokey/pynitrokey/releases/tag/v0.10.0
+By default, unit tests include hardware authenticator device tests. They
+hang nixpkgs builds for a long time waiting for a touch of the
+authenticator device. Skip such tests to avoid waiting.
 ---
- .../python-modules/pynitrokey/default.nix     | 39 +++++++------------
- 1 file changed, 13 insertions(+), 26 deletions(-)
+ pkgs/development/python-modules/fido2/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
-index 962589b47a4b..187d08594334 100644
---- a/pkgs/development/python-modules/pynitrokey/default.nix
-+++ b/pkgs/development/python-modules/pynitrokey/default.nix
-@@ -4,33 +4,27 @@
+diff --git a/pkgs/development/python-modules/fido2/default.nix b/pkgs/development/python-modules/fido2/default.nix
+index eb93e5a454a9..48bafe381f7d 100644
+--- a/pkgs/development/python-modules/fido2/default.nix
++++ b/pkgs/development/python-modules/fido2/default.nix
+@@ -5,7 +5,6 @@
    fetchPypi,
-   installShellFiles,
-   libnitrokey,
--  flit-core,
--  certifi,
-+  poetry-core,
-   cffi,
-   click,
-   cryptography,
--  ecdsa,
-   fido2,
-+  hidapi,
-   intelhex,
-   nkdfu,
--  python-dateutil,
-   pyusb,
-   requests,
-   tqdm,
-   tlv8,
--  typing-extensions,
--  click-aliases,
-   semver,
-   nethsm,
--  importlib-metadata,
-   nitrokey,
+   poetry-core,
    pyscard,
--  asn1crypto,
+-  pythonOlder,
+   pytestCheckHook,
  }:
  
- let
-   pname = "pynitrokey";
--  version = "0.9.3";
-+  version = "0.10.0";
-   mainProgram = "nitropy";
- in
+@@ -14,8 +13,6 @@ buildPythonPackage rec {
+   version = "2.0.0";
+   pyproject = true;
  
-@@ -40,49 +34,42 @@ buildPythonPackage {
- 
+-  disabled = pythonOlder "3.8";
+-
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-nZBgKJfRIte/KyHqdBLe6spudJW7livyA9OvdZ4/q4o=";
-+    hash = "sha256-Kr6VtBADLvXUva7csbsHujGzBfRG1atJLF7qbIWmToM=";
-   };
+     hash = "sha256-MGHNBec7Og72r8O4A9V8gmqi1qlzLRar1ydzYfWOeWQ=";
+@@ -33,7 +30,10 @@ buildPythonPackage rec {
  
-   nativeBuildInputs = [ installShellFiles ];
+   nativeCheckInputs = [ pytestCheckHook ];
  
--  build-system = [ flit-core ];
-+  build-system = [ poetry-core ];
+-  unittestFlagsArray = [ "-v" ];
++  pytestFlags = [
++    "-v"
++    "--no-device"
++  ];
  
-   dependencies = [
--    certifi
-     cffi
-     click
-     cryptography
--    ecdsa
-     fido2
-+    hidapi
-     intelhex
-     nkdfu
--    python-dateutil
-+    nitrokey
-     pyusb
-     requests
-     tqdm
-     tlv8
--    typing-extensions
--    click-aliases
-     semver
-     nethsm
--    importlib-metadata
--    nitrokey
--    pyscard
--    asn1crypto
-   ];
+   pythonImportsCheck = [ "fido2" ];
  
--  pythonRelaxDeps = true;
-+  optional-dependencies = {
-+    pcsc = [
-+      pyscard
-+    ];
-+  };
- 
--  # pythonRelaxDepsHook runs in postBuild so cannot be used
--  pypaBuildFlags = [ "--skip-dependency-check" ];
-+  pythonRelaxDeps = true;
- 
-   # libnitrokey is not propagated to users of the pynitrokey Python package.
-   # It is only usable from the wrapped bin/nitropy
-   makeWrapperArgs = [ "--set LIBNK_PATH ${lib.makeLibraryPath [ libnitrokey ]}" ];
- 
--  # no tests
--  doCheck = false;
--
-   pythonImportsCheck = [ "pynitrokey" ];
- 
-   postInstall = ''
