@@ -1,31 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php.services.default: init
-Date: Tue, 05 Aug 2025 12:01:27 +0000
-Message-ID: <430490.rc2254135238@nixpkgs.nixlore.dev>
-In-Reply-To: <430490.patch.04b4c3cd17d9@nixpkgs.nixlore.dev>
-References: <430490@nixpkgs.nixlore.dev> <430490.patch.04b4c3cd17d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] execline: add passthru.quoteArgs
+Date: Tue, 05 Aug 2025 12:04:52 +0000
+Message-ID: <430131.rc2254143771@nixpkgs.nixlore.dev>
+In-Reply-To: <430131.patch.6ee284dffdd5@nixpkgs.nixlore.dev>
+References: <430131@nixpkgs.nixlore.dev> <430131.patch.6ee284dffdd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430490#discussion_r2254135238
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430131#discussion_r2254143771
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-> @@ -387,6 +387,10 @@ let
->                in
->                php;
->              inherit ztsSupport;
+> diff --git a/pkgs/development/skaware-packages/execline/default.nix b/pkgs/development/skaware-packages/execline/default.nix
+> @@ -96,4 +96,14 @@ skawarePackages.buildPackage {
+> [...]
+>      };
 > +
-> +            services.default = {
-> +              imports = [ ./service.nix ];
-> +            };
+> +  # Flatten a command-line that uses lists for
+> +  # execline blocks into the quoted block format.
+> +  passthru.quoteArgs =
+> +    let
+> +      f = builtins.foldl' (
+> +        acc: arg: acc ++ (if builtins.isList arg then map (_: " ${_}") (f arg) ++ [ "" ] else [ arg ])
 
-It'd be weird for the `php81.services.default` (an older release) to have the current `php` as its default.
+Let's give this a descriptive or nondescriptive arg name that doesn't start with an `_`.
+
 ```suggestion
-              php-fpm.package = lib.mkDefault finalAttrs.finalPackage;
-            };
+        acc: arg: acc ++ (if builtins.isList arg then map (x: " ${x}") (f arg) ++ [ "" ] else [ arg ])
 ```
-
-`finalAttrs` can be acquired as `mkDerivation (finalAttrs: ...)` above.
