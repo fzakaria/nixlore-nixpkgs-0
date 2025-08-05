@@ -1,38 +1,39 @@
 From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] zombietrackergps: remove rec
-Date: Tue, 05 Aug 2025 04:20:01 +0000
-Message-ID: <431086.patch.12bc7a5e5da3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] zombietrackergps: remove with lib
+Date: Tue, 05 Aug 2025 04:20:02 +0000
+Message-ID: <431086.patch.67d8b9e1757e@nixpkgs.nixlore.dev>
 In-Reply-To: <431086@nixpkgs.nixlore.dev>
 References: <431086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431086/commits/12bc7a5e5da3f5fcc5581484e6db43d0120ee3a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431086/commits/67d8b9e1757e548c22204e52af4a50d8fc6c81d4
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/gis/zombietrackergps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/gis/zombietrackergps/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/gis/zombietrackergps/default.nix b/pkgs/applications/gis/zombietrackergps/default.nix
-index 801095b6e7b1..dc297841eba5 100644
+index dc297841eba5..46660eef0d97 100644
 --- a/pkgs/applications/gis/zombietrackergps/default.nix
 +++ b/pkgs/applications/gis/zombietrackergps/default.nix
-@@ -6,13 +6,13 @@
-   cmake,
-   libsForQt5,
- }:
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "zombietrackergps";
-   version = "1.15";
+@@ -45,12 +45,12 @@ stdenv.mkDerivation {
+     rev-prefix = "v_";
+   };
  
-   src = fetchFromGitLab {
-     owner = "ldutils-projects";
--    repo = pname;
-+    repo = "zombietrackergps";
-     # latest revision is not tagged upstream, use commit sha in the meantime
-     #rev = "v_${version}";
-     rev = "cc75d5744965cc6973323f5bb77f00b0b0153dce";
+-  meta = with lib; {
++  meta = {
+     description = "GPS track manager for Qt using KDE Marble maps";
+     homepage = "https://www.zombietrackergps.net/ztgps/";
+     changelog = "https://www.zombietrackergps.net/ztgps/history.html";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ sohalt ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ sohalt ];
++    platforms = lib.platforms.linux;
+   };
+ }
