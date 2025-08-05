@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudlog: 2.6.20 -> 2.7.0
-Date: Tue, 05 Aug 2025 07:46:14 +0000
-Message-ID: <431106.patch.c2943d8bd964@nixpkgs.nixlore.dev>
-In-Reply-To: <431106@nixpkgs.nixlore.dev>
-References: <431106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.42.2 -> 0.43.0
+Date: Tue, 05 Aug 2025 07:50:23 +0000
+Message-ID: <431102.c3153948539@nixpkgs.nixlore.dev>
+In-Reply-To: <431102@nixpkgs.nixlore.dev>
+References: <431102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431106/commits/c2943d8bd9642392b226696627d30b2ffe839d8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431102#issuecomment-3153948539
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudlog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/cloudlog/package.nix b/pkgs/by-name/cl/cloudlog/package.nix
-index c2336c82ba1b..d16933621601 100644
---- a/pkgs/by-name/cl/cloudlog/package.nix
-+++ b/pkgs/by-name/cl/cloudlog/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "cloudlog";
--  version = "2.6.20";
-+  version = "2.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "magicbug";
-     repo = "Cloudlog";
-     rev = version;
--    hash = "sha256-weCD5CgNarAxQ6LzLQTKjg+p2D/JmlWWpsqMHbnP7Iw=";
-+    hash = "sha256-OP+CUBuc0Zl/cqZlF1Ryo4WlTDEmAflwxpYPJr3BPvg=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431102`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16743409818
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zellij
+- zmate
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zellij
+- zmate
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- zellij
+- zmate
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- zellij
+- zmate
