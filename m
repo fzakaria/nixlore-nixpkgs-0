@@ -1,52 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.13.18 -> 0.13.20
-Date: Tue, 05 Aug 2025 22:51:29 +0000
-Message-ID: <431242.c3156860798@nixpkgs.nixlore.dev>
-In-Reply-To: <431242@nixpkgs.nixlore.dev>
-References: <431242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dte: init at 1.11.1
+Date: Tue, 05 Aug 2025 22:52:37 +0000
+Message-ID: <431127.rc2255493667@nixpkgs.nixlore.dev>
+In-Reply-To: <431127.rc2255033133@nixpkgs.nixlore.dev>
+References: <431127@nixpkgs.nixlore.dev> <431127.rc2255033133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431242#issuecomment-3156860798
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431127#discussion_r2255493667
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/dt/dte/package.nix b/pkgs/by-name/dt/dte/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "dte";
+> +  version = "1.11.1";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "craigbarnes";
+> +    repo = "dte";
+> +    tag = "v${finalAttrs.version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Interesting. Are we discouraging the use of `finalAttrs` for right now?
 
-Command: `nixpkgs-review pr 431242`
-Commit: `41fc0babd1368111d083282c0026b13d5d13e766`
+There's no consensus on that but it for sure adds trouble to overrides.
 
----
-### `x86_64-linux`
+> I personally prefer `src.tag` over `version` because the upstream tag prefix may change in the future, and it's much easier to maintain to have it that way.
 
-  :white_check_mark: 2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
+Could you explain that again? There's also only one use of `src.tag`, in `changelog`. It'll also break when `src` is overridden with something that doesn't use `tag` (`fetchzip`?) but it's probably never done and affects only metadata so it's fine.
