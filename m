@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.webssh: 1.6.2 -> 1.6.3
-Date: Tue, 05 Aug 2025 02:52:16 +0000
-Message-ID: <431074.patch.a7a3a0030952@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.webtest: 3.0.4 -> 3.0.6
+Date: Tue, 05 Aug 2025 02:52:17 +0000
+Message-ID: <431074.patch.5ddc7d276f73@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/a7a3a003095235976d13e5dae1e241f6388782ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/5ddc7d276f732c1f5a16f93c2f85f61280118fe2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/huashengdun/webssh/releases/tag/v1.6.3
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/webssh/default.nix | 4 ++--
+ pkgs/development/python-modules/webtest/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/webssh/default.nix b/pkgs/development/python-modules/webssh/default.nix
-index deb657038054..ae4043556e20 100644
---- a/pkgs/development/python-modules/webssh/default.nix
-+++ b/pkgs/development/python-modules/webssh/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/webtest/default.nix b/pkgs/development/python-modules/webtest/default.nix
+index 1759284570c1..9d5773b6c407 100644
+--- a/pkgs/development/python-modules/webtest/default.nix
++++ b/pkgs/development/python-modules/webtest/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "webssh";
--  version = "1.6.2";
-+  version = "1.6.3";
-   format = "setuptools";
+   pname = "webtest";
+-  version = "3.0.4";
++  version = "3.0.6";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-mRestRJukaf7ti3vIs/MM/R+zpGmK551j5HAM2chBsE=";
-+    hash = "sha256-K85buvIGrTRZEMfk3IAks8QY5oHJ9f8JjxgCvv924QA=";
+-    hash = "sha256-lHeNGaN+Wr1ziNrU2Th0QQ7M7VOhc5qOX/Lby6HPwMQ=";
++    hash = "sha256-Qlb9UkJEj1bFdby5r+J14wWm8HI8SwFDjb3U3VNElEs=";
    };
  
-   patches = [
+   build-system = [ setuptools ];
