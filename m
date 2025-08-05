@@ -1,42 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.wgpu-py: 0.22.2 -> 0.23.0
-Date: Tue, 05 Aug 2025 02:52:18 +0000
-Message-ID: <431074.patch.baed23c5ecd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.whisperx: 3.3.2 -> 3.4.2
+Date: Tue, 05 Aug 2025 02:52:19 +0000
+Message-ID: <431074.patch.adb747c3d1de@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/baed23c5ecd48a6f2f13439992916cdd1b9a4068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/adb747c3d1de6b762b390aaaf1601f2b4006ddc8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pygfx/wgpu-py/blob/v0.23.0/CHANGELOG.md
+https://github.com/m-bain/whisperX/releases/tag/v3.4.2
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/wgpu-py/default.nix | 4 ++--
+ pkgs/development/python-modules/whisperx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
-index e951f5a30933..0760ef3f2270 100644
---- a/pkgs/development/python-modules/wgpu-py/default.nix
-+++ b/pkgs/development/python-modules/wgpu-py/default.nix
-@@ -38,14 +38,14 @@
- }:
+diff --git a/pkgs/development/python-modules/whisperx/default.nix b/pkgs/development/python-modules/whisperx/default.nix
+index e08506532d80..72883f63cf76 100644
+--- a/pkgs/development/python-modules/whisperx/default.nix
++++ b/pkgs/development/python-modules/whisperx/default.nix
+@@ -35,14 +35,14 @@ let
+ in
  buildPythonPackage rec {
-   pname = "wgpu-py";
--  version = "0.22.2";
-+  version = "0.23.0";
+   pname = "whisperx";
+-  version = "3.3.2";
++  version = "3.4.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "pygfx";
-     repo = "wgpu-py";
+     owner = "m-bain";
+     repo = "whisperX";
      tag = "v${version}";
--    hash = "sha256-HGpOEsTj4t57z38qKF6i1oUj7R7aFl8Xgk5y0TtgyMg=";
-+    hash = "sha256-z9MRnhPSI+9lGS0UQ5VnSwdCGdYdNnqlDQmb8JAqmyc=";
+-    hash = "sha256-JJa8gUQjIcgJ5lug3ULGkHxkl66qnXkiUA3SwwUVpqk=";
++    hash = "sha256-7MjrtvZGWfgtdQNotzdVMjj0sYfab/6PLQcZCOoqoNM=";
    };
  
-   postPatch =
+   build-system = [ setuptools ];
