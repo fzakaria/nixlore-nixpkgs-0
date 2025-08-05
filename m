@@ -1,53 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.unstructured: 0.17.2 -> 0.18.12
-Date: Tue, 05 Aug 2025 02:51:57 +0000
-Message-ID: <431074.patch.d4dcf337a6c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.upcloud-api: 2.6.0 -> 2.7.0
+Date: Tue, 05 Aug 2025 02:51:58 +0000
+Message-ID: <431074.patch.14872db2478c@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/d4dcf337a6c9839eea95ae42323e3b1036523ca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/14872db2478c1f3cbc67481ed12a711450662a8b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/UpCloudLtd/upcloud-python-api/blob/v2.7.0/CHANGELOG.md
+
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/unstructured/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/upcloud-api/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unstructured/default.nix b/pkgs/development/python-modules/unstructured/default.nix
-index fb11ac599003..5cd2137eca44 100644
---- a/pkgs/development/python-modules/unstructured/default.nix
-+++ b/pkgs/development/python-modules/unstructured/default.nix
-@@ -116,9 +116,9 @@
-   grpcio,
- }:
- let
--  version = "0.17.2";
-+  version = "0.18.12";
- in
--buildPythonPackage {
-+buildPythonPackage rec {
-   pname = "unstructured";
-   inherit version;
+diff --git a/pkgs/development/python-modules/upcloud-api/default.nix b/pkgs/development/python-modules/upcloud-api/default.nix
+index e4b35381fbd7..2d5c43ecfbdc 100644
+--- a/pkgs/development/python-modules/upcloud-api/default.nix
++++ b/pkgs/development/python-modules/upcloud-api/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "upcloud-api";
+-  version = "2.6.0";
++  version = "2.7.0";
    pyproject = true;
-@@ -127,7 +127,7 @@ buildPythonPackage {
-     owner = "Unstructured-IO";
-     repo = "unstructured";
-     tag = version;
--    hash = "sha256-DbNfhJzpPJObACWSc2r16kjIE2X/CrOCiT7fdgGNwIg=";
-+    hash = "sha256-YZsfpfkvjkNStYhU4lC3I/Hr1ahJ1wccyJ8lckwejaA=";
+ 
+   src = fetchFromGitHub {
+     owner = "UpCloudLtd";
+     repo = "upcloud-python-api";
+     tag = "v${version}";
+-    hash = "sha256-RDGRue9hejNPKIP61GtJHMG5rG3CKvJdsYxVrp6I5W0=";
++    hash = "sha256-YTccjuoagjS/Gllw8VtJ4NFoVqN1YeqXdgHI7BtP98w=";
    };
  
    build-system = [ setuptools ];
-@@ -278,7 +278,7 @@ buildPythonPackage {
-     description = "Open source libraries and APIs to build custom preprocessing pipelines for labeling, training, or production machine learning pipelines";
-     mainProgram = "unstructured-ingest";
-     homepage = "https://github.com/Unstructured-IO/unstructured";
--    changelog = "https://github.com/Unstructured-IO/unstructured/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/Unstructured-IO/unstructured/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ happysalada ];
-   };
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "upcloud_api" ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/UpCloudLtd/upcloud-python-api/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/UpCloudLtd/upcloud-python-api/blob/${src.tag}/CHANGELOG.md";
+     description = "UpCloud API Client";
+     homepage = "https://github.com/UpCloudLtd/upcloud-python-api";
+     license = licenses.mit;
