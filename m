@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rshim-user-space: 2.4.2 -> 2.4.4
-Date: Tue, 05 Aug 2025 15:09:46 +0000
-Message-ID: <431148.merged.1754406586@nixpkgs.nixlore.dev>
-In-Reply-To: <431148@nixpkgs.nixlore.dev>
-References: <431148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] k3s_1_30: 1.30.14+k3s1 -> 1.30.14+k3s2
+Date: Tue, 05 Aug 2025 15:09:47 +0000
+Message-ID: <431198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431148
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431198
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42b0d43baabc79647cb2ecafd7a16ab8cb0eabaf.
+Bot-based backport to `release-25.05`, triggered by a label in #431149.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431198
+base-commit: 97b9f0d4b577592d24f5a40c89877fe61c739cef
