@@ -1,43 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.xarray: 2025.04.0 -> 2025.07.1
-Date: Tue, 05 Aug 2025 02:52:23 +0000
-Message-ID: <431074.patch.030c3b8509bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.xgrammar: 0.1.19 -> 0.1.22
+Date: Tue, 05 Aug 2025 02:52:24 +0000
+Message-ID: <431074.patch.2883cd82a4cc@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/030c3b8509bd6b9327759b976b0a0f2be401b8b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/2883cd82a4cc3e077f8828c168f7471f6b1ff19d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydata/xarray/blob/v2025.07.1/doc/whats-new.rst
+https://github.com/mlc-ai/xgrammar/releases/tag/v0.1.22
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/xarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/xgrammar/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
-index b089e18cb966..012d46b52a06 100644
---- a/pkgs/development/python-modules/xarray/default.nix
-+++ b/pkgs/development/python-modules/xarray/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/xgrammar/default.nix b/pkgs/development/python-modules/xgrammar/default.nix
+index 66022da38e27..9f653da2d179 100644
+--- a/pkgs/development/python-modules/xgrammar/default.nix
++++ b/pkgs/development/python-modules/xgrammar/default.nix
+@@ -25,7 +25,7 @@
  
  buildPythonPackage rec {
-   pname = "xarray";
--  version = "2025.04.0";
-+  version = "2025.07.1";
+   pname = "xgrammar";
+-  version = "0.1.19";
++  version = "0.1.22";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "pydata";
-     repo = "xarray";
+   src = fetchFromGitHub {
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+     repo = "xgrammar";
      tag = "v${version}";
--    hash = "sha256-HEad3+JvLeBl4/vUFzTTdHz3Y4QjwvnycVkb9gV/8Qk=";
-+    hash = "sha256-UvBRGYZFkjxUYT+S4By+7xQZW6h0usQ26iFeJvWcxo0=";
+     fetchSubmodules = true;
+-    hash = "sha256-0b2tJx1D/2X/uosbthHfevUpTCBtuSKNlxOKyidTotA=";
++    hash = "sha256-mz6eabETkAzDoPjXE5VJvgrR1vnXXmx3JO4xZRH4TRQ=";
    };
  
-   postPatch = ''
+   patches = [
+@@ -92,7 +92,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Efficient, Flexible and Portable Structured Generation";
+     homepage = "https://xgrammar.mlc.ai";
+-    changelog = "https://github.com/mlc-ai/xgrammar/releases/tag/v${version}";
++    changelog = "https://github.com/mlc-ai/xgrammar/releases/tag/${src.tag}";
+     license = lib.licenses.asl20;
+   };
+ }
