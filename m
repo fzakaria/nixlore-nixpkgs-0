@@ -1,60 +1,47 @@
-From: "inhji" <inhji@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_ntfy-sh_2.13.0_=E2=86=92_2.14.0?=
-Date: Tue, 05 Aug 2025 09:13:39 +0000
-Message-ID: <431123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ci/pinned: update
+Date: Tue, 05 Aug 2025 09:16:57 +0000
+Message-ID: <431124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431123
-X-GitHub-Login: inhji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431124
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This gives us [Nix 2.30 as `nixVersions.latest`](https://github.com/NixOS/nixpkgs/pull/429084), which enables it for Eval in CI automatically.
 
-- Unstable (25.11)
+It also gives us [markdown-code-runner 0.2.0](https://github.com/NixOS/nixpkgs/pull/427516), which [allows it to run with treefmt](https://github.com/NixOS/nixpkgs/pull/427460).
 
-### Package name
+From the nixpkgs-unstable channel:
+https://hydra.nixos.org/eval/1817362#tabs-inputs
 
-ntfy-sh
+Changes for treefmt-nix:
+https://github.com/numtide/treefmt-nix/compare/421b56313c65a0815a52b424777f55acf0b56ddf...58bd4da459f0a39e506847109a2a5cfceb837796
 
-### Upstream version
+## Things done
 
-2.14.0
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Nixpkgs version
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-2.13.0
-
-### Changelog
-
-https://github.com/binwiederhier/ntfy/releases/tag/v2.14.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@arjan-s @fpletz @matthiasbeyer
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/431123
+GitHub: https://github.com/NixOS/nixpkgs/pull/431124
+base-commit: a7dd6e16cc2aeb57ce8022aa24545e0d37c0b301
