@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: format
-Date: Tue, 05 Aug 2025 12:00:30 +0000
-Message-ID: <428350.c3154920902@nixpkgs.nixlore.dev>
-In-Reply-To: <428350@nixpkgs.nixlore.dev>
-References: <428350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_535: 535.216.01 -> 535.261.03
+Date: Tue, 05 Aug 2025 12:24:31 +0000
+Message-ID: <428379.c3155001352@nixpkgs.nixlore.dev>
+In-Reply-To: <428379@nixpkgs.nixlore.dev>
+References: <428379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428350#issuecomment-3154920902
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428379#issuecomment-3155001352
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I fear we are going to break the branch many times over the next few weeks from stale CI results. Do you know how difficult it would be to get a merge queue going _just_ for formatting/parse checks at first? 🙏
+I've built my system with this update, and will run with it for a few days and merge if I encounter no issues.
 
-Here we go: https://github.com/NixOS/nixpkgs/pull/431146
+As for the idea to remove this legacy version, I found no evidence in the Arch Linux forum that this issue was fixed in the latest nvidia packages, so I tend to keep this legacy version.
