@@ -1,28 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "ayasa520" <ayasa520@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paraview: 5.13.2 -> 6.0.0
-Date: Tue, 05 Aug 2025 05:19:08 +0000
-Message-ID: <429266.rc2253133847@nixpkgs.nixlore.dev>
-In-Reply-To: <429266.rc2252996812@nixpkgs.nixlore.dev>
-References: <429266@nixpkgs.nixlore.dev> <429266.rc2252996812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] waydroid-helper: various fixes
+Date: Tue, 05 Aug 2025 06:09:32 +0000
+Message-ID: <429140.c3153546842@nixpkgs.nixlore.dev>
+In-Reply-To: <429140@nixpkgs.nixlore.dev>
+References: <429140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429266#discussion_r2253133847
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429140#issuecomment-3153546842
+X-GitHub-Login: ayasa520
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/paraview/default.nix b/pkgs/applications/graphics/paraview/default.nix
-> @@ -1,137 +0,0 @@
-> [...]
-> -        matplotlib
-> -        mpi4py
-> -      ]
-> -    ))
-> -  ];
-> -
-> -  # 23k objects, >4h on a normal build slot
-> -  requiredSystemFeatures = [ "big-parallel" ];
+> * Where is the attr, libcap being used?
 
-on x86_64-linux building of vtk-full takes up about 140min while building paraview takes up 35min,
-it wont takes much time if we have binary cache of vtk-full.
+It's not being used anywhere. I added these two dependencies for some unknown reason when I was building the Debian package in the early stages. I will remove them later.
