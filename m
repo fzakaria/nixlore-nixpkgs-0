@@ -1,31 +1,27 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] k3s_1_31: 1.31.10+k3s1 -> 1.31.11+k3s1
-Date: Tue, 05 Aug 2025 16:03:09 +0000
-Message-ID: <431197.r3088836933@nixpkgs.nixlore.dev>
-In-Reply-To: <431197@nixpkgs.nixlore.dev>
-References: <431197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] botan3: 3.8.1 -> 3.9.0; python3Packages.botan3: init at 3.9.0
+Date: Tue, 05 Aug 2025 16:03:14 +0000
+Message-ID: <431175.rc2254734211@nixpkgs.nixlore.dev>
+In-Reply-To: <431175.rc2254714247@nixpkgs.nixlore.dev>
+References: <431175@nixpkgs.nixlore.dev> <431175.rc2254714247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431197#pullrequestreview-3088836933
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431175#discussion_r2254734211
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/botan3/default.nix b/pkgs/development/python-modules/botan3/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    # remove again, when https://github.com/randombit/botan/pull/5040 got
+> +    # merged
+> +    cp ${./pyproject.toml} pyproject.toml
+> +  ''
+> +  + (
+> +    if stdenv.hostPlatform.isDarwin then
+> +      ''
+> +        botanLibPath=$(find ${botan3.out}/lib -name 'libbotan-3.dylib' | head -n1)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431197`
-Commit: `1da97cba67015c9e92c8868807335e544eab6c49`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- k3s_1_31
-
-Reviewed-by: rorosen <rorosen@users.noreply.github.com>
+Thanks for your comment, changed in push.
