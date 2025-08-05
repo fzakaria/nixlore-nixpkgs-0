@@ -1,15 +1,27 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jsonschema-cli: don't use pname in src and switch to finalAttrs
-Date: Tue, 05 Aug 2025 12:36:25 +0000
-Message-ID: <430674.c3155039276@nixpkgs.nixlore.dev>
-In-Reply-To: <430674@nixpkgs.nixlore.dev>
-References: <430674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-manual: ensure kernel-doc.py and split-man.pl are executable for patchShebangs
+Date: Tue, 05 Aug 2025 12:45:26 +0000
+Message-ID: <430879.rc2254237399@nixpkgs.nixlore.dev>
+In-Reply-To: <430879.rc2252775088@nixpkgs.nixlore.dev>
+References: <430879@nixpkgs.nixlore.dev> <430879.rc2252775088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430674#issuecomment-3155039276
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430879#discussion_r2254237399
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all!
+> diff --git a/pkgs/by-name/li/linux-manual/package.nix b/pkgs/by-name/li/linux-manual/package.nix
+> @@ -21,14 +21,17 @@ stdenv.mkDerivation {
+> [...]
+> -      scripts/split-man.pl
+> -  '';
+> +  postPatch =
+> +    let
+> +      scripts = lib.escapeShellArgs [
+> +        "scripts/kernel-doc.py"
+> +        "scripts/split-man.pl"
+> +      ];
+
+Good idea!
