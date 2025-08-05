@@ -1,28 +1,28 @@
-From: "viitorags" <viitorags@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pokemon-colorscripts: init at 0-unstable-2024-10-19
-Date: Tue, 05 Aug 2025 17:48:28 +0000
-Message-ID: <431000.c3156058533@nixpkgs.nixlore.dev>
-In-Reply-To: <431000@nixpkgs.nixlore.dev>
-References: <431000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] docker_28: 28.3.2 -> 28.3.3, docker_25: 25.0.11 -> 25.0.12
+Date: Tue, 05 Aug 2025 18:00:45 +0000
+Message-ID: <430965.c3156090735@nixpkgs.nixlore.dev>
+In-Reply-To: <430965@nixpkgs.nixlore.dev>
+References: <430965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431000#issuecomment-3156058533
-X-GitHub-Login: viitorags
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430965#issuecomment-3156090735
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1. The version in the recipe is "0-unstable-2024-10-19", rename the commit and the PR accordingly.
-> 2. And you ignored this tip
-> 
-> > only 2 commits should remain: new maintainer and, after it, new package
+## `nixpkgs-review` result
 
-All requested changes have been applied:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Commit history cleaned up to only 2 commits (new maintainer, then new package).
+Command: `nixpkgs-review pr 430965`
+Commit: `a4cc05972fc2c684962167e66fedc0452d4a0557`
 
-- Commit and PR titles updated to match the recipe version: 0-unstable-2024-10-19.
+---
+### `x86_64-linux`
 
-Package tested locally and works as expected.
+  :white_check_mark: 2 packages built:
 
-Thank you for your help and guidance! Please let me know if anything else needs to be adjusted.
+- docker_25
+- docker_28
