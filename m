@@ -1,57 +1,42 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sherlock-launcher: fix stack overflow on launch
-Date: Tue, 05 Aug 2025 21:33:51 +0000
-Message-ID: <431274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sherlock-launcher: fix stack overflow on launch
+Date: Tue, 05 Aug 2025 21:33:52 +0000
+Message-ID: <431274.patch.d87223be4b4c@nixpkgs.nixlore.dev>
+In-Reply-To: <431274@nixpkgs.nixlore.dev>
+References: <431274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431274/commits/d87223be4b4cd28feda38966f823e3ab5d34918f
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `wrapGAppsHook`, like upstream uses, to resolve issue that causes a stack overflow on trying to launch the application.
+Add `wrapGAppsHook`, like upstream uses, to resolve issue that causes a
+stack overflow on trying to launch the application.
 
-https://github.com/Skxxtz/sherlock/issues/118
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
+ pkgs/by-name/sh/sherlock-launcher/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431274
-base-commit: ecfe9f5ba4c78f0112993da689650abdae65403f
+diff --git a/pkgs/by-name/sh/sherlock-launcher/package.nix b/pkgs/by-name/sh/sherlock-launcher/package.nix
+index f16eda87dca0..96f481984d75 100644
+--- a/pkgs/by-name/sh/sherlock-launcher/package.nix
++++ b/pkgs/by-name/sh/sherlock-launcher/package.nix
+@@ -13,6 +13,7 @@
+   gdk-pixbuf,
+   librsvg,
+   nix-update-script,
++  wrapGAppsHook4,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -29,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeBuildInputs = [
+     pkg-config
+     glib
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
