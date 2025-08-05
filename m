@@ -1,15 +1,48 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0-nightly-2025-07-27 -> 0-nightly-2025-08-05
-Date: Tue, 05 Aug 2025 21:43:49 +0000
-Message-ID: <431091.c3156740618@nixpkgs.nixlore.dev>
-In-Reply-To: <431091@nixpkgs.nixlore.dev>
-References: <431091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sonarlint-nvim: 0-unstable-2025-05-30 -> 0-unstable-2025-08-02
+Date: Tue, 05 Aug 2025 21:44:12 +0000
+Message-ID: <431261.c3156742421@nixpkgs.nixlore.dev>
+In-Reply-To: <431261@nixpkgs.nixlore.dev>
+References: <431261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431091#issuecomment-3156740618
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431261#issuecomment-3156742421
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ruffle-rs/ruffle/compare/nightly-2025-07-27...nightly-2025-08-05
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431261`
+Commit: `0eaa94fe18f74f4841bd1169c14dccabfc837d6b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sonarlint-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sonarlint-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sonarlint-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sonarlint-nvim
