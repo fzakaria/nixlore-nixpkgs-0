@@ -1,38 +1,27 @@
-From: "J0schu" <Joschu@t-online.de>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.tokyo-night-tmux: update to 1.6.6
-Date: Tue, 05 Aug 2025 21:11:38 +0000
-Message-ID: <431266.patch.59c5ecb31373@nixpkgs.nixlore.dev>
-In-Reply-To: <431266@nixpkgs.nixlore.dev>
-References: <431266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmylua-ls: init at 0.10.0
+Date: Tue, 05 Aug 2025 21:13:30 +0000
+Message-ID: <431263.c3156671062@nixpkgs.nixlore.dev>
+In-Reply-To: <431263@nixpkgs.nixlore.dev>
+References: <431263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431266/commits/59c5ecb3137311049fa6021bbb8675111bcc15f8
-X-GitHub-Login: J0schu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431263#issuecomment-3156671062
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 418bfd083325..8c581310ff8f 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -808,12 +808,12 @@ in
-   tokyo-night-tmux = mkTmuxPlugin {
-     pluginName = "tokyo-night-tmux";
-     rtpFilePath = "tokyo-night.tmux";
--    version = "1.5.3";
-+    version = "1.6.6";
-     src = pkgs.fetchFromGitHub {
-       owner = "janoamaral";
-       repo = "tokyo-night-tmux";
--      rev = "d34f1487b4a644b13d8b2e9a2ee854ae62cc8d0e";
--      hash = "sha256-3rMYYzzSS2jaAMLjcQoKreE0oo4VWF9dZgDtABCUOtY=";
-+      rev = "caf6cbb4c3a32d716dfedc02bc63ec8cf238f632";
-+      hash = "sha256-TOS9+eOEMInAgosB3D9KhahudW2i1ZEH+IXEc0RCpU0=";
-     };
-     meta = with lib; {
-       homepage = "https://github.com/janoamaral/tokyo-night-tmux";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431263`
+Commit: `bcf2a4899b707a480dc55d7c9b161051d280d4a1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- emmylua_ls
