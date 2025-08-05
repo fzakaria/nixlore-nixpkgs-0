@@ -1,39 +1,76 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.librosa: disable failing tests on aarch64-darwin
-Date: Tue, 05 Aug 2025 13:43:05 +0000
-Message-ID: <431166.patch.8e5b9fab8cf6@nixpkgs.nixlore.dev>
-In-Reply-To: <431166@nixpkgs.nixlore.dev>
-References: <431166@nixpkgs.nixlore.dev>
+Subject: graphical installer: fails on low-memory systems
+Date: Tue, 05 Aug 2025 13:43:29 +0000
+Message-ID: <431167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431166/commits/8e5b9fab8cf69678e849f3d13a94da6150b9635c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431167
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/librosa/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/librosa/default.nix b/pkgs/development/python-modules/librosa/default.nix
-index db1e9f5fdae6..76740d890174 100644
---- a/pkgs/development/python-modules/librosa/default.nix
-+++ b/pkgs/development/python-modules/librosa/default.nix
-@@ -107,6 +107,16 @@ buildPythonPackage rec {
-     "test_axis_bound_warning"
-     "test_auto_aspect"
-   ]
-+  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-+    # AssertionError (numerical comparison fails)
-+    "test_beat_track_multi"
-+    "test_beat_track_multi_bpm_vector"
-+    "test_melspectrogram_multi"
-+    "test_melspectrogram_multi_time"
-+    "test_nnls_matrix"
-+    "test_nnls_multiblock"
-+    "test_onset_detect"
-+  ]
-   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-     # Flaky (numerical comparison fails)
-     "test_istft_multi"
+- Unstable (25.11)
+
+### Describe the bug
+
+See example https://discourse.nixos.org/t/install-freezes-at-46/22892
+
+When running on a system with limited memory, the installer may seem to freeze, which is a bad experience.
+
+### Steps to reproduce
+
+Run the installer in a VM with 1 or 2 GB of memory
+
+### Expected behaviour
+
+a clear error message
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+I can see a couple of possible improvements:
+
+* Show an error/warning message on systems where memory is lower than 3GB
+* Configure the OOM killer to be more agressive, so the installation will error instead of getting 'stuck'
+* Configure some utility that shows a notification when memory gets low
+
+### System metadata
+
+n/a
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/431167
