@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etesync-dav: 0.35.0 -> 0.35.1
-Date: Tue, 05 Aug 2025 02:53:22 +0000
-Message-ID: <431076.patch.9e06281127bc@nixpkgs.nixlore.dev>
-In-Reply-To: <431076@nixpkgs.nixlore.dev>
-References: <431076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yadm: 3.3.0 -> 3.5.0
+Date: Tue, 05 Aug 2025 03:11:45 +0000
+Message-ID: <431077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431076/commits/9e06281127bcc8a6a7fac9cadd7759b7e0dd034d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431077
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/etesync-dav/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Closes #430781
 
-diff --git a/pkgs/by-name/et/etesync-dav/package.nix b/pkgs/by-name/et/etesync-dav/package.nix
-index 1044c47c1725..c9cb508296cc 100644
---- a/pkgs/by-name/et/etesync-dav/package.nix
-+++ b/pkgs/by-name/et/etesync-dav/package.nix
-@@ -8,14 +8,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "etesync-dav";
--  version = "0.35.0";
-+  version = "0.35.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "etesync";
-     repo = "etesync-dav";
-     tag = "v${version}";
--    hash = "sha256-CD02nuA9GD/oe7mjExUHIftkPxM1pZQKyDalXSoOhXY=";
-+    hash = "sha256-y4BhU2kSn+RWqc5+pJQFhbwfat9cMWD0ED0EXJp25cY=";
-   };
- 
-   build-system = with python3Packages; [ setuptools ];
+Also:
+- track TheLocehiliosan/yadm now redirecting to yadm-dev/yadm (new maintainer: https://github.com/yadm-dev/yadm/discussions/500)
+- track nixpkgs reformat in some commented out lines that document dependencies we can't handle yet
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431077
+base-commit: 00062901a2580b8bbc0acb94c49fb9922e905a25
