@@ -1,55 +1,47 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tuned: enable upower with tuned-ppd
-Date: Tue, 05 Aug 2025 11:48:50 +0000
-Message-ID: <431145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tuned: enable upower with tuned-ppd
+Date: Tue, 05 Aug 2025 11:48:51 +0000
+Message-ID: <431145.patch.8f2a71ff49f8@nixpkgs.nixlore.dev>
+In-Reply-To: <431145@nixpkgs.nixlore.dev>
+References: <431145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431145/commits/8f2a71ff49f8da7bda8f8456075e98d859821417
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes: #431105
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/hardware/tuned.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431145
-base-commit: 917ad5aec4a2eac6a4c3257842e8ee4f1f9839c2
+diff --git a/nixos/modules/services/hardware/tuned.nix b/nixos/modules/services/hardware/tuned.nix
+index 877170605ab1..1ce62f6ff011 100644
+--- a/nixos/modules/services/hardware/tuned.nix
++++ b/nixos/modules/services/hardware/tuned.nix
+@@ -172,6 +172,11 @@ in
+         assertion = cfg.settings.dynamic_tuning -> cfg.settings.daemon;
+         message = "`services.tuned.settings.dynamic_tuning` requires `services.tuned.settings.daemon` to be `true`.";
+       }
++
++      {
++        assertion = cfg.ppdSupport -> config.services.upower.enable;
++        message = "`services.tuned.ppdSupport` requires `services.upower` to be enabled.";
++      }
+     ]
+     # Declare service conflicts, also sourced from `tuned.service`
+     ++
+@@ -218,6 +223,11 @@ in
+       # Many DEs (like GNOME and KDE Plasma) enable PPD by default
+       # Let's try to make it easier to transition by only enabling this module
+       power-profiles-daemon.enable = false;
++
++      # NOTE: Required by `tuned-ppd` for handling power supply changes
++      # (i.e., `services.tuned.ppdSettings.main.battery_detection`)
++      # https://github.com/NixOS/nixpkgs/issues/431105
++      upower.enable = lib.mkIf cfg.ppdSupport true;
+     };
+ 
+     systemd = {
