@@ -1,19 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sipsimple: init at 5.3.3.2
-Date: Tue, 05 Aug 2025 16:25:32 +0000
-Message-ID: <428896.c3155815182@nixpkgs.nixlore.dev>
-In-Reply-To: <428896@nixpkgs.nixlore.dev>
-References: <428896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlitebrowser: use qscintilla from nixpkgs
+Date: Tue, 05 Aug 2025 16:34:35 +0000
+Message-ID: <428604.rc2254806011@nixpkgs.nixlore.dev>
+In-Reply-To: <428604.rc2248231082@nixpkgs.nixlore.dev>
+References: <428604@nixpkgs.nixlore.dev> <428604.rc2248231082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428896#issuecomment-3155815182
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428604#discussion_r2254806011
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't run `nix-locate` atm, but Portage File List [told me](https://www.portagefilelist.de/?fs=emmintrin.h#panchor) that this header is in GCC and Clang. Maybe adding `stdenv.cc.cc` to `buildInputs` will help?
+> diff --git a/pkgs/by-name/sq/sqlitebrowser/package.nix b/pkgs/by-name/sq/sqlitebrowser/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  pkg-config,
+> +  libsForQt5,
+> +  sqlcipher,
+> +}:
+> +
+> +let
+> +  # upstream has adopted qt6, but no released version supports it
+> +  qt' = libsForQt5;
 
-edit: nope, it didn't
-- https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16755430705/job/47436719297
-- https://github.com/acid-bong/nixpkgs/commit/638e470a1cddc61c2d3b4a13de9b71a8e20f7517
+Yes, but that only gives us the qt5 distribution and not the packages scoped under it. Just like the difference between `qt6` and `qt6Packages`.
