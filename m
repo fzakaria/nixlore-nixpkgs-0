@@ -1,27 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tests: run more of them in ci and hydra
-Date: Tue, 05 Aug 2025 09:39:34 +0000
-Message-ID: <428706.rc2253748266@nixpkgs.nixlore.dev>
-In-Reply-To: <428706.rc2251947935@nixpkgs.nixlore.dev>
-References: <428706@nixpkgs.nixlore.dev> <428706.rc2251947935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos/olm: init; nixos/{olm,newt,pangolin,gerbil}: add documentation chapters
+Date: Tue, 05 Aug 2025 09:49:16 +0000
+Message-ID: <428592.rc2253782988@nixpkgs.nixlore.dev>
+In-Reply-To: <428592.rc2251924823@nixpkgs.nixlore.dev>
+References: <428592@nixpkgs.nixlore.dev> <428592.rc2251924823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428706#discussion_r2253748266
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428592#discussion_r2253782988
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
-> @@ -222,5 +222,10 @@ in
+> diff --git a/nixos/modules/services/networking/pangolin/clients.nix b/nixos/modules/services/networking/pangolin/clients.nix
+> @@ -0,0 +1,232 @@
 > [...]
->    );
->  
-> -  inherit mbuffer sanity;
-> +  sanity = pkgs.buildEnv {
-> +    name = "sanity";
-> +    paths = sanity;
-> +    ignoreCollisions = true;
-> +  };
+> +        [
+> +          "newt"
+> +          "olm"
+> +        ]
+> +      )
+> +      ++ [
+> +        {
+> +          assertion = cfg.newt.enable -> !cfg.olm.enable;
 
-Yeah we could also do that.
+I don't care enough to defend either approach so I'll go with your proposed change.
