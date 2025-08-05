@@ -1,12 +1,12 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emmylua-doc-cli: init at 0.10.0
-Date: Tue, 05 Aug 2025 21:20:09 +0000
-Message-ID: <431265.r3089765780@nixpkgs.nixlore.dev>
-In-Reply-To: <431265@nixpkgs.nixlore.dev>
-References: <431265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmylua-check: init at 0.10.0
+Date: Tue, 05 Aug 2025 21:20:33 +0000
+Message-ID: <431264.r3089766677@nixpkgs.nixlore.dev>
+In-Reply-To: <431264@nixpkgs.nixlore.dev>
+References: <431264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431265#pullrequestreview-3089765780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431264#pullrequestreview-3089766677
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
