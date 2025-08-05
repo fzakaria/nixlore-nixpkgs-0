@@ -1,19 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: veloren
-Date: Tue, 05 Aug 2025 00:24:46 +0000
-Message-ID: <431034.c3152872011@nixpkgs.nixlore.dev>
-In-Reply-To: <431034@nixpkgs.nixlore.dev>
-References: <431034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: disable auto-update
+Date: Tue, 05 Aug 2025 00:34:58 +0000
+Message-ID: <431022.rc2252846640@nixpkgs.nixlore.dev>
+In-Reply-To: <431022.rc2252724589@nixpkgs.nixlore.dev>
+References: <431022@nixpkgs.nixlore.dev> <431022.rc2252724589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431034#issuecomment-3152872011
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431022#discussion_r2252846640
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felbinger update your branch, you're still building veloren 0.16.0.
+> diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+> @@ -81,6 +81,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
+>        nixos-test-driver-busybox = nixosTests.nixos-test-driver.busybox;
+>      };
+> +    # Updating ruff are merged into staging-next due to NixOS tests. Disabling r-ryantm update bot:
 
-There's something wonky with that archive, in fact I had to restart the build a couple of times when building locally, once the hash even changed and then went back to the original value.
+as per https://matrix.to/#/!UNVBThoJtlIiVwiDjU:nixos.org/$turTmiP_ee5CDBl_02LOR_asjbogNvCIbffp6FcRiZw?via=nixos.org&via=matrix.org&via=tchncs.de
 
-My bet is that gitlab is rate limiting this archive so much (because it's large) that a middlebox is closing the connection midway because it thinks it's broken.
+if there is no active staging-next cycle, updates should go to staging
