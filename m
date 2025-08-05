@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.12.4 -> 0.12.5
-Date: Tue, 05 Aug 2025 19:42:49 +0000
-Message-ID: <428276.closed.1754422969@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 19:42:50 +0000
+Message-ID: <428276.reopened.1754422970@nixpkgs.nixlore.dev>
 In-Reply-To: <428276@nixpkgs.nixlore.dev>
 References: <428276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
