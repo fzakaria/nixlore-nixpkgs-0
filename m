@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-desktop-portal-termfilechooser: 1.1.1 -> 1.2.0
-Date: Tue, 05 Aug 2025 22:54:22 +0000
-Message-ID: <431290.patch.5dd1a9f85d71@nixpkgs.nixlore.dev>
-In-Reply-To: <431290@nixpkgs.nixlore.dev>
-References: <431290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hf-xet: 1.1.5 -> 1.1.7
+Date: Tue, 05 Aug 2025 22:56:21 +0000
+Message-ID: <431291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431290/commits/5dd1a9f85d71cd8f074e06e3f36894c7d7487a5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431291
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/xd/xdg-desktop-portal-termfilechooser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix
-index d0a5f94eb8a6..ca19d549ebd9 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix
-@@ -13,13 +13,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-desktop-portal-termfilechooser";
--  version = "1.1.1";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "hunkyburrito";
-     repo = "xdg-desktop-portal-termfilechooser";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aqFaf87f0Th9MRzLthCnTuw41R2B5z0hx7dAaZ/KEWo=";
-+    hash = "sha256-3w6O9Su9COz5dKM8O8wGhSPJ4Cdb9nCU8oIBvuC6qC4=";
-   };
- 
-   nativeBuildInputs = [
+Diff: https://github.com/huggingface/xet-core/compare/refs/tags/v1.1.5...refs/tags/v1.1.7
+Changelogs:
+- https://github.com/huggingface/xet-core/releases/tag/v1.1.6
+- https://github.com/huggingface/xet-core/releases/tag/v1.1.7
+
+---
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431291
+base-commit: fbc97dcd59efee1f713e974eccac8513b117c76f
