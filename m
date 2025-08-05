@@ -1,15 +1,17 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homarr: init at 1.31.0
-Date: Tue, 05 Aug 2025 16:49:31 +0000
-Message-ID: <430235.c3155884592@nixpkgs.nixlore.dev>
-In-Reply-To: <430235@nixpkgs.nixlore.dev>
-References: <430235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11.open: allow usage with PREEMPT_RT
+Date: Tue, 05 Aug 2025 17:12:12 +0000
+Message-ID: <430516.r3089079044@nixpkgs.nixlore.dev>
+In-Reply-To: <430516@nixpkgs.nixlore.dev>
+References: <430516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430235#issuecomment-3155884592
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430516#pullrequestreview-3089079044
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, i'll review the package in a couple hours and am willing to help make the module too :)
+Approved.
+
+Reviewed-by: Kiskae <Kiskae@users.noreply.github.com>
