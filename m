@@ -1,19 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {nukeReferences,removeReferencesTo}: simplify and fix quoting
-Date: Tue, 05 Aug 2025 17:14:26 +0000
-Message-ID: <430768.r3089086126@nixpkgs.nixlore.dev>
-In-Reply-To: <430768@nixpkgs.nixlore.dev>
-References: <430768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/console: start vconsole-setup service after local-fs.target
+Date: Tue, 05 Aug 2025 17:17:50 +0000
+Message-ID: <430883.c3155971639@nixpkgs.nixlore.dev>
+In-Reply-To: <430883@nixpkgs.nixlore.dev>
+References: <430883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430768#pullrequestreview-3089086126
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430883#issuecomment-3155971639
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I am also using bcachefs if that's a factor. 
 
-Changes LGTM; restarted a `x86_64-darwin` build which failed for normal flaky reasons and initiated a `x86_64-linux` build. Plan to merge when those complete successfully.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Do the paths actually exist on disk? bcachefs is experimental. Maybe you have data loss?
