@@ -1,17 +1,19 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] k3s_1_33: 1.33.2+k3s1 -> 1.33.3+k3s1
-Date: Tue, 05 Aug 2025 19:50:40 +0000
-Message-ID: <431193.r3089524695@nixpkgs.nixlore.dev>
-In-Reply-To: <431193@nixpkgs.nixlore.dev>
-References: <431193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srcOnly: add warning for usage with non-stdenv derivations
+Date: Tue, 05 Aug 2025 19:50:41 +0000
+Message-ID: <431189.r3089524014@nixpkgs.nixlore.dev>
+In-Reply-To: <431189@nixpkgs.nixlore.dev>
+References: <431189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431193#pullrequestreview-3089524695
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431189#pullrequestreview-3089524014
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: rorosen <rorosen@users.noreply.github.com>
+LGTM in principle
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
