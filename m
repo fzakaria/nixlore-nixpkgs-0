@@ -1,47 +1,108 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seiri: init at 0.4.3
-Date: Tue, 05 Aug 2025 06:26:58 +0000
-Message-ID: <431095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seiri: init at 0.4.3
+Date: Tue, 05 Aug 2025 06:26:59 +0000
+Message-ID: <431095.patch.cfcb0b4149a7@nixpkgs.nixlore.dev>
+In-Reply-To: <431095@nixpkgs.nixlore.dev>
+References: <431095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431095/commits/cfcb0b4149a76cf084155cd34c66556acb6983d1
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/se/seiri/package.nix | 83 +++++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/se/seiri/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431095
-base-commit: f99df79a79b8451eb560e537ecff44ccfa96b95b
+diff --git a/pkgs/by-name/se/seiri/package.nix b/pkgs/by-name/se/seiri/package.nix
+new file mode 100644
+index 000000000000..b68b400aa54f
+--- /dev/null
++++ b/pkgs/by-name/se/seiri/package.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  openssl,
++  fontconfig,
++  libGL,
++  libxkbcommon,
++  vulkan-loader,
++  wayland,
++  libx11,
++  libxcursor,
++  libxi,
++  libxrandr,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "seiri";
++  version = "0.4.3";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "tarolling";
++    repo = "seiri";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-8iptlPQQ5vYz2ZAlD/gcTmbpS1VKsf5qqozS7oaLdR8=";
++  };
++
++  cargoHash = "sha256-1Ri9+ZJpa/XWIj7iVer61v/boICIr9T7QOouOAAKj/0=";
++
++  # Drop the GitHub update check after every run and the self-update flag
++  postPatch = ''
++    substituteInPlace src/main.rs \
++      --replace-fail "use seiri_cli::update;" "" \
++      --replace-fail "update::notify_if_update_available();" "" \
++      --replace-fail "/// Update the binary to the latest GitHub release" \
++        "/// Disabled; update seiri through Nix" \
++      --replace-fail "return update::run_self_update(verbose);" \
++        'return Err("self-update is disabled; update seiri through Nix".into());'
++  '';
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    fontconfig
++    openssl
++  ];
++
++  # PNG export cannot find a system font through Core Text in the Darwin sandbox
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    "--skip=tests::test_cpp_export_svg_and_png"
++  ];
++
++  # eframe loads the windowing and graphics libraries at runtime
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    patchelf --add-rpath ${
++      lib.makeLibraryPath [
++        libGL
++        libxkbcommon
++        vulkan-loader
++        wayland
++        libx11
++        libxcursor
++        libxi
++        libxrandr
++      ]
++    } $out/bin/seiri-cli
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Language-agnostic project visualization tool";
++    homepage = "https://github.com/tarolling/seiri";
++    changelog = "https://github.com/tarolling/seiri/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "seiri-cli";
++  };
++})
