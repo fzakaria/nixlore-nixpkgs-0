@@ -1,27 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dte: init at 1.11.1
-Date: Tue, 05 Aug 2025 09:42:17 +0000
-Message-ID: <431127.rc2253757288@nixpkgs.nixlore.dev>
-In-Reply-To: <431127.rc2253725932@nixpkgs.nixlore.dev>
-References: <431127@nixpkgs.nixlore.dev> <431127.rc2253725932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-dali: init at 0.11
+Date: Tue, 05 Aug 2025 09:49:31 +0000
+Message-ID: <431120.r3087485450@nixpkgs.nixlore.dev>
+In-Reply-To: <431120@nixpkgs.nixlore.dev>
+References: <431120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431127#discussion_r2253757288
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431120#pullrequestreview-3087485450
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dt/dte/package.nix b/pkgs/by-name/dt/dte/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  nix-update-script,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "dte";
-> +  version = "1.11.1";
-> +
-> +  src = fetchFromGitLab {
+Approved.
 
-Thanks for the tip!  However, I much prefer using `fetchFromGitLab` in this case, since the rest of the derivation relies a lot on `finalAttrs.src.tag`, and perhaps it's easier for `nix-update-script` if I do it this way.
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
