@@ -1,55 +1,35 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgejo-runner: update changelog url
-Date: Tue, 05 Aug 2025 08:54:41 +0000
-Message-ID: <431121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo-runner: update changelog url
+Date: Tue, 05 Aug 2025 08:54:42 +0000
+Message-ID: <431121.patch.25c449ea8cf2@nixpkgs.nixlore.dev>
+In-Reply-To: <431121@nixpkgs.nixlore.dev>
+References: <431121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431121/commits/25c449ea8cf2c935ae1b421220dbb0f3f0f19f27
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since v9, the changelog is contained in the release (tag) itself and not a separate file anymore.
+Since v9, the changelog is contained in the release (tag) itself and not
+a separate file anymore.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
+ pkgs/by-name/fo/forgejo-runner/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431121
-base-commit: a4241fbafabaeb5e3fd153917a346d56b729ddaa
+diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
+index 12f0c0cd5ec7..63d25c37dead 100644
+--- a/pkgs/by-name/fo/forgejo-runner/package.nix
++++ b/pkgs/by-name/fo/forgejo-runner/package.nix
+@@ -93,7 +93,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Runner for Forgejo based on act";
+     homepage = "https://code.forgejo.org/forgejo/runner";
+-    changelog = "https://code.forgejo.org/forgejo/runner/src/tag/${src.rev}/RELEASE-NOTES.md";
++    changelog = "https://code.forgejo.org/forgejo/runner/releases/tag/${src.rev}";
+     license = licenses.mit;
+     maintainers = with maintainers; [
+       adamcstephens
