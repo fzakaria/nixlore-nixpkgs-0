@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdl3: 3.2.18 -> 3.2.20
-Date: Tue, 05 Aug 2025 14:11:36 +0000
-Message-ID: <431182.closed.1754403096@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 14:11:37 +0000
+Message-ID: <431182.reopened.1754403097@nixpkgs.nixlore.dev>
 In-Reply-To: <431182@nixpkgs.nixlore.dev>
 References: <431182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
