@@ -1,67 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python3Packages.total-connect-client: 2025.1.4 -> 2025.5
-Date: Tue, 05 Aug 2025 02:51:21 +0000
-Message-ID: <431074.patch.84a5d0c62abb@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python3Packages.tox: 4.26.0 -> 4.28.4
+Date: Tue, 05 Aug 2025 02:51:22 +0000
+Message-ID: <431074.patch.5f1b2e9e24f0@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/84a5d0c62abbccfa204fbc7fb38788a9b079e246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/5f1b2e9e24f0e5a0377d956ee4f50a55f657e86d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/craigjmidwinter/total-connect-client/releases/tag/2025.5
+https://github.com/tox-dev/tox/releases/tag/4.28.4
 
 This commit was automatically generated using update-python-libraries.
 ---
- .../python-modules/total-connect-client/default.nix       | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/total-connect-client/default.nix b/pkgs/development/python-modules/total-connect-client/default.nix
-index 79c1d1860437..5f61748dc1fc 100644
---- a/pkgs/development/python-modules/total-connect-client/default.nix
-+++ b/pkgs/development/python-modules/total-connect-client/default.nix
-@@ -7,13 +7,14 @@
-   pytestCheckHook,
-   pythonOlder,
-   requests-mock,
-+  requests-oauthlib,
-   setuptools,
-   zeep,
- }:
+diff --git a/pkgs/development/python-modules/tox/default.nix b/pkgs/development/python-modules/tox/default.nix
+index 0427ed68a800..93be8bfdb688 100644
+--- a/pkgs/development/python-modules/tox/default.nix
++++ b/pkgs/development/python-modules/tox/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "total-connect-client";
--  version = "2025.1.4";
-+  version = "2025.5";
-   pyproject = true;
+   pname = "tox";
+-  version = "4.26.0";
++  version = "4.28.4";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.10";
-@@ -22,7 +23,7 @@ buildPythonPackage rec {
-     owner = "craigjmidwinter";
-     repo = "total-connect-client";
+   src = fetchFromGitHub {
+     owner = "tox-dev";
+     repo = "tox";
      tag = version;
--    hash = "sha256-zzSYi/qhHmugH30bnYHK9lCBVN5wuv6n9rvaZC/sIag=";
-+    hash = "sha256-xVpR5gd185eZBoqUhVVcFGPbPFjCavwOZP7yFObzGic=";
+-    hash = "sha256-VySdeZDC71vi2mOtjdFJ4iCSpWbFEW3nzrVucPUz/oc=";
++    hash = "sha256-EKJsFf4LvfDi3OL6iNhKEBl5zlpdLET9RkfHEP7E9xU=";
    };
  
-   build-system = [ setuptools ];
-@@ -32,6 +33,7 @@ buildPythonPackage rec {
-   dependencies = [
-     pycryptodome
-     pyjwt
-+    requests-oauthlib
-     zeep
-   ];
- 
-@@ -45,7 +47,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Interact with Total Connect 2 alarm systems";
-     homepage = "https://github.com/craigjmidwinter/total-connect-client";
--    changelog = "https://github.com/craigjmidwinter/total-connect-client/releases/tag/${version}";
-+    changelog = "https://github.com/craigjmidwinter/total-connect-client/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
-   };
+   postPatch = ''
