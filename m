@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openimageio: 3.0.8.1 -> 3.0.9.0
-Date: Tue, 05 Aug 2025 01:47:10 +0000
-Message-ID: <430229.c3152996314@nixpkgs.nixlore.dev>
-In-Reply-To: <430229@nixpkgs.nixlore.dev>
-References: <430229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.pytest-datadir: 1.7.2 -> 1.8.0
+Date: Tue, 05 Aug 2025 02:00:17 +0000
+Message-ID: <430488.merged.1754359217@nixpkgs.nixlore.dev>
+In-Reply-To: <430488@nixpkgs.nixlore.dev>
+References: <430488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430229#issuecomment-3152996314
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430488
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into python-updates as .
