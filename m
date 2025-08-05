@@ -1,27 +1,23 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homarr: init at 1.31.0
-Date: Mon, 04 Aug 2025 23:27:18 +0000
-Message-ID: <430235.rc2252786007@nixpkgs.nixlore.dev>
-In-Reply-To: <430235.patch.714bda6a2b37@nixpkgs.nixlore.dev>
-References: <430235@nixpkgs.nixlore.dev> <430235.patch.714bda6a2b37@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: standardize descriptions according to style guide
+Date: Tue, 05 Aug 2025 01:39:39 +0000
+Message-ID: <430180.rc2252910038@nixpkgs.nixlore.dev>
+In-Reply-To: <430180.rc2250659625@nixpkgs.nixlore.dev>
+References: <430180@nixpkgs.nixlore.dev> <430180.rc2250659625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430235#discussion_r2252786007
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430180#discussion_r2252910038
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/homarr/package.nix b/pkgs/by-name/ho/homarr/package.nix
-> @@ -0,0 +1,186 @@
-> [...]
-> +
-> +  patches = [
-> +    # nextjs tries to download google fonts from the internet during buildPhase and fails in Nix sandbox.
-> +    # We patch the code to expect a local font from src/app/Inter.ttf that we load from Nixpkgs in preBuild phase.
-> +    ./0001-font-replace-remote-google-font-with-local.patch
-> +    ./0002-ports-allow-variable-ports-for-web-and-websockets.patch
-> +    ./0003-redis-allow-custom-db.patch
-> +    ./0004-nodejs-relax-dep-to-22.17.patch
+> diff --git a/pkgs/by-name/ch/checkinstall/package.nix b/pkgs/by-name/ch/checkinstall/package.nix
+> @@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = {
+>      homepage = "https://checkinstall.izto.org/";
+> -    description = "Tool for automatically generating Slackware, RPM or Debian packages when doing `make install'";
+> +    description = "Tool for automatically generating Slackware, RPM or Debian packages when doing `make install`";
 
-wonder if there's a better way to relax the `engine` key in package.json to `nodejs.version`. Maybe I just need to do a replace on the engine? 22.18 isn't in yet and this'll likely continue to be an issue.
+Sometimes we use single quotes, sometimes we use backticks, this one uses a backtick and a single quote, so I arbitrarily chose backtick.
