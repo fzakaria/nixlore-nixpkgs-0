@@ -1,62 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.youtube-transcript-api: 1.0.3 -> 1.2.2
-Date: Tue, 05 Aug 2025 02:52:30 +0000
-Message-ID: <431074.patch.95953278141a@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.z3c-checkversions: 2.1 -> 3.0
+Date: Tue, 05 Aug 2025 02:52:31 +0000
+Message-ID: <431074.patch.aca264faf364@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/95953278141a1cd4106cb02033ccfe535ed38bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/aca264faf364f8347a77ccd87001beca111650ee
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jdepoix/youtube-transcript-api/releases/tag/v1.2.2
+https://github.com/zopefoundation/z3c.checkversions/blob/3.0/CHANGES.rst
 
 This commit was automatically generated using update-python-libraries.
 ---
- .../youtube-transcript-api/default.nix           | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/z3c-checkversions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/youtube-transcript-api/default.nix b/pkgs/development/python-modules/youtube-transcript-api/default.nix
-index 4942bd2492bc..fe35393e7f92 100644
---- a/pkgs/development/python-modules/youtube-transcript-api/default.nix
-+++ b/pkgs/development/python-modules/youtube-transcript-api/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/z3c-checkversions/default.nix b/pkgs/development/python-modules/z3c-checkversions/default.nix
+index 400d22584451..838192b4b258 100644
+--- a/pkgs/development/python-modules/z3c-checkversions/default.nix
++++ b/pkgs/development/python-modules/z3c-checkversions/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "youtube-transcript-api";
--  version = "1.0.3";
-+  version = "1.2.2";
-   pyproject = true;
+   pname = "z3c-checkversions";
+-  version = "2.1";
++  version = "3.0";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "jdepoix";
-     repo = "youtube-transcript-api";
-     tag = "v${version}";
--    hash = "sha256-MDa19rI5DaIzrrEt7uNQ5+xSFkRXI5iwt/u5UNvT1f4=";
-+    hash = "sha256-nr8WeegMv7zSqlzcLSG224O9fRXA6jIlYQN4vV6lW24=";
+   # distutils usage
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     inherit version;
+     pname = "z3c.checkversions";
+-    hash = "sha256-j5So40SyJf7XfCz3P9YFR/6z94up3LY2/dfEmmIbxAk=";
++    hash = "sha256-VMGSlocgEddBrUT0A4ihtCdhSbirWYe9FmQ0QyOGOEs=";
    };
  
-   build-system = [ poetry-core ];
-@@ -40,6 +40,18 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  preCheck = ''
-+    export PATH=$out/bin:$PATH
-+  '';
-+
-+  disabledTests = [
-+    # network access
-+    "test_fetch__create_consent_cookie_if_needed"
-+    "test_fetch__with_generic_proxy_reraise_when_blocked"
-+    "test_fetch__with_proxy_retry_when_blocked"
-+    "test_fetch__with_webshare_proxy_reraise_when_blocked"
-+  ];
-+
-   pythonImportsCheck = [ "youtube_transcript_api" ];
- 
-   meta = with lib; {
+   propagatedBuildInputs = [ zc-buildout ];
