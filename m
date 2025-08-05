@@ -1,42 +1,55 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: 20.15.0 -> 20.15.1
-Date: Tue, 05 Aug 2025 10:21:58 +0000
-Message-ID: <431089.r3087644126@nixpkgs.nixlore.dev>
-In-Reply-To: <431089@nixpkgs.nixlore.dev>
-References: <431089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lerobot: init at 0.3.3
+Date: Tue, 05 Aug 2025 10:23:11 +0000
+Message-ID: <431132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431089#pullrequestreview-3087644126
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431132
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-#### Review per https://github.com/NixOS/nixpkgs/tree/5b09dc45f24cf32316283e62aec81ffee3c3e376/pkgs#package-updates
+Add [lerobot](https://github.com/huggingface/lerobot), a python ecosystem for learning robot behaviors.
 
-##### Reviewed points
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Built/tested with `asterisk_{18,20,22}` (as applicable), with the commit cherry-picked onto [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/5b09dc45f24cf32316283e62aec81ffee3c3e376):
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on `x86_64-linux`
-- [ ] executables tested on ARCHITECTURE
-- [x] any change of upstream are verified  (*none*)
-- [x] the motives for any special packaging choices are documented  (*none*)
-- [ ] all depending packages build   (*already done by @r-ryantm*)
-- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed  (*none*)
-- [x] patches that are remotely available are fetched rather than vendored  (*none*)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-More:
+---
 
-- [x] license still matches upstream
-- [x] sent/received some faxes with iaxmodem, using dailplan functions `Busy`, `Wait`, `Answer`, `Playback`, `Goto`, `Dial`
+Add a :+1: [reaction] to [pull requests you find important].
 
-##### Comments
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-According to https://www.asterisk.org/asterisk-news/asterisk-security-releases-22-5-1-21-10-1-20-15-1-18-26-3-certified-20-7-cert7/ , this "security release" fixes [GHSA-mrq5-74j5-f5cr](https://github.com/asterisk/asterisk/security/advisories/GHSA-mrq5-74j5-f5cr) and [GHSA-v9q8-9j8m-5xwp](https://github.com/asterisk/asterisk/security/advisories/GHSA-v9q8-9j8m-5xwp)
-
-Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431132
+base-commit: 7f2d963f4fb13a00afacbc82f9f17491d33bb112
