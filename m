@@ -1,54 +1,79 @@
-From: "panicgh" <79252025+panicgh@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.fido2: skip device tests (#431308)
-Date: Tue, 05 Aug 2025 02:52:45 +0000
-Message-ID: <431074.patch.2e11500ee74a@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.psycopg: relax deps and clean up
+Date: Tue, 05 Aug 2025 02:52:46 +0000
+Message-ID: <431074.patch.44e023f9654b@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/2e11500ee74a6079c6bbddd4d80cd9c79d26614f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/44e023f9654bce3301a2ba27efdf476a1b05aa98
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, unit tests include hardware authenticator device tests. They
-hang nixpkgs builds for a long time waiting for a touch of the
-authenticator device. Skip such tests to avoid waiting.
 ---
- pkgs/development/python-modules/fido2/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/psycopg/default.nix            | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fido2/default.nix b/pkgs/development/python-modules/fido2/default.nix
-index eb93e5a454a9..48bafe381f7d 100644
---- a/pkgs/development/python-modules/fido2/default.nix
-+++ b/pkgs/development/python-modules/fido2/default.nix
-@@ -5,7 +5,6 @@
-   fetchPypi,
-   poetry-core,
-   pyscard,
+diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
+index d1812889b663..d50a40738b06 100644
+--- a/pkgs/development/python-modules/psycopg/default.nix
++++ b/pkgs/development/python-modules/psycopg/default.nix
+@@ -4,7 +4,6 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   fetchurl,
 -  pythonOlder,
-   pytestCheckHook,
- }:
+   replaceVars,
  
-@@ -14,8 +13,6 @@ buildPythonPackage rec {
-   version = "2.0.0";
-   pyproject = true;
+   # build
+@@ -69,6 +68,9 @@ let
+     # move into source root after patching
+     postPatch = ''
+       cd psycopg_c
++
++      substituteInPlace pyproject.toml \
++        --replace-fail "Cython >= 3.0.0, < 3.1.0" "Cython"
+     '';
  
--  disabled = pythonOlder "3.8";
+     nativeBuildInputs = [
+@@ -116,9 +118,7 @@ in
+ 
+ buildPythonPackage rec {
+   inherit pname version src;
+-  format = "pyproject";
 -
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-MGHNBec7Og72r8O4A9V8gmqi1qlzLRar1ydzYfWOeWQ=";
-@@ -33,7 +30,10 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  pyproject = true;
  
-   nativeCheckInputs = [ pytestCheckHook ];
+   outputs = [
+     "out"
+@@ -143,15 +143,15 @@ buildPythonPackage rec {
+   '';
  
--  unittestFlagsArray = [ "-v" ];
-+  pytestFlags = [
-+    "-v"
-+    "--no-device"
-+  ];
+   nativeBuildInputs = [
+-    furo
+     setuptools
+-    shapely
+   ]
+   # building the docs fails with the following error when cross compiling
+   #  AttributeError: module 'psycopg_c.pq' has no attribute '__impl__'
+   ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [
++    furo
+     sphinx-autodoc-typehints
+     sphinxHook
++    shapely
+   ];
  
-   pythonImportsCheck = [ "fido2" ];
+   propagatedBuildInputs = [
+@@ -209,9 +209,6 @@ buildPythonPackage rec {
+     # Mypy typing test
+     "tests/test_typing.py"
+     "tests/crdb/test_typing.py"
+-    # https://github.com/psycopg/psycopg/pull/915
+-    "tests/test_notify.py"
+-    "tests/test_notify_async.py"
+   ];
  
+   pytestFlags = [
