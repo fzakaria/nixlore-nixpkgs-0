@@ -1,22 +1,41 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/merge-group: init
-Date: Tue, 05 Aug 2025 17:32:53 +0000
-Message-ID: <431146.rc2254936308@nixpkgs.nixlore.dev>
-In-Reply-To: <431146.rc2254339258@nixpkgs.nixlore.dev>
-References: <431146@nixpkgs.nixlore.dev> <431146.rc2254339258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.67 -> 1.0.68
+Date: Tue, 05 Aug 2025 17:33:08 +0000
+Message-ID: <431107.c3156016001@nixpkgs.nixlore.dev>
+In-Reply-To: <431107@nixpkgs.nixlore.dev>
+References: <431107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431146#discussion_r2254936308
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431107#issuecomment-3156016001
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-> @@ -142,6 +142,7 @@ jobs:
->      # WARNING:
->      # Do NOT change the name of this job, otherwise the rule will not catch it anymore.
->      # This would prevent all PRs from merging.
-> +    # Needs to be the same as in merge_group.yml.
+## `nixpkgs-review` result
 
-(To be clear, none of this is a blocker. But getting monotonic properties on our main branches while still having maximum concurrency of checks and merge velocity is why I’m so eager to see us move stuff into queues.)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431107`
+Commit: `fa12a54da3fdf72eaba0ebe324f2314e03f83fa3`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
