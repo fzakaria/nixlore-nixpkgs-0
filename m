@@ -1,15 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.42.2 -> 0.43.0
-Date: Tue, 05 Aug 2025 08:56:09 +0000
-Message-ID: <431102.merged.1754384169@nixpkgs.nixlore.dev>
-In-Reply-To: <431102@nixpkgs.nixlore.dev>
-References: <431102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbedit: init at 0.2
+Date: Tue, 05 Aug 2025 08:57:17 +0000
+Message-ID: <431119.c3154182872@nixpkgs.nixlore.dev>
+In-Reply-To: <431119@nixpkgs.nixlore.dev>
+References: <431119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431102
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431119#issuecomment-3154182872
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43da5a828d5dc153114571d3c7f95e8deda6e23f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431119`
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16745289022
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rbedit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rbedit
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rbedit
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rbedit
