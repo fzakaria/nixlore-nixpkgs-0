@@ -1,12 +1,12 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ifstate: init at 2.0.0
-Date: Tue, 05 Aug 2025 05:15:11 +0000
-Message-ID: <431047.rc2253128508@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 05:16:20 +0000
+Message-ID: <431047.rc2253129792@nixpkgs.nixlore.dev>
 In-Reply-To: <431047.patch.a956dc122c3c@nixpkgs.nixlore.dev>
 References: <431047@nixpkgs.nixlore.dev> <431047.patch.a956dc122c3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431047#discussion_r2253128508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431047#discussion_r2253129792
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/if/ifstate/package.nix b/pkgs/by-name/if/ifstate/package.nix
 > @@ -0,0 +1,78 @@
 > [...]
-> +  version = "2.0.0rc4";
-> +  pyproject = true;
+> +    ]
+> +    ++ lib.optional withConfigValidation jsonschema
+> +    ++ lib.optional withShellColor pygments
+> +    ++ lib.optional withWireguard wgnlpy;
 > +
-> +  src = fetchFromGitea {
-> +    domain = "codeberg.org";
-> +    owner = "liske";
-> +    repo = "ifstate";
-> +    rev = version;
+> +  pythonRemoveDeps = lib.optional (!withConfigValidation) "jsonschema";
+> +
+> +  # does not has unit tests
 
 ```suggestion
-    tag = version;
+  # has no unit tests
 ```
+or "does not have any unit tests"
