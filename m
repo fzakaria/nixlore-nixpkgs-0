@@ -1,40 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python3Packages.webtest: 3.0.4 -> 3.0.6
-Date: Tue, 05 Aug 2025 02:52:17 +0000
-Message-ID: <431074.patch.5ddc7d276f73@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.wgpu-py: 0.22.2 -> 0.23.0
+Date: Tue, 05 Aug 2025 02:52:18 +0000
+Message-ID: <431074.patch.baed23c5ecd4@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/5ddc7d276f732c1f5a16f93c2f85f61280118fe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/baed23c5ecd48a6f2f13439992916cdd1b9a4068
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pygfx/wgpu-py/blob/v0.23.0/CHANGELOG.md
+
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/webtest/default.nix | 4 ++--
+ pkgs/development/python-modules/wgpu-py/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/webtest/default.nix b/pkgs/development/python-modules/webtest/default.nix
-index 1759284570c1..9d5773b6c407 100644
---- a/pkgs/development/python-modules/webtest/default.nix
-+++ b/pkgs/development/python-modules/webtest/default.nix
-@@ -16,14 +16,14 @@
- 
+diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
+index e951f5a30933..0760ef3f2270 100644
+--- a/pkgs/development/python-modules/wgpu-py/default.nix
++++ b/pkgs/development/python-modules/wgpu-py/default.nix
+@@ -38,14 +38,14 @@
+ }:
  buildPythonPackage rec {
-   pname = "webtest";
--  version = "3.0.4";
-+  version = "3.0.6";
+   pname = "wgpu-py";
+-  version = "0.22.2";
++  version = "0.23.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-lHeNGaN+Wr1ziNrU2Th0QQ7M7VOhc5qOX/Lby6HPwMQ=";
-+    hash = "sha256-Qlb9UkJEj1bFdby5r+J14wWm8HI8SwFDjb3U3VNElEs=";
+   src = fetchFromGitHub {
+     owner = "pygfx";
+     repo = "wgpu-py";
+     tag = "v${version}";
+-    hash = "sha256-HGpOEsTj4t57z38qKF6i1oUj7R7aFl8Xgk5y0TtgyMg=";
++    hash = "sha256-z9MRnhPSI+9lGS0UQ5VnSwdCGdYdNnqlDQmb8JAqmyc=";
    };
  
-   build-system = [ setuptools ];
+   postPatch =
