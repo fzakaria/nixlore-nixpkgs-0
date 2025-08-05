@@ -1,48 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ultralytics-thop: 2.0.14 -> 2.0.15
-Date: Tue, 05 Aug 2025 02:51:34 +0000
-Message-ID: <431075.patch.7679a4de2d60@nixpkgs.nixlore.dev>
-In-Reply-To: <431075@nixpkgs.nixlore.dev>
-References: <431075@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.type-infer: 0.0.21 -> 0.0.23
+Date: Tue, 05 Aug 2025 02:51:35 +0000
+Message-ID: <431074.patch.b54c566deeb8@nixpkgs.nixlore.dev>
+In-Reply-To: <431074@nixpkgs.nixlore.dev>
+References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431075/commits/7679a4de2d60c2aff38158aa1f6dfaa65cf64006
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/b54c566deeb835c830f37699b9eb116d586de2b8
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/ultralytics-thop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/mindsdb/type_infer/releases/tag/v0.0.23
 
-diff --git a/pkgs/development/python-modules/ultralytics-thop/default.nix b/pkgs/development/python-modules/ultralytics-thop/default.nix
-index 224c4953ed69..7e141c307530 100644
---- a/pkgs/development/python-modules/ultralytics-thop/default.nix
-+++ b/pkgs/development/python-modules/ultralytics-thop/default.nix
-@@ -16,14 +16,14 @@
+This commit was automatically generated using update-python-libraries.
+---
+ pkgs/development/python-modules/type-infer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/type-infer/default.nix b/pkgs/development/python-modules/type-infer/default.nix
+index 371708f7d0d0..5bc50ccf9e45 100644
+--- a/pkgs/development/python-modules/type-infer/default.nix
++++ b/pkgs/development/python-modules/type-infer/default.nix
+@@ -24,7 +24,7 @@ let
+     d.stopwords
+   ]);
  
- buildPythonPackage rec {
-   pname = "ultralytics-thop";
--  version = "2.0.14";
-+  version = "2.0.15";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ultralytics";
-     repo = "thop";
-     tag = "v${version}";
--    hash = "sha256-Xn01zh0/oaMPqH0FPDKElE0q7di3sDrXYcXCg6I/89E=";
-+    hash = "sha256-1osW/yTyNZWYVqyRBBoT5FOO9nAvZL2Bmo0vJhJcwu8=";
+-  version = "0.0.21";
++  version = "0.0.23";
+   tag = "v${version}";
+ in
+ buildPythonPackage {
+@@ -38,7 +38,7 @@ buildPythonPackage {
+     owner = "mindsdb";
+     repo = "type_infer";
+     inherit tag;
+-    hash = "sha256-Q5f4WihaT88R+x4jMUuRNBvWglkGdS5oi+o9jOk+tSE=";
++    hash = "sha256-tqT/MTcSHcKGoPUUzjPLFpOTchannFsCd2VMC+8kVZ8=";
    };
  
-   build-system = [ setuptools ];
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     homepage = "https://github.com/ultralytics/thop";
--    changelog = "https://github.com/ultralytics/thop/releases/tag/v${version}";
-+    changelog = "https://github.com/ultralytics/thop/releases/tag/${src.tag}";
-     description = "Profile PyTorch models by computing the number of Multiply-Accumulate Operations (MACs) and parameters";
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [ osbm ];
+   pythonRelaxDeps = [
