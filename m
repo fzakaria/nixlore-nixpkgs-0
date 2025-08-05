@@ -1,15 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.33.2+k3s1 -> 1.33.3+k3s1
-Date: Tue, 05 Aug 2025 12:38:44 +0000
-Message-ID: <429806.closed.1754397524@nixpkgs.nixlore.dev>
-In-Reply-To: <429806@nixpkgs.nixlore.dev>
-References: <429806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
+Date: Tue, 05 Aug 2025 14:21:03 +0000
+Message-ID: <429651.c3155440862@nixpkgs.nixlore.dev>
+In-Reply-To: <429651@nixpkgs.nixlore.dev>
+References: <429651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429806
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429651#issuecomment-3155440862
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Builds fine, tested both `electron_36` and `electron_37` on `x86-64-linux`.
