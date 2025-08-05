@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] internalallthethings: init at 0-unstable-2025-08-03
-Date: Tue, 05 Aug 2025 05:41:53 +0000
-Message-ID: <431024.rc2253164373@nixpkgs.nixlore.dev>
-In-Reply-To: <431024.patch.156b475138d7@nixpkgs.nixlore.dev>
-References: <431024@nixpkgs.nixlore.dev> <431024.patch.156b475138d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] calamares: 3.3.13 -> 3.4.0, qt6-ize, clean up
+Date: Tue, 05 Aug 2025 05:43:25 +0000
+Message-ID: <430636.c3153374447@nixpkgs.nixlore.dev>
+In-Reply-To: <430636@nixpkgs.nixlore.dev>
+References: <430636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431024#discussion_r2253164373
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636#issuecomment-3153374447
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/internalallthethings/package.nix b/pkgs/by-name/in/internalallthethings/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  ...
-> +}:
-> +let
-> +  inherit (python3Packages) mkdocs mkdocs-material;
-> +in
-> +stdenvNoCC.mkDerivation {
-> +  pname = "internalallthethings";
-> +  version = "unstable-2025-08-03";
-
-`version` attr must start with a numeric value: either the latest version (if there are any in the repo) or 0 (if no versioning)
+Honestly the entire config generation big can (and should) be redone, and we can easily make it way more flexible than what you're proposing.
