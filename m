@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.types-python-dateutil: 2.9.0.20241206 -> 2.9.0.20250708
-Date: Tue, 05 Aug 2025 02:51:42 +0000
-Message-ID: <431074.patch.d40aa8197a40@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.types-pyyaml: 6.0.12.20250402 -> 6.0.12.20250516
+Date: Tue, 05 Aug 2025 02:51:43 +0000
+Message-ID: <431074.patch.665d9b6ba452@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/d40aa8197a406e0b87034ce2179b1d6a4f665ef6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/665d9b6ba45270878d461d92e2255ef9add29d00
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- .../python-modules/types-python-dateutil/default.nix          | 4 ++--
+ pkgs/development/python-modules/types-pyyaml/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-python-dateutil/default.nix b/pkgs/development/python-modules/types-python-dateutil/default.nix
-index 0dd1b01af601..a7590da661ba 100644
---- a/pkgs/development/python-modules/types-python-dateutil/default.nix
-+++ b/pkgs/development/python-modules/types-python-dateutil/default.nix
+diff --git a/pkgs/development/python-modules/types-pyyaml/default.nix b/pkgs/development/python-modules/types-pyyaml/default.nix
+index 46893f2f9f57..e9dbdeb82433 100644
+--- a/pkgs/development/python-modules/types-pyyaml/default.nix
++++ b/pkgs/development/python-modules/types-pyyaml/default.nix
 @@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "types-python-dateutil";
--  version = "2.9.0.20241206";
-+  version = "2.9.0.20250708";
+   pname = "types-pyyaml";
+-  version = "6.0.12.20250402";
++  version = "6.0.12.20250516";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "types_python_dateutil";
+     pname = "types_pyyaml";
      inherit version;
--    hash = "sha256-GPSTQUwm/7ppKnI2n+p6FUxQJkYwHr/j1WoEs3ZyhMs=";
-+    hash = "sha256-zNvXXastbJaWw1BXnzTP/iwoHkxfJ6WFsqJDjdHVyKs=";
+-    hash = "sha256-18E8Pm0zW2r0sBIqAf8dJwq6hKuW0aGhBj7Lo+E+wHU=";
++    hash = "sha256-nyGnAhb8D6GyFqgXbbX54K9us10vKTKsuHaJ0Dpb9ro=";
    };
  
    build-system = [ setuptools ];
