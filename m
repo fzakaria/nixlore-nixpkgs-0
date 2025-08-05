@@ -1,52 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.urwid: 2.6.16 -> 3.0.2
-Date: Tue, 05 Aug 2025 02:52:02 +0000
-Message-ID: <431074.patch.c9525697a51b@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.urwidtrees: 1.0.3 -> 1.0.4
+Date: Tue, 05 Aug 2025 02:52:03 +0000
+Message-ID: <431074.patch.8d0e1bbca300@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/c9525697a51bd50bb229dab81d06d1322d95ede5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/8d0e1bbca300bd4d6339f96551c4b8a77d41fabf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/urwid/urwid/releases/tag/3.0.2
+https://github.com/pazz/urwidtrees/releases/tag/1.0.4
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/urwid/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/urwidtrees/default.nix           | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/urwid/default.nix b/pkgs/development/python-modules/urwid/default.nix
-index 2b3f67d2a0d2..464b2609fd7d 100644
---- a/pkgs/development/python-modules/urwid/default.nix
-+++ b/pkgs/development/python-modules/urwid/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/urwidtrees/default.nix b/pkgs/development/python-modules/urwidtrees/default.nix
+index 3928a034a08c..f9085a6479a4 100644
+--- a/pkgs/development/python-modules/urwidtrees/default.nix
++++ b/pkgs/development/python-modules/urwidtrees/default.nix
+@@ -9,23 +9,16 @@
  
  buildPythonPackage rec {
-   pname = "urwid";
--  version = "2.6.16";
-+  version = "3.0.2";
+   pname = "urwidtrees";
+-  version = "1.0.3";
++  version = "1.0.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "urwid";
-     repo = "urwid";
+   src = fetchFromGitHub {
+     owner = "pazz";
+     repo = "urwidtrees";
      tag = version;
--    hash = "sha256-D5NHtU7XQRh8OqkwrN5r8U/VGF87LGwdnaqGhdjN8AE=";
-+    hash = "sha256-pMGNybuJZeCzZRZr0/+N87/z+ZtLmSaWW47MWDirTjQ=";
+-    hash = "sha256-yGSjwagCd5TiwEFtF6ZhDuVqj4PTa5pVXhs8ebr2O/g=";
++    hash = "sha256-MQy2b0Q3gTbY8lmmt39Z1Nix0UpQtj+14T/zE1F/YJ4=";
    };
  
-   postPatch = ''
-@@ -83,7 +83,7 @@ buildPythonPackage rec {
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/pazz/urwidtrees/commit/ed39dbc4fc67b0e0249bf108116a88cd18543aa9.patch";
+-      hash = "sha256-fA+30d2uVaoNCg4rtoWLNPvrZtq41Co4vcmM80hkURs=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ setuptools ];
  
+   propagatedBuildInputs = [ urwid ];
+@@ -38,7 +31,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Full-featured console (xterm et al.) user interface library";
--    changelog = "https://github.com/urwid/urwid/releases/tag/${version}";
-+    changelog = "https://github.com/urwid/urwid/releases/tag/${src.tag}";
-     downloadPage = "https://github.com/urwid/urwid";
-     homepage = "https://urwid.org/";
-     license = licenses.lgpl21Plus;
+     description = "Tree widgets for urwid";
+     homepage = "https://github.com/pazz/urwidtrees";
+-    changelog = "https://github.com/pazz/urwidtrees/releases/tag/${version}";
++    changelog = "https://github.com/pazz/urwidtrees/releases/tag/${src.tag}";
+     license = licenses.gpl3Plus;
+     maintainers = [ ];
+   };
