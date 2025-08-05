@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroic-unwrapped: 2.18.0 -> 2.18.1
-Date: Tue, 05 Aug 2025 08:04:33 +0000
-Message-ID: <430978.merged.1754381073@nixpkgs.nixlore.dev>
-In-Reply-To: <430978@nixpkgs.nixlore.dev>
-References: <430978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: fix build on darwin
+Date: Tue, 05 Aug 2025 08:05:13 +0000
+Message-ID: <431029.merged.1754381113@nixpkgs.nixlore.dev>
+In-Reply-To: <431029@nixpkgs.nixlore.dev>
+References: <431029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430978
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431029
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e960b31a296dcfe9a59adf9a3f2c8d5c7192ff4.
+Merged into master as 3d1c409e4d2578e7eafb9982e151c1f983d430bd.
