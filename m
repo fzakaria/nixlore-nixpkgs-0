@@ -1,51 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.upcloud-api: 2.6.0 -> 2.7.0
-Date: Tue, 05 Aug 2025 02:51:58 +0000
-Message-ID: <431074.patch.14872db2478c@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.uqbar: 0.7.4 -> 0.9.5
+Date: Tue, 05 Aug 2025 02:51:59 +0000
+Message-ID: <431074.patch.65d4759e81f7@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/14872db2478c1f3cbc67481ed12a711450662a8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/65d4759e81f755762cf0065c470f1f6e7aaa0cc0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/UpCloudLtd/upcloud-python-api/blob/v2.7.0/CHANGELOG.md
+https://github.com/josiah-wolf-oberholtzer/uqbar/releases/tag/v0.9.5
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/upcloud-api/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/uqbar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/upcloud-api/default.nix b/pkgs/development/python-modules/upcloud-api/default.nix
-index e4b35381fbd7..2d5c43ecfbdc 100644
---- a/pkgs/development/python-modules/upcloud-api/default.nix
-+++ b/pkgs/development/python-modules/upcloud-api/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/uqbar/default.nix b/pkgs/development/python-modules/uqbar/default.nix
+index 68eca27e0128..4b19a46863cc 100644
+--- a/pkgs/development/python-modules/uqbar/default.nix
++++ b/pkgs/development/python-modules/uqbar/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "upcloud-api";
--  version = "2.6.0";
-+  version = "2.7.0";
+   pname = "uqbar";
+-  version = "0.7.4";
++  version = "0.9.5";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "UpCloudLtd";
-     repo = "upcloud-python-api";
-     tag = "v${version}";
--    hash = "sha256-RDGRue9hejNPKIP61GtJHMG5rG3CKvJdsYxVrp6I5W0=";
-+    hash = "sha256-YTccjuoagjS/Gllw8VtJ4NFoVqN1YeqXdgHI7BtP98w=";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-q4p+ki5wA/gYGWnt2tzCiEakk4fBl9P96ONz2ZxlCCg=";
++    hash = "sha256-MHSnuPiJu2p3NiG/bV6qFUO90xQEFcyQrcxMY0hw8E8=";
    };
  
-   build-system = [ setuptools ];
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "upcloud_api" ];
- 
-   meta = with lib; {
--    changelog = "https://github.com/UpCloudLtd/upcloud-python-api/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/UpCloudLtd/upcloud-python-api/blob/${src.tag}/CHANGELOG.md";
-     description = "UpCloud API Client";
-     homepage = "https://github.com/UpCloudLtd/upcloud-python-api";
-     license = licenses.mit;
+   postPatch = ''
