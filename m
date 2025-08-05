@@ -1,27 +1,31 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] botan3: 3.8.1 -> 3.9.0; python3Packages.botan3: init at 3.9.0
+Subject: Re: [PATCH 0/1] [Backport release-25.05] k3s_1_31: 1.31.10+k3s1 -> 1.31.11+k3s1
 Date: Tue, 05 Aug 2025 16:03:09 +0000
-Message-ID: <431175.rc2254734107@nixpkgs.nixlore.dev>
-In-Reply-To: <431175.rc2254693896@nixpkgs.nixlore.dev>
-References: <431175@nixpkgs.nixlore.dev> <431175.rc2254693896@nixpkgs.nixlore.dev>
+Message-ID: <431197.r3088836933@nixpkgs.nixlore.dev>
+In-Reply-To: <431197@nixpkgs.nixlore.dev>
+References: <431197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431175#discussion_r2254734107
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431197#pullrequestreview-3088836933
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/botan3/default.nix b/pkgs/development/python-modules/botan3/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  inherit (botan3) src version;
-> +  format = "pyproject";
-> +
-> +  propagatedBuildInputs = [ botan3 ];
-> +  nativeBuildInputs = [
-> +    setuptools
-> +    setuptools-scm
-> +  ];
+Approved.
 
-Thanks for your comment, changed in push.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431197`
+Commit: `1da97cba67015c9e92c8868807335e544eab6c49`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- k3s_1_31
+
+Reviewed-by: rorosen <rorosen@users.noreply.github.com>
