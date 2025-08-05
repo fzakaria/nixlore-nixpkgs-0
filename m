@@ -1,75 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] icestorm: 2020.12.04 -> 0-unstable-2025-06-03
-Date: Tue, 05 Aug 2025 13:08:29 +0000
-Message-ID: <430846.c3155148107@nixpkgs.nixlore.dev>
-In-Reply-To: <430846@nixpkgs.nixlore.dev>
-References: <430846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-manual: ensure kernel-doc.py and split-man.pl are executable for patchShebangs
+Date: Tue, 05 Aug 2025 13:09:32 +0000
+Message-ID: <430879.c3155152136@nixpkgs.nixlore.dev>
+In-Reply-To: <430879@nixpkgs.nixlore.dev>
+References: <430879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430846#issuecomment-3155148107
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430879#issuecomment-3155152136
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Browsing through the commit history, it looks like `scripts/kernel-doc.py` did have an executable bit in the upstream repository from its inception: https://github.com/torvalds/linux/commit/094a4845789baade4df0ddccd5bd19a88af30b3f
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 430846`
-
-Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16749335840
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- arachne-pnr
-- glasgow
-- glasgow.dist
-- icestorm
-- nextpnr
-- nextpnrWithGui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- arachne-pnr
-- glasgow
-- glasgow.dist
-- icestorm
-- nextpnr
-- nextpnrWithGui
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 5 packages failed to build:
-
-- arachne-pnr
-- glasgow
-- glasgow.dist
-- nextpnr
-- nextpnrWithGui
-
-  :white_check_mark: 1 package built:
-
-- icestorm
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 5 packages failed to build:
-
-- arachne-pnr
-- glasgow
-- glasgow.dist
-- nextpnr
-- nextpnrWithGui
-
-  :white_check_mark: 1 package built:
-
-- icestorm
+I wonder where it might have been lost, but I haven’t checked any branches or release tarballs.
