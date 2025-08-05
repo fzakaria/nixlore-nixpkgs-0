@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/k3s: fix undefined variable error
-Date: Tue, 05 Aug 2025 05:24:30 +0000
-Message-ID: <425690.merged.1754371470@nixpkgs.nixlore.dev>
-In-Reply-To: <425690@nixpkgs.nixlore.dev>
-References: <425690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snpeff: symlink to camelCase
+Date: Tue, 05 Aug 2025 08:26:34 +0000
+Message-ID: <425595.c3154081533@nixpkgs.nixlore.dev>
+In-Reply-To: <425595@nixpkgs.nixlore.dev>
+References: <425595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425690
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425595#issuecomment-3154081533
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97f10072a48ab66d368537d9904a736046f65dce.
+@jbedo Here's the fixed version with only a symlink to camelCase. I'll try upstream to get the other changes. Thanks again.
