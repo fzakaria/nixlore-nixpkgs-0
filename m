@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _7zz: 25.00 -> 25.01
-Date: Tue, 05 Aug 2025 14:21:50 +0000
-Message-ID: <430718.r3088531812@nixpkgs.nixlore.dev>
-In-Reply-To: <430718@nixpkgs.nixlore.dev>
-References: <430718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
+Date: Tue, 05 Aug 2025 14:23:06 +0000
+Message-ID: <430934.c3155448075@nixpkgs.nixlore.dev>
+In-Reply-To: <430934@nixpkgs.nixlore.dev>
+References: <430934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430718#pullrequestreview-3088531812
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430934#issuecomment-3155448075
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Building `electron_37` on `x86-64-linux` ...
