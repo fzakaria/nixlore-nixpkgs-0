@@ -1,15 +1,28 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: fix building on darwin
-Date: Tue, 05 Aug 2025 22:46:31 +0000
-Message-ID: <431276.c3156852715@nixpkgs.nixlore.dev>
-In-Reply-To: <431276@nixpkgs.nixlore.dev>
-References: <431276@nixpkgs.nixlore.dev>
+Subject: open-timeline-io: please rename to opentimelineio like the rest of the package repos
+Date: Tue, 05 Aug 2025 22:49:24 +0000
+Message-ID: <431288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431276#issuecomment-3156852715
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431288
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, that's not a bug: anything you pass to `mkDerivation` becomes an environment variable, including all of the build phases/etc. that necessarily means they need to be evaluated. The result is that `$runtimeDependencies` is accessible from the builder as an array of Nix store paths, which I assume is also how it winds up being plumbed through to the patched binary in the first place.
+Apologies if this isn't the correct way to request this.
+
+Currently nixos is the only package repo that has named `opentimelineio` as `open-timeline-io`. Would it be possible to rename ?
+
+| nixos | everyone else  |
+|---|---|
+| [![Packaging status](https://repology.org/badge/vertical-allrepos/open-timeline-io.svg?header=open-timeline-io)](https://repology.org/project/open-timeline-io/versions) | [![Packaging status](https://repology.org/badge/vertical-allrepos/opentimelineio.svg?header=opentimelineio&columns=3)](https://repology.org/project/opentimelineio/versions)  |
+
+## Note
+
+Per nixos search: 
+
+> This package has no maintainers. If you find it useful, please consider becoming a maintainer!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/431288
