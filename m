@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] python3Packages.click: 8.1.8 -> 8.2.1
-Date: Tue, 05 Aug 2025 01:29:21 +0000
-Message-ID: <425929.closed.1754357361@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 01:29:23 +0000
+Message-ID: <425929.reopened.1754357363@nixpkgs.nixlore.dev>
 In-Reply-To: <425929@nixpkgs.nixlore.dev>
 References: <425929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
