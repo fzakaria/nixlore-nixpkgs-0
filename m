@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.77.3 -> 0.78.0
-Date: Tue, 05 Aug 2025 15:08:23 +0000
-Message-ID: <430722.merged.1754406503@nixpkgs.nixlore.dev>
-In-Reply-To: <430722@nixpkgs.nixlore.dev>
-References: <430722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.3.112 -> 0.3.122
+Date: Tue, 05 Aug 2025 15:09:12 +0000
+Message-ID: <430634.c3155613725@nixpkgs.nixlore.dev>
+In-Reply-To: <430634@nixpkgs.nixlore.dev>
+References: <430634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430722
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430634#issuecomment-3155613725
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d305c976f037e3e99921eb80961532e0a7f26690.
+@blurgyy I reopened #430293.
