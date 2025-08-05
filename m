@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 1.6.0 -> 1.6.1
-Date: Tue, 05 Aug 2025 04:33:01 +0000
-Message-ID: <430732.merged.1754368381@nixpkgs.nixlore.dev>
-In-Reply-To: <430732@nixpkgs.nixlore.dev>
-References: <430732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] calamares: 3.3.13 -> 3.4.0, qt6-ize, clean up
+Date: Tue, 05 Aug 2025 05:02:13 +0000
+Message-ID: <430636.c3153300786@nixpkgs.nixlore.dev>
+In-Reply-To: <430636@nixpkgs.nixlore.dev>
+References: <430636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430732
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636#issuecomment-3153300786
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b059f67a68f561f7976bcfd81fea8f25d2fd3bab.
+@K900 please also have a look at my proposed changes in https://github.com/NixOS/calamares-nixos-extensions/pull/40
