@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emmylua-check: init at 0.10.0
-Date: Tue, 05 Aug 2025 21:20:33 +0000
-Message-ID: <431264.r3089766677@nixpkgs.nixlore.dev>
-In-Reply-To: <431264@nixpkgs.nixlore.dev>
-References: <431264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: 3.7.4 -> 3.7.5
+Date: Tue, 05 Aug 2025 21:22:51 +0000
+Message-ID: <431195.merged.1754428971@nixpkgs.nixlore.dev>
+In-Reply-To: <431195@nixpkgs.nixlore.dev>
+References: <431195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431264#pullrequestreview-3089766677
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431195
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Merged into master as 7c5249c0f4174e7425f5068f2c334ba05db44ca7.
