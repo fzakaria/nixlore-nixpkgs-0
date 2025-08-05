@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] workflows/merge-group: init
-Date: Tue, 05 Aug 2025 12:08:55 +0000
-Message-ID: <431146.rc2254153195@nixpkgs.nixlore.dev>
-In-Reply-To: <431146.patch.04c039f99317@nixpkgs.nixlore.dev>
-References: <431146@nixpkgs.nixlore.dev> <431146.patch.04c039f99317@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 12:09:45 +0000
+Message-ID: <431146.rc2254154955@nixpkgs.nixlore.dev>
+In-Reply-To: <431146.rc2254153195@nixpkgs.nixlore.dev>
+References: <431146@nixpkgs.nixlore.dev> <431146.rc2254153195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431146#discussion_r2254153195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431146#discussion_r2254154955
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # This would prevent all PRs from passing the merge queue.
 > +    # Needs to be the same as in pr.yml.
 
-If we're calling out other places that need to be kept in sync, should we also mention the ruleset config itself?
+Alternatively we could be less explicit:
 
-```suggestion
-    # Must be the same as in pr.yml and the repo ruleset.
-```
-
-If so, same for the new comment in `pr.yml`.
+> Must be kept in sync with all places that configure or define required status checks.
