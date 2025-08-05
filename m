@@ -1,51 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.umap-learn: 0.5.8 -> 0.5.9.post2
-Date: Tue, 05 Aug 2025 02:51:52 +0000
-Message-ID: <431074.patch.114b5a3dcc33@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.unidata-blocks: 0.0.16 -> 0.0.17
+Date: Tue, 05 Aug 2025 02:51:53 +0000
+Message-ID: <431074.patch.91fcdb6856ef@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/114b5a3dcc335ebe012d9186ce902a9c9d33acf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/91fcdb6856ef2bda33688f160567b946ca53d746
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lmcinnes/umap/releases/tag/release-release-0.5.9.post2
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/umap-learn/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/unidata-blocks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/umap-learn/default.nix b/pkgs/development/python-modules/umap-learn/default.nix
-index 616aefb657eb..5b462a1c3769 100644
---- a/pkgs/development/python-modules/umap-learn/default.nix
-+++ b/pkgs/development/python-modules/umap-learn/default.nix
-@@ -34,14 +34,14 @@
+diff --git a/pkgs/development/python-modules/unidata-blocks/default.nix b/pkgs/development/python-modules/unidata-blocks/default.nix
+index df0f39d9ce77..716e67b2f29c 100644
+--- a/pkgs/development/python-modules/unidata-blocks/default.nix
++++ b/pkgs/development/python-modules/unidata-blocks/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "umap-learn";
--  version = "0.5.8";
-+  version = "0.5.9.post2";
+   pname = "unidata-blocks";
+-  version = "0.0.16";
++  version = "0.0.17";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "lmcinnes";
-     repo = "umap";
-     tag = "release-${version}";
--    hash = "sha256-VR+qBZyFtpW/xuFXI8pxDkkwJKt9qajnUtvuZLFZtF0=";
-+    hash = "sha256-ollUXPVB07v6DkQ/d1eke0/j1f4Ekfygo1r6CtIRTuk=";
+   disabled = pythonOlder "3.10";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "unidata_blocks";
+     inherit version;
+-    hash = "sha256-b/5Yq9wI+qSYSObBMCqZ3j8fSXwe4ssenNlvpkJSZro=";
++    hash = "sha256-QI9niECwNRyVpyzjaibPmlXxLpIbVA5v0bz94s0dDtM=";
    };
  
-   build-system = [ setuptools ];
-@@ -101,7 +101,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Uniform Manifold Approximation and Projection";
-     homepage = "https://github.com/lmcinnes/umap";
--    changelog = "https://github.com/lmcinnes/umap/releases/tag/release-${version}";
-+    changelog = "https://github.com/lmcinnes/umap/releases/tag/release-${src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = [ ];
-   };
+   build-system = [ hatchling ];
