@@ -1,39 +1,39 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] okteto: use finalAttrs.finalPackage in testers.testVersion
-Date: Tue, 05 Aug 2025 07:22:41 +0000
-Message-ID: <431103.patch.d5319099eab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] harbor-cli: use finalAttrs.finalPackage in testers.testVersion
+Date: Tue, 05 Aug 2025 07:22:42 +0000
+Message-ID: <431103.patch.e18784610dc6@nixpkgs.nixlore.dev>
 In-Reply-To: <431103@nixpkgs.nixlore.dev>
 References: <431103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431103/commits/d5319099eab936b60b0606c6a94c536d754bd5ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431103/commits/e18784610dc623ef5ad6c74939225f7efca3378a
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ok/okteto/package.nix | 3 +--
+ pkgs/by-name/ha/harbor-cli/package.nix | 3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ok/okteto/package.nix b/pkgs/by-name/ok/okteto/package.nix
-index 5f3163b13eae..f11f3082f371 100644
---- a/pkgs/by-name/ok/okteto/package.nix
-+++ b/pkgs/by-name/ok/okteto/package.nix
+diff --git a/pkgs/by-name/ha/harbor-cli/package.nix b/pkgs/by-name/ha/harbor-cli/package.nix
+index f377959cb7b3..f8d0e38c672f 100644
+--- a/pkgs/by-name/ha/harbor-cli/package.nix
++++ b/pkgs/by-name/ha/harbor-cli/package.nix
 @@ -4,7 +4,6 @@
+   buildGoModule,
    fetchFromGitHub,
-   installShellFiles,
    testers,
--  okteto,
+-  harbor-cli,
+   installShellFiles,
  }:
  
- buildGoModule (finalAttrs: {
-@@ -74,7 +73,7 @@ buildGoModule (finalAttrs: {
+@@ -46,7 +45,7 @@ buildGoModule (finalAttrs: {
    '';
  
    passthru.tests.version = testers.testVersion {
--    package = okteto;
+-    package = harbor-cli;
 +    package = finalAttrs.finalPackage;
-     command = "HOME=\"$(mktemp -d)\" okteto version";
+     command = "HOME=\"$(mktemp -d)\" harbor version";
    };
  
