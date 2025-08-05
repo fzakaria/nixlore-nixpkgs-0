@@ -1,27 +1,17 @@
-From: "robinheghan" <robinheghan@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gren: 0.6.1 -> 0.6.2
-Date: Tue, 05 Aug 2025 05:51:40 +0000
-Message-ID: <431013.c3153419010@nixpkgs.nixlore.dev>
-In-Reply-To: <431013@nixpkgs.nixlore.dev>
-References: <431013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce.xfce4-alsa-plugin: init at 0.4.0
+Date: Tue, 05 Aug 2025 05:55:27 +0000
+Message-ID: <430904.c3153443527@nixpkgs.nixlore.dev>
+In-Reply-To: <430904@nixpkgs.nixlore.dev>
+References: <430904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431013#issuecomment-3153419010
-X-GitHub-Login: robinheghan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430904#issuecomment-3153443527
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Hi and welcome to Nixpkgs. A couple of notes to consider. Make sure to amend/squash your next edits to the respective commit
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431013`
-Commit: `b1a27e4168fe94ca222bd3aace64dcbb9f968f8a`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gren
+Thank you, I truly appreciate the community's work. Quick question: should I reply to each comment individually and then squash the commits, or just push a combined commit right away?
