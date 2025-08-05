@@ -1,85 +1,55 @@
-From: "Travis A. Everett" <travis.a.everett@gmail.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yadm: 3.3.0 -> 3.5.0
-Date: Tue, 05 Aug 2025 03:11:46 +0000
-Message-ID: <431077.patch.3b1c1cd25775@nixpkgs.nixlore.dev>
-In-Reply-To: <431077@nixpkgs.nixlore.dev>
-References: <431077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vcpkg-tool: 2025-05-19 -> 2025-07-21
+Date: Tue, 05 Aug 2025 03:24:58 +0000
+Message-ID: <431078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431077/commits/3b1c1cd257759b4acc3f5d264aab16261d0a487d
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431078
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also:
-- track TheLocehiliosan/yadm now redirecting to yadm-dev/yadm (new
-  maintainer: https://github.com/yadm-dev/yadm/discussions/500)
-- track nixpkgs reformat in some commented out lines that document
-  dependencies we can't handle yet
----
- pkgs/by-name/ya/yadm/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+This PR updates vcpkg-tool and vcpkg together and fixes the tests for vcpkg-tool-unwrapped. Supersedes #413467 and #418370
 
-diff --git a/pkgs/by-name/ya/yadm/package.nix b/pkgs/by-name/ya/yadm/package.nix
-index b7bd0d18da74..b870e885ac4c 100644
---- a/pkgs/by-name/ya/yadm/package.nix
-+++ b/pkgs/by-name/ya/yadm/package.nix
-@@ -16,8 +16,8 @@
-     need both of these packages in their profile
-     to support their use in yadm.
-   */
--  # , git-crypt
--  # , transcrypt
-+  # git-crypt,
-+  # transcrypt,
-   j2cli,
-   esh,
-   gnupg,
-@@ -30,15 +30,15 @@
- 
- resholve.mkDerivation rec {
-   pname = "yadm";
--  version = "3.3.0";
-+  version = "3.5.0";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-   src = fetchFromGitHub {
--    owner = "TheLocehiliosan";
-+    owner = "yadm-dev";
-     repo = "yadm";
-     rev = version;
--    hash = "sha256-VQhfRtg9wtquJGjhB8fFQqHIJ5GViMfNQQep13ZH5SE=";
-+    hash = "sha256-hDo6zs70apNhKmuvR+eD51FzuTLj3SL/wHQXqLMD9QE=";
-   };
- 
-   dontConfigure = true;
-@@ -94,7 +94,8 @@ resholve.mkDerivation rec {
-       };
-       keep = {
-         "$YADM_COMMAND" = true; # internal cmds
--        "$template_cmd" = true; # dynamic, template-engine
-+        "$processor" = true; # dynamic, template-engine
-+        "$log" = true; # dynamic level-specific loggers
-         "$SHELL" = true; # probably user env? unsure
-         "$hook_command" = true; # ~git hooks?
-         "exec" = [ "$YADM_BOOTSTRAP" ]; # yadm bootstrap script
-@@ -124,7 +125,7 @@ resholve.mkDerivation rec {
-   };
- 
-   meta = {
--    homepage = "https://github.com/TheLocehiliosan/yadm";
-+    homepage = "https://github.com/yadm-dev/yadm";
-     description = "Yet Another Dotfiles Manager";
-     longDescription = ''
-       yadm is a dotfile management tool with 3 main features:
-@@ -132,7 +133,7 @@ resholve.mkDerivation rec {
-       * Provides a way to use alternate files on a specific OS or host.
-       * Supplies a method of encrypting confidential data so it can safely be stored in your repository.
-     '';
--    changelog = "https://github.com/TheLocehiliosan/yadm/blob/${version}/CHANGES";
-+    changelog = "https://github.com/yadm-dev/yadm/blob/${version}/CHANGES";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ abathur ];
-     platforms = lib.platforms.unix;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431078
+base-commit: 83407b180426b28bb258d4011aa29f875725493e
