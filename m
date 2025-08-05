@@ -1,17 +1,15 @@
-From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] k3s_1_32: 1.32.6+k3s1 -> 1.32.7+k3s1
-Date: Tue, 05 Aug 2025 16:16:11 +0000
-Message-ID: <431196.r3088882902@nixpkgs.nixlore.dev>
-In-Reply-To: <431196@nixpkgs.nixlore.dev>
-References: <431196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] matrix-synapse: 1.134.0 -> 1.135.0
+Date: Tue, 05 Aug 2025 16:21:45 +0000
+Message-ID: <431140.merged.1754410905@nixpkgs.nixlore.dev>
+In-Reply-To: <431140@nixpkgs.nixlore.dev>
+References: <431140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431196#pullrequestreview-3088882902
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431140
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: frederictobiasc <frederictobiasc@users.noreply.github.com>
+Merged into release-25.05 as 0044dd80251a2fcd10c9cac44b9897e39045807f.
