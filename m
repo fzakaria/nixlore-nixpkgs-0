@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/pinned: update
-Date: Tue, 05 Aug 2025 14:04:56 +0000
-Message-ID: <431124.merged.1754402696@nixpkgs.nixlore.dev>
-In-Reply-To: <431124@nixpkgs.nixlore.dev>
-References: <431124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] ci/pinned: update
+Date: Tue, 05 Aug 2025 14:05:41 +0000
+Message-ID: <431179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431124
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431179
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 327e83ae6537ae69ebb4ae88375b60acb960e2f5.
+Bot-based backport to `release-25.05`, triggered by a label in #431124.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431179
+base-commit: 7bfb0b0655a7dc7ab6e6426fd7355dfabeb46019
