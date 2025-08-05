@@ -1,52 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.oauthlib: disable failing test
-Date: Tue, 05 Aug 2025 02:52:47 +0000
-Message-ID: <431074.patch.35bc0bc48129@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.pytest-benchmark: remove xdist
+Date: Tue, 05 Aug 2025 02:52:48 +0000
+Message-ID: <431074.patch.7e0fe3a270f2@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/35bc0bc48129393f530ad9a2f16fd9940b126552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/7e0fe3a270f2a2b21d4b3d05bbce355fcb327060
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This causes internal errors with pytest 8.4.
 ---
- pkgs/development/python-modules/oauthlib/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pytest-benchmark/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oauthlib/default.nix b/pkgs/development/python-modules/oauthlib/default.nix
-index 224a1eb15394..c34c9ccfc667 100644
---- a/pkgs/development/python-modules/oauthlib/default.nix
-+++ b/pkgs/development/python-modules/oauthlib/default.nix
-@@ -7,8 +7,6 @@
-   mock,
-   pyjwt,
+diff --git a/pkgs/development/python-modules/pytest-benchmark/default.nix b/pkgs/development/python-modules/pytest-benchmark/default.nix
+index 7fca87e44542..1b14abd0d189 100644
+--- a/pkgs/development/python-modules/pytest-benchmark/default.nix
++++ b/pkgs/development/python-modules/pytest-benchmark/default.nix
+@@ -12,7 +12,6 @@
+   pygal,
+   pytest,
    pytestCheckHook,
--  pythonAtLeast,
--  pythonOlder,
+-  pytest-xdist,
+   pythonAtLeast,
+   pythonOlder,
    setuptools,
- 
-   # for passthru.tests
-@@ -23,8 +21,6 @@ buildPythonPackage rec {
-   version = "3.3.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "oauthlib";
-     repo = "oauthlib";
-@@ -49,6 +45,11 @@ buildPythonPackage rec {
+@@ -56,7 +55,6 @@ buildPythonPackage rec {
+     mercurial
+     nbmake
+     pytestCheckHook
+-    pytest-xdist
    ]
    ++ lib.flatten (lib.attrValues optional-dependencies);
  
-+  disabledTests = [
-+    # too narrow time comparison issues
-+    "test_fetch_access_token"
-+  ];
-+
-   pythonImportsCheck = [ "oauthlib" ];
- 
-   passthru.tests = {
