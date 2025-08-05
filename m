@@ -1,17 +1,15 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "L1Z3" <L1Z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-containers: actually eliminate costs if no containers are used
-Date: Tue, 05 Aug 2025 08:41:42 +0000
-Message-ID: <427001.c3154128719@nixpkgs.nixlore.dev>
-In-Reply-To: <427001@nixpkgs.nixlore.dev>
-References: <427001@nixpkgs.nixlore.dev>
+Subject: Re: catppuccin-papirus-folders: Build is stuck when any overrides are used. (flavor != 'mocha' && accent != 'blue')
+Date: Tue, 05 Aug 2025 23:55:39 +0000
+Message-ID: <426952.c3156956848@nixpkgs.nixlore.dev>
+In-Reply-To: <426952@nixpkgs.nixlore.dev>
+References: <426952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427001#issuecomment-3154128719
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426952#issuecomment-3156956848
+X-GitHub-Login: L1Z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy i just added the assertion you mentioned, but i feel like its a bit heavy to eval for an assertion. (keeping it in a separate commit for now in case changes are requested)
-
-One edgecase this has is if someone defines their own service to handle `container@foo`.
+This is fixed for me since #426978 is merged.
