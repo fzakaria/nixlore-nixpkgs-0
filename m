@@ -1,56 +1,29 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prosody: substitute environment variables to allow securely loading secrets
-Date: Tue, 05 Aug 2025 22:44:01 +0000
-Message-ID: <431286.patch.68bcdbfc9efe@nixpkgs.nixlore.dev>
-In-Reply-To: <431286@nixpkgs.nixlore.dev>
-References: <431286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dte: init at 1.11.1
+Date: Tue, 05 Aug 2025 22:44:11 +0000
+Message-ID: <431127.rc2255483564@nixpkgs.nixlore.dev>
+In-Reply-To: <431127.rc2255033133@nixpkgs.nixlore.dev>
+References: <431127@nixpkgs.nixlore.dev> <431127.rc2255033133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431286/commits/68bcdbfc9efe20a27262c7ef79a3a2ab707d1e46
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431127#discussion_r2255483564
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/prosody.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/dt/dte/package.nix b/pkgs/by-name/dt/dte/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "dte";
+> +  version = "1.11.1";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "craigbarnes";
+> +    repo = "dte";
+> +    tag = "v${finalAttrs.version}";
 
-diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-index d1de1854c938..4fef467d1d97 100644
---- a/nixos/modules/services/networking/prosody.nix
-+++ b/nixos/modules/services/networking/prosody.nix
-@@ -879,7 +879,11 @@ in
-       extraConfig = mkOption {
-         type = types.lines;
-         default = "";
--        description = "Additional prosody configuration";
-+        description = ''
-+          Additional prosody configuration
-+
-+          The generated file is processed by `envsubst` to allow secrets to be passed securely via environment variables.
-+        '';
-       };
- 
-       log = mkOption {
-@@ -973,13 +977,19 @@ in
-       wants = [ "network-online.target" ];
-       wantedBy = [ "multi-user.target" ];
-       restartTriggers = [ config.environment.etc."prosody/prosody.cfg.lua".source ];
-+      preStart = ''
-+        ${pkgs.envsubst}/bin/envsubst -i ${
-+          config.environment.etc."prosody/prosody.cfg.lua".source
-+        } -o /run/prosody/prosody.cfg.lua
-+      '';
-       serviceConfig = mkMerge [
-         {
-           User = cfg.user;
-           Group = cfg.group;
-           Type = "simple";
--          RuntimeDirectory = [ "prosody" ];
-+          RuntimeDirectory = "prosody";
-           PIDFile = "/run/prosody/prosody.pid";
-+          Environment = "PROSODY_CONFIG=/run/prosody/prosody.cfg.lua";
-           ExecStart = "${lib.getExe cfg.package} -F";
-           ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-           Restart = "on-abnormal";
+Interesting.  Are we discouraging the use of `finalAttrs` for right now?
+
+I personally prefer `src.tag` over `version` because the upstream tag prefix may change in the future, and it's much easier to maintain to have it that way.
