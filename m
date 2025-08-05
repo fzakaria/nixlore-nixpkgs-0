@@ -1,15 +1,17 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: add FHS support
-Date: Tue, 05 Aug 2025 16:10:36 +0000
-Message-ID: <431116.c3155763279@nixpkgs.nixlore.dev>
-In-Reply-To: <431116@nixpkgs.nixlore.dev>
-References: <431116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] k3s_1_33: 1.33.2+k3s1 -> 1.33.3+k3s1
+Date: Tue, 05 Aug 2025 16:11:58 +0000
+Message-ID: <431193.r3088865533@nixpkgs.nixlore.dev>
+In-Reply-To: <431193@nixpkgs.nixlore.dev>
+References: <431193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431116#issuecomment-3155763279
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431193#pullrequestreview-3088865533
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see your points, but I personally am still sceptical if we should really maintain this as part of Nixpkgs. I think this would be a fantastic thing to have as part of a Flake that builds on top of the packages nixpkgs. That way it would also be much easier to manage the different environments and needs for different IDEs and use cases.
+Approved.
+
+Reviewed-by: frederictobiasc <frederictobiasc@users.noreply.github.com>
