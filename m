@@ -1,42 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.tox: 4.26.0 -> 4.28.4
-Date: Tue, 05 Aug 2025 02:51:22 +0000
-Message-ID: <431074.patch.5f1b2e9e24f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.trackpy: 0.6.4 -> 0.7
+Date: Tue, 05 Aug 2025 02:51:23 +0000
+Message-ID: <431074.patch.b260f553ad6b@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/5f1b2e9e24f0e5a0377d956ee4f50a55f657e86d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/b260f553ad6b5df7f2d02a27af444a57861357c4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tox-dev/tox/releases/tag/4.28.4
+https://github.com/soft-matter/trackpy/releases/tag/v0.7
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/tox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/trackpy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tox/default.nix b/pkgs/development/python-modules/tox/default.nix
-index 0427ed68a800..93be8bfdb688 100644
---- a/pkgs/development/python-modules/tox/default.nix
-+++ b/pkgs/development/python-modules/tox/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/trackpy/default.nix b/pkgs/development/python-modules/trackpy/default.nix
+index 1190aad1f313..2f7b012cf10b 100644
+--- a/pkgs/development/python-modules/trackpy/default.nix
++++ b/pkgs/development/python-modules/trackpy/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "tox";
--  version = "4.26.0";
-+  version = "4.28.4";
-   format = "pyproject";
+   pname = "trackpy";
+-  version = "0.6.4";
++  version = "0.7";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "tox";
-     tag = version;
--    hash = "sha256-VySdeZDC71vi2mOtjdFJ4iCSpWbFEW3nzrVucPUz/oc=";
-+    hash = "sha256-EKJsFf4LvfDi3OL6iNhKEBl5zlpdLET9RkfHEP7E9xU=";
+   disabled = pythonOlder "3.8";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "soft-matter";
+     repo = "trackpy";
+     tag = "v${version}";
+-    hash = "sha256-6i1IfdxgV6bpf//mXATpnsQ0zN26S8rlL0/1ql68sd8=";
++    hash = "sha256-3e+gHdn/4n8T78eA3Gjz1TdSI4Hd935U2pqd8wG+U0M=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
+@@ -52,7 +52,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Particle-tracking toolkit";
+     homepage = "https://github.com/soft-matter/trackpy";
+-    changelog = "https://github.com/soft-matter/trackpy/releases/tag/v${version}";
++    changelog = "https://github.com/soft-matter/trackpy/releases/tag/${src.tag}";
+     license = licenses.bsd3;
+     maintainers = [ ];
+     broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
