@@ -1,19 +1,17 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "sokai" <sokai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiqc: use pyproject = true, clean up
-Date: Tue, 05 Aug 2025 11:04:08 +0000
-Message-ID: <426478.r3087792343@nixpkgs.nixlore.dev>
-In-Reply-To: <426478@nixpkgs.nixlore.dev>
-References: <426478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: 6.8.1 -> 6.8.2
+Date: Tue, 05 Aug 2025 15:01:03 +0000
+Message-ID: <426399.c3155583592@nixpkgs.nixlore.dev>
+In-Reply-To: <426399@nixpkgs.nixlore.dev>
+References: <426399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426478#pullrequestreview-3087792343
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426399#issuecomment-3155583592
+X-GitHub-Login: sokai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@r-ryantm / @jonhermansen : May I ask you to add the label `backport release-25.05` to this update, plz?
 
-Compiles and run fine, thanks !
-
-Reviewed-by: apraga <apraga@users.noreply.github.com>
+#ty + KR :)
