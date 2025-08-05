@@ -1,17 +1,74 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/merge-group: init
-Date: Tue, 05 Aug 2025 14:01:46 +0000
-Message-ID: <431146.c3155369331@nixpkgs.nixlore.dev>
-In-Reply-To: <431146@nixpkgs.nixlore.dev>
-References: <431146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpyro: 0.18.0 -> 0.19.0
+Date: Tue, 05 Aug 2025 14:02:20 +0000
+Message-ID: <431134.c3155371297@nixpkgs.nixlore.dev>
+In-Reply-To: <431134@nixpkgs.nixlore.dev>
+References: <431134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431146#issuecomment-3155369331
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431134#issuecomment-3155371297
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding the merge queue essentially means that we would take away the ability from committers to bypass "required status checks" in PRs, see discussion in https://github.com/NixOS/org/pull/149#discussion_r2254211620.
+## `nixpkgs-review` result
 
-This shouldn't stop this PR from being merged, though. It's rather simple and the remaining discussion is only about how to actually the implement the branch ruleset (for now).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431134`
+Commit: `7455df3c51e07a99474c6751a4433c0a5046110b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
