@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zpaqfranz: 62.4 -> 63.1
-Date: Tue, 05 Aug 2025 19:51:39 +0000
-Message-ID: <431247.patch.24b883ebae1c@nixpkgs.nixlore.dev>
-In-Reply-To: <431247@nixpkgs.nixlore.dev>
-References: <431247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srcOnly: add warning for usage with non-stdenv derivations
+Date: Tue, 05 Aug 2025 19:57:49 +0000
+Message-ID: <431189.r3089545272@nixpkgs.nixlore.dev>
+In-Reply-To: <431189@nixpkgs.nixlore.dev>
+References: <431189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431247/commits/24b883ebae1c3d7b50534cc01d911aa7b62d9a37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431189#pullrequestreview-3089545272
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zp/zpaqfranz/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/zp/zpaqfranz/package.nix b/pkgs/by-name/zp/zpaqfranz/package.nix
-index 459e7fb74e5e..a2cc07d567d1 100644
---- a/pkgs/by-name/zp/zpaqfranz/package.nix
-+++ b/pkgs/by-name/zp/zpaqfranz/package.nix
-@@ -7,13 +7,13 @@
- 
+I was worried about this case:
+
+```diff
+--- i/pkgs/by-name/he/hello/package.nix
++++ w/pkgs/by-name/he/hello/package.nix
+@@ -7,6 +7,7 @@
+   testers,
+   versionCheckHook,
+   hello,
++  srcOnly,
+ }:
+
  stdenv.mkDerivation (finalAttrs: {
-   pname = "zpaqfranz";
--  version = "62.4";
-+  version = "63.1";
- 
-   src = fetchFromGitHub {
-     owner = "fcorbelli";
-     repo = "zpaqfranz";
-     rev = finalAttrs.version;
--    hash = "sha256-bRYXQ+w4gLDsMeknmTMhbdzjf/PpD7qh5QHTRY8eqR0=";
-+    hash = "sha256-j8UmKCiwlFPmrlBA7rr9qlejxYKkXrH1i3Qd0MhO3YU=";
+@@ -18,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-WpqZbcKSzCTc9BHO6H6S9qrluNE72caBm0x6nc4IGKs=";
    };
- 
-   nativeBuildInputs = [
+
++  passthru.srcPackage = srcOnly finalAttrs.finalPackage;
++
+   # The GNU Hello `configure` script detects how to link libiconv but fails to actually make use of that.
+   # Unfortunately, this cannot be a patch to `Makefile.am` because `autoreconfHook` causes a gettext
+   # infrastructure mismatch error when trying to build `hello`.
+```
+
+But building `hello.srcPackage` shows that no error triggers.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
