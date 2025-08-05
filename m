@@ -1,76 +1,28 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: graphical installer: fails on low-memory systems
-Date: Tue, 05 Aug 2025 13:43:29 +0000
-Message-ID: <431167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/merge-group: init
+Date: Tue, 05 Aug 2025 13:44:33 +0000
+Message-ID: <431146.rc2254401870@nixpkgs.nixlore.dev>
+In-Reply-To: <431146.rc2254339258@nixpkgs.nixlore.dev>
+References: <431146@nixpkgs.nixlore.dev> <431146.rc2254339258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431167
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431146#discussion_r2254401870
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
+> @@ -142,6 +142,7 @@ jobs:
+>      # WARNING:
+>      # Do NOT change the name of this job, otherwise the rule will not catch it anymore.
+>      # This would prevent all PRs from merging.
+> +    # Needs to be the same as in merge_group.yml.
 
-- Unstable (25.11)
+> > So, in the long run, if we check everything in CI, we probably shouldn’t gate queue entry at all. For now, we should probably just remove things that are also checked in the queue.
+> 
+> I assume you mean to say that we'd still run these checks in the PR, but don't _require_ them for addition to the merge queue. The problem with that is: You can't use auto-merge anymore. Which you _can_ do right now already. I sure wouldn't want to potentially break other people's merge queue whenever I intend to use auto-merge.
 
-### Describe the bug
+I don't think GitHub's rulesets even properly support configuring required status checks separately for the PR and the queue. Even if we wanted to (which I don't think we do).
 
-See example https://discourse.nixos.org/t/install-freezes-at-46/22892
-
-When running on a system with limited memory, the installer may seem to freeze, which is a bad experience.
-
-### Steps to reproduce
-
-Run the installer in a VM with 1 or 2 GB of memory
-
-### Expected behaviour
-
-a clear error message
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-I can see a couple of possible improvements:
-
-* Show an error/warning message on systems where memory is lower than 3GB
-* Configure the OOM killer to be more agressive, so the installation will error instead of getting 'stuck'
-* Configure some utility that shows a notification when memory gets low
-
-### System metadata
-
-n/a
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/431167
+We can configure how each version runs, based on event (`pull_request` vs `merge_group`), but we cannot have it required only for the queue. The closest we could get to that would be to unconditionally skip the "no PR failures" job on the `pull_request` event, such that it is always considered successful.
