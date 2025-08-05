@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "AlexNabokikh" <AlexNabokikh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] calamares: 3.3.13 -> 3.4.0, qt6-ize, clean up
-Date: Tue, 05 Aug 2025 07:46:06 +0000
-Message-ID: <430636.c3153919230@nixpkgs.nixlore.dev>
-In-Reply-To: <430636@nixpkgs.nixlore.dev>
-References: <430636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ulauncher: Fix insecure dependencies
+Date: Tue, 05 Aug 2025 07:52:55 +0000
+Message-ID: <430713.closed.1754380375@nixpkgs.nixlore.dev>
+In-Reply-To: <430713@nixpkgs.nixlore.dev>
+References: <430713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636#issuecomment-3153919230
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430713
+X-GitHub-Login: AlexNabokikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, @FriedrichAltheide @wineee please post a comment as well.
+Closed without merging.
