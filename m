@@ -1,30 +1,53 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php.services.default: init
-Date: Tue, 05 Aug 2025 12:22:31 +0000
-Message-ID: <430490.rc2254183248@nixpkgs.nixlore.dev>
-In-Reply-To: <430490.rc2254135238@nixpkgs.nixlore.dev>
-References: <430490@nixpkgs.nixlore.dev> <430490.rc2254135238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fontc: init at 0.3.0, googlesans-code: init at 6.000
+Date: Tue, 05 Aug 2025 13:26:47 +0000
+Message-ID: <430178.c3155214522@nixpkgs.nixlore.dev>
+In-Reply-To: <430178@nixpkgs.nixlore.dev>
+References: <430178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430490#discussion_r2254183248
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430178#issuecomment-3155214522
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-> @@ -387,6 +387,10 @@ let
->                in
->                php;
->              inherit ztsSupport;
-> +
-> +            services.default = {
-> +              imports = [ ./service.nix ];
-> +            };
+## `nixpkgs-review` result
 
-It is basically risk-free in technical terms, but having both a `final` binding and a `finalAttrs` may feel uncomfortable. That's a correct intuition, because multiple stages of functions and overriding don't play nice together unless extreme care is taken and coupling is introduced as a consequence. However, this "extra" layer that `finalAttrs` is part of has existed for the longest time, as the `overrideAttrs` function. So what this does is make that existing complexity a bit more visible.
-For context, I've done some work (https://github.com/NixOS/nixpkgs/issues/273815 etc) to find an alternative that does not have this problem of multiple layers that does not play nice, but that'd be a more invasive change of which I'm not sure what would be the right time to introduce it, or to what degree it should look like `mkDerivation`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-In this particular instance, an alternative solution is to add something like `modules.services.php` to the flake, and something analogous for non-flake users. Then we don't need this module in passthru to serve as the entrypoint, but it pushes a bit more change and complexity onto users.
+Command: `nixpkgs-review pr 430178`
 
-EDIT: I would recommend to go with `finalAttrs`
+Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/16751033048
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fontc
+- googlesans-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fontc
+- googlesans-code
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- fontc
+- googlesans-code
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- fontc
+- googlesans-code
