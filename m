@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GustavoWidman" <GustavoWidman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0-nightly-2025-07-27 -> 0-nightly-2025-08-05
-Date: Tue, 05 Aug 2025 22:38:05 +0000
-Message-ID: <431091.c3156839866@nixpkgs.nixlore.dev>
-In-Reply-To: <431091@nixpkgs.nixlore.dev>
-References: <431091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ctrld: init at 1.4.5
+Date: Tue, 05 Aug 2025 22:38:11 +0000
+Message-ID: <431210.c3156840005@nixpkgs.nixlore.dev>
+In-Reply-To: <431210@nixpkgs.nixlore.dev>
+References: <431210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431091#issuecomment-3156839866
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431210#issuecomment-3156840005
+X-GitHub-Login: GustavoWidman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+alright, that was ugly git work from me but i effectively wiped the commits regarding the ci/OWNERS file and patched your suggestions regarding the `package.nix` file
