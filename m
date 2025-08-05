@@ -1,43 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.twisted: 24.11.0 -> 25.5.0
+Subject: [PATCH 1/1] python3Packages.ultralytics-thop: 2.0.14 -> 2.0.15
 Date: Tue, 05 Aug 2025 02:51:34 +0000
-Message-ID: <431074.patch.568fc8d97398@nixpkgs.nixlore.dev>
-In-Reply-To: <431074@nixpkgs.nixlore.dev>
-References: <431074@nixpkgs.nixlore.dev>
+Message-ID: <431075.patch.7679a4de2d60@nixpkgs.nixlore.dev>
+In-Reply-To: <431075@nixpkgs.nixlore.dev>
+References: <431075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/568fc8d97398b39c34e984573daa69193d39cffd
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431075/commits/7679a4de2d60c2aff38158aa1f6dfaa65cf64006
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/twisted/twisted/blob/twisted-25.5.0/NEWS.rst
-
-This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/twisted/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/ultralytics-thop/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
-index 678392a3c3fa..4b3c8b3e576f 100644
---- a/pkgs/development/python-modules/twisted/default.nix
-+++ b/pkgs/development/python-modules/twisted/default.nix
-@@ -55,7 +55,7 @@
+diff --git a/pkgs/development/python-modules/ultralytics-thop/default.nix b/pkgs/development/python-modules/ultralytics-thop/default.nix
+index 224c4953ed69..7e141c307530 100644
+--- a/pkgs/development/python-modules/ultralytics-thop/default.nix
++++ b/pkgs/development/python-modules/ultralytics-thop/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "twisted";
--  version = "24.11.0";
-+  version = "25.5.0";
-   format = "pyproject";
+   pname = "ultralytics-thop";
+-  version = "2.0.14";
++  version = "2.0.15";
+   pyproject = true;
  
-   disabled = pythonOlder "3.6";
-@@ -63,7 +63,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "tar.gz";
--    hash = "sha256-aV0FVtXsV53MRk0oVrY0iA7RMZ9FsQ0ZBD8rV+sBFbU=";
-+    hash = "sha256-HesnI1jLa+Hj6PxvnIs2946w+nwiM9Lb4R7G/uBOoxY=";
+   src = fetchFromGitHub {
+     owner = "ultralytics";
+     repo = "thop";
+     tag = "v${version}";
+-    hash = "sha256-Xn01zh0/oaMPqH0FPDKElE0q7di3sDrXYcXCg6I/89E=";
++    hash = "sha256-1osW/yTyNZWYVqyRBBoT5FOO9nAvZL2Bmo0vJhJcwu8=";
    };
  
-   __darwinAllowLocalNetworking = true;
+   build-system = [ setuptools ];
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+ 
+   meta = {
+     homepage = "https://github.com/ultralytics/thop";
+-    changelog = "https://github.com/ultralytics/thop/releases/tag/v${version}";
++    changelog = "https://github.com/ultralytics/thop/releases/tag/${src.tag}";
+     description = "Profile PyTorch models by computing the number of Multiply-Accumulate Operations (MACs) and parameters";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ osbm ];
