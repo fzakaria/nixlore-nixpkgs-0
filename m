@@ -1,55 +1,52 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bundler: 2.6.9 -> 2.7.1
-Date: Tue, 05 Aug 2025 14:18:57 +0000
-Message-ID: <431184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bundler: 2.6.9 -> 2.7.1
+Date: Tue, 05 Aug 2025 14:18:58 +0000
+Message-ID: <431184.patch.8abda6939cbe@nixpkgs.nixlore.dev>
+In-Reply-To: <431184@nixpkgs.nixlore.dev>
+References: <431184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431184/commits/8abda6939cbe8a10af2105b9350ec7c48939db72
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upgrade bundler to 2.7.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bu/bundler/package.nix                     | 4 ++--
+ pkgs/development/interpreters/ruby/rubygems/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431184
-base-commit: 74306b6f9867a3617144cb27a45c8021faffffb9
+diff --git a/pkgs/by-name/bu/bundler/package.nix b/pkgs/by-name/bu/bundler/package.nix
+index ba02429ae0b9..e1e5c1fdbc36 100644
+--- a/pkgs/by-name/bu/bundler/package.nix
++++ b/pkgs/by-name/bu/bundler/package.nix
+@@ -13,8 +13,8 @@ buildRubyGem rec {
+   inherit ruby;
+   name = "${gemName}-${version}";
+   gemName = "bundler";
+-  version = "2.6.9";
+-  source.sha256 = "sha256-olZ1/70FWuEYZ2bMHhILTPYliOiKu1m5nFfiKxxVyes=";
++  version = "2.7.1";
++  source.sha256 = "sha256-CtWgAqh5d2sqmL5lL1V6yHMb4zU2EtY/pO8bJwbcHgs=";
+   dontPatchShebangs = true;
+ 
+   postFixup = ''
+diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
+index 5e0fd0a00f91..58295fb55547 100644
+--- a/pkgs/development/interpreters/ruby/rubygems/default.nix
++++ b/pkgs/development/interpreters/ruby/rubygems/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rubygems";
+-  version = "3.6.9";
++  version = "3.7.1";
+ 
+   src = fetchurl {
+     url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
+-    hash = "sha256-/91Gxq2+y52sVhzAA2ZkBu/S7ZPKIbX8xHBiAlAHIJ0=";
++    hash = "sha256-dQyMdxGA1B7SNYNE5UYe3ugxWMCoG3eZaaEzmWG8EWM=";
+   };
+ 
+   patches = [
