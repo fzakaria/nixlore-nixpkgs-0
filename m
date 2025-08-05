@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapweb: 0.9.0 -> 0.9.1
-Date: Tue, 05 Aug 2025 19:44:03 +0000
-Message-ID: <430632.c3156401403@nixpkgs.nixlore.dev>
-In-Reply-To: <430632@nixpkgs.nixlore.dev>
-References: <430632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel-disk-usage: 0.20.0 -> 0.21.0
+Date: Tue, 05 Aug 2025 19:45:43 +0000
+Message-ID: <430845.r3089506175@nixpkgs.nixlore.dev>
+In-Reply-To: <430845@nixpkgs.nixlore.dev>
+References: <430845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430632#issuecomment-3156401403
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430845#pullrequestreview-3089506175
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
