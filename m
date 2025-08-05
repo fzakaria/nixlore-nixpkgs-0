@@ -1,15 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] android-udev-rules: move usage to longDescription, cleanup
-Date: Tue, 05 Aug 2025 03:07:54 +0000
-Message-ID: <431037.merged.1754363274@nixpkgs.nixlore.dev>
-In-Reply-To: <431037@nixpkgs.nixlore.dev>
-References: <431037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] sing-box: 1.11.15 -> 1.12.3, nixos/sing-box: add user and group, nixosTests.sing-box: migrate config
+Date: Tue, 05 Aug 2025 03:21:51 +0000
+Message-ID: <430835.rc2253014988@nixpkgs.nixlore.dev>
+In-Reply-To: <430835.rc2252778623@nixpkgs.nixlore.dev>
+References: <430835@nixpkgs.nixlore.dev> <430835.rc2252778623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431037
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430835#discussion_r2253014988
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4087c75150a5d29acfaba0be73acbfe7cf2589ab.
+> diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+> @@ -50,6 +49,10 @@ buildGoModule (finalAttrs: {
+>        --replace-fail "/usr/bin/sing-box" "$out/bin/sing-box" \
+>        --replace-fail "/bin/kill" "${coreutils}/bin/kill"
+>      install -Dm444 -t "$out/lib/systemd/system/" release/config/sing-box{,@}.service
+> +
+> +    install -Dm444 release/config/sing-box.sysusers $out/lib/sysusers.d/sing-box.conf
+
+Looks like we always generates our own sysusers config and won't source files from packages.  I'll remove this.
