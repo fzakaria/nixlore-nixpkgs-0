@@ -1,17 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.4.2 -> 4.4.3
-Date: Tue, 05 Aug 2025 17:41:01 +0000
-Message-ID: <431220.r3089159291@nixpkgs.nixlore.dev>
-In-Reply-To: <431220@nixpkgs.nixlore.dev>
-References: <431220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.10.0 -> 0.11.0
+Date: Tue, 05 Aug 2025 17:45:28 +0000
+Message-ID: <431224.c3156049527@nixpkgs.nixlore.dev>
+In-Reply-To: <431224@nixpkgs.nixlore.dev>
+References: <431224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431220#pullrequestreview-3089159291
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431224#issuecomment-3156049527
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431224`
+Commit: `abe860e8d220dbe92b11ce6334571d1a147ff050`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- alpaca
+- chatd
+- ollama
+- ollama-cuda
+- ollama-rocm
