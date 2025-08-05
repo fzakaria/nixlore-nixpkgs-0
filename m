@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kuzu: 0.11.0 -> 0.11.1
-Date: Tue, 05 Aug 2025 08:46:55 +0000
-Message-ID: <428804.merged.1754383615@nixpkgs.nixlore.dev>
-In-Reply-To: <428804@nixpkgs.nixlore.dev>
-References: <428804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tests: run more of them in ci and hydra
+Date: Tue, 05 Aug 2025 09:25:55 +0000
+Message-ID: <428706.rc2253696999@nixpkgs.nixlore.dev>
+In-Reply-To: <428706.rc2251947935@nixpkgs.nixlore.dev>
+References: <428706@nixpkgs.nixlore.dev> <428706.rc2251947935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428804
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428706#discussion_r2253696999
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b65adef5fe1f68db0bbd27dbb1d5f779805c2b8b.
+> diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+> @@ -222,5 +222,10 @@ in
+> [...]
+>    );
+>  
+> -  inherit mbuffer sanity;
+> +  sanity = pkgs.buildEnv {
+> +    name = "sanity";
+> +    paths = sanity;
+> +    ignoreCollisions = true;
+> +  };
+
+Ah, understood. I think it would be better to turn `sanity` into an attrset in this case. This way, these tests can be better reported separately. WDYT?
