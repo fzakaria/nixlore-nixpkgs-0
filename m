@@ -1,13 +1,13 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apko: 0.29.3 -> 0.29.7
-Date: Mon, 04 Aug 2025 20:04:19 +0000
-Message-ID: <426026.closed.1754337859@nixpkgs.nixlore.dev>
-In-Reply-To: <426026@nixpkgs.nixlore.dev>
-References: <426026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.click: 8.1.8 -> 8.2.1
+Date: Tue, 05 Aug 2025 01:29:21 +0000
+Message-ID: <425929.closed.1754357361@nixpkgs.nixlore.dev>
+In-Reply-To: <425929@nixpkgs.nixlore.dev>
+References: <425929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426026
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425929
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
