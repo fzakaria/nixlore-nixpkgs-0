@@ -1,68 +1,33 @@
-From: "Robert Rose" <robert.rose@mailbox.org>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s_1_30: 1.30.14+k3s1 -> 1.30.14+k3s2
-Date: Tue, 05 Aug 2025 12:08:22 +0000
-Message-ID: <431149.patch.e5e7fd3a42aa@nixpkgs.nixlore.dev>
-In-Reply-To: <431149@nixpkgs.nixlore.dev>
-References: <431149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/merge-group: init
+Date: Tue, 05 Aug 2025 12:08:55 +0000
+Message-ID: <431146.rc2254153195@nixpkgs.nixlore.dev>
+In-Reply-To: <431146.patch.04c039f99317@nixpkgs.nixlore.dev>
+References: <431146@nixpkgs.nixlore.dev> <431146.patch.04c039f99317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431149/commits/e5e7fd3a42aa9a73ae50c363899c7c530a45edcb
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431146#discussion_r2254153195
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/k3s-io/k3s/releases/tag/v1.30.14%2Bk3s2
----
- .../cluster/k3s/1_30/images-versions.json        | 16 ++++++++--------
- .../networking/cluster/k3s/1_30/versions.nix     |  8 ++++----
- 2 files changed, 12 insertions(+), 12 deletions(-)
+> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+> @@ -0,0 +1,32 @@
+> [...]
+> +  no-pr-failures:
+> +    # Modify this list to add or remove jobs from required status checks.
+> +    needs:
+> +      - lint
+> +    # WARNING:
+> +    # Do NOT change the name of this job, otherwise the rule will not catch it anymore.
+> +    # This would prevent all PRs from passing the merge queue.
+> +    # Needs to be the same as in pr.yml.
 
-diff --git a/pkgs/applications/networking/cluster/k3s/1_30/images-versions.json b/pkgs/applications/networking/cluster/k3s/1_30/images-versions.json
-index 9a4809f6b0bf..c37737fbbfd6 100644
---- a/pkgs/applications/networking/cluster/k3s/1_30/images-versions.json
-+++ b/pkgs/applications/networking/cluster/k3s/1_30/images-versions.json
-@@ -1,18 +1,18 @@
- {
-   "airgap-images-amd64": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.30.14%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
--    "sha256": "0517c1a3bec942b78ab456643b614700296aba1bd0ca2399883aadeb22b6de5d"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.30.14%2Bk3s2/k3s-airgap-images-amd64.tar.zst",
-+    "sha256": "9bda99cde833c4e13fb4d35fa46fd57d4b1a2eefc33e00fa352ce686c871c842"
-   },
-   "airgap-images-arm": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.30.14%2Bk3s1/k3s-airgap-images-arm.tar.zst",
--    "sha256": "d8f77b6121d40ea19c6f0658d82158a782507730ba183ebe76643d90d67f736f"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.30.14%2Bk3s2/k3s-airgap-images-arm.tar.zst",
-+    "sha256": "d40a78ff14b40547bca6d05db3d7e767b272bb9257628ebd3905d1659bc49bd5"
-   },
-   "airgap-images-arm64": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.30.14%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
--    "sha256": "7edb77c4c586f661b9bf156aea4f5d35b5b390a315bae11140f425cd3ed729eb"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.30.14%2Bk3s2/k3s-airgap-images-arm64.tar.zst",
-+    "sha256": "6561f91f14c8419c9d1c20fb9af7948757d87bd91855b376058d9f2e16010452"
-   },
-   "images-list": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.30.14%2Bk3s1/k3s-images.txt",
--    "sha256": "ebe55bbef8ec772071bf736c9671e444aa31ac259e86bfb65180d2405b314c5e"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.30.14%2Bk3s2/k3s-images.txt",
-+    "sha256": "1f87ad26acac5e553279a64942c0e3eeef5c026cc2f82661d358990848672584"
-   }
- }
-diff --git a/pkgs/applications/networking/cluster/k3s/1_30/versions.nix b/pkgs/applications/networking/cluster/k3s/1_30/versions.nix
-index e4dcaaa65ad0..566c9c352d40 100644
---- a/pkgs/applications/networking/cluster/k3s/1_30/versions.nix
-+++ b/pkgs/applications/networking/cluster/k3s/1_30/versions.nix
-@@ -1,8 +1,8 @@
- {
--  k3sVersion = "1.30.14+k3s1";
--  k3sCommit = "a7f3d379effef5e0979996339172adb4f87d78df";
--  k3sRepoSha256 = "0kgsfv9bva440a79xgwwdjvhqswzx91mzgf8qishvlwrrw1w0vcm";
--  k3sVendorHash = "sha256-y1UCvafEdFozMlWWd0Yunu4oIkLsHnV4IMTq1RLJ87M=";
-+  k3sVersion = "1.30.14+k3s2";
-+  k3sCommit = "071b1ead43641c6803e0b9fce6473baeb12357cf";
-+  k3sRepoSha256 = "0lldw9kgzpr1073zsr5y4jxmh1c8ah4giyxzb10rfcwx06mglmir";
-+  k3sVendorHash = "sha256-qEvdBT3noOtKdIdHDJZChowXzQMpVpY/l1ioTJCGVJ4=";
-   chartVersions = import ./chart-versions.nix;
-   imagesVersions = builtins.fromJSON (builtins.readFile ./images-versions.json);
-   k3sRootVersion = "0.14.1";
+If we're calling out other places that need to be kept in sync, should we also mention the ruleset config itself?
+
+```suggestion
+    # Must be the same as in pr.yml and the repo ruleset.
+```
+
+If so, same for the new comment in `pr.yml`.
