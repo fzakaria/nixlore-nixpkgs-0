@@ -1,32 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] hydra: avoid drawing in development dependencies from nix 2.29 on runtime
-Date: Tue, 05 Aug 2025 20:15:19 +0000
-Message-ID: <431250.patch.512b42e95b6a@nixpkgs.nixlore.dev>
-In-Reply-To: <431250@nixpkgs.nixlore.dev>
-References: <431250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phrase-cli: 2.44.0 -> 2.45.0
+Date: Tue, 05 Aug 2025 20:15:20 +0000
+Message-ID: <431057.r3089592000@nixpkgs.nixlore.dev>
+In-Reply-To: <431057@nixpkgs.nixlore.dev>
+References: <431057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431250/commits/512b42e95b6a3cd419871c886f6eef286d223d0f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431057#pullrequestreview-3089592000
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b2d0cbc4a151c73e7e1c1bba1c955f096ef5e42c)
----
- pkgs/by-name/hy/hydra/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
-index 61d8d1606397..fceef1e4812b 100644
---- a/pkgs/by-name/hy/hydra/package.nix
-+++ b/pkgs/by-name/hy/hydra/package.nix
-@@ -239,7 +239,7 @@ stdenv.mkDerivation (finalAttrs: {
-         read -n 4 chars < $i
-         if [[ $chars =~ ELF ]]; then continue; fi
-         wrapProgram $i \
--            --prefix PERL5LIB ':' $out/libexec/hydra/lib:$PERL5LIB \
-+            --prefix PERL5LIB ':' "$out/libexec/hydra/lib:${perlPackages.makePerlPath [ perlDeps ]}" \
-             --prefix PATH ':' $out/bin:$hydraPath \
-             --set-default HYDRA_RELEASE ${finalAttrs.version} \
-             --set HYDRA_HOME $out/libexec/hydra \
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
