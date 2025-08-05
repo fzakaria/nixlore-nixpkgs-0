@@ -1,58 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tree-sitter: 0.25.0 -> 0.25.1
-Date: Tue, 05 Aug 2025 22:11:12 +0000
-Message-ID: <431280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tree-sitter: 0.25.0 -> 0.25.1
+Date: Tue, 05 Aug 2025 22:11:13 +0000
+Message-ID: <431280.patch.ccc052f38d35@nixpkgs.nixlore.dev>
+In-Reply-To: <431280@nixpkgs.nixlore.dev>
+References: <431280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431280/commits/ccc052f38d356c888cec8d3952778057c0d3624d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Changelog: https://github.com/tree-sitter/py-tree-sitter/releases/tag/v0.25.1
-
-cc @fabaff
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog:
+https://github.com/tree-sitter/py-tree-sitter/releases/tag/v0.25.1
 ---
+ .../python-modules/tree-sitter/default.nix            | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431280
-base-commit: 519e523df5ebf676c0e796ca043e6b4ec6351119
+diff --git a/pkgs/development/python-modules/tree-sitter/default.nix b/pkgs/development/python-modules/tree-sitter/default.nix
+index 74d54cfedbd6..300366a8a4d0 100644
+--- a/pkgs/development/python-modules/tree-sitter/default.nix
++++ b/pkgs/development/python-modules/tree-sitter/default.nix
+@@ -3,8 +3,11 @@
+   stdenv,
+   buildPythonPackage,
+   fetchPypi,
+-  pythonOlder,
++
++  # build-system
+   setuptools,
++
++  # tests
+   tree-sitter-python,
+   tree-sitter-rust,
+   tree-sitter-html,
+@@ -14,14 +17,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "tree-sitter";
+-  version = "0.25.0";
++  version = "0.25.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.10";
+-
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-FciHdc8k2wZne6/mLfBYpkV9im3eZ7qkjdNyO5BeeaY=";
++    hash = "sha256-zXYa0OTR/IiksbgIO64G1PlzrPb18pu/E+qWCcHeycE=";
+   };
+ 
+   # see https://github.com/tree-sitter/py-tree-sitter/issues/330#issuecomment-2629403946
