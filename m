@@ -1,52 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.trackpy: 0.6.4 -> 0.7
-Date: Tue, 05 Aug 2025 02:51:23 +0000
-Message-ID: <431074.patch.b260f553ad6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.trakit: 0.2.2 -> 0.2.5
+Date: Tue, 05 Aug 2025 02:51:24 +0000
+Message-ID: <431074.patch.41c4803111b0@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/b260f553ad6b5df7f2d02a27af444a57861357c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/41c4803111b0a1c613b0083e052d42ab4c4ec424
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/soft-matter/trackpy/releases/tag/v0.7
+https://github.com/ratoaq2/trakit/releases/tag/0.2.5
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/trackpy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/trakit/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trackpy/default.nix b/pkgs/development/python-modules/trackpy/default.nix
-index 1190aad1f313..2f7b012cf10b 100644
---- a/pkgs/development/python-modules/trackpy/default.nix
-+++ b/pkgs/development/python-modules/trackpy/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/trakit/default.nix b/pkgs/development/python-modules/trakit/default.nix
+index 5fbe67a6cf17..afbd0c8f0424 100644
+--- a/pkgs/development/python-modules/trakit/default.nix
++++ b/pkgs/development/python-modules/trakit/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "trackpy";
--  version = "0.6.4";
-+  version = "0.7";
-   format = "setuptools";
+   pname = "trakit";
+-  version = "0.2.2";
++  version = "0.2.5";
+   pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "soft-matter";
-     repo = "trackpy";
-     tag = "v${version}";
--    hash = "sha256-6i1IfdxgV6bpf//mXATpnsQ0zN26S8rlL0/1ql68sd8=";
-+    hash = "sha256-3e+gHdn/4n8T78eA3Gjz1TdSI4Hd935U2pqd8wG+U0M=";
+   disabled = pythonOlder "3.9";
+@@ -28,8 +28,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "ratoaq2";
+     repo = "trakit";
+-    rev = version;
+-    hash = "sha256-VV+pdsQ5WEALYZgu4AmvNce1rCTLSYPZtTMjh+aExsU=";
++    tag = version;
++    hash = "sha256-x/83yRzvQ81+wS0lJr52KYBMoPvSVDr17ppxG/lSfUg=";
    };
  
-   propagatedBuildInputs = [
-@@ -52,7 +52,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Particle-tracking toolkit";
-     homepage = "https://github.com/soft-matter/trackpy";
--    changelog = "https://github.com/soft-matter/trackpy/releases/tag/v${version}";
-+    changelog = "https://github.com/soft-matter/trackpy/releases/tag/${src.tag}";
-     license = licenses.bsd3;
-     maintainers = [ ];
-     broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
+   build-system = [ poetry-core ];
+@@ -57,7 +57,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Guess additional information from track titles";
+     homepage = "https://github.com/ratoaq2/trakit";
+-    changelog = "https://github.com/ratoaq2/trakit/releases/tag/${version}";
++    changelog = "https://github.com/ratoaq2/trakit/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ eljamm ];
+   };
