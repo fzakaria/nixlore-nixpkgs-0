@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alex Lyon" <dev@arct.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] linux: fix structuredExtraConfig
-Date: Tue, 05 Aug 2025 09:31:54 +0000
-Message-ID: <431129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: fix structuredExtraConfig
+Date: Tue, 05 Aug 2025 09:31:55 +0000
+Message-ID: <431129.patch.96d6cb4e7798@nixpkgs.nixlore.dev>
+In-Reply-To: <431129@nixpkgs.nixlore.dev>
+References: <431129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431129/commits/96d6cb4e77984946ec72065af9c6a22e986666bd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #431115.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 64352daf32823aa882b5a301d7097497a4eb44cf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/431129
-base-commit: a44f9be1f25174cf2032741a4be7013ae68070a4
+ pkgs/os-specific/linux/kernel/generic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 47ac444c8c75..050ce72b5f4b 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -136,11 +136,11 @@ let
+ 
+       structuredConfigFromPatches = map (
+         {
+-          extraStructuredConfig ? { },
++          structuredExtraConfig ? { },
+           ...
+         }:
+         {
+-          settings = extraStructuredConfig;
++          settings = structuredExtraConfig;
+         }
+       ) kernelPatches;
+ 
