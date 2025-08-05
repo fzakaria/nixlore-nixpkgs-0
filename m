@@ -1,39 +1,21 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rshim-user-space: 2.4.2 -> 2.4.4
-Date: Tue, 05 Aug 2025 12:04:51 +0000
-Message-ID: <431148.patch.6e55904495ae@nixpkgs.nixlore.dev>
-In-Reply-To: <431148@nixpkgs.nixlore.dev>
-References: <431148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/merge-group: init
+Date: Tue, 05 Aug 2025 12:06:27 +0000
+Message-ID: <431146.rc2254147872@nixpkgs.nixlore.dev>
+In-Reply-To: <431146.patch.04c039f99317@nixpkgs.nixlore.dev>
+References: <431146@nixpkgs.nixlore.dev> <431146.patch.04c039f99317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431148/commits/6e55904495aeadbba5f30ffb56943a5e1df32635
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431146#discussion_r2254147872
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
----
- pkgs/by-name/rs/rshim-user-space/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+> @@ -0,0 +1,32 @@
+> +name: Merge Group
 
-diff --git a/pkgs/by-name/rs/rshim-user-space/package.nix b/pkgs/by-name/rs/rshim-user-space/package.nix
-index 7ce7b7e762f5..db830029690e 100644
---- a/pkgs/by-name/rs/rshim-user-space/package.nix
-+++ b/pkgs/by-name/rs/rshim-user-space/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rshim-user-space";
--  version = "2.4.2";
-+  version = "2.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "Mellanox";
-     repo = "rshim-user-space";
-     rev = "rshim-${version}";
--    hash = "sha256-J/gCACqpUY+KraVOLWpd+UVyZ1f2o77EfpAgUVtZL9w=";
-+    hash = "sha256-w2+1tUDWYmgDC0ycWGdtVfdbkZCmtvwXm47qK5PCCfg=";
-   };
- 
-   nativeBuildInputs = [
+Should we have a comment explaining that this is a top-level workflow analogous to `pr.yml` and `push.yml`? And that this one and `pr.yml` implement a "required" status check job? Or perhaps we should call out these top-level workflows in the CI README?
+
+While we have _"This would prevent all PRs from passing the merge queue"_ below, and we have explicit usage of the `merge_group` event, but I wonder if we can be more explicit about this workflows intended purpose and how it relates to blocking groups of queued PRs?
