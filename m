@@ -1,17 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "GustavoWidman" <GustavoWidman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-conduit: 0.10.6 -> 0.10.7
-Date: Tue, 05 Aug 2025 19:59:45 +0000
-Message-ID: <431068.r3089550195@nixpkgs.nixlore.dev>
-In-Reply-To: <431068@nixpkgs.nixlore.dev>
-References: <431068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ctrld: init at 1.4.5
+Date: Tue, 05 Aug 2025 20:00:21 +0000
+Message-ID: <431210.c3156461983@nixpkgs.nixlore.dev>
+In-Reply-To: <431210@nixpkgs.nixlore.dev>
+References: <431210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431068#pullrequestreview-3089550195
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431210#issuecomment-3156461983
+X-GitHub-Login: GustavoWidman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
+not sure if i should've done that on the owners file, couldn't find docs related to it so i ASSUMED that's what i had to do
