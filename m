@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] console-setup: 1.239 -> 1.240
-Date: Mon, 04 Aug 2025 17:36:05 +0000
-Message-ID: <426883.merged.1754328965@nixpkgs.nixlore.dev>
-In-Reply-To: <426883@nixpkgs.nixlore.dev>
-References: <426883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-containers: actually eliminate costs if no containers are used
+Date: Tue, 05 Aug 2025 08:41:42 +0000
+Message-ID: <427001.c3154128719@nixpkgs.nixlore.dev>
+In-Reply-To: <427001@nixpkgs.nixlore.dev>
+References: <427001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426883
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427001#issuecomment-3154128719
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87257a841ac433cc3a74177083731d2b78d9ebb2.
+@emilazy i just added the assertion you mentioned, but i feel like its a bit heavy to eval for an assertion. (keeping it in a separate commit for now in case changes are requested)
+
+One edgecase this has is if someone defines their own service to handle `container@foo`.
