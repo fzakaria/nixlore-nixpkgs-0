@@ -1,17 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/treefmt: add markdown-code-runner
-Date: Tue, 05 Aug 2025 16:29:23 +0000
-Message-ID: <427460.c3155826373@nixpkgs.nixlore.dev>
-In-Reply-To: <427460@nixpkgs.nixlore.dev>
-References: <427460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmt_11: 11.0.2 -> 11.2.0
+Date: Tue, 05 Aug 2025 16:43:13 +0000
+Message-ID: <427487.closed.1754412193@nixpkgs.nixlore.dev>
+In-Reply-To: <427487@nixpkgs.nixlore.dev>
+References: <427487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427460#issuecomment-3155826373
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427487
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange failure mode for our `get-merge-commit` to return a random unrelated target commit... Oh well 😁 
-
-Do you have permission to restart the workflow run?
+Closed without merging.
