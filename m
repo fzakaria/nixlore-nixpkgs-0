@@ -1,15 +1,26 @@
-From: "robinheghan" <robinheghan@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gren: 0.6.1 -> 0.6.2
-Date: Tue, 05 Aug 2025 05:23:46 +0000
-Message-ID: <431013.c3153339389@nixpkgs.nixlore.dev>
-In-Reply-To: <431013@nixpkgs.nixlore.dev>
-References: <431013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] internalallthethings: init at 0-unstable-2025-08-03
+Date: Tue, 05 Aug 2025 05:40:45 +0000
+Message-ID: <431024.rc2253162911@nixpkgs.nixlore.dev>
+In-Reply-To: <431024.patch.156b475138d7@nixpkgs.nixlore.dev>
+References: <431024@nixpkgs.nixlore.dev> <431024.patch.156b475138d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431013#issuecomment-3153339389
-X-GitHub-Login: robinheghan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431024#discussion_r2253162911
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomaSajt Thank you for the review! I believe I've fixed the things you've mentioned now :)
+> diff --git a/pkgs/by-name/in/internalallthethings/package.nix b/pkgs/by-name/in/internalallthethings/package.nix
+> @@ -0,0 +1,57 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  stdenvNoCC,
+> +  python3Packages,
+> +  ...
+
+```suggestion
+```
+ellipses don't belong in package recipes, callPackage is able to provide the necessary args
