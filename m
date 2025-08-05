@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fabienengels" <fabienengels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fleet: 4.71.0 -> 4.71.1
-Date: Tue, 05 Aug 2025 07:07:58 +0000
-Message-ID: <431041.merged.1754377678@nixpkgs.nixlore.dev>
-In-Reply-To: <431041@nixpkgs.nixlore.dev>
-References: <431041@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rio_0.2.23_=E2=86=92_0.2.25?=
+Date: Tue, 05 Aug 2025 07:14:26 +0000
+Message-ID: <430867.c3153791967@nixpkgs.nixlore.dev>
+In-Reply-To: <430867@nixpkgs.nixlore.dev>
+References: <430867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431041
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430867#issuecomment-3153791967
+X-GitHub-Login: fabienengels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae053f9680b1755bb478cca5fd99f31a37ad90bd.
+0.2.26 have been already released, I'll take that opportunity to try to make a PR.
