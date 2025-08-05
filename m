@@ -1,37 +1,29 @@
-From: "Alex Lyon" <dev@arct.rs>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: fix structuredExtraConfig
-Date: Tue, 05 Aug 2025 09:31:55 +0000
-Message-ID: <431129.patch.96d6cb4e7798@nixpkgs.nixlore.dev>
-In-Reply-To: <431129@nixpkgs.nixlore.dev>
-References: <431129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: init at 0.0.5
+Date: Tue, 05 Aug 2025 09:33:54 +0000
+Message-ID: <431126.rc2253720455@nixpkgs.nixlore.dev>
+In-Reply-To: <431126.patch.dd323d2bfe9a@nixpkgs.nixlore.dev>
+References: <431126@nixpkgs.nixlore.dev> <431126.patch.dd323d2bfe9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431129/commits/96d6cb4e77984946ec72065af9c6a22e986666bd
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431126#discussion_r2253720455
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 64352daf32823aa882b5a301d7097497a4eb44cf)
----
- pkgs/os-specific/linux/kernel/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/qw/qwen-code/package.nix b/pkgs/by-name/qw/qwen-code/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +buildNpmPackage (finalAttrs: {
+> +  pname = "qwen-code";
+> +  version = "0.0.5-nightly.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "QwenLM";
+> +    repo = "qwen-code";
+> +    rev = "v${finalAttrs.version}";
 
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index 47ac444c8c75..050ce72b5f4b 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -136,11 +136,11 @@ let
- 
-       structuredConfigFromPatches = map (
-         {
--          extraStructuredConfig ? { },
-+          structuredExtraConfig ? { },
-           ...
-         }:
-         {
--          settings = extraStructuredConfig;
-+          settings = structuredExtraConfig;
-         }
-       ) kernelPatches;
- 
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
