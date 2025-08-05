@@ -1,51 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.trino-python-client: 0.323.0 -> 0.334.0
-Date: Tue, 05 Aug 2025 02:51:30 +0000
-Message-ID: <431074.patch.7e261a4380df@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.trl: 0.19.0 -> 0.20.0
+Date: Tue, 05 Aug 2025 02:51:31 +0000
+Message-ID: <431074.patch.f74c3d06275c@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/7e261a4380df53bee7af340746e2765a8777a116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/f74c3d06275c66728afd47da7c0af594f31a6646
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/trinodb/trino-python-client/blob/0.334.0/CHANGES.md
+https://github.com/huggingface/trl/releases/tag/v0.20.0
 
 This commit was automatically generated using update-python-libraries.
 ---
- .../python-modules/trino-python-client/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/trl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trino-python-client/default.nix b/pkgs/development/python-modules/trino-python-client/default.nix
-index 333d3fc2ee2d..bbf712cdf37e 100644
---- a/pkgs/development/python-modules/trino-python-client/default.nix
-+++ b/pkgs/development/python-modules/trino-python-client/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/trl/default.nix b/pkgs/development/python-modules/trl/default.nix
+index 102e879db55f..bc89ac18fd4b 100644
+--- a/pkgs/development/python-modules/trl/default.nix
++++ b/pkgs/development/python-modules/trl/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "trino-python-client";
--  version = "0.323.0";
-+  version = "0.334.0";
-   format = "setuptools";
+   pname = "trl";
+-  version = "0.19.0";
++  version = "0.20.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     repo = "trino-python-client";
-     owner = "trinodb";
-     tag = version;
--    hash = "sha256-Nr7p7x5cxxuPv2NUh1uMth97OQ+H2KBlu0SHVJ7Zu1M=";
-+    hash = "sha256-cSwMmzIUFYX8VgSwobth8EsARUff3hhfBf+IrhuFSYM=";
+     owner = "huggingface";
+     repo = "trl";
+     tag = "v${version}";
+-    hash = "sha256-TlTq3tIQfNuI+CPvIy/qPFiKPhoSQd7g7FDj4F7C3CQ=";
++    hash = "sha256-z14refdNySnKcfFq54l+slsi4SLe5FG8UNoAKxfmAy0=";
    };
  
-   nativeBuildInputs = [ setuptools ];
-@@ -62,7 +62,7 @@ buildPythonPackage rec {
-   disabledTestMarks = [ "auth" ];
- 
-   meta = with lib; {
--    changelog = "https://github.com/trinodb/trino-python-client/blob/${version}/CHANGES.md";
-+    changelog = "https://github.com/trinodb/trino-python-client/blob/${src.tag}/CHANGES.md";
-     description = "Client for the Trino distributed SQL Engine";
-     homepage = "https://github.com/trinodb/trino-python-client";
-     license = licenses.asl20;
+   build-system = [
