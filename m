@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: disable auto-update
-Date: Tue, 05 Aug 2025 09:45:48 +0000
-Message-ID: <431022.merged.1754387148@nixpkgs.nixlore.dev>
-In-Reply-To: <431022@nixpkgs.nixlore.dev>
-References: <431022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ladybird: 0-unstable-2025-06-27 -> 0-unstable-2025-08-04
+Date: Tue, 05 Aug 2025 09:47:46 +0000
+Message-ID: <430990.c3154400969@nixpkgs.nixlore.dev>
+In-Reply-To: <430990@nixpkgs.nixlore.dev>
+References: <430990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431022
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430990#issuecomment-3154400969
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74da79acb73481109c6de45bccc0ef0b8e5ba464.
+Ah sorry.
+
+And is that `sed -i '/iconutil/d' UI/CMakeLists.txt` part still necessary?
