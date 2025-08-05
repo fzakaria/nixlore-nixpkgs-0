@@ -1,16 +1,15 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubebuilder: 4.5.1 -> 4.7.1
-Date: Tue, 05 Aug 2025 01:13:31 +0000
-Message-ID: <427630.c3152940944@nixpkgs.nixlore.dev>
-In-Reply-To: <427630@nixpkgs.nixlore.dev>
-References: <427630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.logs-syslog: init at 0.5.0
+Date: Tue, 05 Aug 2025 06:40:51 +0000
+Message-ID: <427704.merged.1754376051@nixpkgs.nixlore.dev>
+In-Reply-To: <427704@nixpkgs.nixlore.dev>
+References: <427704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427630#issuecomment-3152940944
-X-GitHub-Login: anthr76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427704
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ereslibre
-@jonringer
+Merged into master as ec67179301f61cc095578cf9ee822dc1cfc1f4e0.
