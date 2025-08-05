@@ -1,53 +1,48 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/9]_kompute:_add_upstream_patch_for_fmt_=E2=89=A5_11?=
-Date: Tue, 05 Aug 2025 17:17:57 +0000
-Message-ID: <431227.patch.240415924d50@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] justbuild: use default `fmt`
+Date: Tue, 05 Aug 2025 17:17:58 +0000
+Message-ID: <431227.patch.730b7914ff47@nixpkgs.nixlore.dev>
 In-Reply-To: <431227@nixpkgs.nixlore.dev>
 References: <431227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431227/commits/240415924d50146d04af5274e9ee10d6a007d97b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431227/commits/730b7914ff474eb1cddfefb8297fa2d2a1bae222
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream bumped to 11. Since apparently nobody is keeping it updated,
+let’s just drop the comment and use our default version until
+it breaks.
 ---
- pkgs/by-name/ko/kompute/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/ju/justbuild/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ko/kompute/package.nix b/pkgs/by-name/ko/kompute/package.nix
-index a0598a632626..8724169b5c9a 100644
---- a/pkgs/by-name/ko/kompute/package.nix
-+++ b/pkgs/by-name/ko/kompute/package.nix
-@@ -6,7 +6,7 @@
-   cmake,
-   vulkan-headers,
-   vulkan-loader,
+diff --git a/pkgs/by-name/ju/justbuild/package.nix b/pkgs/by-name/ju/justbuild/package.nix
+index bd44c3ccebc2..c376c56ad1d4 100644
+--- a/pkgs/by-name/ju/justbuild/package.nix
++++ b/pkgs/by-name/ju/justbuild/package.nix
+@@ -3,7 +3,7 @@
+   fetchFromGitHub,
+   fetchurl,
+ 
 -  fmt_10,
 +  fmt,
-   spdlog,
-   glslang,
-   ninja,
-@@ -43,6 +43,12 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/KomputeProject/kompute/commit/299b11fb4b8a7607c5d2c27e2735f26b06ae8e29.patch";
-       sha256 = "sha256-JuoTQ+VjIdyF+I1IcT1ofbBjRS0Ibm2w6F2jrRJlx40=";
-     })
-+
-+    # Fix the build with fmt ≥ 11.
-+    (fetchpatch {
-+      url = "https://github.com/KomputeProject/kompute/commit/e7985da9950bf75f00799f73b0e1d4ea7c24f0b2.patch";
-+      hash = "sha256-sZf1lazaGaiRzry0Y+KE6z3FKm79gVKoSFyW0GN3TMM=";
-+    })
-   ];
+   nlohmann_json,
+   cli11,
+   microsoft-gsl,
+@@ -63,12 +63,7 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [
-@@ -50,7 +56,7 @@ stdenv.mkDerivation rec {
-     ninja
-   ];
-   buildInputs = [
+     # Dependencies of just
+     cli11
+-    # Using fmt 10 because this is the same version upstream currently
+-    # uses for bundled builds
+-    # For future updates: The currently used version can be found in the file
+-    # etc/repos.in.json: https://github.com/just-buildsystem/justbuild/blob/master/etc/repos.in.json
+-    # under the key .repositories.fmt
 -    fmt_10
 +    fmt
-     spdlog
-   ];
-   propagatedBuildInputs = [
+     microsoft-gsl
+     nlohmann_json
+ 
