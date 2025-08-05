@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-compute: 1.31.0 -> 1.33.0
-Date: Tue, 05 Aug 2025 08:36:46 +0000
-Message-ID: <425679.merged.1754383006@nixpkgs.nixlore.dev>
-In-Reply-To: <425679@nixpkgs.nixlore.dev>
-References: <425679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 2.6.9 -> 2.7.0
+Date: Tue, 05 Aug 2025 14:19:21 +0000
+Message-ID: <425828.closed.1754403561@nixpkgs.nixlore.dev>
+In-Reply-To: <425828@nixpkgs.nixlore.dev>
+References: <425828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425679
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425828
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 657c8be16f8395f801b12de0dcb29b90288412c9.
+Closed without merging.
