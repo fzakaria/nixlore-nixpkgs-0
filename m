@@ -1,19 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.msjsdiag.vscode-react-native: init at 1.13.0
-Date: Tue, 05 Aug 2025 14:13:43 +0000
-Message-ID: <430914.r3088498388@nixpkgs.nixlore.dev>
-In-Reply-To: <430914@nixpkgs.nixlore.dev>
-References: <430914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.jsont: flags to turn off optional dependencies
+Date: Tue, 05 Aug 2025 14:14:29 +0000
+Message-ID: <430874.merged.1754403269@nixpkgs.nixlore.dev>
+In-Reply-To: <430874@nixpkgs.nixlore.dev>
+References: <430874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430914#pullrequestreview-3088498388
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430874
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Merged into master as 22ae0b20d009c3228d863d0c495302e64eabf8e1.
