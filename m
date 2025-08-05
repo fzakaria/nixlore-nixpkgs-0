@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: update script is broken at images-versions
-Date: Tue, 05 Aug 2025 05:23:31 +0000
-Message-ID: <430227.closed.1754371411@nixpkgs.nixlore.dev>
-In-Reply-To: <430227@nixpkgs.nixlore.dev>
-References: <430227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.134.0 -> 1.135.0
+Date: Tue, 05 Aug 2025 07:50:30 +0000
+Message-ID: <430445.merged.1754380230@nixpkgs.nixlore.dev>
+In-Reply-To: <430445@nixpkgs.nixlore.dev>
+References: <430445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430227
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430445
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 0e22dd9743d08ceef88eede0a314d307c563ff56.
