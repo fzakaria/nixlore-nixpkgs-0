@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.packages.zenpower: fix build for 6.16
-Date: Tue, 05 Aug 2025 13:53:46 +0000
-Message-ID: <427517.c3155335296@nixpkgs.nixlore.dev>
-In-Reply-To: <427517@nixpkgs.nixlore.dev>
-References: <427517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/treefmt: add markdown-code-runner
+Date: Tue, 05 Aug 2025 15:13:58 +0000
+Message-ID: <427460.c3155631782@nixpkgs.nixlore.dev>
+In-Reply-To: <427460@nixpkgs.nixlore.dev>
+References: <427460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427517#issuecomment-3155335296
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427460#issuecomment-3155631782
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #431172
+With https://github.com/NixOS/nixpkgs/pull/431124 done, this is now ready to review / go from my side.
