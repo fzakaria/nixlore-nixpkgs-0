@@ -1,41 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.cachetools: 5.5.2 -> 6.1.0
-Date: Tue, 05 Aug 2025 02:52:40 +0000
-Message-ID: <431074.patch.8d254a910b5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.nbformat: ignore unraisable exceptions during tests
+Date: Tue, 05 Aug 2025 02:52:41 +0000
+Message-ID: <431074.patch.5c58dace029e@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/8d254a910b5a67a5fed8a8621c5a061045b840b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/5c58dace029e08b9630ba2a4dd418cf0dad5e533
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tkem/cachetools/blob/v6.1.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/cachetools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/nbformat/default.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cachetools/default.nix b/pkgs/development/python-modules/cachetools/default.nix
-index 4411b9c91bf1..39923013689a 100644
---- a/pkgs/development/python-modules/cachetools/default.nix
-+++ b/pkgs/development/python-modules/cachetools/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/nbformat/default.nix b/pkgs/development/python-modules/nbformat/default.nix
+index 7c31e3e4acc7..2274c41496dd 100644
+--- a/pkgs/development/python-modules/nbformat/default.nix
++++ b/pkgs/development/python-modules/nbformat/default.nix
+@@ -46,13 +46,7 @@ buildPythonPackage rec {
+     testpath
+   ];
  
- buildPythonPackage rec {
-   pname = "cachetools";
--  version = "5.5.2";
-+  version = "6.1.0";
-   pyproject = true;
+-  disabledTestPaths = lib.optionals (pythonAtLeast "3.13") [
+-    # ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffff54954e0>
+-    "tests/test_validator.py"
+-    "tests/v4/test_convert.py"
+-    "tests/v4/test_json.py"
+-    "tests/v4/test_validate.py"
+-  ];
++  pytestFlags = [ "-Wignore::pytest.PytestUnraisableExceptionWarning" ];
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "tkem";
-     repo = "cachetools";
-     tag = "v${version}";
--    hash = "sha256-CWgl2UW7+rBXRQ6N/QY3vJiLsrPfmplmQbxPp2vcdU0=";
-+    hash = "sha256-o3Ice6w7Ovot+nsmTpsl/toosZuVbi9RvRGs07W4H0Y=";
-   };
- 
-   build-system = [ setuptools ];
+   # Some of the tests use localhost networking.
+   __darwinAllowLocalNetworking = true;
