@@ -1,27 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-manual: ensure kernel-doc.py and split-man.pl are executable for patchShebangs
-Date: Tue, 05 Aug 2025 12:45:26 +0000
-Message-ID: <430879.rc2254237399@nixpkgs.nixlore.dev>
-In-Reply-To: <430879.rc2252775088@nixpkgs.nixlore.dev>
-References: <430879@nixpkgs.nixlore.dev> <430879.rc2252775088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ladybird: 0-unstable-2025-06-27 -> 0-unstable-2025-08-04
+Date: Tue, 05 Aug 2025 12:48:33 +0000
+Message-ID: <430990.c3155078130@nixpkgs.nixlore.dev>
+In-Reply-To: <430990@nixpkgs.nixlore.dev>
+References: <430990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430879#discussion_r2254237399
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430990#issuecomment-3155078130
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linux-manual/package.nix b/pkgs/by-name/li/linux-manual/package.nix
-> @@ -21,14 +21,17 @@ stdenv.mkDerivation {
-> [...]
-> -      scripts/split-man.pl
-> -  '';
-> +  postPatch =
-> +    let
-> +      scripts = lib.escapeShellArgs [
-> +        "scripts/kernel-doc.py"
-> +        "scripts/split-man.pl"
-> +      ];
-
-Good idea!
+:+1:  pushed
