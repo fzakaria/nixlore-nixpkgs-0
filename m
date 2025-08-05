@@ -1,70 +1,41 @@
-From: "SlimG" <SlimG@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_jami_20241031.0_=E2=86=92_20250718.0?=
-Date: Tue, 05 Aug 2025 15:23:32 +0000
-Message-ID: <431204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.6.0 -> 1.12.0
+Date: Tue, 05 Aug 2025 15:24:13 +0000
+Message-ID: <431066.rc2254686280@nixpkgs.nixlore.dev>
+In-Reply-To: <431066.rc2254649476@nixpkgs.nixlore.dev>
+References: <431066@nixpkgs.nixlore.dev> <431066.rc2254649476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431204
-X-GitHub-Login: SlimG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431066#discussion_r2254686280
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/ox/oxlint/package.nix b/pkgs/by-name/ox/oxlint/package.nix
+> @@ -2,24 +2,26 @@
+>    lib,
+>    rustPlatform,
+>    fetchFromGitHub,
+> +  cmake,
 
-- Stable (25.05)
+Correct. On aarch64-darwin, attempting to build without cmake as a native build input fails with
+```
+error: failed to run custom build command for `libmimalloc-sys2 v0.1.50`
 
-### Package name
+Caused by:
+  process didn't exit successfully: `/private/tmp/nix-build-oxlint-1.9.0.drv-0/source/target/release/build/libmimalloc-sys2-723f0c96363b8768/build-script-build` (exit status: 101)
+  --- stdout
+  <snip>
+  running: cd "/private/tmp/nix-build-oxlint-1.9.0.drv-0/source/target/aarch64-apple-darwin/release/build/libmimalloc-sys2-b7d1a33676daa9de/out/build" && CMAKE_PREFIX_PATH="" LC_ALL="C" "cmake" "/private/tmp/nix-build-oxlint-1.9.0.drv-0/oxlint-1.9.0-vendor/libmimalloc-sys2-0.1.50/c_src/mimalloc" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DMI_BUILD_STATIC=ON" "-DMI_BUILD_OBJECT=OFF" "-DMI_BUILD_SHARED=OFF" "-DMI_BUILD_TESTS=OFF" "-DMI_OVERRIDE=OFF" "-DMI_SKIP_COLLECT_ON_EXIT=ON" "-DMI_DEBUG_FULL=OFF" "-DCMAKE_INSTALL_PREFIX=/private/tmp/nix-build-oxlint-1.9.0.drv-0/source/target/aarch64-apple-darwin/release/build/libmimalloc-sys2-b7d1a33676daa9de/out" "-DCMAKE_C_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-macosx -mmacosx-version-min=11.3" "-DCMAKE_C_COMPILER=/nix/store/yr2068d9m3nsc3g5gbjgj1n3fbr9rb89-clang-wrapper-19.1.7/bin/cc" "-DCMAKE_CXX_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-macosx -mmacosx-version-min=11.3" "-DCMAKE_CXX_COMPILER=/nix/store/yr2068d9m3nsc3g5gbjgj1n3fbr9rb89-clang-wrapper-19.1.7/bin/c++" "-DCMAKE_ASM_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-macosx -mmacosx-version-min=11.3" "-DCMAKE_ASM_COMPILER=/nix/store/yr2068d9m3nsc3g5gbjgj1n3fbr9rb89-clang-wrapper-19.1.7/bin/cc" "-DCMAKE_BUILD_TYPE=Release"
 
-jami
+  --- stderr
 
-### Upstream version
+  thread 'main' panicked at /private/tmp/nix-build-oxlint-1.9.0.drv-0/oxlint-1.9.0-vendor/cmake-0.1.54/src/lib.rs:1119:5:
 
-2025.07.18
+  failed to execute command: No such file or directory (os error 2)
+  is `cmake` not installed?
+```
+The `libmimalloc-sys2` dependency was brought into upstream by <https://github.com/oxc-project/oxc/commit/84fa5389a3df599294a0554fce1cb4d84b986526>. Its [docs](https://lib.rs/crates/libmimalloc-sys2) have this note for requirements:
 
-### Nixpkgs version
-
-20250718.0
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-jami 20241031.0 will not allow me to create a new account. According to various sources on the internet, this is due to it being outdated.
-
-I installed jami 20250718.0 from unstable, but get an errormessage saying it's missing libZXing.so.3
-
-`jami: error while loading shared libraries: libZXing.so.3: cannot open shared object file: No such file or directory`
-
-I tried adding each of the following packages to remediate that issue without success:
-- python313Packages.zxing-cpp
-- python312Packages.zxing-cpp
-- kdePackages.zxing-cpp
-
-I'm not skilled enough with NixOS to resolve this issue myself, so I'm throwing in the towel and hoping for someone more skilled to update the package.
-
-### Notify maintainers
-
-@linsui 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/431204
+> A C compiler is required for building [mimalloc](https://github.com/microsoft/mimalloc) with cargo.
