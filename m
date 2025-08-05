@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: veloren
-Date: Tue, 05 Aug 2025 06:08:40 +0000
-Message-ID: <431034.closed.1754374120@nixpkgs.nixlore.dev>
-In-Reply-To: <431034@nixpkgs.nixlore.dev>
-References: <431034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce.xfce4-alsa-plugin: init at 0.4.0
+Date: Tue, 05 Aug 2025 06:13:39 +0000
+Message-ID: <430904.c3153581288@nixpkgs.nixlore.dev>
+In-Reply-To: <430904@nixpkgs.nixlore.dev>
+References: <430904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431034
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430904#issuecomment-3153581288
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> should I reply to each comment individually and then squash the commits, or just push a combined commit right away?
+
+As you wish. Github allows collecting all the suggestions into one commit, but not amending the previous one. Just make sure to leave only two commits in the end: new maintainer > new package. 
+
+And no need to comment "Done" under the suggestions, just close them as resolved, we'll get notified on your push anyway.
