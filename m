@@ -1,51 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.viewstate: 0.6.0 -> 0.7.0
-Date: Tue, 05 Aug 2025 02:52:09 +0000
-Message-ID: <431074.patch.d8b286440368@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.virtualenv: 20.31.2 -> 20.33.1
+Date: Tue, 05 Aug 2025 02:52:10 +0000
+Message-ID: <431074.patch.3e3428712c2b@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/d8b286440368e91b5759936fbe0af26dae837a13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/3e3428712c2b8976a9f2903587b0665bc11a7b20
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pypa/virtualenv/blob/20.33.1/docs/changelog.rst
+
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/viewstate/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/virtualenv/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/viewstate/default.nix b/pkgs/development/python-modules/viewstate/default.nix
-index 9200466e07a3..b42703cb038a 100644
---- a/pkgs/development/python-modules/viewstate/default.nix
-+++ b/pkgs/development/python-modules/viewstate/default.nix
-@@ -2,23 +2,23 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
-+  setuptools,
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+index e058d36035cb..5d26d7d54820 100644
+--- a/pkgs/development/python-modules/virtualenv/default.nix
++++ b/pkgs/development/python-modules/virtualenv/default.nix
+@@ -21,14 +21,14 @@
  
  buildPythonPackage rec {
-   pname = "viewstate";
--  version = "0.6.0";
-+  version = "0.7.0";
-   pyproject = true;
+   pname = "virtualenv";
+-  version = "20.31.2";
++  version = "20.33.1";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "yuvadm";
-     repo = "viewstate";
-     tag = "v${version}";
--    sha256 = "sha256-cXT5niE3rNdqmNqnITWy9c9/MF0gZ6LU2i1uzfOzkUI=";
-+    sha256 = "sha256-fvqz03rKkA2WVVXU74eo0otnuRseE83cv6pw3rMso34=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-4QwKnQKDXlklIb5IszK2yu5oh/MywRGqeaCbnnnvwq8=";
++    hash = "sha256-G0RHjZ4mGz+4uqXnSgyjvA4F8hqjYWe/nL+FDlQnZbg=";
    };
  
--  build-system = [ poetry-core ];
-+  build-system = [ setuptools ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
+   nativeBuildInputs = [
+@@ -69,9 +69,12 @@ buildPythonPackage rec {
+     "test_seed_link_via_app_data"
+     # Permission Error
+     "test_bad_exe_py_info_no_raise"
++    # https://github.com/pypa/virtualenv/issues/2933
++    # https://github.com/pypa/virtualenv/issues/2939
++    "test_py_info_cache_invalidation_on_py_info_change"
+   ]
+   ++ lib.optionals (pythonOlder "3.11") [ "test_help" ]
+-  ++ lib.optionals (isPyPy) [
++  ++ lib.optionals isPyPy [
+     # encoding problems
+     "test_bash"
+     # permission error
