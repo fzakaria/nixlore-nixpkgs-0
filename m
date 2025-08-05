@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cloup: 3.0.7 -> 3.0.8
-Date: Tue, 05 Aug 2025 21:13:58 +0000
-Message-ID: <431267.patch.ea9bf8f355f5@nixpkgs.nixlore.dev>
-In-Reply-To: <431267@nixpkgs.nixlore.dev>
-References: <431267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmylua-ls: init at 0.10.0
+Date: Tue, 05 Aug 2025 21:15:34 +0000
+Message-ID: <431263.rc2255362090@nixpkgs.nixlore.dev>
+In-Reply-To: <431263.r3089751678@nixpkgs.nixlore.dev>
+References: <431263@nixpkgs.nixlore.dev> <431263.r3089751678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431267/commits/ea9bf8f355f5e163ca176bbe406651e3f82b7ed0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431263#discussion_r2255362090
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cloup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/em/emmylua_ls/package.nix b/pkgs/by-name/em/emmylua_ls/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  fetchFromGitHub,
+> +  lib,
+> +  rustPlatform,
+> +  versionCheckHook,
+> +}:
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "emmylua_ls";
+> +
 
-diff --git a/pkgs/development/python-modules/cloup/default.nix b/pkgs/development/python-modules/cloup/default.nix
-index a11b1a75ae14..06d946e3fc80 100644
---- a/pkgs/development/python-modules/cloup/default.nix
-+++ b/pkgs/development/python-modules/cloup/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "cloup";
--  version = "3.0.7";
-+  version = "3.0.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-yFLgoFQapDPGqzGpuLUD9j2Ygekd2vA4TWknll8rQhw=";
-+    hash = "sha256-+RwICnJRlt33T+q9YlAmb0Zul/wW3+Iadiz2vGvrPss=";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
+```suggestion
+```
+nit
