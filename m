@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xfce.xfce4-alsa-plugin: init at 0.4.0
-Date: Tue, 05 Aug 2025 15:10:52 +0000
-Message-ID: <430904.c3155620265@nixpkgs.nixlore.dev>
-In-Reply-To: <430904@nixpkgs.nixlore.dev>
-References: <430904@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.logs:_0.8.0_=E2=86=92_0.9.0;_refa?= =?utf-8?q?ctor_to_buildTokpkg?=
+Date: Tue, 05 Aug 2025 15:11:30 +0000
+Message-ID: <430848.rc2254653356@nixpkgs.nixlore.dev>
+In-Reply-To: <430848.rc2253912187@nixpkgs.nixlore.dev>
+References: <430848@nixpkgs.nixlore.dev> <430848.rc2253912187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430904#issuecomment-3155620265
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430848#discussion_r2254653356
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+> diff --git a/pkgs/development/ocaml-modules/logs/default.nix b/pkgs/development/ocaml-modules/logs/default.nix
+> @@ -57,9 +57,9 @@ else
+>      name = "ocaml${ocaml.version}-${pname}-${version}";
+>      version = "0.8.0";
+>  
+> -    src = fetchurl {
+> +    src = fetchzip {
+
+Okay. I don’t have a strong feeling on this one way or another… I actually thought it was a mistake, not purposeful. I will drop the commit & handle the amends.
