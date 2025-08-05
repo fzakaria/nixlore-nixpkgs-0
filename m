@@ -1,42 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.trytond: 7.6.3 -> 7.6.5
-Date: Tue, 05 Aug 2025 02:51:32 +0000
-Message-ID: <431074.patch.7612a932f024@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.ttkbootstrap: 1.12.1 -> 1.14.2
+Date: Tue, 05 Aug 2025 02:51:33 +0000
+Message-ID: <431074.patch.fdff14cc9e86@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/7612a932f024574503ba15d0b4fd9d7b913612b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/fdff14cc9e866cb279b661cd0b926d96c085c6b2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://foss.heptapod.net/tryton/tryton/-/blob/trytond-7.6.5/trytond/CHANGELOG?ref_type=tags
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/trytond/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ttkbootstrap/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trytond/default.nix b/pkgs/development/python-modules/trytond/default.nix
-index 19c9040d1f60..7ce695852925 100644
---- a/pkgs/development/python-modules/trytond/default.nix
-+++ b/pkgs/development/python-modules/trytond/default.nix
-@@ -30,14 +30,14 @@
+diff --git a/pkgs/development/python-modules/ttkbootstrap/default.nix b/pkgs/development/python-modules/ttkbootstrap/default.nix
+index 458ae0b51d69..626030ea4d8a 100644
+--- a/pkgs/development/python-modules/ttkbootstrap/default.nix
++++ b/pkgs/development/python-modules/ttkbootstrap/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "trytond";
--  version = "7.6.3";
-+  version = "7.6.5";
-   pyproject = true;
+   pname = "ttkbootstrap";
+-  version = "1.12.1";
+-  format = "setuptools";
++  version = "1.14.2";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-i/EI9XGtQhdWPfyVIsiFX01b+nv2VmTOuevVKUu43nI=";
-+    hash = "sha256-1HMFHBRuVJG5oonfxQzsgonJGG5ZmOXoLDkRlryTSXM=";
+   src = fetchFromGitHub {
+     owner = "israel-dryer";
+     repo = "ttkbootstrap";
+     tag = "v${version}";
+-    hash = "sha256-Pkp45lB1Xeu9ZoLjKS8aSW2By/k3ID1qwMig/jdYHh4=";
++    hash = "sha256-D1Gx+gP6xbeOhKcjb2uhwhHlYFhma9y04tp0ibJCw6g=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [
+@@ -27,6 +27,8 @@ buildPythonPackage rec {
+     pillow
+   ];
+ 
++  pythonRelaxDeps = [ "pillow" ];
++
+   # As far as I can tell, all tests require a display and are not normal-ish pytests
+   # but appear to just be python scripts that run demos of components?
+   doCheck = false;
