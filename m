@@ -1,15 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: migrate git python packages to by-name
-Date: Mon, 04 Aug 2025 20:09:26 +0000
-Message-ID: <427531.merged.1754338166@nixpkgs.nixlore.dev>
-In-Reply-To: <427531@nixpkgs.nixlore.dev>
-References: <427531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.zenpower: fix build for 6.16
+Date: Tue, 05 Aug 2025 13:53:46 +0000
+Message-ID: <427517.c3155335296@nixpkgs.nixlore.dev>
+In-Reply-To: <427517@nixpkgs.nixlore.dev>
+References: <427517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427531
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427517#issuecomment-3155335296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5910e035345d692ab046cdf8e1e47e941b98535d.
+Successfully created backport PR for `release-25.05`:
+- #431172
