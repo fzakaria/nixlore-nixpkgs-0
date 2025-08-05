@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bash: 5.3p0 -> 5.3p3
-Date: Tue, 05 Aug 2025 16:32:48 +0000
-Message-ID: <427862.rc2254802241@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 16:33:11 +0000
+Message-ID: <427862.rc2254803060@nixpkgs.nixlore.dev>
 In-Reply-To: <427862.patch.d2ee711249fe@nixpkgs.nixlore.dev>
 References: <427862@nixpkgs.nixlore.dev> <427862.patch.d2ee711249fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427862#discussion_r2254802241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427862#discussion_r2254803060
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,8 @@ Content-Transfer-Encoding: 8bit
 >  patch: [
 > +  (patch "001" "0zr8wgg1gb67vxn7ws971n1znrdinczymc688ndnpy2a6qs88q0z")
 > +  (patch "002" "009051z55plsy4jmmjdb3ys7li2jraynz99qg7n6a1qk025591g3")
+> +  (patch "003" "1vb0gnrkmz49rcfpxjcxy0v0k5278wrlkljk9gc20nizvk3xjigj")
 
-https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-002
+https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-003
 
-> There are too many differences in the various implementations of [`shm_open(2)`](https://man7.org/linux/man-pages/man3/shm_open.3.html) to rely on it for bash's use.
+> Bash leaves internal quoting in place when expanding array subscripts that appear inside array subscripts in an arithmetic context, causing expansion failures.
