@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python3Packages.zimports: 0.6.1 -> 0.6.2
-Date: Tue, 05 Aug 2025 02:52:33 +0000
-Message-ID: <431074.patch.0832a363402e@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python3Packages.zipp: 3.21.0 -> 3.23.0
+Date: Tue, 05 Aug 2025 02:52:34 +0000
+Message-ID: <431074.patch.fa980c23117a@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/0832a363402e1ac629052d3f25486015f5af809d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/fa980c23117a15bcb7a2b13832ad7cb257d42e19
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/zimports/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/zipp/default.nix           | 30 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zimports/default.nix b/pkgs/development/python-modules/zimports/default.nix
-index f5d50241a881..4d1a4f1902c4 100644
---- a/pkgs/development/python-modules/zimports/default.nix
-+++ b/pkgs/development/python-modules/zimports/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
+index d7b11ad7a8ab..f7c9a5ad3149 100644
+--- a/pkgs/development/python-modules/zipp/default.nix
++++ b/pkgs/development/python-modules/zipp/default.nix
+@@ -1,27 +1,35 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   func-timeout,
+   jaraco-itertools,
+-  pythonOlder,
++  setuptools,
+   setuptools-scm,
+ }:
  
- buildPythonPackage rec {
-   pname = "zimports";
--  version = "0.6.1";
-+  version = "0.6.2";
-   format = "setuptools";
+ let
+   zipp = buildPythonPackage rec {
+     pname = "zipp";
+-    version = "3.21.0";
+-    format = "pyproject";
+-
+-    disabled = pythonOlder "3.7";
+-
+-    src = fetchPypi {
+-      inherit pname version;
+-      hash = "sha256-LJlY9kMKIEA0GlLrYI7W3ZPvQ5LgL/4hlBfBsotd0fQ=";
++    version = "3.23.0";
++    pyproject = true;
++
++    src = fetchFromGitHub {
++      owner = "jaraco";
++      repo = "zipp";
++      tag = "v${version}";
++      hash = "sha256-iao7Aco1Ktvyt1uQCD/le4tAdyVpxfKPi3TRT12YHuU=";
+     };
  
-   # upstream technically support 3.7 through 3.9, but 3.10 happens to work while 3.11 breaks with an import error
-@@ -22,8 +22,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "sqlalchemyorg";
-     repo = "zimports";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-+sDvl8z0O0cZyS1oZgt924hlOkYeHiStpXL9y9+JZ5I=";
-+    tag = "v${version}";
-+    hash = "sha256-yI/ZTNqVIu76xivXJ+MoLpPupf0RQjQOnP6OWMPajBo=";
-   };
+-    nativeBuildInputs = [ setuptools-scm ];
++    postPatch = ''
++      # Downloads license text at build time
++      sed -i "/coherent\.licensed/d" pyproject.toml
++    '';
++
++    build-system = [
++      setuptools
++      setuptools-scm
++    ];
  
-   propagatedBuildInputs = [
+     # Prevent infinite recursion with pytest
+     doCheck = false;
