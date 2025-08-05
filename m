@@ -1,15 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.sonarlint-nvim: 0-unstable-2025-05-30 -> 0-unstable-2025-08-02
-Date: Tue, 05 Aug 2025 21:45:01 +0000
-Message-ID: <431261.merged.1754430301@nixpkgs.nixlore.dev>
-In-Reply-To: <431261@nixpkgs.nixlore.dev>
-References: <431261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmylua-ls: init at 0.10.0
+Date: Tue, 05 Aug 2025 21:46:06 +0000
+Message-ID: <431263.c3156746687@nixpkgs.nixlore.dev>
+In-Reply-To: <431263@nixpkgs.nixlore.dev>
+References: <431263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431261
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431263#issuecomment-3156746687
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02555d6ada042b20d9497a49e12b3e443300fbab.
+> LGTM! Although the name of the file/package should probably be `emmylua-ls`.
+
+The Cargo crate and the binary are called `emmylua_ls`. So I think the package should be, too, for consistency. 
+
+But the file name should probably be kebab case: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#file-naming-and-organisation
+
+I can't find and conventions about package names.
