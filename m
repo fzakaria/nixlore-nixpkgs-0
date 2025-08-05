@@ -1,55 +1,56 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nixos/prosody:_substitute_environment_variables_to_?= =?utf-8?q?allow_securely_loa=E2=80=A6?=
-Date: Tue, 05 Aug 2025 22:44:00 +0000
-Message-ID: <431286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prosody: substitute environment variables to allow securely loading secrets
+Date: Tue, 05 Aug 2025 22:44:01 +0000
+Message-ID: <431286.patch.68bcdbfc9efe@nixpkgs.nixlore.dev>
+In-Reply-To: <431286@nixpkgs.nixlore.dev>
+References: <431286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431286/commits/68bcdbfc9efe20a27262c7ef79a3a2ab707d1e46
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…ding secrets
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/networking/prosody.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431286
-base-commit: 8d4fa332dfb7240e47c6499938b165a514713bee
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+index d1de1854c938..4fef467d1d97 100644
+--- a/nixos/modules/services/networking/prosody.nix
++++ b/nixos/modules/services/networking/prosody.nix
+@@ -879,7 +879,11 @@ in
+       extraConfig = mkOption {
+         type = types.lines;
+         default = "";
+-        description = "Additional prosody configuration";
++        description = ''
++          Additional prosody configuration
++
++          The generated file is processed by `envsubst` to allow secrets to be passed securely via environment variables.
++        '';
+       };
+ 
+       log = mkOption {
+@@ -973,13 +977,19 @@ in
+       wants = [ "network-online.target" ];
+       wantedBy = [ "multi-user.target" ];
+       restartTriggers = [ config.environment.etc."prosody/prosody.cfg.lua".source ];
++      preStart = ''
++        ${pkgs.envsubst}/bin/envsubst -i ${
++          config.environment.etc."prosody/prosody.cfg.lua".source
++        } -o /run/prosody/prosody.cfg.lua
++      '';
+       serviceConfig = mkMerge [
+         {
+           User = cfg.user;
+           Group = cfg.group;
+           Type = "simple";
+-          RuntimeDirectory = [ "prosody" ];
++          RuntimeDirectory = "prosody";
+           PIDFile = "/run/prosody/prosody.pid";
++          Environment = "PROSODY_CONFIG=/run/prosody/prosody.cfg.lua";
+           ExecStart = "${lib.getExe cfg.package} -F";
+           ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+           Restart = "on-abnormal";
