@@ -1,21 +1,18 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] storage3: fix typo
-Date: Tue, 05 Aug 2025 05:46:43 +0000
-Message-ID: <430804.c3153389001@nixpkgs.nixlore.dev>
-In-Reply-To: <430804@nixpkgs.nixlore.dev>
-References: <430804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pokemon-colorscripts: init at 0-unstable-2024-10-19
+Date: Tue, 05 Aug 2025 05:47:35 +0000
+Message-ID: <431000.c3153392866@nixpkgs.nixlore.dev>
+In-Reply-To: <431000@nixpkgs.nixlore.dev>
+References: <431000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430804#issuecomment-3153389001
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431000#issuecomment-3153392866
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Btw I believe the commit format should be `python313Packages.storage3: fix typo` for CI to pick it up properly
-> 
-> Yea, agreed changing the commit name. Think it's fine with python3packages though.
-
-https://github.com/NixOS/nixpkgs/blob/97f10072a48ab66d368537d9904a736046f65dce/doc/languages-frameworks/python.section.md?plain=1#L2127-L2130
-
-We don't use ofborg anymore afaik but `python3Packages` is an alias not an actual attribute in `pkgs`.
+Before I look at the code itself:
+- only 2 commits should remain, new maintainer and, after it, new package. squash and reorder your commits, as the branch history is hell of a mess
+- do not merge inside a PR branch, they must remain linear
+- PR titles adhere to the same conventions as commit titles (see other PRs for examples), rename yours
