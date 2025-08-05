@@ -1,28 +1,36 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ctrld: init at 1.4.5
-Date: Tue, 05 Aug 2025 21:57:57 +0000
-Message-ID: <431210.rc2255428355@nixpkgs.nixlore.dev>
-In-Reply-To: <431210.r3089838066@nixpkgs.nixlore.dev>
-References: <431210@nixpkgs.nixlore.dev> <431210.r3089838066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiddit: avoid conflicts between different python version.
+Date: Tue, 05 Aug 2025 21:58:55 +0000
+Message-ID: <431221.c3156770982@nixpkgs.nixlore.dev>
+In-Reply-To: <431221@nixpkgs.nixlore.dev>
+References: <431221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431210#discussion_r2255428355
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431221#issuecomment-3156770982
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/OWNERS b/ci/OWNERS
-> @@ -500,3 +500,7 @@ pkgs/by-name/te/teleport*   @arianvp @justinas @sigma @tomberek @freezeboy @tech
->  
->  # Warp-terminal
->  pkgs/by-name/wa/warp-terminal/  @emilytrau @imadnyc @donteatoreo @johnrtitor
-> +
-> +# CtrlD DNS
-> +pkgs/by-name/ct/ctrld/package.nix           @GustavoWidman
-> +nixos/modules/services/networking/ctrld.nix @GustavoWidman
+## `nixpkgs-review` result
 
-AFAIK, you dont need to add yourself into the `ci/OWNERS` file, because the CI will already ask you for review when someone wants to change your derivation, as long as you are within the maintainers list
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-```
+Command: `nixpkgs-review pr 431221`
+Commit: `2e17dc7815f5b2e07a39654b0c1d34152fa8e980`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tiddit
+- tiddit.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tiddit
+- tiddit.dist
