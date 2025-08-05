@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seamly2d: 2025.7.21.216 -> 2025.8.4.217
-Date: Tue, 05 Aug 2025 23:32:52 +0000
-Message-ID: <431297.patch.4597ec66fada@nixpkgs.nixlore.dev>
-In-Reply-To: <431297@nixpkgs.nixlore.dev>
-References: <431297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hf-xet: 1.1.5 -> 1.1.7
+Date: Tue, 05 Aug 2025 23:39:06 +0000
+Message-ID: <431291.c3156932121@nixpkgs.nixlore.dev>
+In-Reply-To: <431291@nixpkgs.nixlore.dev>
+References: <431291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431297/commits/4597ec66fada30353f49032f74ea8b5b75d3e469
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431291#issuecomment-3156932121
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seamly2d/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/seamly2d/package.nix b/pkgs/by-name/se/seamly2d/package.nix
-index 92da7528708d..038e8e2104ca 100644
---- a/pkgs/by-name/se/seamly2d/package.nix
-+++ b/pkgs/by-name/se/seamly2d/package.nix
-@@ -18,13 +18,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "seamly2d";
--  version = "2025.7.21.216";
-+  version = "2025.8.4.217";
- 
-   src = fetchFromGitHub {
-     owner = "FashionFreedom";
-     repo = "Seamly2D";
-     tag = "v${version}";
--    hash = "sha256-rS+2dwRx5tZySfjSHOmr/PJxJntjcwbM9O99dCsMgnI=";
-+    hash = "sha256-PaGYpGZJGXPXJdfkS0siXGKxhSSdGCzDxAYdGv/lPvA=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431291`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16763559929
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.hf-xet
+- python312Packages.hf-xet.dist (python312Packages.hf-xet.dist.dist)
+- python313Packages.hf-xet
+- python313Packages.hf-xet.dist (python313Packages.hf-xet.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.hf-xet
+- python312Packages.hf-xet.dist (python312Packages.hf-xet.dist.dist)
+- python313Packages.hf-xet
+- python313Packages.hf-xet.dist (python313Packages.hf-xet.dist.dist)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.hf-xet
+- python312Packages.hf-xet.dist (python312Packages.hf-xet.dist.dist)
+- python313Packages.hf-xet
+- python313Packages.hf-xet.dist (python313Packages.hf-xet.dist.dist)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.hf-xet
+- python312Packages.hf-xet.dist (python312Packages.hf-xet.dist.dist)
+- python313Packages.hf-xet
+- python313Packages.hf-xet.dist (python313Packages.hf-xet.dist.dist)
