@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: fix cross compilation
-Date: Tue, 05 Aug 2025 08:09:20 +0000
-Message-ID: <430164.merged.1754381360@nixpkgs.nixlore.dev>
-In-Reply-To: <430164@nixpkgs.nixlore.dev>
-References: <430164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.27.61 -> 2.28.1
+Date: Tue, 05 Aug 2025 10:04:47 +0000
+Message-ID: <430200.merged.1754388287@nixpkgs.nixlore.dev>
+In-Reply-To: <430200@nixpkgs.nixlore.dev>
+References: <430200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430164
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430200
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98b601302da9859b201bd858a8949aafec80ead1.
+Merged into master as 80a0d7abec65cadc189946698ec34fd032c7ac93.
