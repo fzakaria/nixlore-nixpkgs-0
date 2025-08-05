@@ -1,28 +1,58 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/merge-group: init
-Date: Tue, 05 Aug 2025 13:44:33 +0000
-Message-ID: <431146.rc2254401870@nixpkgs.nixlore.dev>
-In-Reply-To: <431146.rc2254339258@nixpkgs.nixlore.dev>
-References: <431146@nixpkgs.nixlore.dev> <431146.rc2254339258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rke2_1_30: remove
+Date: Tue, 05 Aug 2025 13:46:01 +0000
+Message-ID: <431168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431146#discussion_r2254401870
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431168
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-> @@ -142,6 +142,7 @@ jobs:
->      # WARNING:
->      # Do NOT change the name of this job, otherwise the rule will not catch it anymore.
->      # This would prevent all PRs from merging.
-> +    # Needs to be the same as in merge_group.yml.
+EOL at 2025-06-28
+https://www.suse.com/lifecycle#rke2
 
-> > So, in the long run, if we check everything in CI, we probably shouldn’t gate queue entry at all. For now, we should probably just remove things that are also checked in the queue.
-> 
-> I assume you mean to say that we'd still run these checks in the PR, but don't _require_ them for addition to the merge queue. The problem with that is: You can't use auto-merge anymore. Which you _can_ do right now already. I sure wouldn't want to potentially break other people's merge queue whenever I intend to use auto-merge.
+@zimbatm @stefan-bordei
 
-I don't think GitHub's rulesets even properly support configuring required status checks separately for the PR and the queue. Even if we wanted to (which I don't think we do).
+## Things done
 
-We can configure how each version runs, based on event (`pull_request` vs `merge_group`), but we cannot have it required only for the queue. The closest we could get to that would be to unconditionally skip the "no PR failures" job on the `pull_request` event, such that it is always considered successful.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431168
+base-commit: d54eb04396fcaa4d3eb2c47b72f8917c0d67fbe7
