@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.logs-syslog: init at 0.5.0
-Date: Tue, 05 Aug 2025 06:40:51 +0000
-Message-ID: <427704.merged.1754376051@nixpkgs.nixlore.dev>
-In-Reply-To: <427704@nixpkgs.nixlore.dev>
-References: <427704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.05] rustfmt: fix on x86_64-darwin
+Date: Tue, 05 Aug 2025 08:14:05 +0000
+Message-ID: <427702.c3154043984@nixpkgs.nixlore.dev>
+In-Reply-To: <427702@nixpkgs.nixlore.dev>
+References: <427702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427704
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427702#issuecomment-3154043984
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec67179301f61cc095578cf9ee822dc1cfc1f4e0.
+How come this is not an issue on unstable? Or is it there, too?
