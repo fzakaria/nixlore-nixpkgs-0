@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: fix source hash for version 0.11.0
-Date: Tue, 05 Aug 2025 20:26:45 +0000
-Message-ID: <431235.c3156532572@nixpkgs.nixlore.dev>
-In-Reply-To: <431235@nixpkgs.nixlore.dev>
-References: <431235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] act: 0.2.79 -> 0.2.80
+Date: Tue, 05 Aug 2025 20:28:33 +0000
+Message-ID: <431090.r3089624196@nixpkgs.nixlore.dev>
+In-Reply-To: <431090@nixpkgs.nixlore.dev>
+References: <431090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431235#issuecomment-3156532572
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431090#pullrequestreview-3089624196
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the new commit fails in checkPhase 😢  https://github.com/NixOS/nixpkgs/issues/431255
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
