@@ -1,52 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.tianshou: 1.1.0 -> 1.2.0
-Date: Tue, 05 Aug 2025 02:51:14 +0000
-Message-ID: <431074.patch.b2bae59ba8cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.tifffile: 2025.5.10 -> 2025.6.11
+Date: Tue, 05 Aug 2025 02:51:15 +0000
+Message-ID: <431074.patch.80fabd448ecf@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/b2bae59ba8cda96330f083c4787ab6fb88723d5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/80fabd448ecf0886aa4d0edc534ce808550de0e2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/thu-ml/tianshou/releases/tag/v1.2.0
+https://github.com/cgohlke/tifffile/blob/v2025.6.11/CHANGES.rst
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/tianshou/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tifffile/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tianshou/default.nix b/pkgs/development/python-modules/tianshou/default.nix
-index 2336768719cf..7cb9052c2d02 100644
---- a/pkgs/development/python-modules/tianshou/default.nix
-+++ b/pkgs/development/python-modules/tianshou/default.nix
-@@ -47,7 +47,7 @@
+diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
+index 763049874841..f9d0087ee418 100644
+--- a/pkgs/development/python-modules/tifffile/default.nix
++++ b/pkgs/development/python-modules/tifffile/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "tianshou";
--  version = "1.1.0";
-+  version = "1.2.0";
+   pname = "tifffile";
+-  version = "2025.5.10";
++  version = "2025.6.11";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -56,7 +56,7 @@ buildPythonPackage rec {
-     owner = "thu-ml";
-     repo = "tianshou";
-     tag = "v${version}";
--    hash = "sha256-eiwbSX8Q3KF6h7CfjuZ+7HlXwpvLga1NVr3e+FkPaHc=";
-+    hash = "sha256-lJAxjE+GMwssov1r4jOCOTf5Aonu+q6FSz5oWvZpuQQ=";
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-AYM100KDqj/YwmO65cPCtmHrxFVI/eMVBAFvyue/EQM=";
++    hash = "sha256-Ds5MLnoQZWlX1Wigk7B1E8ByjTDBvYzBJyWQH//bcUM=";
    };
  
-   pythonRelaxDeps = [
-@@ -182,7 +182,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Elegant PyTorch deep reinforcement learning library";
-     homepage = "https://github.com/thu-ml/tianshou";
--    changelog = "https://github.com/thu-ml/tianshou/releases/tag/v${version}";
-+    changelog = "https://github.com/thu-ml/tianshou/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ derdennisop ];
-   };
+   build-system = [ setuptools ];
