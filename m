@@ -1,15 +1,19 @@
-From: "nmcbride" <nmcbride@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lsfg-vk{-ui}: init at 1.0.0
-Date: Tue, 05 Aug 2025 02:24:03 +0000
-Message-ID: <429715.c3153052286@nixpkgs.nixlore.dev>
-In-Reply-To: <429715@nixpkgs.nixlore.dev>
-References: <429715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: fix cuda-aware mpi support
+Date: Tue, 05 Aug 2025 06:04:21 +0000
+Message-ID: <429641.r3086698645@nixpkgs.nixlore.dev>
+In-Reply-To: <429641@nixpkgs.nixlore.dev>
+References: <429641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429715#issuecomment-3153052286
-X-GitHub-Login: nmcbride
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429641#pullrequestreview-3086698645
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@keenanweaver I see thank you for the response. I can't wait to try this. I will be checking the nixos unstable package search every day until it appears! :D
+Approved.
+
+Well done on the investigation :).
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
