@@ -1,40 +1,17 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: 3.5.1 -> 3.5.2
-Date: Tue, 05 Aug 2025 18:02:36 +0000
-Message-ID: <431232.patch.c4c0446ff9da@nixpkgs.nixlore.dev>
-In-Reply-To: <431232@nixpkgs.nixlore.dev>
-References: <431232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magma: cleanup package
+Date: Tue, 05 Aug 2025 18:04:34 +0000
+Message-ID: <431223.c3156101653@nixpkgs.nixlore.dev>
+In-Reply-To: <431223@nixpkgs.nixlore.dev>
+References: <431223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431232/commits/c4c0446ff9dadc941babc25a333104a9793b9da6
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431223#issuecomment-3156101653
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No security fixes included.
+> Impressed that this much changes does no cause any rebuild !
 
-Contains small fixes for QUIC and FIPS mode.
-
-Changelog: https://github.com/openssl/openssl/blob/openssl-3.5/CHANGES.md#changes-between-351-and-352-5-aug-2025
-
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
----
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 8b3454bf3f6b..4a09239b688d 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -386,8 +386,8 @@ in
-   };
- 
-   openssl_3_5 = common {
--    version = "3.5.1";
--    hash = "sha256-UpBDsVz/pfNgd6TQr4Pz3jmYBxgdYHRB1zQZbYibZB8=";
-+    version = "3.5.2";
-+    hash = "sha256-xTpH5eRByTDDkoz3v2+wDl0Sm2MOCqhzsIJYZW5zRew=";
- 
-     patches = [
-       ./3.0/nix-ssl-cert-file.patch
+It is just merging 3 files into a single `default.nix` file + some small removals. This is not very obvious from the diff, though.
