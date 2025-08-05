@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bash: 5.3p0 -> 5.3p3
-Date: Tue, 05 Aug 2025 16:32:39 +0000
-Message-ID: <427862.rc2254801923@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 16:32:48 +0000
+Message-ID: <427862.rc2254802241@nixpkgs.nixlore.dev>
 In-Reply-To: <427862.patch.d2ee711249fe@nixpkgs.nixlore.dev>
 References: <427862@nixpkgs.nixlore.dev> <427862.patch.d2ee711249fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427862#discussion_r2254801923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427862#discussion_r2254802241
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,8 +18,8 @@ Content-Transfer-Encoding: 8bit
 >  
 >  patch: [
 > +  (patch "001" "0zr8wgg1gb67vxn7ws971n1znrdinczymc688ndnpy2a6qs88q0z")
+> +  (patch "002" "009051z55plsy4jmmjdb3ys7li2jraynz99qg7n6a1qk025591g3")
 
-https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-001
+https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-002
 
-> In posix mode, `wait -n' with pid arguments does not restrict the set of
-processes it considers to those arguments.
+> There are too many differences in the various implementations of [`shm_open(2)`](https://man7.org/linux/man-pages/man3/shm_open.3.html) to rely on it for bash's use.
