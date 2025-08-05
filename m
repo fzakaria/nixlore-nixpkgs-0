@@ -1,50 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] intel-graphics-compiler: 2.12.5 -> 2.14.1
-Date: Tue, 05 Aug 2025 15:12:02 +0000
-Message-ID: <431200.patch.1a4d04053478@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] intel-compute-runtime: 25.22.33944.8 -> 25.27.34303.6
+Date: Tue, 05 Aug 2025 15:12:03 +0000
+Message-ID: <431200.patch.83cbd824a141@nixpkgs.nixlore.dev>
 In-Reply-To: <431200@nixpkgs.nixlore.dev>
 References: <431200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431200/commits/1a4d040534782a758cc6aba88a6b9668133b1a1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431200/commits/83cbd824a1411e4762602fc393b733e51e613490
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/intel/intel-graphics-compiler/releases/tag/v2.14.1
+Changelog: https://github.com/intel/compute-runtime/releases/tag/25.27.34303.5
 ---
- pkgs/by-name/in/intel-graphics-compiler/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/in/intel-compute-runtime/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/in/intel-graphics-compiler/package.nix b/pkgs/by-name/in/intel-graphics-compiler/package.nix
-index ee9075088e9c..7f43e9edbb90 100644
---- a/pkgs/by-name/in/intel-graphics-compiler/package.nix
-+++ b/pkgs/by-name/in/intel-graphics-compiler/package.nix
-@@ -22,8 +22,8 @@ let
-   vc_intrinsics_src = fetchFromGitHub {
-     owner = "intel";
-     repo = "vc-intrinsics";
--    rev = "v0.22.1";
--    hash = "sha256-dSK+kNEZoF4bBx24S0No9aZLZiHK0U9TR1jRyEBL+2U=";
-+    rev = "v0.23.1";
-+    hash = "sha256-7coQegLcgIKiqnonZmgrKlw6FCB3ltSh6oMMvdopeQc=";
-   };
+diff --git a/pkgs/by-name/in/intel-compute-runtime/package.nix b/pkgs/by-name/in/intel-compute-runtime/package.nix
+index c0fe30683db0..3abc8d94ec31 100644
+--- a/pkgs/by-name/in/intel-compute-runtime/package.nix
++++ b/pkgs/by-name/in/intel-compute-runtime/package.nix
+@@ -12,13 +12,13 @@
  
-   inherit (llvmPackages_15) lld llvm;
-@@ -42,13 +42,13 @@ let
- in
  stdenv.mkDerivation rec {
-   pname = "intel-graphics-compiler";
--  version = "2.12.5";
-+  version = "2.14.1";
+   pname = "intel-compute-runtime";
+-  version = "25.22.33944.8";
++  version = "25.27.34303.6";
  
    src = fetchFromGitHub {
      owner = "intel";
-     repo = "intel-graphics-compiler";
-     tag = "v${version}";
--    hash = "sha256-1no41/YUr63OwPEaFFP/7n5GxfZqprCLk37zq60O2eM=";
-+    hash = "sha256-PBUKLvP9h7AhYbaxjAC749sQqYJLAjNpWfME8t84D0k=";
+     repo = "compute-runtime";
+     tag = version;
+-    hash = "sha256-Sz9ELQkSq6CQOfoTlzJoUzj/GuHwQMgtUjmC0P2uzro=";
++    hash = "sha256-AgdPhEAg9N15lNfcX/zQLxBUDTzEEvph+y0FYbB6iCs=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
