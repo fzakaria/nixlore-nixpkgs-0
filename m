@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dtgagnon" <dtgagnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Simplify definitions of libcs
-Date: Tue, 05 Aug 2025 21:30:49 +0000
-Message-ID: <431251.merged.1754429449@nixpkgs.nixlore.dev>
-In-Reply-To: <431251@nixpkgs.nixlore.dev>
-References: <431251@nixpkgs.nixlore.dev>
+Subject: Re: ollama: build failure on master
+Date: Tue, 05 Aug 2025 21:30:57 +0000
+Message-ID: <431255.c3156713390@nixpkgs.nixlore.dev>
+In-Reply-To: <431255@nixpkgs.nixlore.dev>
+References: <431255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431251
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431255#issuecomment-3156713390
+X-GitHub-Login: dtgagnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecfe9f5ba4c78f0112993da689650abdae65403f.
+Fixed by version bump, PR #431270
