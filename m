@@ -1,18 +1,18 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium: xslt rendering broken, gives white (blank) page
-Date: Tue, 05 Aug 2025 16:14:47 +0000
-Message-ID: <430666.c3155777642@nixpkgs.nixlore.dev>
-In-Reply-To: <430666@nixpkgs.nixlore.dev>
-References: <430666@nixpkgs.nixlore.dev>
+Subject: Re: nixos/cosmic: random moments where screen gets locked
+Date: Tue, 05 Aug 2025 16:19:06 +0000
+Message-ID: <430719.c3155794066@nixpkgs.nixlore.dev>
+In-Reply-To: <430719@nixpkgs.nixlore.dev>
+References: <430719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430666#issuecomment-3155777642
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430719#issuecomment-3155794066
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out no, the current `staging-next` cycle won't fix this.
-Using the vendored versions does, but that's hardly a fix.
-
-Will need to do some more testing.
+I don't think this is a `cosmic-greeter`/`greetd` bug; this sound like `cosmic-comp` itself crashing, which would bring you back to the greeter. Can you check your `cosmic-comp` logs?
+```
+journalctl -xeu session-<some number, use tab completion and see if you can find anything that looks like a crash>.scope
+```
