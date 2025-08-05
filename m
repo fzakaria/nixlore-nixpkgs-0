@@ -1,8 +1,8 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] freecad: 1.0.1 -> 1.0.2
-Date: Tue, 05 Aug 2025 17:02:32 +0000
-Message-ID: <431206.closed.1754413352@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 17:02:38 +0000
+Message-ID: <431206.reopened.1754413358@nixpkgs.nixlore.dev>
 In-Reply-To: <431206@nixpkgs.nixlore.dev>
 References: <431206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
