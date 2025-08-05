@@ -1,27 +1,49 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qwen-code: init at 0.0.5
-Date: Tue, 05 Aug 2025 09:36:06 +0000
-Message-ID: <431126.rc2253731163@nixpkgs.nixlore.dev>
-In-Reply-To: <431126.patch.dd323d2bfe9a@nixpkgs.nixlore.dev>
-References: <431126@nixpkgs.nixlore.dev> <431126.patch.dd323d2bfe9a@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 09:37:06 +0000
+Message-ID: <431126.c3154338407@nixpkgs.nixlore.dev>
+In-Reply-To: <431126@nixpkgs.nixlore.dev>
+References: <431126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431126#discussion_r2253731163
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431126#issuecomment-3154338407
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qw/qwen-code/package.nix b/pkgs/by-name/qw/qwen-code/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    cp -r bundle/* $out/
-> +    substituteInPlace $out/gemini.js --replace '/usr/bin/env node' "$(type -p node)"
+## `nixpkgs-review` result
 
-why not patchShebangs?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431126`
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/16746257697
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
