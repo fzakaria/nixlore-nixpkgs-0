@@ -1,105 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python3Packages.youseedee: 0.6.0 -> 0.7.0
-Date: Tue, 05 Aug 2025 02:52:29 +0000
-Message-ID: <431074.patch.f7e5cf02720e@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python3Packages.youtube-transcript-api: 1.0.3 -> 1.2.2
+Date: Tue, 05 Aug 2025 02:52:30 +0000
+Message-ID: <431074.patch.95953278141a@nixpkgs.nixlore.dev>
 In-Reply-To: <431074@nixpkgs.nixlore.dev>
 References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/f7e5cf02720ed94bbeca84d291687619bc857812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074/commits/95953278141a1cd4106cb02033ccfe535ed38bdf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/jdepoix/youtube-transcript-api/releases/tag/v1.2.2
+
 This commit was automatically generated using update-python-libraries.
 ---
- .../0001-use-packaged-unicode-data.patch      | 35 ++++++++-----------
- .../python-modules/youseedee/default.nix      |  6 ++--
- 2 files changed, 18 insertions(+), 23 deletions(-)
+ .../youtube-transcript-api/default.nix           | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/youseedee/0001-use-packaged-unicode-data.patch b/pkgs/development/python-modules/youseedee/0001-use-packaged-unicode-data.patch
-index a1bc6fd92cc6..88a2e10b7096 100644
---- a/pkgs/development/python-modules/youseedee/0001-use-packaged-unicode-data.patch
-+++ b/pkgs/development/python-modules/youseedee/0001-use-packaged-unicode-data.patch
-@@ -1,33 +1,26 @@
- diff --git a/lib/youseedee/__init__.py b/lib/youseedee/__init__.py
--index 8db9c5f..9ad6618 100644
-+index 5e73ef8..2cdbdd0 100644
- --- a/lib/youseedee/__init__.py
- +++ b/lib/youseedee/__init__.py
--@@ -38,12 +38,7 @@ UCD_URL = "https://unicode.org/Public/UCD/latest/ucd/UCD.zip"
-+@@ -38,19 +38,12 @@ UCD_URL = "https://unicode.org/Public/UCD/latest/ucd/UCD.zip"
-  
-  def ucd_dir():
-      """Return the directory where Unicode data is stored"""
---    ucddir = expanduser("~/.youseedee")
---    try:
---        os.mkdir(ucddir)
---    except FileExistsError:
---        pass
---    return ucddir
--+    return "@ucd_dir@"
-+-    return Path(platformdirs.user_cache_dir("youseedee", ensure_exists=True))
-++    return Path("@ucd_dir@")
-  
-  
-- def up_to_date():
--@@ -65,14 +60,6 @@ def up_to_date():
-- 
-  def ensure_files():
-      """Ensure the Unicode data files are downloaded and up to date, and download them if not"""
---    if not os.path.isfile(os.path.join(ucd_dir(), "UnicodeData.txt")):
---        download_files()
---    if not up_to_date():
---        # Remove the zip if it exists
---        zip_path = os.path.join(ucd_dir(), "UCD.zip")
---        if os.path.isfile(zip_path):
---            os.unlink(zip_path)
---        download_files()
--     return
-+-    file_lock = FileLock(ucd_dir() / ".youseedee_ensure_files.lock")
-+-    with file_lock:
-+-        if not (ucd_dir() / "UnicodeData.txt").is_file():
-+-            _download_files()
-+-        if not _up_to_date():
-+-            # Remove the zip if it exists
-+-            (ucd_dir() / "UCD.zip").unlink(missing_ok=True)
-+-            _download_files()
-++    return
-  
-  
-+ def _up_to_date():
-diff --git a/pkgs/development/python-modules/youseedee/default.nix b/pkgs/development/python-modules/youseedee/default.nix
-index 6117e329d62a..26b2bfe877be 100644
---- a/pkgs/development/python-modules/youseedee/default.nix
-+++ b/pkgs/development/python-modules/youseedee/default.nix
-@@ -7,17 +7,18 @@
-   setuptools-scm,
-   filelock,
-   requests,
-+  platformdirs,
-   unicode-character-database,
- }:
+diff --git a/pkgs/development/python-modules/youtube-transcript-api/default.nix b/pkgs/development/python-modules/youtube-transcript-api/default.nix
+index 4942bd2492bc..fe35393e7f92 100644
+--- a/pkgs/development/python-modules/youtube-transcript-api/default.nix
++++ b/pkgs/development/python-modules/youtube-transcript-api/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "youseedee";
--  version = "0.6.0";
-+  version = "0.7.0";
+   pname = "youtube-transcript-api";
+-  version = "1.0.3";
++  version = "1.2.2";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9w6yr28zq0LgOvMp5fCFaHGOwK4wbbDo/g1jH4Uky0E=";
-+    hash = "sha256-b5gxBIr/mowzlG4/N0C22S1XTq0NAGTq1/+iMUfxD18=";
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "jdepoix";
+     repo = "youtube-transcript-api";
+     tag = "v${version}";
+-    hash = "sha256-MDa19rI5DaIzrrEt7uNQ5+xSFkRXI5iwt/u5UNvT1f4=";
++    hash = "sha256-nr8WeegMv7zSqlzcLSG224O9fRXA6jIlYQN4vV6lW24=";
    };
  
-   patches = [
-@@ -36,6 +37,7 @@ buildPythonPackage rec {
-   dependencies = [
-     filelock
-     requests
-+    platformdirs
+   build-system = [ poetry-core ];
+@@ -40,6 +40,18 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
-   # Package has no unit tests, but we can check an example as per README.rst:
++  preCheck = ''
++    export PATH=$out/bin:$PATH
++  '';
++
++  disabledTests = [
++    # network access
++    "test_fetch__create_consent_cookie_if_needed"
++    "test_fetch__with_generic_proxy_reraise_when_blocked"
++    "test_fetch__with_proxy_retry_when_blocked"
++    "test_fetch__with_webshare_proxy_reraise_when_blocked"
++  ];
++
+   pythonImportsCheck = [ "youtube_transcript_api" ];
+ 
+   meta = with lib; {
