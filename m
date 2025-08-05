@@ -1,27 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_30: 1.30.14+k3s1 -> 1.30.14+k3s2
-Date: Tue, 05 Aug 2025 14:25:33 +0000
-Message-ID: <431149.c3155456836@nixpkgs.nixlore.dev>
-In-Reply-To: <431149@nixpkgs.nixlore.dev>
-References: <431149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] ci/pinned: update
+Date: Tue, 05 Aug 2025 14:27:38 +0000
+Message-ID: <431179.merged.1754404058@nixpkgs.nixlore.dev>
+In-Reply-To: <431179@nixpkgs.nixlore.dev>
+References: <431179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431149#issuecomment-3155456836
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431179
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431149`
-Commit: `e5e7fd3a42aa9a73ae50c363899c7c530a45edcb`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- k3s_1_30
+Merged into release-25.05 as 97b9f0d4b577592d24f5a40c89877fe61c739cef.
