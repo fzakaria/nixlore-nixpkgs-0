@@ -1,267 +1,100 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qucs-s: migrate to by-name
-Date: Wed, 06 Aug 2025 15:14:19 +0000
-Message-ID: <431478.patch.1e067588820e@nixpkgs.nixlore.dev>
-In-Reply-To: <431478@nixpkgs.nixlore.dev>
-References: <431478@nixpkgs.nixlore.dev>
+Subject: Build failure: llvmPackages.libunwind for `aarch64-android`
+Date: Wed, 06 Aug 2025 15:15:31 +0000
+Message-ID: <431479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431478/commits/1e067588820e654e921967d1eb5b67bf99af90dc
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431479
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qucs-s: refactor package definitions
----
- .../science/electronics/qucs-s/default.nix    | 110 ------------------
- pkgs/by-name/qu/qucs-s/package.nix            | 109 +++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 109 insertions(+), 112 deletions(-)
- delete mode 100644 pkgs/applications/science/electronics/qucs-s/default.nix
- create mode 100644 pkgs/by-name/qu/qucs-s/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/applications/science/electronics/qucs-s/default.nix b/pkgs/applications/science/electronics/qucs-s/default.nix
-deleted file mode 100644
-index 0b3d5b738b9f..000000000000
---- a/pkgs/applications/science/electronics/qucs-s/default.nix
-+++ /dev/null
-@@ -1,110 +0,0 @@
--{
--  stdenv,
--  lib,
--  fetchFromGitHub,
--  flex,
--  bison,
--  qtbase,
--  qtcharts,
--  qttools,
--  qtsvg,
--  qtwayland,
--  wrapQtAppsHook,
--  libX11,
--  cmake,
--  gperf,
--  adms,
--  ngspice,
--  qucsator-rf,
--  kernels ? [
--    ngspice
--    qucsator-rf
--  ],
--}:
--
--stdenv.mkDerivation rec {
--  pname = "qucs-s";
--  version = "25.1.2";
--
--  src = fetchFromGitHub {
--    owner = "ra3xdh";
--    repo = "qucs_s";
--    rev = version;
--    hash = "sha256-+xPhHmuogNuolmMFcUAP2hMfJh1D+O4DrPkcuR6+mR8=";
--  };
--
--  postPatch = ''
--    # Workaround a CMake bug (we don't generally do distributable bundles in nixpkgs anyway):
--    #   warning: cannot resolve item '/usr/lib/libSystem.B.dylib'
--    #
--    #   possible problems:
--    #       need more directories?
--    #           need to use InstallRequiredSystemLibraries?
--    #               run in install tree instead of build tree?
--    for filename in \
--      qucs/CMakeLists.txt \
--      qucs-transcalc/CMakeLists.txt \
--      qucs-attenuator/CMakeLists.txt \
--      qucs-s-spar-viewer/CMakeLists.txt \
--      ; do
--      substituteInPlace "$filename" \
--        --replace-fail 'fixup_bundle(' 'message(\"nixpkgs will not fixup_bundle: \" '
--    done
--  '';
--
--  nativeBuildInputs = [
--    flex
--    bison
--    wrapQtAppsHook
--    cmake
--  ];
--  buildInputs = [
--    qtbase
--    qttools
--    qtcharts
--    qtsvg
--    gperf
--    adms
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    qtwayland
--    libX11
--  ]
--  ++ kernels;
--
--  cmakeFlags = [
--    "-DWITH_QT6=ON"
--  ];
--
--  # Make custom kernels available from qucs-s
--  qtWrapperArgs = [
--    "--prefix"
--    "PATH"
--    ":"
--    (lib.makeBinPath kernels)
--  ];
--
--  QTDIR = qtbase.dev;
--
--  doInstallCheck = true;
--  installCheck = ''
--    $out/bin/qucs-s --version
--  '';
--
--  meta = with lib; {
--    description = "Spin-off of Qucs that allows custom simulation kernels";
--    longDescription = ''
--      Spin-off of Qucs that allows custom simulation kernels.
--      Default version is installed with ngspice.
--    '';
--    homepage = "https://ra3xdh.github.io/";
--    license = licenses.gpl2Plus;
--    mainProgram = "qucs-s";
--    maintainers = with maintainers; [
--      mazurel
--      kashw2
--      thomaslepoix
--    ];
--    platforms = with platforms; unix;
--  };
--}
-diff --git a/pkgs/by-name/qu/qucs-s/package.nix b/pkgs/by-name/qu/qucs-s/package.nix
-new file mode 100644
-index 000000000000..8445b2081fe2
---- /dev/null
-+++ b/pkgs/by-name/qu/qucs-s/package.nix
-@@ -0,0 +1,109 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  flex,
-+  bison,
-+  libX11,
-+  cmake,
-+  gperf,
-+  adms,
-+  ngspice,
-+  qucsator-rf,
-+  qt6Packages,
-+  kernels ? [
-+    ngspice
-+    qucsator-rf
-+  ],
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "qucs-s";
-+  version = "25.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "ra3xdh";
-+    repo = "qucs_s";
-+    tag = finalAttrs.version;
-+    hash = "sha256-+xPhHmuogNuolmMFcUAP2hMfJh1D+O4DrPkcuR6+mR8=";
-+  };
-+
-+  postPatch = ''
-+    # Workaround a CMake bug (we don't generally do distributable bundles in nixpkgs anyway):
-+    #   warning: cannot resolve item '/usr/lib/libSystem.B.dylib'
-+    #
-+    #   possible problems:
-+    #       need more directories?
-+    #           need to use InstallRequiredSystemLibraries?
-+    #               run in install tree instead of build tree?
-+    for filename in \
-+      qucs/CMakeLists.txt \
-+      qucs-transcalc/CMakeLists.txt \
-+      qucs-attenuator/CMakeLists.txt \
-+      qucs-s-spar-viewer/CMakeLists.txt \
-+      ; do
-+      substituteInPlace "$filename" \
-+        --replace-fail 'fixup_bundle(' 'message(\"nixpkgs will not fixup_bundle: \" '
-+    done
-+  '';
-+
-+  nativeBuildInputs = [
-+    flex
-+    bison
-+    qt6Packages.wrapQtAppsHook
-+    cmake
-+  ];
-+  buildInputs =
-+    with qt6Packages;
-+    [
-+      qtbase
-+      qttools
-+      qtcharts
-+      qtsvg
-+    ]
-+    ++ [
-+      gperf
-+      adms
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      qtwayland
-+      libX11
-+    ]
-+    ++ kernels;
-+
-+  cmakeFlags = [
-+    "-DWITH_QT6=ON"
-+  ];
-+
-+  # Make custom kernels available from qucs-s
-+  qtWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath kernels)
-+  ];
-+
-+  QTDIR = qt6Packages.qtbase.dev;
-+
-+  doInstallCheck = true;
-+  installCheck = ''
-+    $out/bin/qucs-s --version
-+  '';
-+
-+  meta = {
-+    description = "Spin-off of Qucs that allows custom simulation kernels";
-+    longDescription = ''
-+      Spin-off of Qucs that allows custom simulation kernels.
-+      Default version is installed with ngspice.
-+    '';
-+    homepage = "https://ra3xdh.github.io/";
-+    license = lib.licenses.gpl2Plus;
-+    mainProgram = "qucs-s";
-+    maintainers = with lib.maintainers; [
-+      mazurel
-+      kashw2
-+      thomaslepoix
-+    ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cb121c0af0a2..ea11671cc701 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15389,8 +15389,6 @@ with pkgs;
-     qcsxcad = libsForQt5.qcsxcad;
-   };
- 
--  qucs-s = qt6Packages.callPackage ../applications/science/electronics/qucs-s { };
--
-   xyce-parallel = callPackage ../by-name/xy/xyce/package.nix {
-     withMPI = true;
-     trilinos = trilinos-mpi;
+- Unstable (25.11)
+
+### Steps to reproduce
+
+Try building `pkgsCross.aarch64-android.llvmPackages.libunwind` (dependency of the platforms's `stdenv.cc`) with the fixes from https://github.com/NixOS/nixpkgs/pull/431477
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+libunwind> -- The C compiler identification is Clang 19.1.7
+libunwind> -- The CXX compiler identification is Clang 19.1.7
+libunwind> -- The ASM compiler identification is Clang with GNU-like command-line
+libunwind> -- Found assembler: /nix/store/9n2b8ksqj029hfb26d93i3f1da0w6s8i-aarch64-unknown-linux-android-clang-wrapper-19.1.7/bin/aarch64-unknown-linux-android-clang
+libunwind> -- Detecting C compiler ABI info
+libunwind> -- Detecting C compiler ABI info - failed
+libunwind> -- Check for working C compiler: /nix/store/9n2b8ksqj029hfb26d93i3f1da0w6s8i-aarch64-unknown-linux-android-clang-wrapper-19.1.7/bin/aarch64-unknown-linux-android-clang
+libunwind> -- Check for working C compiler: /nix/store/9n2b8ksqj029hfb26d93i3f1da0w6s8i-aarch64-unknown-linux-android-clang-wrapper-19.1.7/bin/aarch64-unknown-linux-android-clang - broken
+libunwind> CMake Error at /nix/store/a3w3ka2d796ghlhf31il839c0658m5ih-cmake-3.31.7/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:67 (message):
+libunwind>   The C compiler
+libunwind>
+libunwind>     "/nix/store/9n2b8ksqj029hfb26d93i3f1da0w6s8i-aarch64-unknown-linux-android-clang-wrapper-19.1.7/bin/aarch64-unknown-linux-android-clang"
+libunwind>
+libunwind>   is not able to compile a simple test program.
+libunwind>
+libunwind>   It fails with the following output:
+libunwind>
+libunwind>     Change Dir: '/build/libunwind-src-19.1.7/runtimes/build/CMakeFiles/CMakeScratch/TryCompile-FsAcOr'
+libunwind>
+libunwind>     Run Build Command(s): /nix/store/wws3zb9sa7b21msrwh0b2018pl7bpsw6-ninja-1.12.1/bin/ninja -v cmTC_9a1b0
+libunwind>     [1/2] /nix/store/9n2b8ksqj029hfb26d93i3f1da0w6s8i-aarch64-unknown-linux-android-clang-wrapper-19.1.7/bin/aarch64-unknown-linux-android-clang    -MD -MT CMakeFiles/cmTC_9a1b0.dir/testCCompiler.c.o -MF CMakeFiles/cmTC_9a1b0.dir/testCCompiler.c.o.d -o CMakeFiles/cmTC_9a1b0.dir/testCCompiler.c.o -c /build/libunwind-src-19.1.7/runtimes/build/CMakeFiles/CMakeScratch/TryCompile-FsAcOr/testCCompiler.c
+libunwind>     [2/2] : && /nix/store/9n2b8ksqj029hfb26d93i3f1da0w6s8i-aarch64-unknown-linux-android-clang-wrapper-19.1.7/bin/aarch64-unknown-linux-android-clang   CMakeFiles/cmTC_9a1b0.dir/testCCompiler.c.o -o cmTC_9a1b0   && :
+libunwind>     FAILED: cmTC_9a1b0
+libunwind>     : && /nix/store/9n2b8ksqj029hfb26d93i3f1da0w6s8i-aarch64-unknown-linux-android-clang-wrapper-19.1.7/bin/aarch64-unknown-linux-android-clang   CMakeFiles/cmTC_9a1b0.dir/testCCompiler.c.o -o cmTC_9a1b0   && :
+libunwind>     aarch64-unknown-linux-android-ld.lld: error: unable to find library -l:libunwind.a
+libunwind>     aarch64-unknown-linux-android-ld.lld: error: unable to find library -l:libunwind.a
+libunwind>     clang: error: linker command failed with exit code 1 (use -v to see invocation)
+libunwind>     ninja: build stopped: subcommand failed.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.0, NixOS, 25.11 (Xantusia), 25.11.20250731.94def63`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.30.2`
+ - channels(root): `"home-manager, nixos"`
+ - channels(axel): `""`
+ - nixpkgs: `/nix/store/9x1a429wj6sy54bfr028820n5mgyvdri-source`
+
+### Notify maintainers
+
+@NixOS/llvm 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/431479
