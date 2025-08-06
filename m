@@ -1,39 +1,57 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] cinnamon-common: 6.4.7 -> 6.4.10
-Date: Wed, 06 Aug 2025 15:58:12 +0000
-Message-ID: <431487.patch.584227329781@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cjs: 6.4.0 -> 128.0
+Date: Wed, 06 Aug 2025 15:58:13 +0000
+Message-ID: <431487.patch.0fcadaa47013@nixpkgs.nixlore.dev>
 In-Reply-To: <431487@nixpkgs.nixlore.dev>
 References: <431487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431487/commits/584227329781b8e74c9391440fd17e5704ac3502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431487/commits/0fcadaa470133f9744d3a8ecb462331a1e8c65b8
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon/compare/6.4.7...6.4.10
+https://github.com/linuxmint/cjs/compare/6.4.0...128.0
 ---
- pkgs/by-name/ci/cinnamon-common/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cj/cjs/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cinnamon-common/package.nix b/pkgs/by-name/ci/cinnamon-common/package.nix
-index 567e51445700..3a9f33995283 100644
---- a/pkgs/by-name/ci/cinnamon-common/package.nix
-+++ b/pkgs/by-name/ci/cinnamon-common/package.nix
-@@ -76,13 +76,13 @@ in
- # TODO (after 25.05 branch-off): Rename to pkgs.cinnamon
+diff --git a/pkgs/by-name/cj/cjs/package.nix b/pkgs/by-name/cj/cjs/package.nix
+index 6a55db2dea23..ac0a5d2f22e2 100644
+--- a/pkgs/by-name/cj/cjs/package.nix
++++ b/pkgs/by-name/cj/cjs/package.nix
+@@ -8,7 +8,7 @@
+   glib,
+   readline,
+   libsysprof-capture,
+-  spidermonkey_115,
++  spidermonkey_128,
+   meson,
+   mesonEmulatorHook,
+   dbus,
+@@ -19,13 +19,13 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "cinnamon-common";
--  version = "6.4.7";
-+  version = "6.4.10";
+   pname = "cjs";
+-  version = "6.4.0";
++  version = "128.0";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "cinnamon";
+     repo = "cjs";
      rev = version;
--    hash = "sha256-WBdzlourYf2oEXUMbzNcNNsc8lBo6ujAy/K1Y6nGOjU=";
-+    hash = "sha256-8yg39x5rWxJ2IcDFO4AjqrctPSjqdUSfmrKbjT3Yx+0=";
+-    hash = "sha256-2lkIWroOo3hxu9/L/Ty7CADzVrZ0ohyHVmm65NoNlD4=";
++    hash = "sha256-B9N/oNRvsnr3MLkpcH/aBST6xOJSFdvSUFuD6EldE38=";
    };
  
-   patches = [
+   outputs = [
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+     cairo
+     readline
+     libsysprof-capture
+-    spidermonkey_115
++    spidermonkey_128
+   ];
+ 
+   propagatedBuildInputs = [
