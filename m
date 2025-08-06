@@ -1,19 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jasp-desktop: 0.19.3 -> 0.95.0; librdata: init at 0-unstable-2023-10-03
-Date: Wed, 06 Aug 2025 18:53:25 +0000
-Message-ID: <431507.r3093827629@nixpkgs.nixlore.dev>
-In-Reply-To: <431507@nixpkgs.nixlore.dev>
-References: <431507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.rootly: 3.5.1 -> 3.6.0
+Date: Wed, 06 Aug 2025 18:53:29 +0000
+Message-ID: <431238.merged.1754506409@nixpkgs.nixlore.dev>
+In-Reply-To: <431238@nixpkgs.nixlore.dev>
+References: <431238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431507#pullrequestreview-3093827629
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431238
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-builds and runs on x86_64-linux
-
-Reviewed-by: b-rodrigues <b-rodrigues@users.noreply.github.com>
+Merged into master as a61c843363c38e57c891fda7c0376d178099d035.
