@@ -1,17 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.11.0 -> 0.11.3
-Date: Wed, 06 Aug 2025 18:15:32 +0000
-Message-ID: <431380.c3161127400@nixpkgs.nixlore.dev>
-In-Reply-To: <431380@nixpkgs.nixlore.dev>
-References: <431380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Factor out the NixOS `meta.maintainers` module
+Date: Wed, 06 Aug 2025 18:15:57 +0000
+Message-ID: <431450.rc2257932168@nixpkgs.nixlore.dev>
+In-Reply-To: <431450.patch.79748defd7b7@nixpkgs.nixlore.dev>
+References: <431450@nixpkgs.nixlore.dev> <431450.patch.79748defd7b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431380#issuecomment-3161127400
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431450#discussion_r2257932168
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I merged because it was strictly better than what was previously on master (broken because upstream force pushed the tag). I know the process is not ideal
+> diff --git a/modules/generic/meta-maintainers.nix b/modules/generic/meta-maintainers.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    mkOption
+> +    mkOptionType
+> +    types
+> +    ;
+> +
+> +  maintainer = mkOptionType {
+> +    name = "maintainer";
+> +    check = email: lib.elem email (lib.attrValues lib.maintainers);
 
-It would be great to have this kind of information in the PR description or a comment before merge: "I'm going to self-merge immediately, because X, Y and Z."
+This is already hinted at in your PR description, but having the `check` function tightly coupled to `lib.maintainers` means this option-type isn't useful to projects that have their own `maintainers` set.
+
+Perhaps this should be designed similarly to `mkPackageOption`, such that it takes a `maintainers` set as a function argument?
+
+EDIT: as you already implied, this can also be tackled later in another PR.
