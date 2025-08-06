@@ -1,55 +1,19 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.tekumara.typos-vscode: 0.1.40 -> 0.1.41
-Date: Wed, 06 Aug 2025 13:24:44 +0000
-Message-ID: <431460.patch.48f3c9e441d2@nixpkgs.nixlore.dev>
-In-Reply-To: <431460@nixpkgs.nixlore.dev>
-References: <431460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.11.0 -> 0.11.3
+Date: Wed, 06 Aug 2025 13:25:14 +0000
+Message-ID: <431380.c3160171590@nixpkgs.nixlore.dev>
+In-Reply-To: <431380@nixpkgs.nixlore.dev>
+References: <431380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431460/commits/48f3c9e441d2080fde07537e2f6ded26ddba4baa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431380#issuecomment-3160171590
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/tekumara.typos-vscode/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Also this was merged, without review and without any testing done.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
-index 079afeaf0cc4..f681eb3b11e2 100644
---- a/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
-@@ -14,19 +14,19 @@ let
-     {
-       x86_64-linux = {
-         arch = "linux-x64";
--        hash = "sha256-lxslDmnBA5TSFH/5J5Mt/TYsiE+5noQXCnHKAfA7mko=";
-+        hash = "sha256-2hmkSgS3r4ghAXA8E0blWhe7kLvtZoApSRWXf6Ff5AE=";
-       };
-       aarch64-linux = {
-         arch = "linux-arm64";
--        hash = "sha256-hCRtlgRNO49D9YrmPcw+guNwk6RE+mLi9MrJTKI+FdU=";
-+        hash = "sha256-XVygGMHtEhk+Fttd/xdZr5Yau9P3yCSo43RrXhqh/PQ=";
-       };
-       x86_64-darwin = {
-         arch = "darwin-x64";
--        hash = "sha256-CCsYPdiepfKa5s51ZZT/Rn9PoI4IKzGV+ztNkoQb9eo=";
-+        hash = "sha256-8awJFJVSo6ru3ej4utkTF/5eK4dMw63Z3KHNHRRFSBs=";
-       };
-       aarch64-darwin = {
-         arch = "darwin-arm64";
--        hash = "sha256-JOJf5JI46eBjSJ26aIe2nJ8TGHFsXsDNkIoCV9upSRA=";
-+        hash = "sha256-JNik8Q9/BDjjuLVNJFOazyH9/a4s2HmkuENLQlDdKP4=";
-       };
-     }
-     .${system} or (throw "Unsupported system: ${system}");
-@@ -38,7 +38,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     # Please update the corresponding binary (typos-lsp)
-     # when updating this extension.
-     # See pkgs/by-name/ty/typos-lsp/package.nix
--    version = "0.1.40";
-+    version = "0.1.41";
-     inherit (extInfo) hash arch;
-   };
- 
+CC @emilazy please look into the no review with no testing done and one of the requirement is build locally and just building locally on darwin it's broken on checkphase.
+
+This should be followed for package updates https://github.com/NixOS/nixpkgs/blob/2b8e2457ebe576ebf41ddfa8452b5b07a8d493ad/pkgs/README.md?plain=1#L1027-L1055
