@@ -1,57 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/75] python3Packages.plugwise: 1.7.6 -> 1.7.8
-Date: Wed, 06 Aug 2025 20:29:44 +0000
-Message-ID: <431577.patch.29746dd71b83@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/75] python3Packages.pyblu: 2.0.1 -> 2.0.4
+Date: Wed, 06 Aug 2025 20:29:45 +0000
+Message-ID: <431577.patch.0baf2789a8b6@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/29746dd71b83c96b66c57ace3f8100ff128c2fc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/0baf2789a8b632d11fc3557481c2ae6233325399
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/plugwise/python-plugwise/releases/tag/v1.7.7
-https://github.com/plugwise/python-plugwise/releases/tag/v1.7.8
+https://github.com/LouisChrist/pyblu/releases/tag/v2.0.4
 ---
- pkgs/development/python-modules/plugwise/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyblu/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index f7f34151809d..1b65249cfbe6 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  aiofiles,
-   aiohttp,
+diff --git a/pkgs/development/python-modules/pyblu/default.nix b/pkgs/development/python-modules/pyblu/default.nix
+index 24e65fcfdd13..5ba66443feda 100644
+--- a/pkgs/development/python-modules/pyblu/default.nix
++++ b/pkgs/development/python-modules/pyblu/default.nix
+@@ -3,28 +3,28 @@
+   aioresponses,
    buildPythonPackage,
-   defusedxml,
-@@ -17,7 +18,7 @@
+   fetchFromGitHub,
++  hatchling,
+   lib,
+   lxml,
+-  poetry-core,
+   pytest-asyncio,
+   pytestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "plugwise";
--  version = "1.7.6";
-+  version = "1.7.8";
+   pname = "pyblu";
+-  version = "2.0.1";
++  version = "2.0.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -26,7 +27,7 @@ buildPythonPackage rec {
-     owner = "plugwise";
-     repo = "python-plugwise";
+   src = fetchFromGitHub {
+     owner = "LouisChrist";
+     repo = "pyblu";
      tag = "v${version}";
--    hash = "sha256-x3UiEO2dduMHpDkMZAdpUBNR9VStM7qInEXxZeHqeTM=";
-+    hash = "sha256-hGXjwEOvcSIvfw3xeIUVF59bSXjVXL7CMUncHqeVZ1Y=";
+-    hash = "sha256-4dWRz7KPLgjN57U/jsm6VCqzkzfMY5yuHL0ZSBeALyI=";
++    hash = "sha256-nzTqakEMl9gywIQpC9OR0xiqZzawU5RxOx3NQT+CiFc=";
    };
  
-   postPatch = ''
-@@ -37,6 +38,7 @@ buildPythonPackage rec {
-   build-system = [ setuptools ];
+   pythonRelaxDeps = [ "aiohttp" ];
+ 
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
  
    dependencies = [
-+    aiofiles
      aiohttp
-     defusedxml
-     munch
