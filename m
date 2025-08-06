@@ -1,17 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] prosody: 0.12.4 -> 13.0.2, fix nixos test
-Date: Wed, 06 Aug 2025 03:52:30 +0000
-Message-ID: <429967.c3157311842@nixpkgs.nixlore.dev>
-In-Reply-To: <429967@nixpkgs.nixlore.dev>
-References: <429967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blisp: 0.0.4 -> 0.0.5
+Date: Wed, 06 Aug 2025 04:01:21 +0000
+Message-ID: <430031.c3157323009@nixpkgs.nixlore.dev>
+In-Reply-To: <430031@nixpkgs.nixlore.dev>
+References: <430031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429967#issuecomment-3157311842
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430031#issuecomment-3157323009
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That one is bridged to #dresden:nixos.org 😅
+@khaneliman please excuse my overreach here, I'm also to maintainer of this not-so-wildly-popular package and occasional janitorial contributor to the upstream. This has been waiting for a committer to step in merge.
 
-Oh, then than could be a bug in at least the name / description. I searched the broader Jabber network for Nix & it comes up just listing nixos.org without any caveats for locations.
+It's OK if you wanna opt-out of pushing this.
