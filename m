@@ -1,56 +1,109 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tuba: 0.9.2 -> 0.10.0
-Date: Wed, 06 Aug 2025 19:56:02 +0000
-Message-ID: <431565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuba: 0.9.2 -> 0.10.0
+Date: Wed, 06 Aug 2025 19:56:03 +0000
+Message-ID: <431565.patch.bf34865e9e19@nixpkgs.nixlore.dev>
+In-Reply-To: <431565@nixpkgs.nixlore.dev>
+References: <431565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431565/commits/bf34865e9e19d8577d1ab043521e65a0c2dc8bb9
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/GeopJr/Tuba/releases/tag/v0.10.0
-diff: https://github.com/GeopJr/Tuba/compare/v0.9.2...v0.10.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/tu/tuba/package.nix | 27 ++++++++++++++++++---------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431565
-base-commit: 878bdba1d1ea45fca4f07036c7db24a4fa33c16f
+diff --git a/pkgs/by-name/tu/tuba/package.nix b/pkgs/by-name/tu/tuba/package.nix
+index 9a778d5de0b5..71f7a5893875 100644
+--- a/pkgs/by-name/tu/tuba/package.nix
++++ b/pkgs/by-name/tu/tuba/package.nix
+@@ -12,6 +12,7 @@
+   gtk4,
+   libadwaita,
+   json-glib,
++  gexiv2,
+   glib,
+   glib-networking,
+   gnome,
+@@ -24,25 +25,25 @@
+   libsecret,
+   libwebp,
+   libspelling,
++  webkitgtk_6_0,
+   webp-pixbuf-loader,
+   icu,
+   gst_all_1,
++  clapper-enhancers,
+   clapper-unwrapped,
+-  # clapper support is still experimental and has bugs.
+-  # See https://github.com/GeopJr/Tuba/pull/931
+-  clapperSupport ? false,
++  clapperSupport ? true,
+   nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tuba";
+-  version = "0.9.2";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "GeopJr";
+     repo = "Tuba";
+     rev = "v${version}";
+-    hash = "sha256-SQrk6zsn3zZQTIruqVfjzs5cNyT2pAvM8XNI8SmyFM0=";
++    hash = "sha256-q+AwtmvLf0AFrCK2YlRFrrXakULHLh749TV/iwapIlw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -57,6 +58,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
++    gexiv2
+     glib
+     glib-networking
+     gtksourceview5
+@@ -69,6 +71,7 @@ stdenv.mkDerivation rec {
+     libsecret
+     libwebp
+     libspelling
++    webkitgtk_6_0
+     icu
+   ]
+   ++ (with gst_all_1; [
+@@ -83,14 +86,16 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   mesonFlags = [
+-    (lib.mesonBool "clapper" clapperSupport)
++    (lib.mesonEnable "clapper" clapperSupport)
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=int-conversion";
+ 
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --set-default CLAPPER_ENHANCERS_PATH "${clapper-enhancers}/${clapper-enhancers.passthru.pluginPath}"
++    )
++  '';
+ 
+   # Pull in WebP support for avatars from Misskey instances.
+   # In postInstall to run before gappsWrapperArgsHook.
+@@ -105,6 +110,10 @@ stdenv.mkDerivation rec {
+     }"
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     description = "Browse the Fediverse";
+     homepage = "https://tuba.geopjr.dev/";
