@@ -1,21 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop tuynia
-Date: Wed, 06 Aug 2025 18:58:54 +0000
-Message-ID: <431156.c3161254732@nixpkgs.nixlore.dev>
-In-Reply-To: <431156@nixpkgs.nixlore.dev>
-References: <431156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-erlang: switch to maintained WhatsApp fork
+Date: Wed, 06 Aug 2025 18:59:19 +0000
+Message-ID: <431155.c3161256145@nixpkgs.nixlore.dev>
+In-Reply-To: <431155@nixpkgs.nixlore.dev>
+References: <431155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431156#issuecomment-3161254732
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431155#issuecomment-3161256145
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a "reaction" to this PR myself. And interestingly, when I do `gh api -X GET /repos/NixOS/nixpkgs/issues/431156/reactions`, I can only see *my* reaction, not the other one.
-
-But the UI displays both...
-
----
-
-Edit: By now, that other reaction is gone in the UI, too.
+I'm going to go ahead and merge this because it's at least an improvement. If/when we can figure out how to use a branch instead we can update then.
