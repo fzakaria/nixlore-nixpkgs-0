@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] homepage-dashboard: 1.3.2 -> 1.4.6
-Date: Wed, 06 Aug 2025 09:24:35 +0000
-Message-ID: <430906.c3158572554@nixpkgs.nixlore.dev>
-In-Reply-To: <430906@nixpkgs.nixlore.dev>
-References: <430906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
+Date: Wed, 06 Aug 2025 10:00:53 +0000
+Message-ID: <430934.c3158966704@nixpkgs.nixlore.dev>
+In-Reply-To: <430934@nixpkgs.nixlore.dev>
+References: <430934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430906#issuecomment-3158572554
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430934#issuecomment-3158966704
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol could you take a look now this is in better shape? :)
+Building `electron_35` and `electron_37` on `aarch64-linux` ...
