@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cal-Nine" <Cal-Nine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] r2modman: 3.2.1 -> 3.2.3
-Date: Wed, 06 Aug 2025 06:57:08 +0000
-Message-ID: <431373.patch.d0a8b6f3b419@nixpkgs.nixlore.dev>
-In-Reply-To: <431373@nixpkgs.nixlore.dev>
-References: <431373@nixpkgs.nixlore.dev>
+Subject: Feature Request: auto-rollback on auto-upgrade failure
+Date: Wed, 06 Aug 2025 07:02:29 +0000
+Message-ID: <431374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431373/commits/d0a8b6f3b419ffc723b55c66144a9df1f3c4a523
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431374
+X-GitHub-Login: Cal-Nine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/r2/r2modman/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Module name
+`auto-upgrade.nix`
 
-diff --git a/pkgs/by-name/r2/r2modman/package.nix b/pkgs/by-name/r2/r2modman/package.nix
-index d9504d7c99de..1a858483234b 100644
---- a/pkgs/by-name/r2/r2modman/package.nix
-+++ b/pkgs/by-name/r2/r2modman/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "r2modman";
--  version = "3.2.1";
-+  version = "3.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "ebkr";
-     repo = "r2modmanPlus";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-l1xrp+Gl26kiWqh5pIKp4QiETrzr5mTrUP10T0DhUCw=";
-+    hash = "sha256-0LlZsyUSVuDakbNUzJ1ZUBe9KxWNd0ONKkPafwbCINY=";
-   };
- 
-   offlineCache = fetchYarnDeps {
+### Problem
+It is not uncommon for one or more builds to fail on an upgrade if you have a lot of modules/packages installed, for example packages becoming marked as insecure, or build failures if you are on Unstable. This is a not ideal but ultimately a non-issue since upgrades can be so easily rolled back.
+But for non critical applications, the auto-upgrade feature is excellent to keep the system up to date without needing to think about it. However:
+If an upgrade fails, the user will encounter those same errors the next time they modify the configuration. It makes what should be a set and forget background task more of an inconvenience than running manual upgrades. Even in the types of situations where you can safely enable auto-upgrade, you still don't want to have to stop what you are doing to troubleshoot in the middle of another task.
+
+### Solution
+A roll back of the channel or flake in the event of failure. I'm not sure how to implement this, but for example I modified the nixos-upgrade.service script to back up my flake.lock file and then revert to it upon failure. It looks something like:
+```
+set +e
+cp /etc/nixos/flake.lock /etc/nixos/flake.lock.bak &&
+nix flake update --flake /etc/nixos &&
+${config.system.build.nixos-rebuild}/bin/nixos-rebuild boot || (mv /etc/nixos/flake.lock.bak /etc/nixos/flake.lock && echo "Upgrade failed, rolled back"
+rm /etc/nixos/flake.lock.bak
+```
+No idea how one would implement this for the nixpkgs module, but this is the missing piece for set and forget auto-upgrade. [I also run garbage collect on successful upgrade completion](https://github.com/NixOS/nixpkgs/issues/431363), so I know there is something wrong if my boot menu starts filling up with configurations and see what the problem is.
+
+### More Context
+See Issue https://github.com/NixOS/nixpkgs/issues/34902 – more useful links there too. The discussion is more about rolling back builds that complete but don't pass other requirements, and as [one comment suggested](https://github.com/NixOS/nixpkgs/issues/34902#issuecomment-438337876) this could potentially be implemented as a build flag if we knew what to actually check for. Seems to me like that might require more customised solutions per application.
+
+Unsurprisingly this is well trodden territory, but I wanted to make an issue for this basic form of auto-rollback rather the broader topic of "safe auto-upgrades" in a more critical environment, because a) I suspect a basic rollback on failure is usually enough if you feel safe to do auto-upgrades at all, and b) and I am already doing this and finding it helpful.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/431374
