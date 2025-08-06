@@ -1,60 +1,20 @@
-From: "RdrSeraphim" <RdrSeraphim@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_vpkedit_4.4.2_=E2=86=92_5.0.0-beta.1?=
-Date: Wed, 06 Aug 2025 15:50:55 +0000
-Message-ID: <431484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] flyctl: 0.3.161 -> 0.3.164
+Date: Wed, 06 Aug 2025 15:52:54 +0000
+Message-ID: <431485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431484
-X-GitHub-Login: RdrSeraphim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431485
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bot-based backport to `release-25.05`, triggered by a label in #430485.
 
-- Unstable (25.11)
-
-### Package name
-
-vpkedit
-
-### Upstream version
-
-5.0.0-beta.1
-
-### Nixpkgs version
-
-4.4.2
-
-### Changelog
-
-https://github.com/craftablescience/VPKEdit/releases/tag/v5.0.0.1
-
-### Additional context
-
-Putting this here for visibility and to remind myself to do it later tonight 😊
-
-### Notify maintainers
-
-@SeraphimRP
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/431484
+GitHub: https://github.com/NixOS/nixpkgs/pull/431485
+base-commit: dfb3b1acfe17ad3bae427525d79432eb7c93cd9c
