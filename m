@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v4l-utils: fix cross-compilation
-Date: Wed, 06 Aug 2025 17:33:07 +0000
-Message-ID: <429900.merged.1754501587@nixpkgs.nixlore.dev>
-In-Reply-To: <429900@nixpkgs.nixlore.dev>
-References: <429900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.rextendr: fix missing cargo
+Date: Wed, 06 Aug 2025 18:41:13 +0000
+Message-ID: <430012.c3161202192@nixpkgs.nixlore.dev>
+In-Reply-To: <430012@nixpkgs.nixlore.dev>
+References: <430012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429900
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430012#issuecomment-3161202192
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 272a27bc33fc458e2953c9505f37377a313b972c.
+it’s working on aarch64-darwin!
+
+I didn’t know this package, this is really cool!
