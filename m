@@ -1,20 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] Firefox: 141.0 -> 141.0.2
-Date: Wed, 06 Aug 2025 02:58:11 +0000
-Message-ID: <431333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildMozillaMach: adjust macos sdk patch range
+Date: Wed, 06 Aug 2025 02:58:12 +0000
+Message-ID: <431333.patch.f500b9f328b8@nixpkgs.nixlore.dev>
+In-Reply-To: <431333@nixpkgs.nixlore.dev>
+References: <431333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431333/commits/f500b9f328b8e776274aa32ebe0063d3a914bc51
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #431296.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 74587eb6453c97874c32a5407415200895a441c7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/431333
-base-commit: 93bb97a67a85cf75686036684482305aeb28328f
+ pkgs/build-support/build-mozilla-mach/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+index 84f140ef0998..43928cdccb2d 100644
+--- a/pkgs/build-support/build-mozilla-mach/default.nix
++++ b/pkgs/build-support/build-mozilla-mach/default.nix
+@@ -316,10 +316,10 @@ buildStdenv.mkDerivation {
+       # https://hg-edge.mozilla.org/mozilla-central/rev/aa8a29bd1fb9
+       ./139-wayland-drag-animation.patch
+     ]
+-    ++ lib.optionals (lib.versionAtLeast version "139" && lib.versionOlder version "142") [
++    ++ lib.optionals (lib.versionAtLeast version "139" && lib.versionOlder version "141.0.2") [
+       ./139-relax-apple-sdk.patch
+     ]
+-    ++ lib.optionals (lib.versionAtLeast version "142") [
++    ++ lib.optionals (lib.versionAtLeast version "141.0.2") [
+       ./142-relax-apple-sdk.patch
+     ]
+     ++ lib.optionals (lib.versionOlder version "139") [
