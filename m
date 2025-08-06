@@ -1,15 +1,26 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.demicolon-nvim: init at 2025-04-25
-Date: Wed, 06 Aug 2025 15:20:08 +0000
-Message-ID: <431423.merged.1754493608@nixpkgs.nixlore.dev>
-In-Reply-To: <431423@nixpkgs.nixlore.dev>
-References: <431423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix compiler-rt builds for Android
+Date: Wed, 06 Aug 2025 15:20:12 +0000
+Message-ID: <431477.rc2257541307@nixpkgs.nixlore.dev>
+In-Reply-To: <431477.patch.462b7326d13e@nixpkgs.nixlore.dev>
+References: <431477@nixpkgs.nixlore.dev> <431477.patch.462b7326d13e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431423
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2257541307
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6e9723823dba851c896f09fb1f3a47b11fb54aa.
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+> @@ -141,7 +141,11 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://github.com/llvm/llvm-project/pull/99837/commits/14ae0a660a38e1feb151928a14f35ff0f4487351.patch";
+>        hash = "sha256-JykABCaNNhYhZQxCvKiBn54DZ5ZguksgCHnpdwWF2no=";
+>        relative = "compiler-rt";
+> -    });
+> +    })
+> +    ++ lib.optional (!haveLibc && isAndroid) [
+> +      # conditional for now to not cause mass rebuilds
+> +      ./no-libc-android.patch
+
+Upstream?
