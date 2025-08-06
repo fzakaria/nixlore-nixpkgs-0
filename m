@@ -1,17 +1,17 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `pkgsStatic.pkgsLLVM.llvmPackages.libunwind`
-Date: Wed, 06 Aug 2025 12:07:51 +0000
-Message-ID: <431439.c3159899156@nixpkgs.nixlore.dev>
-In-Reply-To: <431439@nixpkgs.nixlore.dev>
-References: <431439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/repart-verity-store: fix cross
+Date: Wed, 06 Aug 2025 12:09:04 +0000
+Message-ID: <431431.r3092238950@nixpkgs.nixlore.dev>
+In-Reply-To: <431431@nixpkgs.nixlore.dev>
+References: <431431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431439#issuecomment-3159899156
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431431#pullrequestreview-3092238950
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, I wouldn't have had to make an issue.
+Approved.
 
-Closed by: https://github.com/NixOS/nixpkgs/pull/417354
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>
