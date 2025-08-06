@@ -1,27 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kawa: init at 3.1.1
-Date: Wed, 06 Aug 2025 19:09:14 +0000
-Message-ID: <429133.rc2258041610@nixpkgs.nixlore.dev>
-In-Reply-To: <429133.rc2258037622@nixpkgs.nixlore.dev>
-References: <429133@nixpkgs.nixlore.dev> <429133.rc2258037622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paraview: 5.13.2 -> 6.0.0
+Date: Wed, 06 Aug 2025 20:38:55 +0000
+Message-ID: <429266.rc2258245245@nixpkgs.nixlore.dev>
+In-Reply-To: <429266.patch.6f3bed56f6cc@nixpkgs.nixlore.dev>
+References: <429266@nixpkgs.nixlore.dev> <429266.patch.6f3bed56f6cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429133#discussion_r2258041610
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429266#discussion_r2258245245
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kawa/package.nix b/pkgs/by-name/ka/kawa/package.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/by-name/pa/paraview/package.nix b/pkgs/by-name/pa/paraview/package.nix
+> @@ -0,0 +1,120 @@
 > [...]
-> +  jdk11,
-> +  ant,
-> +  makeWrapper,
-> +  texinfo,
-> +  zip,
-> +}:
+> +    (lib.cmakeFeature "CMAKE_INSTALL_DOCDIR" "share/paraview/doc")
+> +  ];
 > +
-> +stdenv.mkDerivation (finalAttrs: {
+> +  postInstall = ''
+> +    install -Dm644 ${doc} $out/share/paraview/doc/${doc.name}
+> +    mkdir -p $out/share/paraview/examples
+> +    tar --strip-components=1 -xzf ${examples} -C $out/share/paraview/examples
+> +    python -m compileall -s $out $out/${vtk-full.vtkPackages.python3Packages.python.sitePackages}
 
-(Remember to adjust the arguments [`{ xyz, stdenv, zyx, }:`] at the top)
+Can we use `pythonRecompileBytecodeHook`?
