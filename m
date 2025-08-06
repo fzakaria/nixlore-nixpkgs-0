@@ -1,32 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Oregano1963" <Oregano1963@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanidm: 1.6.4 -> 1.7.1
-Date: Wed, 06 Aug 2025 03:41:23 +0000
-Message-ID: <431340.patch.67b62a2ad4a3@nixpkgs.nixlore.dev>
-In-Reply-To: <431340@nixpkgs.nixlore.dev>
-References: <431340@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_graalvmPackages.graalvm-oracle_23.0.1_=E2=86=92?= =?utf-8?q?_24.0.1?=
+Date: Wed, 06 Aug 2025 03:42:08 +0000
+Message-ID: <431341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431340/commits/67b62a2ad4a3b1ff42a47767237a07b110b715ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431341
+X-GitHub-Login: Oregano1963
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kanidm/1_6.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ka/kanidm/1_6.nix b/pkgs/by-name/ka/kanidm/1_6.nix
-index b7ebd14a9d2c..004a4fdd4b77 100644
---- a/pkgs/by-name/ka/kanidm/1_6.nix
-+++ b/pkgs/by-name/ka/kanidm/1_6.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "1.6.4";
--  hash = "sha256-ui3w1HDHXHARsjQ3WtJfZbM7Xgg3ODnUneXJMQwaOMw=";
--  cargoHash = "sha256-KJGELBzScwsLd6g3GR9Vk0nfDU2EjZBfXwlXJ+bZb1k=";
-+  version = "1.7.1";
-+  hash = "sha256-CG4s6fYxTM2I/kFjD905g8/DSFkyB+0pnGVXgyRXtlE=";
-+  cargoHash = "sha256-9bE3hSCFBJF8f3Lm5SzEuDtEpJBbCBijUDfqGiPnRsc=";
-   patchDir = ./patches/1_6;
- }
+- Stable (25.05)
+
+### Package name
+
+graalvmPackages.graalvm-oracle
+
+### Upstream version
+
+24.0.1
+
+### Nixpkgs version
+
+23.0.1
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/431341
