@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 0.3.122 -> 0.3.132
-Date: Wed, 06 Aug 2025 20:45:08 +0000
-Message-ID: <431581.r3094221625@nixpkgs.nixlore.dev>
-In-Reply-To: <431581@nixpkgs.nixlore.dev>
-References: <431581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: add meta.mainProgram
+Date: Wed, 06 Aug 2025 20:45:35 +0000
+Message-ID: <431579.merged.1754513135@nixpkgs.nixlore.dev>
+In-Reply-To: <431579@nixpkgs.nixlore.dev>
+References: <431579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431581#pullrequestreview-3094221625
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431579
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into release-25.05 as a53ddfb05c7484528044be38db84bb35f4e3f3ff.
