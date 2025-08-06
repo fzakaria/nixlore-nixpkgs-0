@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.tencentcloud-sdk-python: 3.0.1438 -> 3.0.1439
-Date: Wed, 06 Aug 2025 19:10:54 +0000
-Message-ID: <431444.merged.1754507454@nixpkgs.nixlore.dev>
-In-Reply-To: <431444@nixpkgs.nixlore.dev>
-References: <431444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert ".devcontainer: nixfmt-rfc-style -> nixfmt"
+Date: Wed, 06 Aug 2025 19:11:07 +0000
+Message-ID: <431258.c3161291172@nixpkgs.nixlore.dev>
+In-Reply-To: <431258@nixpkgs.nixlore.dev>
+References: <431258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431444
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431258#issuecomment-3161291172
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aa8604af12cc63504ab64792f5d177310e9ccd6.
+It seems like this can be changed whenever the `nixfmt` in the container at https://github.com/devcontainers/features/pkgs/container/features%2Fnix is the same as `nixfmt-rfc-style`. Since the last release was 4 months ago, this is unlikely to be the case right now.
