@@ -1,40 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/75] python3Packages.israel-rail-api: 0.1.2 -> 0.1.3
-Date: Wed, 06 Aug 2025 20:29:40 +0000
-Message-ID: <431577.patch.63d422945b10@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/75] python3Packages.lcn-frontend: 0.2.5 -> 0.2.6
+Date: Wed, 06 Aug 2025 20:29:41 +0000
+Message-ID: <431577.patch.0bb4aa4ac1bf@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/63d422945b104daac931b944143e9158c0876abf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/0bb4aa4ac1bf27446027c889b0d7e24dd7aae50b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sh0oki/israel-rail-api/releases/tag/v0.1.3
+https://github.com/alengwenus/lcn-frontend/releases/tag/0.2.6
 ---
- pkgs/development/python-modules/israel-rail-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/lcn-frontend/default.nix            | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/israel-rail-api/default.nix b/pkgs/development/python-modules/israel-rail-api/default.nix
-index 2510658c3376..885d284a4256 100644
---- a/pkgs/development/python-modules/israel-rail-api/default.nix
-+++ b/pkgs/development/python-modules/israel-rail-api/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/lcn-frontend/default.nix b/pkgs/development/python-modules/lcn-frontend/default.nix
+index 23868e1f45ec..bcfa20863289 100644
+--- a/pkgs/development/python-modules/lcn-frontend/default.nix
++++ b/pkgs/development/python-modules/lcn-frontend/default.nix
+@@ -7,21 +7,15 @@
  
  buildPythonPackage rec {
-   pname = "israel-rail-api";
--  version = "0.1.2";
-+  version = "0.1.3";
+   pname = "lcn-frontend";
+-  version = "0.2.5";
++  version = "0.2.6";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "sh0oki";
-     repo = "israel-rail-api";
-     tag = "v${version}";
--    hash = "sha256-OiWK3gi7dQ7SF4fvusKtSFzdhrsvePlscX0EYQ/hlYk=";
-+    hash = "sha256-viIETVCW3YSwJOsFxkYoi0Ko9vXQEP9d+fjQAlb142c=";
+   src = fetchPypi {
+     pname = "lcn_frontend";
+     inherit version;
+-    hash = "sha256-WPjK/CzEpi9S1raEotR10n7eM06jg5ihAUKCLt8KDig=";
++    hash = "sha256-7PdUI1G8jmemjS5/rA+88YR6iugt8/9ojtuU26nFa1s=";
    };
  
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools~=68.0" setuptools \
+-      --replace-fail "wheel~=0.40.0" wheel
+-  '';
+-
    build-system = [ setuptools ];
+ 
+   pythonImportsCheck = [ "lcn_frontend" ];
