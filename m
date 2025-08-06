@@ -1,15 +1,20 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sketchybar-app-font: 2.0.39 -> 2.0.40
-Date: Wed, 06 Aug 2025 12:57:43 +0000
-Message-ID: <431171.merged.1754485063@nixpkgs.nixlore.dev>
-In-Reply-To: <431171@nixpkgs.nixlore.dev>
-References: <431171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] github-runner: 2.326.0 -> 2.327.1
+Date: Wed, 06 Aug 2025 12:58:16 +0000
+Message-ID: <431455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431171
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431455
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7122fe20401e3ba99e07fcc42a0bd4b45cce4fe9.
+Bot-based backport to `release-25.05`, triggered by a label in #428331.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431455
+base-commit: 43f3a073908bb9efb4af809a00c440453140480a
