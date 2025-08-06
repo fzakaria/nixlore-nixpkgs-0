@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mise: 2025.7.29 -> 2025.8.6
-Date: Wed, 06 Aug 2025 05:29:24 +0000
-Message-ID: <431355.patch.933773323a78@nixpkgs.nixlore.dev>
-In-Reply-To: <431355@nixpkgs.nixlore.dev>
-References: <431355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: 0.15.2 -> 0.16.1
+Date: Wed, 06 Aug 2025 05:29:32 +0000
+Message-ID: <431305.r3090463032@nixpkgs.nixlore.dev>
+In-Reply-To: <431305@nixpkgs.nixlore.dev>
+References: <431305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431355/commits/933773323a78f10961b6b96cf95d6cbb50833e06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431305#pullrequestreview-3090463032
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mise/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
-index ac844e93076e..e3ae8e823adb 100644
---- a/pkgs/by-name/mi/mise/package.nix
-+++ b/pkgs/by-name/mi/mise/package.nix
-@@ -21,16 +21,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mise";
--  version = "2025.7.29";
-+  version = "2025.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "mise";
-     rev = "v${version}";
--    hash = "sha256-rL1A6yMBJCgfbsFiSKZ/smxxSntOPYeobH04BXzyzhI=";
-+    hash = "sha256-MxWWq292tXGqKbBYq4vALc/2HLdY9ERO/RWc8WC4Enk=";
-   };
- 
--  cargoHash = "sha256-WIxB8PO5Ia8u7xEoUJasdQ+5MJr/zgL1jA4suxTaaKI=";
-+  cargoHash = "sha256-/UODmKVRiRg03kQ7VD8BaXGtWRf44s6AoKUm+vmC6b4=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+LGTM
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431305`
+Commit: `1b776b45839087525be56784f48d20e6bee2a398`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-spice
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-spice
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- git-spice
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- git-spice
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
