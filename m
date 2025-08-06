@@ -1,27 +1,34 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "Jason Yundt" <jason@jasonyundt.email>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flameshot: 12.1.0-unstable-2025-05-04 -> 13.0.1
+Subject: [PATCH 077/100] vkquake: add meta.license
 Date: Wed, 06 Aug 2025 11:24:32 +0000
-Message-ID: <431307.rc2256846359@nixpkgs.nixlore.dev>
-In-Reply-To: <431307.rc2255844814@nixpkgs.nixlore.dev>
-References: <431307@nixpkgs.nixlore.dev> <431307.rc2255844814@nixpkgs.nixlore.dev>
+Message-ID: <431422.patch.9016830251e1@nixpkgs.nixlore.dev>
+In-Reply-To: <431422@nixpkgs.nixlore.dev>
+References: <431422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431307#discussion_r2256846359
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431422/commits/9016830251e15dd71d621acd1e17e2b6e8615ee6
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flameshot/package.nix b/pkgs/by-name/fl/flameshot/package.nix
-> @@ -6,39 +6,32 @@
-> [...]
-> +  version = "13.0.0";
->  
->    src = fetchFromGitHub {
->      owner = "flameshot-org";
->      repo = "flameshot";
-> -    rev = "f4cde19c63473f8fadd448ad2056c22f0f847f34";
-> -    hash = "sha256-B/piB8hcZR11vnzvue/1eR+SFviTSGJoek1w4abqsek=";
-> +    rev = "24332cf77a9ae19bfe0096a025bf0638e9b54835";
+Source: <https://github.com/Novum/vkQuake/blob/d5ec19e23da7b77bcb83131dada307f112a08b1c/Quake/quakever.h#L1-L19>
 
-Done, also updated `meta` formatting based on your review to the package below.
+Related to #43716.
+
+(cherry picked from commit 6f7b843d437131dd9bcf1660f748803d560c5906)
+---
+ pkgs/games/quakespasm/vulkan.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/games/quakespasm/vulkan.nix b/pkgs/games/quakespasm/vulkan.nix
+index 9a1e130ad500..d2e5d519952c 100644
+--- a/pkgs/games/quakespasm/vulkan.nix
++++ b/pkgs/games/quakespasm/vulkan.nix
+@@ -112,5 +112,6 @@ stdenv.mkDerivation (finalAttrs: {
+       ylh
+     ];
+     mainProgram = "vkquake";
++    license = lib.licenses.gpl2Plus;
+   };
+ })
