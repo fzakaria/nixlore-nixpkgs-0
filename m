@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.pagerduty: 3.27.2 -> 3.27.3
-Date: Wed, 06 Aug 2025 19:40:48 +0000
-Message-ID: <431408.merged.1754509248@nixpkgs.nixlore.dev>
-In-Reply-To: <431408@nixpkgs.nixlore.dev>
-References: <431408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert ".devcontainer: nixfmt-rfc-style -> nixfmt"
+Date: Wed, 06 Aug 2025 19:41:24 +0000
+Message-ID: <431258.c3161368244@nixpkgs.nixlore.dev>
+In-Reply-To: <431258@nixpkgs.nixlore.dev>
+References: <431258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431408
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431258#issuecomment-3161368244
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fb9c41c41e1251526576c8a4adb2eb0b7370f55.
+We will only find out if somebody actually uses this thing. With `nixfmt`, the failure-mode will be much more confusing, because it would result in wrong formatting. With `nixfmt-rfc-style` the failure mode, once this attribute is removed, will be much more obvious - and once somebody hits this, we can fix it.
+
+Thus, I'm merging this to be on the safe side.
