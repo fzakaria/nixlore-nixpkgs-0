@@ -1,57 +1,89 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.london-tube-status: init at 0.6.1
-Date: Wed, 06 Aug 2025 05:46:46 +0000
-Message-ID: <431359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.london-tube-status: init at 0.6.1
+Date: Wed, 06 Aug 2025 05:46:47 +0000
+Message-ID: <431359.patch.84ceb1eb71bb@nixpkgs.nixlore.dev>
+In-Reply-To: <431359@nixpkgs.nixlore.dev>
+References: <431359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431359/commits/84ceb1eb71bb70eca7822682c2305d1fa1912d80
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/london-tube-status/
-- https://github.com/robmarkcole/London-tube-status
-- https://www.home-assistant.io/integrations/london_underground/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../london-tube-status/default.nix            | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/london-tube-status/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431359
-base-commit: a8e01cd2c530acfdc23d1baf6a7b3f3e56388c96
+diff --git a/pkgs/development/python-modules/london-tube-status/default.nix b/pkgs/development/python-modules/london-tube-status/default.nix
+new file mode 100644
+index 000000000000..9815ff0ede92
+--- /dev/null
++++ b/pkgs/development/python-modules/london-tube-status/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  aiohttp,
++  pytestCheckHook,
++  requests-mock,
++}:
++
++buildPythonPackage rec {
++  pname = "london-tube-status";
++  version = "0.6.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "robmarkcole";
++    repo = "London-tube-status";
++    tag = version;
++    hash = "sha256-bdkGDVWcyJXH21qGrdJnSa4IW2kJskFTJ5ye6M6eOz4=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    aiohttp
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    requests-mock
++  ];
++
++  # Tests are currently broken
++  # https://github.com/robmarkcole/London-tube-status/issues/7
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "london_tube_status"
++  ];
++
++  meta = {
++    description = "Parse London tube data from TFL into a dictionary";
++    homepage = "https://github.com/robmarkcole/London-tube-status";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2f2eed67669f..5566867bdfd2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8663,6 +8663,8 @@ self: super: with self; {
+ 
+   lomond = callPackage ../development/python-modules/lomond { };
+ 
++  london-tube-status = callPackage ../development/python-modules/london-tube-status { };
++
+   loompy = callPackage ../development/python-modules/loompy { };
+ 
+   loopy = callPackage ../development/python-modules/loopy { };
