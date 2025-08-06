@@ -1,27 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval/compare: don't treat renames as rebuilds
-Date: Wed, 06 Aug 2025 16:18:10 +0000
-Message-ID: <431448.rc2257685567@nixpkgs.nixlore.dev>
-In-Reply-To: <431448.patch.c5c7cd5bc729@nixpkgs.nixlore.dev>
-References: <431448@nixpkgs.nixlore.dev> <431448.patch.c5c7cd5bc729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-sbom: init at 0.10.0
+Date: Wed, 06 Aug 2025 16:18:40 +0000
+Message-ID: <431441.rc2257687338@nixpkgs.nixlore.dev>
+In-Reply-To: <431441.patch.b5c03f5e5906@nixpkgs.nixlore.dev>
+References: <431441@nixpkgs.nixlore.dev> <431441.patch.b5c03f5e5906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431448#discussion_r2257685567
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431441#discussion_r2257687338
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/diff.nix b/ci/eval/diff.nix
-> @@ -18,13 +18,21 @@ let
+> diff --git a/pkgs/by-name/ca/cargo-sbom/package.nix b/pkgs/by-name/ca/cargo-sbom/package.nix
+> @@ -0,0 +1,47 @@
 > [...]
->    diff =
-> +    old: new:
->      let
->        filterKeys = cond: attrs: lib.attrNames (lib.filterAttrs cond attrs);
-> +      oldOutputs = lib.pipe old [
-> +        (lib.mapAttrsToList (_: lib.attrValues))
-> +        lib.concatLists
-> +        lib.unique
+> +    tag = "cargo-sbom-v${finalAttrs.version}";
+> +    hash = "sha256-U11tUXhUD0RjnTuTSmQwBD7OSsYXBfeofDfURDwbGrc=";
+> +  };
+> +
+> +  cargoHash = "sha256-a0tGBTCLvYUObFeZwSxEqRPpMkEZdsO4kHnExUMrNWk=";
+> +
+> +  versionCheckProgramArg = "--version";
+> +  versionCheckKeepEnvironment = [ "HOME" ];
 
-I can get rid of `unique`, too, `genAttrs` will handle that itself.
+btw, you don't need this line, the check still works as is
+```suggestion
+
+```
