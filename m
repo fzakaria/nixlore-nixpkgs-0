@@ -1,57 +1,38 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/open-webui: try to fix the database readonly issue
-Date: Wed, 06 Aug 2025 08:50:00 +0000
-Message-ID: <431395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/open-webui: try to fix the database readonly issue
+Date: Wed, 06 Aug 2025 08:50:01 +0000
+Message-ID: <431395.patch.af749a3a10ae@nixpkgs.nixlore.dev>
+In-Reply-To: <431395@nixpkgs.nixlore.dev>
+References: <431395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431395/commits/af749a3a10ae188cc37debe4ece84cdf9ee1a6a7
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wish I could understand why this issue is happening right now, never had the issue before.
-
-Anyway, this should fix https://github.com/NixOS/nixpkgs/issues/430433 but there might be data losses.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Tim <git.t@betsumei.com>
 ---
+ nixos/modules/services/misc/open-webui.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431395
-base-commit: 8a030400a22cc6fcde5b54af148d0d3b688b9449
+diff --git a/nixos/modules/services/misc/open-webui.nix b/nixos/modules/services/misc/open-webui.nix
+index 937464fc44d9..21a40ab00d13 100644
+--- a/nixos/modules/services/misc/open-webui.nix
++++ b/nixos/modules/services/misc/open-webui.nix
+@@ -89,10 +89,10 @@ in
+       after = [ "network.target" ];
+ 
+       environment = {
+-        STATIC_DIR = ".";
+-        DATA_DIR = ".";
+-        HF_HOME = ".";
+-        SENTENCE_TRANSFORMERS_HOME = ".";
++        STATIC_DIR = "${cfg.stateDir}/static";
++        DATA_DIR = "${cfg.stateDir}/data";
++        HF_HOME = "${cfg.stateDir}/hf_home";
++        SENTENCE_TRANSFORMERS_HOME = "${cfg.stateDir}/transformers_home";
+         WEBUI_URL = "http://localhost:${toString cfg.port}";
+       }
+       // cfg.environment;
