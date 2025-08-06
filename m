@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.326.0 -> 2.327.1
-Date: Wed, 06 Aug 2025 12:58:17 +0000
-Message-ID: <428331.c3160067344@nixpkgs.nixlore.dev>
-In-Reply-To: <428331@nixpkgs.nixlore.dev>
-References: <428331@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.kernels.linux_5_10
+Date: Wed, 06 Aug 2025 14:14:15 +0000
+Message-ID: <428118.c3160357207@nixpkgs.nixlore.dev>
+In-Reply-To: <428118@nixpkgs.nixlore.dev>
+References: <428118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428331#issuecomment-3160067344
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428118#issuecomment-3160357207
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #431455
+The error "FAILED unresolved symbol filp_close" [already broke kernel 5.10 before](https://github.com/NixOS/nixpkgs/issues/403985).
