@@ -1,15 +1,19 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
-Date: Wed, 06 Aug 2025 10:00:53 +0000
-Message-ID: <430934.c3158966704@nixpkgs.nixlore.dev>
-In-Reply-To: <430934@nixpkgs.nixlore.dev>
-References: <430934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 93.0 -> 94.0
+Date: Wed, 06 Aug 2025 11:14:14 +0000
+Message-ID: <430604.r3092057681@nixpkgs.nixlore.dev>
+In-Reply-To: <430604@nixpkgs.nixlore.dev>
+References: <430604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430934#issuecomment-3158966704
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430604#pullrequestreview-3092057681
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building `electron_35` and `electron_37` on `aarch64-linux` ...
+Approved.
+
+The changelog is minimal: I built `mkvtoolnix` and `mkvtoolnix-cli` and everything looks good.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
