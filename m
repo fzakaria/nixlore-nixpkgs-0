@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.alicloud: 1.254.0 -> 1.256.0
-Date: Wed, 06 Aug 2025 06:18:41 +0000
-Message-ID: <431368.patch.8f2a904c1408@nixpkgs.nixlore.dev>
-In-Reply-To: <431368@nixpkgs.nixlore.dev>
-References: <431368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.4.0 -> 1.4.1
+Date: Wed, 06 Aug 2025 06:27:26 +0000
+Message-ID: <431192.c3157564348@nixpkgs.nixlore.dev>
+In-Reply-To: <431192@nixpkgs.nixlore.dev>
+References: <431192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431368/commits/8f2a904c1408350e553719df635cc6cc618f4a47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431192#issuecomment-3157564348
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index f3b19de18ff2..54ebc9a61705 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -54,13 +54,13 @@
-     "vendorHash": "sha256-sf6gCPsKnBVjMsCw7ZA4BKt9GAGtAcgU7vRZN8xzN9Q="
-   },
-   "alicloud": {
--    "hash": "sha256-OXLqn7D4Len8EYxwl/coKeh+bBAx4uVzfgiNFJ1Tcrg=",
-+    "hash": "sha256-ITu569Um+3Y7FPCBNALvePAjCCIf/3+Hu0831o7rZCU=",
-     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
-     "owner": "aliyun",
-     "repo": "terraform-provider-alicloud",
--    "rev": "v1.254.0",
-+    "rev": "v1.256.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-Ww4l3ffnx0CB+wnQfaiHI+25JtnNsGaTCsmXfd54R4g="
-+    "vendorHash": "sha256-+Hc2NCCnJ0fB86fvgE4Kak8fwlsXIiv8avIhE/RoWeM="
-   },
-   "ansible": {
-     "hash": "sha256-3nha5V4rNgVzgqliebmbC5e12Lj/zlCsyyiIVFlmUrY=",
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431192`
+Commit: `42b73d667f04a4464fb923e2428f78fe5b1e6393`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rustdesk-flutter
+- rustdesk-flutter.debug
+- rustdesk-flutter.pubcache
