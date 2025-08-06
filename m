@@ -1,13 +1,13 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "DoctorDalek1963" <DoctorDalek1963@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sunsetr: init at 0.6.1
-Date: Wed, 06 Aug 2025 22:46:12 +0000
-Message-ID: <428580.rc2258466653@nixpkgs.nixlore.dev>
-In-Reply-To: <428580.patch.1eb0e955b5fa@nixpkgs.nixlore.dev>
-References: <428580@nixpkgs.nixlore.dev> <428580.patch.1eb0e955b5fa@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 23:00:41 +0000
+Message-ID: <428580.rc2258484385@nixpkgs.nixlore.dev>
+In-Reply-To: <428580.rc2258466653@nixpkgs.nixlore.dev>
+References: <428580@nixpkgs.nixlore.dev> <428580.rc2258466653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428580#discussion_r2258466653
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428580#discussion_r2258484385
+X-GitHub-Login: DoctorDalek1963
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  cargoLock.lockFile = ./Cargo.lock;
 
-have you asked upstream to include a lockfile?
+There's currently a draft PR to add a flake, which also includes a lockfile upstream, so I've asked on that thread
