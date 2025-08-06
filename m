@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm_1_6: 1.6.4 -> 1.7.0
-Date: Wed, 06 Aug 2025 18:54:57 +0000
-Message-ID: <430054.closed.1754506497@nixpkgs.nixlore.dev>
-In-Reply-To: <430054@nixpkgs.nixlore.dev>
-References: <430054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] systemd: remove bash
+Date: Wed, 06 Aug 2025 19:02:14 +0000
+Message-ID: <429972.c3161266345@nixpkgs.nixlore.dev>
+In-Reply-To: <429972@nixpkgs.nixlore.dev>
+References: <429972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430054
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429972#issuecomment-3161266345
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm really excited for this. Anything you need testing-wise, @nikstur?
