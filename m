@@ -1,74 +1,52 @@
-From: "m3l6h" <8094643+M3L6H@users.noreply.github.com>
+From: =?utf-8?q?=E0=B9=82=E0=B8=97=E0=B8=AA=E0=B8=BA=E0=B8=95=E0=B8=B1=E0=B8=A5?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.demicolon-nvim: init at 2025-04-25
-Date: Wed, 06 Aug 2025 11:24:05 +0000
-Message-ID: <431423.patch.20d5adacc79b@nixpkgs.nixlore.dev>
-In-Reply-To: <431423@nixpkgs.nixlore.dev>
-References: <431423@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] prosody: 0.12.4 -> 0.12.5 + community modules
+Date: Wed, 06 Aug 2025 11:24:06 +0000
+Message-ID: <431422.patch.63176f93148b@nixpkgs.nixlore.dev>
+In-Reply-To: <431422@nixpkgs.nixlore.dev>
+References: <431422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431423/commits/20d5adacc79bb83c2a17c80855aa970d218e84c1
-X-GitHub-Login: M3L6H
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431422/commits/63176f93148b17eef5619aeb49e8e6e42e4cb752
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 700fb411f76b18458dff1aab4d16f7d68a95ae00)
 ---
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix |  7 +++++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 3 files changed, 21 insertions(+)
+ pkgs/servers/xmpp/prosody/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 22985184032c..d0512a2a157c 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -3950,6 +3950,19 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
+diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
+index 997716a8928f..891c7d866300 100644
+--- a/pkgs/servers/xmpp/prosody/default.nix
++++ b/pkgs/servers/xmpp/prosody/default.nix
+@@ -36,7 +36,7 @@ let
+   );
+ in
+ stdenv.mkDerivation rec {
+-  version = "0.12.4"; # also update communityModules
++  version = "0.12.5"; # also update communityModules
+   pname = "prosody";
+   # The following community modules are necessary for the nixos module
+   # prosody module to comply with XEP-0423 and provide a working
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+   ];
+   src = fetchurl {
+     url = "https://prosody.im/downloads/source/${pname}-${version}.tar.gz";
+-    sha256 = "R9cSJzwvKVWMQS9s2uwHMmC7wmt92iQ9tYAzAYPWWFY=";
++    sha256 = "sha256-d4+3cHoPEDmVlbp6ucZt0qIojArjp/5Kt4+X1GK9OZ8=";
    };
  
-+  demicolon-nvim = buildVimPlugin {
-+    pname = "demicolon.nvim";
-+    version = "2025-04-25";
-+    src = fetchFromGitHub {
-+      owner = "mawkler";
-+      repo = "demicolon.nvim";
-+      rev = "8d79e527dbbef9de06405a30258b8d752c0638c4";
-+      sha256 = "1mcn8pidpnh0fhyigzc4y4a349lgarry082y2nx39qzm2pvw0g2i";
-+    };
-+    meta.homepage = "https://github.com/mawkler/demicolon.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   denite-extra = buildVimPlugin {
-     pname = "denite-extra";
-     version = "2019-03-29";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 931e849163a8..aba3c4810d1f 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1006,6 +1006,13 @@ in
-     dependencies = [ self.nvim-yarp ];
+   # A note to all those merging automated updates: Please also update this
+@@ -56,8 +56,8 @@ stdenv.mkDerivation rec {
+   # version.
+   communityModules = fetchhg {
+     url = "https://hg.prosody.im/prosody-modules";
+-    rev = "d3a72777f149";
+-    hash = "sha256-qLuhEdvtOMfu78oxLUZKWZDb/AME1+IRnk0jkQNxTU8=";
++    rev = "fc521fb5ffa0";
++    hash = "sha256-Ci52Xkx1xd3GW9lBPKgWFBB52SocxKyj8f/Hq3hZeak=";
    };
  
-+  demicolon-nvim = super.demicolon-nvim.overrideAttrs {
-+    dependencies = with self; [
-+      nvim-treesitter
-+      nvim-treesitter-textobjects
-+    ];
-+  };
-+
-   denops-vim = super.denops-vim.overrideAttrs {
-     postPatch = ''
-       # Use Nix's Deno instead of an arbitrary install
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index c5cba23c71fe..c07b66fcba6c 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -302,6 +302,7 @@ https://github.com/kristijanhusak/defx-git/,,
- https://github.com/kristijanhusak/defx-icons/,,
- https://github.com/Shougo/defx.nvim/,,
- https://github.com/Raimondi/delimitMate/,,
-+https://github.com/mawkler/demicolon.nvim/,HEAD,
- https://github.com/neoclide/denite-extra/,,
- https://github.com/neoclide/denite-git/,,
- https://github.com/Shougo/denite.nvim/,,
+   nativeBuildInputs = [ makeWrapper ];
