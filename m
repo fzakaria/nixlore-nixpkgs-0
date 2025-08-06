@@ -1,27 +1,22 @@
-From: "frantathefranta" <frantathefranta@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] conman: init at 0.3.1
-Date: Wed, 06 Aug 2025 17:50:15 +0000
-Message-ID: <430136.rc2257883293@nixpkgs.nixlore.dev>
-In-Reply-To: <430136.rc2248257519@nixpkgs.nixlore.dev>
-References: <430136@nixpkgs.nixlore.dev> <430136.rc2248257519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kanidm_1_7: init at 1.7.1
+Date: Wed, 06 Aug 2025 18:36:18 +0000
+Message-ID: <430205.rc2257973319@nixpkgs.nixlore.dev>
+In-Reply-To: <430205.patch.9b6cad46ea7f@nixpkgs.nixlore.dev>
+References: <430205@nixpkgs.nixlore.dev> <430205.patch.9b6cad46ea7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430136#discussion_r2257883293
-X-GitHub-Login: frantathefranta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430205#discussion_r2257973319
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/conman.nix b/nixos/modules/services/misc/conman.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +          };
-> +    in
-> +    mkIf cfg.enable {
-> +      assertions = [
-> +        {
-> +          assertion = (cfg.configFile == null) != (cfg.config == null);
-> +          message = "Either but not both `configFile` and `config` must be specified for conman.";
-> +        }
+> diff --git a/pkgs/by-name/ka/kanidm/generic.nix b/pkgs/by-name/ka/kanidm/generic.nix
+> @@ -49,16 +64,13 @@ rustPlatform.buildRustPackage rec {
+>      inherit hash;
+>    };
 
-I've added another check in the assertion, I feel like it's right but I'm not sure (kinda having trouble understanding how others have done their assertions).
+Do you think it would make sense to use `finalAttrs.version` in the rev? It kind of feels like it would be more correct (to me) but it doesn't actually make overriding any easier since overriding the hash requires overriding the src anyway.
+
+Otherwise LGTM!
