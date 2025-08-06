@@ -1,31 +1,61 @@
-From: "John Shaffer" <jdsha@pm.me>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] babashka: Set DEPS_CLJ_TOOLS_VERSION
-Date: Wed, 06 Aug 2025 03:07:17 +0000
-Message-ID: <431336.patch.3556839847e5@nixpkgs.nixlore.dev>
-In-Reply-To: <431336@nixpkgs.nixlore.dev>
-References: <431336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.nvim-notify: skip fzf check on darwin
+Date: Wed, 06 Aug 2025 03:07:27 +0000
+Message-ID: <431337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431336/commits/3556839847e58fc8b16d89d11da651331a9b28c9
-X-GitHub-Login: john-shaffer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431337
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #431312
----
- pkgs/development/interpreters/babashka/wrapped.nix | 1 +
- 1 file changed, 1 insertion(+)
+Have a fzf-lua issue that can affect darwin, we skip the test in luaPackages and the fzf integration can trigger it in this plugin when requiring fzf.
 
-diff --git a/pkgs/development/interpreters/babashka/wrapped.nix b/pkgs/development/interpreters/babashka/wrapped.nix
-index cfdfc0910b6b..29a091fcf04f 100644
---- a/pkgs/development/interpreters/babashka/wrapped.nix
-+++ b/pkgs/development/interpreters/babashka/wrapped.nix
-@@ -42,6 +42,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       makeWrapper "${babashka-unwrapped}/bin/bb" "$out/bin/bb" \
-         --inherit-argv0 \
-         --set-default DEPS_CLJ_TOOLS_DIR $out/clojure_tools \
-+        --set-default DEPS_CLJ_TOOLS_VERSION ${clojureToolsBabashka.version} \
-         --set-default JAVA_HOME ${jdkBabashka}
- 
-       installShellCompletion --cmd bb --bash ${babashka-unwrapped}/share/bash-completion/completions/bb.bash
+Just ran into it myself on my macbook and saw the `fzf-lua` package skips the checkPhase because of the same issue.
+
+Closes https://github.com/nix-community/nixvim/issues/3576
+
+Created https://github.com/NixOS/nixpkgs/issues/431458 to track in issues, instead of just in code.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431337
+base-commit: 7122fe20401e3ba99e07fcc42a0bd4b45cce4fe9
