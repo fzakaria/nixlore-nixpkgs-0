@@ -1,58 +1,44 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "Jon Hermansen" <jon@jh86.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librewolf-bin-unwrapped: 141.0-1 -> 141.0.2-1
-Date: Wed, 06 Aug 2025 23:47:01 +0000
-Message-ID: <431626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-bin-unwrapped: 141.0-1 -> 141.0.2-1
+Date: Wed, 06 Aug 2025 23:47:02 +0000
+Message-ID: <431626.patch.a44ce1aa5b7b@nixpkgs.nixlore.dev>
+In-Reply-To: <431626@nixpkgs.nixlore.dev>
+References: <431626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431626/commits/a44ce1aa5b7b64d000153354f3a40da3af145841
 X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/141.0.2/releasenotes/
-https://gitlab.com/librewolf-community/browser/bsys6/-/releases/141.0.2-1
-
-Ran browserbench.org Speedometer, read some Hacker News articles, watched a YouTube video.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431626
-base-commit: 0bd24b530787f190d294c8ba8940366ae4e59a67
+diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+index a72a5fad89d4..d88d544db3a6 100644
+--- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
++++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+@@ -37,7 +37,7 @@ let
+ 
+   pname = "librewolf-bin-unwrapped";
+ 
+-  version = "141.0-1";
++  version = "141.0.2-1";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -47,9 +47,9 @@ stdenv.mkDerivation {
+     url = "https://gitlab.com/api/v4/projects/44042130/packages/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
+     hash =
+       {
+-        i686-linux = "sha256-nF9sGMMzLmVJapTyiU8y0ICIl26i+eloAHKJSVvSeuY=";
+-        x86_64-linux = "sha256-mlvZ0faAXra6oZ4nsq6hiIgk/byoa0EmThvAkGpqQiU=";
+-        aarch64-linux = "sha256-AfMmwQtfjWY0ImwQ/M+1liU3IzaxBVkIVLxSEQ7YTCw=";
++        i686-linux = "sha256-EJESQKThWsXj0MCXptjLGoebl5cyTVb1hNm7Z8tmN6E=";
++        x86_64-linux = "sha256-dCn+XmPmWkrkoJVeMitwvgwrdIzkGYx3alb4oA09Nk8=";
++        aarch64-linux = "sha256-iZ/YBIxHA2E5o1RuEQt6MQI3NxdIq768lmscP0V1FWg=";
+       }
+       .${stdenv.hostPlatform.system} or throwSystem;
+   };
