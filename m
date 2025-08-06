@@ -1,29 +1,27 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ckb: init at 0.202.0
-Date: Wed, 06 Aug 2025 03:00:04 +0000
-Message-ID: <430842.rc2255747145@nixpkgs.nixlore.dev>
-In-Reply-To: <430842.patch.ecbf80d159ec@nixpkgs.nixlore.dev>
-References: <430842@nixpkgs.nixlore.dev> <430842.patch.ecbf80d159ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] honeyfetch: init at 1.5.0
+Date: Wed, 06 Aug 2025 03:00:31 +0000
+Message-ID: <430924.c3157245849@nixpkgs.nixlore.dev>
+In-Reply-To: <430924@nixpkgs.nixlore.dev>
+References: <430924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430842#discussion_r2255747145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430924#issuecomment-3157245849
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ck/ckb/package.nix b/pkgs/by-name/ck/ckb/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [
-> +    openssl
-> +  ];
-> +
-> +  OPENSSL_NO_VENDOR = true;
+## `nixpkgs-review` result
 
-```suggestion
-  env.OPENSSL_NO_VENDOR = true;
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430924`
+Commit: `284d73aaccacb163feecf7a86512307250dbad4c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- honeyfetch
