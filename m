@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bign-handheld-thumbnailer: 1.1.2 -> 1.1.3
-Date: Wed, 06 Aug 2025 08:00:51 +0000
-Message-ID: <426960.c3157975482@nixpkgs.nixlore.dev>
-In-Reply-To: <426960@nixpkgs.nixlore.dev>
-References: <426960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feat(kde): introduce Plasma6 styling plugin `Klassy`
+Date: Wed, 06 Aug 2025 21:20:32 +0000
+Message-ID: <426928.c3161661880@nixpkgs.nixlore.dev>
+In-Reply-To: <426928@nixpkgs.nixlore.dev>
+References: <426928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426960#issuecomment-3157975482
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426928#issuecomment-3161661880
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #431387
+FYI there is already a PR for Klassy (both Qt6 and Qt5) but it's on version 6.3: https://github.com/NixOS/nixpkgs/pull/318772
