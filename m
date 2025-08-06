@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuda_cudart: move *.pc file to lib/pkgconfig
-Date: Wed, 06 Aug 2025 18:49:24 +0000
-Message-ID: <429979.c3161226588@nixpkgs.nixlore.dev>
-In-Reply-To: <429979@nixpkgs.nixlore.dev>
-References: <429979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm_1_6: 1.6.4 -> 1.7.0
+Date: Wed, 06 Aug 2025 18:54:57 +0000
+Message-ID: <430054.closed.1754506497@nixpkgs.nixlore.dev>
+In-Reply-To: <430054@nixpkgs.nixlore.dev>
+References: <430054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429979#issuecomment-3161226588
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430054
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ll try verifying this works on SBSA and Jetson later today, and then tag it for backport as well.
+Closed without merging.
