@@ -1,35 +1,31 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-addr2line: init at 0.25.0
-Date: Wed, 06 Aug 2025 08:28:07 +0000
-Message-ID: <431216.rc2256359019@nixpkgs.nixlore.dev>
-In-Reply-To: <431216.rc2255688290@nixpkgs.nixlore.dev>
-References: <431216@nixpkgs.nixlore.dev> <431216.rc2255688290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] lunatask: 2.1.2 -> 2.1.3
+Date: Wed, 06 Aug 2025 08:30:21 +0000
+Message-ID: <431391.r3091280065@nixpkgs.nixlore.dev>
+In-Reply-To: <431391@nixpkgs.nixlore.dev>
+References: <431391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431216#discussion_r2256359019
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431391#pullrequestreview-3091280065
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rust-addr2line/package.nix b/pkgs/by-name/ru/rust-addr2line/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "rust-addr2line";
-> +  version = "0.25.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "gimli-rs";
-> +    repo = "addr2line";
-> +    tag = version;
+Approved.
 
-This won't work when someone overrides `version` e.g. like this:
-```nix
-mypkg.overrideAttrs (prev: {
-  version = prev.version + "-patched";
-  patches = (prev.patches or []) ++ [ ./my-patch.patch ];
-})
-```
+## `nixpkgs-review` result
 
-See https://github.com/NixOS/nixpkgs/issues/310373
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431391`
+Commit: `8dfda4eb6eb2353055d7640916e64804c4e87127`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lunatask
+
+Reviewed-by: zi3m5f <zi3m5f@users.noreply.github.com>
