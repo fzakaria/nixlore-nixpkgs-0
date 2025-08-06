@@ -1,40 +1,15 @@
-From: "user.email" <getchoo@tuta.io>
+From: "skeuchel" <skeuchel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cargo-tauri: unbreak test app
-Date: Wed, 06 Aug 2025 11:07:22 +0000
-Message-ID: <431419.patch.08181f98f1de@nixpkgs.nixlore.dev>
-In-Reply-To: <431419@nixpkgs.nixlore.dev>
-References: <431419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootVisionFive2: Remove overrideAttrs from opensbi
+Date: Wed, 06 Aug 2025 11:07:56 +0000
+Message-ID: <431413.c3159704664@nixpkgs.nixlore.dev>
+In-Reply-To: <431413@nixpkgs.nixlore.dev>
+References: <431413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431419/commits/08181f98f1de13622a4c3de2648db74955d8a0ae
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431413#issuecomment-3159704664
+X-GitHub-Login: skeuchel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ffb03c81d204c090768024f76424d7bb05113577)
----
- pkgs/by-name/ca/cargo-tauri/test-app.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-index bfc6cac5eaae..fd5f5f359972 100644
---- a/pkgs/by-name/ca/cargo-tauri/test-app.nix
-+++ b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-@@ -16,6 +16,7 @@
- let
-   pnpm = pnpm_9;
- in
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "test-app";
-   inherit (cargo-tauri) version src;
-@@ -35,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
- 
-     fetcherVersion = 1;
--    hash = "sha256-I++iYwqSxACmXFvfPYAnY/0WSWSY6ElJYnylJDC03D8=";
-+    hash = "sha256-7F2vk6WUeXunTuXX9J0rVhl2I0ENYagRdqTy+WAXBB8=";
-   };
- 
-   nativeBuildInputs = [
+By removing FW_TEXT_START you are now implicitly assuming a PIC compiler. Note that its value is the beginning of RAM: https://doc-en.rvspace.org/JH7110/TRM/JH7110_TRM/system_memory_map.html
