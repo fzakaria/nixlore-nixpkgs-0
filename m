@@ -1,58 +1,77 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jasp-desktop: 0.19.3 -> 0.95.0; librdata: init at 0-unstable-2023-10-03
-Date: Wed, 06 Aug 2025 17:29:11 +0000
-Message-ID: <431507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] librdata: init at 0-unstable-2023-10-03
+Date: Wed, 06 Aug 2025 17:29:12 +0000
+Message-ID: <431507.patch.8c32828aafbd@nixpkgs.nixlore.dev>
+In-Reply-To: <431507@nixpkgs.nixlore.dev>
+References: <431507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431507/commits/8c32828aafbdb0068cad5c8830b2f1e3d936539a
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The modules are no longer listed as git submodules of the base repo, so I had to restructure `modules.nix` a little bit.
-
-Also, the way modules are officially supposed to be installed changed a lot since the last update.
-I had to patch the cmake tooling even more to circumvent the logic.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/librdata/gettext-fix.patch | 12 ++++++++
+ pkgs/by-name/li/librdata/package.nix       | 32 ++++++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/li/librdata/gettext-fix.patch
+ create mode 100644 pkgs/by-name/li/librdata/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431507
-base-commit: 9251d8a7ba204e7e42005f647d2622571ae4fa5d
+diff --git a/pkgs/by-name/li/librdata/gettext-fix.patch b/pkgs/by-name/li/librdata/gettext-fix.patch
+new file mode 100644
+index 000000000000..9f048d9b7e83
+--- /dev/null
++++ b/pkgs/by-name/li/librdata/gettext-fix.patch
+@@ -0,0 +1,12 @@
++diff --git a/configure.ac b/configure.ac
++index 19bd5be..d12a927 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -14,7 +14,6 @@ AC_ARG_ENABLE([sanitizers], AS_HELP_STRING([--enable-sanitizers], [Enable addres
++     [SANITIZERS="-fsanitize=address,bool,float-cast-overflow,integer-divide-by-zero,return,returns-nonnull-attribute,shift-exponent,signed-integer-overflow,unreachable,vla-bound -fsanitize-coverage=trace-pc-guard,indirect-calls,trace-cmp"], [SANITIZERS=""])
++ AC_SUBST([SANITIZERS])
++ 
++-AM_ICONV
++ 
++ AC_CANONICAL_HOST
++ AS_CASE([$host],
+diff --git a/pkgs/by-name/li/librdata/package.nix b/pkgs/by-name/li/librdata/package.nix
+new file mode 100644
+index 000000000000..fc077f2fb698
+--- /dev/null
++++ b/pkgs/by-name/li/librdata/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++}:
++
++stdenv.mkDerivation {
++  pname = "librdata";
++  version = "0-unstable-2023-10-03";
++
++  src = fetchFromGitHub {
++    owner = "WizardMac";
++    repo = "librdata";
++    rev = "33bd276ecb0bbcd8997ccc71a544149b3da0d940";
++    hash = "sha256-njTlKK++v7IbaRWJw8hWpE4tXh8MjPRijacqor7Rwes=";
++  };
++
++  patches = [ ./gettext-fix.patch ];
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  meta = {
++    description = "Read and write R data frames from C";
++    homepage = "https://github.com/WizardMac/librdata";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ tomasajt ];
++    platforms = lib.platforms.all;
++  };
++}
