@@ -1,46 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/75] home-assistant-custom-lovelace-modules.custom-sidebar: 10.3.0 -> 10.5.1
-Date: Wed, 06 Aug 2025 20:30:12 +0000
-Message-ID: <431577.patch.30f8edccafb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/75] home-assistant-custom-lovelace-modules.clock-weather-card: 2.8.12 -> 2.9.0
+Date: Wed, 06 Aug 2025 20:30:13 +0000
+Message-ID: <431577.patch.8fd516b06604@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/30f8edccafb587081c50a3c76574f3f20f79d829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/8fd516b0660403bf585d21513adb0327b7563db0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elchininet/custom-sidebar/releases/tag/v25.11pre-git
+https://github.com/pkissling/clock-weather-card/blob/v2.9.0/CHANGELOG.md
 ---
- .../custom-lovelace-modules/custom-sidebar/package.nix      | 6 +++---
+ .../custom-lovelace-modules/clock-weather-card/package.nix  | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix
-index 118b04924f90..df2b48899f2a 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix
-@@ -8,19 +8,19 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "custom-sidebar";
--  version = "10.3.0";
-+  version = "10.5.1";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/clock-weather-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/clock-weather-card/package.nix
+index c0d51549e023..226a91bcf4bc 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/clock-weather-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/clock-weather-card/package.nix
+@@ -9,18 +9,18 @@
+ }:
+ stdenvNoCC.mkDerivation rec {
+   pname = "clock-weather-card";
+-  version = "2.8.12";
++  version = "2.9.0";
  
    src = fetchFromGitHub {
-     owner = "elchininet";
-     repo = "custom-sidebar";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Uono4z8jd+OwxNnBl4Ge9g3YbLAprNrmFJPh7rKsvSM=";
-+    hash = "sha256-sDVilhMIMkehKXPz7p2DH6NGn43h0WHpYABUpL3ylrE=";
+     owner = "pkissling";
+     repo = "clock-weather-card";
+     tag = "v${version}";
+-    hash = "sha256-zggZEfbLLEUzt3ax6ag1IUbCQzjFCN6TWoMWD64mBEg=";
++    hash = "sha256-cLqHVBjsSq3t7ft9Ap6kjNSgM87+ftqlF5ZfcJKAAzQ=";
    };
  
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-ZWh2R6wr7FH2RfoFAE81Kl+wHnUeNjUbFG3KIk8ZN3g=";
-+    hash = "sha256-4928fyjVZ6C4Fyt2+c+cWSOeyCrix2xrhufNrxGZSAU=";
+   offlineCache = fetchYarnDeps {
+     yarnLock = src + "/yarn.lock";
+-    hash = "sha256-KSuhHH06wkO9IdgoIu3cahOMmfzrjqoXqfER2N/J93A=";
++    hash = "sha256-zaKrvsT1Lgcyk4a9vO97j9yHkaD+5zbnsM5+GHxb4uk=";
    };
  
    nativeBuildInputs = [
