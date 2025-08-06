@@ -1,15 +1,18 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] xen: 4.19.3-unstable-2025-07-09 -> 4.19.3
-Date: Wed, 06 Aug 2025 03:56:32 +0000
-Message-ID: <431344.c3157316776@nixpkgs.nixlore.dev>
-In-Reply-To: <431344@nixpkgs.nixlore.dev>
-References: <431344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.197.5 -> 0.197.6
+Date: Wed, 06 Aug 2025 03:56:41 +0000
+Message-ID: <431326.c3157316953@nixpkgs.nixlore.dev>
+In-Reply-To: <431326@nixpkgs.nixlore.dev>
+References: <431326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431344#issuecomment-3157316776
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431326#issuecomment-3157316953
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automated fool! I hath predicted thy devious sabotage!
+
+nix-build was successful! Marking this PR as ready for review.
+
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/16765568308)
