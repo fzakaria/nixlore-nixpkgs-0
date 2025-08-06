@@ -1,55 +1,49 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cnvkit: fix build error and failing tests
-Date: Wed, 06 Aug 2025 10:03:00 +0000
-Message-ID: <431215.rc2256659393@nixpkgs.nixlore.dev>
-In-Reply-To: <431215.patch.d63981ee5651@nixpkgs.nixlore.dev>
-References: <431215@nixpkgs.nixlore.dev> <431215.patch.d63981ee5651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: 0.2.4 -> 0.2.5
+Date: Wed, 06 Aug 2025 10:13:06 +0000
+Message-ID: <431404.c3159115644@nixpkgs.nixlore.dev>
+In-Reply-To: <431404@nixpkgs.nixlore.dev>
+References: <431404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431215#discussion_r2256659393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431404#issuecomment-3159115644
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cnvkit/default.nix b/pkgs/development/python-modules/cnvkit/default.nix
-> @@ -47,10 +47,31 @@ buildPythonPackage rec {
-> [...]
-> +
-> +    substituteInPlace cnvlib/segmentation/__init__.py \
-> +      --replace-fail 'rscript_path="Rscript"' 'rscript_path="${R}/bin/Rscript"'
-> +
-> +    substituteInPlace cnvlib/commands.py \
-> +      --replace-fail 'default="Rscript"' 'default="${R}/bin/Rscript"'
-> +
->    '';
+## `nixpkgs-review` result
 
-```suggestion
-  ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-postPatch =
-let
-  rscript = lib.getExe' R "Rscript";
-in
-  # Numpy 2 compatibility
-  ''
-    substituteInPlace skgenome/intersect.py \
-      --replace-fail "np.string_" "np.bytes_"
-  ''
-  # Patch shebang lines in R scripts
-  + ''
-    substituteInPlace cnvlib/segmentation/flasso.py \
-      --replace-fail "#!/usr/bin/env Rscript" "#!${rscript}"
+Command: `nixpkgs-review pr 431404`
 
-    substituteInPlace cnvlib/segmentation/cbs.py \
-      --replace-fail "#!/usr/bin/env Rscript" "#!${rscript}"
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16773843941
 
-    substituteInPlace cnvlib/segmentation/__init__.py \
-      --replace-fail 'rscript_path="Rscript"' 'rscript_path="${rscript}"'
+---
+### `x86_64-linux`
 
-    substituteInPlace cnvlib/commands.py \
-      --replace-fail 'default="Rscript"' 'default="${rscript}"'
+  :white_check_mark: 1 package built:
 
- '';
-```
-Cosmetic suggestion
+- just-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
