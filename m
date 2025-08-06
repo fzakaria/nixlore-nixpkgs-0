@@ -1,84 +1,41 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: luaPackages:fzf-lua: address already in use (darwin)
-Date: Wed, 06 Aug 2025 13:09:21 +0000
-Message-ID: <431458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/eval: disable swap
+Date: Wed, 06 Aug 2025 13:11:17 +0000
+Message-ID: <431459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431458
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431459
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+[Recent performance tests](https://github.com/NixOS/nixpkgs/pull/427724#issuecomment-3114392727) show that (a) swapping heavily slows down the Eval job, while (b) lowering the chunkSize does not have an effect on run-time. It does on memory usage, though - thus we can get rid of swapping entirely by reducing chunkSize respectively.
 
-- Unstable (25.11)
+Looking closer at the results in #427724 shows that with a chunkSize of 10k some Lix versions already started swapping. To enable https://github.com/NixOS/nixpkgs/pull/428076#issuecomment-3151464867, I selected a chunkSize that works for all Nix/Lix versions.
 
-### Describe the bug
+## Things done
 
-We currently have an issue with the fzf-lua package on darwin that can create some annoyance in build process. There is an inconsistent error that shows up sometimes with `address already in use` which will fail tests / throw errors in checks. 
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Originally found in https://github.com/NixOS/nixpkgs/pull/382459
-Also seen reported downstream: https://github.com/nix-community/nixvim/issues/3576
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-
-Run the checks on darwin or build a package that requires the `fzf-lua` module we build from `luaPackages.fzf-lua`.
-
-### Expected behaviour
-
-Can run tests / require module without error 
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.16.0, NixOS, 25.11 (Xantusia), 25.11.20250803.5b09dc4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.30.2`
- - channels(root): `""`
- - nixpkgs: `/nix/store/4danq4f7rxpsax7bx18709c533v9krii-source`
-
-### Are you using nix-darwin?
-
-Yes, I am using nix-darwin.
-
-### Notify maintainers
-
-@NixOS/lua 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/431458
+GitHub: https://github.com/NixOS/nixpkgs/pull/431459
+base-commit: 7122fe20401e3ba99e07fcc42a0bd4b45cce4fe9
