@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pinentry_mac: fix the build with `sandbox = true`
-Date: Wed, 06 Aug 2025 13:18:51 +0000
-Message-ID: <431236.closed.1754486331@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 13:18:53 +0000
+Message-ID: <431236.reopened.1754486333@nixpkgs.nixlore.dev>
 In-Reply-To: <431236@nixpkgs.nixlore.dev>
 References: <431236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
