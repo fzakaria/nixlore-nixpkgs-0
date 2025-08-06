@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "john-shaffer" <john-shaffer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leo-editor: 6.8.4 -> 6.8.6.1
-Date: Wed, 06 Aug 2025 21:12:58 +0000
-Message-ID: <431587.patch.ae5ed14c739d@nixpkgs.nixlore.dev>
-In-Reply-To: <431587@nixpkgs.nixlore.dev>
-References: <431587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: Don't set DEPS_CLJ_TOOLS_DIR in wrapper
+Date: Wed, 06 Aug 2025 21:20:17 +0000
+Message-ID: <431575.c3161661228@nixpkgs.nixlore.dev>
+In-Reply-To: <431575@nixpkgs.nixlore.dev>
+References: <431575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431587/commits/ae5ed14c739d03683fbb87d34fab36140c1c3ec8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431575#issuecomment-3161661228
+X-GitHub-Login: john-shaffer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/leo-editor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/leo-editor/default.nix b/pkgs/applications/editors/leo-editor/default.nix
-index 51ca0eda2f00..59d20907f359 100644
---- a/pkgs/applications/editors/leo-editor/default.nix
-+++ b/pkgs/applications/editors/leo-editor/default.nix
-@@ -10,13 +10,13 @@
- 
- mkDerivation rec {
-   pname = "leo-editor";
--  version = "6.8.4";
-+  version = "6.8.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "leo-editor";
-     repo = "leo-editor";
-     rev = version;
--    sha256 = "sha256-CSugdfkAMy6VFdNdSGR+iCrK/XhwseoiMQ4mfgu4F/E=";
-+    sha256 = "sha256-3ojiIjsGJpPgVSUi0QhIddqwsDxfRWxhxAQ5YmzwZiQ=";
-   };
- 
-   dontBuild = true;
+Checked this against the repro and confirmed that it does allow the subprocess deps.clj to get its own separate version of clojure_tools.
