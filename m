@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/75] python3Packages.whirlpool-sixth-sense: 0.20.0 -> 0.21.1
-Date: Wed, 06 Aug 2025 20:29:50 +0000
-Message-ID: <431577.patch.dc896cbde97d@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/75] python3Packages.wyoming: 1.7.1 -> 1.7.2
+Date: Wed, 06 Aug 2025 20:29:51 +0000
+Message-ID: <431577.patch.216455e61187@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/dc896cbde97d767e052ef8a0f934e6722c9aacbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/216455e611870cb2c4726d98f064e2faa6391272
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/abmantis/whirlpool-sixth-sense/compare/refs/tags/0.20.0...refs/tags/0.21.1
+https://github.com/rhasspy/wyoming/releases/tag/1.7.2
 ---
- .../python-modules/whirlpool-sixth-sense/default.nix          | 4 ++--
+ pkgs/development/python-modules/wyoming/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-index 3f703daf5569..8969eef524c2 100644
---- a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-+++ b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/wyoming/default.nix b/pkgs/development/python-modules/wyoming/default.nix
+index 46816f1c0f84..56af4b52e6df 100644
+--- a/pkgs/development/python-modules/wyoming/default.nix
++++ b/pkgs/development/python-modules/wyoming/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "whirlpool-sixth-sense";
--  version = "0.20.0";
-+  version = "0.21.1";
+   pname = "wyoming";
+-  version = "1.7.1";
++  version = "1.7.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "abmantis";
-     repo = "whirlpool-sixth-sense";
+   src = fetchFromGitHub {
+     owner = "rhasspy";
+     repo = "wyoming";
      tag = version;
--    hash = "sha256-Sl8Y1sVZolk8KLS3bKGQNFXTVntcPusrf2A0zdixq8A=";
-+    hash = "sha256-uhqDm6BOUX6Ov4580EmBOD4si9BsMvnsvEmA/DbKE7M=";
+-    hash = "sha256-jP2RLKjm79tb4lPbTp1zcDnRV0phn7I2qjxYpC6hqTM=";
++    hash = "sha256-tLwMysBxNPk5ztkwuuOhChhGgY+uEE9uA4S5ZVlVtY0=";
    };
  
    build-system = [ setuptools ];
