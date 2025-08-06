@@ -1,45 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.ytmusicapi: 1.10.3 -> 1.11.0
-Date: Wed, 06 Aug 2025 20:20:52 +0000
-Message-ID: <431538.c3161482620@nixpkgs.nixlore.dev>
-In-Reply-To: <431538@nixpkgs.nixlore.dev>
-References: <431538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/open-webui: try to fix the database readonly issue
+Date: Wed, 06 Aug 2025 20:25:59 +0000
+Message-ID: <431395.c3161497860@nixpkgs.nixlore.dev>
+In-Reply-To: <431395@nixpkgs.nixlore.dev>
+References: <431395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431538#issuecomment-3161482620
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431395#issuecomment-3161497860
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431538`
-Commit: `6c6f15e13023c154a2473e13952330c685b2fcee`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 19 packages built:
-
-- kdePackages.audiotube
-- kdePackages.audiotube.debug
-- kdePackages.audiotube.dev
-- kdePackages.audiotube.devtools
-- libsForQt5.audiotube (plasma5Packages.audiotube)
-- monophony
-- monophony.dist
-- mopidy-youtube
-- mopidy-youtube.dist
-- mopidy-ytmusic
-- mopidy-ytmusic.dist
-- python312Packages.ytmusicapi
-- python312Packages.ytmusicapi.dist
-- python313Packages.ytmusicapi
-- python313Packages.ytmusicapi.dist
-- spotdl
-- spotdl.dist
-- ytmdl
-- ytmdl.dist
+I have not yet deleted my database.
+For me, this change does not fix the issue (I'm on nixos-unstable-small with already contains this merge).
+I'll guess this won't work without data losses?
