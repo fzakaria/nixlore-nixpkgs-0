@@ -1,15 +1,30 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srcOnly: add warning for usage with non-stdenv derivations
-Date: Wed, 06 Aug 2025 14:53:18 +0000
-Message-ID: <431189.merged.1754491998@nixpkgs.nixlore.dev>
-In-Reply-To: <431189@nixpkgs.nixlore.dev>
-References: <431189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
+Date: Wed, 06 Aug 2025 14:55:55 +0000
+Message-ID: <431371.rc2257473051@nixpkgs.nixlore.dev>
+In-Reply-To: <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev> <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431189
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2257473051
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2e6f99eddd3af83e3bdf2bff4ee3ccf70a41b339.
+> diff --git a/pkgs/by-name/di/dingtalk/package.nix b/pkgs/by-name/di/dingtalk/package.nix
+> @@ -0,0 +1,228 @@
+> [...]
+> +  pango,
+> +  pcre2,
+> +  rtmpdump,
+> +  udev,
+> +  util-linux,
+> +  gst_all_1,
+> +}:
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+a bit more convenient for recursion
