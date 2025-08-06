@@ -1,17 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ci/eval/compare: don't treat renames as rebuilds
-Date: Wed, 06 Aug 2025 19:30:45 +0000
-Message-ID: <431548.r3093937812@nixpkgs.nixlore.dev>
-In-Reply-To: <431548@nixpkgs.nixlore.dev>
-References: <431548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.alicloud: 1.254.0 -> 1.256.0
+Date: Wed, 06 Aug 2025 19:31:05 +0000
+Message-ID: <431368.r3093938617@nixpkgs.nixlore.dev>
+In-Reply-To: <431368@nixpkgs.nixlore.dev>
+References: <431368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431548#pullrequestreview-3093937812
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431368#pullrequestreview-3093938617
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
