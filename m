@@ -1,52 +1,42 @@
-From: "Defelo" <mail@defelo.de>
+From: "Claude Doppler" <longregen@opengarden.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] dust: 1.2.2 -> 1.2.3
-Date: Wed, 06 Aug 2025 11:24:27 +0000
-Message-ID: <431422.patch.45f7b1605b23@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] squid: remove knownVulnerabilities for 7.0+
+Date: Wed, 06 Aug 2025 11:24:28 +0000
+Message-ID: <431422.patch.4e3b5d72bdf3@nixpkgs.nixlore.dev>
 In-Reply-To: <431422@nixpkgs.nixlore.dev>
 References: <431422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431422/commits/45f7b1605b23965483d8dd007393e5ebced516bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431422/commits/4e3b5d72bdf323aa5edbed4ed572caa8b645d8ad
 X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/bootandy/dust/releases/tag/v1.2.3
-Diff: https://github.com/bootandy/dust/compare/v1.2.2...v1.2.3
+In the past, it has been brought up that Squid had many security vulnerabilities
+(see https://megamansec.github.io/Squid-Security-Audit/). As of version 7.0,
+all of them have been solved, as tracked in their GitHub Security page:
+https://github.com/squid-cache/squid/security
 
-(cherry picked from commit 12e1a345a4a2d97472c35dae5889ca036c58d8b9)
+(cherry picked from commit f7ab04ac4306ea0331c3cb37d2e97119efe56af4)
 ---
- pkgs/by-name/du/dust/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/sq/squid/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/du/dust/package.nix b/pkgs/by-name/du/dust/package.nix
-index 9ec638ec6c1f..fc7548d8682d 100644
---- a/pkgs/by-name/du/dust/package.nix
-+++ b/pkgs/by-name/du/dust/package.nix
-@@ -12,13 +12,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Since then, `dust` has been freed up, allowing this package to take that attribute.
-   # However in order for tools like `nix-env` to detect package updates, keep `du-dust` for pname.
-   pname = "du-dust";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "bootandy";
-     repo = "dust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tj+prO7KZrw0lrZahbw0c8TcfNrIc1Z08Tm1MHpOFLM=";
-+    hash = "sha256-AB7NTiH9Q2SNIxFXsVTPHFs+DDVRn3egk7rZKgtYs0c=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
-@@ -26,8 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
+diff --git a/pkgs/by-name/sq/squid/package.nix b/pkgs/by-name/sq/squid/package.nix
+index e7d3c325e1ac..569c9f556f2e 100644
+--- a/pkgs/by-name/sq/squid/package.nix
++++ b/pkgs/by-name/sq/squid/package.nix
+@@ -101,8 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ raskin ];
+-    knownVulnerabilities = [
+-      "Squid has multiple unresolved security vulnerabilities, for more information see https://megamansec.github.io/Squid-Security-Audit/"
+-    ];
++    # In the past, it has been brought up that Squid had many security vulnerabilities
++    # (see https://megamansec.github.io/Squid-Security-Audit/). As of version 7.0,
++    # all of them have been solved, as tracked in their GitHub Security page:
++    # https://github.com/squid-cache/squid/security
++    knownVulnerabilities = [ ];
    };
- 
--  useFetchCargoVendor = true;
--  cargoHash = "sha256-1pKk41dQlcrPzJ01uvo87G9iTDiBq9XHGOoZ0OH4Mls=";
-+  cargoHash = "sha256-TE+VkMDcfTMSyclyRf1HiNF7Q+qgIVI5x/f8Cou/4I4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+ })
