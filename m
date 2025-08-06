@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python312Packages.mypy-boto3-acm-pca: 1.40.0 -> 1.40.1
-Date: Wed, 06 Aug 2025 18:01:10 +0000
-Message-ID: <431521.patch.1194279a96c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python312Packages.mypy-boto3-auditmanager: 1.40.0 -> 1.40.1
+Date: Wed, 06 Aug 2025 18:01:11 +0000
+Message-ID: <431521.patch.7679c404d6c5@nixpkgs.nixlore.dev>
 In-Reply-To: <431521@nixpkgs.nixlore.dev>
 References: <431521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431521/commits/1194279a96c0cf6114a8d2aab06d16db0ca3c37f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431521/commits/7679c404d6c57f49fc8544eaf6f6261a5be1865c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 3206647a40bf..fac8e54db80f 100644
+index fac8e54db80f..443d28389abb 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -58,8 +58,8 @@ rec {
-       "sha256-E2wUtUSMX4Lyj+HioQD6km3sGGETjgzujJbEewOHc5M=";
+@@ -146,8 +146,8 @@ rec {
+       "sha256-2oQp9Va82Feyyf7ZEz7wv+y4mOK3TpZ586qvzCZwK/E=";
  
-   mypy-boto3-acm-pca =
--    buildMypyBoto3Package "acm-pca" "1.40.0"
--      "sha256-QuPE++0Y/KxuL8yNLyUGXWExZ4UqTnXhoi/RGavS4AE=";
-+    buildMypyBoto3Package "acm-pca" "1.40.1"
-+      "sha256-GZMeU5qLmE7eM6zSuS3e63ytY8C1jlnjUVkJmAiAoCo=";
+   mypy-boto3-auditmanager =
+-    buildMypyBoto3Package "auditmanager" "1.40.0"
+-      "sha256-ZA24MbNdmMcTygsXnfPg//NYdCh3THEs30DqP8f660A=";
++    buildMypyBoto3Package "auditmanager" "1.40.1"
++      "sha256-p8jnTJigD8QuLe3vjZwE7ZyGgBblpSdM0II0Cr/xFS8=";
  
-   mypy-boto3-amp =
-     buildMypyBoto3Package "amp" "1.40.0"
+   mypy-boto3-autoscaling =
+     buildMypyBoto3Package "autoscaling" "1.40.0"
