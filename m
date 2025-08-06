@@ -1,63 +1,59 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opencode: refine build flags and remove unused tree-sitter dependency
-Date: Wed, 06 Aug 2025 20:41:14 +0000
-Message-ID: <431581.patch.8dc5e38125ed@nixpkgs.nixlore.dev>
-In-Reply-To: <431581@nixpkgs.nixlore.dev>
-References: <431581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jol: init at 0.17
+Date: Wed, 06 Aug 2025 20:42:41 +0000
+Message-ID: <431582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431581/commits/8dc5e38125ed4eb7b1a9cab2fb6bcd164f8895ec
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431582
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Synchronize the build command with `packages/opencode/script/publish.ts` by:
--  Adding `--define OPENCODE_TUI_PATH` to explicitly inject the TUI path during the build
--  Removing the `--minify` flag from the bun build command
+Added JOL (Java Object Layout utility) built from sources with its CLI exposed as `mainProgram`.
 
-Removing the `--minify` flag resolves the error:
-"Cannot find module '/$bunfs/root/../../../tree-sitter-zw03zjvh.node' from '/$bunfs/root/opencode'"
-which occurred when letting the AI run bash commands.
+This is based on #430726 but builds the app from sources.
 
-Fixes #430293
+Closes #430724
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/op/opencode/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index fbf8095ef1ad..d75e46322002 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -7,7 +7,6 @@
-   models-dev,
-   nix-update-script,
-   testers,
--  tree-sitter,
-   writableTmpDirAsHomeHook,
- }:
- 
-@@ -108,8 +107,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     outputHashMode = "recursive";
-   };
- 
--  buildInputs = [ tree-sitter ];
--
-   nativeBuildInputs = [
-     bun
-     models-dev
-@@ -135,13 +132,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook preBuild
- 
-     bun build \
-+      --define OPENCODE_TUI_PATH="'${finalAttrs.tui}/bin/tui'" \
-       --define OPENCODE_VERSION="'${finalAttrs.version}'" \
-       --compile \
--      --minify \
-       --target=${bun-target.${stdenvNoCC.hostPlatform.system}} \
-       --outfile=opencode \
-       ./packages/opencode/src/index.ts \
--      ${finalAttrs.tui}/bin/tui
- 
-     runHook postBuild
-   '';
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431582
+base-commit: e39fe935fc7537bee0440935c12f5c847735a291
