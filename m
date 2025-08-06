@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-canary: 0.0.730 -> 0.0.739
-Date: Wed, 06 Aug 2025 17:50:04 +0000
-Message-ID: <431517.patch.3445b03d355f@nixpkgs.nixlore.dev>
-In-Reply-To: <431517@nixpkgs.nixlore.dev>
-References: <431517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix compiler-rt builds for Android
+Date: Wed, 06 Aug 2025 17:50:42 +0000
+Message-ID: <431477.rc2257884178@nixpkgs.nixlore.dev>
+In-Reply-To: <431477.rc2257541307@nixpkgs.nixlore.dev>
+References: <431477@nixpkgs.nixlore.dev> <431477.rc2257541307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431517/commits/3445b03d355f25310a81d190ab4744233fbd5205
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2257884178
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+> @@ -141,7 +141,11 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://github.com/llvm/llvm-project/pull/99837/commits/14ae0a660a38e1feb151928a14f35ff0f4487351.patch";
+>        hash = "sha256-JykABCaNNhYhZQxCvKiBn54DZ5ZguksgCHnpdwWF2no=";
+>        relative = "compiler-rt";
+> -    });
+> +    })
+> +    ++ lib.optional (!haveLibc && isAndroid) [
+> +      # conditional for now to not cause mass rebuilds
+> +      ./no-libc-android.patch
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index ee2ef0629f68..cd6b95a5b5d6 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -11,7 +11,7 @@ let
-       {
-         stable = "0.0.103";
-         ptb = "0.0.154";
--        canary = "0.0.730";
-+        canary = "0.0.739";
-         development = "0.0.84";
-       }
-     else
-@@ -34,7 +34,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        hash = "sha256-lDmhJhhI9oD89fIGctcalO0pf2SjikRdsIWVIpkfGpk=";
-+        hash = "sha256-dq5RVIXEmDl1KCjh8+0QqBevuuz+cjj/t8PRP5A1Z8c=";
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+I'm planning on doing it :+1:
