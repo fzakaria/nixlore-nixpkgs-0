@@ -1,13 +1,13 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] picocrypt: 1.48 -> 1.49
-Date: Wed, 06 Aug 2025 03:40:29 +0000
-Message-ID: <430820.rc2255786114@nixpkgs.nixlore.dev>
-In-Reply-To: <430820.patch.9a6df14a146d@nixpkgs.nixlore.dev>
-References: <430820@nixpkgs.nixlore.dev> <430820.patch.9a6df14a146d@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 03:42:35 +0000
+Message-ID: <430820.rc2255787974@nixpkgs.nixlore.dev>
+In-Reply-To: <430820.rc2255786114@nixpkgs.nixlore.dev>
+References: <430820@nixpkgs.nixlore.dev> <430820.rc2255786114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430820#discussion_r2255786114
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430820#discussion_r2255787974
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -    license = lib.licenses.gpl3Only;
 > +    license = lib.licenses.gpl3Plus;
 
-https://github.com/Picocrypt/Picocrypt/compare/1.49...898d3b7b5adc60697d27f35556786edc322d80a9
-
-It seems changed again in https://github.com/Picocrypt/Picocrypt/commit/898d3b7b5adc60697d27f35556786edc322d80a9
-
-When considering the version, it seems that classic gpl3 was used instead of gpl3Only and gpl3Plus in 1.4.9.
+I guess I'll go with gpl3Only for now.
+Edit: Looks like it's explicitly stated here: https://github.com/Picocrypt/Picocrypt/commit/c4b344958a1fcf354854967002a416ab29c1188f
