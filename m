@@ -1,20 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.27.2 -> 0.28.0
-Date: Wed, 06 Aug 2025 11:54:28 +0000
-Message-ID: <431438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.27.2 -> 0.28.0
+Date: Wed, 06 Aug 2025 11:54:29 +0000
+Message-ID: <431438.patch.0eef8df7d602@nixpkgs.nixlore.dev>
+In-Reply-To: <431438@nixpkgs.nixlore.dev>
+References: <431438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431438/commits/0eef8df7d6024a1739b91548d35d7c6ea5714793
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #410863.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit bed077134ea733218a1fa2322fb3cf0b49f1e56f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/431438
-base-commit: 47e42c45a8583a8183b9db079f7ce7937ff0752f
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 0a37c04f8ef3..c3475a9a4eb0 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1700,8 +1700,8 @@ let
+         mktplcRef = {
+           name = "elixir-ls";
+           publisher = "JakeBecker";
+-          version = "0.27.2";
+-          hash = "sha256-PXQiZOAAApsYLB3hztQcjAsnmkfDSDtYvUmMhFUfLxA=";
++          version = "0.28.0";
++          hash = "sha256-pHLAA7i2HJC523lPotUy5Zwa3BTSTurC2BA+eevdH38=";
+         };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/JakeBecker.elixir-ls/changelog";
