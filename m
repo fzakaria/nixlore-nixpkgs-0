@@ -1,25 +1,34 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert ".devcontainer: nixfmt-rfc-style -> nixfmt"
-Date: Wed, 06 Aug 2025 15:37:11 +0000
-Message-ID: <431258.rc2257584109@nixpkgs.nixlore.dev>
-In-Reply-To: <431258.rc2255498979@nixpkgs.nixlore.dev>
-References: <431258@nixpkgs.nixlore.dev> <431258.rc2255498979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: add sdl3 dependencies
+Date: Wed, 06 Aug 2025 15:39:09 +0000
+Message-ID: <431471.c3160670063@nixpkgs.nixlore.dev>
+In-Reply-To: <431471@nixpkgs.nixlore.dev>
+References: <431471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431258#discussion_r2257584109
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431471#issuecomment-3160670063
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.devcontainer/devcontainer.json b/.devcontainer/devcontainer.json
-> @@ -5,7 +5,7 @@
->      "ghcr.io/devcontainers/features/nix:1": {
->        // fails in the devcontainer sandbox, enable sandbox via config instead
->        "multiUser": false,
-> -      "packages": "nixpkgs.nixd,nixpkgs.nixfmt",
-> +      "packages": "nixpkgs.nixd,nixpkgs.nixfmt-rfc-style",
+## `nixpkgs-review` result
 
-I'm guessing the file is JSONC instead of JSON?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I can do that, sure.
+Command: `nixpkgs-review pr 431471`
+Commit: `a51856175916eca433017455ba0d06bb958eabf2`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- remmina
+
+  :white_check_mark: 4 packages built:
+
+- brutespray
+- freerdp
+- medusa
+- medusa.man
