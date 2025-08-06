@@ -1,86 +1,63 @@
 From: "Axel Karjalainen" <axel@axka.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] llvmPackages.compiler-rt-no-libc: fix build for Android
-Date: Wed, 06 Aug 2025 15:09:57 +0000
-Message-ID: <431477.patch.61964649295a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] llvmPackages.compiler-rt-libc: fix build for Android
+Date: Wed, 06 Aug 2025 15:09:58 +0000
+Message-ID: <431477.patch.462b7326d13e@nixpkgs.nixlore.dev>
 In-Reply-To: <431477@nixpkgs.nixlore.dev>
 References: <431477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431477/commits/61964649295a200dd681268946e7f4ed450437b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431477/commits/462b7326d13ecfbd88a3505a54f930c161f02e59
 X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llvm/common/compiler-rt/default.nix       |  7 +++-
- .../common/compiler-rt/no-libc-android.patch  | 42 +++++++++++++++++++
- 2 files changed, 48 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/llvm/common/compiler-rt/no-libc-android.patch
+ .../compilers/llvm/common/compiler-rt/default.nix      |  5 ++++-
+ pkgs/development/compilers/llvm/common/default.nix     | 10 +++++++++-
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-index 9ca5815b5c80..b258e0b543a3 100644
+index b258e0b543a3..e7ad512911ef 100644
 --- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
 +++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-@@ -85,7 +85,12 @@ stdenv.mkDerivation (finalAttrs: {
-     url = "https://github.com/llvm/llvm-project/pull/99837/commits/14ae0a660a38e1feb151928a14f35ff0f4487351.patch";
-     hash = "sha256-JykABCaNNhYhZQxCvKiBn54DZ5ZguksgCHnpdwWF2no=";
-     relative = "compiler-rt";
--  });
-+  })
-+  ++ lib.optional (!haveLibc && isAndroid) [
-+    # Patch to get compiler-rt-no-libc building for Android, being
-+    # upstreamed: https://github.com/llvm/llvm-project/pull/152394
-+    ./no-libc-android.patch
-+  ];
+@@ -42,7 +42,10 @@ let
+   haveLibcxx = stdenv.cc.libcxx != null;
+   isDarwinStatic = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic;
+   inherit (stdenv.hostPlatform) isMusl isWindows isAndroid;
+-  noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic || isWindows;
++  # On Android there's a weird error stating SSIZE_MAX doesn't exist.
++  # https://github.com/NixOS/nixpkgs/issues/380604#issuecomment-3159316203
++  # TODO: Figure out how to build sanitizers for Android
++  noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic || isWindows || isAndroid;
+ in
  
-   nativeBuildInputs = [
-     cmake
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/no-libc-android.patch b/pkgs/development/compilers/llvm/common/compiler-rt/no-libc-android.patch
-new file mode 100644
-index 000000000000..c085fae29f33
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/no-libc-android.patch
-@@ -0,0 +1,42 @@
-+diff --git a/lib/builtins/CMakeLists.txt b/lib/builtins/CMakeLists.txt
-+index 3ab9240..d6f2f48 100644
-+--- a/lib/builtins/CMakeLists.txt
-++++ b/lib/builtins/CMakeLists.txt
-+@@ -160,7 +160,6 @@ set(GENERIC_SOURCES
-+   negvdi2.c
-+   negvsi2.c
-+   negvti2.c
-+-  os_version_check.c
-+   paritydi2.c
-+   paritysi2.c
-+   parityti2.c
-+@@ -242,6 +241,7 @@ if(NOT FUCHSIA AND NOT COMPILER_RT_BAREMETAL_BUILD AND NOT COMPILER_RT_GPU_BUILD
-+     emutls.c
-+     enable_execute_stack.c
-+     eprintf.c
-++    os_version_check.c
-+   )
-+ endif()
-+ 
-+diff --git a/lib/builtins/cpu_model/aarch64.c b/lib/builtins/cpu_model/aarch64.c
-+index be002dd..5af475e 100644
-+--- a/lib/builtins/cpu_model/aarch64.c
-++++ b/lib/builtins/cpu_model/aarch64.c
-+@@ -43,7 +43,7 @@ _Bool __aarch64_have_lse_atomics
-+ #elif defined(__Fuchsia__)
-+ #include "aarch64/hwcap.inc"
-+ #include "aarch64/lse_atomics/fuchsia.inc"
-+-#elif defined(__ANDROID__)
-++#elif defined(__ANDROID__) && __has_include(<sys/system_properties.h>)
-+ #include "aarch64/hwcap.inc"
-+ #include "aarch64/lse_atomics/android.inc"
-+ #elif defined(__linux__) && __has_include(<sys/auxv.h>)
-+@@ -73,7 +73,7 @@ struct {
-+ #include "aarch64/fmv/freebsd.inc"
-+ #elif defined(__Fuchsia__)
-+ #include "aarch64/fmv/fuchsia.inc"
-+-#elif defined(__ANDROID__)
-++#elif defined(__ANDROID__) && __has_include(<sys/system_properties.h>)
-+ #include "aarch64/fmv/mrs.inc"
-+ #include "aarch64/fmv/android.inc"
-+ #elif defined(__linux__) && __has_include(<sys/auxv.h>)
+ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+index bb6631b60f5b..2ac578ea9b59 100644
+--- a/pkgs/development/compilers/llvm/common/default.nix
++++ b/pkgs/development/compilers/llvm/common/default.nix
+@@ -373,6 +373,8 @@ let
+ 
+       # This is an "oddly ordered" bootstrap just for Darwin. Probably
+       # don't want it otherwise.
++      # Also used on Android to get compiler-rt-libc building without
++      # compiler-rt-no-libc and libunwind.
+       clangNoCompilerRtWithLibc = wrapCCWith rec {
+         cc = tools.clang-unwrapped;
+         libcxx = null;
+@@ -417,7 +419,13 @@ let
+               if args.stdenv.hostPlatform.isDarwin then
+                 overrideCC darwin.bootstrapStdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx
+               else if args.stdenv.hostPlatform.useLLVM or false then
+-                overrideCC args.stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx
++                if args.stdenv.hostPlatform.isAndroid then
++                  # compiler-rt-no-libc isn't needed for compiler-rt-libc's build on Android
++                  overrideCC args.stdenv buildLlvmTools.clangNoCompilerRtWithLibc
++                else
++                  # `libxcrypt` fails to build without compiler-rt
++                  # See: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2263654078
++                  overrideCC args.stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx
+               else
+                 args.stdenv;
+           in
