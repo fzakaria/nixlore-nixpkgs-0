@@ -1,30 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module system: term "location" is ambiguous, change `loc` to `prefix` or `optionPath`
-Date: Wed, 06 Aug 2025 12:17:19 +0000
-Message-ID: <431445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libx11: fix libxcb not being in propagatedBuildInputs
+Date: Wed, 06 Aug 2025 12:18:51 +0000
+Message-ID: <431322.c3159932450@nixpkgs.nixlore.dev>
+In-Reply-To: <431322@nixpkgs.nixlore.dev>
+References: <431322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431445
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431322#issuecomment-3159932450
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the term `prefix` is used for prefixes of `loc`, where `loc` is an option path.
-Normally, `loc` is a synonym for location, but `setDefaultModuleLocation` does not affect the `loc`, so this is a homonymous use of location, which is confusing.
+> Is it actually correct for libx11 to propagate libxcb? i.e., do all users of libx11 also need libxcb, always? If not, the right thing to do is to add the missing libxcb dependency in the places that need it.
 
-Solution A:
-Change all `loc` to `prefix`, and use the term location exclusively for `file`.
-This is not wrong, as `loc` is a prefix of itself, and perhaps long option paths exist inside of it.
+i think it is because `x11-xcb.pc` has xcb in requires:
+```
+prefix=/nix/store/pahwl2rq51dmwrn8czks27yy3sa3byg9-libX11-1.8.12
+exec_prefix=${prefix}
+libdir=/nix/store/pahwl2rq51dmwrn8czks27yy3sa3byg9-libX11-1.8.12/lib
+includedir=/nix/store/b5i8r0l5bnaj8khjz4lsmsdph8dkha3s-libX11-1.8.12-dev/include
 
-Solution B:
-Rename all `loc` to `optionPath`. That's assuming all `loc`s are actually option paths, which seems sensible enough. Even if it's not technically an option path, it still has that shape, and I assume we don't have many of those that are user facing.
+Name: X11 XCB
+Description: X Library XCB interface
+Version: 1.8.12
+Requires: x11 xcb 
+Cflags: -I${includedir}
+Libs: -L${libdir} -lX11-xcb
+```
 
-Solutions A + B = C:
-Change it to `prefix` first, and change it to `optionPath` when we have option paths with integer keys for list indexes.
-
-Solution D:
-Rename `setDefaultModuleLocation` to `setDefaultModuleFile`. I don't like this, especially as we don't require `file` to be a real file and `deferredModule` values would violate that rule, as well as a few semi-anonymous modules that use `${__curPos.file}:${toString __curPos.line}`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/431445
+this is also why `builder.sh` propagates libxcb
