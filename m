@@ -1,55 +1,57 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doctest: clean
-Date: Wed, 06 Aug 2025 20:03:15 +0000
-Message-ID: <431567.patch.347f4afddba8@nixpkgs.nixlore.dev>
-In-Reply-To: <431567@nixpkgs.nixlore.dev>
-References: <431567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.nvim-unception: fix on darwin
+Date: Wed, 06 Aug 2025 20:04:01 +0000
+Message-ID: <431568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431567/commits/347f4afddba836c64943b49bad9c069d3ad6afca
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431568
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/doctest/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Pulled out from #380691
 
-diff --git a/pkgs/by-name/do/doctest/package.nix b/pkgs/by-name/do/doctest/package.nix
-index 80f5a0c6646d..932c4bfa2631 100644
---- a/pkgs/by-name/do/doctest/package.nix
-+++ b/pkgs/by-name/do/doctest/package.nix
-@@ -6,14 +6,14 @@
-   cmake,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "doctest";
-   version = "2.4.12";
- 
-   src = fetchFromGitHub {
-     owner = "doctest";
-     repo = "doctest";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     sha256 = "sha256-Fxs1EWydhqN9whx+Cn4fnZ4fhCEQvFgL5e9TUiXlnq8=";
-   };
- 
-@@ -30,11 +30,11 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/doctest/doctest";
-     description = "Fastest feature-rich C++11/14/17/20 single-header testing framework";
--    platforms = platforms.all;
--    license = licenses.mit;
-+    platforms = lib.platforms.all;
-+    license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+CC @khaneliman @MattSturgeon
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431568
+base-commit: a66fdcbf442afb2e4c3b8795c73a3c3ded92392a
