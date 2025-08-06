@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] payloadsallthethings: 3.0 -> 4.2 (2025.1), render using mkdocs
-Date: Wed, 06 Aug 2025 20:05:27 +0000
-Message-ID: <431002.rc2258165477@nixpkgs.nixlore.dev>
-In-Reply-To: <431002.rc2252830459@nixpkgs.nixlore.dev>
-References: <431002@nixpkgs.nixlore.dev> <431002.rc2252830459@nixpkgs.nixlore.dev>
+Subject: Re: qtquickeffectmaker.: Does not find default nodes
+Date: Wed, 06 Aug 2025 20:20:11 +0000
+Message-ID: <430844.c3161480542@nixpkgs.nixlore.dev>
+In-Reply-To: <430844@nixpkgs.nixlore.dev>
+References: <430844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431002#discussion_r2258165477
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430844#issuecomment-3161480542
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/payloadsallthethings/package.nix b/pkgs/by-name/pa/payloadsallthethings/package.nix
-> @@ -2,32 +2,66 @@
-> [...]
-> +
-> +  buildPhase = ''
-> +    yq -yi '.docs_dir = "source"' mkdocs.yml
-> +    mkdir overrides
-> +    mv mkdocs.yml ..
-> +    cd ..
-> +    mkdocs build --theme material
-> +  '';
-
-Okay, maybe upstream is doing something weird. Was just an idea.
+This solves it:
+```nix
+        postPatch= ''
+          substituteInPlace ./tools/qqem/applicationsettings.cpp \
+         --replace "QLibraryInfo::path(QLibraryInfo::QmlImportsPath)"  "QStringLiteral(\"$out/lib/qt-6/qml\")"
+";
+```
+But seems ugly to me, I guess there is some prefix that needs to replaced by $out, but I'm not sure which one and if it should be done in all the other qt dev tools.
