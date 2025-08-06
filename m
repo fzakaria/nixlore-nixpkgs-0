@@ -1,55 +1,60 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "Vinny Meller" <vinnymeller@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-spice: 0.15.2 -> 0.16.1
-Date: Wed, 06 Aug 2025 00:22:05 +0000
-Message-ID: <431305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-spice: 0.15.2 -> 0.16.1
+Date: Wed, 06 Aug 2025 00:22:06 +0000
+Message-ID: <431305.patch.503470c34b24@nixpkgs.nixlore.dev>
+In-Reply-To: <431305@nixpkgs.nixlore.dev>
+References: <431305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431305/commits/503470c34b241137d02eff4f6b55080f8c9b01c1
 X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest release & add back no-longer-broken tests (unbroken?)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gi/git-spice/package.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431305
-base-commit: e51401ca4117b133196008625680b6116f9b2433
+diff --git a/pkgs/by-name/gi/git-spice/package.nix b/pkgs/by-name/gi/git-spice/package.nix
+index 26d043123887..6d82f58517b8 100644
+--- a/pkgs/by-name/gi/git-spice/package.nix
++++ b/pkgs/by-name/gi/git-spice/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGo124Module rec {
+   pname = "git-spice";
+-  version = "0.15.2";
++  version = "0.16.1";
+ 
+   src = fetchFromGitHub {
+     owner = "abhinav";
+     repo = "git-spice";
+     tag = "v${version}";
+-    hash = "sha256-vpBQdkP5jC3glGykLCd3/df4Lhi0MeU0XLnlTNDp1bM=";
++    hash = "sha256-SILcEXyUo73c8gPDDESCkm/eQIh8elM850qwJqTyO6E=";
+   };
+ 
+-  vendorHash = "sha256-uh4GUkfWo12pYQD/Mpw+EWwmukHUpxOii7DTu6C84zo=";
++  vendorHash = "sha256-T6zSwQdDWYQqe8trIlhpU8dUQXtz8OGmnW5L5AVjGn8=";
+ 
+   subPackages = [ "." ];
+ 
+@@ -37,16 +37,7 @@ buildGo124Module rec {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  preCheck = ''
+-    # timeout on both aarch64-darwin and x86_64-linux
+-    rm testdata/script/issue725_pre_push_hook_worktree.txt
+-
+-    # failing on both aarch64-darwin and x86_64-linux
+-    # TODO: check if this still fails after next release
+-    rm testdata/script/branch_restack_conflict_no_edit.txt
+-  ''
+-
+-  + lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
++  preCheck = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
+     # timeout
+     rm testdata/script/branch_submit_remote_prompt.txt
+     rm testdata/script/branch_submit_multiple_pr_templates.txt
