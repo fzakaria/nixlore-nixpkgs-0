@@ -1,47 +1,57 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] veloren: fixup
-Date: Wed, 06 Aug 2025 22:23:04 +0000
-Message-ID: <431601.patch.5ea5c21d1840@nixpkgs.nixlore.dev>
-In-Reply-To: <431601@nixpkgs.nixlore.dev>
-References: <431601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jujutsu: 0.31.0 -> 0.32.0
+Date: Wed, 06 Aug 2025 22:27:57 +0000
+Message-ID: <431602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431601/commits/5ea5c21d18409fda4d307f2272255fbfbc577343
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431602
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix broken install command (metainfo and pixmaps being files)
-  See https://github.com/NixOS/nixpkgs/issues/431034#issuecomment-3153830470
+Changelog: https://github.com/jj-vcs/jj/releases/tag/v0.32.0
 
-- Remove leftover env variable from testing
+Didn't see another PR up for this yet, lemme know if I'm wrong.
 
-(cherry picked from commit fc401b784b19a0bb5c29b3ac231139dff467c8b0)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ve/veloren/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
-index b0e59713be0b..cd68a5dc95cc 100644
---- a/pkgs/by-name/ve/veloren/package.nix
-+++ b/pkgs/by-name/ve/veloren/package.nix
-@@ -61,7 +61,6 @@ rustPlatform.buildRustPackage {
-   env = {
-     # Enable unstable features, see https://gitlab.com/veloren/veloren/-/issues/264
-     RUSTC_BOOTSTRAP = true;
--    RUSTC_BREAK_ON_ICE = true;
- 
-     # Set version info, required by veloren-common
-     NIX_GIT_TAG = "v${version}";
-@@ -94,8 +93,8 @@ rustPlatform.buildRustPackage {
-   postInstall = ''
-     # Icons
-     install -Dm644 assets/voxygen/net.veloren.veloren.desktop -t "$out/share/applications"
--    install -Dm644 assets/voxygen/net.veloren.veloren.png "$out/share/pixmaps"
--    install -Dm644 assets/voxygen/net.veloren.veloren.metainfo.xml "$out/share/metainfo"
-+    install -Dm644 assets/voxygen/net.veloren.veloren.png -t "$out/share/pixmaps"
-+    install -Dm644 assets/voxygen/net.veloren.veloren.metainfo.xml -t "$out/share/metainfo"
-     # Assets directory
-     mkdir -p "$out/share/veloren"; cp -ar assets "$out/share/veloren/"
-   '';
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431602
+base-commit: 2c25f66e80edb3a2002c8375f7188bc716c2fa53
