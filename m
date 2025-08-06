@@ -1,36 +1,38 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_25: 1.25rc2 -> 1.25rc3
-Date: Wed, 06 Aug 2025 23:15:25 +0000
-Message-ID: <431616.patch.b889ceecae59@nixpkgs.nixlore.dev>
-In-Reply-To: <431616@nixpkgs.nixlore.dev>
-References: <431616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 138.0.7204.183-1 -> 139.0.7258.66-1
+Date: Wed, 06 Aug 2025 23:16:36 +0000
+Message-ID: <431610.r3094590383@nixpkgs.nixlore.dev>
+In-Reply-To: <431610@nixpkgs.nixlore.dev>
+References: <431610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431616/commits/b889ceecae59f7e4b5477607a9688f6706ddc788
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431610#pullrequestreview-3094590383
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.25.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
-index e16420b80e38..5ca1b35dcebf 100644
---- a/pkgs/development/compilers/go/1.25.nix
-+++ b/pkgs/development/compilers/go/1.25.nix
-@@ -28,11 +28,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.25rc2";
-+  version = "1.25rc3";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-5jFKMjTEwDuNAGvNHRRZTZKBcNGES23/3V+lojM0SeE=";
-+    hash = "sha256-Rw4LjnCmjyhV59AJ8TXsgLPRgIXSxOU323Xmrkliv3Q=";
-   };
- 
-   strictDeps = true;
+~~~bash
+# nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/g098k6ikj9x41qplx90hqqp851a4wlqc-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431610`
+Commit: `25c7851b328dbb68b0be4203bd95833e272b9e5b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
