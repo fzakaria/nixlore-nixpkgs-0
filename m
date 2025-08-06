@@ -1,68 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "evilbulgarian" <evilbulgarian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python312Packages.mypy-boto3-*: updates
-Date: Wed, 06 Aug 2025 18:23:05 +0000
-Message-ID: <431521.c3161154144@nixpkgs.nixlore.dev>
-In-Reply-To: <431521@nixpkgs.nixlore.dev>
-References: <431521@nixpkgs.nixlore.dev>
+Subject: sane-backends-1.4.0: hang on lt-scanimage: trying to stop scanner
+Date: Wed, 06 Aug 2025 18:23:13 +0000
+Message-ID: <431528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431521#issuecomment-3161154144
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431528
+X-GitHub-Login: evilbulgarian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 431521`
-Commit: `76c3c8fbecba310f55c1bf142ab25c4f8718893c`
+### Describe the bug
+
+Building sane-backends hangs on trying to stop scanner:
+building sane-backends-1.4.0 (installCheckPhase): lt-scanimage: trying to stop scanner
+
+### Steps to reproduce
+
+try and install sane-backends.
+
+### Expected behaviour
+
+builds sane-backends
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+building '/nix/store/cilq9pfa8rlkl81wwnrmszcrrar2h2rr-sane-backends-1.4.0.drv'...
+[1/4/36 built, 1 copied (0.2/0.3 MiB), 0.1 MiB DL] building sane-backends-1.4.0 (installCheckPhase): lt-scanimage: trying to stop scanner
+```
+
+### Additional context
+
+  nixpkgs.overlays = [
+    (final: prev: {
+      sane-backends = prev.sane-backends.overrideAttrs (old: {
+        doInstallCheck = false; # skip installCheckPhase
+      });
+    })
+  ];
+this works but then causes rebuild of libreoffice which I dont want to do every time :)
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.8-zen1, NixOS, 25.11 (Xantusia), 25.11.20250805.18b8309`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/bffkb8x1am90017k3y6c3vwrqwqxkf9x-source`
+
+### Notify maintainers
+
+@symphorien
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 42 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.mypy-boto3-acm-pca
-- python312Packages.mypy-boto3-acm-pca.dist
-- python312Packages.mypy-boto3-auditmanager
-- python312Packages.mypy-boto3-auditmanager.dist
-- python312Packages.mypy-boto3-eks
-- python312Packages.mypy-boto3-eks.dist
-- python312Packages.mypy-boto3-iotsitewise
-- python312Packages.mypy-boto3-iotsitewise.dist
-- python312Packages.mypy-boto3-lightsail
-- python312Packages.mypy-boto3-lightsail.dist
-- python312Packages.mypy-boto3-rds
-- python312Packages.mypy-boto3-rds.dist
-- python312Packages.mypy-boto3-sagemaker
-- python312Packages.mypy-boto3-sagemaker.dist
-- python312Packages.mypy-boto3-securityhub
-- python312Packages.mypy-boto3-securityhub.dist
-- python312Packages.mypy-boto3-sns
-- python312Packages.mypy-boto3-sns.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-acm-pca
-- python313Packages.mypy-boto3-acm-pca.dist
-- python313Packages.mypy-boto3-auditmanager
-- python313Packages.mypy-boto3-auditmanager.dist
-- python313Packages.mypy-boto3-eks
-- python313Packages.mypy-boto3-eks.dist
-- python313Packages.mypy-boto3-iotsitewise
-- python313Packages.mypy-boto3-iotsitewise.dist
-- python313Packages.mypy-boto3-lightsail
-- python313Packages.mypy-boto3-lightsail.dist
-- python313Packages.mypy-boto3-rds
-- python313Packages.mypy-boto3-rds.dist
-- python313Packages.mypy-boto3-sagemaker
-- python313Packages.mypy-boto3-sagemaker.dist
-- python313Packages.mypy-boto3-securityhub
-- python313Packages.mypy-boto3-securityhub.dist
-- python313Packages.mypy-boto3-sns
-- python313Packages.mypy-boto3-sns.dist
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/431528
