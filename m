@@ -1,33 +1,24 @@
-From: "Merlin Humml" <merlin@macbookpro.lan>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apache-jena: widened linux to unix compatability
-Date: Wed, 06 Aug 2025 08:11:25 +0000
-Message-ID: <431390.patch.dbb02214c92e@nixpkgs.nixlore.dev>
-In-Reply-To: <431390@nixpkgs.nixlore.dev>
-References: <431390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunatask: 2.1.3 -> 2.1.5
+Date: Wed, 06 Aug 2025 08:11:47 +0000
+Message-ID: <431244.c3158063690@nixpkgs.nixlore.dev>
+In-Reply-To: <431244@nixpkgs.nixlore.dev>
+References: <431244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431390/commits/dbb02214c92e61783940e3de2dd2ad76d9466d0c
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431244#issuecomment-3158063690
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tools are all sh scripts around Java executables so they work on
-all unix based systems with a JRE
----
- pkgs/servers/nosql/apache-jena/binary.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/servers/nosql/apache-jena/binary.nix b/pkgs/servers/nosql/apache-jena/binary.nix
-index 43aa42f24dc9..df62ae38885a 100644
---- a/pkgs/servers/nosql/apache-jena/binary.nix
-+++ b/pkgs/servers/nosql/apache-jena/binary.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     description = "RDF database";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ raskin ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     homepage = "https://jena.apache.org";
-     downloadPage = "https://archive.apache.org/dist/jena/binaries/";
-   };
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-431244-to-release-25.05 origin/release-25.05
+cd .worktree/backport-431244-to-release-25.05
+git switch --create backport-431244-to-release-25.05
+git cherry-pick -x 93a72b31a24253b2a2615038a183ee0c2a82acdb
+```
