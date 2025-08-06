@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.rootly: 3.5.1 -> 3.6.0
-Date: Wed, 06 Aug 2025 18:53:29 +0000
-Message-ID: <431238.merged.1754506409@nixpkgs.nixlore.dev>
-In-Reply-To: <431238@nixpkgs.nixlore.dev>
-References: <431238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: 1.9.3-unstable-2025-06-04 -> 1.9.3-unstable-2025-08-03
+Date: Wed, 06 Aug 2025 18:54:28 +0000
+Message-ID: <431228.r3093830918@nixpkgs.nixlore.dev>
+In-Reply-To: <431228@nixpkgs.nixlore.dev>
+References: <431228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431228#pullrequestreview-3093830918
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a61c843363c38e57c891fda7c0376d178099d035.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
