@@ -1,15 +1,15 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.12.4 -> 0.12.5
-Date: Wed, 06 Aug 2025 17:52:54 +0000
-Message-ID: <428276.merged.1754502774@nixpkgs.nixlore.dev>
-In-Reply-To: <428276@nixpkgs.nixlore.dev>
-References: <428276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s2n-tls: 1.5.22 -> 1.5.23
+Date: Wed, 06 Aug 2025 17:53:59 +0000
+Message-ID: <428526.merged.1754502839@nixpkgs.nixlore.dev>
+In-Reply-To: <428526@nixpkgs.nixlore.dev>
+References: <428526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428526
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4db6373dc042df14f0faf9fead1aa01cde856429.
+Merged into staging as 3f8ad9808d10e53a49deebdfb32adc059fd53470.
