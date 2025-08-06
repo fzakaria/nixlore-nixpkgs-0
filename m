@@ -1,20 +1,17 @@
-From: "ZhiZe-ZG" <ZhiZe-ZG@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Some packages are missing from nixos-search results
-Date: Wed, 06 Aug 2025 01:57:51 +0000
-Message-ID: <431327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-anthropic: 0.17 -> 0.18
+Date: Wed, 06 Aug 2025 01:58:26 +0000
+Message-ID: <431295.r3090204077@nixpkgs.nixlore.dev>
+In-Reply-To: <431295@nixpkgs.nixlore.dev>
+References: <431295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431327
-X-GitHub-Login: ZhiZe-ZG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431295#pullrequestreview-3090204077
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are certain packages that cannot be found using nixos-search. This can be confusing for users.
+Approved.
 
-For example: <https://github.com/NixOS/nixpkgs/pull/431072>
-
-Are there any ideas to improve this behavior?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/431327
+Reviewed-by: aos <aos@users.noreply.github.com>
