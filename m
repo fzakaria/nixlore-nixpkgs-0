@@ -1,54 +1,60 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "joshuata" <joshuata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/eval: disable swap
-Date: Wed, 06 Aug 2025 16:33:05 +0000
-Message-ID: <431491.patch.fe803fed242c@nixpkgs.nixlore.dev>
-In-Reply-To: <431491@nixpkgs.nixlore.dev>
-References: <431491@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_uv_0.8.2_=E2=86=92_0.8.5?=
+Date: Wed, 06 Aug 2025 16:37:31 +0000
+Message-ID: <431492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431491/commits/fe803fed242c97d1e6763f38d59bb76199404590
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431492
+X-GitHub-Login: joshuata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recent performance tests show that (a) swapping heavily slows down the
-Eval job, while (b) lowering the chunkSize does not have an effect on
-run-time. It does on memory usage, though - thus we can get rid of
-swapping entirely by reducing chunkSize respectively.
+### Nixpkgs version
 
-(cherry picked from commit f2648b263b69aecca529c14fd5441503850a7c0d)
+- Unstable (25.11)
+
+### Package name
+
+uv
+
+### Upstream version
+
+0.8.5
+
+### Nixpkgs version
+
+0.8.2
+
+### Changelog
+
+https://github.com/astral-sh/uv/releases/tag/0.8.5
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@bengsparks @GaetanLepage @Prince213
+
 ---
- .github/workflows/eval.yml | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 5999aedcb938..805f8572cf15 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -32,12 +32,11 @@ jobs:
-     outputs:
-       targetRunId: ${{ steps.targetRunId.outputs.targetRunId }}
-     steps:
--      - name: Enable swap
-+      # We'd rather fail than run slow eval on swap.
-+      # Failing allows us to adjust the chunkSize to remain fast.
-+      - name: Disable swap
-         run: |
--          sudo fallocate -l 10G /swap
--          sudo chmod 600 /swap
--          sudo mkswap /swap
--          sudo swapon /swap
-+          sudo swapoff -a
- 
-       - name: Check out the PR at the test merge commit
-         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-@@ -56,7 +55,7 @@ jobs:
-         run: |
-           nix-build untrusted/ci -A eval.singleSystem \
-             --argstr evalSystem "$MATRIX_SYSTEM" \
--            --arg chunkSize 10000 \
-+            --arg chunkSize 8000 \
-             --out-link merged
-           # If it uses too much memory, slightly decrease chunkSize
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/431492
