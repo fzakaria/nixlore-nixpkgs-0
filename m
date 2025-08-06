@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert ".devcontainer: nixfmt-rfc-style -> nixfmt"
-Date: Wed, 06 Aug 2025 19:41:51 +0000
-Message-ID: <431258.merged.1754509311@nixpkgs.nixlore.dev>
-In-Reply-To: <431258@nixpkgs.nixlore.dev>
-References: <431258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] flyctl: 0.3.161 -> 0.3.164
+Date: Wed, 06 Aug 2025 19:43:16 +0000
+Message-ID: <431485.merged.1754509396@nixpkgs.nixlore.dev>
+In-Reply-To: <431485@nixpkgs.nixlore.dev>
+References: <431485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431258
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431485
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ca4ae7da1166219fff2ea20f061b384def0fe7c.
+Merged into release-25.05 as 763df44543149d184a5ac6f425112f9947f7ebfb.
