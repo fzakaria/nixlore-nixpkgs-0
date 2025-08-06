@@ -1,77 +1,15 @@
-From: =?utf-8?q?Alexander_Aleksandrovi=C4=8D_Klimov?= <alexander.klimov@icinga.com>
+From: "GustavoWidman" <GustavoWidman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icingaweb2: don't claim one can create .ini files "via the web interface"
-Date: Wed, 06 Aug 2025 14:33:19 +0000
-Message-ID: <431469.patch.f01307bbc22d@nixpkgs.nixlore.dev>
-In-Reply-To: <431469@nixpkgs.nixlore.dev>
-References: <431469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ctrld: init at 1.4.5
+Date: Wed, 06 Aug 2025 14:34:35 +0000
+Message-ID: <431210.c3160442549@nixpkgs.nixlore.dev>
+In-Reply-To: <431210@nixpkgs.nixlore.dev>
+References: <431210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431469/commits/f01307bbc22d1f1f0b34298f85838a1f30761890
-X-GitHub-Login: Al2Klimov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431210#issuecomment-3160442549
+X-GitHub-Login: GustavoWidman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On NixOS, /etc/icingaweb2 is read-only.
----
- .../services/web-apps/icingaweb2/icingaweb2.nix      | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix b/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix
-index 880ae5f55994..8b6cb21eb93b 100644
---- a/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix
-+++ b/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix
-@@ -75,7 +75,7 @@ in
-       description = ''
-         Name-package attrset of Icingaweb 2 modules packages to enable.
- 
--        If you enable modules manually (e.g. via the web ui), they will not be touched.
-+        If you enable modules manually, they will not be touched.
-       '';
-     };
- 
-@@ -98,7 +98,7 @@ in
-         If you don't set global.module_path, the module will take care of it.
- 
-         If the value is null, no config.ini is created and you can
--        modify it manually (e.g. via the web interface).
-+        modify it manually.
-         Note that you need to update module_path manually.
-       '';
-     };
-@@ -121,7 +121,7 @@ in
-         Will automatically be converted to a .ini file.
- 
-         If the value is null, no resources.ini is created and you can
--        modify it manually (e.g. via the web interface).
-+        modify it manually.
-         Note that if you set passwords here, they will go into the nix store.
-       '';
-     };
-@@ -140,7 +140,7 @@ in
-         Will automatically be converted to a .ini file.
- 
-         If the value is null, no authentication.ini is created and you can
--        modify it manually (e.g. via the web interface).
-+        modify it manually.
-       '';
-     };
- 
-@@ -158,7 +158,7 @@ in
-         Will automatically be converted to a .ini file.
- 
-         If the value is null, no groups.ini is created and you can
--        modify it manually (e.g. via the web interface).
-+        modify it manually.
-       '';
-     };
- 
-@@ -176,7 +176,7 @@ in
-         Will automatically be converted to a .ini file.
- 
-         If the value is null, no roles.ini is created and you can
--        modify it manually (e.g. via the web interface).
-+        modify it manually.
-       '';
-     };
-   };
+also, if i want to add a nix-darwin module for this (just a launchd daemon), that's over at https://github.com/nix-darwin/nix-darwin right? just thought it was kinda weird since i was seeing their commit history and their last commit on master is like over two months ago and i'm not quite sure how they accept new modules since contributing isn't really as well-documented as it is here. i know it's got practically nothing to do with what goes on here but just thought i'd ask
