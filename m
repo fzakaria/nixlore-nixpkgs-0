@@ -1,51 +1,67 @@
-From: "michaelhthomas" <michaelhthomas@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dotnetCorePackages.sdk_10_0
-Date: Wed, 06 Aug 2025 02:11:34 +0000
-Message-ID: <430989.c3157180482@nixpkgs.nixlore.dev>
-In-Reply-To: <430989@nixpkgs.nixlore.dev>
-References: <430989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.113.0 -> 1.116.0
+Date: Wed, 06 Aug 2025 02:34:51 +0000
+Message-ID: <431046.c3157212166@nixpkgs.nixlore.dev>
+In-Reply-To: <431046@nixpkgs.nixlore.dev>
+References: <431046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430989#issuecomment-3157180482
-X-GitHub-Login: michaelhthomas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431046#issuecomment-3157212166
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this is related, but I get this failure when building, both in unstable and with the PR branch:
+## `nixpkgs-review` result
 
-```
-error: builder for '/nix/store/37v3zh25741cqykcg4npnsb4y31i5phg-dotnet-vmr-10.0.0-preview.6.drv' failed with exit code 139;
-       last 25 log lines:
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Updating Autotools / GNU config script to a newer upstream version: ./src/runtime/src/native/external/zlib-ng/tools/config.sub
-       > Running phase: configurePhase
-       >
-       > Welcome to .NET 10.0!
-       > ---------------------
-       > SDK Version: 10.0.100-preview.6.25358.103
-       >
-       > ----------------
-       > Installed an ASP.NET Core HTTPS development certificate.
-       > To trust the certificate, run 'dotnet dev-certs https --trust'
-       > Learn about HTTPS: https://aka.ms/dotnet-https
-       >
-       > ----------------
-       > Write your first app: https://aka.ms/dotnet-hello-world
-       > Find out what's new: https://aka.ms/dotnet-whats-new
-       > Explore documentation: https://aka.ms/dotnet-docs
-       > Report issues and find source on GitHub: https://github.com/dotnet/core
-       > Use 'dotnet --help' to see available commands or visit: https://aka.ms/dotnet-cli
-       > --------------------------------------------------------------------------------------
-       > Package source with Name: Package source 1 added successfully.
-       > Package source with Name: Package source 2 added successfully.
-       >   ./.dotnet SDK directory exists...it will not be installed
-       >
-       > ./prep-source-build.sh: line 291:  6140 Segmentation fault         (core dumped) "$dotnetSdk/dotnet" build "$REPO_ROOT/eng/init-detect-binaries.proj" "/p:BinariesMode=Clean" "/p:AllowedBinariesFile=$REPO_ROOT/eng/allowed-sb-binaries.txt" "/p:BinariesPackagesDir=$packagesDir" "/bl:artifacts/log/prep-remove-binaries.binlog" "/fileLoggerParameters:LogFile=artifacts/log/prep-remove-binaries.log" "${positional_args[@]}"
-       For full logs, run 'nix log /nix/store/37v3zh25741cqykcg4npnsb4y31i5phg-dotnet-vmr-10.0.0-preview.6.drv'.
-error: 1 dependencies of derivation '/nix/store/kcgz90gj2apq2axk4l38bligg8k1g1p6-dotnet-sdk-10.0.100-preview.6.25358.103.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/an8kxgyi8wjnd2mg7fhjzdcfsi27r3mq-dotnet-sdk-wrapped-10.0.100-preview.6.25358.103.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/3hr2sj9qcvg8v4fkyik9jx5gsh5mcz60-nix-shell-env.drv' failed to build
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-This is on x86-64 NixOS. Happy to provide more details if needed.
+Command: `nixpkgs-review pr 431046`
+
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/16766012482
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
