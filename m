@@ -1,53 +1,65 @@
-From: "Kiyotoko" <Kiyotoko@users.noreply.github.com>
+From: "Kiyotoko" <karl.zschiebsch@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.oracle.oracle-java: init at 24.0.0
-Date: Wed, 06 Aug 2025 13:46:41 +0000
-Message-ID: <431463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.oracle.oracle-java: init at 24.0.0
+Date: Wed, 06 Aug 2025 13:46:42 +0000
+Message-ID: <431463.patch.7b05143104ba@nixpkgs.nixlore.dev>
+In-Reply-To: <431463@nixpkgs.nixlore.dev>
+References: <431463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431463/commits/7b05143104ba75480aedb79732715aaad67d63e4
 X-GitHub-Login: Kiyotoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../editors/vscode/extensions/default.nix     |  2 ++
+ .../extensions/oracle.oracle-java/default.nix | 26 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/oracle.oracle-java/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431463
-base-commit: 5ccbba7d1d26a1f1d67480bb30afc2df0e294de7
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index bccdce35177f..7cf8645ccc1b 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3772,6 +3772,8 @@ let
+ 
+       oops418.nix-env-picker = callPackage ./oops418.nix-env-picker { };
+ 
++      oracle.oracle-java = callPackage ./oracle.oracle-java { };
++
+       ph-hawkins.arc-plus = callPackage ./ph-hawkins.arc-plus { };
+ 
+       phind.phind = buildVscodeMarketplaceExtension {
+diff --git a/pkgs/applications/editors/vscode/extensions/oracle.oracle-java/default.nix b/pkgs/applications/editors/vscode/extensions/oracle.oracle-java/default.nix
+new file mode 100644
+index 000000000000..9c0a0780c4c7
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/oracle.oracle-java/default.nix
+@@ -0,0 +1,26 @@
++{
++  lib,
++  vscode-utils,
++  jdk24,
++}:
++
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    name = "oracle-java";
++    publisher = "oracle";
++    version = "24.0.0";
++    hash = "sha256-sw+FJbpdkHABKgnRsA5tS6FYEjBD0/iVRCHHzf49Xx4=";
++  };
++
++  buildInputs = [
++    jdk24
++  ];
++
++  meta = {
++    description = "Java Platform Extension for Visual Studio Code";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=oracle.oracle-java";
++    homepage = "https://github.com/oracle/javavscode/";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.kiyotoko ];
++  };
++}
