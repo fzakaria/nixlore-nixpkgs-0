@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.457 -> 3.2.458
-Date: Wed, 06 Aug 2025 19:51:54 +0000
-Message-ID: <431516.merged.1754509914@nixpkgs.nixlore.dev>
-In-Reply-To: <431516@nixpkgs.nixlore.dev>
-References: <431516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.kafka: 0.12.0 -> 0.12.1
+Date: Wed, 06 Aug 2025 19:53:49 +0000
+Message-ID: <431551.r3094026765@nixpkgs.nixlore.dev>
+In-Reply-To: <431551@nixpkgs.nixlore.dev>
+References: <431551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431551#pullrequestreview-3094026765
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77e9013ae9328530cf7964230e5b01276e882d13.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
