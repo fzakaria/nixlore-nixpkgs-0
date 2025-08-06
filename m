@@ -1,20 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] veloren: fixup
-Date: Wed, 06 Aug 2025 22:23:03 +0000
-Message-ID: <431601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] veloren: fixup
+Date: Wed, 06 Aug 2025 22:23:04 +0000
+Message-ID: <431601.patch.5ea5c21d1840@nixpkgs.nixlore.dev>
+In-Reply-To: <431601@nixpkgs.nixlore.dev>
+References: <431601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431601/commits/5ea5c21d18409fda4d307f2272255fbfbc577343
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #431367.
+- Fix broken install command (metainfo and pixmaps being files)
+  See https://github.com/NixOS/nixpkgs/issues/431034#issuecomment-3153830470
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+- Remove leftover env variable from testing
 
+(cherry picked from commit fc401b784b19a0bb5c29b3ac231139dff467c8b0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/431601
-base-commit: 08ff218c6ceddfd9fe03a1ea3cffc9ba97ab09c0
+ pkgs/by-name/ve/veloren/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
+index b0e59713be0b..cd68a5dc95cc 100644
+--- a/pkgs/by-name/ve/veloren/package.nix
++++ b/pkgs/by-name/ve/veloren/package.nix
+@@ -61,7 +61,6 @@ rustPlatform.buildRustPackage {
+   env = {
+     # Enable unstable features, see https://gitlab.com/veloren/veloren/-/issues/264
+     RUSTC_BOOTSTRAP = true;
+-    RUSTC_BREAK_ON_ICE = true;
+ 
+     # Set version info, required by veloren-common
+     NIX_GIT_TAG = "v${version}";
+@@ -94,8 +93,8 @@ rustPlatform.buildRustPackage {
+   postInstall = ''
+     # Icons
+     install -Dm644 assets/voxygen/net.veloren.veloren.desktop -t "$out/share/applications"
+-    install -Dm644 assets/voxygen/net.veloren.veloren.png "$out/share/pixmaps"
+-    install -Dm644 assets/voxygen/net.veloren.veloren.metainfo.xml "$out/share/metainfo"
++    install -Dm644 assets/voxygen/net.veloren.veloren.png -t "$out/share/pixmaps"
++    install -Dm644 assets/voxygen/net.veloren.veloren.metainfo.xml -t "$out/share/metainfo"
+     # Assets directory
+     mkdir -p "$out/share/veloren"; cp -ar assets "$out/share/veloren/"
+   '';
