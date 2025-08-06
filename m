@@ -1,19 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Replace "// optionalAttrs" with nullable attr name
-Date: Wed, 06 Aug 2025 17:43:18 +0000
-Message-ID: <430969.r3093631718@nixpkgs.nixlore.dev>
-In-Reply-To: <430969@nixpkgs.nixlore.dev>
-References: <430969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.model-checker: 0.9.31 -> 0.9.35
+Date: Wed, 06 Aug 2025 17:44:53 +0000
+Message-ID: <430987.r3093636097@nixpkgs.nixlore.dev>
+In-Reply-To: <430987@nixpkgs.nixlore.dev>
+References: <430987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430969#pullrequestreview-3093631718
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430987#pullrequestreview-3093636097
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Damn, those are some really impressive savings without any loss of functionality! :rocket:
+Change looks good to me.
 
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
