@@ -1,55 +1,120 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pynitrokey: 0.9.3 -> 0.10.0
-Date: Wed, 06 Aug 2025 00:17:40 +0000
-Message-ID: <431304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pynitrokey: 0.9.3 -> 0.10.0
+Date: Wed, 06 Aug 2025 00:17:41 +0000
+Message-ID: <431304.patch.c37596bcd77b@nixpkgs.nixlore.dev>
+In-Reply-To: <431304@nixpkgs.nixlore.dev>
+References: <431304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431304/commits/c37596bcd77bf9e28a7b0d1cefc27351e57356d9
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/Nitrokey/pynitrokey/releases/tag/v0.10.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (built on master with some additional cherry-picks from python-updates, not built on python-updates directly)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/pynitrokey/default.nix     | 39 +++++++------------
+ 1 file changed, 13 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431304
-base-commit: 08b40ce3cd5dffe90e7ff21cb63e99494fa17515
+diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
+index 962589b47a4b..187d08594334 100644
+--- a/pkgs/development/python-modules/pynitrokey/default.nix
++++ b/pkgs/development/python-modules/pynitrokey/default.nix
+@@ -4,33 +4,27 @@
+   fetchPypi,
+   installShellFiles,
+   libnitrokey,
+-  flit-core,
+-  certifi,
++  poetry-core,
+   cffi,
+   click,
+   cryptography,
+-  ecdsa,
+   fido2,
++  hidapi,
+   intelhex,
+   nkdfu,
+-  python-dateutil,
+   pyusb,
+   requests,
+   tqdm,
+   tlv8,
+-  typing-extensions,
+-  click-aliases,
+   semver,
+   nethsm,
+-  importlib-metadata,
+   nitrokey,
+   pyscard,
+-  asn1crypto,
+ }:
+ 
+ let
+   pname = "pynitrokey";
+-  version = "0.9.3";
++  version = "0.10.0";
+   mainProgram = "nitropy";
+ in
+ 
+@@ -40,49 +34,42 @@ buildPythonPackage {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-nZBgKJfRIte/KyHqdBLe6spudJW7livyA9OvdZ4/q4o=";
++    hash = "sha256-Kr6VtBADLvXUva7csbsHujGzBfRG1atJLF7qbIWmToM=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  build-system = [ flit-core ];
++  build-system = [ poetry-core ];
+ 
+   dependencies = [
+-    certifi
+     cffi
+     click
+     cryptography
+-    ecdsa
+     fido2
++    hidapi
+     intelhex
+     nkdfu
+-    python-dateutil
++    nitrokey
+     pyusb
+     requests
+     tqdm
+     tlv8
+-    typing-extensions
+-    click-aliases
+     semver
+     nethsm
+-    importlib-metadata
+-    nitrokey
+-    pyscard
+-    asn1crypto
+   ];
+ 
+-  pythonRelaxDeps = true;
++  optional-dependencies = {
++    pcsc = [
++      pyscard
++    ];
++  };
+ 
+-  # pythonRelaxDepsHook runs in postBuild so cannot be used
+-  pypaBuildFlags = [ "--skip-dependency-check" ];
++  pythonRelaxDeps = true;
+ 
+   # libnitrokey is not propagated to users of the pynitrokey Python package.
+   # It is only usable from the wrapped bin/nitropy
+   makeWrapperArgs = [ "--set LIBNK_PATH ${lib.makeLibraryPath [ libnitrokey ]}" ];
+ 
+-  # no tests
+-  doCheck = false;
+-
+   pythonImportsCheck = [ "pynitrokey" ];
+ 
+   postInstall = ''
