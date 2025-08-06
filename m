@@ -1,42 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/75] python3Packages.pymicrobot: 0.0.22 -> 0.0.23
-Date: Wed, 06 Aug 2025 20:29:46 +0000
-Message-ID: <431577.patch.cbb688b1cf14@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/75] python3Packages.pytouchlinesl: 0.3.0 -> 0.4.0
+Date: Wed, 06 Aug 2025 20:29:47 +0000
+Message-ID: <431577.patch.431501260ae8@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/cbb688b1cf1457bc97d589e70523e6e1aa9c8506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/431501260ae8947e1cc29a3d0a91a305e668bcb7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/spycle/pyMicroBot/releases/tag/v0.0.23
+https://github.com/jnsgruk/pytouchlinesl/releases/tag/0.4.0
 ---
- pkgs/development/python-modules/pymicrobot/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pytouchlinesl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pymicrobot/default.nix b/pkgs/development/python-modules/pymicrobot/default.nix
-index 88360e0a65ed..76b267338717 100644
---- a/pkgs/development/python-modules/pymicrobot/default.nix
-+++ b/pkgs/development/python-modules/pymicrobot/default.nix
-@@ -10,15 +10,14 @@
+diff --git a/pkgs/development/python-modules/pytouchlinesl/default.nix b/pkgs/development/python-modules/pytouchlinesl/default.nix
+index 63d1611a926c..a89fd6cdb810 100644
+--- a/pkgs/development/python-modules/pytouchlinesl/default.nix
++++ b/pkgs/development/python-modules/pytouchlinesl/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "pymicrobot";
--  version = "0.0.22";
-+  version = "0.0.23";
+   pname = "pytouchlinesl";
+-  version = "0.3.0";
++  version = "0.4.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
--    pname = "PyMicroBot";
--    inherit version;
--    hash = "sha256-8Nkkgznt4JzImJSAbdaX6znhvmgqwOIBjAXVhaMorLk=";
-+    inherit pname version;
-+    hash = "sha256-fRCXCT3DR42HhYom23hVcWBXFngLPn7UZmyKrjb+MNY=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+   disabled = pythonOlder "3.10";
