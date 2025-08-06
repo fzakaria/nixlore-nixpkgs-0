@@ -1,41 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/75] python3Packages.opower: 0.12.4 -> 0.15.1
-Date: Wed, 06 Aug 2025 20:29:43 +0000
-Message-ID: <431577.patch.5b5a2574de9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/75] python3Packages.plugwise: 1.7.6 -> 1.7.8
+Date: Wed, 06 Aug 2025 20:29:44 +0000
+Message-ID: <431577.patch.29746dd71b83@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/5b5a2574de9ce215945880d86308f4587cbd45c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/29746dd71b83c96b66c57ace3f8100ff128c2fc9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tronikos/opower/releases/tag/v0.15.1
+https://github.com/plugwise/python-plugwise/releases/tag/v1.7.7
+https://github.com/plugwise/python-plugwise/releases/tag/v1.7.8
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/plugwise/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index dd1566c01807..40e4133e0f75 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
+index f7f34151809d..1b65249cfbe6 100644
+--- a/pkgs/development/python-modules/plugwise/default.nix
++++ b/pkgs/development/python-modules/plugwise/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  aiofiles,
+   aiohttp,
+   buildPythonPackage,
+   defusedxml,
+@@ -17,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "opower";
--  version = "0.12.4";
-+  version = "0.15.1";
+   pname = "plugwise";
+-  version = "1.7.6";
++  version = "1.7.8";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "tronikos";
-     repo = "opower";
+   disabled = pythonOlder "3.12";
+@@ -26,7 +27,7 @@ buildPythonPackage rec {
+     owner = "plugwise";
+     repo = "python-plugwise";
      tag = "v${version}";
--    hash = "sha256-wUkPXfiXwKWVIQcPw2dsXJ5VMn1hf1rBFzDINnCVtEM=";
-+    hash = "sha256-FB9m1aFEqbqLYfg5cMhZMLvp9ENsudQqf5dXKnGtZkA=";
+-    hash = "sha256-x3UiEO2dduMHpDkMZAdpUBNR9VStM7qInEXxZeHqeTM=";
++    hash = "sha256-hGXjwEOvcSIvfw3xeIUVF59bSXjVXL7CMUncHqeVZ1Y=";
    };
  
+   postPatch = ''
+@@ -37,6 +38,7 @@ buildPythonPackage rec {
    build-system = [ setuptools ];
+ 
+   dependencies = [
++    aiofiles
+     aiohttp
+     defusedxml
+     munch
