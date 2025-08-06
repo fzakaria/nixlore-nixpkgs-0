@@ -1,67 +1,111 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskell.packages.ghc{810,90,92}.ghc-internal: add missing attribute
-Date: Wed, 06 Aug 2025 11:53:21 +0000
-Message-ID: <431437.patch.66445b38f731@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskell.packages.*.ghc-{toolchain,platform}: make sure attr exists
+Date: Wed, 06 Aug 2025 11:53:22 +0000
+Message-ID: <431437.patch.782c4eaff019@nixpkgs.nixlore.dev>
 In-Reply-To: <431437@nixpkgs.nixlore.dev>
 References: <431437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431437/commits/66445b38f731458bb33d39080aac0caff23e1fe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431437/commits/782c4eaff019642dc2fd8316477148a778e64cd0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See 1b5377100b83e18d0b6b4e18fe2dadbadaf98e0f. This is required to
-evaluate some packages since it is an argument to their package
-expression. We can't actually provide a version that works with these
-GHC versions, so we set it to null and hope the packages themselves only
-have a conditional dependency on them.
+These packages are new core packages starting with GHC 9.10, but there
+is no (simple) way to make them available for older GHCs. We just need
+to make sure the attributes exist, so we can evaluate packages that
+depend on them with all GHC versions (even if the build may fail).
 ---
  pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 3 +++
  pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix  | 3 +++
  pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix  | 3 +++
- 3 files changed, 9 insertions(+)
+ pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix  | 3 +++
+ pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix  | 3 +++
+ pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix  | 3 +++
+ 6 files changed, 18 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index dd77b35f4762..21b1a411550a 100644
+index 21b1a411550a..8817ba0c6528 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -68,6 +68,9 @@ self: super: {
-   # os-string >= 2 is incompatible with bytestring < 0.11
-   os-string = doDistribute self.os-string_1_0_0;
+@@ -70,6 +70,9 @@ self: super: {
  
-+  # Becomes a core package in GHC >= 9.10, no release compatible with GHC < 9.10 is available
-+  ghc-internal = null;
-+
+   # Becomes a core package in GHC >= 9.10, no release compatible with GHC < 9.10 is available
+   ghc-internal = null;
++  # Become core packages in GHC >= 9.10, but aren't uploaded to Hackage
++  ghc-toolchain = null;
++  ghc-platform = null;
+ 
    # Becomes a core package in GHC >= 9.0
    ghc-bignum = lib.pipe self.ghc-bignum_1_0 [
-     # ghc-bignum is not buildable if none of the three backends
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index e80373b0c33e..013d3086063b 100644
+index 013d3086063b..842037de9305 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -70,6 +70,9 @@ self: super: {
-   # Becomes a core package in GHC >= 9.10
-   os-string = doDistribute self.os-string_1_0_0;
+@@ -72,6 +72,9 @@ self: super: {
  
-+  # Becomes a core package in GHC >= 9.10, no release compatible with GHC < 9.10 is available
-+  ghc-internal = null;
-+
+   # Becomes a core package in GHC >= 9.10, no release compatible with GHC < 9.10 is available
+   ghc-internal = null;
++  # Become core packages in GHC >= 9.10, but aren't uploaded to Hackage
++  ghc-toolchain = null;
++  ghc-platform = null;
+ 
    # Only required for ghc >= 9.2
    nothunks = super.nothunks.override {
-     wherefrom-compat = null;
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index 5d5dd8246aba..13a69e721cb0 100644
+index 13a69e721cb0..f82aef3a706e 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -64,6 +64,9 @@ self: super: {
-   # their existence to callPackages, but their is no shim for lower GHC versions.
-   system-cxx-std-lib = null;
+@@ -66,6 +66,9 @@ self: super: {
  
-+  # Becomes a core package in GHC >= 9.10, no release compatible with GHC < 9.10 is available
-+  ghc-internal = null;
-+
+   # Becomes a core package in GHC >= 9.10, no release compatible with GHC < 9.10 is available
+   ghc-internal = null;
++  # Become core packages in GHC >= 9.10, but aren't uploaded to Hackage
++  ghc-toolchain = null;
++  ghc-platform = null;
+ 
    # Becomes a core package in GHC >= 9.8
    semaphore-compat = doDistribute self.semaphore-compat_1_0_0;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+index eb3f0b0c4bb8..85c11873024c 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+@@ -61,6 +61,9 @@ self: super: {
  
+   # Becomes a core package in GHC >= 9.10, no release compatible with GHC < 9.10 is available
+   ghc-internal = null;
++  # Become core packages in GHC >= 9.10, but aren't uploaded to Hackage
++  ghc-toolchain = null;
++  ghc-platform = null;
+ 
+   # only broken for >= 9.6
+   calligraphy = doDistribute (unmarkBroken super.calligraphy);
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index c86ec1cd6781..395491eebe2a 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -69,6 +69,9 @@ in
+ 
+   # Becomes a core package in GHC >= 9.10, no release compatible with GHC < 9.10 is available
+   ghc-internal = null;
++  # Become core packages in GHC >= 9.10, but aren't uploaded to Hackage
++  ghc-toolchain = null;
++  ghc-platform = null;
+ 
+   # Needs base-orphans for GHC < 9.8 / base < 4.19
+   some = addBuildDepend self.base-orphans super.some;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index b01b3665d923..24d99e75a43c 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -69,6 +69,9 @@ in
+ 
+   # Becomes a core package in GHC >= 9.10, no release compatible with GHC < 9.10 is available
+   ghc-internal = null;
++  # Become core packages in GHC >= 9.10, but aren't uploaded to Hackage
++  ghc-toolchain = null;
++  ghc-platform = null;
+ 
+   #
+   # Version upgrades
