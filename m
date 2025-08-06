@@ -1,44 +1,31 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-render-docs: Improve redirects hint
-Date: Wed, 06 Aug 2025 13:03:27 +0000
-Message-ID: <431457.patch.6d9be8e91b7f@nixpkgs.nixlore.dev>
-In-Reply-To: <431457@nixpkgs.nixlore.dev>
-References: <431457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] bign-handheld-thumbnailer: 1.1.2 -> 1.1.3
+Date: Wed, 06 Aug 2025 13:03:37 +0000
+Message-ID: <431387.r3092450301@nixpkgs.nixlore.dev>
+In-Reply-To: <431387@nixpkgs.nixlore.dev>
+References: <431387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431457/commits/6d9be8e91b7f443c64466ff2d44c5564b388015f
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431387#pullrequestreview-3092450301
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nixos-render-docs/src/nixos_render_docs/redirects.py  | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py
-index a9e082c4c370..5669b0aa27b4 100644
---- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py
-+++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py
-@@ -59,6 +59,8 @@ This can happen when an identifier was added, renamed, or removed.
- 
-     Added new content?
-         $ redirects add-content ❬identifier❭ ❬path❭
-+    often:
-+        $ redirects add-content ❬identifier❭ index.html
- 
-     Moved existing content to a different output path?
-         $ redirects move-content ❬identifier❭ ❬path❭
-@@ -69,7 +71,11 @@ This can happen when an identifier was added, renamed, or removed.
-     Removed content? Redirect to alternatives or relevant release notes.
-         $ redirects remove-and-redirect ❬identifier❭ ❬target-identifier❭
- 
--    NOTE: Run `nix-shell doc` or `nix-shell nixos/doc/manual` to make this command available.
-+    NOTE: Run the right nix-shell to make this command available.
-+        Nixpkgs:
-+        $ nix-shell doc
-+        NixOS:
-+        $ nix-shell nixos/doc/manual
- """)
-         error_messages.append("NOTE: If your build passes locally and you see this message in CI, you probably need a rebase.")
-         return "\n".join(error_messages)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431387`
+Commit: `fccff6b6e94752dc00f7a8bb1c3f06296d766cc4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bign-handheld-thumbnailer
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>
