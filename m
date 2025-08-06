@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-jena: widened linux to unix compatibility
-Date: Wed, 06 Aug 2025 08:39:51 +0000
-Message-ID: <431390.merged.1754469591@nixpkgs.nixlore.dev>
-In-Reply-To: <431390@nixpkgs.nixlore.dev>
-References: <431390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] air-formatter: 0.7.0 -> 0.7.1
+Date: Wed, 06 Aug 2025 08:41:16 +0000
+Message-ID: <431253.c3158289191@nixpkgs.nixlore.dev>
+In-Reply-To: <431253@nixpkgs.nixlore.dev>
+References: <431253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431390
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431253#issuecomment-3158289191
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a80d3e350900466412e66bc0df105c1b5a20524.
+How come nobody knows ? I asked on matrix and got no answer, it is incredible to end up in such a situation without notice.
