@@ -1,56 +1,73 @@
-From: "sefodopo" <sefodopo@users.noreply.github.com>
+From: "Joshua Zander" <joshua@joshz.pro>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] oauth2-proxy: 7.9.0 -> 7.11.0
-Date: Wed, 06 Aug 2025 02:52:38 +0000
-Message-ID: <431331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] oauth2-proxy: 7.9.0 -> 7.11.0
+Date: Wed, 06 Aug 2025 02:52:39 +0000
+Message-ID: <431331.patch.232ee28724c2@nixpkgs.nixlore.dev>
+In-Reply-To: <431331@nixpkgs.nixlore.dev>
+References: <431331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431331/commits/232ee28724c2bcd513d462d98af6653e0b905a17
 X-GitHub-Login: sefodopo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated, fixing the build by removing the patch that is no longer needed and thus causing errors.
-Changelog: https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.11.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.10.0
+https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.11.0
 ---
+ pkgs/by-name/oa/oauth2-proxy/fix-tests-go-1.24.diff | 13 -------------
+ pkgs/by-name/oa/oauth2-proxy/package.nix            | 12 ++++--------
+ 2 files changed, 4 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/by-name/oa/oauth2-proxy/fix-tests-go-1.24.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431331
-base-commit: 3a4db4b22d34fe0a374fb27ed63bfa46e8958298
+diff --git a/pkgs/by-name/oa/oauth2-proxy/fix-tests-go-1.24.diff b/pkgs/by-name/oa/oauth2-proxy/fix-tests-go-1.24.diff
+deleted file mode 100644
+index 47162b625f41..000000000000
+--- a/pkgs/by-name/oa/oauth2-proxy/fix-tests-go-1.24.diff
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/pkg/apis/options/load_test.go b/pkg/apis/options/load_test.go
+-index 32d52fb8..ef343fd1 100644
+---- a/pkg/apis/options/load_test.go
+-+++ b/pkg/apis/options/load_test.go
+-@@ -470,7 +470,7 @@ func(in loadYAMLTableInput) {
+- 				configFile:     []byte(`stringSliceOption: "a"`),
+- 				input:          &TestOptions{},
+- 				expectedOutput: &TestOptions{},
+--				expectedErr:    errors.New("error unmarshalling config: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal string into Go struct field TestOptions.StringSliceOption of type []string"),
+-+				expectedErr:    errors.New("error unmarshalling config: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal string into Go struct field TestOptions.TestOptionSubStruct.StringSliceOption of type []string"),
+- 			}),
+- 			Entry("with a config file containing environment variable references", loadYAMLTableInput{
+- 				configFile: []byte("stringOption: ${TESTUSER}"),
+diff --git a/pkgs/by-name/oa/oauth2-proxy/package.nix b/pkgs/by-name/oa/oauth2-proxy/package.nix
+index 52f525b83bab..05c8a4dc5428 100644
+--- a/pkgs/by-name/oa/oauth2-proxy/package.nix
++++ b/pkgs/by-name/oa/oauth2-proxy/package.nix
+@@ -6,23 +6,19 @@
+ 
+ buildGoModule rec {
+   pname = "oauth2-proxy";
+-  version = "7.9.0";
++  version = "7.11.0";
+ 
+   src = fetchFromGitHub {
+     repo = "oauth2-proxy";
+     owner = "oauth2-proxy";
+-    sha256 = "sha256-ykC29q7/rTv7POGETMiypj9CQYdYVo7rjT5B+3nfj/U=";
++    sha256 = "sha256-rZoD1H4YeVs9q8406gpYnWOyOEi2me/KkvSenzL/rA8=";
+     rev = "v${version}";
+   };
+ 
+-  patches = [
+-    ./fix-tests-go-1.24.diff
+-  ];
+-
+-  vendorHash = "sha256-KIu/NSKaXLutlY8757haAlsyuHUZjkDZ6D10lJ08uCM=";
++  vendorHash = "sha256-6Asydomg4Xz0JciRnODJSqVBtFAmpfMjDnr1JKr222o=";
+ 
+   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
+-  ldflags = [ "-X main.VERSION=${version}" ];
++  ldflags = [ "-X github.com/oauth2-proxy/oauth2-proxy/v7/pkg/version.VERSION=v${version}" ];
+ 
+   meta = with lib; {
+     description = "Reverse proxy that provides authentication with Google, Github, or other providers";
