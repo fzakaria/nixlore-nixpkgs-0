@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop tuynia
+Subject: Re: [PATCH 0/1] marp-cli: 4.2.1 -> 4.2.2
 Date: Wed, 06 Aug 2025 18:46:49 +0000
-Message-ID: <431156.c3161218280@nixpkgs.nixlore.dev>
-In-Reply-To: <431156@nixpkgs.nixlore.dev>
-References: <431156@nixpkgs.nixlore.dev>
+Message-ID: <431257.r3093807170@nixpkgs.nixlore.dev>
+In-Reply-To: <431257@nixpkgs.nixlore.dev>
+References: <431257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431156#issuecomment-3161218280
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431257#pullrequestreview-3093807170
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a twist of fate, there's a reaction from @mivorasu on this PR 😵 
+Approved.
 
-GitHub, how do you work!?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
