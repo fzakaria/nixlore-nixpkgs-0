@@ -1,47 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/75] python3Packages.lcn-frontend: 0.2.5 -> 0.2.6
-Date: Wed, 06 Aug 2025 20:29:41 +0000
-Message-ID: <431577.patch.0bb4aa4ac1bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/75] python3Packages.letpot: 0.4.0 -> 0.6.0
+Date: Wed, 06 Aug 2025 20:29:42 +0000
+Message-ID: <431577.patch.7cfa63546b3a@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/0bb4aa4ac1bf27446027c889b0d7e24dd7aae50b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/7cfa63546b3a65f85bcdc00d84f6204f233ca3aa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alengwenus/lcn-frontend/releases/tag/0.2.6
+https://github.com/jpelgrom/python-letpot/releases/tag/v0.5.0
+https://github.com/jpelgrom/python-letpot/releases/tag/v0.6.0
 ---
- .../python-modules/lcn-frontend/default.nix            | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/letpot/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lcn-frontend/default.nix b/pkgs/development/python-modules/lcn-frontend/default.nix
-index 23868e1f45ec..bcfa20863289 100644
---- a/pkgs/development/python-modules/lcn-frontend/default.nix
-+++ b/pkgs/development/python-modules/lcn-frontend/default.nix
-@@ -7,21 +7,15 @@
+diff --git a/pkgs/development/python-modules/letpot/default.nix b/pkgs/development/python-modules/letpot/default.nix
+index a69123619c19..2a5d9ea44fa9 100644
+--- a/pkgs/development/python-modules/letpot/default.nix
++++ b/pkgs/development/python-modules/letpot/default.nix
+@@ -5,19 +5,20 @@
+   fetchFromGitHub,
+   lib,
+   poetry-core,
++  pytest-asyncio,
+   pytestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "lcn-frontend";
--  version = "0.2.5";
-+  version = "0.2.6";
+   pname = "letpot";
+-  version = "0.4.0";
++  version = "0.6.0";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "lcn_frontend";
-     inherit version;
--    hash = "sha256-WPjK/CzEpi9S1raEotR10n7eM06jg5ihAUKCLt8KDig=";
-+    hash = "sha256-7PdUI1G8jmemjS5/rA+88YR6iugt8/9ojtuU26nFa1s=";
+   src = fetchFromGitHub {
+     owner = "jpelgrom";
+     repo = "python-letpot";
+     tag = "v${version}";
+-    hash = "sha256-ScguCgShoZ+qSfw558kqodpcpyPGy9HU6c2qAVOQb+c=";
++    hash = "sha256-CUTZvzLC7YGiKXOJSj6gdPOznHQIQ+Bu2YW7LyLB0Sg=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "setuptools~=68.0" setuptools \
--      --replace-fail "wheel~=0.40.0" wheel
--  '';
--
-   build-system = [ setuptools ];
+   build-system = [ poetry-core ];
+@@ -30,6 +31,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "letpot" ];
  
-   pythonImportsCheck = [ "lcn_frontend" ];
+   nativeCheckInputs = [
++    pytest-asyncio
+     pytestCheckHook
+   ];
+ 
