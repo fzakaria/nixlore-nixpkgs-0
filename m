@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunatask: 2.1.2 -> 2.1.3
-Date: Wed, 06 Aug 2025 08:14:44 +0000
-Message-ID: <431391.patch.8dfda4eb6eb2@nixpkgs.nixlore.dev>
-In-Reply-To: <431391@nixpkgs.nixlore.dev>
-References: <431391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] air-formatter: 0.7.0 -> 0.7.1
+Date: Wed, 06 Aug 2025 08:16:55 +0000
+Message-ID: <431253.rc2256319710@nixpkgs.nixlore.dev>
+In-Reply-To: <431253.rc2256303351@nixpkgs.nixlore.dev>
+References: <431253@nixpkgs.nixlore.dev> <431253.rc2256303351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431391/commits/8dfda4eb6eb2353055d7640916e64804c4e87127
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431253#discussion_r2256319710
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 25c68589093b46eea64bae6671d641a0728ae99d)
----
- pkgs/by-name/lu/lunatask/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ai/air-formatter/package.nix b/pkgs/by-name/ai/air-formatter/package.nix
+> @@ -7,19 +7,19 @@
+> [...]
+>      tag = finalAttrs.version;
+> -    hash = "sha256-jFOhTol5e3TcU217HgcCKutydTePmc5/viilgiJqpqE=";
+> +    hash = "sha256-FGucu5emmBtxVloun7Kh+MWKZDYdKw+75L7g3GqQ7Tw=";
+>    };
+>  
+>    # Remove duplicate entries from cargo lock
+> -  cargoPatches = [ ./cargo-lock.patch ];
+> +  # cargoPatches = [ ./cargo-lock.patch ];
 
-diff --git a/pkgs/by-name/lu/lunatask/package.nix b/pkgs/by-name/lu/lunatask/package.nix
-index 440c8047ae79..9b10af3ab239 100644
---- a/pkgs/by-name/lu/lunatask/package.nix
-+++ b/pkgs/by-name/lu/lunatask/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- let
--  version = "2.1.2";
-+  version = "2.1.3";
-   pname = "lunatask";
- 
-   src = fetchurl {
-     url = "https://github.com/lunatask/lunatask/releases/download/v${version}/Lunatask-${version}.AppImage";
--    hash = "sha256-MjzqoLPtTspLowDO3MV0joGoYuxjybuExC1h03AayB0=";
-+    hash = "sha256-kVNuCtUyY8UkalXlIpfenjB4JApDZVabawLOhFxToyY=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Definitely. Done!
