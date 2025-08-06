@@ -1,228 +1,196 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Revert "libxcb: refactor and move to pkgs/by-name from xorg namespace"
-Date: Wed, 06 Aug 2025 11:06:53 +0000
-Message-ID: <431418.patch.7b85e5794221@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Revert "libxau: refactor, move to pkgs/by-name and rename from xorg.libXau"
+Date: Wed, 06 Aug 2025 11:06:54 +0000
+Message-ID: <431418.patch.442c0b41318a@nixpkgs.nixlore.dev>
 In-Reply-To: <431418@nixpkgs.nixlore.dev>
 References: <431418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431418/commits/7b85e5794221a55631c5adce35d8f6d1637eea79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431418/commits/442c0b41318af09dd91602964d985cd9ff876023
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 316108c9d524d62991fe716475b58f3d931e1776.
+This reverts commit 6ef2762479702f681bc030b3ee62ec56cb18310f.
 ---
- pkgs/servers/x11/xorg/default.nix             | 78 ++++++++++++++++++-
- .../x11/xorg/generate-expr-from-tarballs.pl   |  8 --
- pkgs/servers/x11/xorg/overrides.nix           | 47 +++++++++++
+ pkgs/by-name/li/libxau/package.nix            | 48 -------------------
+ pkgs/servers/x11/xorg/default.nix             | 34 ++++++++++++-
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  3 --
+ pkgs/servers/x11/xorg/overrides.nix           |  8 ++++
  pkgs/servers/x11/xorg/tarballs.list           |  1 +
- 4 files changed, 124 insertions(+), 10 deletions(-)
+ 5 files changed, 41 insertions(+), 53 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libxau/package.nix
 
+diff --git a/pkgs/by-name/li/libxau/package.nix b/pkgs/by-name/li/libxau/package.nix
+deleted file mode 100644
+index e9c67d2beb87..000000000000
+--- a/pkgs/by-name/li/libxau/package.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  pkg-config,
+-  xorgproto,
+-  writeScript,
+-  testers,
+-}:
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "libxau";
+-  version = "1.0.12";
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
+-
+-  src = fetchurl {
+-    url = "mirror://xorg/individual/lib/libXau-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-dNDk36PTmtiTnpm9o39ZZ6ulKCEQdoKEZNJ3fUd/wPs=";
+-  };
+-
+-  strictDeps = true;
+-  nativeBuildInputs = [ pkg-config ];
+-  propagatedBuildInputs = [ xorgproto ];
+-
+-  passthru = {
+-    updateScript = writeScript "update-${finalAttrs.pname}" ''
+-      #!/usr/bin/env nix-shell
+-      #!nix-shell -i bash -p common-updater-scripts
+-      version="$(list-directory-versions --pname libXau \
+-        --url https://xorg.freedesktop.org/releases/individual/lib/ \
+-        | sort -V | tail -n1)"
+-      update-source-version ${finalAttrs.pname} "$version"
+-    '';
+-    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-  };
+-
+-  meta = {
+-    description = "Functions for handling Xauthority files and entries.";
+-    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxau";
+-    license = lib.licenses.mitOpenGroup;
+-    maintainers = [ ];
+-    pkgConfigModules = [ "xau" ];
+-    platforms = lib.platforms.unix;
+-  };
+-})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 54ddae2f371e..43d59e70f75e 100644
+index 43d59e70f75e..8e1363d7c91e 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -9,7 +9,6 @@
+@@ -8,7 +8,6 @@
+   imake,
    libpciaccess,
    libpthread-stubs,
-   libxau,
--  libxcb,
+-  libxau,
    libxcvt,
    libxdmcp,
    lndir,
-@@ -35,7 +34,6 @@ self: with self; {
-     gccmakedep
-     imake
-     libpciaccess
--    libxcb
-     libxcvt
-     lndir
-     luit
-@@ -3107,6 +3105,82 @@ self: with self; {
+@@ -47,7 +46,6 @@ self: with self; {
+   fontalias = font-alias;
+   fontutil = font-util;
+   libpthreadstubs = libpthread-stubs;
+-  libXau = libxau;
+   libXdmcp = libxdmcp;
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
+@@ -2034,6 +2032,38 @@ self: with self; {
      })
    ) { };
  
 +  # THIS IS A GENERATED FILE.  DO NOT EDIT!
-+  libxcb = callPackage (
++  libXau = callPackage (
 +    {
 +      stdenv,
 +      pkg-config,
 +      fetchurl,
-+      libxslt,
-+      libpthreadstubs,
-+      libXau,
-+      xcbproto,
-+      libXdmcp,
-+      python3,
++      xorgproto,
 +      testers,
 +    }:
 +    stdenv.mkDerivation (finalAttrs: {
-+      pname = "libxcb";
-+      version = "1.17.0";
++      pname = "libXau";
++      version = "1.0.12";
 +      builder = ./builder.sh;
 +      src = fetchurl {
-+        url = "mirror://xorg/individual/lib/libxcb-1.17.0.tar.xz";
-+        sha256 = "0mbdkajqhg0j0zjc9a2z1qyv9mca797ihvifc9qyl3vijscvz7jr";
++        url = "mirror://xorg/individual/lib/libXau-1.0.12.tar.xz";
++        sha256 = "1yy0gx3psxyjcj284xhh44labav7b5zs7gcrks9xi6nklggy9l3l";
 +      };
 +      hardeningDisable = [
 +        "bindnow"
 +        "relro"
 +      ];
 +      strictDeps = true;
-+      nativeBuildInputs = [
-+        pkg-config
-+        python3
-+      ];
-+      buildInputs = [
-+        libxslt
-+        libpthreadstubs
-+        libXau
-+        xcbproto
-+        libXdmcp
-+      ];
++      nativeBuildInputs = [ pkg-config ];
++      buildInputs = [ xorgproto ];
 +      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +      meta = {
-+        pkgConfigModules = [
-+          "xcb"
-+          "xcb-composite"
-+          "xcb-damage"
-+          "xcb-dbe"
-+          "xcb-dpms"
-+          "xcb-dri2"
-+          "xcb-dri3"
-+          "xcb-ge"
-+          "xcb-glx"
-+          "xcb-present"
-+          "xcb-randr"
-+          "xcb-record"
-+          "xcb-render"
-+          "xcb-res"
-+          "xcb-screensaver"
-+          "xcb-shape"
-+          "xcb-shm"
-+          "xcb-sync"
-+          "xcb-xevie"
-+          "xcb-xf86dri"
-+          "xcb-xfixes"
-+          "xcb-xinerama"
-+          "xcb-xinput"
-+          "xcb-xkb"
-+          "xcb-xprint"
-+          "xcb-xselinux"
-+          "xcb-xtest"
-+          "xcb-xv"
-+          "xcb-xvmc"
-+        ];
++        pkgConfigModules = [ "xau" ];
 +        platforms = lib.platforms.unix;
 +      };
 +    })
 +  ) { };
 +
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   libxkbfile = callPackage (
+   libXaw = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index b33959252afb..ecb8522beda5 100755
+index ecb8522beda5..d21e0ec7b4a8 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -49,12 +49,6 @@ $pcMap{"\$RENDERPROTO"} = "xorgproto";
- $pcMap{"\$DRI3PROTO"} = "xorgproto";
- $pcMap{"\$DRI2PROTO"} = "xorgproto";
- $pcMap{"\${XKBMODULE}"} = "libxkbfile";
--foreach my $mod ("xcb", "xcb-composite", "xcb-damage", "xcb-dpms", "xcb-dri2", "xcb-dri3",
--    "xcb-glx", "xcb-present", "xcb-randr", "xcb-record", "xcb-render", "xcb-res", "xcb-screensaver",
--    "xcb-shape", "xcb-shm", "xcb-sync", "xcb-xf86dri", "xcb-xfixes", "xcb-xinerama", "xcb-xinput",
--    "xcb-xkb", "xcb-xtest", "xcb-xv", "xcb-xvmc") {
--    $pcMap{$mod} = "libxcb";
--}
- foreach my $mod ("applewmproto", "bigreqsproto", "compositeproto", "damageproto", "dmxproto",
-     "dpmsproto", "dri2proto", "dri3proto", "evieproto", "fixesproto", "fontcacheproto",
-     "fontsproto", "glproto", "inputproto", "kbproto", "lg3dproto", "presentproto",
-@@ -291,7 +285,6 @@ print OUT <<EOF;
+@@ -39,7 +39,6 @@ $pcMap{"hwdata"} = "hwdata";
+ $pcMap{"fontutil"} = "fontutil";
+ $pcMap{"pciaccess"} = "libpciaccess";
+ $pcMap{"pthread-stubs"} = "libpthreadstubs";
+-$pcMap{"xau"} = "libXau";
+ $pcMap{"xbitmaps"} = "xbitmaps";
+ $pcMap{"xcb-proto"} = "xcbproto";
+ $pcMap{"xdmcp"} = "libXdmcp";
+@@ -284,7 +283,6 @@ print OUT <<EOF;
+   imake,
    libpciaccess,
    libpthread-stubs,
-   libxau,
--  libxcb,
+-  libxau,
    libxcvt,
    libxdmcp,
    lndir,
-@@ -317,7 +310,6 @@ self: with self; {
-     gccmakedep
-     imake
-     libpciaccess
--    libxcb
-     libxcvt
-     lndir
-     luit
+@@ -323,7 +321,6 @@ self: with self; {
+   fontalias = font-alias;
+   fontutil = font-util;
+   libpthreadstubs = libpthread-stubs;
+-  libXau = libxau;
+   libXdmcp = libxdmcp;
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index e89c1e152604..6d479bcb6ec2 100644
+index 6d479bcb6ec2..f67fe6a350d8 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -151,6 +151,53 @@ self: super:
+@@ -235,6 +235,14 @@ self: super:
+     };
+   });
  
-   mkfontdir = xorg.mkfontscale;
- 
-+  libxcb = super.libxcb.overrideAttrs (attrs: {
-+    # $dev/include/xcb/xcb.h includes pthread.h
-+    propagatedBuildInputs =
-+      attrs.propagatedBuildInputs or [ ]
-+      ++ lib.optional stdenv.hostPlatform.isMinGW windows.mingw_w64_pthreads;
-+    configureFlags = [
-+      "--enable-xkb"
-+      "--enable-xinput"
-+    ]
-+    ++ lib.optional stdenv.hostPlatform.isStatic "--disable-shared";
++  libXau = super.libXau.overrideAttrs (attrs: {
 +    outputs = [
 +      "out"
 +      "dev"
-+      "man"
-+      "doc"
 +    ];
-+    meta = attrs.meta // {
-+      pkgConfigModules = [
-+        "xcb-composite"
-+        "xcb-damage"
-+        "xcb-dpms"
-+        "xcb-dri2"
-+        "xcb-dri3"
-+        "xcb-glx"
-+        "xcb-present"
-+        "xcb-randr"
-+        "xcb-record"
-+        "xcb-render"
-+        "xcb-res"
-+        "xcb-screensaver"
-+        "xcb-shape"
-+        "xcb-shm"
-+        "xcb-sync"
-+        "xcb-xf86dri"
-+        "xcb-xfixes"
-+        "xcb-xinerama"
-+        "xcb-xinput"
-+        "xcb-xkb"
-+        "xcb-xtest"
-+        "xcb-xv"
-+        "xcb-xvmc"
-+        "xcb"
-+      ];
-+      platforms = lib.platforms.unix ++ lib.platforms.windows;
-+    };
++    propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [ xorg.xorgproto ];
 +  });
 +
-   libX11 = super.libX11.overrideAttrs (attrs: {
-     outputs = [
-       "out"
+   libXtst = super.libXtst.overrideAttrs (attrs: {
+     meta = attrs.meta // {
+       pkgConfigModules = [ "xtst" ];
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index ca289c94754a..736181c63440 100644
+index 736181c63440..167c03fda65b 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -163,6 +163,7 @@ mirror://xorg/individual/lib/libSM-1.2.6.tar.xz
+@@ -162,6 +162,7 @@ mirror://xorg/individual/lib/libICE-1.1.2.tar.xz
+ mirror://xorg/individual/lib/libSM-1.2.6.tar.xz
  mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
  mirror://xorg/individual/lib/libX11-1.8.12.tar.xz
++mirror://xorg/individual/lib/libXau-1.0.12.tar.xz
  mirror://xorg/individual/lib/libXaw-1.0.16.tar.xz
-+mirror://xorg/individual/lib/libxcb-1.17.0.tar.xz
+ mirror://xorg/individual/lib/libxcb-1.17.0.tar.xz
  mirror://xorg/individual/lib/libXcomposite-0.4.6.tar.xz
- mirror://xorg/individual/lib/libXcursor-1.2.3.tar.xz
- mirror://xorg/individual/lib/libXdamage-1.1.6.tar.xz
