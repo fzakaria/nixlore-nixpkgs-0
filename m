@@ -1,76 +1,137 @@
 From: "Hendrik Heil" <hendrik@stafftastic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.pylabeladjust: init at 0.1.13
-Date: Wed, 06 Aug 2025 09:55:34 +0000
-Message-ID: <431406.patch.6b2fb5ff6683@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.datamapplot: init at 0.6.3
+Date: Wed, 06 Aug 2025 09:55:35 +0000
+Message-ID: <431406.patch.ae003a5026e6@nixpkgs.nixlore.dev>
 In-Reply-To: <431406@nixpkgs.nixlore.dev>
 References: <431406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431406/commits/6b2fb5ff6683c50cf99f31b303d6d54b35377c3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431406/commits/ae003a5026e6466f2bb2b3598dc5eff42c0527e8
 X-GitHub-Login: hendrikheil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylabeladjust/default.nix  | 37 +++++++++++++++++++
+ .../python-modules/datamapplot/default.nix    | 98 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylabeladjust/default.nix
+ 2 files changed, 100 insertions(+)
+ create mode 100644 pkgs/development/python-modules/datamapplot/default.nix
 
-diff --git a/pkgs/development/python-modules/pylabeladjust/default.nix b/pkgs/development/python-modules/pylabeladjust/default.nix
+diff --git a/pkgs/development/python-modules/datamapplot/default.nix b/pkgs/development/python-modules/datamapplot/default.nix
 new file mode 100644
-index 000000000000..1504f4020606
+index 000000000000..d7b3dc009c60
 --- /dev/null
-+++ b/pkgs/development/python-modules/pylabeladjust/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/datamapplot/default.nix
+@@ -0,0 +1,98 @@
 +{
 +  buildPythonPackage,
-+  fetchPypi,
++  colorcet,
++  colorspacious,
++  dask,
++  datashader,
++  fetchFromGitHub,
++  importlib-resources,
++  jinja2,
 +  lib,
 +  matplotlib,
-+  pandas,
-+  poetry-core,
-+  pyqtree,
-+  tqdm,
++  numba,
++  numpy,
++  platformdirs,
++  pyarrow,
++  pylabeladjust,
++  rcssmin,
++  requests,
++  rjsmin,
++  scikit-image,
++  scikit-learn,
++  setuptools,
++  typing-extensions,
++  writableTmpDirAsHomeHook,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pylabeladjust";
-+  version = "0.1.13";
++  pname = "datamapplot";
++  version = "0.6.3";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-I8H5+AlsXH3p+nlnjOcpyjcwuI2XmZf6JOmcA3pI9Zs=";
++  src = fetchFromGitHub {
++    owner = "TutteInstitute";
++    repo = "datamapplot";
++    tag = "release-${version}";
++    hash = "sha256-C3quac3gW3X/I3pPwaK2svK8qvmzMkgy/bgRqREH9VA=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  pythonRelaxDeps = [ "dask" ];
++
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    pyqtree
-+    tqdm
-+    pandas
++    colorcet
++    colorspacious
++    dask
++    datashader
++    importlib-resources
++    jinja2
 +    matplotlib
++    numba
++    numpy
++    pyarrow
++    pylabeladjust
++    requests
++    rcssmin
++    rjsmin
++    scikit-image
++    scikit-learn
++    platformdirs
++    typing-extensions
++  ]
++  ++ dask.optional-dependencies.complete;
++
++  pythonImportsCheck = [ "datamapplot" ];
++
++  nativeCheckInputs = [
++    # numba caches some compiled functions in the home dir
++    # See https://github.com/numba/numba/issues/4032#issuecomment-488102702
++    writableTmpDirAsHomeHook
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # network access
++    "test_plot_wikipedia"
++
++    # requires package to be installed (i.e. pip install -e .)
++    # to be able to execute dmp_offline_cache from console_scripts defined in setup.cfg
++    "test_import_no_clobber"
++    "test_import_clobber_partial"
++    "test_import_no_confirm"
++    "test_export_no_clobber"
++    "test_export_clobber_partial"
++    "test_export_no_confirm"
++    "test_bail_stdin_closed"
 +  ];
 +
 +  meta = {
-+    description = "Gephi's Label-Adjust algorithm ported to python";
-+    homepage = "https://github.com/MNoichl/pylabeladjust";
-+    license = lib.licenses.gpl3;
++    changelog = "https://github.com/TutteInstitute/datamapplot/releases/tag/release-${version}";
++    description = "Library for presentation and publication ready plots of data maps";
++    homepage = "https://github.com/TutteInstitute/datamapplot";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ hendrikheil ];
++    mainProgram = "dmp_offline_cache";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0c4854480908..044fea30c040 100644
+index 044fea30c040..88600e78308e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13088,6 +13088,8 @@ self: super: with self; {
+@@ -3331,6 +3331,8 @@ self: super: with self; {
  
-   pykwb = callPackage ../development/python-modules/pykwb { };
+   datalad-next = callPackage ../development/python-modules/datalad-next { };
  
-+  pylabeladjust = callPackage ../development/python-modules/pylabeladjust { };
++  datamapplot = callPackage ../development/python-modules/datamapplot { };
 +
-   pylacrosse = callPackage ../development/python-modules/pylacrosse { };
+   datamodel-code-generator = callPackage ../development/python-modules/datamodel-code-generator { };
  
-   pylacus = callPackage ../development/python-modules/pylacus { };
+   datamodeldict = callPackage ../development/python-modules/datamodeldict { };
