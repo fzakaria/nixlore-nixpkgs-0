@@ -1,52 +1,52 @@
-From: "dmkhitaryan" <davtot111@icloud.com>
+From: "David Mkhitaryan" <dmkhitaryan@github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] qt-color-widgets: init at 2.2.0-unstable-2025-05-26
-Date: Wed, 06 Aug 2025 00:32:33 +0000
-Message-ID: <431307.patch.73da1baabeef@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] qhotkey: init at 1.5.0-unstable-2025-07-06
+Date: Wed, 06 Aug 2025 00:32:34 +0000
+Message-ID: <431307.patch.61d57f8bb49d@nixpkgs.nixlore.dev>
 In-Reply-To: <431307@nixpkgs.nixlore.dev>
 References: <431307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431307/commits/73da1baabeef77d1f9202d4ffe15aacb3e092e5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431307/commits/61d57f8bb49da718061e2bb58ec6d3ae5dd5ceb8
 X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qt-color-widgets/default.nix    | 40 +++++++++++++++++++
- pkgs/top-level/qt6-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-color-widgets/default.nix
+ .../development/libraries/qhotkey/default.nix | 40 +++++++++++++++++++
+ pkgs/top-level/qt6-packages.nix               |  1 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/libraries/qhotkey/default.nix
 
-diff --git a/pkgs/development/libraries/qt-color-widgets/default.nix b/pkgs/development/libraries/qt-color-widgets/default.nix
+diff --git a/pkgs/development/libraries/qhotkey/default.nix b/pkgs/development/libraries/qhotkey/default.nix
 new file mode 100644
-index 000000000000..fc458b026ec6
+index 000000000000..ac140b8125a8
 --- /dev/null
-+++ b/pkgs/development/libraries/qt-color-widgets/default.nix
++++ b/pkgs/development/libraries/qhotkey/default.nix
 @@ -0,0 +1,40 @@
 +{
 +  stdenv,
 +  lib,
-+  fetchFromGitLab,
++  fetchFromGitHub,
 +  cmake,
 +  qtbase,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "qt-color-widgets";
-+  version = "2.2.0-unstable-2025-05-26";
++  pname = "qhotkey";
++  version = "1.5.0-unstable-2025-07-06";
 +
-+  src = fetchFromGitLab {
-+    owner = "mattbas";
-+    repo = "qt-color-widgets";
-+    rev = "8491078434b24cba295b5e41cc0d2a94c7049a5b";
-+    hash = "sha256-77G1NU7079pvqhQnSTmMdkd2g1R2hoJxn183WcsWq8c=";
++  src = fetchFromGitHub {
++    owner = "Skycoder42";
++    repo = "qhotkey";
++    rev = "6c0e98492c59206139f8490706aadeb8ed033057";
++    hash = "sha256-F+NTVYIB55GlB+p9mgDvJD86n0xOOKMGCRDM8TtnMpo=";
 +  };
 +
 +  dontWrapQtApps = true;
 +
 +  cmakeFlags = [
-+    "-DQT_VERSION_MAJOR=${lib.versions.major qtbase.version}"
++    "-DQT_DEFAULT_MAJOR_VERSION=${lib.versions.major qtbase.version}"
 +  ];
 +  nativeBuildInputs = [
 +    cmake
@@ -57,23 +57,22 @@ index 000000000000..fc458b026ec6
 +  ];
 +
 +  meta = {
-+    homepage = "https://gitlab.com/mattbas/Qt-Color-Widgets";
-+    description = "Qt (C++) widgets to manage color inputs";
-+    license = lib.licenses.lgpl3Plus;
++    homepage = "https://github.com/Skycoder42/QHotkey";
++    description = "Global shortcut/hotkey for Desktop Qt-Applications";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ dmkhitaryan ];
 +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 +  };
 +})
 diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index 8a64dc00c9f9..536848b37661 100644
+index 536848b37661..7d6cc2f151dd 100644
 --- a/pkgs/top-level/qt6-packages.nix
 +++ b/pkgs/top-level/qt6-packages.nix
-@@ -95,6 +95,8 @@ makeScopeWithSplicing' {
+@@ -88,6 +88,7 @@ makeScopeWithSplicing' {
+       qcoro = callPackage ../development/libraries/qcoro { };
+       qcustomplot = callPackage ../development/libraries/qcustomplot { };
+       qgpgme = callPackage ../development/libraries/gpgme { };
++      qhotkey = callPackage ../development/libraries/qhotkey { };
+       qmlbox2d = callPackage ../development/libraries/qmlbox2d { };
+       packagekit-qt = callPackage ../tools/package-management/packagekit/qt.nix { };
  
-       qt6gtk2 = callPackage ../tools/misc/qt6gtk2 { };
- 
-+      qt-color-widgets = callPackage ../development/libraries/qt-color-widgets { };
-+
-       qtforkawesome = callPackage ../development/libraries/qtforkawesome { };
- 
-       qtkeychain = callPackage ../development/libraries/qtkeychain { };
