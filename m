@@ -1,72 +1,61 @@
-From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.paramiko: 3.5.1 -> 4.0.0
-Date: Wed, 06 Aug 2025 10:41:27 +0000
-Message-ID: <431412.patch.41e8248cc9f3@nixpkgs.nixlore.dev>
-In-Reply-To: <431412@nixpkgs.nixlore.dev>
-References: <431412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ubootVisionFive2: Remove overrideAttrs from opensbi
+Date: Wed, 06 Aug 2025 10:43:16 +0000
+Message-ID: <431413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431412/commits/41e8248cc9f3f2647a4aabb87ff2be65e8678037
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431413
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.paramiko.org/changelog.html#4.0.0
----
- .../python-modules/paramiko/default.nix         | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+FW_OPTIONS=0 overrides the dynamically set options for no reason, and
+FW_TEXT_START is not useful now that OpenSBI has dropped support for
+non-PIE-capable toolchains [1].
 
-diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
-index c779ec730b49..1d8267612591 100644
---- a/pkgs/development/python-modules/paramiko/default.nix
-+++ b/pkgs/development/python-modules/paramiko/default.nix
-@@ -3,7 +3,6 @@
-   bcrypt,
-   buildPythonPackage,
-   cryptography,
--  fetchpatch,
-   fetchPypi,
-   gssapi,
-   icecream,
-@@ -18,28 +17,20 @@
- 
- buildPythonPackage rec {
-   pname = "paramiko";
--  version = "3.5.1";
-+  version = "4.0.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ssZlvEWyshW9fX8DmQGxSwZ9oA86EeZkCZX9WPJmSCI=";
-+    hash = "sha256-aiXwezgMycmojSuSCtNxZ6xGZ/jZiGzOvY+Q9lS11p8=";
-   };
- 
--  patches = [
--    # Fix usage of dsa keys
--    # https://github.com/paramiko/paramiko/pull/1606/
--    (fetchpatch {
--      url = "https://github.com/paramiko/paramiko/commit/18e38b99f515056071fb27b9c1a4f472005c324a.patch";
--      hash = "sha256-bPDghPeLo3NiOg+JwD5CJRRLv2VEqmSx1rOF2Tf8ZDA=";
--    })
--  ];
--
-   build-system = [ setuptools ];
- 
-   dependencies = [
-     bcrypt
-     cryptography
-+    invoke
-     pynacl
-   ];
- 
-@@ -49,7 +40,7 @@ buildPythonPackage rec {
-       gssapi
-     ];
-     ed25519 = [ ];
--    invoke = [ invoke ];
-+    invoke = [ ];
-   };
- 
-   nativeCheckInputs = [
+[1]: https://github.com/riscv-software-src/opensbi/commit/76d7e9b8ee72c226cd8424d5483827bcf4c792fa
+
+Tested on VisionFive 2 from SD boot. (Yes it only works with some microSD cards. Yes I have one of the working ones.)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [X] aarch64-linux (cross to riscv64)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431413
+base-commit: b30e0dfad5919173f1f734587fec64f651d2a55c
