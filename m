@@ -1,27 +1,15 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.15.2 -> 0.16.1
-Date: Wed, 06 Aug 2025 01:55:24 +0000
-Message-ID: <431305.c3157159626@nixpkgs.nixlore.dev>
-In-Reply-To: <431305@nixpkgs.nixlore.dev>
-References: <431305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: 0.9.5 -> 0.9.6
+Date: Wed, 06 Aug 2025 01:55:29 +0000
+Message-ID: <431311.closed.1754445329@nixpkgs.nixlore.dev>
+In-Reply-To: <431311@nixpkgs.nixlore.dev>
+References: <431311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431305#issuecomment-3157159626
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431311
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431305`
-Commit: `1b776b45839087525be56784f48d20e6bee2a398`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-spice
+Closed without merging.
