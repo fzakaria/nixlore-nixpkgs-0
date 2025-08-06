@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/75] python3Packages.aioesphomeapi: 33.1.1 -> 37.2.5
-Date: Wed, 06 Aug 2025 20:29:22 +0000
-Message-ID: <431577.patch.8f8ab0117f27@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/75] python3Packages.aioshelly: 13.7.2 -> 13.8.0
+Date: Wed, 06 Aug 2025 20:29:23 +0000
+Message-ID: <431577.patch.a34b40dec4ac@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/8f8ab0117f2759869948d3c92a5be62c0a62ee73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/a34b40dec4acf333d27ecdc7c1921aa8f490ba40
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/aioesphomeapi/releases/tag/v37.2.5
+https://github.com/home-assistant-libs/aioshelly/releases/tag/13.8.0
 ---
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
+ pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index 6925b95bad85..629aac4e232b 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
+index 0d41b5ac0eed..a9b16bae0e88 100644
+--- a/pkgs/development/python-modules/aioshelly/default.nix
++++ b/pkgs/development/python-modules/aioshelly/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "33.1.1";
-+  version = "37.2.5";
+   pname = "aioshelly";
+-  version = "13.7.2";
++  version = "13.8.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "esphome";
-     repo = "aioesphomeapi";
-     tag = "v${version}";
--    hash = "sha256-vXBTumh1oB1vTVlX4VJvIUTnkYLG9j/8cNuHFQ2PklY=";
-+    hash = "sha256-+l/tEdraTkNt70sjcGpS/e1uEyudEsJdlqgoHPhMNg0=";
+   disabled = pythonOlder "3.11";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "aioshelly";
+     tag = version;
+-    hash = "sha256-8OOg6+oKaeLk2kUJ44ynxuNx1ZGtAydLhgAhM2N9Hn0=";
++    hash = "sha256-SzEoLOjHlXVEB8V1Qc2IcA46YVIQ3w+FGADB5EaIb4k=";
    };
  
-   build-system = [
+   build-system = [ setuptools ];
