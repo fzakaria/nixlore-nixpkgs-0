@@ -1,27 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jol-cli: init at 0.17
-Date: Wed, 06 Aug 2025 20:43:18 +0000
-Message-ID: <430726.rc2258252940@nixpkgs.nixlore.dev>
-In-Reply-To: <430726.rc2258131789@nixpkgs.nixlore.dev>
-References: <430726@nixpkgs.nixlore.dev> <430726.rc2258131789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] sing-box: 1.11.15 -> 1.12.3, nixos/sing-box: add user and group, nixosTests.sing-box: migrate config
+Date: Wed, 06 Aug 2025 20:43:20 +0000
+Message-ID: <430835.r3094209124@nixpkgs.nixlore.dev>
+In-Reply-To: <430835@nixpkgs.nixlore.dev>
+References: <430835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430726#discussion_r2258252940
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430835#pullrequestreview-3094209124
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jo/jol-cli/package.nix b/pkgs/by-name/jo/jol-cli/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  makeWrapper,
-> +}:
-> +
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "jol-cli";
-> +  version = "0.17";
-> +
-> +  src = fetchurl {
-
-I've created #431582 based on your PR for this purpose. Added you to maintainers in case the latter is accepted.
+Otherwise LGTM.
