@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] k3s_1_30: 1.30.14+k3s1 -> 1.30.14+k3s2
-Date: Wed, 06 Aug 2025 18:44:24 +0000
-Message-ID: <431198.merged.1754505864@nixpkgs.nixlore.dev>
-In-Reply-To: <431198@nixpkgs.nixlore.dev>
-References: <431198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert ".devcontainer: nixfmt-rfc-style -> nixfmt"
+Date: Wed, 06 Aug 2025 18:44:28 +0000
+Message-ID: <431258.r3093798296@nixpkgs.nixlore.dev>
+In-Reply-To: <431258@nixpkgs.nixlore.dev>
+References: <431258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431198
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431258#pullrequestreview-3093798296
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 3a20a3794ffec7bd872a307183733421f5968949.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
