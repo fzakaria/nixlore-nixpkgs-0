@@ -1,56 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Contributor documentation for Modular Services
-Date: Wed, 06 Aug 2025 09:14:20 +0000
-Message-ID: <431396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc/reviewing-contributions: Refine the New modules link
+Date: Wed, 06 Aug 2025 09:14:21 +0000
+Message-ID: <431396.patch.87d7f93052a8@nixpkgs.nixlore.dev>
+In-Reply-To: <431396@nixpkgs.nixlore.dev>
+References: <431396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431396/commits/87d7f93052a81dbe0f5578bb22414a10cf8d2734
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Anyone should be able to review this new kind of module
-2. Modular Services is a new feature for an unmerged RFC: manage expectations and avoid imposing any undue load on maintainers; try to help them instead
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ doc/contributing/reviewing-contributions.chapter.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431396
-base-commit: f75ac1c6ef41c461c31b576adb602523cbaf446a
+diff --git a/doc/contributing/reviewing-contributions.chapter.md b/doc/contributing/reviewing-contributions.chapter.md
+index c291ef5b1293..f4a4403c8db3 100644
+--- a/doc/contributing/reviewing-contributions.chapter.md
++++ b/doc/contributing/reviewing-contributions.chapter.md
+@@ -16,7 +16,7 @@ This section has been moved to [nixos/README.md](https://github.com/NixOS/nixpkg
+ 
+ ## New modules {#reviewing-contributions-new-modules}
+ 
+-This section has been moved to [nixos/README.md](https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md).
++This section has been moved to [nixos/README.md](https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#new-modules).
+ 
+ ## Individual maintainer list {#reviewing-contributions-individual-maintainer-list}
+ 
