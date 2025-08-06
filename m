@@ -1,41 +1,86 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/75] python3Packages.gcal-sync: 7.2.0 -> 8.0.0
-Date: Wed, 06 Aug 2025 20:29:33 +0000
-Message-ID: <431577.patch.a9d5acff4865@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/75] python3Package.sentence-stream: init at 1.1.0
+Date: Wed, 06 Aug 2025 20:29:34 +0000
+Message-ID: <431577.patch.e6b338ff7c67@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/a9d5acff486576fbe6c3c075eb1f1bc8d5b8118b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/e6b338ff7c676f14d83db7ff989555643c9d52b6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/allenporter/gcal_sync/releases/tag/8.0.0
 ---
- pkgs/development/python-modules/gcal-sync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../sentence-stream/default.nix               | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sentence-stream/default.nix
 
-diff --git a/pkgs/development/python-modules/gcal-sync/default.nix b/pkgs/development/python-modules/gcal-sync/default.nix
-index ef8337336a79..ded73f1873a6 100644
---- a/pkgs/development/python-modules/gcal-sync/default.nix
-+++ b/pkgs/development/python-modules/gcal-sync/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/sentence-stream/default.nix b/pkgs/development/python-modules/sentence-stream/default.nix
+new file mode 100644
+index 000000000000..3d7d2f8edba3
+--- /dev/null
++++ b/pkgs/development/python-modules/sentence-stream/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  regex,
++  pytest-asyncio,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "sentence-stream";
++  version = "1.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "OHF-Voice";
++    repo = "sentence-stream";
++    tag = "v${version}";
++    hash = "sha256-2jEEytDa8LIkwoYV5MXuA9mpEFrZYymtdxj0vgMAiWo=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    regex
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "sentence_stream"
++  ];
++
++  meta = {
++    description = "A small sentence splitter for text streams";
++    homepage = "https://github.com/OHF-Voice/sentence-stream";
++    changelog = "https://github.com/OHF-Voice/sentence-stream/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b1cc0ff1a562..bb1a3d6e0f12 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16272,6 +16272,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "gcal-sync";
--  version = "7.2.0";
-+  version = "8.0.0";
-   pyproject = true;
+   sentence-splitter = callPackage ../development/python-modules/sentence-splitter { };
  
-   disabled = pythonOlder "3.10";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "allenporter";
-     repo = "gcal_sync";
-     tag = version;
--    hash = "sha256-cdQwjjZNQlIj6oN4kJ53B576pKkLeYiXjGWqMB/EReU=";
-+    hash = "sha256-+L34vKV7xCD+Jj47WrQufzLZddPhhKWaSMo1UQKeHRY=";
-   };
++  sentence-stream = callPackage ../development/python-modules/sentence-stream { };
++
+   sentence-transformers = callPackage ../development/python-modules/sentence-transformers { };
  
-   build-system = [ setuptools ];
+   sentencepiece = callPackage ../development/python-modules/sentencepiece {
