@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] magma: move to by-name, cleanup
-Date: Wed, 06 Aug 2025 07:47:38 +0000
-Message-ID: <431381.r3090975625@nixpkgs.nixlore.dev>
-In-Reply-To: <431381@nixpkgs.nixlore.dev>
-References: <431381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.11.0 -> 0.11.3
+Date: Wed, 06 Aug 2025 07:50:51 +0000
+Message-ID: <431380.c3157895185@nixpkgs.nixlore.dev>
+In-Reply-To: <431380@nixpkgs.nixlore.dev>
+References: <431380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431381#pullrequestreview-3090975625
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431380#issuecomment-3157895185
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+https://discourse.nixos.org/t/no-more-ci-builds/67654/1
