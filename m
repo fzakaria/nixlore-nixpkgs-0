@@ -1,34 +1,20 @@
-From: "hex-64" <hex-64@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: Pomotroid
-Date: Wed, 06 Aug 2025 21:39:17 +0000
-Message-ID: <431591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lunatask: 2.1.3 -> 2.1.5
+Date: Wed, 06 Aug 2025 21:44:22 +0000
+Message-ID: <431592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431591
-X-GitHub-Login: hex-64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431592
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Project description
+Bot-based backport to `release-25.05`, triggered by a label in #431244.
 
-Pomotroid is a simple and configurable Pomodoro timer. It aims to provide a visually-pleasing and reliable way to track productivity using the Pomodoro Technique.
-
--     Customize times and number of rounds (persistent)
--     Charming timer alert sounds (optional)
--     Desktop notifications (optional)
--     Minimize to tray (optional)
--     Several themes included with the ability to create custom themes.
--     Timer activity logging.
-
-Metadata
-
-    homepage URL: https://github.com/Splode/pomotroid
-    source URL: https://github.com/Splode/pomotroid
-    license: MIT license 
-    platforms: All
-
-Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [issues you find important](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/431591
+GitHub: https://github.com/NixOS/nixpkgs/pull/431592
+base-commit: 08ff218c6ceddfd9fe03a1ea3cffc9ba97ab09c0
