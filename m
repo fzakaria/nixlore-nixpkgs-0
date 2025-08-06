@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gildas: 20250701_b -> 20250801_a
-Date: Wed, 06 Aug 2025 09:49:37 +0000
-Message-ID: <431403.patch.0cad3db9f9f7@nixpkgs.nixlore.dev>
-In-Reply-To: <431403@nixpkgs.nixlore.dev>
-References: <431403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cnvkit: fix build error and failing tests
+Date: Wed, 06 Aug 2025 09:50:39 +0000
+Message-ID: <431215.c3158840896@nixpkgs.nixlore.dev>
+In-Reply-To: <431215@nixpkgs.nixlore.dev>
+References: <431215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431403/commits/0cad3db9f9f77b811be1e5ce46cb1fcf44087b8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431215#issuecomment-3158840896
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gildas/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gi/gildas/package.nix b/pkgs/by-name/gi/gildas/package.nix
-index cda086308492..00875aa7b0d5 100644
---- a/pkgs/by-name/gi/gildas/package.nix
-+++ b/pkgs/by-name/gi/gildas/package.nix
-@@ -24,8 +24,8 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  srcVersion = "jul25b";
--  version = "20250701_b";
-+  srcVersion = "aug25a";
-+  version = "20250801_a";
-   pname = "gildas";
- 
-   src = fetchurl {
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-       "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.xz"
-       "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.xz"
-     ];
--    hash = "sha256-TU9UdvyzlIWGJWAAJIIGBO5NgXuKDYTdjHhFHRwTagU=";
-+    hash = "sha256-SqUE/cu23+i7QuGw7LFnLfP1hViUW4moJKfshu/3yXI=";
-   };
- 
-   nativeBuildInputs = [
+No, it was committed by mistake. Here's the new version.
