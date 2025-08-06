@@ -1,39 +1,22 @@
-From: "Dominic" <email@dwrege.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 141.0-1 -> 141.0.2-1
-Date: Wed, 06 Aug 2025 16:14:39 +0000
-Message-ID: <431490.patch.7d0f80c216b7@nixpkgs.nixlore.dev>
-In-Reply-To: <431490@nixpkgs.nixlore.dev>
-References: <431490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval/compare: don't treat renames as rebuilds
+Date: Wed, 06 Aug 2025 16:16:21 +0000
+Message-ID: <431448.rc2257677477@nixpkgs.nixlore.dev>
+In-Reply-To: <431448.rc2257641306@nixpkgs.nixlore.dev>
+References: <431448@nixpkgs.nixlore.dev> <431448.rc2257641306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431490/commits/7d0f80c216b788bcbb7fee206296d7d75fee2c62
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431448#discussion_r2257677477
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/ci/eval/diff.nix b/ci/eval/diff.nix
+> @@ -35,6 +44,7 @@ let
+>          # Filter out attributes that are the same as the new value
+>          && (v != (new.${n}))
+>        ) old;
+> +      rebuilds = filterKeys (_: v: lib.any (v': !(oldOutputs ? ${v'})) (lib.attrValues v)) new;
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 0bf3592670b1..97ba907c5420 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "141.0-1",
-+  "packageVersion": "141.0.2-1",
-   "source": {
--    "rev": "141.0-1",
--    "hash": "sha256-sgs/96soNX6kHWzXSZW0Hkh5lBoMffRMhlOa3BJoY6I="
-+    "rev": "141.0.2-1",
-+    "hash": "sha256-M4RQcpIk4jjcSUFwMI5fPi7frMOEM4+FSpbqNiXxOVc="
-   },
-   "firefox": {
--    "version": "141.0",
--    "hash": "sha512-vWmYvOknxbXBhlN71BR1/J44CYKc6tsid7s4LQLTeA0qXldJSHVnp1t8njcm+XZixOwokkvEkcWj8h4uxIKNYw=="
-+    "version": "141.0.2",
-+    "hash": "sha512-bRVSvGTZFeeEpdVgyLs1pTCPNevNJVKwJ/gPlQx/DGJ8ykaweWz24X2PUMgub3Cj7BFHHODgWHlPUAt7FeF7Qw=="
-   }
- }
+Added *some* comment, but not sure whether that's helpful, yet.
