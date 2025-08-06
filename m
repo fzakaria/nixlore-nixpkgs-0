@@ -1,163 +1,59 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] grc: move to by-name
-Date: Wed, 06 Aug 2025 19:19:09 +0000
-Message-ID: <431546.patch.6bb7ba540ca0@nixpkgs.nixlore.dev>
-In-Reply-To: <431546@nixpkgs.nixlore.dev>
-References: <431546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.blockbuster: 1.5.23 -> 1.5.25
+Date: Wed, 06 Aug 2025 19:19:17 +0000
+Message-ID: <431547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431546/commits/6bb7ba540ca0b592a95311605947949d437ee319
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431547
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grc/package.nix | 58 +++++++++++++++++++++++++++++++++
- pkgs/tools/misc/grc/default.nix | 58 ---------------------------------
- pkgs/top-level/all-packages.nix |  2 --
- 3 files changed, 58 insertions(+), 60 deletions(-)
- create mode 100644 pkgs/by-name/gr/grc/package.nix
- delete mode 100644 pkgs/tools/misc/grc/default.nix
+Minor update (tag-only) that only requires `forbiddenfruit` if `cpython` is used.
 
-diff --git a/pkgs/by-name/gr/grc/package.nix b/pkgs/by-name/gr/grc/package.nix
-new file mode 100644
-index 000000000000..d5a7dc67a3e8
---- /dev/null
-+++ b/pkgs/by-name/gr/grc/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  installShellFiles,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "grc";
-+  version = "1.13";
-+  format = "other";
-+
-+  src = fetchFromGitHub {
-+    owner = "garabik";
-+    repo = "grc";
-+    rev = "v${version}";
-+    sha256 = "1h0h88h484a9796hai0wasi1xmjxxhpyxgixn6fgdyc5h69gv8nl";
-+  };
-+
-+  postPatch = ''
-+    for f in grc grcat; do
-+      substituteInPlace $f \
-+        --replace /usr/local/ $out/
-+    done
-+
-+    # Support for absolute store paths.
-+    substituteInPlace grc.conf \
-+      --replace "^([/\w\.]+\/)" "^([/\w\.\-]+\/)"
-+  '';
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    ./install.sh "$out" "$out"
-+    installShellCompletion --zsh --name _grc _grc
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "http://kassiopeia.juls.savba.sk/~garabik/software/grc.html";
-+    description = "Generic text colouriser";
-+    longDescription = ''
-+      Generic Colouriser is yet another colouriser (written in Python) for
-+      beautifying your logfiles or output of commands.
-+    '';
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [
-+      azahi
-+      lovek323
-+      peterhoeg
-+    ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "grc";
-+  };
-+}
-diff --git a/pkgs/tools/misc/grc/default.nix b/pkgs/tools/misc/grc/default.nix
-deleted file mode 100644
-index d5a7dc67a3e8..000000000000
---- a/pkgs/tools/misc/grc/default.nix
-+++ /dev/null
-@@ -1,58 +0,0 @@
--{
--  lib,
--  python3Packages,
--  fetchFromGitHub,
--  installShellFiles,
--}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "grc";
--  version = "1.13";
--  format = "other";
--
--  src = fetchFromGitHub {
--    owner = "garabik";
--    repo = "grc";
--    rev = "v${version}";
--    sha256 = "1h0h88h484a9796hai0wasi1xmjxxhpyxgixn6fgdyc5h69gv8nl";
--  };
--
--  postPatch = ''
--    for f in grc grcat; do
--      substituteInPlace $f \
--        --replace /usr/local/ $out/
--    done
--
--    # Support for absolute store paths.
--    substituteInPlace grc.conf \
--      --replace "^([/\w\.]+\/)" "^([/\w\.\-]+\/)"
--  '';
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  installPhase = ''
--    runHook preInstall
--
--    ./install.sh "$out" "$out"
--    installShellCompletion --zsh --name _grc _grc
--
--    runHook postInstall
--  '';
--
--  meta = {
--    homepage = "http://kassiopeia.juls.savba.sk/~garabik/software/grc.html";
--    description = "Generic text colouriser";
--    longDescription = ''
--      Generic Colouriser is yet another colouriser (written in Python) for
--      beautifying your logfiles or output of commands.
--    '';
--    license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [
--      azahi
--      lovek323
--      peterhoeg
--    ];
--    platforms = lib.platforms.unix;
--    mainProgram = "grc";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dbe645cdad36..7ac9c28a4466 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1721,8 +1721,6 @@ with pkgs;
- 
-   guglielmo = libsForQt5.callPackage ../applications/radio/guglielmo { };
- 
--  grc = callPackage ../tools/misc/grc { };
--
-   gremlin-console = callPackage ../applications/misc/gremlin-console {
-     openjdk = openjdk11;
-   };
+Was updated on PyPi so packages are starting to depend on this version.
+
+https://github.com/cbornet/blockbuster/compare/v1.5.23...v1.5.25
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431547
+base-commit: 7b71e8adc01951494c20f2ce9eeb4ce6528171d4
