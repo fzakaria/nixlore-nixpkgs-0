@@ -1,15 +1,20 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/cosmic: random moments where screen gets locked
-Date: Wed, 06 Aug 2025 15:42:20 +0000
-Message-ID: <430719.c3160679515@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 16:22:09 +0000
+Message-ID: <430719.c3160805375@nixpkgs.nixlore.dev>
 In-Reply-To: <430719@nixpkgs.nixlore.dev>
 References: <430719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430719#issuecomment-3160679515
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430719#issuecomment-3160805375
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm... did you set an environment variable or something like that so that cosmic is printing some stuff to the logs?
+Nope, I'm just using the standard
+
+```
+services.displayManager.cosmic-greeter.enable = true;
+services.desktopManager.cosmic.enable = true;
+```
