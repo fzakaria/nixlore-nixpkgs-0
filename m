@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veloren: fixup
-Date: Wed, 06 Aug 2025 22:23:04 +0000
-Message-ID: <431367.c3161812296@nixpkgs.nixlore.dev>
-In-Reply-To: <431367@nixpkgs.nixlore.dev>
-References: <431367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.05] cargo-tauri: 2.6.2 -> 2.7.1
+Date: Wed, 06 Aug 2025 22:28:49 +0000
+Message-ID: <431419.merged.1754519329@nixpkgs.nixlore.dev>
+In-Reply-To: <431419@nixpkgs.nixlore.dev>
+References: <431419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431367#issuecomment-3161812296
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431419
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #431601
+Merged into release-25.05 as 21e29e50bb19317196871e37869dc60b080117be.
