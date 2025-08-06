@@ -1,13 +1,13 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Improve `security.audit{,d}`
-Date: Wed, 06 Aug 2025 10:59:16 +0000
-Message-ID: <429553.rc2256793240@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 11:12:32 +0000
+Message-ID: <429553.rc2256821207@nixpkgs.nixlore.dev>
 In-Reply-To: <429553.rc2244821357@nixpkgs.nixlore.dev>
 References: <429553@nixpkgs.nixlore.dev> <429553.rc2244821357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429553#discussion_r2256793240
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429553#discussion_r2256821207
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    config = lib.mkIf config.security.auditd.enable {
 > -    boot.kernelParams = [ "audit=1" ];
 
-We should just add the kernelParam back. But to the `audit` module and not the audit*d* module!.
+huh? No that makes little sense. `auditd` is there for the userspace auditing, our `audit` module is *only* there for rules. And you can enable audit(d) without adding any rules.
