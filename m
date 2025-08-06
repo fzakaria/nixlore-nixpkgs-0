@@ -1,56 +1,68 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jami: build with system zxing-cpp
-Date: Wed, 06 Aug 2025 14:41:35 +0000
-Message-ID: <431474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jami: use md4c, html-tidy, hunspell and zxing-cpp from nixpkgs
+Date: Wed, 06 Aug 2025 14:41:36 +0000
+Message-ID: <431474.patch.225cbfd411d3@nixpkgs.nixlore.dev>
+In-Reply-To: <431474@nixpkgs.nixlore.dev>
+References: <431474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431474/commits/225cbfd411d3082eb59052653af1628db10f810f
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close https://github.com/NixOS/nixpkgs/issues/431204
-
-## Things done
-See https://git.jami.net/savoirfairelinux/jami-client-qt/-/issues/2073. Somehow the embeded zxing-cpp doesn't work because the libZXing.so is not installed.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../networking/instant-messengers/jami/default.nix     | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431474
-base-commit: a95d18749510a441f59e3413b74f68e67a70462e
+diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
+index 9dbc67d77a4f..26ca498f87ba 100644
+--- a/pkgs/applications/networking/instant-messengers/jami/default.nix
++++ b/pkgs/applications/networking/instant-messengers/jami/default.nix
+@@ -45,6 +45,9 @@
+   qttools, # for translations
+   wrapQtAppsHook,
+   libnotify,
++  md4c,
++  html-tidy,
++  hunspell,
+   qt5compat,
+   qtbase,
+   qtdeclarative,
+@@ -56,6 +59,7 @@
+   qtwebengine,
+   qtwebchannel,
+   wrapGAppsHook3,
++  zxing-cpp,
+   withWebengine ? true,
+ 
+   # for pjsip
+@@ -241,6 +245,8 @@ stdenv.mkDerivation rec {
+     sed -i -e '/GIT_REPOSITORY/,+1c SOURCE_DIR ''${CMAKE_CURRENT_SOURCE_DIR}/qwindowkit' extras/build/cmake/contrib_tools.cmake
+     sed -i -e 's/if(DISTRO_NEEDS_QMSETUP_PATCH)/if(TRUE)/' CMakeLists.txt
+     cp -R --no-preserve=mode,ownership ${qwindowkit-src} qwindowkit
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'add_subdirectory(3rdparty/zxing-cpp EXCLUDE_FROM_ALL)' 'find_package(ZXing)'
+   '';
+ 
+   preConfigure = ''
+@@ -265,7 +271,10 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     ffmpeg_6
++    html-tidy
++    hunspell
+     libnotify
++    md4c
+     networkmanager
+     qtbase
+     qt5compat
+@@ -276,6 +285,7 @@ stdenv.mkDerivation rec {
+     qtpositioning
+     qtsvg
+     qtwebchannel
++    zxing-cpp
+   ]
+   ++ lib.optionals withWebengine [ qtwebengine ];
+ 
