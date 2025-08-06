@@ -1,31 +1,17 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.cuda_cudart: move *.pc file to lib/pkgconfig
-Date: Wed, 06 Aug 2025 20:43:51 +0000
-Message-ID: <431583.patch.c0396c00111a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] cudaPackages.cuda_cudart: move *.pc file to lib/pkgconfig
+Date: Wed, 06 Aug 2025 20:44:41 +0000
+Message-ID: <431583.r3094218898@nixpkgs.nixlore.dev>
 In-Reply-To: <431583@nixpkgs.nixlore.dev>
 References: <431583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431583/commits/c0396c00111ac483d7e8e57fae9eb77ca4f8f7d4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431583#pullrequestreview-3094218898
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52fb9ff20eecd6a39358338979120aa627d24df8)
----
- pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix b/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
-index 18d51bd2774d..d95b014cdca6 100644
---- a/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
-+++ b/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
-@@ -29,6 +29,7 @@ prevAttrs: {
-     '';
- 
-   postFixup = prevAttrs.postFixup or "" + ''
-+    mv "''${!outputDev}/share" "''${!outputDev}/lib"
-     moveToOutput lib/stubs "$stubs"
-     ln -s "$stubs"/lib/stubs/* "$stubs"/lib/
-     ln -s "$stubs"/lib/stubs "''${!outputLib}/lib/stubs"
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
