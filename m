@@ -1,20 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] wordpress: 6.8.1 -> 6.8.2
-Date: Wed, 06 Aug 2025 00:30:55 +0000
-Message-ID: <431306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordpress: 6.8.1 -> 6.8.2
+Date: Wed, 06 Aug 2025 00:30:56 +0000
+Message-ID: <431306.patch.bd83070f3486@nixpkgs.nixlore.dev>
+In-Reply-To: <431306@nixpkgs.nixlore.dev>
+References: <431306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431306/commits/bd83070f34860b8d49b8f209f7d5208a5cee4281
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #426399.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8900b9d7245e8f70a85f7d871e5f8fa512bc29f5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/431306
-base-commit: 93bb97a67a85cf75686036684482305aeb28328f
+ pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index 962f5bb20c7b..fc3422913324 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -6,7 +6,7 @@ builtins.mapAttrs (_: callPackage ./generic.nix) rec {
+     hash = "sha256-z9nIPPqd2gNRiY6ptz9YmVyBeZSlQkvhh3f4PohqPPY=";
+   };
+   wordpress_6_8 = {
+-    version = "6.8.1";
+-    hash = "sha256-PGVNB5vELE6C/yCmlIxFYpPhBLZ2L/fJ/JSAcbMxAyg=";
++    version = "6.8.2";
++    hash = "sha256-2Fpy45K/6GaBazwuvGpEaZByqlDMOmIPHE7S8TtkXis=";
+   };
+ }
