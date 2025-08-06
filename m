@@ -1,17 +1,17 @@
-From: "lagerstrom" <lagerstrom@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feishin: 0.12.6 -> 0.20.0
-Date: Wed, 06 Aug 2025 12:09:54 +0000
-Message-ID: <428283.c3159905502@nixpkgs.nixlore.dev>
-In-Reply-To: <428283@nixpkgs.nixlore.dev>
-References: <428283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.326.0 -> 2.327.1
+Date: Wed, 06 Aug 2025 12:57:26 +0000
+Message-ID: <428331.r3092425237@nixpkgs.nixlore.dev>
+In-Reply-To: <428331@nixpkgs.nixlore.dev>
+References: <428331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428283#issuecomment-3159905502
-X-GitHub-Login: lagerstrom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428331#pullrequestreview-3092425237
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yunfachi have removed `version` from let-statement and squashed all commits into 695555c. Please let me know if there are any other updates I need to do. 
+Approved.
 
-Thank you
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
