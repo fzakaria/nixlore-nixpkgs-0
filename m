@@ -1,56 +1,45 @@
-From: "c4patino" <c4patino@users.noreply.github.com>
+From: "C4 Patino" <c4patino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] teamviewer: 15.67.4 -> 15.68.5 and updateScript fix
-Date: Wed, 06 Aug 2025 18:06:55 +0000
-Message-ID: <431523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teamviewer: 15.67.4 -> 15.68.5
+Date: Wed, 06 Aug 2025 18:06:56 +0000
+Message-ID: <431523.patch.b7dac30bd414@nixpkgs.nixlore.dev>
+In-Reply-To: <431523@nixpkgs.nixlore.dev>
+References: <431523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431523/commits/b7dac30bd41462e4e63b8f3ccbb991d3ac7012c7
 X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating teamviewer version from 15.67.4 -> 15..68.5. Also fixed updateScript to properly update the aarch64-linux hash as well. 
-
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/networking/remote/teamviewer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431523
-base-commit: bac4482d07d6be2a92867274038bc872cf225811
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index 3c47447353cf..b818a4d19f93 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -30,7 +30,7 @@ mkDerivation rec {
+     "out"
+     "dev"
+   ];
+-  version = "15.67.4";
++  version = "15.68.5";
+ 
+   src =
+     let
+@@ -39,11 +39,11 @@ mkDerivation rec {
+     {
+       x86_64-linux = fetchurl {
+         url = "${base_url}/teamviewer_${version}_amd64.deb";
+-        hash = "sha256-ibKRYgsvBmh18LfG29ve/yrDEFTdgsNZ3kJu8YkMbsw=";
++        hash = "sha256-+MTp2ArZTcGFr1YwHIRfBIpjkRm0i9C1Pt5TzDE1SNE=";
+       };
+       aarch64-linux = fetchurl {
+         url = "${base_url}/teamviewer_${version}_arm64.deb";
+-        hash = "sha256-MDNxqmu4dJA6dWKy8EFNOy2V253+UgsYwmZ3RidQqFE=";
++        hash = "sha256-3IVZya1WTGl2AtQ2F9jyX2sDLBa2L2/sfsszhyvzu4A=";
+       };
+     }
+     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
