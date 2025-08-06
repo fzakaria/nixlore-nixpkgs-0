@@ -1,13 +1,13 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] picocrypt: 1.48 -> 1.49
-Date: Wed, 06 Aug 2025 03:27:11 +0000
-Message-ID: <430820.rc2255772520@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 03:28:06 +0000
+Message-ID: <430820.rc2255774783@nixpkgs.nixlore.dev>
 In-Reply-To: <430820.rc2255735763@nixpkgs.nixlore.dev>
 References: <430820@nixpkgs.nixlore.dev> <430820.rc2255735763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430820#discussion_r2255772520
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430820#discussion_r2255774783
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      "-s"
 > -    "-w"
 
-As I understand it, `-s` is used to minimize the binary size, and `-w` provides additional minimization.
-Upstream also keeps same flags in their build steps.
-
-https://github.com/Picocrypt/Picocrypt/blob/0cbeab04b6268c008f8ed79154ee480339964250/.github/workflows/build-linux.yml#L39
-https://github.com/Picocrypt/Picocrypt/blob/0cbeab04b6268c008f8ed79154ee480339964250/src/README.md?plain=1#L26
+I will revert it then. And update the license: https://github.com/Picocrypt/Picocrypt/commit/0cbeab04b6268c008f8ed79154ee480339964250
