@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/75] python3Packages.bleak: 0.22.3 -> 1.0.1
-Date: Wed, 06 Aug 2025 20:29:26 +0000
-Message-ID: <431577.patch.878d934e4d19@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/75] python3Packages.bluetooth-adapters: 0.21.4 -> 2.0.0
+Date: Wed, 06 Aug 2025 20:29:27 +0000
+Message-ID: <431577.patch.6b8182f64a83@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/878d934e4d194d2b2daa6736ebf06ea07b0fdd1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/6b8182f64a8326c9ed80f38c69b9c3a5f14ce668
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hbldh/bleak/blob/v1.0.1/CHANGELOG.rst
+https://github.com/bluetooth-devices/bluetooth-adapters/blob/v2.0.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/bleak/default.nix | 4 ++--
+ .../development/python-modules/bluetooth-adapters/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
-index 682d474e30ff..6a558e4aa620 100644
---- a/pkgs/development/python-modules/bleak/default.nix
-+++ b/pkgs/development/python-modules/bleak/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/bluetooth-adapters/default.nix b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+index 25b04c4ecfba..cef044feb4af 100644
+--- a/pkgs/development/python-modules/bluetooth-adapters/default.nix
++++ b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "bleak";
--  version = "0.22.3";
-+  version = "1.0.1";
-   format = "pyproject";
+   pname = "bluetooth-adapters";
+-  version = "0.21.4";
++  version = "2.0.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "hbldh";
-     repo = "bleak";
+   disabled = pythonOlder "3.9";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = "bluetooth-adapters";
      tag = "v${version}";
--    hash = "sha256-kPeKQcJETZE6+btQsmCgb37yRI2Klg0lZ1ZIrm8ODow=";
-+    hash = "sha256-JHTyTHMMZDD75baQK3nf4R+8eW0Tt62CMTXb8eRKp94=";
+-    hash = "sha256-JUh4v9YeqMeecJh/eTpmLMwNsxbc/oqZY2CrEJUO418=";
++    hash = "sha256-0WZ6M/e5HLG1jS635Ir9eSGUW/2+YdU0tfszt+gM/qo=";
    };
  
-   postPatch = ''
+   outputs = [
