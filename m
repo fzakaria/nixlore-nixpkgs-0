@@ -1,72 +1,39 @@
 From: "ProxyVT" <tikit.us@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] qmplay2: pin vulkan-headers dependency to specific version
-Date: Wed, 06 Aug 2025 09:55:07 +0000
-Message-ID: <431405.patch.839adf42dfea@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] qmplay2: 25.01.19 -> 25.06.27
+Date: Wed, 06 Aug 2025 09:55:08 +0000
+Message-ID: <431405.patch.f3b7f6ac2085@nixpkgs.nixlore.dev>
 In-Reply-To: <431405@nixpkgs.nixlore.dev>
 References: <431405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431405/commits/839adf42dfea5e944f28868d867307dfd1079f40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431405/commits/f3b7f6ac2085fba26f9bdf5a594808cb2750432b
 X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This prevents compilation issues with QmVk library, as it is hardcoded for a specific version of Vulkan-Headers (the package repo uses 1.3.277). I chose version 1.3.300 as it is the latest version that doesn't cause build failures due to changes in the Vulkan SDK that are incompatible with QmVk.
-
-Additionally, version control will help with debugging potential problems that may arise from future updates.
+Fixes #380869
 ---
- pkgs/by-name/qm/qmplay2/package.nix |  5 ++++-
- pkgs/by-name/qm/qmplay2/sources.nix | 16 ++++++++++++++++
- 2 files changed, 20 insertions(+), 1 deletion(-)
+ pkgs/by-name/qm/qmplay2/sources.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qm/qmplay2/package.nix b/pkgs/by-name/qm/qmplay2/package.nix
-index d5e1985bc0d0..5ce404e93cbc 100644
---- a/pkgs/by-name/qm/qmplay2/package.nix
-+++ b/pkgs/by-name/qm/qmplay2/package.nix
-@@ -29,6 +29,9 @@
- 
- let
-   sources = callPackage ./sources.nix { };
-+  vulkan-headers-qmplay2 = vulkan-headers.overrideAttrs (oldAttrs: {
-+    inherit (sources.vulkan-headers-qmplay2) version src;
-+  });
- in
- assert lib.elem qtVersion [
-   "5"
-@@ -68,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libva
-     libxcb
-     taglib
--    vulkan-headers
-+    vulkan-headers-qmplay2
-     vulkan-tools
-   ]
-   ++ lib.optionals (qtVersion == "6") [
 diff --git a/pkgs/by-name/qm/qmplay2/sources.nix b/pkgs/by-name/qm/qmplay2/sources.nix
-index 0e1ce2b25c9e..636563586a9d 100644
+index 636563586a9d..58ab4a6cb99d 100644
 --- a/pkgs/by-name/qm/qmplay2/sources.nix
 +++ b/pkgs/by-name/qm/qmplay2/sources.nix
-@@ -17,6 +17,22 @@
-     in
-     self;
+@@ -5,13 +5,13 @@
+     let
+       self = {
+         pname = "qmplay2";
+-        version = "25.01.19";
++        version = "25.06.27";
  
-+  vulkan-headers-qmplay2 =
-+    let
-+      self = {
-+        pname = "vulkan-headers";
-+        version = "1.3.300";
-+
-+        src = fetchFromGitHub {
-+          owner = "KhronosGroup";
-+          repo = "Vulkan-Headers";
-+          tag = "v${self.version}";
-+          hash = "sha256-6J+6yvbEQXLY+Wkf1pWKtUAZGbe5Tc01uVh3Wqmk2+8=";
-+        };
-+      };
-+    in
-+    self;
-+
-   qmvk = {
-     pname = "qmvk";
-     version = "0-unstable-2025-06-05";
+         src = fetchFromGitHub {
+           owner = "zaps166";
+           repo = "QMPlay2";
+           tag = self.version;
+-          hash = "sha256-Of/zEQ6o2J/wXfAoY10IPtCaMaSk8ux8L6MrimeMWVA=";
++          hash = "sha256-+kDaRKwXOHnHje1RntC9y9xiTaMzs8SGMLVoJ+6IDNk=";
+         };
+       };
+     in
