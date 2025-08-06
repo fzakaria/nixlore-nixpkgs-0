@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openai: 1.99.0 -> 1.99.1
-Date: Wed, 06 Aug 2025 22:29:35 +0000
-Message-ID: <431514.merged.1754519375@nixpkgs.nixlore.dev>
-In-Reply-To: <431514@nixpkgs.nixlore.dev>
-References: <431514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.4.2 -> 4.4.3
+Date: Wed, 06 Aug 2025 22:52:27 +0000
+Message-ID: <431220.r3094535868@nixpkgs.nixlore.dev>
+In-Reply-To: <431220@nixpkgs.nixlore.dev>
+References: <431220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431514
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431220#pullrequestreview-3094535868
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8da29cf9d4848db55eff79a1d9448281b7017790.
+Approved.
+
+Tests pass for me on x86_64-linux
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
