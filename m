@@ -1,32 +1,67 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libx11: fix libxcb not being in propagatedBuildInputs
-Date: Wed, 06 Aug 2025 12:18:51 +0000
-Message-ID: <431322.c3159932450@nixpkgs.nixlore.dev>
-In-Reply-To: <431322@nixpkgs.nixlore.dev>
-References: <431322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 138.0.7204.183 -> 139.0.7258.66
+Date: Wed, 06 Aug 2025 12:21:50 +0000
+Message-ID: <431319.r3092281320@nixpkgs.nixlore.dev>
+In-Reply-To: <431319@nixpkgs.nixlore.dev>
+References: <431319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431322#issuecomment-3159932450
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431319#pullrequestreview-3092281320
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it actually correct for libx11 to propagate libxcb? i.e., do all users of libx11 also need libxcb, always? If not, the right thing to do is to add the missing libxcb dependency in the places that need it.
+Approved.
 
-i think it is because `x11-xcb.pc` has xcb in requires:
+```bash
+# nix-build -A chromedriver -A nixosTests.chromium --system aarch64-linux
+/nix/store/myhzbily4fya31wvy8c31rnjnzl3xfh6-chromedriver-unwrapped-139.0.7258.66
+/nix/store/p15f5zg903zzbcvhp1pq001qs0bb6mnh-vm-test-run-chromium-stable
+
+# nix-build -A nixosTests.chromium --system x86_64-linux
+/nix/store/x0j6w57gll2hapy17wkc58zhqbzix055-vm-test-run-chromium-stable
 ```
-prefix=/nix/store/pahwl2rq51dmwrn8czks27yy3sa3byg9-libX11-1.8.12
-exec_prefix=${prefix}
-libdir=/nix/store/pahwl2rq51dmwrn8czks27yy3sa3byg9-libX11-1.8.12/lib
-includedir=/nix/store/b5i8r0l5bnaj8khjz4lsmsdph8dkha3s-libX11-1.8.12-dev/include
+## `nixpkgs-review` result
 
-Name: X11 XCB
-Description: X Library XCB interface
-Version: 1.8.12
-Requires: x11 xcb 
-Cflags: -I${includedir}
-Libs: -L${libdir} -lX11-xcb
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-this is also why `builder.sh` propagates libxcb
+Command: `nixpkgs-review pr 431319`
+Commit: `0ae3270e59e3b221a2ccbd9579527c0666263804`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 24 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
