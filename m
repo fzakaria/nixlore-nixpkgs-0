@@ -1,41 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upscaler: 1.5.2 -> 1.6.0
-Date: Wed, 06 Aug 2025 08:00:21 +0000
-Message-ID: <431386.patch.28e6748d6644@nixpkgs.nixlore.dev>
-In-Reply-To: <431386@nixpkgs.nixlore.dev>
-References: <431386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] bign-handheld-thumbnailer: 1.1.2 -> 1.1.3
+Date: Wed, 06 Aug 2025 08:00:49 +0000
+Message-ID: <431387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431386/commits/28e6748d664460228b8e850814b7f07a373ce2f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431387
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ee5f6fed639afd8f80ec5aea298cf00af95ce23)
----
- pkgs/by-name/up/upscaler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #426960.
 
-diff --git a/pkgs/by-name/up/upscaler/package.nix b/pkgs/by-name/up/upscaler/package.nix
-index 9d25e57aef0a..4a7d059b1aeb 100644
---- a/pkgs/by-name/up/upscaler/package.nix
-+++ b/pkgs/by-name/up/upscaler/package.nix
-@@ -18,7 +18,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "upscaler";
--  version = "1.5.2";
-+  version = "1.6.0";
- 
-   pyproject = false; # meson instead of pyproject
- 
-@@ -27,7 +27,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "World";
-     repo = "Upscaler";
-     rev = version;
--    hash = "sha256-QpKeu4k31BKcpPFLvb4iuFMdE3IwQARCDXTqWhWhBM0=";
-+    hash = "sha256-OsycWrMR/SEZTlNQFd0wKF4CQNXKV/mBHaqiliMFw00=";
-   };
- 
-   passthru.updateScript = gitUpdater { };
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431387
+base-commit: 765eb776c4ba28d293eeb647fb1634970e37f8d4
