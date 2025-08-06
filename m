@@ -1,97 +1,53 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.langgraph-cli: enable 'inmem' optional dependancy
-Date: Wed, 06 Aug 2025 19:52:27 +0000
-Message-ID: <431562.patch.19f0381dbc99@nixpkgs.nixlore.dev>
-In-Reply-To: <431562@nixpkgs.nixlore.dev>
-References: <431562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] igs-client: init at 0-unstable-2025-07-14
+Date: Wed, 06 Aug 2025 19:53:55 +0000
+Message-ID: <431563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431562/commits/19f0381dbc99a1f395011b782c1bd4511db1144a
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431563
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langgraph-cli/default.nix  | 22 ++++++++++---------
- .../langgraph-runtime-inmem/default.nix       | 14 +++++-------
- 2 files changed, 18 insertions(+), 18 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/langgraph-cli/default.nix b/pkgs/development/python-modules/langgraph-cli/default.nix
-index faaab1ce7e80..f395d6b61d2c 100644
---- a/pkgs/development/python-modules/langgraph-cli/default.nix
-+++ b/pkgs/development/python-modules/langgraph-cli/default.nix
-@@ -8,7 +8,10 @@
- 
-   # dependencies
-   click,
-+  langgraph,
-+  langgraph-runtime-inmem,
-   langgraph-sdk,
-+  python-dotenv,
- 
-   # testing
-   pytest-asyncio,
-@@ -40,21 +43,20 @@ buildPythonPackage rec {
-     langgraph-sdk
-   ];
- 
--  # Not yet. Depemnds on `langgraph-runtime-inmem` which isn't in github yet
--  # https://github.com/langchain-ai/langgraph/issues/5802
--  # optional-dependencies = {
--  #   "inmem" = [
--  #     langgraph-api
--  #     langgraph-runtime-inmem
--  #     python-dotenv
--  #   ]
--  # }
-+  optional-dependencies = {
-+    "inmem" = [
-+      langgraph
-+      langgraph-runtime-inmem
-+      python-dotenv
-+    ];
-+  };
- 
-   nativeCheckInputs = [
-     pytest-asyncio
-     pytestCheckHook
-     docker-compose
--  ];
-+  ]
-+  ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
-   enabledTestPaths = [ "tests/unit_tests" ];
- 
-diff --git a/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix b/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-index 3dd52a5f6c7b..87d660138956 100644
---- a/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-+++ b/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-@@ -23,14 +23,6 @@ buildPythonPackage rec {
-     hash = "sha256-chPmwJ+tUJoRK5xX9+r6mbYf95ZbX4Z3mP6Ra19nBxM=";
-   };
- 
--  # 1.5.24 (now 1.5.25) only affects non-cpython builds
--  # upgrade: https://github.com/NixOS/nixpkgs/pull/431547
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace "blockbuster>=1.5.24,<2.0.0" \
--     "blockbuster>=1.5.23,<2.0.0"
--  '';
--
-   build-system = [
-     hatchling
-   ];
-@@ -44,6 +36,12 @@ buildPythonPackage rec {
-     structlog
-   ];
- 
-+  # Can remove after blockbuster version bump
-+  # https://github.com/NixOS/nixpkgs/pull/431547
-+  pythonRelaxDeps = [
-+    "blockbuster"
-+  ];
-+
-   pythonImportsCheck = [
-     "langgraph_runtime_inmem"
-   ];
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431563
+base-commit: 55abd9841e394d3149e8a895c458d7808830a7dd
