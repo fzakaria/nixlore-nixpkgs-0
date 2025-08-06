@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/75] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.263 -> 0.13.269
-Date: Wed, 06 Aug 2025 20:30:06 +0000
-Message-ID: <431577.patch.788b9699a6ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/75] home-assistant-custom-components.volvo_cars: 1.5.6 -> 1.5.7
+Date: Wed, 06 Aug 2025 20:30:07 +0000
+Message-ID: <431577.patch.890967ed7be4@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/788b9699a6ca5fa1f575ab9461af4e4b0f73691a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/890967ed7be4d55682bfd5e86e0807c3d207de89
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/refs/tags/0.13.269/CHANGELOG.md
+https://github.com/thomasddn/ha-volvo-cars/releases/tag/v1.5.7
 ---
- .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
+ .../home-assistant/custom-components/volvo_cars/package.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-index f53f328bcac2..00331a836048 100644
---- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix b/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix
+index 5c606320246a..24cca802d35b 100644
+--- a/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix
+@@ -7,13 +7,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "thomasddn";
+   domain = "volvo_cars";
+-  version = "1.5.6";
++  version = "1.5.7";
  
- buildPythonPackage rec {
-   pname = "pytest-homeassistant-custom-component";
--  version = "0.13.263";
-+  version = "0.13.269";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "MatthewFlamm";
-     repo = "pytest-homeassistant-custom-component";
-     rev = "refs/tags/${version}";
--    hash = "sha256-JqWe/tNYnNkFNx3D6E3X2TMyNwmfgoK2fkejX3f9NL8=";
-+    hash = "sha256-5GKUfFxAs3plr5C9F6BQ5J+DU8J77lgyAQrj6xmuSHo=";
+   src = fetchFromGitHub {
+     owner = "thomasddn";
+     repo = "ha-volvo-cars";
+     tag = "v${version}";
+-    hash = "sha256-2eTUIbwAadJsOp1ETDY6+cEPVMOzhj1otEyzobysqaY=";
++    hash = "sha256-2wRqEa7jVumbRNCGrFa0gYEzgGwUrMnW2A8JhPTTMCc=";
    };
  
-   build-system = [ setuptools ];
+   meta = {
