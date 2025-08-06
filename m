@@ -1,35 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csharpier: 1.0.3 -> 1.1.1
-Date: Wed, 06 Aug 2025 04:38:11 +0000
-Message-ID: <431350.patch.b205368d3dfc@nixpkgs.nixlore.dev>
-In-Reply-To: <431350@nixpkgs.nixlore.dev>
-References: <431350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flameshot: 12.1.0-unstable-2025-05-04 -> 13.0.1
+Date: Wed, 06 Aug 2025 04:40:10 +0000
+Message-ID: <431307.rc2255844814@nixpkgs.nixlore.dev>
+In-Reply-To: <431307.patch.05f54c4d89a3@nixpkgs.nixlore.dev>
+References: <431307@nixpkgs.nixlore.dev> <431307.patch.05f54c4d89a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431350/commits/b205368d3dfcdc72e1b930f90c4fb11a50b5998d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431307#discussion_r2255844814
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cs/csharpier/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fl/flameshot/package.nix b/pkgs/by-name/fl/flameshot/package.nix
+> @@ -6,39 +6,32 @@
+> [...]
+> +  version = "13.0.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "flameshot-org";
+>      repo = "flameshot";
+> -    rev = "f4cde19c63473f8fadd448ad2056c22f0f847f34";
+> -    hash = "sha256-B/piB8hcZR11vnzvue/1eR+SFviTSGJoek1w4abqsek=";
+> +    rev = "24332cf77a9ae19bfe0096a025bf0638e9b54835";
 
-diff --git a/pkgs/by-name/cs/csharpier/package.nix b/pkgs/by-name/cs/csharpier/package.nix
-index 7c5043cad4ee..97bebd35bab1 100644
---- a/pkgs/by-name/cs/csharpier/package.nix
-+++ b/pkgs/by-name/cs/csharpier/package.nix
-@@ -2,10 +2,10 @@
- 
- buildDotnetGlobalTool {
-   pname = "csharpier";
--  version = "1.0.3";
-+  version = "1.1.1";
-   executables = "csharpier";
- 
--  nugetHash = "sha256-DJe3zpzFCBjmsNmLMgIC1clLxo/exPZ+xHUmdpKMaMo=";
-+  nugetHash = "sha256-B0ijqWm3eZ31T+C5zRr4TkmfPsOfseaHpGPYZf5Yiw4=";
- 
-   meta = with lib; {
-     description = "Opinionated code formatter for C#";
+Since you're pinning to a version, maybe use a tag instead?
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
