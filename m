@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] bign-handheld-thumbnailer: 1.1.2 -> 1.1.3
-Date: Wed, 06 Aug 2025 08:00:49 +0000
-Message-ID: <431387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bign-handheld-thumbnailer: 1.1.2 -> 1.1.3
+Date: Wed, 06 Aug 2025 08:00:50 +0000
+Message-ID: <431387.patch.fccff6b6e947@nixpkgs.nixlore.dev>
+In-Reply-To: <431387@nixpkgs.nixlore.dev>
+References: <431387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431387/commits/fccff6b6e94752dc00f7a8bb1c3f06296d766cc4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #426960.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 0d7c59768637bbadf45a783e3ea7b4cc2bdb805b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/431387
-base-commit: 765eb776c4ba28d293eeb647fb1634970e37f8d4
+ pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
+index c8a82da9e1b1..c1866ff4759b 100644
+--- a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
++++ b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
+@@ -11,17 +11,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bign-handheld-thumbnailer";
+-  version = "1.1.2";
++  version = "1.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "MateusRodCosta";
+     repo = "bign-handheld-thumbnailer";
+     tag = "v${version}";
+-    hash = "sha256-DJbJ4l1QqaEuBI5lja3iCEq0QnlAgwPXg2N4MBPBvUY=";
++    hash = "sha256-qS1bKEkZPmNMfiLUZVlx8EAXMMYCcGGTTZFhWwlZ3gQ=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-cnl8H4+rqIS0sfwq+breJSuabX3vT16xLtaVnK96Q/4=";
++  cargoHash = "sha256-LyT0HDR51/bYnXtavgtff1nCKuJn41UmZuH/uJmykkk=";
+ 
+   strictDeps = true;
+ 
