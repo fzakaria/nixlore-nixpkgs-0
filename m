@@ -1,39 +1,17 @@
-From: "user.email" <getchoo@tuta.io>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tauri: unbreak test app
-Date: Wed, 06 Aug 2025 10:51:33 +0000
-Message-ID: <431416.patch.ffb03c81d204@nixpkgs.nixlore.dev>
-In-Reply-To: <431416@nixpkgs.nixlore.dev>
-References: <431416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-bongocat: add versionCheckHook
+Date: Wed, 06 Aug 2025 10:52:15 +0000
+Message-ID: <431357.r3091988894@nixpkgs.nixlore.dev>
+In-Reply-To: <431357@nixpkgs.nixlore.dev>
+References: <431357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431416/commits/ffb03c81d204c090768024f76424d7bb05113577
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431357#pullrequestreview-3091988894
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-tauri/test-app.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-index bfc6cac5eaae..fd5f5f359972 100644
---- a/pkgs/by-name/ca/cargo-tauri/test-app.nix
-+++ b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-@@ -16,6 +16,7 @@
- let
-   pnpm = pnpm_9;
- in
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "test-app";
-   inherit (cargo-tauri) version src;
-@@ -35,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
- 
-     fetcherVersion = 1;
--    hash = "sha256-I++iYwqSxACmXFvfPYAnY/0WSWSY6ElJYnylJDC03D8=";
-+    hash = "sha256-7F2vk6WUeXunTuXX9J0rVhl2I0ENYagRdqTy+WAXBB8=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
