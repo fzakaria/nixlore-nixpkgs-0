@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.54.0 -> 0.54.1
-Date: Wed, 06 Aug 2025 19:37:00 +0000
-Message-ID: <431443.merged.1754509020@nixpkgs.nixlore.dev>
-In-Reply-To: <431443@nixpkgs.nixlore.dev>
-References: <431443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 1.23.0 -> 1.23.1
+Date: Wed, 06 Aug 2025 19:37:44 +0000
+Message-ID: <431426.r3093954823@nixpkgs.nixlore.dev>
+In-Reply-To: <431426@nixpkgs.nixlore.dev>
+References: <431426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431426#pullrequestreview-3093954823
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a20087656fcb0da9114ae725014da69534d37a16.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
