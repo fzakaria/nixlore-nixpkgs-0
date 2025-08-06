@@ -1,20 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] workflows/eval: disable swap
-Date: Wed, 06 Aug 2025 16:33:04 +0000
-Message-ID: <431491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/eval: disable swap
+Date: Wed, 06 Aug 2025 16:33:05 +0000
+Message-ID: <431491.patch.fe803fed242c@nixpkgs.nixlore.dev>
+In-Reply-To: <431491@nixpkgs.nixlore.dev>
+References: <431491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431491/commits/fe803fed242c97d1e6763f38d59bb76199404590
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #431459.
+Recent performance tests show that (a) swapping heavily slows down the
+Eval job, while (b) lowering the chunkSize does not have an effect on
+run-time. It does on memory usage, though - thus we can get rid of
+swapping entirely by reducing chunkSize respectively.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f2648b263b69aecca529c14fd5441503850a7c0d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/431491
-base-commit: dfb3b1acfe17ad3bae427525d79432eb7c93cd9c
+ .github/workflows/eval.yml | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 5999aedcb938..805f8572cf15 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -32,12 +32,11 @@ jobs:
+     outputs:
+       targetRunId: ${{ steps.targetRunId.outputs.targetRunId }}
+     steps:
+-      - name: Enable swap
++      # We'd rather fail than run slow eval on swap.
++      # Failing allows us to adjust the chunkSize to remain fast.
++      - name: Disable swap
+         run: |
+-          sudo fallocate -l 10G /swap
+-          sudo chmod 600 /swap
+-          sudo mkswap /swap
+-          sudo swapon /swap
++          sudo swapoff -a
+ 
+       - name: Check out the PR at the test merge commit
+         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+@@ -56,7 +55,7 @@ jobs:
+         run: |
+           nix-build untrusted/ci -A eval.singleSystem \
+             --argstr evalSystem "$MATRIX_SYSTEM" \
+-            --arg chunkSize 10000 \
++            --arg chunkSize 8000 \
+             --out-link merged
+           # If it uses too much memory, slightly decrease chunkSize
+ 
