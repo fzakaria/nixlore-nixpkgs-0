@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-language-server: 0.14.0 -> 0.15.0
+Subject: [PATCH 0/9] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
 Date: Wed, 06 Aug 2025 22:31:00 +0000
-Message-ID: <431603.patch.ce0a6d379e0d@nixpkgs.nixlore.dev>
-In-Reply-To: <431603@nixpkgs.nixlore.dev>
-References: <431603@nixpkgs.nixlore.dev>
+Message-ID: <431604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431603/commits/ce0a6d379e0ddbb10e126bbcff30e70dcb4e884a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431604
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docker-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #430934.
 
-diff --git a/pkgs/by-name/do/docker-language-server/package.nix b/pkgs/by-name/do/docker-language-server/package.nix
-index b8e6f88bca78..4b94c4966937 100644
---- a/pkgs/by-name/do/docker-language-server/package.nix
-+++ b/pkgs/by-name/do/docker-language-server/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "docker-language-server";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "docker-language-server";
-     tag = "v${version}";
--    hash = "sha256-ht63NilujpbDhBjkzCNpY95AAuwqya37qchgqKLlTw8=";
-+    hash = "sha256-cxLg0fLUC4dj3QUax+vIsJENRXNifbXMoRkldM44i+0=";
-   };
- 
--  vendorHash = "sha256-w7CDl27178oe/DpfqSbNbyOsR3D34EpcCMZNQ7i3JE4=";
-+  vendorHash = "sha256-xvRHxi7aem88mrmdAmSyRNtBUSZD4rjUut2VjPeoejg=";
- 
-   nativeCheckInputs = [
-     docker
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431604
+base-commit: 21e29e50bb19317196871e37869dc60b080117be
