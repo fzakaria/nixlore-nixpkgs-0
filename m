@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests: recourse into
-Date: Wed, 06 Aug 2025 14:51:37 +0000
-Message-ID: <430856.merged.1754491897@nixpkgs.nixlore.dev>
-In-Reply-To: <430856@nixpkgs.nixlore.dev>
-References: <430856@nixpkgs.nixlore.dev>
+Subject: Re: nixos/cosmic: random moments where screen gets locked
+Date: Wed, 06 Aug 2025 15:42:20 +0000
+Message-ID: <430719.c3160679515@nixpkgs.nixlore.dev>
+In-Reply-To: <430719@nixpkgs.nixlore.dev>
+References: <430719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430856
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430719#issuecomment-3160679515
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e63eeab78eabd0140e840af752cad3bef1e40fd.
+Hm... did you set an environment variable or something like that so that cosmic is printing some stuff to the logs?
