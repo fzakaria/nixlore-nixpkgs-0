@@ -1,15 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgt-puzzles: 20250722.dbe6378 -> 20250730.a7c7826
-Date: Wed, 06 Aug 2025 08:39:30 +0000
-Message-ID: <431377.merged.1754469570@nixpkgs.nixlore.dev>
-In-Reply-To: <431377@nixpkgs.nixlore.dev>
-References: <431377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dte: init at 1.11.1
+Date: Wed, 06 Aug 2025 08:39:35 +0000
+Message-ID: <431127.rc2256398149@nixpkgs.nixlore.dev>
+In-Reply-To: <431127.rc2255033133@nixpkgs.nixlore.dev>
+References: <431127@nixpkgs.nixlore.dev> <431127.rc2255033133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431377
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431127#discussion_r2256398149
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce33d2b4f0c77491a2e532a34ea1dce9ef6b50ae.
+> diff --git a/pkgs/by-name/dt/dte/package.nix b/pkgs/by-name/dt/dte/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "dte";
+> +  version = "1.11.1";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "craigbarnes";
+> +    repo = "dte";
+> +    tag = "v${finalAttrs.version}";
+
+> If the upstream drops the `v` prefix for the release tag in the future, and I remove `v` from `src.tag`, it's easy to forget to do the same thing for `changelog` if I use `v${version}` in `changelog`.  If I refer `src.tag` in `changelog`, I don't have to worry about it.
+
+Let's do that. I didn't leave a review on the changelog attribute because I thought it was fine.
