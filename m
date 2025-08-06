@@ -1,56 +1,61 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/75] python3Packages.pysmi: 1.5.10 -> 1.6.2
-Date: Wed, 06 Aug 2025 20:30:01 +0000
-Message-ID: <431577.patch.70c696e40336@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/75] python3Packages.pysnmp: 7.1.16 -> 7.1.21
+Date: Wed, 06 Aug 2025 20:30:02 +0000
+Message-ID: <431577.patch.59684a9cb686@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/70c696e4033669c2d3275526554cd6f24a794398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/59684a9cb68629941d3b2be9dc211a71ab19f09e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lextudio/pysmi/blob/v1.6.2/CHANGES.rst
+https://github.com/lextudio/pysnmp/blob/refs/tags/v7.1.21/CHANGES.rst
 ---
- pkgs/development/python-modules/pysmi/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pysnmp/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysmi/default.nix b/pkgs/development/python-modules/pysmi/default.nix
-index 194182525b88..454b5d0402b9 100644
---- a/pkgs/development/python-modules/pysmi/default.nix
-+++ b/pkgs/development/python-modules/pysmi/default.nix
-@@ -2,9 +2,9 @@
-   lib,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/pysnmp/default.nix b/pkgs/development/python-modules/pysnmp/default.nix
+index 3670a44d325c..e979bc82acf0 100644
+--- a/pkgs/development/python-modules/pysnmp/default.nix
++++ b/pkgs/development/python-modules/pysnmp/default.nix
+@@ -4,7 +4,7 @@
    fetchFromGitHub,
-+  flit-core,
-   jinja2,
-   ply,
+ 
+   # build-system
 -  poetry-core,
-   pysmi,
-   pysnmp,
-   pytestCheckHook,
-@@ -13,7 +13,7 @@
- }:
++  flit-core,
+ 
+   # dependencies
+   pyasn1,
+@@ -19,17 +19,17 @@
  
  buildPythonPackage rec {
--  version = "1.5.10";
-+  version = "1.6.2";
-   pname = "pysmi";
+   pname = "pysnmp";
+-  version = "7.1.16";
++  version = "7.1.21";
    pyproject = true;
  
-@@ -23,10 +23,10 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "lextudio";
-     repo = "pysmi";
+     repo = "pysnmp";
      tag = "v${version}";
--    hash = "sha256-fJwMkOzI5IrDEyH6wV/zD79k6rzuuqDvfZkuHC44TGY=";
-+    hash = "sha256-GyG3J6qntEIszXrm1t623+x1cYbhJLbTEQl6N2h2LA0=";
+-    hash = "sha256-HGIbxvq4twyZavtjkf2Uu9SEFIXzPCT34lAJEeprwXU=";
++    hash = "sha256-IbVs/fjNRDhp4a78ZbgqUOxyrlZjEwsKSlQV3+mmCjo=";
    };
  
 -  build-system = [ poetry-core ];
 +  build-system = [ flit-core ];
  
    dependencies = [
-     ply
+     pyasn1
+@@ -71,6 +71,7 @@ buildPythonPackage rec {
+     "test_syntax_integer"
+     "test_syntax_unsigned"
+     "test_add_asn1_mib_source"
++    "test_syntax_fixed_length_octet_string"
+   ];
+ 
+   disabledTestPaths = [
