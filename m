@@ -1,63 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/75] python3Packages.imgw-pib: 1.1.0 -> 1.5.2
-Date: Wed, 06 Aug 2025 20:29:39 +0000
-Message-ID: <431577.patch.5cab02120fd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/75] python3Packages.israel-rail-api: 0.1.2 -> 0.1.3
+Date: Wed, 06 Aug 2025 20:29:40 +0000
+Message-ID: <431577.patch.63d422945b10@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/5cab02120fd024228d9299ce80dcafcf4162dbe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/63d422945b104daac931b944143e9158c0876abf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bieniu/imgw-pib/releases/tag/1.5.2
+https://github.com/sh0oki/israel-rail-api/releases/tag/v0.1.3
 ---
- pkgs/development/python-modules/imgw-pib/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/israel-rail-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/imgw-pib/default.nix b/pkgs/development/python-modules/imgw-pib/default.nix
-index 10153aab4d8d..eda351264543 100644
---- a/pkgs/development/python-modules/imgw-pib/default.nix
-+++ b/pkgs/development/python-modules/imgw-pib/default.nix
-@@ -1,10 +1,12 @@
- {
-+  aiofiles,
-   aiohttp,
-   aioresponses,
-   buildPythonPackage,
-   fetchFromGitHub,
-   freezegun,
-   lib,
-+  orjson,
-   pytest-asyncio,
-   pytestCheckHook,
-   setuptools,
-@@ -13,19 +15,23 @@
+diff --git a/pkgs/development/python-modules/israel-rail-api/default.nix b/pkgs/development/python-modules/israel-rail-api/default.nix
+index 2510658c3376..885d284a4256 100644
+--- a/pkgs/development/python-modules/israel-rail-api/default.nix
++++ b/pkgs/development/python-modules/israel-rail-api/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "imgw-pib";
--  version = "1.1.0";
-+  version = "1.5.2";
+   pname = "israel-rail-api";
+-  version = "0.1.2";
++  version = "0.1.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "bieniu";
-     repo = "imgw-pib";
-     tag = version;
--    hash = "sha256-6vN1f0qHDJZh80IvWhnpGr2Qg/2/jCaCSxOvlVGc3B8=";
-+    hash = "sha256-7x6tqgyFkFLil8R20/v05wrsnoq+mLlsyKVvGDmwmpo=";
+     owner = "sh0oki";
+     repo = "israel-rail-api";
+     tag = "v${version}";
+-    hash = "sha256-OiWK3gi7dQ7SF4fvusKtSFzdhrsvePlscX0EYQ/hlYk=";
++    hash = "sha256-viIETVCW3YSwJOsFxkYoi0Ko9vXQEP9d+fjQAlb142c=";
    };
  
    build-system = [ setuptools ];
- 
--  dependencies = [ aiohttp ];
-+  dependencies = [
-+    aiofiles
-+    aiohttp
-+    orjson
-+  ];
- 
-   pythonImportsCheck = [ "imgw_pib" ];
- 
