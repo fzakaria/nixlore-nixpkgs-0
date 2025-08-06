@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydruid: 0.6.5 -> 0.6.8
-Date: Wed, 06 Aug 2025 18:42:48 +0000
-Message-ID: <431130.merged.1754505768@nixpkgs.nixlore.dev>
-In-Reply-To: <431130@nixpkgs.nixlore.dev>
-References: <431130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.11.2 -> 1.11.3
+Date: Wed, 06 Aug 2025 18:42:59 +0000
+Message-ID: <431476.c3161206473@nixpkgs.nixlore.dev>
+In-Reply-To: <431476@nixpkgs.nixlore.dev>
+References: <431476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431130
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431476#issuecomment-3161206473
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d27caf3f2a047fe18610a16d9e5f262601c08ba0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431476`
+Commit: `a73058fa6ae9fbed89d41045db77c620e93b38b6`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- windsurf
