@@ -1,21 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-browser: drop `donteatoreo` from maintainers
-Date: Wed, 06 Aug 2025 00:25:59 +0000
-Message-ID: <430967.c3157022426@nixpkgs.nixlore.dev>
-In-Reply-To: <430967@nixpkgs.nixlore.dev>
-References: <430967@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_m1n1:_1.4.21_=E2=86=92_1.5.0;_add_check_phase;_?= =?utf-8?q?add_branding?=
+Date: Wed, 06 Aug 2025 00:35:20 +0000
+Message-ID: <430738.c3157036936@nixpkgs.nixlore.dev>
+In-Reply-To: <430738@nixpkgs.nixlore.dev>
+References: <430738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430967#issuecomment-3157022426
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430738#issuecomment-3157036936
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'll set a reminder to drop the package if no one picks it up by the end of the month
-> 
-> ~Why not drop it now?~
-> 
-> Nvm, a grace period of a month is probably better for our users.
+I split up the commits that update the package and adds the tests. I also added an additional commit that implements branding. By default, m1n1 will be built with a Nix custom logo controlled by the `withBranding` custom package argument.
 
-to be fair arc is dead they are working on dia browser in a months time, I will look into making a pr aliasing a throw to the browser the alternative is use zen browser fully deprecating arc as unmaintained upstream.
+I've tested this and the custom Nix logo does appear.
