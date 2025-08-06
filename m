@@ -1,27 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.nvim-unception: fix on darwin
-Date: Wed, 06 Aug 2025 20:21:34 +0000
-Message-ID: <431568.rc2258206916@nixpkgs.nixlore.dev>
-In-Reply-To: <431568.rc2258166707@nixpkgs.nixlore.dev>
-References: <431568@nixpkgs.nixlore.dev> <431568.rc2258166707@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 20:23:38 +0000
+Message-ID: <431568.r3094148123@nixpkgs.nixlore.dev>
+In-Reply-To: <431568@nixpkgs.nixlore.dev>
+References: <431568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431568#discussion_r2258206916
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431568#pullrequestreview-3094148123
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -2745,8 +2745,14 @@ in
-> [...]
-> +    nvimSkipModules = [
-> +      # Attempt rpc socket connection
-> +      "client.client"
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +      "server.server"
-> +      "unception"
-> +    ];
+Approved.
 
-Done
+Unable to recreate failures on my macbooks, but seeing how the other Fzf-lua stuff didn't affect me until very recently, it doesn't surprise me that its affecting only some.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
