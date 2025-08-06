@@ -1,15 +1,20 @@
-From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: Set DEPS_CLJ_TOOLS_VERSION
-Date: Wed, 06 Aug 2025 07:58:21 +0000
-Message-ID: <431336.c3157954088@nixpkgs.nixlore.dev>
-In-Reply-To: <431336@nixpkgs.nixlore.dev>
-References: <431336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lock: 1.6.5 -> 1.6.6
+Date: Wed, 06 Aug 2025 07:59:52 +0000
+Message-ID: <431385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431336#issuecomment-3157954088
-X-GitHub-Login: DerGuteMoritz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431385
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Arguably, this could be considered an upstream issue as anyone who invokes `deps.clj` through babashka with either of these environment variables set will (unknowingly) affect both processes. Perhaps babashka should unset environment variables which affect itself when spawning subprocesses?
+Bot-based backport to `release-25.05`, triggered by a label in #426261.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431385
+base-commit: 765eb776c4ba28d293eeb647fb1634970e37f8d4
