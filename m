@@ -1,55 +1,64 @@
-From: "helsinki-Jo" <helsinki-Jo@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oxidized: add nixosTests
-Date: Wed, 06 Aug 2025 11:24:20 +0000
-Message-ID: <431424@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] linuxKernel.packages.linux*.v4l2loopback: 0.15.0 -> 0.15.1
+Date: Wed, 06 Aug 2025 11:24:21 +0000
+Message-ID: <431422.patch.434cddede7c8@nixpkgs.nixlore.dev>
+In-Reply-To: <431422@nixpkgs.nixlore.dev>
+References: <431422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431424
-X-GitHub-Login: helsinki-Jo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431422/commits/434cddede7c844f57693ab3d80077baa98865884
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `nixosTests.oxidized`, depends on updated oxidized in #431397.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 44cb2708e5ab6ec98c0af47826f474413dec7e12)
 ---
+ pkgs/os-specific/linux/v4l2loopback/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431424
-base-commit: b30e0dfad5919173f1f734587fec64f651d2a55c
+diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
+index f1b0d4ba1a53..a43048ea1c49 100644
+--- a/pkgs/os-specific/linux/v4l2loopback/default.nix
++++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
+@@ -8,7 +8,7 @@
+ }:
+ 
+ let
+-  version = "0.15.0";
++  version = "0.15.1";
+ 
+ in
+ stdenv.mkDerivation {
+@@ -18,8 +18,8 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "umlaeute";
+     repo = "v4l2loopback";
+-    rev = "v${version}";
+-    hash = "sha256-fa3f8GDoQTkPppAysrkA7kHuU5z2P2pqI8dKhuKYh04=";
++    tag = "v${version}";
++    hash = "sha256-uokj0MB6bw4I8q5dVmSO9XMDvh4T7YODBoCCHvEf4v4=";
+   };
+ 
+   hardeningDisable = [
+@@ -48,13 +48,16 @@ stdenv.mkDerivation {
+     "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Kernel module to create V4L2 loopback devices";
+     mainProgram = "v4l2loopback-ctl";
+     homepage = "https://github.com/umlaeute/v4l2loopback";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ moni ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [
++      moni
++      bot-wxt1221
++    ];
++    platforms = lib.platforms.linux;
+     outputsToInstall = [ "out" ];
+   };
+ }
