@@ -1,29 +1,16 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utpm: 0-unstable-2024-12-17 -> 0.2.0
-Date: Wed, 06 Aug 2025 14:30:26 +0000
-Message-ID: <431420.rc2257383757@nixpkgs.nixlore.dev>
-In-Reply-To: <431420.patch.bdb07037deb8@nixpkgs.nixlore.dev>
-References: <431420@nixpkgs.nixlore.dev> <431420.patch.bdb07037deb8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.bertopic: init at 0.17.3 + pyqtree, pylabeladjust, datamapplot
+Date: Wed, 06 Aug 2025 14:31:47 +0000
+Message-ID: <431406.c3160432242@nixpkgs.nixlore.dev>
+In-Reply-To: <431406@nixpkgs.nixlore.dev>
+References: <431406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431420#discussion_r2257383757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431406#issuecomment-3160432242
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ut/utpm/package.nix b/pkgs/by-name/ut/utpm/package.nix
-> @@ -5,19 +5,19 @@
-> [...]
-> +  version = "0.2.0";
->  
->    src = fetchFromGitHub {
->      owner = "Thumuss";
->      repo = "utpm";
-> -    rev = "6c2cabc8e7e696ea129f55aa7732a6be63bc2319";
-> -    hash = "sha256-uuET0BG2kBFEEWSSZ35h6+tnqTTjEHOP50GR3IkL+CE=";
-> +    rev = version;
-
-```suggestion
-    tag = finalAttrs.version;
-```
+You don't need to list all packages, just mention the topmost one:
+`TOPMOST: init at VERSION + dependencies`
