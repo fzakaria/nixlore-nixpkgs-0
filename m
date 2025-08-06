@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] asterisk: 20.15.0 -> 20.15.1
-Date: Wed, 06 Aug 2025 09:24:04 +0000
-Message-ID: <431399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: 20.15.0 -> 20.15.1
+Date: Wed, 06 Aug 2025 09:24:05 +0000
+Message-ID: <431089.c3158568694@nixpkgs.nixlore.dev>
+In-Reply-To: <431089@nixpkgs.nixlore.dev>
+References: <431089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431089#issuecomment-3158568694
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #431089.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431399
-base-commit: 765eb776c4ba28d293eeb647fb1634970e37f8d4
+Successfully created backport PR for `release-25.05`:
+- #431399
