@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/75] python3Packages.zha: 0.0.62 -> 0.0.66
-Date: Wed, 06 Aug 2025 20:29:57 +0000
-Message-ID: <431577.patch.74e456bd6d66@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/75] python3Packages.zwave-js-server-python: 0.65.0 -> 0.67.1
+Date: Wed, 06 Aug 2025 20:29:58 +0000
+Message-ID: <431577.patch.5805d12006fd@nixpkgs.nixlore.dev>
 In-Reply-To: <431577@nixpkgs.nixlore.dev>
 References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/74e456bd6d66708b344be755215d5390fd1316f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577/commits/5805d12006fd1007a2006a459a8fd82a2b4f0165
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zha/releases/tag/0.0.66
+https://github.com/home-assistant-libs/zwave-js-server-python/releases/tag/0.67.1
 ---
- pkgs/development/python-modules/zha/default.nix | 4 ++--
+ .../python-modules/zwave-js-server-python/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
-index 2486f35b300d..4ce4ac77d040 100644
---- a/pkgs/development/python-modules/zha/default.nix
-+++ b/pkgs/development/python-modules/zha/default.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+index 59a906bd3318..bd10656f4724 100644
+--- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
++++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "zha";
--  version = "0.0.62";
-+  version = "0.0.66";
+   pname = "zwave-js-server-python";
+-  version = "0.65.0";
++  version = "0.67.1";
    pyproject = true;
  
    disabled = pythonOlder "3.12";
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zha";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "zwave-js-server-python";
      tag = version;
--    hash = "sha256-UM2cxiLXWYuidtmIIpA8CrFZqOpWDUc+A0nY4cRYuus=";
-+    hash = "sha256-74rJ2bdscbGkaLuHMQr8sNxL1wNN72UrlpH4zIkSprY=";
+-    hash = "sha256-X7QXHxoMryicc/ouImxg2iMtJEnXI7UHxjtbEPAZ4F4=";
++    hash = "sha256-9z0IYeH2Tch2de18UnEwQ+lmVaZwb/3kJmvcl0MWJ60=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
