@@ -1,53 +1,93 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "shyuen" <shyuen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex: 0.11.0 -> 0.14.0
-Date: Wed, 06 Aug 2025 20:05:50 +0000
-Message-ID: <431571.patch.364d91b2c48f@nixpkgs.nixlore.dev>
-In-Reply-To: <431571@nixpkgs.nixlore.dev>
-References: <431571@nixpkgs.nixlore.dev>
+Subject: mindustry or mindustry-wayland: no sound
+Date: Wed, 06 Aug 2025 20:06:39 +0000
+Message-ID: <431572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431571/commits/364d91b2c48f7141d7e10ecd78d2551c43fa704a
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431572
+X-GitHub-Login: shyuen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #431430
----
- pkgs/by-name/co/codex/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 0fe7f41b3b9f..266b0a02d045 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -14,18 +14,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.11.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-t7FgR84alnJGhN/dsFtUySFfOpGoBlRfP+D/Q6JPz5M=";
-+    hash = "sha256-qpYkD8fpnlTJ7RLAQrfswLFc58l/KY0x8NgGl/msG/I=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
- 
--  cargoHash = "sha256-SNl6UXzvtVR+ep7CIoCcpvET8Hs7ew1fmHqOXbzN7kU=";
-+  cargoHash = "sha256-oPWkxEMnffDZ7cmjWmmYGurYnHn4vYu64BhG7NhrxhE=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -49,6 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=includes_base_instructions_override_in_request" # Fails with 'stream ended unexpectedly: InternalAgentDied'
-     "--skip=includes_user_instructions_message_in_request" # Fails with 'stream ended unexpectedly: InternalAgentDied'
-     "--skip=originator_config_override_is_used" # Fails with 'stream ended unexpectedly: InternalAgentDied'
-+    "--skip=azure_overrides_assign_properties_used_for_responses_url" # Panics
-     "--skip=test_conversation_create_and_send_message_ok" # Version 0.0.0 hardcoded
-     "--skip=test_send_message_session_not_found" # Version 0.0.0 hardcoded
-     "--skip=test_send_message_success" # Version 0.0.0 hardcoded
+- Unstable (25.11)
+
+### Describe the bug
+
+Mindustry (both both `mindustry` and  `mindustry-wayland`) outputs no sound on my system and I'm able to confirm that other applications output sound normally.
+
+https://github.com/user-attachments/assets/5f78108a-1fd8-4b5d-aeaa-98c2ec4a3421
+
+From the image, the `java - miniaudi0` is from Mindustry running.  You can also see Chromium which has a more saturated blue color fill up the bar depending on the sound output volume.  Mindustry doesn't ever show any output in its bar.
+
+I'm currently using KDE with a wayland session and running in the nixos-unstable branch.
+
+I have the following configuration related to sound:
+```
+services.pulseaudio.enable = false;
+
+pipewire = {
+  enable = true;
+  alsa.enable = true;
+  alsa.support32Bit = true;
+  pulse.enable = true;
+};
+```
+### Steps to reproduce
+
+Open the game and it runs with no sound.
+
+### Expected behaviour
+
+Expected sound when the game is running.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.40, NixOS, 25.11 (Xantusia), 25.11.20250803.5b09dc4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(shyuen): `"nixos"`
+ - channels(root): `"home-manager, nixos-24.05, nixpkgs"`
+ - nixpkgs: `/nix/store/4danq4f7rxpsax7bx18709c533v9krii-source`
+
+### Notify maintainers
+
+Scott Worley <scottworley@scottworley.com>
+Francesco Gazzetta <fgaz@fgaz.me>
+Konstantin <anisimovkosta19@gmail.com>
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/431572
