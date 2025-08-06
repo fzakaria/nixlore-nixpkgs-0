@@ -1,62 +1,50 @@
-From: "PhiliPdB" <phlpdbrn@gmail.com>
+From: "vik" <vik@vidh.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] vscode: 1.102.2 -> 1.102.3
-Date: Wed, 06 Aug 2025 11:24:02 +0000
-Message-ID: <431422.patch.202a4490a1ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] filebot: fix mediainfo
+Date: Wed, 06 Aug 2025 11:24:03 +0000
+Message-ID: <431422.patch.0629d0a7b5c0@nixpkgs.nixlore.dev>
 In-Reply-To: <431422@nixpkgs.nixlore.dev>
 References: <431422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431422/commits/202a4490a1ce6fcdd292abb007696024750a7ff4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431422/commits/0629d0a7b5c0f99e83fc92962d95f44d443d409e
 X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit db4c2599f4733f9a6b288aeabe2dd5f391484119)
----
- pkgs/applications/editors/vscode/vscode.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+force filebot to use libmediainfo.so from nix
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index cb4eaa9110b3..4ea25a9f1bec 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -36,22 +36,22 @@ let
- 
-   hash =
-     {
--      x86_64-linux = "sha256-BzJWy/dxOhHilMKh1+w4W569MFudBKAU4fycrYLLW/0=";
--      x86_64-darwin = "sha256-dPtStLcmFm9Zf3gRYz/37qHvV3hEfV3nW/N7TVjI8B8=";
--      aarch64-linux = "sha256-x4f7y2r0CBE8ubwnQNmCIjQOA07/6qW563FqFnn6V5Q=";
--      aarch64-darwin = "sha256-c64gB5t0U0glgcfMlCvVBphQ3rsX758vCUFPVNWqTJY=";
--      armv7l-linux = "sha256-I2uhURbxv1aGruOn28xCssGxPjvEs9qzTfRIZFiKVRI=";
-+      x86_64-linux = "sha256-EbgP2CjUBiC+2G7TkGyuxaqr35sTArls4lbDNTH1Pmc=";
-+      x86_64-darwin = "sha256-OrDuzSaPxuedhS21Hx1PNTbp6eQpfFfUbO05gIu5Ou8=";
-+      aarch64-linux = "sha256-V0aEGqBRf3qVKvPYNypQ9hYWovqQIC3kQq2goq/hVjA=";
-+      aarch64-darwin = "sha256-29i/+mz0NCU0ZCO+tzlbSl1iKx5/H89bGQTvRR5/PuA=";
-+      armv7l-linux = "sha256-VSsn4d9ztFgGXVZeCeTSHDD5n3aTBbHF/xx2JvTGOeQ=";
-     }
-     .${system} or throwSystem;
- in
- callPackage ./generic.nix rec {
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.102.2";
-+  version = "1.102.3";
-   pname = "vscode" + lib.optionalString isInsiders "-insiders";
- 
-   # This is used for VS Code - Remote SSH test
--  rev = "c306e94f98122556ca081f527b466015e1bc37b0";
-+  rev = "488a1f239235055e34e673291fb8d8c810886f81";
- 
-   executableName = "code" + lib.optionalString isInsiders "-insiders";
-   longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
-@@ -75,7 +75,7 @@ callPackage ./generic.nix rec {
-     src = fetchurl {
-       name = "vscode-server-${rev}.tar.gz";
-       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
--      hash = "sha256-tvbyqgH8nF0mui0UnDAvN2LdjcB8GQVbSg48cwe6BFA=";
-+      hash = "sha256-xVYG/EJRPRJBj3BSarTwpX9F1UM/OI+7ci6vQa64iWI=";
-     };
-     stdenv = stdenvNoCC;
-   };
+(cherry picked from commit 13266e265f638f8aa9e01cea85675afd3d3d7f20)
+---
+ pkgs/by-name/fi/filebot/package.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fi/filebot/package.nix b/pkgs/by-name/fi/filebot/package.nix
+index ec542be40f16..51fda20db0df 100644
+--- a/pkgs/by-name/fi/filebot/package.nix
++++ b/pkgs/by-name/fi/filebot/package.nix
+@@ -56,7 +56,23 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     mkdir -p $out/opt $out/bin
+     # Since FileBot has dependencies on relative paths between files, all required files are copied to the same location as is.
+-    cp -r filebot.sh lib/ jar/ $out/opt/
++    cp -r filebot.sh jar/ $out/opt/
++    # Copy lib based on platform and force filebot to use libmediainfo.so from nix
++    local platformDir
++    case "${stdenv.hostPlatform.system}" in
++      "x86_64-linux")
++        platformDir="Linux-x86_64"
++        ;;
++      "aarch64-linux")
++        platformDir="Linux-aarch64"
++        ;;
++    esac
++    if [ -n "$platformDir" ]; then
++      mkdir -p "$out/opt/lib"
++      cp -r "lib/$platformDir" "$out/opt/lib/"
++      rm "$out/opt/lib/$platformDir/libmediainfo.so"
++      ln -s "${libmediainfo}/lib/libmediainfo.so" "$out/opt/lib/$platformDir/"
++    fi
+     # Filebot writes to $APP_DATA, which fails due to read-only filesystem. Using current user .local directory instead.
+     substituteInPlace $out/opt/filebot.sh \
+       --replace 'APP_DATA="$FILEBOT_HOME/data/$(id -u)"' 'APP_DATA=''${XDG_DATA_HOME:-$HOME/.local/share}/filebot/data' \
