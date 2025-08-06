@@ -1,119 +1,62 @@
 From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] opencode: use `models-dev` package instead of fetching from online api
-Date: Wed, 06 Aug 2025 11:23:47 +0000
-Message-ID: <431422.patch.32f5e6c87ccf@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] opencode: 0.2.33 -> 0.3.22
+Date: Wed, 06 Aug 2025 11:23:48 +0000
+Message-ID: <431422.patch.381f7604889d@nixpkgs.nixlore.dev>
 In-Reply-To: <431422@nixpkgs.nixlore.dev>
 References: <431422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431422/commits/32f5e6c87ccf789b80740b0d21fc93a49cbc278e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431422/commits/381f7604889d9bf2199fa1f397c93a9c1a7680ff
 X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Added `models-dev` to `nativeBuildInputs`.
-- Removed the old patch that fetched data from a remote URL and
-  introduced a new patch to read from a local file if a path is provided
-  via the `MODELS_DEV_API_JSON` environment variable.
-
-(cherry picked from commit a317d6f6cea9f791324b21f7e9c586d0475e9f8b)
+(cherry picked from commit 242e80f393307d6d79f3e24ff378448bf6271c37)
 ---
- .../op/opencode/fix-models-macro.patch        |  8 -------
- .../op/opencode/local-models-dev.patch        | 20 ++++++++++++++++++
- pkgs/by-name/op/opencode/package.nix          | 21 +++++++++----------
- 3 files changed, 30 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/by-name/op/opencode/fix-models-macro.patch
- create mode 100644 pkgs/by-name/op/opencode/local-models-dev.patch
+ pkgs/by-name/op/opencode/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencode/fix-models-macro.patch b/pkgs/by-name/op/opencode/fix-models-macro.patch
-deleted file mode 100644
-index 662ee617de83..000000000000
---- a/pkgs/by-name/op/opencode/fix-models-macro.patch
-+++ /dev/null
-@@ -1,8 +0,0 @@
----- a/packages/opencode/src/provider/models-macro.ts
--+++ b/packages/opencode/src/provider/models-macro.ts
--@@ -1,4 +1,3 @@
-- export async function data() {
---  const json = await fetch("https://models.dev/api.json").then((x) => x.text())
---  return json
--+  return process.env.MODELS_JSON || '{}';
-- }
-diff --git a/pkgs/by-name/op/opencode/local-models-dev.patch b/pkgs/by-name/op/opencode/local-models-dev.patch
-new file mode 100644
-index 000000000000..21ecd38fb0c8
---- /dev/null
-+++ b/pkgs/by-name/op/opencode/local-models-dev.patch
-@@ -0,0 +1,20 @@
-+diff --git i/packages/opencode/src/provider/models-macro.ts w/packages/opencode/src/provider/models-macro.ts
-+index 91a0348..4f60069 100644
-+--- i/packages/opencode/src/provider/models-macro.ts
-++++ w/packages/opencode/src/provider/models-macro.ts
-+@@ -1,4 +1,15 @@
-+ export async function data() {
-++  const localApiJsonPath = process.env.MODELS_DEV_API_JSON
-++  
-++  // Try to read from local file if path is provided
-++  if (localApiJsonPath) {
-++    const localFile = Bun.file(localApiJsonPath)
-++    if (await localFile.exists()) {
-++      return await localFile.text()
-++    }
-++  }
-++  
-++  // Fallback to fetching from remote URL
-+   const json = await fetch("https://models.dev/api.json").then((x) => x.text())
-+   return json
-+ }
 diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 712e796f75f0..369e524cbbd0 100644
+index 369e524cbbd0..308413c71bba 100644
 --- a/pkgs/by-name/op/opencode/package.nix
 +++ b/pkgs/by-name/op/opencode/package.nix
-@@ -4,7 +4,7 @@
-   buildGoModule,
-   bun,
-   fetchFromGitHub,
--  fetchurl,
-+  models-dev,
-   nix-update-script,
-   testers,
-   writableTmpDirAsHomeHook,
-@@ -106,17 +106,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     outputHashMode = "recursive";
+@@ -12,10 +12,10 @@
+ 
+ let
+   opencode-node-modules-hash = {
+-    "aarch64-darwin" = "sha256-uk8HQfHCKTAW54rNHZ1Rr0piZzeJdx6i4o0+xKjfFZs=";
+-    "aarch64-linux" = "sha256-gDQh8gfFKl0rAujtos1XsCUnxC2Vjyq9xH5FLZoNW5s=";
+-    "x86_64-darwin" = "sha256-H5+qa7vxhwNYRXUo4v8IFUToVXtyXzU3veIqu4idAbU=";
+-    "x86_64-linux" = "sha256-1ZxetDrrRdNNOfDOW2uMwMwpEs5S3BLF+SejWcRdtik=";
++    "aarch64-darwin" = "sha256-W/kIKKRt2rBbnb+42NaZ1PsHZPGJbtjB8kV/aP1iZKc=";
++    "aarch64-linux" = "sha256-xDUT61afD8wk3z35NXtQGvZQpxQkN/CPWctVObYQECE=";
++    "x86_64-darwin" = "sha256-Kumy9PeeCO3TQGDdS0Zw9/HlIIQT5O4wrBPGGyl73Og=";
++    "x86_64-linux" = "sha256-VB7bikVFy8w82M6AkYXjsHx34CNHAGMgY69KISOokE4=";
+   };
+   bun-target = {
+     "aarch64-darwin" = "bun-darwin-arm64";
+@@ -26,12 +26,12 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "0.2.33";
++  version = "0.3.22";
+   src = fetchFromGitHub {
+     owner = "sst";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-l/V9YHwuIPN73ieMT++enL1O5vecA9L0qBDGr8eRVxY=";
++    hash = "sha256-yT6uaTEKYb/+A1WhP6AQW0hWMnmS9vlfLn1E57cnzn0=";
    };
  
--  models-dev-data = fetchurl {
--    url = "https://models.dev/api.json";
--    sha256 = "sha256-igxQOC+Hz2FnXIW/S4Px9WhRuBhcIQIHO+7U8jHU1TQ=";
--  };
--
--  nativeBuildInputs = [ bun ];
-+  nativeBuildInputs = [
-+    bun
-+    models-dev
-+  ];
+   tui = buildGoModule {
+@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) version;
+     src = "${finalAttrs.src}/packages/tui";
  
-   patches = [
--    # Patch `packages/opencode/src/provider/models-macro.ts` to load the prefetched `models.dev/api.json`
--    # from the `MODELS_JSON` environment variable instead of fetching it at build time.
--    ./fix-models-macro.patch
-+    # Patch `packages/opencode/src/provider/models-macro.ts` to get contents of
-+    # `api.json` from the file bundled with `bun build`.
-+    ./local-models-dev.patch
-   ];
+-    vendorHash = "sha256-0vf4fOk32BLF9/904W8g+5m0vpe6i6tUFRXqDHVcMIQ=";
++    vendorHash = "sha256-G1vM8wxTTPpB1Oaxz2YI8AkirwG54A9i6Uq5e92ucyY=";
  
-   configurePhase = ''
-@@ -127,10 +125,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postConfigure
-   '';
+     subPackages = [ "cmd/opencode" ];
  
-+  env.MODELS_DEV_API_JSON = "${models-dev}/dist/api.json";
-+
-   buildPhase = ''
-     runHook preBuild
- 
--    export MODELS_JSON="$(cat ${finalAttrs.models-dev-data})"
-     bun build \
-       --define OPENCODE_VERSION="'${finalAttrs.version}'" \
-       --compile \
