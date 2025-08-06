@@ -1,19 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "drew-council" <drew-council@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.65.0 -> 0.65.1
-Date: Wed, 06 Aug 2025 01:31:54 +0000
-Message-ID: <431011.c3157124257@nixpkgs.nixlore.dev>
-In-Reply-To: <431011@nixpkgs.nixlore.dev>
-References: <431011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protobuf-language-server: init at 0.1.1
+Date: Wed, 06 Aug 2025 02:01:49 +0000
+Message-ID: <430739.c3157168204@nixpkgs.nixlore.dev>
+In-Reply-To: <430739@nixpkgs.nixlore.dev>
+References: <430739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431011#issuecomment-3157124257
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430739#issuecomment-3157168204
+X-GitHub-Login: drew-council
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > lua53Packages.fzf-lua
-> 
-> Looks like a regression. Converting to `draft` for now.
+> Here are some recent conventions that you might've missed. Make sure to amend the edits to the "init" commit
 
-It built for me on x86_64-linux, might just be flaky?
+Thanks @acid-bong, I have added your suggestions.
