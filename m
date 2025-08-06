@@ -1,41 +1,35 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] modules/meta-maintainers: Refactor maintainer type merge function
-Date: Wed, 06 Aug 2025 12:47:42 +0000
-Message-ID: <431450.patch.79748defd7b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] modules/README: init
+Date: Wed, 06 Aug 2025 12:47:43 +0000
+Message-ID: <431450.patch.1cafa1fd7ec8@nixpkgs.nixlore.dev>
 In-Reply-To: <431450@nixpkgs.nixlore.dev>
 References: <431450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431450/commits/79748defd7b70924445ca08fdd8daee42d40c89c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431450/commits/1cafa1fd7ec8253c9490c2fa1edf51d6a70d47b9
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Easily tested now.
-Thank you Matt for this suggestion!
-
-Co-Authored-By: Robert Hensing <robert@roberthensing.nl>
+Explain the purpose and usage of this new directory.
 ---
- modules/generic/meta-maintainers.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ modules/README.md | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+ create mode 100644 modules/README.md
 
-diff --git a/modules/generic/meta-maintainers.nix b/modules/generic/meta-maintainers.nix
-index e39d527764b2..fb66174cf621 100644
---- a/modules/generic/meta-maintainers.nix
-+++ b/modules/generic/meta-maintainers.nix
-@@ -11,9 +11,11 @@ let
-   maintainer = mkOptionType {
-     name = "maintainer";
-     check = email: lib.elem email (lib.attrValues lib.maintainers);
--    merge =
--      loc: defs:
--      lib.listToAttrs (lib.singleton (lib.nameValuePair (lib.last defs).file (lib.last defs).value));
-+    merge = loc: defs: {
-+      # lib.last: Perhaps this could be merged instead, if "at most once per module"
-+      # is a problem (see option description).
-+      ${(lib.last defs).file} = (lib.last defs).value;
-+    };
-   };
- 
-   listOfMaintainers = types.listOf maintainer // {
+diff --git a/modules/README.md b/modules/README.md
+new file mode 100644
+index 000000000000..777ab9839949
+--- /dev/null
++++ b/modules/README.md
+@@ -0,0 +1,9 @@
++# `<nixpkgs>/modules`
++
++This directory hosts subdirectories representing each module [class](https://nixos.org/manual/nixpkgs/stable/#module-system-lib-evalModules-param-class) for which the `nixpkgs` repository has user-importable modules.
++
++Exceptions:
++- `_class = "nixos";` modules go in the `<nixpkgs>/nixos/modules` tree
++- modules whose only purpose is to test code in this repository
++
++The emphasis is on _importable_ modules, i.e. ones that aren't inherent to and built into the Module System application.
