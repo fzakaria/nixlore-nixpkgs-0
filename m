@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jx: 3.16.1 -> 3.16.16
-Date: Wed, 06 Aug 2025 19:18:10 +0000
-Message-ID: <431325.r3093903940@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 19:18:15 +0000
+Message-ID: <431325.merged.1754507895@nixpkgs.nixlore.dev>
 In-Reply-To: <431325@nixpkgs.nixlore.dev>
 References: <431325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431325#pullrequestreview-3093903940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431325
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 42bbda25d429d8c582b68fcddc82eeed29101358.
