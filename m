@@ -1,120 +1,27 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pynitrokey: 0.9.3 -> 0.10.0
-Date: Wed, 06 Aug 2025 00:17:41 +0000
-Message-ID: <431304.patch.c37596bcd77b@nixpkgs.nixlore.dev>
-In-Reply-To: <431304@nixpkgs.nixlore.dev>
-References: <431304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynitrokey: 0.9.3 -> 0.10.0
+Date: Wed, 06 Aug 2025 00:19:03 +0000
+Message-ID: <431304.rc2255580958@nixpkgs.nixlore.dev>
+In-Reply-To: <431304.patch.c37596bcd77b@nixpkgs.nixlore.dev>
+References: <431304@nixpkgs.nixlore.dev> <431304.patch.c37596bcd77b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431304/commits/c37596bcd77bf9e28a7b0d1cefc27351e57356d9
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431304#discussion_r2255580958
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Nitrokey/pynitrokey/releases/tag/v0.10.0
----
- .../python-modules/pynitrokey/default.nix     | 39 +++++++------------
- 1 file changed, 13 insertions(+), 26 deletions(-)
+> diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
+> @@ -2,87 +2,77 @@
+> [...]
+>    mainProgram = "nitropy";
+>  in
+>  
+>  buildPythonPackage {
+>    inherit pname version;
+>    pyproject = true;
+>  
+> +  disabled = pythonOlder "3.10";
 
-diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
-index 962589b47a4b..187d08594334 100644
---- a/pkgs/development/python-modules/pynitrokey/default.nix
-+++ b/pkgs/development/python-modules/pynitrokey/default.nix
-@@ -4,33 +4,27 @@
-   fetchPypi,
-   installShellFiles,
-   libnitrokey,
--  flit-core,
--  certifi,
-+  poetry-core,
-   cffi,
-   click,
-   cryptography,
--  ecdsa,
-   fido2,
-+  hidapi,
-   intelhex,
-   nkdfu,
--  python-dateutil,
-   pyusb,
-   requests,
-   tqdm,
-   tlv8,
--  typing-extensions,
--  click-aliases,
-   semver,
-   nethsm,
--  importlib-metadata,
-   nitrokey,
-   pyscard,
--  asn1crypto,
- }:
- 
- let
-   pname = "pynitrokey";
--  version = "0.9.3";
-+  version = "0.10.0";
-   mainProgram = "nitropy";
- in
- 
-@@ -40,49 +34,42 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-nZBgKJfRIte/KyHqdBLe6spudJW7livyA9OvdZ4/q4o=";
-+    hash = "sha256-Kr6VtBADLvXUva7csbsHujGzBfRG1atJLF7qbIWmToM=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  build-system = [ flit-core ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
--    certifi
-     cffi
-     click
-     cryptography
--    ecdsa
-     fido2
-+    hidapi
-     intelhex
-     nkdfu
--    python-dateutil
-+    nitrokey
-     pyusb
-     requests
-     tqdm
-     tlv8
--    typing-extensions
--    click-aliases
-     semver
-     nethsm
--    importlib-metadata
--    nitrokey
--    pyscard
--    asn1crypto
-   ];
- 
--  pythonRelaxDeps = true;
-+  optional-dependencies = {
-+    pcsc = [
-+      pyscard
-+    ];
-+  };
- 
--  # pythonRelaxDepsHook runs in postBuild so cannot be used
--  pypaBuildFlags = [ "--skip-dependency-check" ];
-+  pythonRelaxDeps = true;
- 
-   # libnitrokey is not propagated to users of the pynitrokey Python package.
-   # It is only usable from the wrapped bin/nitropy
-   makeWrapperArgs = [ "--set LIBNK_PATH ${lib.makeLibraryPath [ libnitrokey ]}" ];
- 
--  # no tests
--  doCheck = false;
--
-   pythonImportsCheck = [ "pynitrokey" ];
- 
-   postInstall = ''
+That's redundant. We don't have any relevant version older than that.
