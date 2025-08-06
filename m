@@ -1,63 +1,78 @@
-From: "Axel Karjalainen" <axel@axka.fi>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] llvmPackages.compiler-rt-libc: fix build for Android
-Date: Wed, 06 Aug 2025 15:09:58 +0000
-Message-ID: <431477.patch.462b7326d13e@nixpkgs.nixlore.dev>
-In-Reply-To: <431477@nixpkgs.nixlore.dev>
-References: <431477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.11.2 -> 1.11.3
+Date: Wed, 06 Aug 2025 15:10:14 +0000
+Message-ID: <431476.c3160572640@nixpkgs.nixlore.dev>
+In-Reply-To: <431476@nixpkgs.nixlore.dev>
+References: <431476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431477/commits/462b7326d13ecfbd88a3505a54f930c161f02e59
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431476#issuecomment-3160572640
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/llvm/common/compiler-rt/default.nix      |  5 ++++-
- pkgs/development/compilers/llvm/common/default.nix     | 10 +++++++++-
- 2 files changed, 13 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-index b258e0b543a3..e7ad512911ef 100644
---- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-@@ -42,7 +42,10 @@ let
-   haveLibcxx = stdenv.cc.libcxx != null;
-   isDarwinStatic = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic;
-   inherit (stdenv.hostPlatform) isMusl isWindows isAndroid;
--  noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic || isWindows;
-+  # On Android there's a weird error stating SSIZE_MAX doesn't exist.
-+  # https://github.com/NixOS/nixpkgs/issues/380604#issuecomment-3159316203
-+  # TODO: Figure out how to build sanitizers for Android
-+  noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic || isWindows || isAndroid;
- in
- 
- stdenv.mkDerivation (finalAttrs: {
-diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index bb6631b60f5b..2ac578ea9b59 100644
---- a/pkgs/development/compilers/llvm/common/default.nix
-+++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -373,6 +373,8 @@ let
- 
-       # This is an "oddly ordered" bootstrap just for Darwin. Probably
-       # don't want it otherwise.
-+      # Also used on Android to get compiler-rt-libc building without
-+      # compiler-rt-no-libc and libunwind.
-       clangNoCompilerRtWithLibc = wrapCCWith rec {
-         cc = tools.clang-unwrapped;
-         libcxx = null;
-@@ -417,7 +419,13 @@ let
-               if args.stdenv.hostPlatform.isDarwin then
-                 overrideCC darwin.bootstrapStdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx
-               else if args.stdenv.hostPlatform.useLLVM or false then
--                overrideCC args.stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx
-+                if args.stdenv.hostPlatform.isAndroid then
-+                  # compiler-rt-no-libc isn't needed for compiler-rt-libc's build on Android
-+                  overrideCC args.stdenv buildLlvmTools.clangNoCompilerRtWithLibc
-+                else
-+                  # `libxcrypt` fails to build without compiler-rt
-+                  # See: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2263654078
-+                  overrideCC args.stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx
-               else
-                 args.stdenv;
-           in
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431476`
+
+Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/16780736571
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-431476-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/xz10xfm3g65bjad13mjf99q470szyxpn-windsurf-1.11.3
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-431476-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/za71sy07jvwvz4d35hhf3l70qyycadgw-windsurf-1.11.3
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-431476-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/kjy8hilacva9hsawv0z9ds7nyw8jgj6v-windsurf-1.11.3
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- windsurf
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- windsurf
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- windsurf
