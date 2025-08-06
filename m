@@ -1,40 +1,55 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chow-kick: fix build
-Date: Wed, 06 Aug 2025 18:38:21 +0000
-Message-ID: <431533.patch.2b46d0d02a6a@nixpkgs.nixlore.dev>
-In-Reply-To: <431533@nixpkgs.nixlore.dev>
-References: <431533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python313Packages.normality: 2.6.1 -> 3.0.1, python313Packages.fingerprints: 1.2.3 -> 1.3.1
+Date: Wed, 06 Aug 2025 18:38:51 +0000
+Message-ID: <431534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431533/commits/2b46d0d02a6a0edc24054ab5f57df22ef2cd162d
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431534
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It wasn't building anymore because of https://github.com/NixOS/nixpkgs/pull/427813
-Remove webkit, as it seems to be unneeded: https://github.com/jatinchowdhury18/AnalogTapeModel/issues/327
----
- pkgs/by-name/ch/chow-kick/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Diff: https://github.com/pudo/normality/compare/2.6.1...3.0.1
 
-diff --git a/pkgs/by-name/ch/chow-kick/package.nix b/pkgs/by-name/ch/chow-kick/package.nix
-index 97a5d818f0c1..a5fc34ebfda2 100644
---- a/pkgs/by-name/ch/chow-kick/package.nix
-+++ b/pkgs/by-name/ch/chow-kick/package.nix
-@@ -33,7 +33,6 @@
-   sqlite,
-   stdenv,
-   util-linuxMinimal,
--  webkitgtk_4_0,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -82,7 +81,6 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-     sqlite
-     util-linuxMinimal
--    webkitgtk_4_0
-   ];
- 
-   cmakeFlags = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431534
+base-commit: 91ad9f491508d5b597f1a5b28e62a7f409ce77e2
