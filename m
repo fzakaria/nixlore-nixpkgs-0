@@ -1,53 +1,38 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] inspec: move to by-name, remove with lib
-Date: Wed, 06 Aug 2025 05:45:21 +0000
-Message-ID: <431358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] inspec: remove with lib
+Date: Wed, 06 Aug 2025 05:45:22 +0000
+Message-ID: <431358.patch.630305f8532a@nixpkgs.nixlore.dev>
+In-Reply-To: <431358@nixpkgs.nixlore.dev>
+References: <431358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431358/commits/630305f8532a742638b0b0e0aee79f1052c7f073
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: awwpotato <awwpotato@voidq.com>
 ---
+ pkgs/tools/misc/inspec/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431358
-base-commit: a8e01cd2c530acfdc23d1baf6a7b3f3e56388c96
+diff --git a/pkgs/tools/misc/inspec/default.nix b/pkgs/tools/misc/inspec/default.nix
+index e020191a3a79..eb3f3c2530ad 100644
+--- a/pkgs/tools/misc/inspec/default.nix
++++ b/pkgs/tools/misc/inspec/default.nix
+@@ -15,11 +15,11 @@ bundlerApp {
+ 
+   passthru.updateScript = bundlerUpdateScript "inspec";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Inspec is an open-source testing framework for infrastructure with a human- and machine-readable language for specifying compliance, security and policy requirements";
+     homepage = "https://inspec.io/";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ dylanmtaylor ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dylanmtaylor ];
+     mainProgram = "inspec";
+   };
+ }
