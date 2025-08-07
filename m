@@ -1,43 +1,60 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.inkbird-ble: 1.0.0 -> 1.1.0
-Date: Thu, 07 Aug 2025 08:58:43 +0000
-Message-ID: <431697.patch.d18fdcd52b86@nixpkgs.nixlore.dev>
-In-Reply-To: <431697@nixpkgs.nixlore.dev>
-References: <431697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.torch-bin: 2.7.1 -> 2.8.0
+Date: Thu, 07 Aug 2025 08:59:09 +0000
+Message-ID: <431698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431697/commits/d18fdcd52b86ce7ac29df68d6ab3d60984cf161a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431698
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/inkbird-ble/compare/refs/tags/v1.0.0...refs/tags/v1.1.0
+## Things done
 
-Changelog: https://github.com/Bluetooth-Devices/inkbird-ble/blob/v1.1.0/CHANGELOG.md
+Update the torch ecosystem (**binary packages ONLY**):
+- `torch-bin`: 2.7.1 -> 2.8.0 https://github.com/pytorch/pytorch/releases/tag/v2.8.0
+- `torchaudio-bin`: 2.7.1 -> 2.8.0 https://github.com/pytorch/audio/releases/tag/v2.8.0
+- `torchvision-bin`: 0.22.1 -> 0.23.0 https://github.com/pytorch/vision/releases/tag/v0.23.0
+
+cc @prusnak @junjihashimoto
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/inkbird-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/inkbird-ble/default.nix b/pkgs/development/python-modules/inkbird-ble/default.nix
-index f7ff5abfac28..b2a31ed4c13c 100644
---- a/pkgs/development/python-modules/inkbird-ble/default.nix
-+++ b/pkgs/development/python-modules/inkbird-ble/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "inkbird-ble";
--  version = "1.0.0";
-+  version = "1.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = "inkbird-ble";
-     tag = "v${version}";
--    hash = "sha256-J3BT4KZ5Kzoc8vwbsXbhZJ+qkeggYomGE0JedxNTPaQ=";
-+    hash = "sha256-Dwp65FKtqJbgux+T3Ql09sDy6m8CCeK26aDKM3I3eJo=";
-   };
- 
-   build-system = [ poetry-core ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431698
+base-commit: bc54628a66c4d90780bf19d4acf942a1b6a0fcb5
