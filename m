@@ -1,12 +1,12 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.units-llnl: set cmakeFlags directly
-Date: Thu, 07 Aug 2025 09:17:06 +0000
-Message-ID: <431701.patch.8d9afa0e85fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.llama-cpp-python: set cmakeFlags directly
+Date: Thu, 07 Aug 2025 09:17:07 +0000
+Message-ID: <431701.patch.9daeaddf2c2e@nixpkgs.nixlore.dev>
 In-Reply-To: <431701@nixpkgs.nixlore.dev>
 References: <431701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431701/commits/8d9afa0e85faf27a66897647343b1b7b279de0d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431701/commits/9daeaddf2c2e6630a485caa77ade172204c7c6c2
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Using scikit-build-core's setup hook.
 ---
- .../development/python-modules/units-llnl/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ .../llama-cpp-python/default.nix              | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/units-llnl/default.nix b/pkgs/development/python-modules/units-llnl/default.nix
-index 03d0cfda1515..f04d3c73f7f2 100644
---- a/pkgs/development/python-modules/units-llnl/default.nix
-+++ b/pkgs/development/python-modules/units-llnl/default.nix
-@@ -36,14 +36,9 @@ buildPythonPackage {
-     ninja
-   ];
+diff --git a/pkgs/development/python-modules/llama-cpp-python/default.nix b/pkgs/development/python-modules/llama-cpp-python/default.nix
+index 045414400682..02eaa3817004 100644
+--- a/pkgs/development/python-modules/llama-cpp-python/default.nix
++++ b/pkgs/development/python-modules/llama-cpp-python/default.nix
+@@ -52,7 +52,7 @@ buildPythonPackage rec {
+   # src = /home/gaetan/llama-cpp-python;
+ 
    dontUseCmakeConfigure = true;
--  env = {
--    SKBUILD_CMAKE_ARGS = lib.strings.concatStringsSep ";" (
--      cmakeFlags
--      ++ [
--        (lib.cmakeBool "UNITS_BUILD_PYTHON_LIBRARY" true)
--      ]
--    );
--  };
-+  cmakeFlags = cmakeFlags ++ [
-+    (lib.cmakeBool "UNITS_BUILD_PYTHON_LIBRARY" true)
+-  SKBUILD_CMAKE_ARGS = lib.strings.concatStringsSep ";" (
++  cmakeFlags = [
+     # Set GGML_NATIVE=off. Otherwise, cmake attempts to build with
+     # -march=native* which is either a no-op (if cc-wrapper is able to ignore
+     # it), or an attempt to build a non-reproducible binary.
+@@ -61,16 +61,14 @@ buildPythonPackage rec {
+     # -mcpu, breaking linux build as follows:
+     #
+     # cc1: error: unknown value ‘native+nodotprod+noi8mm+nosve’ for ‘-mcpu’
+-    [
+-      "-DGGML_NATIVE=off"
+-      "-DGGML_BUILD_NUMBER=1"
+-    ]
+-    ++ lib.optionals cudaSupport [
+-      "-DGGML_CUDA=on"
+-      "-DCUDAToolkit_ROOT=${lib.getDev cudaPackages.cuda_nvcc}"
+-      "-DCMAKE_CUDA_COMPILER=${lib.getExe cudaPackages.cuda_nvcc}"
+-    ]
+-  );
++    "-DGGML_NATIVE=off"
++    "-DGGML_BUILD_NUMBER=1"
++  ]
++  ++ lib.optionals cudaSupport [
++    "-DGGML_CUDA=on"
++    "-DCUDAToolkit_ROOT=${lib.getDev cudaPackages.cuda_nvcc}"
++    "-DCMAKE_CUDA_COMPILER=${lib.getExe cudaPackages.cuda_nvcc}"
 +  ];
  
-   # Also upstream turns off testing for the python build so it seems, see:
-   # https://github.com/LLNL/units/blob/v0.13.1/pyproject.toml#L65-L66 However
+   enableParallelBuilding = true;
+ 
