@@ -1,17 +1,17 @@
-From: "frantathefranta" <frantathefranta@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] conman: init at 0.3.1
-Date: Thu, 07 Aug 2025 19:13:44 +0000
-Message-ID: <430136.c3165418773@nixpkgs.nixlore.dev>
-In-Reply-To: <430136@nixpkgs.nixlore.dev>
-References: <430136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] windows.mingw_w64: 12.0.0 -> 13.0.0
+Date: Thu, 07 Aug 2025 19:27:15 +0000
+Message-ID: <430515.r3098489299@nixpkgs.nixlore.dev>
+In-Reply-To: <430515@nixpkgs.nixlore.dev>
+References: <430515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430136#issuecomment-3165418773
-X-GitHub-Login: frantathefranta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430515#pullrequestreview-3098489299
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And prolly forgot to mention explicitly: the PR should adhere to the same conventions as commits. Rename this one please
+Approved.
 
-Renamed now
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
