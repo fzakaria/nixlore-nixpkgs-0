@@ -1,43 +1,27 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipe: migrate to by-name
-Date: Thu, 07 Aug 2025 14:42:44 +0000
-Message-ID: <431767.c3164488082@nixpkgs.nixlore.dev>
-In-Reply-To: <431767@nixpkgs.nixlore.dev>
-References: <431767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: Document commit prefixes & automatic CI builds
+Date: Thu, 07 Aug 2025 14:45:10 +0000
+Message-ID: <431688.rc2260555918@nixpkgs.nixlore.dev>
+In-Reply-To: <431688.rc2260479439@nixpkgs.nixlore.dev>
+References: <431688@nixpkgs.nixlore.dev> <431688.rc2260479439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431767#issuecomment-3164488082
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2260555918
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -187,6 +187,26 @@ To add a package to Nixpkgs:
+> [...]
+>  (using "→" instead of "->" is also accepted)
+>  
+> +Using the `(pkg-name):` prefix is important beyond just being a convention: it queues automatic builds by our CI which builds all packages appearing in the commits' prefixes. More sophisticated prefixes are also triggering automatic build by CI:
+> +
+> +| Message                                                                  | Automatic Builds                                           |
+> +|--------------------------------------------------------------------------|------------------------------------------------------------|
+> +| `vim: 1.0.0 -> 2.0.0`                                                    | `vim`                                                      |
+> +| `vagrant: Fix dependencies for version 2.0.2`                            | `vagrant`                                                  |
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 431767`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16807569885
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ipe
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ipe
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+I didn't find a reference for that lower case after `:` :(. TBH I'm used to an upper case but I won't mind change this if a consensus is reached.
