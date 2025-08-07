@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gersemi: 0.21.0 -> 0.22.1
-Date: Thu, 07 Aug 2025 04:00:49 +0000
-Message-ID: <431651.patch.265666c65d9d@nixpkgs.nixlore.dev>
-In-Reply-To: <431651@nixpkgs.nixlore.dev>
-References: <431651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuba: 0.9.2 -> 0.10.0
+Date: Thu, 07 Aug 2025 04:02:17 +0000
+Message-ID: <431565.c3162366920@nixpkgs.nixlore.dev>
+In-Reply-To: <431565@nixpkgs.nixlore.dev>
+References: <431565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431651/commits/265666c65d9d5f8665d6c04d53a992cbd161bf19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431565#issuecomment-3162366920
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gersemi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ge/gersemi/package.nix b/pkgs/by-name/ge/gersemi/package.nix
-index b7047664dcc2..68c3d58cd5e5 100644
---- a/pkgs/by-name/ge/gersemi/package.nix
-+++ b/pkgs/by-name/ge/gersemi/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gersemi";
--  version = "0.21.0";
-+  version = "0.22.1";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "BlankSpruce";
-     repo = "gersemi";
-     tag = version;
--    hash = "sha256-TOrnaYvI4U7+q7ANNThZ3M3XhZS/Y8m48mNAqwjjBsg=";
-+    hash = "sha256-ckK0Tv1aUHJcM1RH20ejBvq49xksUZmqveCcMmpnVGo=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431565`
+Commit: `ad826c1d7f116d506100387d8eba611041ae4404`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tuba
