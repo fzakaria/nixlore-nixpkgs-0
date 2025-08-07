@@ -1,71 +1,39 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_python3Packages.temporalio:_1.12.0_=E2=86=92_1.15.0?=
-Date: Thu, 07 Aug 2025 12:24:18 +0000
-Message-ID: <431733.patch.344565aa3ae3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.temporalio: Add nix-update-script
+Date: Thu, 07 Aug 2025 12:24:19 +0000
+Message-ID: <431733.patch.6ac8c3bd8d27@nixpkgs.nixlore.dev>
 In-Reply-To: <431733@nixpkgs.nixlore.dev>
 References: <431733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431733/commits/344565aa3ae399d621ef7885d5a6997a091f2437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431733/commits/6ac8c3bd8d276f223ebe4701347cfc9e4bd59535
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/temporalio/default.nix            | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/temporalio/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/python-modules/temporalio/default.nix b/pkgs/development/python-modules/temporalio/default.nix
-index c176b65a1ebe..271031ee9090 100644
+index 271031ee9090..2a8775ca4b86 100644
 --- a/pkgs/development/python-modules/temporalio/default.nix
 +++ b/pkgs/development/python-modules/temporalio/default.nix
-@@ -5,9 +5,10 @@
-   cargo,
+@@ -6,6 +6,7 @@
    fetchFromGitHub,
    maturin,
-+  nexusrpc,
+   nexusrpc,
++  nix-update-script,
    pythonOlder,
    poetry-core,
--  protobuf,
-+  protobuf5,
-   python-dateutil,
-   rustc,
-   rustPlatform,
-@@ -19,7 +20,7 @@
+   protobuf5,
+@@ -78,6 +79,8 @@ buildPythonPackage rec {
+     "temporalio.worker"
+   ];
  
- buildPythonPackage rec {
-   pname = "temporalio";
--  version = "1.12.0";
-+  version = "1.15.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -28,7 +29,7 @@ buildPythonPackage rec {
-     owner = "temporalio";
-     repo = "sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-u74zbzYNVxMi0sdiPlBoEU+wAa24JmMksz7hGvraDeM=";
-+    hash = "sha256-NY7+ryldTV60K1Ky9Q1iNEmXqXlZgSMEE4f6PGeZ5BE=";
-     fetchSubmodules = true;
-   };
- 
-@@ -39,7 +40,7 @@ buildPythonPackage rec {
-       src
-       cargoRoot
-       ;
--    hash = "sha256-OIapL1+g6gIgyVzdB68PuK2K2RIr01DSm/UbCdt9kNY=";
-+    hash = "sha256-Z0LxIGY7af1tcRTcMe4FDCH1zxzX1J9AJuZfZUMAAUI=";
-   };
- 
-   cargoRoot = "temporalio/bridge";
-@@ -54,7 +55,8 @@ buildPythonPackage rec {
-   '';
- 
-   dependencies = [
--    protobuf
-+    nexusrpc
-+    protobuf5
-     types-protobuf
-     typing-extensions
-   ]
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Temporal Python SDK";
+     homepage = "https://temporal.io/";
