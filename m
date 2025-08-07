@@ -1,17 +1,15 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trace-cmd: 3.3.2 -> 3.3.3
-Date: Thu, 07 Aug 2025 17:14:44 +0000
-Message-ID: <431524.r3098061710@nixpkgs.nixlore.dev>
-In-Reply-To: <431524@nixpkgs.nixlore.dev>
-References: <431524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_10.vmr: fix build on bash 5.3
+Date: Thu, 07 Aug 2025 17:56:48 +0000
+Message-ID: <431056.merged.1754589408@nixpkgs.nixlore.dev>
+In-Reply-To: <431056@nixpkgs.nixlore.dev>
+References: <431056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431524#pullrequestreview-3098061710
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431056
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wentasah <wentasah@users.noreply.github.com>
+Merged into master as e960ddc1a5040ae862f5f273481c482ec1367eb9.
