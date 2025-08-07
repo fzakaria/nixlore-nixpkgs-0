@@ -1,15 +1,20 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: Delay clean service so it doesnt slow down boot
-Date: Thu, 07 Aug 2025 18:35:09 +0000
-Message-ID: <431770.r3098352442@nixpkgs.nixlore.dev>
-In-Reply-To: <431770@nixpkgs.nixlore.dev>
-References: <431770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python313Packages.apprise: 1.9.3 -> 1.9.4
+Date: Thu, 07 Aug 2025 18:36:32 +0000
+Message-ID: <431815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431770#pullrequestreview-3098352442
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-25.05`, triggered by a label in #430600.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431815
+base-commit: 31adf529c748928674c8c51f3088023d02cf6c1a
