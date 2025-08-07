@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] tuned: init at 2.25.1
-Date: Thu, 07 Aug 2025 13:30:36 +0000
-Message-ID: <430398.merged.1754573436@nixpkgs.nixlore.dev>
-In-Reply-To: <430398@nixpkgs.nixlore.dev>
-References: <430398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: 0.9.4 -> 0.10.4
+Date: Thu, 07 Aug 2025 14:19:31 +0000
+Message-ID: <430480.c3164404696@nixpkgs.nixlore.dev>
+In-Reply-To: <430480@nixpkgs.nixlore.dev>
+References: <430480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430398
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430480#issuecomment-3164404696
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 722bf47885e43233c19609fba918e8a89032abc4.
+Closing, since I see https://github.com/NixOS/nixpkgs/pull/356163 now. aagh :/
