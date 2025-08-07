@@ -1,19 +1,53 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ci/eval: reduce closure size
-Date: Thu, 07 Aug 2025 15:37:09 +0000
-Message-ID: <431769.r3097722248@nixpkgs.nixlore.dev>
-In-Reply-To: <431769@nixpkgs.nixlore.dev>
-References: <431769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.soco: 0.30.10 -> 0.30.11
+Date: Thu, 07 Aug 2025 15:38:14 +0000
+Message-ID: <431696.c3164749030@nixpkgs.nixlore.dev>
+In-Reply-To: <431696@nixpkgs.nixlore.dev>
+References: <431696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431769#pullrequestreview-3097722248
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431696#issuecomment-3164749030
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Nifty.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Command: `nixpkgs-review pr 431696`
+Commit: `1df12ed991b480e862798918feb04c41bec5800c`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- mkchromecast
+- mkchromecast.dist
+
+  :white_check_mark: 22 packages built:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- home-assistant-component-tests.sonos
+- python312Packages.soco
+- python312Packages.soco.dist
+- python313Packages.soco
+- python313Packages.soco.dist
+- quodlibet-full
+- quodlibet-full.dist
+- quodlibet-full.doc
+- quodlibet-xine-full
+- quodlibet-xine-full.dist
+- quodlibet-xine-full.doc
+- soco-cli
+- soco-cli.dist
+- supergee
