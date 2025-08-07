@@ -1,66 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.opower: refactor
-Date: Thu, 07 Aug 2025 09:17:28 +0000
-Message-ID: <431702.patch.b87c562f87e9@nixpkgs.nixlore.dev>
-In-Reply-To: <431702@nixpkgs.nixlore.dev>
-References: <431702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.inkbird-ble: 1.0.0 -> 1.1.0
+Date: Thu, 07 Aug 2025 09:18:19 +0000
+Message-ID: <431697.c3163254848@nixpkgs.nixlore.dev>
+In-Reply-To: <431697@nixpkgs.nixlore.dev>
+References: <431697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431702/commits/b87c562f87e988539f136b63286acf25f46caa33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431697#issuecomment-3163254848
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/opower/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index 40e4133e0f75..c980deaaba50 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -7,9 +7,9 @@
-   cryptography,
-   fetchFromGitHub,
-   pyotp,
-+  pytest-asyncio,
-   python-dotenv,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
- }:
- 
-@@ -18,8 +18,6 @@ buildPythonPackage rec {
-   version = "0.15.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "tronikos";
-     repo = "opower";
-@@ -38,16 +36,22 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    pytest-asyncio
-     pytestCheckHook
-     python-dotenv
-   ];
- 
-   pythonImportsCheck = [ "opower" ];
- 
-+  disabledTests = [
-+    # Tests require network access
-+    "test_invalid_auth"
-+  ];
-+
-   meta = with lib; {
-     description = "Module for getting historical and forecasted usage/cost from utilities that use opower.com";
-     homepage = "https://github.com/tronikos/opower";
--    changelog = "https://github.com/tronikos/opower/releases/tag/v${version}";
-+    changelog = "https://github.com/tronikos/opower/releases/tag/${src.tag}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431697`
+Commit: `d18fdcd52b86ce7ac29df68d6ab3d60984cf161a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.inkbird
+- python312Packages.inkbird-ble
+- python312Packages.inkbird-ble.dist
+- python313Packages.inkbird-ble
+- python313Packages.inkbird-ble.dist
