@@ -1,58 +1,41 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] scikit-build-core: Add setup hook to handle cmake flags
-Date: Thu, 07 Aug 2025 09:17:05 +0000
-Message-ID: <431701.patch.5c1643066dd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python3Packages.units-llnl: set cmakeFlags directly
+Date: Thu, 07 Aug 2025 09:17:06 +0000
+Message-ID: <431701.patch.8d9afa0e85fa@nixpkgs.nixlore.dev>
 In-Reply-To: <431701@nixpkgs.nixlore.dev>
 References: <431701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431701/commits/5c1643066dd6352a9cb2c86fa0a60b98e74d7bd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431701/commits/8d9afa0e85faf27a66897647343b1b7b279de0d3
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Using scikit-build-core's setup hook.
 ---
- .../scikit-build-core/append-cmakeFlags.sh     | 18 ++++++++++++++++++
- .../scikit-build-core/default.nix              |  3 +++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/python-modules/scikit-build-core/append-cmakeFlags.sh
+ .../development/python-modules/units-llnl/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-build-core/append-cmakeFlags.sh b/pkgs/development/python-modules/scikit-build-core/append-cmakeFlags.sh
-new file mode 100644
-index 000000000000..30b05ff99daf
---- /dev/null
-+++ b/pkgs/development/python-modules/scikit-build-core/append-cmakeFlags.sh
-@@ -0,0 +1,18 @@
-+scikitBuildFlagsHook() {
-+  OLD_IFS="$IFS"
-+  IFS=';'
-+
-+  local args=()
-+  if [[ -n "$SKBUILD_CMAKE_ARGS" ]]; then
-+    read -ra existing_args <<< "$SKBUILD_CMAKE_ARGS"
-+    args+=("${existing_args[@]}")
-+  fi
-+  args+=($cmakeFlags)
-+  args+=("${cmakeFlagsArray[@]}")
-+  export SKBUILD_CMAKE_ARGS="${args[*]}"
-+
-+  IFS="$OLD_IFS"
-+  unset OLD_IFS
-+}
-+
-+preConfigureHooks+=(scikitBuildFlagsHook)
-diff --git a/pkgs/development/python-modules/scikit-build-core/default.nix b/pkgs/development/python-modules/scikit-build-core/default.nix
-index d4f73945c8be..6cf05ed16ac7 100644
---- a/pkgs/development/python-modules/scikit-build-core/default.nix
-+++ b/pkgs/development/python-modules/scikit-build-core/default.nix
-@@ -75,6 +75,9 @@ buildPythonPackage rec {
- 
-   # cmake is only used for tests
+diff --git a/pkgs/development/python-modules/units-llnl/default.nix b/pkgs/development/python-modules/units-llnl/default.nix
+index 03d0cfda1515..f04d3c73f7f2 100644
+--- a/pkgs/development/python-modules/units-llnl/default.nix
++++ b/pkgs/development/python-modules/units-llnl/default.nix
+@@ -36,14 +36,9 @@ buildPythonPackage {
+     ninja
+   ];
    dontUseCmakeConfigure = true;
-+  setupHooks = [
-+    ./append-cmakeFlags.sh
+-  env = {
+-    SKBUILD_CMAKE_ARGS = lib.strings.concatStringsSep ";" (
+-      cmakeFlags
+-      ++ [
+-        (lib.cmakeBool "UNITS_BUILD_PYTHON_LIBRARY" true)
+-      ]
+-    );
+-  };
++  cmakeFlags = cmakeFlags ++ [
++    (lib.cmakeBool "UNITS_BUILD_PYTHON_LIBRARY" true)
 +  ];
  
-   disabledTestMarks = [
-     "isolated"
+   # Also upstream turns off testing for the python build so it seems, see:
+   # https://github.com/LLNL/units/blob/v0.13.1/pyproject.toml#L65-L66 However
