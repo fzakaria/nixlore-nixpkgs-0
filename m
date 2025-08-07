@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.logutils: disable redis tests for all platforms
-Date: Thu, 07 Aug 2025 10:59:34 +0000
-Message-ID: <431709.merged.1754564374@nixpkgs.nixlore.dev>
-In-Reply-To: <431709@nixpkgs.nixlore.dev>
-References: <431709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.inkbird-ble: 1.0.0 -> 1.1.0
+Date: Thu, 07 Aug 2025 11:00:04 +0000
+Message-ID: <431697.merged.1754564404@nixpkgs.nixlore.dev>
+In-Reply-To: <431697@nixpkgs.nixlore.dev>
+References: <431697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431697
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6a38c87b09bedd89d1f303f1a2c006295e0d240.
+Merged into master as f8e29a8710802930fd70298436cecf1285afc151.
