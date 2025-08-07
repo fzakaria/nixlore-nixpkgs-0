@@ -1,69 +1,56 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] casadi: 3.7.0 -> 3.7.1
-Date: Thu, 07 Aug 2025 08:05:48 +0000
-Message-ID: <431680.patch.f5462ca33320@nixpkgs.nixlore.dev>
-In-Reply-To: <431680@nixpkgs.nixlore.dev>
-References: <431680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/netbird: add `useRoutingFeatures` option
+Date: Thu, 07 Aug 2025 08:12:12 +0000
+Message-ID: <431681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431680/commits/f5462ca33320cad7b9bb5052585395669840fa66
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431681
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/casadi/casadi/compare/3.7.0...3.7.1
----
- pkgs/by-name/ca/casadi/package.nix | 29 +++++++++++++++++++++--------
- 1 file changed, 21 insertions(+), 8 deletions(-)
+Similar to what the NixOS Tailscale service has.
+Hope this will help a bunch of users struggling to make the "exit node" feature working.
 
-diff --git a/pkgs/by-name/ca/casadi/package.nix b/pkgs/by-name/ca/casadi/package.nix
-index 139aa6dce48d..97b6047d440e 100644
---- a/pkgs/by-name/ca/casadi/package.nix
-+++ b/pkgs/by-name/ca/casadi/package.nix
-@@ -38,24 +38,37 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "casadi";
--  version = "3.7.0";
-+  version = "3.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "casadi";
-     repo = "casadi";
--    rev = finalAttrs.version;
--    hash = "sha256-WumXAWO65XnNQqHMqAwfj2Y+KGOVTWx95qIuyE1M9us=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-554ZN+GfkGHN0cthsb/fPWdo+U2IqLz4q+x60SxRAfk=";
-   };
- 
-   patches = [
--    (fetchpatch {
--      name = "fix-FindMUMPS.cmake.patch";
--      url = "https://github.com/casadi/casadi/pull/3899/commits/274f4b23f73e60c5302bec0479fe1e92682b63d2.patch";
--      hash = "sha256-3GWEWlN8dKLD6htpnOQLChldcT3hE09JWLeuCfAhY+4=";
--    })
-     # update include file path and link with clangAPINotes
-     # https://github.com/casadi/casadi/issues/3969
-     ./clang-19.diff
-+
-+    # Add missing include
-+    # ref. https://github.com/casadi/casadi/pull/4192
-+    (fetchpatch {
-+      url = "https://github.com/casadi/casadi/pull/4192/commits/fc1a83e8db37f328657eabff41f00a9a34d3cc74.patch";
-+      hash = "sha256-9GXOtYa/BFq5vp6tE8HxO8xW3ep3my6TPD3FvkDhUUA=";
-+    })
-+
-+    # Fix build with osqp v1
-+    # ref. https://github.com/casadi/casadi/pull/4105
-+    (fetchpatch {
-+      url = "https://github.com/casadi/casadi/pull/4105/commits/cca4eb5d423c9d034f0666f71338063d3f8c9c43.patch";
-+      hash = "sha256-pDI9x4yzPj+rjtzZpFKwfSsyE52Jt20izfqo5blkUOA=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/casadi/casadi/pull/4105/commits/6035a95e48088928134c3827ab90a2a3a82b1389.patch";
-+      hash = "sha256-1nOcCLXVwFBRH/abAhTly28+1oNjDumJCjT0NyRAgz0=";
-+    })
-   ];
- 
-   postPatch = ''
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431681
+base-commit: f5cb574f4221ba0aa0df5da3d377f8315f557d0c
