@@ -1,25 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/pgbackrest: Default configuration issues
-Date: Thu, 07 Aug 2025 10:14:45 +0000
-Message-ID: <431640.c3163443221@nixpkgs.nixlore.dev>
-In-Reply-To: <431640@nixpkgs.nixlore.dev>
-References: <431640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: Document commit prefixes & automatic CI builds
+Date: Thu, 07 Aug 2025 10:18:14 +0000
+Message-ID: <431688.rc2259831897@nixpkgs.nixlore.dev>
+In-Reply-To: <431688.rc2259789289@nixpkgs.nixlore.dev>
+References: <431688@nixpkgs.nixlore.dev> <431688.rc2259789289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431640#issuecomment-3163443221
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2259831897
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a problem of "run postgresql and pgbackrest locally on the same machine and store the pgbackrest repo there as well". This setup has all kinds of permission problems, which are not easy to solve.
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -434,8 +457,7 @@ Follow these guidelines:
+>  
+>      See also [versioning][versioning].
+>  
+> -## Versioning
+> -[versioning]: #versioning
+> +## Versioning [versioning]: #versioning
 
-But.. they don't need to be solved. Because that kind of setup is quite pointless, isn't it? Backing up to the same machine makes little sense, if you want your backup to protect against anything.
+> Was this change intended?
 
-I don't think we should support this scenario explicitly.
-
-Have a look at the two nixosTests in https://github.com/NixOS/nixpkgs/tree/master/nixos/tests/pgbackrest:
-- The `posix` test runs `pgbackrest` on a different machine and stores the repo on there, too.
-- The `sftp` test runs `pgbackrest` on the same machine, but stores the repo elsewhere.
-
-Both approaches don't run into permission problems, AFAICT.
+No, thanks!
