@@ -1,15 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ananicy-rules-cachyos: use upstream versions
-Date: Thu, 07 Aug 2025 16:21:52 +0000
-Message-ID: <431747.c3164909779@nixpkgs.nixlore.dev>
-In-Reply-To: <431747@nixpkgs.nixlore.dev>
-References: <431747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.11.0 -> 0.14.0
+Date: Thu, 07 Aug 2025 16:23:11 +0000
+Message-ID: <431571.c3164913692@nixpkgs.nixlore.dev>
+In-Reply-To: <431571@nixpkgs.nixlore.dev>
+References: <431571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431747#issuecomment-3164909779
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431571#issuecomment-3164913692
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd suggest doing something like what I've done with `gpredict`/`gpredict-unstable`: split it out into two packages so that those that want latest stable can have latest stable and those that want the git version (or close to it) can use the unstable package. Honestly if both were available I'd probably choose the more up-to-date version, but I can also see why some people would probably prefer to have the tagged version (particularly e.g. in a server context).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431571`
+Commit: `364d91b2c48f7141d7e10ecd78d2551c43fa704a`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
