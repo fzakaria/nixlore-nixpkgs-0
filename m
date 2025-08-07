@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zlib: use default configure script on windows
-Date: Thu, 07 Aug 2025 15:46:52 +0000
-Message-ID: <428871.rc2260738681@nixpkgs.nixlore.dev>
+Date: Thu, 07 Aug 2025 15:50:11 +0000
+Message-ID: <428871.rc2260746760@nixpkgs.nixlore.dev>
 In-Reply-To: <428871.rc2234576028@nixpkgs.nixlore.dev>
 References: <428871@nixpkgs.nixlore.dev> <428871.rc2234576028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428871#discussion_r2260738681
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428871#discussion_r2260746760
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      mkdir -p $out/bin
 > +      mv $out/lib/*.dll* $out/bin
 
-If it's fine to symlink transitive DLLs I don't get why it's not fine to symlink DLLs from lib.
-
-I would but the static libs / stub libs in `$dev/lib`, and the DLLs in `$out/lib`.
+Can also change the hook (in a future PR)
