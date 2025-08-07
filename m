@@ -1,72 +1,35 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitbutler: `rec` -> `finalAttrs`
-Date: Thu, 07 Aug 2025 22:53:47 +0000
-Message-ID: <431873.patch.565a5270d0e6@nixpkgs.nixlore.dev>
-In-Reply-To: <431873@nixpkgs.nixlore.dev>
-References: <431873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuba: 0.9.2 -> 0.10.0
+Date: Thu, 07 Aug 2025 22:56:55 +0000
+Message-ID: <431565.r3099007475@nixpkgs.nixlore.dev>
+In-Reply-To: <431565@nixpkgs.nixlore.dev>
+References: <431565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431873/commits/565a5270d0e605dbfbecb2762e34b246e0538425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431565#pullrequestreview-3099007475
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitbutler/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gi/gitbutler/package.nix b/pkgs/by-name/gi/gitbutler/package.nix
-index 5196791667fa..707ab58cc0c3 100644
---- a/pkgs/by-name/gi/gitbutler/package.nix
-+++ b/pkgs/by-name/gi/gitbutler/package.nix
-@@ -34,14 +34,14 @@ let
-   ];
- in
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gitbutler";
-   version = "0.15.10";
- 
-   src = fetchFromGitHub {
-     owner = "gitbutlerapp";
-     repo = "gitbutler";
--    tag = "release/${version}";
-+    tag = "release/${finalAttrs.version}";
-     hash = "sha256-6sRSH7OSprOsRMoORjy9HI8SoOAXqPak2kqtgRx2bWI=";
-   };
- 
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage rec {
-   # Deactivate the built-in updater
-   postPatch = ''
-     tauriConfRelease="crates/gitbutler-tauri/tauri.conf.release.json"
--    jq '.version = "${version}" | .bundle.createUpdaterArtifacts = false' "$tauriConfRelease" | sponge "$tauriConfRelease"
-+    jq '.version = "${finalAttrs.version}" | .bundle.createUpdaterArtifacts = false' "$tauriConfRelease" | sponge "$tauriConfRelease"
- 
-     tomlq -ti 'del(.lints) | del(.workspace.lints)' "$cargoDepsCopy"/gix*/Cargo.toml
- 
-@@ -66,7 +66,7 @@ rustPlatform.buildRustPackage rec {
-   cargoHash = "sha256-H8YR+euwMGiGckURAWJIE9fOcu/ddJ6ENcnA1gHD9B8=";
- 
-   pnpmDeps = pnpm.fetchDeps {
--    inherit pname version src;
-+    inherit (finalAttrs) pname version src;
-     fetcherVersion = 2;
-     hash = "sha256-I55RNWP6csT08SBIFEyUp9JTC5EzQXjKIPPSxkSpg7Y=";
-   };
-@@ -174,7 +174,7 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Git client for simultaneous branches on top of your existing workflow";
-     homepage = "https://gitbutler.com";
--    changelog = "https://github.com/gitbutlerapp/gitbutler/releases/tag/release/${version}";
-+    changelog = "https://github.com/gitbutlerapp/gitbutler/releases/tag/release/${finalAttrs.version}";
-     license = lib.licenses.fsl11Mit;
-     maintainers = with lib.maintainers; [
-       getchoo
-@@ -183,4 +183,4 @@ rustPlatform.buildRustPackage rec {
-     mainProgram = "gitbutler-tauri";
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
--}
-+})
+I assume that's a bug in Clapper, or Youtube just being Youtube nowadays
+
+All other videos I've tested work fine, so I think we're good to go. Thanks for your work!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431565`
+Commit: `bf34865e9e19d8577d1ab043521e65a0c2dc8bb9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tuba
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>
