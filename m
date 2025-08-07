@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-ocsf-models: 0.7.0 -> 0.7.1
-Date: Thu, 07 Aug 2025 20:16:22 +0000
-Message-ID: <431821.merged.1754597782@nixpkgs.nixlore.dev>
-In-Reply-To: <431821@nixpkgs.nixlore.dev>
-References: <431821@nixpkgs.nixlore.dev>
+Subject: Re: mindustry or mindustry-wayland: no sound
+Date: Thu, 07 Aug 2025 20:18:58 +0000
+Message-ID: <431572.c3165588652@nixpkgs.nixlore.dev>
+In-Reply-To: <431572@nixpkgs.nixlore.dev>
+References: <431572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431821
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431572#issuecomment-3165588652
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63694841971e1c4946d73280dcb4e81bfbbb79a7.
+Cant reproduce either, sound seems to work perfectly for me!
+
+https://github.com/user-attachments/assets/f2be8031-ab6c-4b44-aebf-9cd204e29a26
