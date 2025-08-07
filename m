@@ -1,53 +1,51 @@
 From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] moonlight: 1.3.24 -> 1.3.25
-Date: Thu, 07 Aug 2025 16:48:55 +0000
-Message-ID: <431794.patch.e1892e7efbd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] moonlight: 1.3.25 -> 1.3.26
+Date: Thu, 07 Aug 2025 16:48:56 +0000
+Message-ID: <431794.patch.b92bf30d07a2@nixpkgs.nixlore.dev>
 In-Reply-To: <431794@nixpkgs.nixlore.dev>
 References: <431794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431794/commits/e1892e7efbd44e4932a37a29002614d89c2d2994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431794/commits/b92bf30d07a2e8b2fbee5cf33f594d9e55713595
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/moonlight-mod/moonlight/compare/refs/tags/v1.3.24...refs/tags/v1.3.25
+Diff: https://github.com/moonlight-mod/moonlight/compare/v1.3.25...v1.3.26
 
-Changelog: https://raw.githubusercontent.com/moonlight-mod/moonlight/refs/tags/v1.3.25/CHANGELOG.md
-(cherry picked from commit 41698ced6cef1907110a641a8d14bda6b446f9f0)
+Changelog: https://raw.githubusercontent.com/moonlight-mod/moonlight/refs/tags/v1.3.26/CHANGELOG.md
+(cherry picked from commit 285da4d2a8bf716d988728e4d68831f2e65cdfdb)
 ---
- pkgs/by-name/mo/moonlight/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/mo/moonlight/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/mo/moonlight/package.nix b/pkgs/by-name/mo/moonlight/package.nix
-index a33f4c6d1a84..b22688a1d1de 100644
+index b22688a1d1de..f21fcd84b5c9 100644
 --- a/pkgs/by-name/mo/moonlight/package.nix
 +++ b/pkgs/by-name/mo/moonlight/package.nix
 @@ -8,13 +8,13 @@
  }:
  stdenv.mkDerivation (finalAttrs: {
    pname = "moonlight";
--  version = "1.3.24";
-+  version = "1.3.25";
+-  version = "1.3.25";
++  version = "1.3.26";
  
    src = fetchFromGitHub {
      owner = "moonlight-mod";
      repo = "moonlight";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-qyKn4qHEpGqis82ALjsog0iH6nM8HKMl4y1KLazXT7I=";
-+    hash = "sha256-raqn8TVqD/VFgPw6kiv69JoBmUUVp9Ltj9n2EeEg85U=";
+-    hash = "sha256-raqn8TVqD/VFgPw6kiv69JoBmUUVp9Ltj9n2EeEg85U=";
++    hash = "sha256-NcwRidwb/ask65LE86os4RkhyoPQo5sLu0sJs/NboK4=";
    };
  
    nativeBuildInputs = [
-@@ -27,8 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
      buildInputs = [ nodejs_22 ];
  
--    fetcherVersion = 1;
--    hash = "sha256-Ij2jc5K0WpIIeI/iKXAdU+fxyqkWpkCuQSNqHvhkQS8=";
-+    fetcherVersion = 2;
-+    hash = "sha256-KZOAbU6IBytkZzwB8jbSwmlkM69uhjNUEKmIu5/DySI=";
+     fetcherVersion = 2;
+-    hash = "sha256-KZOAbU6IBytkZzwB8jbSwmlkM69uhjNUEKmIu5/DySI=";
++    hash = "sha256-LUUpcC2eS8VvzguicIn9xsKql9w3533xxUJ+l7e7Anc=";
    };
  
    env = {
