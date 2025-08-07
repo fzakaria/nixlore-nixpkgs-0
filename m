@@ -1,17 +1,27 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "hendrikheil" <hendrikheil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.oracle.oracle-java: init at 24.0.0
-Date: Thu, 07 Aug 2025 10:35:44 +0000
-Message-ID: <431463.r3096485133@nixpkgs.nixlore.dev>
-In-Reply-To: <431463@nixpkgs.nixlore.dev>
-References: <431463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.bertopic: init at 0.17.3 + pyqtree, pylabeladjust, datamapplot
+Date: Thu, 07 Aug 2025 11:06:53 +0000
+Message-ID: <431406.rc2259942747@nixpkgs.nixlore.dev>
+In-Reply-To: <431406.rc2257434663@nixpkgs.nixlore.dev>
+References: <431406@nixpkgs.nixlore.dev> <431406.rc2257434663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431463#pullrequestreview-3096485133
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431406#discussion_r2259942747
+X-GitHub-Login: hendrikheil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/bertopic/default.nix b/pkgs/development/python-modules/bertopic/default.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/MaartenGr/BERTopic/releases/tag/v${version}";
+> +    description = "Topic modeling with state-of-the-art transformer models";
+> +    homepage = "https://maartengr.github.io/BERTopic/";
+> +    license = lib.licenses.mit;
+> +    maintainers = [ ];
 
-Reviewed-by: r4v3n6101 <r4v3n6101@users.noreply.github.com>
+Ok, done that :)
