@@ -1,36 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mindustry or mindustry-wayland: no sound
-Date: Thu, 07 Aug 2025 11:24:55 +0000
-Message-ID: <431572.c3163669006@nixpkgs.nixlore.dev>
-In-Reply-To: <431572@nixpkgs.nixlore.dev>
-References: <431572@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Pomotroid
+Date: Thu, 07 Aug 2025 11:29:50 +0000
+Message-ID: <431591.c3163688414@nixpkgs.nixlore.dev>
+In-Reply-To: <431591@nixpkgs.nixlore.dev>
+References: <431591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431572#issuecomment-3163669006
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431591#issuecomment-3163688414
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weirdly, I *can't* reproduce this. I have
+*Why does everything with a GUI have to be an electron app...*
 
-```nix
-services.pipewire = {
-  enable = true;
-  alsa.enable = true;
-  alsa.support32Bit = true;
-  pulse.enable = true;
-  jack.enable = true;
-};
-```
+This app is using Electron v11 which is very very out of date.
+Sure, we could use our own latest electron like with many other apps, but still.
 
-(and verified with `nixos-rebuild repl` `config.services.pulseaudio.enable` being `false`), so the only difference in sound config should be `services.pipewire.jack.enable = true;` which presumably doesn't make a difference.
+Upstream seems to be mostly dead, last update 5 years ago (maybe because the app is perfect as is, IDK).
 
-Also, mindustry has this output for me when launching:
+---
 
-```
-[I] [Core] Initialized SDL v2.32.56
-[I] [Audio] Initialized SoLoud 202111 using MiniAudio at 44100hz / 900 samples / 2 channels
-```
-
-have you tried backing up your save and resetting it to stock?
+Also, a heads up: package requests are not really "supported" anymore, because it encourages contributors, who don't really care about a package to try to package it.
+We usually tell people who open the requests to try to package the app themselves. Though, in this case, this is an electron app, which is not trivial to package.
