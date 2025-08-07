@@ -1,17 +1,17 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "frantathefranta" <frantathefranta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.vmware: workstation-17.6.3-20250608 -> workstation-17.6.3-20250728
-Date: Thu, 07 Aug 2025 18:57:02 +0000
-Message-ID: <430415.r3098405413@nixpkgs.nixlore.dev>
-In-Reply-To: <430415@nixpkgs.nixlore.dev>
-References: <430415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] conman: init at 0.3.1
+Date: Thu, 07 Aug 2025 19:13:44 +0000
+Message-ID: <430136.c3165418773@nixpkgs.nixlore.dev>
+In-Reply-To: <430136@nixpkgs.nixlore.dev>
+References: <430136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430415#pullrequestreview-3098405413
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430136#issuecomment-3165418773
+X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> And prolly forgot to mention explicitly: the PR should adhere to the same conventions as commits. Rename this one please
 
-Reviewed-by: js6pak <js6pak@users.noreply.github.com>
+Renamed now
