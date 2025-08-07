@@ -1,46 +1,33 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] palemoon-bin: 33.8.0 -> 33.8.1.1
-Date: Thu, 07 Aug 2025 05:20:41 +0000
-Message-ID: <431655.patch.c1c78e221875@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] palemoon-gtk2-bin: init at 33.8.1.1
+Date: Thu, 07 Aug 2025 05:20:42 +0000
+Message-ID: <431655.patch.6cdd6c90ff2e@nixpkgs.nixlore.dev>
 In-Reply-To: <431655@nixpkgs.nixlore.dev>
 References: <431655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431655/commits/c1c78e221875d67750d81cf516f68b0f5ff838db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431655/commits/6cdd6c90ff2e038d263a1338265f9d948b353ca9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 174d72c9529be1655464d1472b5d7ec46881a7bc)
----
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+To make testing the variant override more convenient.
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index 20658e875909..c974e96d7119 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -23,7 +23,7 @@
+(cherry picked from commit 0258f52c9e23c15bd95a6c7fa32f6cf1babc9254)
+---
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 434eb08f7c60..9eec8b088e82 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13656,6 +13656,7 @@ with pkgs;
+   };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "33.8.0";
-+  version = "33.8.1.1";
+   palemoon-bin = callPackage ../applications/networking/browsers/palemoon/bin.nix { };
++  palemoon-gtk2-bin = palemoon-bin.override { withGTK3 = false; };
  
-   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
- 
-@@ -173,11 +173,11 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         gtk3 = fetchzip {
-           urls = urlRegionVariants "gtk3";
--          hash = "sha256-cdPFMYlVEr6D+0mH7Mg5nGpf0KvePGLm3Y/ZytdFHHA=";
-+          hash = "sha256-zUStYcCOwiP/LHDUVzu1E8Req0Erk96/Pp1zu+FvK5s=";
-         };
-         gtk2 = fetchzip {
-           urls = urlRegionVariants "gtk2";
--          hash = "sha256-dgWKmkHl5B1ri3uev63MNz/+E767ip9wJ/YzSog8vdQ=";
-+          hash = "sha256-OfShUQiFtX+3cb035EbE4FgpohDcNXqOa5i75IxGo0o=";
-         };
-       };
+   pantalaimon = callPackage ../applications/networking/instant-messengers/pantalaimon { };
  
