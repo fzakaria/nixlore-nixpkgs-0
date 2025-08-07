@@ -1,27 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: Document commit prefixes & automatic CI builds
-Date: Thu, 07 Aug 2025 14:37:52 +0000
-Message-ID: <431688.rc2260535212@nixpkgs.nixlore.dev>
-In-Reply-To: <431688.rc2260464329@nixpkgs.nixlore.dev>
-References: <431688@nixpkgs.nixlore.dev> <431688.rc2260464329@nixpkgs.nixlore.dev>
+Subject: Re: ananicy-rules-cachyos: use upstream versions
+Date: Thu, 07 Aug 2025 14:39:34 +0000
+Message-ID: <431747.c3164475002@nixpkgs.nixlore.dev>
+In-Reply-To: <431747@nixpkgs.nixlore.dev>
+References: <431747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2260535212
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431747#issuecomment-3164475002
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -187,6 +187,26 @@ To add a package to Nixpkgs:
-> [...]
-> +
-> +| Message                                                                  | Automatic Builds                                           |
-> +|--------------------------------------------------------------------------|------------------------------------------------------------|
-> +| `vim: 1.0.0 -> 2.0.0`                                                    | `vim`                                                      |
-> +| `vagrant: Fix dependencies for version 2.0.2`                            | `vagrant`                                                  |
-> +| `python312Packages.requests,python313Packages.requests: 1.0.0 -> 2.0.0`  | `python312Packages.requests`, `python313Packages.requests` |
-> +| `python3{9,10}Packages.requests: 1.0.0 -> 2.0.0`                         | `python39Packages.requests`, `python310Packages.requests`  |
-> +| `python3.pkgs.numpy: disable a failing test`                             | `python3.pkgs.numpy == python3Packages.numpy`              |
+Honestly after all this time I wouldn't mind staying on the master branch, it's a just a ananicy cpp rules package. I don't see the benefit in switching to a release branch (which could be delayed).
 
-I agree.
+The current approach have always allowed us to get the latest bump via bot within 1-3 days.
