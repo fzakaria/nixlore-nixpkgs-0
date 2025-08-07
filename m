@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasmusic-toolbar: 3.2.0 -> 3.3.0
-Date: Thu, 07 Aug 2025 20:45:19 +0000
-Message-ID: <431623.merged.1754599519@nixpkgs.nixlore.dev>
-In-Reply-To: <431623@nixpkgs.nixlore.dev>
-References: <431623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylance: 0.32.0 -> 0.32.1
+Date: Thu, 07 Aug 2025 20:45:49 +0000
+Message-ID: <431620.r3098673834@nixpkgs.nixlore.dev>
+In-Reply-To: <431620@nixpkgs.nixlore.dev>
+References: <431620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431620#pullrequestreview-3098673834
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d720f7cccba16214931aa04d2876f34fdebbb9e2.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
