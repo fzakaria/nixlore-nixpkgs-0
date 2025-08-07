@@ -1,69 +1,53 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 9.5.1 -> 9.5.4
-Date: Thu, 07 Aug 2025 15:34:20 +0000
-Message-ID: <431757.c3164733996@nixpkgs.nixlore.dev>
-In-Reply-To: <431757@nixpkgs.nixlore.dev>
-References: <431757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guile-goblins: 0.15.1 -> 0.16.0
+Date: Thu, 07 Aug 2025 15:34:43 +0000
+Message-ID: <431781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431757#issuecomment-3164733996
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431781
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 431757`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/16808939091
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-431757-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
-  ' \
-  /nix/store/mfdxs0kfa2k7asg1g5fnrd3hxhnfj16b-limine-9.5.4 \
-  /nix/store/9wqazslhrznfnk4smc0ac2fb0fy26ksp-limine-9.5.4-dev \
-  /nix/store/g89jxxws1qrwa3nxzmbgr1gvd56x88wi-limine-9.5.4-doc \
-  /nix/store/mxp960qjs9cg4xxz8ha35qskzwhjz1n6-limine-9.5.4-man
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-431757-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
-  ' \
-  /nix/store/y9v9kiry052ngnb3whqngpqwjhgd7gq2-limine-9.5.4 \
-  /nix/store/g1plcbx61iw6n33wpi6s5b5q4wnlzpw2-limine-9.5.4-dev \
-  /nix/store/f1c56yfy1in6qy2r6idnwdz0d3ywm8fk-limine-9.5.4-doc \
-  /nix/store/jqxrcfn4gdm8qs4l5a7z908wcn646lxy-limine-9.5.4-man
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- limine
-- limine.dev
-- limine.doc
-- limine.man
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- limine
-- limine.dev
-- limine.doc
-- limine.man
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431781
+base-commit: 3e41a080ebdb88748fceeb3620a291b47980933a
