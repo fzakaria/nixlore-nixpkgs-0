@@ -1,12 +1,12 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python3Packages.fenics-basix: switch to cmakeFlags from CMAKE_ARGS
-Date: Thu, 07 Aug 2025 09:17:10 +0000
-Message-ID: <431701.patch.58495d409641@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3Packages.pillow-jpls: Use cmakeFlags
+Date: Thu, 07 Aug 2025 09:17:11 +0000
+Message-ID: <431701.patch.404fd115a028@nixpkgs.nixlore.dev>
 In-Reply-To: <431701@nixpkgs.nixlore.dev>
 References: <431701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431701/commits/58495d4096414bc6b1e9fb3925cee524526ee71b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431701/commits/404fd115a028a82fbec893d7745907df9964e881
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Possible using scikit-build-core's setup hook.
 ---
- .../python-modules/fenics-basix/default.nix            | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pillow-jpls/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fenics-basix/default.nix b/pkgs/development/python-modules/fenics-basix/default.nix
-index d48c7082805d..4d4d10b5c583 100644
---- a/pkgs/development/python-modules/fenics-basix/default.nix
-+++ b/pkgs/development/python-modules/fenics-basix/default.nix
-@@ -52,10 +52,12 @@ buildPythonPackage rec {
-     lapack
+diff --git a/pkgs/development/python-modules/pillow-jpls/default.nix b/pkgs/development/python-modules/pillow-jpls/default.nix
+index 0d54ab62d574..9f7ae858a90d 100644
+--- a/pkgs/development/python-modules/pillow-jpls/default.nix
++++ b/pkgs/development/python-modules/pillow-jpls/default.nix
+@@ -65,9 +65,8 @@ buildPythonPackage rec {
+     pyproject-metadata
    ];
  
--  # Prefer finding BLAS and LAPACK via pkg-config.
--  # Avoid using the Accelerate.framework from the Darwin SDK.
--  # Also, avoid mistaking BLAS for LAPACK.
--  env.CMAKE_ARGS = lib.cmakeBool "BLA_PREFER_PKGCONFIG" true;
+-  pypaBuildFlags = [
+-    "-C"
+-    "cmake.args=--preset=sysdeps"
 +  cmakeFlags = [
-+    # Prefer finding BLAS and LAPACK via pkg-config.
-+    # Avoid using the Accelerate.framework from the Darwin SDK.
-+    # Also, avoid mistaking BLAS for LAPACK.
-+    (lib.cmakeBool "BLA_PREFER_PKGCONFIG" true)
-+  ];
++    "--preset=sysdeps"
+   ];
  
-   pythonImportsCheck = [
-     "basix"
+   nativeCheckInputs = [ pytestCheckHook ];
