@@ -1,27 +1,19 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "MaxWipfli" <MaxWipfli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] catppuccin-qt5ct: 2023-03-21 -> 0-unstable-2025-03-29, add support for qt6ct
-Date: Thu, 07 Aug 2025 13:30:12 +0000
-Message-ID: <431749.c3164217689@nixpkgs.nixlore.dev>
-In-Reply-To: <431749@nixpkgs.nixlore.dev>
-References: <431749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.78.0 -> 0.78.1
+Date: Thu, 07 Aug 2025 13:31:08 +0000
+Message-ID: <431580.r3097183930@nixpkgs.nixlore.dev>
+In-Reply-To: <431580@nixpkgs.nixlore.dev>
+References: <431580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431749#issuecomment-3164217689
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431580#pullrequestreview-3097183930
+X-GitHub-Login: MaxWipfli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I tested the new version locally, everything works.
 
-Command: `nixpkgs-review`
-Commit: `33a4790f022856dec09b1db57ca9fe44ced0e6f9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- catppuccin-qt5ct
+Reviewed-by: MaxWipfli <MaxWipfli@users.noreply.github.com>
