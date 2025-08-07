@@ -1,27 +1,82 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] scikit-build-core: Add setup hook to handle cmake flags
-Date: Thu, 07 Aug 2025 16:40:13 +0000
-Message-ID: <431701.c3164968971@nixpkgs.nixlore.dev>
-In-Reply-To: <431701@nixpkgs.nixlore.dev>
-References: <431701@nixpkgs.nixlore.dev>
+Subject: gzdoom: some sounds are silent with BrutalDoom
+Date: Thu, 07 Aug 2025 16:42:32 +0000
+Message-ID: <431792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431701#issuecomment-3164968971
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431792
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this mean that env.SKBUILD_CMAKE_ARGS now silently has no effect?
+### Nixpkgs version
 
-At the moment yes. I also think that combining that with `cmakeFlags` would be confusing - why give 2 ways to do the same thing?
+- Unstable (25.11)
 
-> (and potentially other ways of setting these)
+### Describe the bug
 
-You mean other ways to set cmake flags? as in the old ways that were modified in this PR? I'm not sure TBH how scikit-build-core behaves when both `SKBUILD_CMAKE_ARGS` and pypa build flags are used - [upstream's relevant docs](https://scikit-build-core.readthedocs.io/en/latest/configuration/index.html#configuring-cmake-arguments-and-defines) don't answer this question so it seems.
+Some sounds like BrutalDoom's shooting is silent
 
-I agree that it'd be nice to document somehow your concern. I was thinking about documenting this new behavior anyway, but I wasn't sure if this is a good spot:
+### Steps to reproduce
 
-https://github.com/NixOS/nixpkgs/blob/866e911f1006e3f6da6a9bc30885633a56b70d6e/doc/languages-frameworks/python.section.md?plain=1#L530
+1. Install BrutalDoom v21
+2. Load any game
+3. Shoot with any weapon
+4. No sound
 
-Then I noticed no other Python build-system packages with such hooks document the behavior of their own hooks, so I thought I'd let it go. Please let me know if you have an idea where to write about it in `doc/languages-frameworks/python.section.md`.
+### Expected behaviour
+
+Works like *.app from GZDoom's website
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+nothing found in console
+```
+
+### Additional context
+
+Have no clue where's to find an error. May some library absent while configuring?
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.6.0, macOS 15.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/4danq4f7rxpsax7bx18709c533v9krii-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+
+@azahi @Lassulus @Gliczy @r4v3n6101
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/431792
