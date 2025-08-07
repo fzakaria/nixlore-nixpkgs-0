@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.langgraph-runtime-inmem: init at 0.6.8
-Date: Thu, 07 Aug 2025 15:22:09 +0000
-Message-ID: <431562.rc2260663414@nixpkgs.nixlore.dev>
+Date: Thu, 07 Aug 2025 15:22:34 +0000
+Message-ID: <431562.rc2260664386@nixpkgs.nixlore.dev>
 In-Reply-To: <431562.rc2258516341@nixpkgs.nixlore.dev>
 References: <431562@nixpkgs.nixlore.dev> <431562.rc2258516341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431562#discussion_r2260663414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431562#discussion_r2260664386
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +     "blockbuster>=1.5.23,<2.0.0"
 > +  '';
 
-@GaetanLepage thanks for that. I'm about to push a change to use `pythonRelaxDeps` with a comment about its lifetime.
+Done.
