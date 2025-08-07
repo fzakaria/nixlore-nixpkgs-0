@@ -1,88 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix darwin build
-Date: Thu, 07 Aug 2025 14:50:56 +0000
-Message-ID: <430766.c3164522963@nixpkgs.nixlore.dev>
-In-Reply-To: <430766@nixpkgs.nixlore.dev>
-References: <430766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Replace "// optionalAttrs" with nullable attr name
+Date: Thu, 07 Aug 2025 15:17:04 +0000
+Message-ID: <430969.rc2260648790@nixpkgs.nixlore.dev>
+In-Reply-To: <430969.rc2257907812@nixpkgs.nixlore.dev>
+References: <430969@nixpkgs.nixlore.dev> <430969.rc2257907812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430766#issuecomment-3164522963
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430969#discussion_r2260648790
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -202,17 +202,15 @@ let
+> [...]
+> -      disallowedRequisites = map unsafeDerivationToUntrackedOutpath attrs.disallowedRequisites;
+> -    }
+> -    // optionalAttrs (attrs ? allowedReferences) {
+> -      allowedReferences = mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedReferences;
+> -    }
+> -    // optionalAttrs (attrs ? allowedRequisites) {
+> -      allowedRequisites = mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedRequisites;
+> +    {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 430766`
-Commit: `5f5ab96aa65be84bc84cf1e82b7edf52196a1025`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 28 packages built:
-
-- froide-govplan
-- froide-govplan.dist
-- md2pdf (python313Packages.md2pdf)
-- md2pdf.dist (python313Packages.md2pdf.dist)
-- python312Packages.django-weasyprint
-- python312Packages.django-weasyprint.dist
-- python312Packages.dnachisel
-- python312Packages.dnachisel.dist
-- python312Packages.flametree
-- python312Packages.flametree.dist
-- python312Packages.md2pdf
-- python312Packages.md2pdf.dist
-- python312Packages.presenterm-export
-- python312Packages.presenterm-export.dist
-- python312Packages.weasyprint
-- python312Packages.weasyprint.dist
-- python313Packages.django-weasyprint
-- python313Packages.django-weasyprint.dist
-- python313Packages.dnachisel
-- python313Packages.dnachisel.dist
-- python313Packages.flametree
-- python313Packages.flametree.dist
-- python313Packages.presenterm-export
-- python313Packages.presenterm-export.dist
-- python313Packages.weasyprint
-- python313Packages.weasyprint.dist
-- render50
-- render50.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 28 packages built:
-
-- froide-govplan
-- froide-govplan.dist
-- md2pdf (python313Packages.md2pdf)
-- md2pdf.dist (python313Packages.md2pdf.dist)
-- python312Packages.django-weasyprint
-- python312Packages.django-weasyprint.dist
-- python312Packages.dnachisel
-- python312Packages.dnachisel.dist
-- python312Packages.flametree
-- python312Packages.flametree.dist
-- python312Packages.md2pdf
-- python312Packages.md2pdf.dist
-- python312Packages.presenterm-export
-- python312Packages.presenterm-export.dist
-- python312Packages.weasyprint
-- python312Packages.weasyprint.dist
-- python313Packages.django-weasyprint
-- python313Packages.django-weasyprint.dist
-- python313Packages.dnachisel
-- python313Packages.dnachisel.dist
-- python313Packages.flametree
-- python313Packages.flametree.dist
-- python313Packages.presenterm-export
-- python313Packages.presenterm-export.dist
-- python313Packages.weasyprint
-- python313Packages.weasyprint.dist
-- render50
-- render50.dist
+I don’t think inlining it would yield much benefit - it’s called from three separate places with different arguments and there is no repetition in them. But doesn’t hurt to try :)
