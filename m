@@ -1,64 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lightning-utilities: 0.15.1 -> 0.15.2
-Date: Thu, 07 Aug 2025 00:04:47 +0000
-Message-ID: <431624.c3161977304@nixpkgs.nixlore.dev>
-In-Reply-To: <431624@nixpkgs.nixlore.dev>
-References: <431624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.langgraph-runtime-inmem: init at 0.6.8
+Date: Thu, 07 Aug 2025 00:06:00 +0000
+Message-ID: <431562.rc2258571071@nixpkgs.nixlore.dev>
+In-Reply-To: <431562.rc2258516341@nixpkgs.nixlore.dev>
+References: <431562@nixpkgs.nixlore.dev> <431562.rc2258516341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431624#issuecomment-3161977304
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431562#discussion_r2258571071
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix b/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +
+> +  # 1.5.24 (now 1.5.25) only affects non-cpython builds
+> +  # upgrade: https://github.com/NixOS/nixpkgs/pull/431547
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace "blockbuster>=1.5.24,<2.0.0" \
+> +     "blockbuster>=1.5.23,<2.0.0"
+> +  '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431624`
-Commit: `029c24b78b7833c89cc5d29501e9282c7529e76c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 38 packages built:
-
-- python312Packages.fastmri
-- python312Packages.fastmri.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python312Packages.gluonts
-- python312Packages.gluonts.dist
-- python312Packages.lightning
-- python312Packages.lightning-utilities
-- python312Packages.lightning-utilities.dist
-- python312Packages.lightning.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-- python312Packages.whisperx
-- python312Packages.whisperx.dist
-- python313Packages.fastmri
-- python313Packages.fastmri.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
-- python313Packages.gluonts
-- python313Packages.gluonts.dist
-- python313Packages.lightning
-- python313Packages.lightning-utilities
-- python313Packages.lightning-utilities.dist
-- python313Packages.lightning.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pytorch-lightning
-- python313Packages.pytorch-lightning.dist
-- python313Packages.torchmetrics
-- python313Packages.torchmetrics.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+This is self-documenting
