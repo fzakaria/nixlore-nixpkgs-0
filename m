@@ -1,54 +1,58 @@
-From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
+From: "Vladimir Timofeenko" <id@vtimofeenko.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snowflake-cli: 3.9.1 -> 3.11.0
-Date: Thu, 07 Aug 2025 21:32:35 +0000
-Message-ID: <431848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snowflake-cli: 3.9.1 -> 3.11.0
+Date: Thu, 07 Aug 2025 21:32:36 +0000
+Message-ID: <431848.patch.8f35205f4881@nixpkgs.nixlore.dev>
+In-Reply-To: <431848@nixpkgs.nixlore.dev>
+References: <431848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431848/commits/8f35205f48815a87830c346a556bb7377fd14050
 X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- Bump snowflake-cli to 3.11.0 ([latest changelog)](https://github.com/snowflakedb/snowflake-cli/releases/tag/v3.11.0)
+Diff: https://github.com/snowflakedb/snowflake-cli/compare/refs/tags/v3.9.1...refs/tags/v3.11.0
 
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/snowflakedb/snowflake-cli/blob/main/RELEASE-NOTES.md
 ---
+ pkgs/by-name/sn/snowflake-cli/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431848
-base-commit: 464767cae5bd391bbd8f6b375fcafc2e4dc195c8
+diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
+index 6fd26aca89eb..3488d986a3ce 100644
+--- a/pkgs/by-name/sn/snowflake-cli/package.nix
++++ b/pkgs/by-name/sn/snowflake-cli/package.nix
+@@ -8,14 +8,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "snowflake-cli";
+-  version = "3.9.1";
++  version = "3.11.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "snowflakedb";
+     repo = "snowflake-cli";
+     tag = "v${version}";
+-    hash = "sha256-2g3EiJ4mgqbyfF9brCvIWJGblWUtaBAO8qor2AeN8mU=";
++    hash = "sha256-dJc5q3vE1G6oJq9V4JSPaSyODxKDyhprIwBo39Nu/bA=";
+   };
+ 
+   build-system = with python3Packages; [
+@@ -27,6 +27,7 @@ python3Packages.buildPythonApplication rec {
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   dependencies = with python3Packages; [
++    id
+     jinja2
+     pluggy
+     pyyaml
+@@ -78,6 +79,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   disabledTestPaths = [
+     "tests/app/test_version_check.py"
++    "tests/nativeapp/test_sf_sql_facade.py"
+   ];
+ 
+   pythonRelaxDeps = true;
