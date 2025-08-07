@@ -1,38 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-brother-dcpt720dw: init at 3.5.0-1
-Date: Thu, 07 Aug 2025 17:31:25 +0000
-Message-ID: <431797.rc2260991561@nixpkgs.nixlore.dev>
-In-Reply-To: <431797.patch.1711fe44145f@nixpkgs.nixlore.dev>
-References: <431797@nixpkgs.nixlore.dev> <431797.patch.1711fe44145f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] limine: 9.5.0 -> 9.5.1
+Date: Thu, 07 Aug 2025 17:32:06 +0000
+Message-ID: <431803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431797#discussion_r2260991561
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431803
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cups-brother-dcpt720dw/package.nix b/pkgs/by-name/cu/cups-brother-dcpt720dw/package.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +
-> +  dontUnpack = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out
-> +    dpkg-deb -x $src $out
+Bot-based backport to `release-25.05`, triggered by a label in #429409.
 
-```suggestion
-  unpackPhase = ''
-    runHook preUnpack
-    mkdir -p $out
-    dpkg-deb -x $src $out
-    runHook postUnpack
-  '';
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-  installPhase = ''
-    runHook preInstall
-```
-This leaves a possibility for users to patch some plain-text files (if there are any) with a regular patchPhase
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431803
+base-commit: 31adf529c748928674c8c51f3088023d02cf6c1a
