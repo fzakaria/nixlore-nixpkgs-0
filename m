@@ -1,17 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.langgraph-runtime-inmem: init at 0.6.8
-Date: Thu, 07 Aug 2025 09:06:23 +0000
-Message-ID: <431562.c3163216087@nixpkgs.nixlore.dev>
-In-Reply-To: <431562@nixpkgs.nixlore.dev>
-References: <431562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.28.0 -> 0.29.2
+Date: Thu, 07 Aug 2025 09:07:51 +0000
+Message-ID: <431667.r3096163167@nixpkgs.nixlore.dev>
+In-Reply-To: <431667@nixpkgs.nixlore.dev>
+References: <431667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431562#issuecomment-3163216087
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431667#pullrequestreview-3096163167
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @leona-ya I have a question re: `pythonRelaxDeps`. I noticed you merged #402181 which applied `pythonRelaxDeps` to unbreak multiple packages. Is that strongly preferred over `substituteInPlace` to fix an overly restrictive requirement? (In this case, the required minimum version is one point higher than our available version but there are no significant differences between them. So I'm using a temporary substitution.)
+Approved.
 
-I would say that `pythonRelaxDeps` is used whenever relaxing a version constraint is necessary. That's my observation. Maybe someone will disagree.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431667`
+Commit: `442b8fd2cd76a712a105add7df35c9fcae02e8d2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.elixir-lsp.vscode-elixir-ls
+
+Reviewed-by: dstremur <dstremur@users.noreply.github.com>
