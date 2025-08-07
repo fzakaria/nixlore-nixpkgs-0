@@ -1,21 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openscad: OpenSCAD requires NixGL but fails to fully launch from .desktop entry on non-NixOS (Crostini/Wayland) without explicit environment variable injection
-Date: Thu, 07 Aug 2025 21:05:49 +0000
-Message-ID: <431627.c3165701155@nixpkgs.nixlore.dev>
-In-Reply-To: <431627@nixpkgs.nixlore.dev>
-References: <431627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.07.30.08.12.stable_02 -> 0.2025.08.06.08.12.stable_01
+Date: Thu, 07 Aug 2025 21:05:53 +0000
+Message-ID: <431833.merged.1754600753@nixpkgs.nixlore.dev>
+In-Reply-To: <431833@nixpkgs.nixlore.dev>
+References: <431833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431627#issuecomment-3165701155
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431833
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> both of the values are reasonable defaults when not already set.
-
-False for WAYLAND_DISPLAY
-
-> when they were duplicated or set in a different order
-
-Not how the environment variables work.
+Merged into master as f11608be952d3859beddb4efd69e65557ae82db2.
