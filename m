@@ -1,15 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kilisei" <kilisei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] veloren: fixup
-Date: Thu, 07 Aug 2025 05:41:36 +0000
-Message-ID: <431601.merged.1754545296@nixpkgs.nixlore.dev>
-In-Reply-To: <431601@nixpkgs.nixlore.dev>
-References: <431601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotdl: 4.2.11 -> 4.4.1
+Date: Thu, 07 Aug 2025 05:42:18 +0000
+Message-ID: <431653.c3162572066@nixpkgs.nixlore.dev>
+In-Reply-To: <431653@nixpkgs.nixlore.dev>
+References: <431653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431601
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431653#issuecomment-3162572066
+X-GitHub-Login: kilisei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 171ab6ffb2e4ad218927ca56869bf0e7515f4b67.
+Don't merge it worked somehow, but now I get `AudioProviderError: YT-DLP download error`
+
+```bash
+AttributeError: 'list' object has no attribute 'get'
+```
+no idea why this is I'm no python user, gonna look into it tomorrow
