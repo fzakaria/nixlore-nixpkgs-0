@@ -1,184 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchmetrics: 1.8.0 -> 1.8.1
-Date: Thu, 07 Aug 2025 21:17:35 +0000
-Message-ID: <431843.c3165731144@nixpkgs.nixlore.dev>
-In-Reply-To: <431843@nixpkgs.nixlore.dev>
-References: <431843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunsetr: 0.6.1 -> 0.7.1
+Date: Thu, 07 Aug 2025 21:24:45 +0000
+Message-ID: <431766.c3165763263@nixpkgs.nixlore.dev>
+In-Reply-To: <431766@nixpkgs.nixlore.dev>
+References: <431766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431843#issuecomment-3165731144
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431766#issuecomment-3165763263
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 431843`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16815521899
+Command: `nixpkgs-review pr 431766`
+Commit: `773cfd391745583cb1a23a6e991dca7c5916d8fb`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 34 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.fastmri
-- python312Packages.fastmri.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python312Packages.gluonts
-- python312Packages.gluonts.dist
-- python312Packages.lightning
-- python312Packages.lightning.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-- python312Packages.whisperx
-- python312Packages.whisperx.dist
-- python313Packages.fastmri
-- python313Packages.fastmri.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
-- python313Packages.gluonts
-- python313Packages.gluonts.dist
-- python313Packages.lightning
-- python313Packages.lightning.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pytorch-lightning
-- python313Packages.pytorch-lightning.dist
-- python313Packages.torchmetrics
-- python313Packages.torchmetrics.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 34 packages built:
-
-- python312Packages.fastmri
-- python312Packages.fastmri.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python312Packages.gluonts
-- python312Packages.gluonts.dist
-- python312Packages.lightning
-- python312Packages.lightning.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-- python312Packages.whisperx
-- python312Packages.whisperx.dist
-- python313Packages.fastmri
-- python313Packages.fastmri.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
-- python313Packages.gluonts
-- python313Packages.gluonts.dist
-- python313Packages.lightning
-- python313Packages.lightning.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pytorch-lightning
-- python313Packages.pytorch-lightning.dist
-- python313Packages.torchmetrics
-- python313Packages.torchmetrics.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 34 packages built:
-
-- python312Packages.fastmri
-- python312Packages.fastmri.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python312Packages.gluonts
-- python312Packages.gluonts.dist
-- python312Packages.lightning
-- python312Packages.lightning.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-- python312Packages.whisperx
-- python312Packages.whisperx.dist
-- python313Packages.fastmri
-- python313Packages.fastmri.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
-- python313Packages.gluonts
-- python313Packages.gluonts.dist
-- python313Packages.lightning
-- python313Packages.lightning.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pytorch-lightning
-- python313Packages.pytorch-lightning.dist
-- python313Packages.torchmetrics
-- python313Packages.torchmetrics.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 6 packages failed to build:
-
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
-  :white_check_mark: 28 packages built:
-
-- python312Packages.fastmri
-- python312Packages.fastmri.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python312Packages.gluonts
-- python312Packages.gluonts.dist
-- python312Packages.lightning
-- python312Packages.lightning.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-- python312Packages.whisperx
-- python312Packages.whisperx.dist
-- python313Packages.fastmri
-- python313Packages.fastmri.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
-- python313Packages.gluonts
-- python313Packages.gluonts.dist
-- python313Packages.lightning
-- python313Packages.lightning.dist
-- python313Packages.pytorch-lightning
-- python313Packages.pytorch-lightning.dist
-- python313Packages.torchmetrics
-- python313Packages.torchmetrics.dist
+- sunsetr
