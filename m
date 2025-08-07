@@ -1,31 +1,62 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: Document commit prefixes & automatic CI builds
+Subject: Re: [PATCH 0/3] python3Packages.torch-bin: 2.7.1 -> 2.8.0
 Date: Thu, 07 Aug 2025 09:35:17 +0000
-Message-ID: <431688.rc2259713743@nixpkgs.nixlore.dev>
-In-Reply-To: <431688.rc2259657063@nixpkgs.nixlore.dev>
-References: <431688@nixpkgs.nixlore.dev> <431688.rc2259657063@nixpkgs.nixlore.dev>
+Message-ID: <431698.c3163314369@nixpkgs.nixlore.dev>
+In-Reply-To: <431698@nixpkgs.nixlore.dev>
+References: <431698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2259713743
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431698#issuecomment-3163314369
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -529,6 +529,37 @@ Package upgrades with more extensive changes require more verbose commit message
-> [...]
-> +When changing a package `pkg-name`, use it as a prefix for the commit title as
-> +in the following example:
-> +
-> +```
-> +pkg-name: add zlib support
-> +```
-> +
-> +This is important for automatic builds by CI, which is building all packages
+## `nixpkgs-review` result
 
-> Should we be more specific than "CI" and say "ofborg"?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I too was thinking about this, and I tend to use the inclusive term, because we might do replace ofborg for this too? You maybe have more context:
+Command: `nixpkgs-review pr 431698`
+Commit: `363721e3042481a398c5ec816f4ab3751547c50a`
 
-https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2968067049
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.torchaudio-bin
+- python312Packages.torchaudio-bin.dist
+- python312Packages.torchvision-bin
+- python312Packages.torchvision-bin.dist
+- python313Packages.torchaudio-bin
+- python313Packages.torchaudio-bin.dist
+- python313Packages.torchvision-bin
+- python313Packages.torchvision-bin.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.torchaudio-bin
+- python312Packages.torchaudio-bin.dist
+- python312Packages.torchvision-bin
+- python312Packages.torchvision-bin.dist
+- python313Packages.torchaudio-bin
+- python313Packages.torchaudio-bin.dist
+- python313Packages.torchvision-bin
+- python313Packages.torchvision-bin.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.torchaudio-bin
+- python312Packages.torchaudio-bin.dist
+- python312Packages.torchvision-bin
+- python312Packages.torchvision-bin.dist
+- python313Packages.torchaudio-bin
+- python313Packages.torchaudio-bin.dist
+- python313Packages.torchvision-bin
+- python313Packages.torchvision-bin.dist
