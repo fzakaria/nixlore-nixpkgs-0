@@ -1,321 +1,80 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/llama-swap: add nixos vm test with opt-in model usage
-Date: Thu, 07 Aug 2025 22:44:48 +0000
-Message-ID: <431871.patch.ade8d6a9a016@nixpkgs.nixlore.dev>
-In-Reply-To: <431871@nixpkgs.nixlore.dev>
-References: <431871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orbax-checkpoint: 0.11.20 -> 0.11.21
+Date: Thu, 07 Aug 2025 22:45:57 +0000
+Message-ID: <431842.c3166054454@nixpkgs.nixlore.dev>
+In-Reply-To: <431842@nixpkgs.nixlore.dev>
+References: <431842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431871/commits/ade8d6a9a016eace27eb13b8069cd83849ea0495
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431842#issuecomment-3166054454
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a basic llama-swap test and perform more extensive tests using
-SmolLM2 if allowed.
----
- nixos/tests/all-tests.nix              |   1 +
- nixos/tests/web-servers/llama-swap.nix | 258 +++++++++++++++++++++++++
- pkgs/by-name/ll/llama-swap/package.nix |   4 +
- 3 files changed, 263 insertions(+)
- create mode 100644 nixos/tests/web-servers/llama-swap.nix
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 3c6f89dcb2ae..8a53f90d8e0d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -846,6 +846,7 @@ in
-   litellm = runTest ./litellm.nix;
-   litestream = runTest ./litestream.nix;
-   lk-jwt-service = runTest ./matrix/lk-jwt-service.nix;
-+  llama-swap = runTest ./web-servers/llama-swap.nix;
-   lldap = runTest ./lldap.nix;
-   localsend = runTest ./localsend.nix;
-   locate = runTest ./locate.nix;
-diff --git a/nixos/tests/web-servers/llama-swap.nix b/nixos/tests/web-servers/llama-swap.nix
-new file mode 100644
-index 000000000000..698b562515ad
---- /dev/null
-+++ b/nixos/tests/web-servers/llama-swap.nix
-@@ -0,0 +1,258 @@
-+{ pkgs, lib, ... }:
-+
-+let
-+  wrapSrc = attrs: pkgs.runCommand "${attrs.pname}-${attrs.version}" attrs "ln -s $src $out";
-+
-+  smollm2-135m = wrapSrc rec {
-+    pname = "smollm2-135m";
-+    version = "9e6855bc4be717fca1ef21360a1db4b29d5c559a";
-+    src = pkgs.fetchurl {
-+      url = "https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/resolve/${version}/SmolLM2-135M-Instruct-Q4_K_M.gguf";
-+      hash = "sha256-7V+jDEh7KC7BVsKQYvEiLlwgh1qUSsmCidvSQulH90c=";
-+    };
-+
-+    meta.license = with lib.licenses; [
-+      asl20 # actual license of the model
-+      unfree # to force an opt-in - do not remove
-+    ];
-+  };
-+
-+  # grab allowUnfreePredicate if it exists or default deny
-+  allowUnfreePredicate =
-+    if builtins.hasAttr "allowUnfreePredicate" pkgs.config then
-+      pkgs.config.allowUnfreePredicate
-+    else
-+      (_: false);
-+
-+  # check if we can use smollm2-135m taking either globally allowUnfree or
-+  # explicit allow with predicate
-+  useSmollm2-135m = pkgs.config.allowUnfree || allowUnfreePredicate smollm2-135m;
-+in
-+{
-+  name = "llama-swap";
-+  meta.maintainers = with lib.maintainers; [
-+    jk
-+    podium868909
-+  ];
-+
-+  nodes = {
-+    machine =
-+      { pkgs, ... }:
-+      {
-+        # running models can be memory intensive but
-+        # default `virtualisation.memorySize` is fine
-+
-+        services.llama-swap = {
-+          enable = true;
-+          settings =
-+            # config for basic tests
-+            if !useSmollm2-135m then
-+              { }
-+            # config for extended tests using SmolLM2
-+            else
-+              let
-+                llama-cpp = pkgs.llama-cpp;
-+                llama-server = lib.getExe' llama-cpp "llama-server";
-+              in
-+              {
-+                hooks.on_startup.preload = [
-+                  "smollm2"
-+                ];
-+                # temperature and top-k important for SmolLM2 performance/accuracy
-+                models = {
-+                  "smollm2" = {
-+                    ttl = 10;
-+                    cmd = "${llama-server} --port \${PORT} -m ${smollm2-135m} --no-webui --temp 0.2 --top-k 9";
-+                  };
-+                  "smollm2-group-1" = {
-+                    cmd = "${llama-server} --port \${PORT} -m ${smollm2-135m} --no-webui --temp 0.2 --top-k 9 -c 1024";
-+                  };
-+                  "smollm2-group-2" = {
-+                    proxy = "http://127.0.0.1:5802";
-+                    cmd = "${llama-server} --port 5802 -m ${smollm2-135m} --no-webui --temp 0.2 --top-k 9 -c 1024";
-+                  };
-+                };
-+                groups = {
-+                  "standalone" = {
-+                    swap = true;
-+                    exclusive = true;
-+                    members = [
-+                      "smollm2"
-+                    ];
-+                  };
-+                  "group" = {
-+                    swap = false;
-+                    exclusive = true;
-+                    members = [
-+                      "smollm2-group-1"
-+                      "smollm2-group-2"
-+                    ];
-+                  };
-+                };
-+              };
-+        };
-+      };
-+  };
-+
-+  testScript =
-+    { nodes, ... }:
-+    ''
-+      # core tests
-+      import json
-+
-+      def get_json(route):
-+        args = [
-+          '-v',
-+          '-s',
-+          '--fail',
-+          '-H "Content-Type: application/json"'
-+        ]
-+        return json.loads(machine.succeed("curl {args} http://localhost:8080{route}".format(args=" ".join(args), route=route)))
-+
-+      def post_json(route, data):
-+        args = [
-+          '-v',
-+          '-s',
-+          '--fail',
-+          '-H "Content-Type: application/json"',
-+          '-H "Authorization: Bearer no-key"',
-+          "-d '{d}'".format(d=json.dumps(data))
-+        ]
-+        return json.loads(machine.succeed('curl {args} http://localhost:8080{route}'.format(args=" ".join(args), route=route)))
-+
-+      machine.wait_for_unit('llama-swap')
-+      machine.wait_for_open_port(8080)
-+
-+      with subtest('check is serving ui'):
-+        machine.succeed('curl --fail http:/localhost:8080/ui/')
-+
-+      with subtest('check is healthy'):
-+        machine.wait_until_succeeds('curl --silent --fail http://localhost:8080/health | grep "OK"')
-+
-+    ''
-+    + lib.optionalString useSmollm2-135m ''
-+      # extended tests using SmolLM2
-+      with subtest('check `/running` for preloaded smollm2'):
-+        machine.wait_until_succeeds('curl --silent --fail http://localhost:8080/running | grep "smollm2"')
-+        running_response = get_json('/running')
-+        assert len(running_response['running']) == 1
-+        running_model = running_response['running'][0]
-+        assert running_model['model'] == 'smollm2'
-+        assert running_model['state'] == 'ready'
-+
-+      with subtest('runs smollm2'):
-+        response = None
-+        with subtest('send request to smollm2'):
-+          data = {
-+            'model': 'smollm2',
-+            'messages': [
-+              {
-+                'role': 'user',
-+                'content': 'Say hello'
-+              }
-+            ]
-+          }
-+          response = post_json('/v1/chat/completions', data)
-+
-+        with subtest('response is from smollm2'):
-+          assert response['model'] == 'smollm2'
-+
-+        with subtest('response contains at least one item in "choices"'):
-+          assert len(response['choices']) >= 1
-+
-+        assistant_choices = None
-+        with subtest('response contains at least one "assistant" message'):
-+          assistant_choices = [c for c in response['choices'] if c['message']['role'] == 'assistant']
-+          assert len(assistant_choices) >= 1
-+
-+        with subtest('first message (lowercase) starts with "hello"'):
-+          assert assistant_choices[0]['message']['content'].lower()[:5] == 'hello'
-+
-+        with subtest('check `/running` for just smollm2'):
-+          running_response = get_json('/running')
-+          assert len(running_response['running']) == 1
-+          running_model = running_response['running'][0]
-+          assert running_model['model'] == 'smollm2'
-+          assert running_model['state'] == 'ready'
-+
-+      with subtest('check `/running` for smollm2 to timeout'):
-+        machine.succeed('curl --silent --fail http://localhost:8080/running | grep "smollm2"')
-+        machine.wait_until_succeeds('curl --silent --fail http://localhost:8080/running | grep -v "smollm2"', timeout=11)
-+        running_response = get_json('/running')
-+        assert len(running_response['running']) == 0
-+
-+      with subtest('runs smollm2-group-1 and smollm2-group-2'):
-+        response_1 = None
-+        with subtest('send request to smollm2-group-1'):
-+          data = {
-+            'model': 'smollm2-group-1',
-+            'messages': [
-+              {
-+                'role': 'user',
-+                'content': 'Say hello'
-+              }
-+            ]
-+          }
-+          response_1 = post_json('/v1/chat/completions', data)
-+
-+        with subtest('response 1 is from smollm2-group-1'):
-+          assert response_1['model'] == 'smollm2-group-1'
-+
-+        with subtest('response 1 contains at least one item in "choices"'):
-+          assert len(response['choices']) >= 1
-+
-+        assistant_choices_1 = None
-+        with subtest('response 1 contains at least one "assistant" message'):
-+          assistant_choices_1 = [c for c in response_1['choices'] if c['message']['role'] == 'assistant']
-+          assert len(assistant_choices_1) >= 1
-+
-+        with subtest('first message (lowercase) in response 1 starts with "hello"'):
-+          assert assistant_choices_1[0]['message']['content'].lower()[:5] == 'hello'
-+
-+        with subtest('check `/running` for just smollm2-group-1'):
-+          running_response = get_json('/running')
-+          assert len(running_response['running']) == 1
-+          running_model = running_response['running'][0]
-+          assert running_model['model'] == 'smollm2-group-1'
-+          assert running_model['state'] == 'ready'
-+
-+        response_2 = None
-+        with subtest('send request to smollm2-group-2'):
-+          data = {
-+            'model': 'smollm2-group-2',
-+            'messages': [
-+              {
-+                'role': 'user',
-+                'content': 'Say hello'
-+              }
-+            ]
-+          }
-+          response_2 = post_json('/v1/chat/completions', data)
-+
-+        with subtest('response 2 is from smollm2-group-2'):
-+          assert response_2['model'] == 'smollm2-group-2'
-+
-+        with subtest('response 2 contains at least one item in "choices"'):
-+          assert len(response['choices']) >= 1
-+
-+        assistant_choices_2 = None
-+        with subtest('response 2 contains at least one "assistant" message'):
-+          assistant_choices_2 = [c for c in response_2['choices'] if c['message']['role'] == 'assistant']
-+          assert len(assistant_choices_2) >= 1
-+
-+        with subtest('first message (lowercase) in response 1 starts with "hello"'):
-+          assert assistant_choices_2[0]['message']['content'].lower()[:5] == 'hello'
-+
-+        with subtest('check `/running` for both smollm2-group-1 and smollm2-group-2'):
-+          running_response = get_json('/running')['running']
-+          assert len(running_response) == 2
-+          assert len([
-+            rm for rm in running_response
-+            if rm['state'] == 'ready' and rm['model'] == 'smollm2-group-1'
-+          ]) == 1
-+          assert len([
-+            rm for rm in running_response
-+            if rm['state'] == 'ready' and rm['model'] == 'smollm2-group-2'
-+          ]) == 1
-+    '';
-+}
-diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
-index 26b2c09189e0..8361419894df 100644
---- a/pkgs/by-name/ll/llama-swap/package.nix
-+++ b/pkgs/by-name/ll/llama-swap/package.nix
-@@ -7,6 +7,8 @@
-   versionCheckHook,
- 
-   callPackage,
-+
-+  nixosTests,
- }:
- 
- let
-@@ -87,6 +89,8 @@ buildGoModule (finalAttrs: {
-   doInstallCheck = true;
-   versionCheckProgramArg = "-version";
- 
-+  passthru.tests.nixos = nixosTests.llama-swap;
-+
-   meta = {
-     homepage = "https://github.com/mostlygeek/llama-swap";
-     changelog = "https://github.com/mostlygeek/llama-swap/releases/tag/${finalAttrs.src.tag}";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431842`
+Commit: `9be39ea676dca543cb7fa7df8e2665225007b993`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 54 packages built:
+
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.viser
+- python312Packages.viser.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist
