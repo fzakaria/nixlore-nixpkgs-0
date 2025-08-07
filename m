@@ -1,13 +1,13 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zlib: use default configure script on windows
-Date: Thu, 07 Aug 2025 18:47:35 +0000
-Message-ID: <428871.rc2261156781@nixpkgs.nixlore.dev>
+Date: Thu, 07 Aug 2025 18:55:09 +0000
+Message-ID: <428871.rc2261170596@nixpkgs.nixlore.dev>
 In-Reply-To: <428871.rc2234576028@nixpkgs.nixlore.dev>
 References: <428871@nixpkgs.nixlore.dev> <428871.rc2234576028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428871#discussion_r2261156781
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428871#discussion_r2261170596
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +      mkdir -p $out/bin
 > +      mv $out/lib/*.dll* $out/bin
 
-I am very aware how windows search paths work. I am just wondering out loud if we can automate it, because us devs who care about Windows is a much much smaller population than the other major platforms.
+https://github.com/NixOS/nixpkgs/issues/431820
+
+I am opening a separate issue for this point, which is a general disagreement on policy separate from zlib in particular.
