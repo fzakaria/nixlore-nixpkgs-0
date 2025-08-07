@@ -1,33 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/README: Document commit prefixes & automatic CI builds
-Date: Thu, 07 Aug 2025 10:28:39 +0000
-Message-ID: <431688.rc2259859501@nixpkgs.nixlore.dev>
-In-Reply-To: <431688.rc2259786634@nixpkgs.nixlore.dev>
-References: <431688@nixpkgs.nixlore.dev> <431688.rc2259786634@nixpkgs.nixlore.dev>
+Date: Thu, 07 Aug 2025 10:29:55 +0000
+Message-ID: <431688.rc2259861998@nixpkgs.nixlore.dev>
+In-Reply-To: <431688.rc2259657063@nixpkgs.nixlore.dev>
+References: <431688@nixpkgs.nixlore.dev> <431688.rc2259657063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2259859501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2259861998
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -187,6 +187,29 @@ To add a package to Nixpkgs:
->  
->  (using "→" instead of "->" is also accepted)
->  
-> +Using the `(pkg-name):` prefix is important beyond convensions - for automatic builds by CI, which is building all packages appearing in the commits' prefixes.
-> +Sometimes packages are not part of the top level attribute set of packages, as in e.g the Python ecosystem.
-> +These packages however are still directly built by Hydra, using the nix function `recurseIntoAttrs`, instructing it to do build these packages.
-> +As an example `python3.pkgs` is aliased to `python3Packages`, but only the latter is 'recursed' into by Hydra.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -529,6 +529,37 @@ Package upgrades with more extensive changes require more verbose commit message
+> [...]
+> +When changing a package `pkg-name`, use it as a prefix for the commit title as
+> +in the following example:
+> +
+> +```
+> +pkg-name: add zlib support
+> +```
+> +
+> +This is important for automatic builds by CI, which is building all packages
 
-Hmm this is indeed confusing. The ofborg README also doesn't give as examples `python3Packages`, but here's an example were ofborg created (as always) a PR with `python3Packages` in the prefix and ofborg did (at least attempted) to build the packages:
+> I see. There is no plan right now to replace ofborg for _building_. These commit prefixes are only for building, so it should be fine to mention ofborg explicitly.
 
-- https://github.com/NixOS/nixpkgs/pull/423326
-
-See also:
-
-- https://github.com/NixOS/nixpkgs/pull/165994
-
-Let's ask @Artturin for help specifically on this.
+I still slightly prefer to use 'CI', as it is not another name / term introduced, and the later is very specific to our ecosystem.
