@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah-unwrapped: 1.41.0 -> 1.41.1
-Date: Thu, 07 Aug 2025 14:53:01 +0000
-Message-ID: <431774.patch.6bdb3db57db6@nixpkgs.nixlore.dev>
-In-Reply-To: <431774@nixpkgs.nixlore.dev>
-References: <431774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: Document commit prefixes & automatic CI builds
+Date: Thu, 07 Aug 2025 14:54:55 +0000
+Message-ID: <431688.rc2260584158@nixpkgs.nixlore.dev>
+In-Reply-To: <431688.patch.6857dc8712c3@nixpkgs.nixlore.dev>
+References: <431688@nixpkgs.nixlore.dev> <431688.patch.6857dc8712c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431774/commits/6bdb3db57db66c65e35e1c9ed78e366c55c8429c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2260584158
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/buildah/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -187,6 +187,26 @@ To add a package to Nixpkgs:
+> [...]
+> +|--------------------------------------------------------------------------|------------------------------------------------------------|
+> +| `vim: 1.0.0 -> 2.0.0`                                                    | `vim`                                                      |
+> +| `vagrant: fix dependencies for version 2.0.2`                            | `vagrant`                                                  |
+> +| `python3{9,10}Packages.requests: 1.0.0 -> 2.0.0`                         | `python39Packages.requests`, `python310Packages.requests`  |
+> +| `python312.pkgs.numpy,python313.pkgs.scipy: fix build`                   | `python312.pkgs.numpy` , `python313.pkgs.scipy`            |
+> +
+> +When opening a PR with multiple commits, CI creates a single build job for all detected packages.
+> +If `passthru.tests` attributes are available to each of those packages, these will be built as well.
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index c0e267521b44..673a2ec06e28 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -18,13 +18,13 @@
- 
- buildGoModule rec {
-   pname = "buildah";
--  version = "1.41.0";
-+  version = "1.41.1";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "buildah";
-     rev = "v${version}";
--    hash = "sha256-y2JLYalJ4aEGRF3AF1tWaDXQpT4SoXg/4DfVBMsbdIs=";
-+    hash = "sha256-HBt/TpgrApdsiBACALBeMelA23LLQVbGg2jWRhAQsYo=";
-   };
- 
-   outputs = [
+This could be mis-interpreted as "these tests are only built if *all* packages have them":
+
+```suggestion
+If `passthru.tests` attributes are available, these will be built as well.
+```
