@@ -1,31 +1,30 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hko: init at 0.3.2
-Date: Thu, 07 Aug 2025 17:32:19 +0000
-Message-ID: <431800.c3165135188@nixpkgs.nixlore.dev>
-In-Reply-To: <431800@nixpkgs.nixlore.dev>
-References: <431800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-brother-dcpt720dw: init at 3.5.0-1
+Date: Thu, 07 Aug 2025 17:34:04 +0000
+Message-ID: <431797.rc2261000477@nixpkgs.nixlore.dev>
+In-Reply-To: <431797.patch.1711fe44145f@nixpkgs.nixlore.dev>
+References: <431797@nixpkgs.nixlore.dev> <431797.patch.1711fe44145f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431800#issuecomment-3165135188
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431797#discussion_r2261000477
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cu/cups-brother-dcpt720dw/package.nix b/pkgs/by-name/cu/cups-brother-dcpt720dw/package.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +let
+> +  printerName = "DCP-T720DW";
+> +  model = "dcpt720dw";
+> +  version = "3.5.0-1";
+> +  debHash = "sha256-ToUFGnHxd6rnLdfhdDGzhvsgFJukEAVzlm79hmkSV3E=";
+> +in
+> +# Based on cups-brother-dcpt725dw package
+> +stdenv.mkDerivation rec {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431800`
-Commit: `aa1b71c54f98820ad75d6b435da7b51da870f025`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.hko
-- python312Packages.hko
-- python312Packages.hko.dist
-- python313Packages.hko
-- python313Packages.hko.dist
+```suggestion
+stdenv.mkDerivation {
+```
+you already took all repeating variables outside of the mkDerivation call
