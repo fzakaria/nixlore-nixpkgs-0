@@ -1,55 +1,51 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.05] matrix-authentication-service: 0.19.0 -> 0.20.0
-Date: Thu, 07 Aug 2025 07:50:36 +0000
-Message-ID: <431676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-authentication-service: 0.19.0 -> 0.20.0
+Date: Thu, 07 Aug 2025 07:50:37 +0000
+Message-ID: <431676.patch.a5516cd91cef@nixpkgs.nixlore.dev>
+In-Reply-To: <431676@nixpkgs.nixlore.dev>
+References: <431676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431676/commits/a5516cd91cef27ba5f530e8f4b5532592c290d97
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/431271 (and part of a [treewide](https://github.com/mdaniels5757/nixpkgs/commit/398b16e16cc688d8ffcf820d1ec50a55da44a108)) to `release-25.05`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/element-hq/matrix-authentication-service/releases/tag/v0.20.0
+(cherry picked from commit 25fb6b71b2fe8f0bc6625504ced8af0ada6a8406)
 ---
+ pkgs/by-name/ma/matrix-authentication-service/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431676
-base-commit: 6fb716af691d1785c46678d698329032287a2caf
+diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+index b726fc0e29c5..64ee5f120a02 100644
+--- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
++++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+@@ -18,22 +18,22 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-authentication-service";
+-  version = "0.19.0";
++  version = "0.20.0";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "matrix-authentication-service";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JimVGDHL4pwN0ALdZVJjkzgdOMTlXo4okiH8b7aALJg=";
++    hash = "sha256-BLEbEDZRh7fgcnkH/YUHPPdKM1FtZdjvsL1rJ57BP3w=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-5Db3veAs2Zk1EzCp0M8krkUEtfiuJwbAUpUODquYXlA=";
++  cargoHash = "sha256-1jLiCCZUj/rBHd1huqZdmgKayoSZoOt3tptyZlOcWJA=";
+ 
+   npmDeps = fetchNpmDeps {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+     src = "${finalAttrs.src}/${finalAttrs.npmRoot}";
+-    hash = "sha256-m0W9S/NcbwVMsqSBh5GIHawQR1kRsEEQCnHGbSGNq74=";
++    hash = "sha256-+n9P2P88G3neHJqmJi/VWpaQ/UkUzBtihfeKy5lju4U=";
+   };
+ 
+   npmRoot = "frontend";
