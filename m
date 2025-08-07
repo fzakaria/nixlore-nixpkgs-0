@@ -1,17 +1,24 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/immich: add support for VectorChord
-Date: Thu, 07 Aug 2025 17:09:10 +0000
-Message-ID: <428568.r3098043015@nixpkgs.nixlore.dev>
-In-Reply-To: <428568@nixpkgs.nixlore.dev>
-References: <428568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zlib: use default configure script on windows
+Date: Thu, 07 Aug 2025 18:47:35 +0000
+Message-ID: <428871.rc2261156781@nixpkgs.nixlore.dev>
+In-Reply-To: <428871.rc2234576028@nixpkgs.nixlore.dev>
+References: <428871@nixpkgs.nixlore.dev> <428871.rc2234576028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428568#pullrequestreview-3098043015
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428871#discussion_r2261156781
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before anyone accidentally merges this: keep in mind there are still items in the TODO list, like the release notes and an assertion.
+> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+> @@ -105,7 +107,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      # Non-typical naming confuses libtool which then refuses to use zlib's DLL
+>      # in some cases, e.g. when compiling libpng.
+>      + lib.optionalString (stdenv.hostPlatform.isMinGW && shared) ''
+> -      ln -s zlib1.dll $out/bin/libz.dll
+> +      mkdir -p $out/bin
+> +      mv $out/lib/*.dll* $out/bin
 
-Other than that, the code changes LGTM (but I haven't tested in my instance)
+I am very aware how windows search paths work. I am just wondering out loud if we can automate it, because us devs who care about Windows is a much much smaller population than the other major platforms.
