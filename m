@@ -1,51 +1,25 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "JeremyJedynak" <JeremyJedynak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] python313Packages.apprise: 1.9.3 -> 1.9.4
-Date: Thu, 07 Aug 2025 21:12:03 +0000
-Message-ID: <431815.r3098726580@nixpkgs.nixlore.dev>
-In-Reply-To: <431815@nixpkgs.nixlore.dev>
-References: <431815@nixpkgs.nixlore.dev>
+Subject: Re: openscad: OpenSCAD requires NixGL but fails to fully launch from .desktop entry on non-NixOS (Crostini/Wayland) without explicit environment variable injection
+Date: Thu, 07 Aug 2025 21:12:24 +0000
+Message-ID: <431627.c3165717042@nixpkgs.nixlore.dev>
+In-Reply-To: <431627@nixpkgs.nixlore.dev>
+References: <431627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431815#pullrequestreview-3098726580
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431627#issuecomment-3165717042
+X-GitHub-Login: JeremyJedynak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > both of the values are reasonable defaults when not already set.
+> 
+> False for WAYLAND_DISPLAY
 
-## `nixpkgs-review` result
+Care to elaborate?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> > when they were duplicated or set in a different order
+> 
+> Not how the environment variables work.
 
-Command: `nixpkgs-review pr 431815`
-Commit: `b869e770db56f8ccd1d058836256bdc59302dad5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 21 packages built:
-
-- apprise (python312Packages.apprise)
-- apprise.dist (python312Packages.apprise.dist)
-- borgmatic
-- borgmatic.dist
-- changedetection-io
-- changedetection-io.dist
-- healthchecks
-- home-assistant-component-tests.apprise
-- mealie
-- mealie.dist
-- moonraker
-- pinchflat
-- prefect
-- prefect.dist
-- prometheus-borgmatic-exporter
-- prometheus-borgmatic-exporter.dist
-- python313Packages.apprise
-- python313Packages.apprise.dist
-- sabnzbd
-- unifi-protect-backup
-- unifi-protect-backup.dist
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Not how they should work. What would you need to be shown to see that what has been described is what has been observed?
