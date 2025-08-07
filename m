@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_ntfy-sh_2.13.0_=E2=86=92_2.14.0?=
-Date: Thu, 07 Aug 2025 06:20:18 +0000
-Message-ID: <431123.closed.1754547618@nixpkgs.nixlore.dev>
-In-Reply-To: <431123@nixpkgs.nixlore.dev>
-References: <431123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/merge-group: init
+Date: Thu, 07 Aug 2025 07:00:55 +0000
+Message-ID: <431146.c3162761236@nixpkgs.nixlore.dev>
+In-Reply-To: <431146@nixpkgs.nixlore.dev>
+References: <431146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431123
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431146#issuecomment-3162761236
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Does introducing this require a corresponding change to the [nixpkgs-merge-bot](https://github.com/NixOS/nixpkgs-merge-bot)?
