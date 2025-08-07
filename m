@@ -1,25 +1,21 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "gauravjuvekar" <gauravjuvekar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zlib: use default configure script on windows
-Date: Thu, 07 Aug 2025 00:48:25 +0000
-Message-ID: <428871.rc2258609476@nixpkgs.nixlore.dev>
-In-Reply-To: <428871.rc2258539205@nixpkgs.nixlore.dev>
-References: <428871@nixpkgs.nixlore.dev> <428871.rc2258539205@nixpkgs.nixlore.dev>
+Subject: Re: nixos/initrd: race condition between devices and systemd-modules-load
+Date: Thu, 07 Aug 2025 04:43:24 +0000
+Message-ID: <428775.c3162436072@nixpkgs.nixlore.dev>
+In-Reply-To: <428775@nixpkgs.nixlore.dev>
+References: <428775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428871#discussion_r2258609476
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428775#issuecomment-3162436072
+X-GitHub-Login: gauravjuvekar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-> @@ -43,6 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
->        hash = "sha256-mpOyt9/ax3zrpaVYpYDnRmfdb+3kWFuR7vtg8Dty3yM=";
->      };
->  
-> +  patches = [
-> +    ./mingw-shared.patch
-> +  ];
-> +
+Workaround is `boot.initrd.systemd.services."systemd-udevd".after = [ "systemd-modules-load.service" ]`
 
-Is that preferred? At other times I've been suggested to leave it in place if the patch file is cross-platform friendly, but if you want it conditional then I'm happy to change it here.
+This does slow down boot noticeably. A better solution would be if we can patch the udev rules for LVM here to add this dependency. Each auto activation is spawned as an ad-hoc service via systemd-run, so it cannot directly be configured.
+
+https://github.com/lvmteam/lvm2/blob/0e01a5d3ae1100a6641772ab295e0185d8d6a6b0/udev/69-dm-lvm.rules.in#L88
+
+This workaround is good enough for me, I won't spend time mucking around with udev rules.
