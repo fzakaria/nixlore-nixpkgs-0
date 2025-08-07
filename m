@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] Major updates 2025-08-05
-Date: Thu, 07 Aug 2025 12:34:26 +0000
-Message-ID: <431074.c3163998849@nixpkgs.nixlore.dev>
-In-Reply-To: <431074@nixpkgs.nixlore.dev>
-References: <431074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepsource: 0.9.0 -> 0.10.0
+Date: Thu, 07 Aug 2025 12:38:55 +0000
+Message-ID: <431269.merged.1754570335@nixpkgs.nixlore.dev>
+In-Reply-To: <431269@nixpkgs.nixlore.dev>
+References: <431269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074#issuecomment-3163998849
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431269
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://shells.darmstadt.ccc.de/~hexa/790.html
+Merged into master as 5721192a4f5bc0884abb9efa6443fb975e001f38.
