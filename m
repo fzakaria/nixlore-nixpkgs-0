@@ -1,47 +1,61 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uroman-rs: init at 0.7.0
-Date: Thu, 07 Aug 2025 02:02:49 +0000
-Message-ID: <431646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uroman-rs: init at 0.7.0
+Date: Thu, 07 Aug 2025 02:02:50 +0000
+Message-ID: <431646.patch.634c4b28a120@nixpkgs.nixlore.dev>
+In-Reply-To: <431646@nixpkgs.nixlore.dev>
+References: <431646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431646/commits/634c4b28a120b708ef428a66222ec12ca4ece2cb
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ur/uroman-rs/package.nix | 36 +++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/ur/uroman-rs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431646
-base-commit: f99df79a79b8451eb560e537ecff44ccfa96b95b
+diff --git a/pkgs/by-name/ur/uroman-rs/package.nix b/pkgs/by-name/ur/uroman-rs/package.nix
+new file mode 100644
+index 000000000000..d80a8c758a2c
+--- /dev/null
++++ b/pkgs/by-name/ur/uroman-rs/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  rustPlatform,
++  fetchCrate,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "uroman-rs";
++  version = "0.7.0";
++  __structuredAttrs = true;
++
++  src = fetchCrate {
++    inherit (finalAttrs) version;
++    crateName = "uroman";
++    hash = "sha256-9aQOi4fHUswPFZRB/K3sFjVbcllhZPMxRRLJFDL87ZI=";
++  };
++
++  cargoHash = "sha256-NCUOoU6oLW9SffoSd6UxwF3r3GWdw4N9t7/i5eb4Wgs=";
++
++  buildFeatures = [ "cli" ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Rust reimplementation of uroman, a universal romanizer";
++    homepage = "https://github.com/o24s/uroman-rs";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "uroman-rs";
++  };
++})
