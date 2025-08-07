@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosage-tracker: 1.9.9 -> 1.9.10
-Date: Thu, 07 Aug 2025 18:40:08 +0000
-Message-ID: <431495.c3165334241@nixpkgs.nixlore.dev>
-In-Reply-To: <431495@nixpkgs.nixlore.dev>
-References: <431495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dte: init at 1.11.1
+Date: Thu, 07 Aug 2025 18:41:11 +0000
+Message-ID: <431127.rc2261145408@nixpkgs.nixlore.dev>
+In-Reply-To: <431127.rc2260254504@nixpkgs.nixlore.dev>
+References: <431127@nixpkgs.nixlore.dev> <431127.rc2260254504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431495#issuecomment-3165334241
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431127#discussion_r2261145408
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #431819
+> diff --git a/pkgs/by-name/dt/dte/package.nix b/pkgs/by-name/dt/dte/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  postInstall = ''
+> +    mv $out/usr/local/* $out
+> +    rm -rf $out/usr
+> +  '';
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +    tests.version = testers.testVersion {
+
+I don't know where it currently pulls the version from so I agree that the version you recommended should probably be used here.
+
+It's not part of the derivation so pass from me otherwise.
