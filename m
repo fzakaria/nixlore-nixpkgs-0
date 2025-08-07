@@ -1,19 +1,17 @@
-From: "Nyxvectar" <Nyxvectar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
-Date: Thu, 07 Aug 2025 01:27:15 +0000
-Message-ID: <431371.c3162120663@nixpkgs.nixlore.dev>
-In-Reply-To: <431371@nixpkgs.nixlore.dev>
-References: <431371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Contributor documentation for Modular Services
+Date: Thu, 07 Aug 2025 01:30:12 +0000
+Message-ID: <431396.c3162124344@nixpkgs.nixlore.dev>
+In-Reply-To: <431396@nixpkgs.nixlore.dev>
+References: <431396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#issuecomment-3162120663
-X-GitHub-Login: Nyxvectar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431396#issuecomment-3162124344
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Evening and welcome to Nixpkgs. Here's a couple notes.
-> 
-> And a general one: in this PR only two commits should remain, new maintainer and, after it, new package.
+i like the content of this, it is nice and consistent with the discussion in #430490, manages expectations of all potentially involved parties :+1:
 
-Thank you for your welcome. I have kept the necessary two commits, though I forced pushed so many times (laugh
+thanks for doing this @roberth :heart:
