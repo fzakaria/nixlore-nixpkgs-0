@@ -1,62 +1,25 @@
-From: "mlyxshi" <mlyxdev@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] komari-agent: init at 1.0.32
-Date: Thu, 07 Aug 2025 12:48:06 +0000
-Message-ID: <431740.patch.58af1fa4c2d9@nixpkgs.nixlore.dev>
-In-Reply-To: <431740@nixpkgs.nixlore.dev>
-References: <431740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: Document commit prefixes & automatic CI builds
+Date: Thu, 07 Aug 2025 12:48:29 +0000
+Message-ID: <431688.rc2260218466@nixpkgs.nixlore.dev>
+In-Reply-To: <431688.rc2259786634@nixpkgs.nixlore.dev>
+References: <431688@nixpkgs.nixlore.dev> <431688.rc2259786634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431740/commits/58af1fa4c2d95b6a889a7a2cee371aef16843f3b
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2260218466
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komari-agent/package.nix | 37 ++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/ko/komari-agent/package.nix
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -187,6 +187,29 @@ To add a package to Nixpkgs:
+>  
+>  (using "→" instead of "->" is also accepted)
+>  
+> +Using the `(pkg-name):` prefix is important beyond convensions - for automatic builds by CI, which is building all packages appearing in the commits' prefixes.
+> +Sometimes packages are not part of the top level attribute set of packages, as in e.g the Python ecosystem.
+> +These packages however are still directly built by Hydra, using the nix function `recurseIntoAttrs`, instructing it to do build these packages.
+> +As an example `python3.pkgs` is aliased to `python3Packages`, but only the latter is 'recursed' into by Hydra.
 
-diff --git a/pkgs/by-name/ko/komari-agent/package.nix b/pkgs/by-name/ko/komari-agent/package.nix
-new file mode 100644
-index 000000000000..ce6e7e399ca5
---- /dev/null
-+++ b/pkgs/by-name/ko/komari-agent/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib, 
-+  buildGoModule, 
-+  fetchFromGitHub 
-+}:
-+
-+buildGoModule rec {
-+  pname = "komari-agent";
-+  version = "1.0.32";
-+
-+  src = fetchFromGitHub {
-+    owner = "komari-monitor";
-+    repo = "komari-agent";
-+    rev = version;
-+    hash = "sha256-Zh1YYDMZXw2KILhMemGWO/BcOxNaeJ1gCoDCkRQ/kAw=";
-+  };
-+
-+  vendorHash = "sha256-Wt2A3rGnY8vpdbWRz9tWBz+PcVxATCjjCwm/YXQz1RY=";
-+
-+  ldflags = [ 
-+    "-s" 
-+    "-w" 
-+    "-X github.com/komari-monitor/komari-agent/update.CurrentVersion=${version}" 
-+  ];
-+
-+  doCheck = false;
-+
-+  meta = {
-+    homepage = "https://github.com/komari-monitor/komari-agent";
-+    description = "A lightweight server probe for simple, efficient monitoring";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      mlyxshi
-+    ];
-+    mainProgram = "komari-agent";
-+  };
-+}
+I think by now ofborg just builds what it gets. You tell it to build `a.b.c: init` and it will build `a.b.c`, no questions asked. That's because it doesn't do any eval step anymore, that could do any of the recursion parts.
