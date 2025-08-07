@@ -1,44 +1,64 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: 8.14.1 -> 8.15.0
-Date: Thu, 07 Aug 2025 13:28:58 +0000
-Message-ID: <431748.patch.bfead0548520@nixpkgs.nixlore.dev>
-In-Reply-To: <431748@nixpkgs.nixlore.dev>
-References: <431748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] catppuccin-qt5ct: 2023-03-21 -> 0-unstable-2025-03-29, add support for qt6ct
+Date: Thu, 07 Aug 2025 13:29:52 +0000
+Message-ID: <431749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431748/commits/bfead0548520558ac299f394452661f802710f11
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431749
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://daniel.haxx.se/blog/2025/07/16/curl-8-15-0/
-https://curl.se/ch/8.15.0.html
+Updated catppuccin-qt5ct to the latest commit in the repo, which includes qt6ct support.
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
+Full changelog:
+https://github.com/catppuccin/qt5ct/compare/89ee948e72386b816c7dad72099855fb0d46d41e...cb585307edebccf74b8ae8f66ea14f21e6666535
+
+Removed `with lib;` #371862.
+
+Added myself as a maintainer.
+
+cc: @pluiedev
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index a2d1835da18e..c6d6d4d104ad 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -91,7 +91,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "8.14.1";
-+  version = "8.15.0";
- 
-   src = fetchurl {
-     urls = [
-@@ -100,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
-         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-       }/curl-${finalAttrs.version}.tar.xz"
-     ];
--    hash = "sha256-9GGaHiR0xLv+3IinwhkSCcgzS0j6H05T/VhMwS6RIN0=";
-+    hash = "sha256-bNCopbEm3f2mHJTcLD/FNIG6ejVGHPfFq2aqnWd1tgk=";
-   };
- 
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431749
+base-commit: ed3d57951ecc43c37fa44006534a15b62a5f63a9
