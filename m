@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Nyxvectar" <Nyxvectar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.presto-python-client: fix building
-Date: Thu, 07 Aug 2025 01:19:55 +0000
-Message-ID: <431136.merged.1754529595@nixpkgs.nixlore.dev>
-In-Reply-To: <431136@nixpkgs.nixlore.dev>
-References: <431136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
+Date: Thu, 07 Aug 2025 01:27:15 +0000
+Message-ID: <431371.c3162120663@nixpkgs.nixlore.dev>
+In-Reply-To: <431371@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431136
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#issuecomment-3162120663
+X-GitHub-Login: Nyxvectar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb89cb6f2c70a60c2a5f673acc4253fcc9f960dc.
+> Evening and welcome to Nixpkgs. Here's a couple notes.
+> 
+> And a general one: in this PR only two commits should remain, new maintainer and, after it, new package.
+
+Thank you for your welcome. I have kept the necessary two commits, though I forced pushed so many times (laugh
