@@ -1,27 +1,17 @@
-From: "hendrikheil" <hendrikheil@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.bertopic: init at 0.17.3 + pyqtree, pylabeladjust, datamapplot
-Date: Thu, 07 Aug 2025 11:07:37 +0000
-Message-ID: <431406.rc2259944125@nixpkgs.nixlore.dev>
-In-Reply-To: <431406.rc2257639359@nixpkgs.nixlore.dev>
-References: <431406@nixpkgs.nixlore.dev> <431406.rc2257639359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.11.2 -> 1.11.3
+Date: Thu, 07 Aug 2025 11:09:03 +0000
+Message-ID: <431476.r3096584110@nixpkgs.nixlore.dev>
+In-Reply-To: <431476@nixpkgs.nixlore.dev>
+References: <431476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431406#discussion_r2259944125
-X-GitHub-Login: hendrikheil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431476#pullrequestreview-3096584110
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bertopic/default.nix b/pkgs/development/python-modules/bertopic/default.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +  # pythonImportsCheck has no pre* hook, use checkPhase to workaround that.
-> +  checkPhase = ''
-> +    export NUMBA_CACHE_DIR="$(mktemp -d)"
-> +  '';
-> +
-> +  pythonImportsCheck = [ "bertopic" ];
-> +
-> +  nativeCheckInputs = [
+Approved.
 
-Fixed, also changed to fetching through github instead of pypi for some of the packages to be able to run tests properly
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
