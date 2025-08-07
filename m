@@ -1,36 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-unwrapped: 141.0.2 -> 141.0.3
-Date: Thu, 07 Aug 2025 22:23:09 +0000
-Message-ID: <431862.patch.0b75b94ecc7c@nixpkgs.nixlore.dev>
-In-Reply-To: <431862@nixpkgs.nixlore.dev>
-References: <431862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: fix pname
+Date: Thu, 07 Aug 2025 22:23:45 +0000
+Message-ID: <431857.rc2261571620@nixpkgs.nixlore.dev>
+In-Reply-To: <431857.patch.4a41f563b324@nixpkgs.nixlore.dev>
+References: <431857@nixpkgs.nixlore.dev> <431857.patch.4a41f563b324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431862/commits/0b75b94ecc7c70ee893a8df3ab84a06a883011dd
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431857#discussion_r2261571620
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/141.0.3/releasenotes/
----
- .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+> @@ -40,7 +40,7 @@ in
+>    commandLineArgs = finalCommandLineArgs;
+>  
+>    version = "1.3.9";
+> -  pname = "cursor";
+> +  pname = "code-cursor";
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
-index 393c1ce9af38..e3d37c630ab2 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
-@@ -9,10 +9,10 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "141.0.2";
-+  version = "141.0.3";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "6d1552bc64d915e784a5d560c8bb35a5308f35ebcd2552b027f80f950c7f0c627cca46b0796cf6e17d8f50c82e6f70a3ec11471ce0e058794f500b7b15e17b43";
-+    sha512 = "b660b018840c41a254734b4847a791f1a9fd2f72dbea825ea5971fd0b3269a43f1f4be1ccf4a53f7809b6b98398f4e04a142e57f8882d6590bab636ef75002f6";
-   };
- 
-   meta = {
+First of all, thank you for contributing to NixOS @emaiax, and welcome!
+
+It seems like the pname has been this way since the package was created about 11 months ago.
+
+Because pname is referenced within the package (including paths to build files), I don't think this change will work.
+
+Frankly I'm not sure if `pname` needs to match the attribute name. Maybe @sarahec has some input.
