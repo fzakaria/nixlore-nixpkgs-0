@@ -1,13 +1,13 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zlib: use default configure script on windows
-Date: Thu, 07 Aug 2025 05:57:40 +0000
-Message-ID: <428871.rc2259146604@nixpkgs.nixlore.dev>
+Date: Thu, 07 Aug 2025 06:01:08 +0000
+Message-ID: <428871.rc2259157000@nixpkgs.nixlore.dev>
 In-Reply-To: <428871.rc2258539205@nixpkgs.nixlore.dev>
 References: <428871@nixpkgs.nixlore.dev> <428871.rc2258539205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428871#discussion_r2259146604
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428871#discussion_r2259157000
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-I've been told that conditionally applied patches are generally not desired in nixpkgs since we want to catch the breakage if a patch no longer applies to a new version of the source as soon as possible. Conditional patches are acceptable if the patch's behavior would affect other systems' behavior in undesirable ways.
+That is consistent with what I have been told in the past, but I haven't kept pace with the latest in the guidelines for that. Seeing as this commit has been languishing since December when it was first submitted and it keeps getting the the point of consensus and then ignored and not merged, I will do absolutely anything a reviewer says which might finally convince one of them to merge it at this point, though.
