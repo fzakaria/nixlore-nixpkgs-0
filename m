@@ -1,15 +1,23 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add jjacke13
-Date: Thu, 07 Aug 2025 20:31:04 +0000
-Message-ID: <431793.merged.1754598664@nixpkgs.nixlore.dev>
-In-Reply-To: <431793@nixpkgs.nixlore.dev>
-References: <431793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
+Date: Thu, 07 Aug 2025 20:31:21 +0000
+Message-ID: <431612.rc2261336972@nixpkgs.nixlore.dev>
+In-Reply-To: <431612.rc2261289785@nixpkgs.nixlore.dev>
+References: <431612@nixpkgs.nixlore.dev> <431612.rc2261289785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431793
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#discussion_r2261336972
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a41cc64bf4fd8a029987a9c6a0d9a0b00683ef1d.
+> diff --git a/pkgs/by-name/mu/mumps/package.nix b/pkgs/by-name/mu/mumps/package.nix
+> @@ -17,9 +17,12 @@
+>    withParmetis ? false, # default to false due to unfree license
+>    withPtScotch ? mpiSupport,
+>  }:
+> +
+> +assert mpiSupport -> !stdenv.hostPlatform.isMusl;
+
+actually we can probably delete this assert completely. mpi is already marked broken (by transitive dep)
