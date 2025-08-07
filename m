@@ -1,38 +1,30 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_workout-tracker:_2.4.0_=E2=86=92_2.4.1?=
-Date: Thu, 07 Aug 2025 20:35:47 +0000
-Message-ID: <431837.patch.12e32afa83e1@nixpkgs.nixlore.dev>
-In-Reply-To: <431837@nixpkgs.nixlore.dev>
-References: <431837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] y-cruncher: init at 0.8.6.9545
+Date: Thu, 07 Aug 2025 20:37:13 +0000
+Message-ID: <431795.rc2261346472@nixpkgs.nixlore.dev>
+In-Reply-To: <431795.patch.94a8de68cc8c@nixpkgs.nixlore.dev>
+References: <431795@nixpkgs.nixlore.dev> <431795.patch.94a8de68cc8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431837/commits/12e32afa83e1183a54d75056e8fb21e7305d834c
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431795#discussion_r2261346472
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/workout-tracker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/y-/y-cruncher/package.nix b/pkgs/by-name/y-/y-cruncher/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm755 y-cruncher -t $out/lib/y-cruncher/
+> +    install -Dm755 Binaries/*~* -t $out/lib/y-cruncher/Binaries/
+> +    install -Dm644 Binaries/Digits/*.txt -t "$out"/lib/y-cruncher/Binaries/Digits/
+> +    install -Dm644 Custom\ Formulas/*.cfg -t "$out"/lib/y-cruncher/Custom\ Formulas/
 
-diff --git a/pkgs/by-name/wo/workout-tracker/package.nix b/pkgs/by-name/wo/workout-tracker/package.nix
-index dac749234aa6..5fcb984d0668 100644
---- a/pkgs/by-name/wo/workout-tracker/package.nix
-+++ b/pkgs/by-name/wo/workout-tracker/package.nix
-@@ -9,13 +9,13 @@
- }:
- let
-   pname = "workout-tracker";
--  version = "2.4.0";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "jovandeginste";
-     repo = "workout-tracker";
-     tag = "v${version}";
--    hash = "sha256-CJiUSN0QmZD5B/KPlHY2SySQC3D/+aVdydS4mYTabz0=";
-+    hash = "sha256-MS4+dbJUh+oHWcQKe84VWW2e3hbZM4dgDWl6ZkFQkDo=";
-   };
- 
-   assets = buildNpmPackage {
+```suggestion
+    install -Dm644 Binaries/Digits/*.txt -t $out/lib/y-cruncher/Binaries/Digits/
+    install -Dm644 Custom\ Formulas/*.cfg -t $out/lib/y-cruncher/Custom\ Formulas/
+```
