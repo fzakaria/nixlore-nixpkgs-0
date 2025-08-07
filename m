@@ -1,62 +1,46 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valkey: set upper limit for parallelism in test-suite
-Date: Thu, 07 Aug 2025 14:41:11 +0000
-Message-ID: <431768.patch.8e4b0ab71978@nixpkgs.nixlore.dev>
-In-Reply-To: <431768@nixpkgs.nixlore.dev>
-References: <431768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ci/eval: reduce closure size
+Date: Thu, 07 Aug 2025 14:42:08 +0000
+Message-ID: <431769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431768/commits/8e4b0ab719788bfcbc76f635bb50fa307aa8b7f4
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431769
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On machines with many build cores, the tests either fail repeatedly or
-don't even manage to start because all ports are blocked. For instance,
-on a heavy machine with >350 threads, valkey was busy trying to find
-ports for its tests for several hours:
+`procps` pulls in 180 MB of systemd, but busybox also provides `kill`. `busybox` also ships `time`, so no need for that extra dependency.
 
-    [...]
-    Port 23380 was already busy, trying another port...
-    Port 23381 was already busy, trying another port...
-    Port 23382 was already busy, trying another port...
-    Port 23383 was already busy, trying another port...
-    Port 23384 was already busy, trying another port...
-    Port 23385 was already busy, trying another port...
-    Port 23386 was already busy, trying another port...
-    Port 23387 was already busy, trying another port...
-    Port 23388 was already busy, trying another port...
-    Port 23389 was already busy, trying another port...
-    Port 23390 was already busy, trying another port...
+Using `nativeBuildInputs` pulls in all the -dev outputs of the listed packages - which we don't need. We only need to run these tools, thus map to their bin outputs.
 
-It should be noted that the tests seem to repeatedly use the same,
-smallish range given it always tried to allocate ports in the range of
-233xx.
+Brings down the closure size from 500+ MB to 193 MB for the Eval job. This probably saves ~10 seconds for the job. (n=1)
+
+Also improves/fixes the memory stats a bit.
+
+## Things done
+
+- [x] Test in CI.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/va/valkey/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index 1fc0b641f97f..1f34c513541b 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -97,12 +97,17 @@ stdenv.mkDerivation (finalAttrs: {
-     sed -i '/^proc wait_load_handlers_disconnected/{n ; s/wait_for_condition 50 100/wait_for_condition 50 500/; }' \
-       tests/support/util.tcl
- 
-+    CLIENTS="$NIX_BUILD_CORES"
-+    if (( $CLIENTS > 4)); then
-+      CLIENTS=4
-+    fi
-+
-     # Skip some more flaky tests.
-     # Skip test requiring custom jemalloc (unit/memefficiency).
-     ./runtest \
-       --no-latency \
-       --timeout 2000 \
--      --clients $NIX_BUILD_CORES \
-+      --clients "$CLIENTS" \
-       --tags -leaks \
-       --skipunit unit/memefficiency \
-       --skipunit integration/failover \
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431769
+base-commit: 171d0c7ca826e90113ae519036ae90b71166b17c
