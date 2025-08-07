@@ -1,56 +1,45 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [python-updates] python3Packages.openstep-plist: add patch for CPython >= 3.1 compat
-Date: Thu, 07 Aug 2025 12:44:48 +0000
-Message-ID: <431739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.openstep-plist: add patch for CPython >= 3.1 compat
+Date: Thu, 07 Aug 2025 12:44:49 +0000
+Message-ID: <431739.patch.5c6f92fb2eb4@nixpkgs.nixlore.dev>
+In-Reply-To: <431739@nixpkgs.nixlore.dev>
+References: <431739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431739/commits/5c6f92fb2eb498e8eef494e2ffa99e46b2f2cd0f
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should fix <https://hydra.lossy.network/build/3648246/nixlog/3>, but also untested on python-updates.
-Could also be merged into master.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/openstep-plist/default.nix            | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431739
-base-commit: 2090704e68c9ff27735588a11a929c54c3fd9b06
+diff --git a/pkgs/development/python-modules/openstep-plist/default.nix b/pkgs/development/python-modules/openstep-plist/default.nix
+index eca377b4b738..7bde570f3d48 100644
+--- a/pkgs/development/python-modules/openstep-plist/default.nix
++++ b/pkgs/development/python-modules/openstep-plist/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  fetchpatch,
+   cython,
+   setuptools,
+   setuptools-scm,
+@@ -25,6 +26,14 @@ buildPythonPackage rec {
+     setuptools-scm
+   ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "openstep-plist-cpython-3.1-compat.patch";
++      url = "https://github.com/fonttools/openstep-plist/commit/5467a2c3bed3004b79c70b5b288f33293c96742b.patch";
++      hash = "sha256-dKZgthvPgdnCKA0o70TBtvipwnBr4wcayvK8SFqwrbY=";
++    })
++  ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "openstep_plist" ];
