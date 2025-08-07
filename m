@@ -1,19 +1,30 @@
-From: "MaxWipfli" <MaxWipfli@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qucs-s: migrate to by-name
-Date: Thu, 07 Aug 2025 13:49:15 +0000
-Message-ID: <431478.r3097252995@nixpkgs.nixlore.dev>
-In-Reply-To: <431478@nixpkgs.nixlore.dev>
-References: <431478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: add sdl3 dependencies
+Date: Thu, 07 Aug 2025 14:13:16 +0000
+Message-ID: <431471.c3164379596@nixpkgs.nixlore.dev>
+In-Reply-To: <431471@nixpkgs.nixlore.dev>
+References: <431471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431478#pullrequestreview-3097252995
-X-GitHub-Login: MaxWipfli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431471#issuecomment-3164379596
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The freerdp package contains all of:
 
-The changes seem consistent. I also made a manual smoke test locally.
+```
+freerdp-proxy
+freerdp-shadow-cli
+sdl2-freerdp
+sdl3-freerdp
+sfreerdp
+sfreerdp-server
+winpr-hash
+winpr-makecert
+wlfreerdp
+xfreerdp
+```
 
-Reviewed-by: MaxWipfli <MaxWipfli@users.noreply.github.com>
+We could start splitting it up, but it might be difficult to deal with the dependencies.
