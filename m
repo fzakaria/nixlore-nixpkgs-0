@@ -1,29 +1,34 @@
-From: "emaiax" <emaiax@users.noreply.github.com>
+From: "michaelhthomas" <michaelhthomas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: fix pname
-Date: Thu, 07 Aug 2025 22:51:08 +0000
-Message-ID: <431857.rc2261600260@nixpkgs.nixlore.dev>
-In-Reply-To: <431857.rc2261571620@nixpkgs.nixlore.dev>
-References: <431857@nixpkgs.nixlore.dev> <431857.rc2261571620@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dotnetCorePackages.dotnet_10.vmr
+Date: Thu, 07 Aug 2025 22:53:01 +0000
+Message-ID: <431811.c3166066148@nixpkgs.nixlore.dev>
+In-Reply-To: <431811@nixpkgs.nixlore.dev>
+References: <431811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431857#discussion_r2261600260
-X-GitHub-Login: emaiax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431811#issuecomment-3166066148
+X-GitHub-Login: michaelhthomas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -40,7 +40,7 @@ in
->    commandLineArgs = finalCommandLineArgs;
->  
->    version = "1.3.9";
-> -  pname = "cursor";
-> +  pname = "code-cursor";
+Here's my system info. If it's at all relevant, I am using the package from unstable but am running 25.05
 
-Hi @jonhermansen, and thanks for welcoming me! You're correct. I honestly don't know why the module was registered with a name different than the `pname`. 
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.41, NixOS, 25.05 (Warbler), 25.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.93.0
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux, x86_64-v4-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/michael/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/michael/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/michael/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/michael/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/mz43kd8vik2bb13kmcjgmg2mj3n7bhic-lix-2.93.0/share`
+ - nixpkgs: `/nix/store/5jrv34dcsm9zjl666ann69sw5k4rv30w-source`
+```
 
-Well, I'm working on making Cursor available through [home-manager #7644](https://github.com/nix-community/home-manager/pull/7644/files#diff-b5cc068444599778954e35c311081cc404e79f979d5daba7645db728b2f53789R90), with a focus on dynamically building the configs. However, this package never reaches that stage due to the different package name; it needs to receive `code-cursor`, whereas no information about that exists inside the package.
-
-It would be better to fix the package itself instead of making ifs and elses on the other side. For example, in the `sourceRoot`, we don't need to use the `pname` variable, right? It's always gonna be Cursor no matter what, quite the opposite of version `${version}`. But the extract part concerns me a bit, too.
-
-Well, I can change variables, or keep `code-cursor`, but how do I identify the correct package from its `pname` (or any other variable)? What do you think I should do next?
+Here's the full build log as well in case it contains any helpful tidbits: [output.txt](https://github.com/user-attachments/files/21675283/output.txt)
