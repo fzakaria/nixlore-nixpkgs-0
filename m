@@ -1,43 +1,60 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "xNefas" <xNefas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 9.5.1 -> 9.5.4
-Date: Thu, 07 Aug 2025 15:29:29 +0000
-Message-ID: <431757.r3097688638@nixpkgs.nixlore.dev>
-In-Reply-To: <431757@nixpkgs.nixlore.dev>
-References: <431757@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_lmstudio_0.3.20-4_=E2=86=92_0.3.22-2?=
+Date: Thu, 07 Aug 2025 15:34:06 +0000
+Message-ID: <431780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431757#pullrequestreview-3097688638
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431780
+X-GitHub-Login: xNefas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-I tested effectively the same changes by using `nixpkgs.overlays`
+- Unstable (25.11)
 
-Switched from systemd-boot to limine, enabled secureBoot also:
+### Package name
 
-```
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.limine.enable = true;
-  boot.loader.limine.secureBoot.enable = true;
-  #boot.loader.systemd-boot.enable = true;
-```
+lmstudio
 
-Enrolled my keys and I'm able to boot both with and without secure boot!
+### Upstream version
 
-```
-Installed:      ✓ sbctl is installed
-Owner GUID:     8799f175-a423-41dc-a7e1-e3c6721ff65e
-Setup Mode:     ✓ Disabled
-Secure Boot:    ✓ Enabled
-Vendor Keys:    builtin-db builtin-db builtin-db builtin-db builtin-KEK builtin-KEK builtin-PK
-Firmware:       ‼ Your firmware has known quirks
-                - FQ0001: Defaults to executing on Secure Boot policy violation (CRITICAL)
-                  https://github.com/Foxboron/sbctl/wiki/FQ0001
-```
+0.3.22-2
 
-Just to note, I confirmed that Limine was upgraded because the version "9.5.4" displays in the boot menu.
+### Nixpkgs version
 
-Reviewed-by: jonhermansen <jonhermansen@users.noreply.github.com>
+0.3.20-4
+
+### Changelog
+
+https://lmstudio.ai/blog/gpt-oss
+
+### Additional context
+
+Couldn't find a proper changelog, but the essential new feats are gpt-oss support and support for its syntax, OpenAI Harmony.
+
+### Notify maintainers
+
+@crertel 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/431780
