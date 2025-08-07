@@ -1,17 +1,21 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "eval-exec" <eval-exec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
-Date: Thu, 07 Aug 2025 12:00:44 +0000
-Message-ID: <431604.r3096823425@nixpkgs.nixlore.dev>
-In-Reply-To: <431604@nixpkgs.nixlore.dev>
-References: <431604@nixpkgs.nixlore.dev>
+Subject: Package Request: Min Browser
+Date: Thu, 07 Aug 2025 12:01:46 +0000
+Message-ID: <431727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431604#pullrequestreview-3096823425
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431727
+X-GitHub-Login: eval-exec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+About
+A fast, minimal browser that protects your privacy.
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+https://minbrowser.org/
+
+https://github.com/minbrowser/min
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/431727
