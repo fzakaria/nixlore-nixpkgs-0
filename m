@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Apollo-sudo767" <Apollo-sudo767@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] windows.mingw_w64: 12.0.0 -> 13.0.0
-Date: Thu, 07 Aug 2025 19:27:17 +0000
-Message-ID: <430515.merged.1754594837@nixpkgs.nixlore.dev>
-In-Reply-To: <430515@nixpkgs.nixlore.dev>
-References: <430515@nixpkgs.nixlore.dev>
+Subject: Re: Niri won't launch from login manager
+Date: Thu, 07 Aug 2025 19:51:21 +0000
+Message-ID: <430230.c3165525867@nixpkgs.nixlore.dev>
+In-Reply-To: <430230@nixpkgs.nixlore.dev>
+References: <430230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430515
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430230#issuecomment-3165525867
+X-GitHub-Login: Apollo-sudo767
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32bfc37c6f0b9d60c029aab9d17cdc8eef354f27.
+Here is a link to the same issue on the Niri page, there is another user with this same issue that was able to collect logs. https://github.com/YaLTeR/niri/issues/2165#issuecomment-3164239815
