@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "randomdude16671" <randomdude16671@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.smp: 3.3.1 -> 3.3.2
-Date: Thu, 07 Aug 2025 02:03:08 +0000
-Message-ID: <430342.merged.1754532188@nixpkgs.nixlore.dev>
-In-Reply-To: <430342@nixpkgs.nixlore.dev>
-References: <430342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sesh: 2.16.0 -> 2.17.1, add randomdude to maintainers list
+Date: Thu, 07 Aug 2025 02:28:42 +0000
+Message-ID: <430134.c3162206939@nixpkgs.nixlore.dev>
+In-Reply-To: <430134@nixpkgs.nixlore.dev>
+References: <430134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430342
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430134#issuecomment-3162206939
+X-GitHub-Login: randomdude16671
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0813209e901dd2948fdb9ee5af5ec9db8505e9d3.
+I've done that, is it good to go? (After gwg313 reviews it of course)
