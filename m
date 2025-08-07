@@ -1,30 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.rio-stac:_0.10.1_=E2=86=92_0.11?= =?utf-8?q?.0?=
-Date: Thu, 07 Aug 2025 20:29:11 +0000
-Message-ID: <431826.c3165611660@nixpkgs.nixlore.dev>
-In-Reply-To: <431826@nixpkgs.nixlore.dev>
-References: <431826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] neovim[-unwrapped]: 0.11.2 -> 0.11.3
+Date: Thu, 07 Aug 2025 20:29:52 +0000
+Message-ID: <431835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431826#issuecomment-3165611660
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431835
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #425092.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431826`
-Commit: `3002d51a2fab12527906e44c1d879ad991e778aa`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.rio-stac
-- python312Packages.rio-stac.dist
-- python313Packages.rio-stac
-- python313Packages.rio-stac.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/431835
+base-commit: 37d4a4ba2c1e0e9eba1fcd934e90b8b6778dd130
