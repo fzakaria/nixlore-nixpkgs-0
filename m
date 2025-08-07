@@ -1,35 +1,27 @@
-From: "GDBlaster" <65135527+GDBlaster@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nh: Delay run on boot so clean service doesnt make the boot process wait for it
-Date: Thu, 07 Aug 2025 14:45:36 +0000
-Message-ID: <431770.patch.bfa19339391c@nixpkgs.nixlore.dev>
-In-Reply-To: <431770@nixpkgs.nixlore.dev>
-References: <431770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: Document commit prefixes & automatic CI builds
+Date: Thu, 07 Aug 2025 14:46:40 +0000
+Message-ID: <431688.rc2260559808@nixpkgs.nixlore.dev>
+In-Reply-To: <431688.rc2260465646@nixpkgs.nixlore.dev>
+References: <431688@nixpkgs.nixlore.dev> <431688.rc2260465646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431770/commits/bfa19339391ccb59972b8874b13644253a145c66
-X-GitHub-Login: GDBlaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2260559808
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix formatting
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -187,6 +187,26 @@ To add a package to Nixpkgs:
+> [...]
+> +| `vim: 1.0.0 -> 2.0.0`                                                    | `vim`                                                      |
+> +| `vagrant: Fix dependencies for version 2.0.2`                            | `vagrant`                                                  |
+> +| `python312Packages.requests,python313Packages.requests: 1.0.0 -> 2.0.0`  | `python312Packages.requests`, `python313Packages.requests` |
+> +| `python3{9,10}Packages.requests: 1.0.0 -> 2.0.0`                         | `python39Packages.requests`, `python310Packages.requests`  |
+> +| `python3.pkgs.numpy: disable a failing test`                             | `python3.pkgs.numpy == python3Packages.numpy`              |
+> +
+> +When opening a PR with multiple commits, CI creates a single build job for all detected packages.
+> +If multiple commits get pushed to a PR one-by-one, each detected package will get a separate build job.
 
-Co-authored-by: Acid Bong <acidbong@tilde.club>
-
-changed target to multi-user
----
- nixos/modules/programs/nh.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
-index fd9229bd71d1..f50e7a9dcea9 100644
---- a/nixos/modules/programs/nh.nix
-+++ b/nixos/modules/programs/nh.nix
-@@ -99,6 +99,7 @@ in
-         script = "exec ${lib.getExe cfg.package} clean all ${cfg.clean.extraArgs}";
-         startAt = cfg.clean.dates;
-         path = [ config.nix.package ];
-+        after = [ "multi-user.target" ];
-         serviceConfig.Type = "oneshot";
-       };
- 
+Hmm maybe that sentence was completely ambiguous. I removed it completely, and replaced it with a sentence mentioning the `passthru.tests` detail.
