@@ -1,36 +1,32 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] scikit-build-core: Add setup hook to handle cmake flags
-Date: Thu, 07 Aug 2025 22:16:49 +0000
-Message-ID: <431701.c3166007625@nixpkgs.nixlore.dev>
-In-Reply-To: <431701@nixpkgs.nixlore.dev>
-References: <431701@nixpkgs.nixlore.dev>
+Subject: Make native stdenv bootstrap more generic
+Date: Thu, 07 Aug 2025 22:18:16 +0000
+Message-ID: <431859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431701#issuecomment-3166007625
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431859
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK your request is fair. It was a bit challenging, due to the non trivial `;` separator between cmake flags in the `SKBUILD_CMAKE_ARGS` variable, but I think it's working now. Here's how I tested it:
+In theory we allow as much flexibility in `crossSystem` as in `localSystem`. In practice, practically not much more customization of `localSystem` for native compilation (i.e. with `crossSystem = null`) is possible than the default behavior of giving the appropriate `config`.
 
-```patch
-diff --git i/pkgs/development/python-modules/units-llnl/default.nix w/pkgs/development/python-modules/units-llnl/default.nix
-index f04d3c73f7f2..3b1fec71a2f3 100644
---- i/pkgs/development/python-modules/units-llnl/default.nix
-+++ w/pkgs/development/python-modules/units-llnl/default.nix
-@@ -36,9 +36,8 @@ buildPythonPackage {
-     ninja
-   ];
-   dontUseCmakeConfigure = true;
--  cmakeFlags = cmakeFlags ++ [
--    (lib.cmakeBool "UNITS_BUILD_PYTHON_LIBRARY" true)
--  ];
-+  cmakeFlags = cmakeFlags;
-+  env.SKBUILD_CMAKE_ARGS = (lib.cmakeBool "UNITS_BUILD_PYTHON_LIBRARY" true);
- 
-   # Also upstream turns off testing for the python build so it seems, see:
-   # https://github.com/LLNL/units/blob/v0.13.1/pyproject.toml#L65-L66 However
-```
+In particular I am thinking of the following use cases:
 
-It simply built - as expected.
+- `useLLVM = true` for native compilation.
+- Changing the linker for native compilation compared to the default, e.g. `linker = "mold"` or `linker = "lld"`.
+- `isStatic = true` for native compilation.
+
+In principle, this should all work. After all, we can build these combinations of tools already for (native) cross compilation. It stands to reason that if we would just do the “default” bootstrap and then replace the tools with what we need.
+
+An alternative would be to make the bootstrap more generic and steer into a “different direction” earlier. Currently, the bootstrap chains of the various platforms (understandably) make assumptions about the involved packages, e.g. `localSystem = { config = "x86_64-pc-linux-gnu"; linker = "lld"; }` will fail because stdenv expects to be using GNU binutils in the bootstrap stages. This seems like a hard undertaking, maybe even impossible in practice. If it works, it seems like it would be hard to maintain and test.
+
+We could also just make more bootstrap tarballs, e.g. for Linux + useLLVM etc., but this doesn't seem very sustainable.
+
+Reference https://github.com/NixOS/nixpkgs/issues/114510
+Reference https://github.com/NixOS/nixpkgs/issues/61575
+Reference https://github.com/nixOS/nixpkgs/issues/420790
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/431859
