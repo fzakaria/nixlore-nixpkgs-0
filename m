@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] calamares: 3.3.13 -> 3.4.0, qt6-ize, clean up
-Date: Thu, 07 Aug 2025 15:51:00 +0000
-Message-ID: <430636.rc2260748550@nixpkgs.nixlore.dev>
+Date: Thu, 07 Aug 2025 16:03:34 +0000
+Message-ID: <430636.rc2260777889@nixpkgs.nixlore.dev>
 In-Reply-To: <430636.rc2260736561@nixpkgs.nixlore.dev>
 References: <430636@nixpkgs.nixlore.dev> <430636.rc2260736561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636#discussion_r2260748550
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636#discussion_r2260777889
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      ln -sfT ${pkgs.calamares-nixos}/share/applications/calamares.desktop ${
 > +        desktopDir + "calamares.desktop"
 
-No, we were patching it to the reverse DNS format and I don't want to do this.
+Okay, acknowledged. Though I wonder if there was any particular reason we were doing so.
