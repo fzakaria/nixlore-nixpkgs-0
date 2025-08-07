@@ -1,60 +1,26 @@
-From: "mnpqraven" <mnpqraven@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_dunst_1.12.2_=E2=86=92_v1.13.0?=
-Date: Thu, 07 Aug 2025 02:34:25 +0000
-Message-ID: <431648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uroman-rs: init at 0.7.0
+Date: Thu, 07 Aug 2025 03:00:45 +0000
+Message-ID: <431646.rc2258773602@nixpkgs.nixlore.dev>
+In-Reply-To: <431646.patch.634c4b28a120@nixpkgs.nixlore.dev>
+References: <431646@nixpkgs.nixlore.dev> <431646.patch.634c4b28a120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431648
-X-GitHub-Login: mnpqraven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431646#discussion_r2258773602
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/ur/uroman-rs/package.nix b/pkgs/by-name/ur/uroman-rs/package.nix
+> @@ -0,0 +1,30 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +}:
+> +
+> +rustPlatform.buildRustPackage {
 
-- Unstable (25.11)
-
-### Package name
-
-dunst
-
-### Upstream version
-
-v1.13.0
-
-### Nixpkgs version
-
-1.12.2
-
-### Changelog
-
-Release page of upstream: https://github.com/dunst-project/dunst/releases/tag/v1.13.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@gepbird 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/431648
+Please use the `finalAttrs` pattern.
