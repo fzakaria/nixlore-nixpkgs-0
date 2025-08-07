@@ -1,25 +1,18 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuba: 0.9.2 -> 0.10.0
-Date: Thu, 07 Aug 2025 03:55:03 +0000
-Message-ID: <431565.rc2258920256@nixpkgs.nixlore.dev>
-In-Reply-To: <431565.rc2258821570@nixpkgs.nixlore.dev>
-References: <431565@nixpkgs.nixlore.dev> <431565.rc2258821570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.197.6 -> 0.198.2
+Date: Thu, 07 Aug 2025 03:56:32 +0000
+Message-ID: <431644.c3162355416@nixpkgs.nixlore.dev>
+In-Reply-To: <431644@nixpkgs.nixlore.dev>
+References: <431644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431565#discussion_r2258920256
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431644#issuecomment-3162355416
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuba/package.nix b/pkgs/by-name/tu/tuba/package.nix
-> @@ -83,7 +87,7 @@ stdenv.mkDerivation rec {
->    ];
->  
->    mesonFlags = [
-> -    (lib.mesonBool "clapper" clapperSupport)
-> +    (lib.mesonBool "clapper" (if clapperSupport then "enabled" else "disabled"))
 
-> Isn't it [expecting](https://noogle.dev/f/lib/mesonBool) a `bool` for the second argument? `mesonBool :: string -> bool -> string`. Maybe locally you've removed usage of `mesonBool`.
+nix-build was successful! Marking this PR as ready for review.
 
-yeah your right, should be fixed now.
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/16793120359)
