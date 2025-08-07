@@ -1,19 +1,30 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Replace "// optionalAttrs" with nullable attr name
-Date: Thu, 07 Aug 2025 11:36:38 +0000
-Message-ID: <430969.r3096682100@nixpkgs.nixlore.dev>
-In-Reply-To: <430969@nixpkgs.nixlore.dev>
-References: <430969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] calamares: 3.3.13 -> 3.4.0, qt6-ize, clean up
+Date: Thu, 07 Aug 2025 11:38:24 +0000
+Message-ID: <430636.c3163739675@nixpkgs.nixlore.dev>
+In-Reply-To: <430636@nixpkgs.nixlore.dev>
+References: <430636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430969#pullrequestreview-3096682100
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636#issuecomment-3163739675
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Strictly speaking, we're probably fine keeping this GPL, but it would be nice to get signoffs from everyone involved to just relicense as MIT and not think about it. So:
+> 
+> (please comment on the issue in addition to checking the box, just so everything is very clear)
+> 
+> * [ ]  @vlinkz
+> * [x]  @FedericoSchonborn
+> * [x]  @wineee
+> * [ ]  @ElvishJerricco
+> * [x]  @eclairevoyant
+> * [ ]  @lulu-berlin
+> * [ ]  @FriedrichAltheide
+> * [x]  @bjornfor
+> 
+> The slideshow QML is technically GPLv3 as well, but it is also absolutely trivial so I don't think that's an issue.
 
-Moving definitions to a let block is better for a separate PR, so we can independently evaluate the performance difference
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+I agree for my code
