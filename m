@@ -1,12 +1,12 @@
 From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosage-tracker: 1.9.9 -> 1.9.10
-Date: Thu, 07 Aug 2025 09:12:09 +0000
-Message-ID: <431495.r3096177242@nixpkgs.nixlore.dev>
-In-Reply-To: <431495@nixpkgs.nixlore.dev>
-References: <431495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chroma: 2.19.0 -> 2.20.0
+Date: Thu, 07 Aug 2025 09:13:54 +0000
+Message-ID: <431451.r3096182665@nixpkgs.nixlore.dev>
+In-Reply-To: <431451@nixpkgs.nixlore.dev>
+References: <431451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431495#pullrequestreview-3096177242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431451#pullrequestreview-3096182665
 X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,14 +18,14 @@ Approved.
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 431495`
-Commit: `56bf09a9c37d0cc4847c151933e6238bc92bc558`
+Command: `nixpkgs-review pr 431451`
+Commit: `5ec64a491cb479277423ebb7bb9cf22ae5fa5b22`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- dosage-tracker
+- chroma
 
 Reviewed-by: dstremur <dstremur@users.noreply.github.com>
