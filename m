@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {darwin.*,overrideSDK}: convert compatibility stubs to throws
-Date: Wed, 06 Aug 2025 22:14:35 +0000
-Message-ID: <429387.r3094474543@nixpkgs.nixlore.dev>
-In-Reply-To: <429387@nixpkgs.nixlore.dev>
-References: <429387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ntpd-rs: hardening
+Date: Thu, 07 Aug 2025 06:02:53 +0000
+Message-ID: <429403.r3095458739@nixpkgs.nixlore.dev>
+In-Reply-To: <429403@nixpkgs.nixlore.dev>
+References: <429403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429387#pullrequestreview-3094474543
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429403#pullrequestreview-3095458739
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A couple of copy-editing suggestions and one I think unintentional line break issue.
+Approved.
+
+LGTM
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
