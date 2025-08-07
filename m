@@ -1,19 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkeyboard-config: add patch to fix us-mac
-Date: Thu, 07 Aug 2025 10:23:21 +0000
-Message-ID: <429388.r3096449348@nixpkgs.nixlore.dev>
-In-Reply-To: <429388@nixpkgs.nixlore.dev>
-References: <429388@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm-gps-map:_patch_libsoup_2.4_=E2=86=92_3.0?=
+Date: Thu, 07 Aug 2025 10:41:59 +0000
+Message-ID: <429473.c3163540013@nixpkgs.nixlore.dev>
+In-Reply-To: <429473@nixpkgs.nixlore.dev>
+References: <429473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429388#pullrequestreview-3096449348
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429473#issuecomment-3163540013
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice!
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+Should we still wait for @hrdinka and @Mic92 's reviews?
