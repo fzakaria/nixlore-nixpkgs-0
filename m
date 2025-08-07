@@ -1,34 +1,27 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.07.30.08.12.stable_02 -> 0.2025.08.06.08.12.stable_01
-Date: Thu, 07 Aug 2025 20:32:10 +0000
-Message-ID: <431833.c3165618741@nixpkgs.nixlore.dev>
-In-Reply-To: <431833@nixpkgs.nixlore.dev>
-References: <431833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
+Date: Thu, 07 Aug 2025 20:32:25 +0000
+Message-ID: <431612.rc2261338743@nixpkgs.nixlore.dev>
+In-Reply-To: <431612.rc2261280960@nixpkgs.nixlore.dev>
+References: <431612@nixpkgs.nixlore.dev> <431612.rc2261280960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431833#issuecomment-3165618741
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#discussion_r2261338743
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
+> @@ -24,28 +25,39 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    nativeBuildInputs = [
+>      cmake
+>      gfortran
+> +    bison
+> +    flex
+> +  ]
+> +  ++ lib.optionals withPtScotch [
+> +    mpi
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431833`
-Commit: `dd9a4b1749ccb2621777cca7a5e61a90e76f1f1a`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- warp-terminal
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- warp-terminal
+honestly i have to disagree. If things are broken with strictDeps, then they should be fixed. Removing strictDeps shouldn't be the solution, especially because there are efforts to make strict deps a global default.
