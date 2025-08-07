@@ -1,38 +1,24 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/README: Document commit prefixes & automatic CI builds
-Date: Thu, 07 Aug 2025 10:03:51 +0000
-Message-ID: <431688.rc2259786634@nixpkgs.nixlore.dev>
+Date: Thu, 07 Aug 2025 10:04:50 +0000
+Message-ID: <431688.rc2259789289@nixpkgs.nixlore.dev>
 In-Reply-To: <431688.patch.6857dc8712c3@nixpkgs.nixlore.dev>
 References: <431688@nixpkgs.nixlore.dev> <431688.patch.6857dc8712c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2259786634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2259789289
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -187,6 +187,29 @@ To add a package to Nixpkgs:
+> @@ -434,8 +457,7 @@ Follow these guidelines:
 >  
->  (using "→" instead of "->" is also accepted)
+>      See also [versioning][versioning].
 >  
-> +Using the `(pkg-name):` prefix is important beyond convensions - for automatic builds by CI, which is building all packages appearing in the commits' prefixes.
-> +Sometimes packages are not part of the top level attribute set of packages, as in e.g the Python ecosystem.
-> +These packages however are still directly built by Hydra, using the nix function `recurseIntoAttrs`, instructing it to do build these packages.
-> +As an example `python3.pkgs` is aliased to `python3Packages`, but only the latter is 'recursed' into by Hydra.
+> -## Versioning
+> -[versioning]: #versioning
+> +## Versioning [versioning]: #versioning
 
-Note the following:
-
-```
-nix-repl> python3Packages.recurseForDerivations
-false
-
-nix-repl> python312Packages.recurseForDerivations
-true
-
-nix-repl> python313Packages.recurseForDerivations
-true
-```
-
-So this explanation doesn't quite line up, yet.
+Was this change intended?
