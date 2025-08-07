@@ -1,48 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.logutils: disable redis tests for all platforms
-Date: Thu, 07 Aug 2025 10:01:44 +0000
-Message-ID: <431709.patch.476c08beffd5@nixpkgs.nixlore.dev>
-In-Reply-To: <431709@nixpkgs.nixlore.dev>
-References: <431709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: Document commit prefixes & automatic CI builds
+Date: Thu, 07 Aug 2025 10:03:51 +0000
+Message-ID: <431688.rc2259786634@nixpkgs.nixlore.dev>
+In-Reply-To: <431688.patch.6857dc8712c3@nixpkgs.nixlore.dev>
+References: <431688@nixpkgs.nixlore.dev> <431688.patch.6857dc8712c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431709/commits/476c08beffd553fee8d6dac5e04423804d9c8f51
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2259786634
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/logutils/default.nix       | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -187,6 +187,29 @@ To add a package to Nixpkgs:
+>  
+>  (using "→" instead of "->" is also accepted)
+>  
+> +Using the `(pkg-name):` prefix is important beyond convensions - for automatic builds by CI, which is building all packages appearing in the commits' prefixes.
+> +Sometimes packages are not part of the top level attribute set of packages, as in e.g the Python ecosystem.
+> +These packages however are still directly built by Hydra, using the nix function `recurseIntoAttrs`, instructing it to do build these packages.
+> +As an example `python3.pkgs` is aliased to `python3Packages`, but only the latter is 'recursed' into by Hydra.
 
-diff --git a/pkgs/development/python-modules/logutils/default.nix b/pkgs/development/python-modules/logutils/default.nix
-index e3480e9fe5d3..71ba14b499a1 100644
---- a/pkgs/development/python-modules/logutils/default.nix
-+++ b/pkgs/development/python-modules/logutils/default.nix
-@@ -42,14 +42,17 @@ buildPythonPackage rec {
-     "test_hashandlers"
-   ];
- 
--  disabledTestPaths =
--    lib.optionals (stdenv.hostPlatform.isDarwin) [
--      # Exception: unable to connect to Redis server
--      "tests/test_redis.py"
--    ]
--    ++ lib.optionals (pythonAtLeast "3.13") [
--      "tests/test_dictconfig.py"
--    ];
-+  disabledTestPaths = [
-+    # Disable redis tests on all systems for now
-+    "tests/test_redis.py"
-+  ]
-+  # lib.optionals (stdenv.hostPlatform.isDarwin) [
-+  #   # Exception: unable to connect to Redis server
-+  #   "tests/test_redis.py"
-+  # ]
-+  ++ lib.optionals (pythonAtLeast "3.13") [
-+    "tests/test_dictconfig.py"
-+  ];
- 
-   pythonImportsCheck = [ "logutils" ];
- 
+Note the following:
+
+```
+nix-repl> python3Packages.recurseForDerivations
+false
+
+nix-repl> python312Packages.recurseForDerivations
+true
+
+nix-repl> python313Packages.recurseForDerivations
+true
+```
+
+So this explanation doesn't quite line up, yet.
