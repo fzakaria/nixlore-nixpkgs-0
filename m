@@ -1,17 +1,17 @@
-From: "obreitwi" <obreitwi@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update on 2025-07-24
-Date: Wed, 06 Aug 2025 20:45:18 +0000
-Message-ID: <428161.c3161553661@nixpkgs.nixlore.dev>
-In-Reply-To: <428161@nixpkgs.nixlore.dev>
-References: <428161@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_alsa-utils:_1.2.13_=E2=86=92_1.2.14;_cleanup_&_?= =?utf-8?q?precise_licence_info?=
+Date: Thu, 07 Aug 2025 01:14:51 +0000
+Message-ID: <428312.r3094756112@nixpkgs.nixlore.dev>
+In-Reply-To: <428312@nixpkgs.nixlore.dev>
+References: <428312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428161#issuecomment-3161553661
-X-GitHub-Login: obreitwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428312#pullrequestreview-3094756112
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems like it worked!
+Approved.
 
-Wish I could take credit, but since https://github.com/nvim-neotest/neotest/pull/529 is still open the build must have gone through by chance.
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
