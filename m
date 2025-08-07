@@ -1,25 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Replace "// optionalAttrs" with nullable attr name
-Date: Thu, 07 Aug 2025 15:33:45 +0000
-Message-ID: <430969.rc2260701865@nixpkgs.nixlore.dev>
-In-Reply-To: <430969.rc2257926682@nixpkgs.nixlore.dev>
-References: <430969@nixpkgs.nixlore.dev> <430969.rc2257926682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] calamares: 3.3.13 -> 3.4.0, qt6-ize, clean up
+Date: Thu, 07 Aug 2025 15:36:12 +0000
+Message-ID: <430636.rc2260708158@nixpkgs.nixlore.dev>
+In-Reply-To: <430636.r3097672441@nixpkgs.nixlore.dev>
+References: <430636@nixpkgs.nixlore.dev> <430636.r3097672441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430969#discussion_r2260701865
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636#discussion_r2260708158
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -478,8 +476,8 @@ let
->  
->          derivationArg =
->            removeAttrs attrs removedOrReplacedAttrNames
-> -          // (optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
-> -            name =
-> +          // {
-> +            ${if (attrs ? name || (attrs ? pname && attrs ? version)) then "name" else null} =
+> diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/branding/nixos/notesqml@unfree.qml b/pkgs/by-name/ca/calamares-nixos-extensions/src/branding/nixos/notesqml@unfree.qml
+> @@ -0,0 +1,34 @@
+> [...]
+> +        spacing: Kirigami.Units.smallSpacing
+> +
+> +        Column {
+> +            Layout.fillWidth: true
+> +
+> +            Text {
+> +                text: qsTr("NixOS is fully open source, but it also provides optional software packages that do not respect users' freedom to run, copy, distribute, study, change and improve the software, and are commonly not open source. By default such \"unfree\" packages are not allowed, but you can enable it here. If you check this box, you agree that unfree software may be installed which might have additional End User License Agreements (EULAs) that you need to agree to. If not enabled, some hardware (notably Nvidia GPUs and some WiFi chips) might not work or not work optimally.
+> ")
 
-It's definitely the case that being data-driven here is the most important thing.
+Is the Wi‐Fi part of this still relevant? I know we stopped including `broadcom_sta`, though I forget whether that was even non‐Free.
