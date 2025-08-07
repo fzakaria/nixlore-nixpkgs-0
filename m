@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sunsetr: init at 0.6.1
-Date: Thu, 07 Aug 2025 09:43:38 +0000
-Message-ID: <428580.merged.1754559818@nixpkgs.nixlore.dev>
-In-Reply-To: <428580@nixpkgs.nixlore.dev>
-References: <428580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/immich: add support for VectorChord
+Date: Thu, 07 Aug 2025 12:26:23 +0000
+Message-ID: <428568.r3096920008@nixpkgs.nixlore.dev>
+In-Reply-To: <428568@nixpkgs.nixlore.dev>
+References: <428568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428580
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428568#pullrequestreview-3096920008
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8998e096cf438b050adf0fab1a721ebc7a0b0bc5.
+Approved.
+
+Reviewed-by: oluceps <oluceps@users.noreply.github.com>
