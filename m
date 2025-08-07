@@ -1,15 +1,31 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jujutsu: 0.31.0 -> 0.32.0
+Subject: Re: [PATCH 0/1] pkgs/README: Document commit prefixes & automatic CI builds
 Date: Thu, 07 Aug 2025 14:17:39 +0000
-Message-ID: <431602.closed.1754576259@nixpkgs.nixlore.dev>
-In-Reply-To: <431602@nixpkgs.nixlore.dev>
-References: <431602@nixpkgs.nixlore.dev>
+Message-ID: <431688.rc2260479439@nixpkgs.nixlore.dev>
+In-Reply-To: <431688.patch.6857dc8712c3@nixpkgs.nixlore.dev>
+References: <431688@nixpkgs.nixlore.dev> <431688.patch.6857dc8712c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431602
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2260479439
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -187,6 +187,26 @@ To add a package to Nixpkgs:
+> [...]
+>  (using "→" instead of "->" is also accepted)
+>  
+> +Using the `(pkg-name):` prefix is important beyond just being a convention: it queues automatic builds by our CI which builds all packages appearing in the commits' prefixes. More sophisticated prefixes are also triggering automatic build by CI:
+> +
+> +| Message                                                                  | Automatic Builds                                           |
+> +|--------------------------------------------------------------------------|------------------------------------------------------------|
+> +| `vim: 1.0.0 -> 2.0.0`                                                    | `vim`                                                      |
+> +| `vagrant: Fix dependencies for version 2.0.2`                            | `vagrant`                                                  |
+
+I'm not 100% sure, but I think we somewhere say to start lowercase after `:`.
+
+```suggestion
+| `vagrant: fix dependencies for version 2.0.2`                            | `vagrant`                                                  |
+```
