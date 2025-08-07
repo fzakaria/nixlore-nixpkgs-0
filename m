@@ -1,18 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "AntonLydike" <AntonLydike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql18Packages: fix build or mark as broken
-Date: Thu, 07 Aug 2025 15:22:05 +0000
-Message-ID: <429371.c3164662076@nixpkgs.nixlore.dev>
-In-Reply-To: <429371@nixpkgs.nixlore.dev>
-References: <429371@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm-gps-map:_patch_libsoup_2.4_=E2=86=92_3.0?=
+Date: Thu, 07 Aug 2025 15:23:02 +0000
+Message-ID: <429473.r3097654777@nixpkgs.nixlore.dev>
+In-Reply-To: <429473@nixpkgs.nixlore.dev>
+References: <429473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429371#issuecomment-3164662076
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429473#pullrequestreview-3097654777
+X-GitHub-Login: AntonLydike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My argument for marking this one as broken is that it explicitly does not support pg18 unless it is updated in the future. Doesn't matter if pg18 is upgraded to a stable version.
+Approved.
 
-I think that's fair, actually.
-Wdyt @wolfgangwalther?
+Reviewed-by: AntonLydike <AntonLydike@users.noreply.github.com>
