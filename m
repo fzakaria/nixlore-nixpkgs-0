@@ -1,21 +1,45 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lkl: fix hijack and zpoline when building in parallel
-Date: Wed, 06 Aug 2025 23:52:26 +0000
-Message-ID: <431486.r3094653386@nixpkgs.nixlore.dev>
-In-Reply-To: <431486@nixpkgs.nixlore.dev>
-References: <431486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] nixos/freshrss: fix loading extensions' static content
+Date: Thu, 07 Aug 2025 00:24:43 +0000
+Message-ID: <431314.c3162015075@nixpkgs.nixlore.dev>
+In-Reply-To: <431314@nixpkgs.nixlore.dev>
+References: <431314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431486#pullrequestreview-3094653386
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431314#issuecomment-3162015075
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks reasonable given that it is a semi-upstream patch. In any other case I probably would have asked why dependency tracking isn't being done properly.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-aarch64 builds fine as well, not that anything else would be expected.
+Command: `nixpkgs-review pr 431314  -p nixosTests.freshrss`
 
-Reviewed-by: timschumi <timschumi@users.noreply.github.com>
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16791827674
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 tests built:
+
+- nixosTests.freshrss.caddy-sqlite
+- nixosTests.freshrss.extensions
+- nixosTests.freshrss.http-auth
+- nixosTests.freshrss.nginx-sqlite
+- nixosTests.freshrss.none-auth
+- nixosTests.freshrss.pgsql
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 tests built:
+
+- nixosTests.freshrss.caddy-sqlite
+- nixosTests.freshrss.extensions
+- nixosTests.freshrss.http-auth
+- nixosTests.freshrss.nginx-sqlite
+- nixosTests.freshrss.none-auth
+- nixosTests.freshrss.pgsql
