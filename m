@@ -1,45 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] nixos/freshrss: fix loading extensions' static content
-Date: Thu, 07 Aug 2025 00:24:43 +0000
-Message-ID: <431314.c3162015075@nixpkgs.nixlore.dev>
-In-Reply-To: <431314@nixpkgs.nixlore.dev>
-References: <431314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scalar-fastapi: 1.2.2 -> 1.2.3
+Date: Thu, 07 Aug 2025 00:28:20 +0000
+Message-ID: <431505.r3094700187@nixpkgs.nixlore.dev>
+In-Reply-To: <431505@nixpkgs.nixlore.dev>
+References: <431505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431314#issuecomment-3162015075
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431505#pullrequestreview-3094700187
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 431314  -p nixosTests.freshrss`
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16791827674
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 tests built:
-
-- nixosTests.freshrss.caddy-sqlite
-- nixosTests.freshrss.extensions
-- nixosTests.freshrss.http-auth
-- nixosTests.freshrss.nginx-sqlite
-- nixosTests.freshrss.none-auth
-- nixosTests.freshrss.pgsql
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 tests built:
-
-- nixosTests.freshrss.caddy-sqlite
-- nixosTests.freshrss.extensions
-- nixosTests.freshrss.http-auth
-- nixosTests.freshrss.nginx-sqlite
-- nixosTests.freshrss.none-auth
-- nixosTests.freshrss.pgsql
+Reviewed-by: codgician <codgician@users.noreply.github.com>
