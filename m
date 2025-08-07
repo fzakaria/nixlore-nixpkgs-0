@@ -1,43 +1,43 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ci/eval: use sane defaults
-Date: Thu, 07 Aug 2025 14:42:12 +0000
-Message-ID: <431769.patch.75f40a150c9d@nixpkgs.nixlore.dev>
-In-Reply-To: <431769@nixpkgs.nixlore.dev>
-References: <431769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipe: migrate to by-name
+Date: Thu, 07 Aug 2025 14:42:44 +0000
+Message-ID: <431767.c3164488082@nixpkgs.nixlore.dev>
+In-Reply-To: <431767@nixpkgs.nixlore.dev>
+References: <431767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431769/commits/75f40a150c9d1aa9869cd5de817e25129a92f78b
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431767#issuecomment-3164488082
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using these defaults makes it possible to just run `nix-build ci -A
-eval.singleSystem` without passing additional arguments and get a sane
-result back. Especially helpful when testing or debugging.
+## `nixpkgs-review` result
 
-A `chunkSize` of 5000 is conservative to be able to run on systems with
-less memory as well. Run-time is not impacted by that, as recent
-benchmarks show.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431767`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16807569885
+
 ---
- ci/eval/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-index 9887afd5e107..2b7f59ae6b43 100644
---- a/ci/eval/default.nix
-+++ b/ci/eval/default.nix
-@@ -72,11 +72,11 @@ let
-       # The system to evaluate.
-       # Note that this is intentionally not called `system`,
-       # because `--argstr system` would only be passed to the ci/default.nix file!
--      evalSystem,
-+      evalSystem ? builtins.currentSystem,
-       # The path to the `paths.json` file from `attrpathsSuperset`
-       attrpathFile ? "${attrpathsSuperset { inherit evalSystem; }}/paths.json",
-       # The number of attributes per chunk, see ./README.md for more info.
--      chunkSize,
-+      chunkSize ? 5000,
-       checkMeta ? true,
- 
-       # Don't try to eval packages marked as broken.
+  :white_check_mark: 1 package built:
+
+- ipe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ipe
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
