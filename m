@@ -1,34 +1,32 @@
 From: "Max Wipfli" <mail@maxwipfli.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fbpanel: correctly apply -Wno-error
-Date: Thu, 07 Aug 2025 10:00:44 +0000
-Message-ID: <431707.patch.f6b62e03ed4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pyflakes: disable failing test for PyPy3
+Date: Thu, 07 Aug 2025 10:00:45 +0000
+Message-ID: <431707.patch.20d8a653d0a8@nixpkgs.nixlore.dev>
 In-Reply-To: <431707@nixpkgs.nixlore.dev>
 References: <431707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431707/commits/f6b62e03ed4e485506b194fd1ca4d572072c90ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431707/commits/20d8a653d0a826994e59c9bddede2b7d58598b1c
 X-GitHub-Login: MaxWipfli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+test_misencodedFileUTF16 fails with PyPy3 as it outputs a different
+error message than CPython.
 ---
- pkgs/by-name/fb/fbpanel/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pyflakes/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/fb/fbpanel/package.nix b/pkgs/by-name/fb/fbpanel/package.nix
-index bf62ae6d41da..2572ff5a00c1 100644
---- a/pkgs/by-name/fb/fbpanel/package.nix
-+++ b/pkgs/by-name/fb/fbpanel/package.nix
-@@ -49,8 +49,10 @@ stdenv.mkDerivation {
-   '';
- 
-   makeFlags = [ "V=1" ];
--  NIX_CFLAGS_COMPILE = [
-+
-+  env.NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error"
-+    "-Wno-error=incompatible-pointer-types" # not implied by -Wno-error
-     "-I${gdk-pixbuf-xlib.dev}/include/gdk-pixbuf-2.0"
+diff --git a/pkgs/development/python-modules/pyflakes/default.nix b/pkgs/development/python-modules/pyflakes/default.nix
+index 3620594cfb76..821ce3d55f77 100644
+--- a/pkgs/development/python-modules/pyflakes/default.nix
++++ b/pkgs/development/python-modules/pyflakes/default.nix
+@@ -26,6 +26,7 @@ buildPythonPackage rec {
+   disabledTests = lib.optionals isPyPy [
+     # https://github.com/PyCQA/pyflakes/issues/779
+     "test_eofSyntaxError"
++    "test_misencodedFileUTF16"
+     "test_misencodedFileUTF8"
+     "test_multilineSyntaxError"
    ];
- 
