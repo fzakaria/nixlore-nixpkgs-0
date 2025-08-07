@@ -1,81 +1,63 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuba: 0.9.2 -> 0.10.0
-Date: Thu, 07 Aug 2025 00:19:11 +0000
-Message-ID: <431630.patch.00315992c405@nixpkgs.nixlore.dev>
-In-Reply-To: <431630@nixpkgs.nixlore.dev>
-References: <431630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylance: 0.32.0 -> 0.32.1
+Date: Thu, 07 Aug 2025 00:20:38 +0000
+Message-ID: <431620.c3162008322@nixpkgs.nixlore.dev>
+In-Reply-To: <431620@nixpkgs.nixlore.dev>
+References: <431620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431630/commits/00315992c40572c89804fbdf5e79f9b604914212
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431620#issuecomment-3162008322
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/GeopJr/Tuba/compare/v0.9.2...v0.10.0
-Changelog: https://github.com/GeopJr/Tuba/releases/tag/v0.10.0
----
- pkgs/by-name/tu/tuba/package.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tu/tuba/package.nix b/pkgs/by-name/tu/tuba/package.nix
-index 9a778d5de0b5..d14f000c010c 100644
---- a/pkgs/by-name/tu/tuba/package.nix
-+++ b/pkgs/by-name/tu/tuba/package.nix
-@@ -12,6 +12,7 @@
-   gtk4,
-   libadwaita,
-   json-glib,
-+  gexiv2,
-   glib,
-   glib-networking,
-   gnome,
-@@ -24,25 +25,27 @@
-   libsecret,
-   libwebp,
-   libspelling,
-+  webkitgtk_6_0,
-   webp-pixbuf-loader,
-   icu,
-   gst_all_1,
-   clapper-unwrapped,
--  # clapper support is still experimental and has bugs.
--  # See https://github.com/GeopJr/Tuba/pull/931
--  clapperSupport ? false,
-+  # TODO: Probably deprecate
-+  # Clapper is the default as of v0.10.0
-+  # See https://github.com/GeopJr/Tuba/releases/tag/v0.10.0
-+  clapperSupport ? true,
-   nix-update-script,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "tuba";
--  version = "0.9.2";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "GeopJr";
-     repo = "Tuba";
-     rev = "v${version}";
--    hash = "sha256-SQrk6zsn3zZQTIruqVfjzs5cNyT2pAvM8XNI8SmyFM0=";
-+    hash = "sha256-q+AwtmvLf0AFrCK2YlRFrrXakULHLh749TV/iwapIlw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -57,6 +60,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    gexiv2
-     glib
-     glib-networking
-     gtksourceview5
-@@ -70,6 +74,7 @@ stdenv.mkDerivation rec {
-     libwebp
-     libspelling
-     icu
-+    webkitgtk_6_0
-   ]
-   ++ (with gst_all_1; [
-     gstreamer
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431620`
+Commit: `e01d96c25ac15c406250b73e071d9dcd337d2093`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python313Packages.lancedb
+<pre>  Module 'lancedb.fts' was found, but when imported by pytest it raised:
+      ImportError('Please install tantivy-py `pip install tantivy` to use the full text search feature.')
+  In pytest 9.1 this warning will become an error by default.
+  You can fix the underlying problem, or alternatively overwrite this behavior and silence this warning by passing exc_type=ImportError explicitly.
+  See https://docs.pytest.org/en/stable/deprecations.html#pytest-importorskip-default-behavior-regarding-importerror
+    pytest.importorskip("lancedb.fts")
+
+python/tests/test_table.py::test_hybrid_search_metric_type
+  /build/source/python/python/tests/test_table.py:1299: PytestDeprecationWarning:
+  Module 'lancedb.fts' was found, but when imported by pytest it raised:
+      ImportError('Please install tantivy-py `pip install tantivy` to use the full text search feature.')
+  In pytest 9.1 this warning will become an error by default.
+  You can fix the underlying problem, or alternatively overwrite this behavior and silence this warning by passing exc_type=ImportError explicitly.
+  See https://docs.pytest.org/en/stable/deprecations.html#pytest-importorskip-default-behavior-regarding-importerror
+    pytest.importorskip("lancedb.fts")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_query.py::test_distance_range_with_new_rows_async - assert 1 == 0
+==== 1 failed, 233 passed, 15 skipped, 38 deselected, 15 warnings in 18.32s ====</pre>
