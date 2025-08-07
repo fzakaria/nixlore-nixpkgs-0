@@ -1,50 +1,15 @@
-From: "Defelo" <mail@defelo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chhoto-url: 6.2.11 -> 6.2.12
-Date: Thu, 07 Aug 2025 10:56:35 +0000
-Message-ID: <431716.patch.1f70705173ff@nixpkgs.nixlore.dev>
-In-Reply-To: <431716@nixpkgs.nixlore.dev>
-References: <431716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.logutils: disable redis tests for all platforms
+Date: Thu, 07 Aug 2025 10:59:34 +0000
+Message-ID: <431709.merged.1754564374@nixpkgs.nixlore.dev>
+In-Reply-To: <431709@nixpkgs.nixlore.dev>
+References: <431709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431716/commits/1f70705173ff2cbf5178bddc8715234edf3233fd
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431709
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/SinTan1729/chhoto-url/releases/tag/6.2.12
-Diff: https://github.com/SinTan1729/chhoto-url/compare/6.2.11...6.2.12
-(cherry picked from commit 299e4f14bd9170f40ea4e9d0bd7a9e9c22ee0dfe)
----
- pkgs/by-name/ch/chhoto-url/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ch/chhoto-url/package.nix b/pkgs/by-name/ch/chhoto-url/package.nix
-index e1af552d8fe9..2f73b19d3f68 100644
---- a/pkgs/by-name/ch/chhoto-url/package.nix
-+++ b/pkgs/by-name/ch/chhoto-url/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "chhoto-url";
--  version = "6.2.11";
-+  version = "6.2.12";
- 
-   src = fetchFromGitHub {
-     owner = "SinTan1729";
-     repo = "chhoto-url";
-     tag = finalAttrs.version;
--    hash = "sha256-3VQmTQ6ZlDTRL3nx/sQxWLKgW8ee0Ts+C1CiWkiX2/g=";
-+    hash = "sha256-hV/YWxOPRTojVTFIXwzqImBKyQ1dCDq5+bgCdS7T1p0=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/actix";
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail "./resources/" "${placeholder "out"}/share/chhoto-url/resources/"
-   '';
- 
--  cargoHash = "sha256-QIqLzk/vAOrW0ain0Oq9tnqzCSyK4yDOYsjmil3xPc4=";
-+  cargoHash = "sha256-9wXbd56KOQ7suZqtg2cSFf2FGQJADFMHJbwAAxJ2V4g=";
- 
-   postInstall = ''
-     mkdir -p $out/share/chhoto-url
+Merged into master as e6a38c87b09bedd89d1f303f1a2c006295e0d240.
