@@ -1,15 +1,19 @@
-From: "pterror" <pterror@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_openvscode-server_1.101.2_=E2=86=92_1.102.2?=
-Date: Thu, 07 Aug 2025 17:20:29 +0000
-Message-ID: <428068.closed.1754587229@nixpkgs.nixlore.dev>
-In-Reply-To: <428068@nixpkgs.nixlore.dev>
-References: <428068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic: fix in combination with __structuredAttrs
+Date: Thu, 07 Aug 2025 17:26:53 +0000
+Message-ID: <428430.c3165120437@nixpkgs.nixlore.dev>
+In-Reply-To: <428430@nixpkgs.nixlore.dev>
+References: <428430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428068
-X-GitHub-Login: pterror
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428430#issuecomment-3165120437
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bisect leads me here: This broke `pkgsStatic.libpq`.
+
+According to https://github.com/NixOS/nixpkgs/issues/429535 it also broke `pkgsStatic.postgresql`.
+
+It would have been great to mention this PR in the structuredAttrs tracking issue #205690.
