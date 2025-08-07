@@ -1,50 +1,25 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruff: 0.12.5 -> 0.12.8
-Date: Thu, 07 Aug 2025 23:05:20 +0000
-Message-ID: <431874.patch.5d7c4dfa66f5@nixpkgs.nixlore.dev>
-In-Reply-To: <431874@nixpkgs.nixlore.dev>
-References: <431874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: fix pname
+Date: Thu, 07 Aug 2025 23:06:20 +0000
+Message-ID: <431857.rc2261614133@nixpkgs.nixlore.dev>
+In-Reply-To: <431857.rc2261571620@nixpkgs.nixlore.dev>
+References: <431857@nixpkgs.nixlore.dev> <431857.rc2261571620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431874/commits/5d7c4dfa66f56ae9ff56ac913fedd51ebc73c9fe
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431857#discussion_r2261614133
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ruff/compare/0.12.5...0.12.8
+> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+> @@ -40,7 +40,7 @@ in
+>    commandLineArgs = finalCommandLineArgs;
+>  
+>    version = "1.3.9";
+> -  pname = "cursor";
+> +  pname = "code-cursor";
 
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.12.8
----
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@emaiax I ran the build with your changes, and it succeeded, so actually I'm not sure what to do about the value of `pname`? Maybe it's being overridden somewhere.
 
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index bd4f97778d73..8dea56005858 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -16,13 +16,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruff";
--  version = "0.12.5";
-+  version = "0.12.8";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = finalAttrs.version;
--    hash = "sha256-A+ivcL8c1K+IXbtrL1v4i0iRU6urBMvPbs01ZJNRLpM=";
-+    hash = "sha256-ypYtAUQBFSf+cgly9K5eRMegtWrRmLmqrgfRmCJvXEk=";
-   };
- 
-   # Patch out test that fails due to ANSI escape codes being written as-is,
-@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ruff" ];
- 
--  cargoHash = "sha256-pnYXqJ2Za8Y5RqSB4UL/VITCmY4EGQDTTLklyqJdB5w=";
-+  cargoHash = "sha256-0iYwS8Ssi4JDxwr0Q2+iKvYHb179L6BiiuXa2D4qiOA=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+I'll try testing your changes locally to see if I get the same result.
