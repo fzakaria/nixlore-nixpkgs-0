@@ -1,27 +1,31 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-gei: 1.17.0 -> 1.18.0
-Date: Thu, 07 Aug 2025 02:07:16 +0000
-Message-ID: <431318.c3162177604@nixpkgs.nixlore.dev>
-In-Reply-To: <431318@nixpkgs.nixlore.dev>
-References: <431318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dte: init at 1.11.1
+Date: Thu, 07 Aug 2025 02:07:58 +0000
+Message-ID: <431127.rc2258702283@nixpkgs.nixlore.dev>
+In-Reply-To: <431127.rc2255035551@nixpkgs.nixlore.dev>
+References: <431127@nixpkgs.nixlore.dev> <431127.rc2255035551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431318#issuecomment-3162177604
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431127#discussion_r2258702283
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/dt/dte/package.nix b/pkgs/by-name/dt/dte/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  '';
+> +
+> +  doInstallCheck = true;
+> +
+> +  installCheckPhase = with finalAttrs; ''
+> +    runHook preInstallCheck
+> +
+> +    $out/bin/${meta.mainProgram} -V | grep ${version}
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```sh
+$out/bin/dte --version
+```
 
-Command: `nixpkgs-review pr 431318`
-Commit: `d5f7f2b9423e2ba97b0ff11d1baf7a30c4abfc97`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gh-gei
+How would this assert the version?
