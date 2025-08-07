@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Cinnamon updates 2025-08-06 (cjs 128)
-Date: Thu, 07 Aug 2025 13:12:23 +0000
-Message-ID: <431487.merged.1754572343@nixpkgs.nixlore.dev>
-In-Reply-To: <431487@nixpkgs.nixlore.dev>
-References: <431487@nixpkgs.nixlore.dev>
+Subject: Re: geoclue2: occasional null pointer dereference
+Date: Thu, 07 Aug 2025 13:28:25 +0000
+Message-ID: <431553.c3164211686@nixpkgs.nixlore.dev>
+In-Reply-To: <431553@nixpkgs.nixlore.dev>
+References: <431553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431487
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431553#issuecomment-3164211686
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef4edf25a2cc4ddddb35dc7f5f2691bbb8a8de39.
+(To be clear, I'm 99% sure this isn't a nixos bug but I'm reporting it here first just in case)
