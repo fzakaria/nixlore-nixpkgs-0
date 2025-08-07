@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GDBlaster" <GDBlaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autosuspend: 8.0.0 -> 9.0.0
-Date: Thu, 07 Aug 2025 21:29:07 +0000
-Message-ID: <431847.patch.444831ea24b2@nixpkgs.nixlore.dev>
-In-Reply-To: <431847@nixpkgs.nixlore.dev>
-References: <431847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: Delay clean service so it doesnt slow down boot
+Date: Thu, 07 Aug 2025 21:29:45 +0000
+Message-ID: <431770.rc2261441852@nixpkgs.nixlore.dev>
+In-Reply-To: <431770.rc2261134670@nixpkgs.nixlore.dev>
+References: <431770@nixpkgs.nixlore.dev> <431770.rc2261134670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431847/commits/444831ea24b2bcfa0c7a46581779fd8273de3fd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431770#discussion_r2261441852
+X-GitHub-Login: GDBlaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autosuspend/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
+> @@ -99,6 +99,7 @@ in
+>          script = "exec ${lib.getExe cfg.package} clean all ${cfg.clean.extraArgs}";
+>          startAt = cfg.clean.dates;
+>          path = [ config.nix.package ];
+> +        after = [ "default.target" ];
 
-diff --git a/pkgs/by-name/au/autosuspend/package.nix b/pkgs/by-name/au/autosuspend/package.nix
-index de1f824d1840..c8208b263d1c 100644
---- a/pkgs/by-name/au/autosuspend/package.nix
-+++ b/pkgs/by-name/au/autosuspend/package.nix
-@@ -7,16 +7,16 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "autosuspend";
--  version = "8.0.0";
-+  version = "9.0.0";
-   pyproject = true;
- 
--  disabled = python3.pythonOlder "3.10";
-+  disabled = python3.pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "languitar";
-     repo = "autosuspend";
-     tag = "v${version}";
--    hash = "sha256-ikFZTSYWjl0QGvVAlcMVANCTwcxWN5fkrcK4iQ/QFok=";
-+    hash = "sha256-JOH4QzoiLR1Pp/RVz0nrLxjQw92pDxXTu414jbpCMqk=";
-   };
- 
-   build-system = with python3.pkgs; [
+Setting to multi-user.target would break the functionality in single user systems
+
+its preferable to have the service run too early on a few edge cases than not at all on some systems
