@@ -1,60 +1,167 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.torch-bin: 2.7.1 -> 2.8.0
-Date: Thu, 07 Aug 2025 08:59:09 +0000
-Message-ID: <431698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.torch-bin: 2.7.1 -> 2.8.0
+Date: Thu, 07 Aug 2025 08:59:10 +0000
+Message-ID: <431698.patch.8b6da630a254@nixpkgs.nixlore.dev>
+In-Reply-To: <431698@nixpkgs.nixlore.dev>
+References: <431698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431698/commits/8b6da630a254d55cb9a5dad9c162c3753d06b516
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/pytorch/pytorch/compare/v2.7.1...v2.8.0
 
-Update the torch ecosystem (**binary packages ONLY**):
-- `torch-bin`: 2.7.1 -> 2.8.0 https://github.com/pytorch/pytorch/releases/tag/v2.8.0
-- `torchaudio-bin`: 2.7.1 -> 2.8.0 https://github.com/pytorch/audio/releases/tag/v2.8.0
-- `torchvision-bin`: 0.22.1 -> 0.23.0 https://github.com/pytorch/vision/releases/tag/v0.23.0
-
-cc @prusnak @junjihashimoto
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/pytorch/pytorch/releases/tag/v2.8.0
 ---
+ .../torch/bin/binary-hashes.nix               | 92 +++++++++----------
+ .../python-modules/torch/bin/default.nix      |  2 +-
+ 2 files changed, 47 insertions(+), 47 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431698
-base-commit: bc54628a66c4d90780bf19d4acf942a1b6a0fcb5
+diff --git a/pkgs/development/python-modules/torch/bin/binary-hashes.nix b/pkgs/development/python-modules/torch/bin/binary-hashes.nix
+index 3a7d0926ba26..8001f6822c03 100644
+--- a/pkgs/development/python-modules/torch/bin/binary-hashes.nix
++++ b/pkgs/development/python-modules/torch/bin/binary-hashes.nix
+@@ -7,81 +7,81 @@
+ 
+ version:
+ builtins.getAttr version {
+-  "2.7.1" = {
++  "2.8.0" = {
+     x86_64-linux-39 = {
+-      name = "torch-2.7.1-cp39-cp39-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp39-cp39-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-c4rJs6155iohJW49JQzuhY3pVfk/ifqxFNqNGRk0fQY=";
++      name = "torch-2.8.0-cp39-cp39-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp39-cp39-manylinux_2_28_x86_64.whl";
++      hash = "sha256-uTV6h1laPXsqVlumArlzkqN8VvC4VpjwzPCixY++9ew=";
+     };
+     x86_64-linux-310 = {
+-      name = "torch-2.7.1-cp310-cp310-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-1sPLoZjck/k0IqhUX0imaXiQNm5LlwH1Q1H8J+IwS9M=";
++      name = "torch-2.8.0-cp310-cp310-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl";
++      hash = "sha256-DJaZnRXPHxPdfJE+CyGpo1VTjmz8EIYaFxWDICkvWVQ=";
+     };
+     x86_64-linux-311 = {
+-      name = "torch-2.7.1-cp311-cp311-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-wwHcKARYr9lUUK95SSTJj+B1It0Uj/OEc5uBDj4xefI=";
++      name = "torch-2.8.0-cp311-cp311-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl";
++      hash = "sha256-A5udzda9uqEKilzWviLEyz41iaNB5fkEy7Vxyij1W+0=";
+     };
+     x86_64-linux-312 = {
+-      name = "torch-2.7.1-cp312-cp312-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-C2T30KbypzntBSupWfe2fGdwKMlWbOUZl/n5D+Vz3ao=";
++      name = "torch-2.8.0-cp312-cp312-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl";
++      hash = "sha256-Q1T8Bbt5sgjWmVoEyhzu9qlUexxDNENVdDU9OBxVCHw=";
+     };
+     x86_64-linux-313 = {
+-      name = "torch-2.7.1-cp313-cp313-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp313-cp313-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-lWBCX56hrxeRUH6Mpw1bns9i/tfKImqV/NWNDrLMp48=";
++      name = "torch-2.8.0-cp313-cp313-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp313-cp313-manylinux_2_28_x86_64.whl";
++      hash = "sha256-OoUjaaON7DQ9RezQvDZg95uIoj4Mh40YcH98E79JU48=";
+     };
+     aarch64-darwin-39 = {
+-      name = "torch-2.7.1-cp39-none-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.7.1-cp39-none-macosx_11_0_arm64.whl";
+-      hash = "sha256-NRvpBdG6aT8xe+YDRB5O2VgO2ajX7hez2uYPov9Jv/c=";
++      name = "torch-2.8.0-cp39-none-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0-cp39-none-macosx_11_0_arm64.whl";
++      hash = "sha256-a+wfJAlodJ4ju7fqj2YXoI/D2xtMdmtczq34ootBl9k=";
+     };
+     aarch64-darwin-310 = {
+-      name = "torch-2.7.1-cp310-none-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.7.1-cp310-none-macosx_11_0_arm64.whl";
+-      hash = "sha256-+MO+4mGwyOCQ9jR0kNxu4q6/1mHrDz9q6uBtmS2O1W8=";
++      name = "torch-2.8.0-cp310-none-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0-cp310-none-macosx_11_0_arm64.whl";
++      hash = "sha256-pGe0n+iTpqbM6J467lVu39xkpyLXGV/f3XXOyd6hN3k=";
+     };
+     aarch64-darwin-311 = {
+-      name = "torch-2.7.1-cp311-none-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.7.1-cp311-none-macosx_11_0_arm64.whl";
+-      hash = "sha256-aKNSx/Q1q7XLR+LAMtzRASdyriustvyLg7DBsRh0qzo=";
++      name = "torch-2.8.0-cp311-none-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0-cp311-none-macosx_11_0_arm64.whl";
++      hash = "sha256-PQUBfRm8mXQSiORYiIKDpEsO6IHVPwX3L4sc/qiZgSI=";
+     };
+     aarch64-darwin-312 = {
+-      name = "torch-2.7.1-cp312-none-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.7.1-cp312-none-macosx_11_0_arm64.whl";
+-      hash = "sha256-e0+LK4O9CPfTmQJamnsyO9u1PSBWbx4NWEaJu5LYL5o=";
++      name = "torch-2.8.0-cp312-none-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0-cp312-none-macosx_11_0_arm64.whl";
++      hash = "sha256-pHt5hr7j9hrSF9ioziRgWAmrQluvNJ+X3nWIFe3S71Q=";
+     };
+     aarch64-darwin-313 = {
+-      name = "torch-2.7.1-cp313-none-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.7.1-cp313-none-macosx_11_0_arm64.whl";
+-      hash = "sha256-fs2GighkaOG890uR20JcHClRqc/NBZLExzN3t+Qkha4=";
++      name = "torch-2.8.0-cp313-none-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0-cp313-none-macosx_11_0_arm64.whl";
++      hash = "sha256-BX79MKZ3jS7l4jdM1jpj9jMRqm8zMh5ifGVd9gq905A=";
+     };
+     aarch64-linux-39 = {
+-      name = "torch-2.7.1-cp39-cp39-manylinux_2_28_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.7.1%2Bcpu-cp39-cp39-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-pFUcuXuD31+T/A11ODMlNYKFgeHbLxea/ChwJ6+91ug=";
++      name = "torch-2.8.0-cp39-cp39-manylinux_2_28_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp39-cp39-manylinux_2_28_aarch64.whl";
++      hash = "sha256-6si371x8oQba7F6CnfqMpWykdgHbE7QC0mCIYa06uSY=";
+     };
+     aarch64-linux-310 = {
+-      name = "torch-2.7.1-cp310-cp310-manylinux_2_28_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.7.1%2Bcpu-cp310-cp310-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-wN8Xzul2U9CaToRIijPSEhf5skIIWDxVzyjwBFqrB2Y=";
++      name = "torch-2.8.0-cp310-cp310-manylinux_2_28_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp310-cp310-manylinux_2_28_aarch64.whl";
++      hash = "sha256-shSYWLg0Cu6x8wVuC/9bgrluQ7WW/kmp26MYRSImEhM=";
+     };
+     aarch64-linux-311 = {
+-      name = "torch-2.7.1-cp311-cp311-manylinux_2_28_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.7.1%2Bcpu-cp311-cp311-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-X+YEW49Ca/LQQm5P4AnxZnqVTsKuuC8b0L9gxteoVEU=";
++      name = "torch-2.8.0-cp311-cp311-manylinux_2_28_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp311-cp311-manylinux_2_28_aarch64.whl";
++      hash = "sha256-aAEp797uw9tdo/iO5dKMGx4QO3dK70D51jjizOj42Ng=";
+     };
+     aarch64-linux-312 = {
+-      name = "torch-2.7.1-cp312-cp312-manylinux_2_28_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.7.1%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-O/LbWt93tDOETwgIh63gScRwXd+f4aMgI/+E/3Napa0=";
++      name = "torch-2.8.0-cp312-cp312-manylinux_2_28_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl";
++      hash = "sha256-YQ9gDBAjhuWBMn1e/BjA1u3suYILQUDSYWM1SpnNgA0=";
+     };
+     aarch64-linux-313 = {
+-      name = "torch-2.7.1-cp313-cp313-manylinux_2_28_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.7.1%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-6xdkZ5KsQ3T/yH5CNp9F0h7/F8eQholjuQSD7wtttO8=";
++      name = "torch-2.8.0-cp313-cp313-manylinux_2_28_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl";
++      hash = "sha256-pQZLXiN3LI0WQGjMfBLgGnX697lI7NlaDUAH10h+XyU=";
+     };
+   };
+ }
+diff --git a/pkgs/development/python-modules/torch/bin/default.nix b/pkgs/development/python-modules/torch/bin/default.nix
+index 315094905b60..eb03276cf909 100644
+--- a/pkgs/development/python-modules/torch/bin/default.nix
++++ b/pkgs/development/python-modules/torch/bin/default.nix
+@@ -34,7 +34,7 @@ let
+   pyVerNoDot = builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
+   srcs = import ./binary-hashes.nix version;
+   unsupported = throw "Unsupported system";
+-  version = "2.7.1";
++  version = "2.8.0";
+ in
+ buildPythonPackage {
+   inherit version;
