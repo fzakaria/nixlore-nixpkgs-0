@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeql: 2.22.2 -> 2.22.3
-Date: Thu, 07 Aug 2025 17:30:43 +0000
-Message-ID: <431802.patch.f3821258f31d@nixpkgs.nixlore.dev>
-In-Reply-To: <431802@nixpkgs.nixlore.dev>
-References: <431802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-brother-dcpt720dw: init at 3.5.0-1
+Date: Thu, 07 Aug 2025 17:31:25 +0000
+Message-ID: <431797.rc2260991561@nixpkgs.nixlore.dev>
+In-Reply-To: <431797.patch.1711fe44145f@nixpkgs.nixlore.dev>
+References: <431797@nixpkgs.nixlore.dev> <431797.patch.1711fe44145f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431802/commits/f3821258f31d8ae6abe1f64e9c923342341414a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431797#discussion_r2260991561
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codeql/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/cu/cups-brother-dcpt720dw/package.nix b/pkgs/by-name/cu/cups-brother-dcpt720dw/package.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +
+> +  dontUnpack = true;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out
+> +    dpkg-deb -x $src $out
 
-diff --git a/pkgs/by-name/co/codeql/package.nix b/pkgs/by-name/co/codeql/package.nix
-index 323c4e9545cf..2aa198e42e5d 100644
---- a/pkgs/by-name/co/codeql/package.nix
-+++ b/pkgs/by-name/co/codeql/package.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.22.2";
-+  version = "2.22.3";
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    hash = "sha256-4GbvOtRm9YG0lqKnFv859UEsGb6cCkzjfx7Xazs5two=";
-+    hash = "sha256-75ayL/TftTM1nfwIFsVOhfqFi//ts6o8GeK/mYez04k=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  unpackPhase = ''
+    runHook preUnpack
+    mkdir -p $out
+    dpkg-deb -x $src $out
+    runHook postUnpack
+  '';
+
+  installPhase = ''
+    runHook preInstall
+```
+This leaves a possibility for users to patch some plain-text files (if there are any) with a regular patchPhase
