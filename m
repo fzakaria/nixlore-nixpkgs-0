@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dotenv-cli: 9.0.0 -> 10.0.0
-Date: Thu, 07 Aug 2025 16:21:43 +0000
-Message-ID: <431776.c3164909260@nixpkgs.nixlore.dev>
+Date: Thu, 07 Aug 2025 16:21:48 +0000
+Message-ID: <431776.c3164909485@nixpkgs.nixlore.dev>
 In-Reply-To: <431776@nixpkgs.nixlore.dev>
 References: <431776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431776#issuecomment-3164909260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431776#issuecomment-3164909485
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
