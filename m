@@ -1,53 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.soco: 0.30.10 -> 0.30.11
-Date: Thu, 07 Aug 2025 09:12:57 +0000
-Message-ID: <431696.c3163237330@nixpkgs.nixlore.dev>
-In-Reply-To: <431696@nixpkgs.nixlore.dev>
-References: <431696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: Document commit prefixes & automatic CI builds
+Date: Thu, 07 Aug 2025 09:13:45 +0000
+Message-ID: <431688.rc2259659914@nixpkgs.nixlore.dev>
+In-Reply-To: <431688.r3096166250@nixpkgs.nixlore.dev>
+References: <431688@nixpkgs.nixlore.dev> <431688.r3096166250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431696#issuecomment-3163237330
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2259659914
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -529,6 +529,37 @@ Package upgrades with more extensive changes require more verbose commit message
+> [...]
+> +
+> +```
+> +pkg-name: add zlib support
+> +```
+> +
+> +This is important for automatic builds by CI, which is building all packages
+> +appearing in the commits' prefixes, _if_ they are also being directly built by
+> +Hydra. This means that e.g `python3Packages` should be used instead of
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Where does the "if they are also built by hydra" come from? Is that really true?
 
-Command: `nixpkgs-review pr 431696`
-Commit: `fa17e3d05b5e095256d6e7bafe08387609dd7078`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- mkchromecast
-- mkchromecast.dist
-
-  :white_check_mark: 22 packages built:
-
-- beets (beetsPackages.beets, beetsPackages.beets-stable)
-- beets-unstable (beetsPackages.beets-unstable)
-- beets-unstable.dist (beetsPackages.beets-unstable.dist)
-- beets-unstable.doc (beetsPackages.beets-unstable.doc)
-- beets-unstable.man (beetsPackages.beets-unstable.man)
-- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
-- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
-- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
-- home-assistant-component-tests.sonos
-- python312Packages.soco
-- python312Packages.soco.dist
-- python313Packages.soco
-- python313Packages.soco.dist
-- quodlibet-full
-- quodlibet-full.dist
-- quodlibet-full.doc
-- quodlibet-xine-full
-- quodlibet-xine-full.dist
-- quodlibet-xine-full.doc
-- soco-cli
-- soco-cli.dist
-- supergee
+I can't find it in https://github.com/nixos/ofborg?tab=readme-ov-file#automatic-building, which I *assume* you meant by "this is in a different repository".
