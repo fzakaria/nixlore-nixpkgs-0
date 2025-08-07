@@ -1,31 +1,57 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: add runtime dependency: `gitMinimal`
-Date: Thu, 07 Aug 2025 18:17:07 +0000
-Message-ID: <431805.c3165260863@nixpkgs.nixlore.dev>
-In-Reply-To: <431805@nixpkgs.nixlore.dev>
-References: <431805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.05] sdl3: 3.2.14 -> 3.2.20
+Date: Thu, 07 Aug 2025 18:21:43 +0000
+Message-ID: <431812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431805#issuecomment-3165260863
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431812
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried running `nh` as it is packaged, with empty-ish PATH:
-```console
-$ PATH= /run/current-system/sw/bin/nix shell nixpkgs#nix -c /run/current-system/sw/bin/nh os build .
-> Building NixOS configuration
-Finished at 21:16:04 after 24s
-> Comparing changes
-<<< /run/current-system
->>> result
-No version or selection state changes.
-Closure size: 2685 -> 2685 (0 paths added, 0 paths removed, delta +0, disk usage +0B).
+Changelog: https://github.com/libsdl-org/SDL/releases/tag/release-3.2.20 (cherry picked from commit d9e041f0e9b794413d392c8d4c704a0fae49b344)
 
-$ PATH= /run/current-system/sw/bin/nix shell nixpkgs#nix -c /run/current-system/sw/bin/printenv PATH
-/nix/store/dxwchz081p5cg3vpchilpa88af8ck49w-nix-2.28.4-man/bin:/nix/store/k2p81mk7j5fcl8df61hb1mlwm88jbcg9-nix-2.28.4/bin
-```
-Other than the wrapped Nom and Nvd, only Nix is required to be on path.
+manual backport of https://github.com/NixOS/nixpkgs/pull/431182
 
-upd: Same applies for "unknown" flakes (like Nixpkgs clone, which I never run flake commands on; the examples above were executed in my config clone, which is small by itself and has already been copied to the store multiple times)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431812
+base-commit: f23eb1a91db685d5750066ba1cad48a58b5fb889
