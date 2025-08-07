@@ -1,27 +1,17 @@
-From: "dvn0" <dvn0@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igs-client: init at 0-unstable-2025-07-14
-Date: Thu, 07 Aug 2025 04:49:51 +0000
-Message-ID: <431563.rc2259037649@nixpkgs.nixlore.dev>
-In-Reply-To: <431563.rc2258604233@nixpkgs.nixlore.dev>
-References: <431563@nixpkgs.nixlore.dev> <431563.rc2258604233@nixpkgs.nixlore.dev>
+Subject: Re: chromium: fails to use hardware accel / gpu on Wayland in NixOS 25.11
+Date: Thu, 07 Aug 2025 05:11:11 +0000
+Message-ID: <431637.c3162502151@nixpkgs.nixlore.dev>
+In-Reply-To: <431637@nixpkgs.nixlore.dev>
+References: <431637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431563#discussion_r2259037649
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431637#issuecomment-3162502151
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ig/igs-client/package.nix b/pkgs/by-name/ig/igs-client/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "IGS Pandanet Go Client GUI";
-> +    homepage = "https://github.com/maksimKorzh/igs-client";
-> +    license = lib.licenses.free;
+It looks like you have multiple GPUs so maybe you are also hit by https://github.com/NixOS/nixpkgs/issues/382612 (you can check by trying [latest chrome versions (version >140) which has the bug fix](https://github.com/nix-community/browser-previews)  or disable one of your GPU)
 
-Ah, right. I was referencing another package where the sourcecode is not even available but it's distributed freely, and they used license name `free`. I guess that is actually wrong. Switched to unfree until they put a license on it, hopefully.
+If that doesn't help can you share detail of your hardware setup, wayland compositor, chrome command line flags, etc
