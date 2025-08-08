@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ollama: 0.5.1 -> 0.5.3
-Date: Fri, 08 Aug 2025 18:54:50 +0000
-Message-ID: <431969.merged.1754679290@nixpkgs.nixlore.dev>
-In-Reply-To: <431969@nixpkgs.nixlore.dev>
-References: <431969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra-extensions.wasm: 2.3.1 -> 2.3.2
+Date: Fri, 08 Aug 2025 18:55:26 +0000
+Message-ID: <432026.r3101884826@nixpkgs.nixlore.dev>
+In-Reply-To: <432026@nixpkgs.nixlore.dev>
+References: <432026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431969
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432026#pullrequestreview-3101884826
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c7c3098502deb0beb5bcccfe6b7c7992628bf9a.
+Approved.
+
+No major changes in the code, works just fine.
+
+Reviewed-by: BonusPlay <BonusPlay@users.noreply.github.com>
