@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flameshot: 12.1.0-unstable-2025-05-04 -> 13.0.1
-Date: Fri, 08 Aug 2025 15:26:43 +0000
-Message-ID: <431307.c3168304625@nixpkgs.nixlore.dev>
-In-Reply-To: <431307@nixpkgs.nixlore.dev>
-References: <431307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix compiler-rt builds for Android
+Date: Fri, 08 Aug 2025 15:40:52 +0000
+Message-ID: <431477.rc2263308501@nixpkgs.nixlore.dev>
+In-Reply-To: <431477.rc2257541307@nixpkgs.nixlore.dev>
+References: <431477@nixpkgs.nixlore.dev> <431477.rc2257541307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431307#issuecomment-3168304625
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2263308501
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We may need to be a little smarter about auto-deps for this, but it should be possible to fix.
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+> @@ -141,7 +141,11 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://github.com/llvm/llvm-project/pull/99837/commits/14ae0a660a38e1feb151928a14f35ff0f4487351.patch";
+>        hash = "sha256-JykABCaNNhYhZQxCvKiBn54DZ5ZguksgCHnpdwWF2no=";
+>        relative = "compiler-rt";
+> -    });
+> +    })
+> +    ++ lib.optional (!haveLibc && isAndroid) [
+> +      # conditional for now to not cause mass rebuilds
+> +      ./no-libc-android.patch
+
+Great! Please link that PR in a comment.
