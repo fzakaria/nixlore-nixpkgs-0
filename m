@@ -1,12 +1,12 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
-Date: Fri, 08 Aug 2025 08:07:45 +0000
-Message-ID: <431612.rc2262240898@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 08:09:33 +0000
+Message-ID: <431612.rc2262244693@nixpkgs.nixlore.dev>
 In-Reply-To: <431612.rc2261282900@nixpkgs.nixlore.dev>
 References: <431612@nixpkgs.nixlore.dev> <431612.rc2261282900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#discussion_r2262240898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#discussion_r2262244693
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    xz,
 > +  withPtScotch ? !stdenv.hostPlatform.isMusl,
 
-Also i'd rather not change the override interface here. That sounds like a bad idea asking for peoples overrides to explode.
+I did add f2390fbc79059e0fea557bc305ddc16d079b9c38, which fixes `pkgsMusl.petsc.petscPackages.mumps` and `pkgsMusl.petsc.petscPackages.scotch`. But i will not change the override interface, and i will not switch to `availableOn` because it doesn't work for this.
