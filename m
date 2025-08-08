@@ -1,15 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lib50: 3.0.12 -> 3.1.1
-Date: Thu, 07 Aug 2025 21:19:08 +0000
-Message-ID: <428809.merged.1754601548@nixpkgs.nixlore.dev>
-In-Reply-To: <428809@nixpkgs.nixlore.dev>
-References: <428809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tests: run more of them in ci and hydra
+Date: Fri, 08 Aug 2025 11:54:44 +0000
+Message-ID: <428706.rc2262753360@nixpkgs.nixlore.dev>
+In-Reply-To: <428706.patch.4a79d7eb6db0@nixpkgs.nixlore.dev>
+References: <428706@nixpkgs.nixlore.dev> <428706.patch.4a79d7eb6db0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428809
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428706#discussion_r2262753360
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1bfb2b02b95237027d3e99c4e066aaa5a9b4cb9.
+> diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+> @@ -176,43 +176,43 @@ let
+> [...]
+> +      static-bash = pkgs.pkgsStatic.bash;
+> +      # gnu64-simplekernel-bash = pkgs.pkgsCross.gnu64_simplekernel.bash;   # https://github.com/NixOS/nixpkgs/issues/264989
+> +      arm-embedded-stdenv = pkgs.pkgsCross.arm-embedded.stdenv;
+> +      sheevaplug-stdenv = pkgs.pkgsCross.sheevaplug.stdenv; # for armv5tel
+> +      raspberrypi-stdenv = pkgs.pkgsCross.raspberryPi.stdenv; # for armv6l
+> +      armv7l-hf-multiplatform-stdenv = pkgs.pkgsCross.armv7l-hf-multiplatform.stdenv;
+> +      m68k-stdenv = pkgs.pkgsCross.m68k.stdenv;
+> +      aarch64-multiplatform-buid-target-gcc = pkgs.pkgsCross.aarch64-multiplatform.pkgsBuildTarget.gcc;
+
+```suggestion
+      aarch64-multiplatform-build-target-gcc = pkgs.pkgsCross.aarch64-multiplatform.pkgsBuildTarget.gcc;
+```
