@@ -1,30 +1,21 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kaiterra-async-client: init at 1.1.0
-Date: Fri, 08 Aug 2025 06:37:46 +0000
-Message-ID: <431932.c3166738628@nixpkgs.nixlore.dev>
-In-Reply-To: <431932@nixpkgs.nixlore.dev>
-References: <431932@nixpkgs.nixlore.dev>
+Subject: Re: nixos/pgbackrest: Default configuration issues
+Date: Fri, 08 Aug 2025 06:40:32 +0000
+Message-ID: <431640.c3166745703@nixpkgs.nixlore.dev>
+In-Reply-To: <431640@nixpkgs.nixlore.dev>
+References: <431640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431932#issuecomment-3166738628
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431640#issuecomment-3166745703
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> The `archive_command` runs in the `postgres` process, so allowing `postgres` to become `pgbackrest` during that time even worse security: now any issue with `postgres` can result in deletion of `/var/lib/pgbackrest/backup` too!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Note that I am *not* saying that `postgres` should be able to run *arbitrary* commands as the pgbackrest user. I am saying that `postgres` should be allowed to run *exactly one command*: `sudo -u pgbackrest pgbackrest archive-push ...`. Once you limit to this command, the `postgres` user can't delete any existing WAL files, it can only append.
 
-Command: `nixpkgs-review pr 431932`
-Commit: `aff64cfbc2b445dcddf8be6325881fa8c4109db0`
+> The WAL archive is only maintained for recovering the database state between two backups -- a rogue `postgres` instance deleting the files does not mean all is lost. But if you allow `postgres` to use `sudo` to become `pgbackrest`, then that is no longer true.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.kaiterra-async-client
-- python312Packages.kaiterra-async-client.dist
-- python313Packages.kaiterra-async-client
-- python313Packages.kaiterra-async-client.dist
+If you set up backups with PITR via WAL, then WAL is just part of the backup. It doesn't matter whether "all" is lost or not - a part of the backup is lost - and that's enough to be problematic.
