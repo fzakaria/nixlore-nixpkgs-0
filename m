@@ -1,49 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DoctorDalek1963" <DoctorDalek1963@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiounifi: 84 -> 85
-Date: Fri, 08 Aug 2025 11:45:20 +0000
-Message-ID: <431988.patch.910e6349ad87@nixpkgs.nixlore.dev>
-In-Reply-To: <431988@nixpkgs.nixlore.dev>
-References: <431988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timoni: 0.25.1 -> 0.25.2
+Date: Fri, 08 Aug 2025 11:46:04 +0000
+Message-ID: <431948.c3167595392@nixpkgs.nixlore.dev>
+In-Reply-To: <431948@nixpkgs.nixlore.dev>
+References: <431948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431988/commits/910e6349ad87ab9ce988634a241e437b402b424e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431948#issuecomment-3167595392
+X-GitHub-Login: DoctorDalek1963
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiounifi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
-index 2e1daa78e576..4accc61dc56a 100644
---- a/pkgs/development/python-modules/aiounifi/default.nix
-+++ b/pkgs/development/python-modules/aiounifi/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiounifi";
--  version = "84";
-+  version = "85";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = "aiounifi";
-     tag = "v${version}";
--    hash = "sha256-8zOM1K1N1NFUQwyEVRDFqHntK+HSpXG2F1sRhOs7Bc4=";
-+    hash = "sha256-Uc+eetvVBArCwVrKeQQquBN2SOGehlxyfTG5p35vCr0=";
-   };
- 
-   postPatch = ''
-@@ -59,7 +59,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python library for communicating with Unifi Controller API";
-     homepage = "https://github.com/Kane610/aiounifi";
--    changelog = "https://github.com/Kane610/aiounifi/releases/tag/v${version}";
-+    changelog = "https://github.com/Kane610/aiounifi/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = [ ];
-     mainProgram = "aiounifi";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431948`
+Commit: `049d4a76494af00c3c223e91a0b65763f2d22792`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- timoni
