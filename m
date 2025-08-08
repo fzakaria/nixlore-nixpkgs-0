@@ -1,17 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: Delay clean service so it doesnt slow down boot
-Date: Fri, 08 Aug 2025 12:49:57 +0000
-Message-ID: <431770.r3100706955@nixpkgs.nixlore.dev>
-In-Reply-To: <431770@nixpkgs.nixlore.dev>
-References: <431770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phan: 5.5.0 -> 5.5.1
+Date: Fri, 08 Aug 2025 12:49:58 +0000
+Message-ID: <431992.merged.1754657398@nixpkgs.nixlore.dev>
+In-Reply-To: <431992@nixpkgs.nixlore.dev>
+References: <431992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431770#pullrequestreview-3100706955
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431992
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Merged into master as 25de98e56ed0589f6f82770c4db72adcba91d97e.
