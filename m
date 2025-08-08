@@ -1,43 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] home-assistant-custom-lovelace-modules.card-mod: 3.5.0 -> 3.4.5
-Date: Fri, 08 Aug 2025 22:09:29 +0000
-Message-ID: <432112.patch.03cbed2da461@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] home-assistant-custom-lovelace-modules.custom-sidebar: 10.3.0 -> 10.5.1
+Date: Fri, 08 Aug 2025 22:09:30 +0000
+Message-ID: <432112.patch.30f8edccafb5@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/03cbed2da461eaa11ce79084cec17c4732478ba8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/30f8edccafb587081c50a3c76574f3f20f79d829
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/thomasloven/lovelace-card-mod/compare/v3.5.0...v3.4.5
+https://github.com/elchininet/custom-sidebar/releases/tag/v25.11pre-git
 ---
- .../custom-lovelace-modules/card-mod/package.nix            | 6 +++---
+ .../custom-lovelace-modules/custom-sidebar/package.nix      | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/package.nix
-index 8a6df713f416..2aa1a3ab3ab7 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix
+index 118b04924f90..df2b48899f2a 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix
+@@ -8,19 +8,19 @@
  
- buildNpmPackage rec {
-   pname = "lovelace-card-mod";
--  version = "3.5.0";
-+  version = "3.4.5";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "custom-sidebar";
+-  version = "10.3.0";
++  version = "10.5.1";
  
    src = fetchFromGitHub {
-     owner = "thomasloven";
-     repo = "lovelace-card-mod";
-     rev = "v${version}";
--    hash = "sha256-MjeLbo1r/PMbzDfZurZYm1fHUukHfzOx6njRgEB8rWk=";
-+    hash = "sha256-yd07C3/tpnoclrztWBAVwU6Ic2a4hY45xcjmgSp/uZA=";
+     owner = "elchininet";
+     repo = "custom-sidebar";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Uono4z8jd+OwxNnBl4Ge9g3YbLAprNrmFJPh7rKsvSM=";
++    hash = "sha256-sDVilhMIMkehKXPz7p2DH6NGn43h0WHpYABUpL3ylrE=";
    };
  
--  npmDepsHash = "sha256-JJexFmVbDHi2JCiCpcDupzVf0xfwy+vqWILq/dLVcBo=";
-+  npmDepsHash = "sha256-IjN0sBWa6y/j0x5XRvDU0F6kA9RTfKFlVsnqwBkgx2Q=";
+   pnpmDeps = pnpm.fetchDeps {
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 1;
+-    hash = "sha256-ZWh2R6wr7FH2RfoFAE81Kl+wHnUeNjUbFG3KIk8ZN3g=";
++    hash = "sha256-4928fyjVZ6C4Fyt2+c+cWSOeyCrix2xrhufNrxGZSAU=";
+   };
  
-   installPhase = ''
-     runHook preInstall
+   nativeBuildInputs = [
