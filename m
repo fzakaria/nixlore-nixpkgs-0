@@ -1,48 +1,51 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/50] perlPackages.matchsimple: init at 0.012
-Date: Fri, 08 Aug 2025 17:24:32 +0000
-Message-ID: <432054.patch.ee2798ccd83d@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/50] perlPackages.namespacesweep: init at 0.006
+Date: Fri, 08 Aug 2025 17:24:33 +0000
+Message-ID: <432054.patch.a6849cfaa8b2@nixpkgs.nixlore.dev>
 In-Reply-To: <432054@nixpkgs.nixlore.dev>
 References: <432054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/ee2798ccd83d8749624e79bafbd9439a09ce59ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/a6849cfaa8b2845ac4af2eaf096945194bc7f995
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ pkgs/top-level/perl-packages.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b58a526633c9..3ad2284347bc 100644
+index 3ad2284347bc..8b7e1d31c1b7 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20884,6 +20884,32 @@ with self;
+@@ -25338,6 +25338,35 @@ with self;
      };
    };
  
-+  matchsimple = buildPerlPackage {
-+    pname = "match-simple";
-+    version = "0.012";
++  namespacesweep = buildPerlPackage {
++    pname = "namespace-sweep";
++    version = "0.006";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TO/TOBYINK/match-simple-0.012.tar.gz";
-+      hash = "sha256-tzSan6km1QNHKZjR4LjDp/yuDtx84wraTudWzbJSo3w=";
++      url = "mirror://cpan/authors/id/F/FR/FRIEDO/namespace-sweep-0.006.tar.gz";
++      hash = "sha256-3pnOkVqw+TeBWA40M9fcnCWFoniWJxc7KAxgMKwLGVM=";
 +    };
 +    propagatedBuildInputs = [
-+      ExporterTiny
-+      matchsimpleXS
++      BHooksEndOfScope
++      PackageStash
 +      ScalarListUtils
-+      SubInfix
++      SubIdentify
 +    ];
 +    checkInputs = [
-+      TestFatal
++      Moo
++      Moose
++      Mouse
++      SubName
 +    ];
 +    meta = {
-+      description = "Simplified clone of smartmatch operator";
-+      homepage = "https://github.com/tobyink/p5-match-simple";
++      description = "Sweep up imported subs in your classes";
++      homepage = "http://github.com/friedo/perl-namespace-sweep";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
@@ -50,6 +53,6 @@ index b58a526633c9..3ad2284347bc 100644
 +    };
 +  };
 +
-   matchsimpleXS = buildPerlPackage {
-     pname = "match-simple-XS";
-     version = "0.002";
+   NeovimExt = buildPerlPackage rec {
+     pname = "Neovim-Ext";
+     version = "0.06";
