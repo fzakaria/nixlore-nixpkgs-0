@@ -1,55 +1,57 @@
-From: "K900" <me@0upti.me>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] breakpad: 2023.06.01 -> 2024.02.16
-Date: Fri, 08 Aug 2025 22:10:46 +0000
-Message-ID: <432112.patch.16ba3f829441@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] postgresqlPackages.plr: fix update script and version
+Date: Fri, 08 Aug 2025 22:10:47 +0000
+Message-ID: <432112.patch.65049d4556bc@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/16ba3f829441ce3dbd74ccfd95c7068be02fdea8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/65049d4556bc710b4a439f42f1b7bca5152cece5
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/br/breakpad/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/servers/sql/postgresql/ext/plr.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/br/breakpad/package.nix b/pkgs/by-name/br/breakpad/package.nix
-index a3bdd857bc40..a62d131d5970 100644
---- a/pkgs/by-name/br/breakpad/package.nix
-+++ b/pkgs/by-name/br/breakpad/package.nix
-@@ -2,7 +2,6 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/plr.nix b/pkgs/servers/sql/postgresql/ext/plr.nix
+index 6f2d9d9d10ea..ae3f7ecaaf20 100644
+--- a/pkgs/servers/sql/postgresql/ext/plr.nix
++++ b/pkgs/servers/sql/postgresql/ext/plr.nix
+@@ -2,6 +2,7 @@
+   buildEnv,
+   fetchFromGitHub,
    lib,
-   stdenv,
-   fetchgit,
--  fetchpatch,
-   zlib,
- }:
- let
-@@ -15,22 +14,14 @@ in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "breakpad";
++  nix-update-script,
+   pkg-config,
+   postgresql,
+   postgresqlBuildExtension,
+@@ -12,14 +13,12 @@
  
--  version = "2023.06.01";
-+  version = "2024.02.16";
+ postgresqlBuildExtension (finalAttrs: {
+   pname = "plr";
+-  version = "${builtins.replaceStrings [ "_" ] [ "." ] (
+-    lib.strings.removePrefix "REL" finalAttrs.src.rev
+-  )}";
++  version = "8.4.7";
  
-   src = fetchgit {
-     url = "https://chromium.googlesource.com/breakpad/breakpad";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-8AkC/8oX4OWAcV21laJ0AeMRB9G04rFc6UJFy7Wus4A=";
-+    hash = "sha256-yk+TSzjmAr9QMTYduKVe/Aizph/NNmSS385pvGJckiQ=";
+   src = fetchFromGitHub {
+     owner = "postgres-plr";
+     repo = "plr";
+-    tag = "REL8_4_7";
++    tag = "REL${lib.replaceString "." "_" finalAttrs.version}";
+     hash = "sha256-PdvFEmtKfLT/xfaf6obomPR5hKC9F+wqpfi1heBphRk=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "gcc-14-fixes.patch";
--      url = "https://github.com/google/breakpad/commit/898a997855168c0e6a689072fefba89246271a5d.patch";
--      hash = "sha256-OxodMx7XfKiD9j6b8oFvloslYagSSpQn7BPdpMVOoDY=";
--    })
--  ];
--
-   buildInputs = [ zlib ];
+@@ -29,6 +28,9 @@ postgresqlBuildExtension (finalAttrs: {
+   makeFlags = [ "USE_PGXS=1" ];
  
-   postUnpack = ''
+   passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [ "--version-regex=^REL(\\d+)_(\\d+)_(\\d+)$" ];
++    };
+     withPackages =
+       f:
+       let
