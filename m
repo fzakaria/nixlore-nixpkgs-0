@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bidsschematools: 1.0.10 -> 1.0.13
-Date: Fri, 08 Aug 2025 05:23:28 +0000
-Message-ID: <431926.patch.c0fd0baf6e62@nixpkgs.nixlore.dev>
-In-Reply-To: <431926@nixpkgs.nixlore.dev>
-References: <431926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bork: init at 0.4.0-unstable-2025-04-18
+Date: Fri, 08 Aug 2025 05:29:44 +0000
+Message-ID: <431913.c3166625711@nixpkgs.nixlore.dev>
+In-Reply-To: <431913@nixpkgs.nixlore.dev>
+References: <431913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431926/commits/c0fd0baf6e62fa858d5104cde6662f867855803e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431913#issuecomment-3166625711
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bidsschematools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/bidsschematools/default.nix b/pkgs/development/python-modules/bidsschematools/default.nix
-index c4d6d4a0f2b2..27de1694bfb4 100644
---- a/pkgs/development/python-modules/bidsschematools/default.nix
-+++ b/pkgs/development/python-modules/bidsschematools/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "bidsschematools";
--  version = "1.0.10";
-+  version = "1.0.13";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "bidsschematools";
-     inherit version;
--    hash = "sha256-4kHdeYzIaG1KuLYl5NhO8wk9RyoVjMzYioUEluSkqLk=";
-+    hash = "sha256-l9DN68kf1HwE0Th6XBuLxlikAyaARIEK/jwE6/mC0Vo=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431913`
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16822639852
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bork
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bork
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- bork
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- bork
