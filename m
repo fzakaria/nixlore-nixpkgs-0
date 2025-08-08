@@ -1,27 +1,28 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llama-swap: init at 156, nixos/llama-swap: init module
-Date: Fri, 08 Aug 2025 09:05:44 +0000
-Message-ID: <431871.rc2262379224@nixpkgs.nixlore.dev>
-In-Reply-To: <431871.rc2262018303@nixpkgs.nixlore.dev>
-References: <431871@nixpkgs.nixlore.dev> <431871.rc2262018303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
+Date: Fri, 08 Aug 2025 09:10:46 +0000
+Message-ID: <431612.rc2262390475@nixpkgs.nixlore.dev>
+In-Reply-To: <431612.patch.134132b58d0f@nixpkgs.nixlore.dev>
+References: <431612@nixpkgs.nixlore.dev> <431612.patch.134132b58d0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431871#discussion_r2262379224
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#discussion_r2262390475
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
-> @@ -0,0 +1,104 @@
+> diff --git a/pkgs/by-name/mu/mumps/package.nix b/pkgs/by-name/mu/mumps/package.nix
+> @@ -17,9 +17,12 @@
 > [...]
-> +    # can delete .git afterwards and maintain better reproducibility of the src.
-> +    leaveDotGit = true;
-> +    postFetch = ''
-> +      cd "$out"
-> +      git rev-parse HEAD > $out/COMMIT
-> +      # '0000-00-00T00:00:00Z'
-> +      date -u -d "@$(git log -1 --pretty=%ct)" "+'%Y-%m-%dT%H:%M:%SZ'" > $out/SOURCE_DATE_EPOCH
-> +      find "$out" -name .git -print0 | xargs -0 rm -rf
+>    withPtScotch ? mpiSupport,
+>  }:
+> +
+> +assert mpiSupport -> !stdenv.hostPlatform.isMusl;
+>  assert withParmetis -> mpiSupport;
+>  assert withPtScotch -> mpiSupport;
+>  let
+> +  scotch' = scotch.override { inherit withPtScotch; };
 
-fair enough, in case there are submodules. consider this convo resolved
+Do we needs the overridden Scotch here — for pkgsMusl.mumps or mumps?
+IMO whether the package Scotch should be built with PtScotch by default is handled on each platform, so we don’t need the override.
