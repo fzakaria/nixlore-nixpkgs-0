@@ -1,30 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "s0ssh" <s0ssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.bless: mark broken
-Date: Fri, 08 Aug 2025 22:09:51 +0000
-Message-ID: <432112.patch.66a0f4453ab5@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] home-assistant: 2025.7.4 -> 2025.8.0 (#431577)
+Date: Fri, 08 Aug 2025 22:09:52 +0000
+Message-ID: <432112.patch.0ccdf831c73c@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/66a0f4453ab51f768b6fa64ca60ee2e662bea61e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/0ccdf831c73c4bc516425d1340cac0967b12ad61
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bless/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/bless/default.nix b/pkgs/development/python-modules/bless/default.nix
-index e1d6e144c12f..ec238c58e22a 100644
---- a/pkgs/development/python-modules/bless/default.nix
-+++ b/pkgs/development/python-modules/bless/default.nix
-@@ -47,6 +47,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "bless" ];
- 
-   meta = with lib; {
-+    broken = true; # not compatible with bleak>=1.0 and no maintenance since 2024-03
-     description = "Library for creating a BLE Generic Attribute Profile (GATT) server";
-     homepage = "https://github.com/kevincar/bless";
-     changelog = "https://github.com/kevincar/bless/releases/tag/v${version}";
+[nixlore: commit 0ccdf831c73c4bc516425d1340cac0967b12ad61 is a merge and has no patch of its own.]
