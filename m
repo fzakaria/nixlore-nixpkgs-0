@@ -1,27 +1,15 @@
-From: "bdim404" <bdim404@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.1.14 -> 0.1.18
-Date: Fri, 08 Aug 2025 16:29:22 +0000
-Message-ID: <432020.rc2263474718@nixpkgs.nixlore.dev>
-In-Reply-To: <432020.rc2263378233@nixpkgs.nixlore.dev>
-References: <432020@nixpkgs.nixlore.dev> <432020.rc2263378233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.88.0 -> 1.89.0
+Date: Fri, 08 Aug 2025 16:31:06 +0000
+Message-ID: <431899.c3168578102@nixpkgs.nixlore.dev>
+In-Reply-To: <431899@nixpkgs.nixlore.dev>
+References: <431899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#discussion_r2263474718
-X-GitHub-Login: bdim404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431899#issuecomment-3168578102
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-> @@ -8,23 +8,33 @@
-> [...]
->      inherit (finalAttrs) src;
-> -    hash = "sha256-9T31QlffPP6+ryRVN/7t0iMo+2AgwPb6l6CkYh6839U=";
-> +    hash = "sha256-A0nb3jV8GuUsnr2K694uLMwD+MLyAys18AgaYUJt/HY=";
->    };
->  
-> +  prePatch = ''
-> +    cp ${./package-lock.json} package-lock.json
-> +  '';
-
-Ok
+@emilazy seen that one before?
