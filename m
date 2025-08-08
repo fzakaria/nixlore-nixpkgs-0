@@ -1,56 +1,58 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] precice: 3.1.2 -> 3.2.0-unstable-05-23
-Date: Fri, 08 Aug 2025 21:34:04 +0000
-Message-ID: <432106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] precice: 3.1.2 -> 3.2.0-unstable-2025-05-23
+Date: Fri, 08 Aug 2025 21:34:05 +0000
+Message-ID: <432106.patch.87ca4f3fad60@nixpkgs.nixlore.dev>
+In-Reply-To: <432106@nixpkgs.nixlore.dev>
+References: <432106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432106/commits/87ca4f3fad60c5c0a54f8c4b883064e5a681a468
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Fix build failure with libxml2
-2. use python3Packages
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fix build with libxml2-1.4.0 or higher.
 ---
+ pkgs/by-name/pr/precice/package.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432106
-base-commit: 769dddf469bb386122e53e58e527afebc61ca122
+diff --git a/pkgs/by-name/pr/precice/package.nix b/pkgs/by-name/pr/precice/package.nix
+index d730c40e4af1..34be1b7edef0 100644
+--- a/pkgs/by-name/pr/precice/package.nix
++++ b/pkgs/by-name/pr/precice/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   boost,
+   eigen,
+@@ -15,23 +14,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "precice";
+-  version = "3.1.2";
++  version = "3.2.0-unstable-2025-05-23";
+ 
+   src = fetchFromGitHub {
+     owner = "precice";
+     repo = "precice";
+-    rev = "v${version}";
+-    hash = "sha256-KpmcQj8cv5V5OXCMhe2KLTsqUzKWtTeQyP+zg+Y+yd0=";
++    rev = "6ee3e347843d4d3c416a32917f6505d35b822445";
++    hash = "sha256-BxNAbpeLqJPzQ9dvvgC9jJQQFBdVMunSqIekz7SIHv4=";
+   };
+ 
+-  patches = lib.optionals (!lib.versionOlder "3.1.2" version) [
+-    (fetchpatch {
+-      name = "boost-187-fixes.patch";
+-      url = "https://github.com/precice/precice/commit/23788e9eeac49a2069e129a0cb1ac846e8cbeb9f.patch";
+-      hash = "sha256-Z8qOGOkXoCui8Wy0H/OeE+NaTDvyRuPm2A+VJKtjH4s=";
+-    })
+-  ];
+-
+   cmakeFlags = [
+     (lib.cmakeBool "PRECICE_PETScMapping" false)
+     (lib.cmakeBool "BUILD_SHARED_LIBS" true)
