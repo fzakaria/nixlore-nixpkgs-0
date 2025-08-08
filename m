@@ -1,61 +1,33 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python313Packages.pymodbus: 3.10.0 -> 3.11.0
-Date: Fri, 08 Aug 2025 22:10:27 +0000
-Message-ID: <432112.patch.6c52c38ca9bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python312Packages.mypy-boto3-batch: 1.40.0 -> 1.40.5
+Date: Fri, 08 Aug 2025 22:10:28 +0000
+Message-ID: <432112.patch.a63e39f0afdd@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/6c52c38ca9bfd9091c33135ccabde07c8e7d6880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/a63e39f0afdd17a4d48dfd3bf30a431562b0a9f4
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pymodbus-dev/pymodbus/releases/tag/v3.11.0
 ---
- pkgs/development/python-modules/pymodbus/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
-index bcab34d61452..d6d3986506ba 100644
---- a/pkgs/development/python-modules/pymodbus/default.nix
-+++ b/pkgs/development/python-modules/pymodbus/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 1ef0824e39b0..f3f08a596d26 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -166,8 +166,8 @@ rec {
+       "sha256-7FIXPtt4FMjxXbHtiO4qbS4wUfi10rmVODshIORlfhs=";
  
- buildPythonPackage rec {
-   pname = "pymodbus";
--  version = "3.10.0";
-+  version = "3.11.0";
-   pyproject = true;
+   mypy-boto3-batch =
+-    buildMypyBoto3Package "batch" "1.40.0"
+-      "sha256-ntn7rj4xPShaKcOsswMdQrWmprnOcH1QyquancPI0zA=";
++    buildMypyBoto3Package "batch" "1.40.5"
++      "sha256-RV7StAIpxSmwv9a+3YNGHKqym+y9A09fM4Cv2Qwj8f8=";
  
-   src = fetchFromGitHub {
-     owner = "pymodbus-dev";
-     repo = "pymodbus";
-     tag = "v${version}";
--    hash = "sha256-Frrx3FXtz4GCCv106t/pMpfsPSCINH74Ner+WlccbgQ=";
-+    hash = "sha256-bwTc2tzgGNcsDDeHkjq9ZeTuYLc7u76WbMvzOmzOTI4=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -70,6 +70,11 @@ buildPythonPackage rec {
-     "test_simulator"
-   ];
- 
-+  disabledTestPaths = [
-+    # Don't test the examples
-+    "examples/"
-+  ];
-+
-   meta = with lib; {
-     description = "Python implementation of the Modbus protocol";
-     longDescription = ''
-@@ -80,7 +85,7 @@ buildPythonPackage rec {
-     '';
-     homepage = "https://github.com/pymodbus-dev/pymodbus";
-     changelog = "https://github.com/pymodbus-dev/pymodbus/releases/tag/${src.tag}";
--    license = with licenses; [ bsd3 ];
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "pymodbus.simulator";
-   };
+   mypy-boto3-billingconductor =
+     buildMypyBoto3Package "billingconductor" "1.40.0"
