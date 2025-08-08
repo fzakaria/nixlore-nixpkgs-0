@@ -1,19 +1,29 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] matrix-authentication-service: 0.19.0 -> 0.20.0
-Date: Fri, 08 Aug 2025 15:22:50 +0000
-Message-ID: <431676.c3168293657@nixpkgs.nixlore.dev>
-In-Reply-To: <431676@nixpkgs.nixlore.dev>
-References: <431676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: 0.4.7 -> 0.4.8
+Date: Fri, 08 Aug 2025 15:24:28 +0000
+Message-ID: <431860.c3168297714@nixpkgs.nixlore.dev>
+In-Reply-To: <431860@nixpkgs.nixlore.dev>
+References: <431860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431676#issuecomment-3168293657
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431860#issuecomment-3168297714
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Couldn't locate original commit hash in message of [3b2aee0](https://github.com/NixOS/nixpkgs/commit/3b2aee00c74ffaac4a8f10455aec065bd45fb98b).
+## `nixpkgs-review` result
 
-This is IMHO partly justified since only a small fraction of the mentioned commit was backported. It does exist on master however, so the message is a bit misleading. I would prefer if we didn't mention the cherry pick in this case at all since the changes weren't backported completely.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Additionally, I'm unsure if we should wait to backport this because the whole commit is going to be backported anyway as mentioned in https://github.com/NixOS/nixpkgs/pull/421558#issuecomment-3121597471. /cc @niklaskorz
+Command: `nixpkgs-review pr 431860`
+Commit: `42d99ca2cd5e502b36974b8ccdd62122ced805d0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- veilid
+- veilid.dev
+- veilid.lib
