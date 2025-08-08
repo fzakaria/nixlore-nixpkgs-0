@@ -1,49 +1,42 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fetchtorrent: use free torrent file for tests
-Date: Fri, 08 Aug 2025 20:37:06 +0000
-Message-ID: <432091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchtorrent: record rqbit tests as broken
+Date: Fri, 08 Aug 2025 20:37:07 +0000
+Message-ID: <432091.patch.306edac8db52@nixpkgs.nixlore.dev>
+In-Reply-To: <432091@nixpkgs.nixlore.dev>
+References: <432091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432091/commits/306edac8db52f05601e7f64b9c71fb34b09825a5
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fetchtorrent tests have been broken for a while, per #432001.  This wasn't picked up promptly because, I suspect, the tests tried to download a non-free torrent, so would be silently skipped by most automated CI tools.
-
-This replaces the non-free [Wired CD](https://creativecommons.org/extras/wired/) previously used in the tests with the free [Sintel](https://durian.blender.org/) short film.  It also marks the failing tests as such.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+See #432001
 ---
+ pkgs/build-support/fetchtorrent/tests.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432091
-base-commit: 3816b40605359ee250581d81585d0fd98b2f8c2e
+diff --git a/pkgs/build-support/fetchtorrent/tests.nix b/pkgs/build-support/fetchtorrent/tests.nix
+index 05c91111ab68..a05c7993ac36 100644
+--- a/pkgs/build-support/fetchtorrent/tests.nix
++++ b/pkgs/build-support/fetchtorrent/tests.nix
+@@ -36,12 +36,16 @@ in
+     url = "https://webtorrent.io/torrents/wired-cd.torrent";
+     hash = "sha256-OCsC22WuanqoN6lPv5wDT5ZxPcEHDpZ1EgXGvz1SDYo=";
+     backend = "rqbit";
+-    inherit (wired-cd) meta;
++    meta = wired-cd.meta // {
++      broken = true;
++    };
+   };
+   magnet-link-rqbit = testers.invalidateFetcherByDrvHash fetchtorrent {
+     url = "magnet:?xt=urn:btih:a88fda5954e89178c372716a6a78b8180ed4dad3&dn=The+WIRED+CD+-+Rip.+Sample.+Mash.+Share&tr=udp%3A%2F%2Fexplodie.org%3A6969&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Ftracker.empire-js.us%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=wss%3A%2F%2Ftracker.btorrent.xyz&tr=wss%3A%2F%2Ftracker.fastcast.nz&tr=wss%3A%2F%2Ftracker.openwebtorrent.com&ws=https%3A%2F%2Fwebtorrent.io%2Ftorrents%2F&xs=https%3A%2F%2Fwebtorrent.io%2Ftorrents%2Fwired-cd.torrent";
+     hash = "sha256-OCsC22WuanqoN6lPv5wDT5ZxPcEHDpZ1EgXGvz1SDYo=";
+     backend = "rqbit";
+-    inherit (wired-cd) meta;
++    meta = wired-cd.meta // {
++      broken = true;
++    };
+   };
+ }
