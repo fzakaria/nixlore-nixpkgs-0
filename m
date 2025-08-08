@@ -1,16 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: setup.sh, bash: isELF & isMachO no longer works with bash 5.3, which affects some wrapper (e.g. wrapQtAppsHook)
-Date: Fri, 08 Aug 2025 20:53:57 +0000
-Message-ID: <431934.c3169258575@nixpkgs.nixlore.dev>
-In-Reply-To: <431934@nixpkgs.nixlore.dev>
-References: <431934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armadillo: 14.6.1 -> 14.6.2
+Date: Fri, 08 Aug 2025 20:57:03 +0000
+Message-ID: <432036.r3102132734@nixpkgs.nixlore.dev>
+In-Reply-To: <432036@nixpkgs.nixlore.dev>
+References: <432036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431934#issuecomment-3169258575
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432036#pullrequestreview-3102132734
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed the fix as:
-- https://github.com/NixOS/nixpkgs/pull/432097
+Approved.
+
+Reviewed-by: juliendehos <juliendehos@users.noreply.github.com>
