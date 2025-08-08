@@ -1,58 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-notify_push: 1.1.0 -> 1.2.0
-Date: Fri, 08 Aug 2025 16:31:51 +0000
-Message-ID: <432043.patch.f9a47201ed5c@nixpkgs.nixlore.dev>
-In-Reply-To: <432043@nixpkgs.nixlore.dev>
-References: <432043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: 1.12.0 -> 1.12.1
+Date: Fri, 08 Aug 2025 16:32:34 +0000
+Message-ID: <432034.c3168586190@nixpkgs.nixlore.dev>
+In-Reply-To: <432034@nixpkgs.nixlore.dev>
+References: <432034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432043/commits/f9a47201ed5c4ed604cd66fa49e0840564f31191
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432034#issuecomment-3168586190
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/notify_push.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
-index 20d597321ea4..bcd148dce727 100644
---- a/pkgs/servers/nextcloud/notify_push.nix
-+++ b/pkgs/servers/nextcloud/notify_push.nix
-@@ -13,22 +13,22 @@ rustPlatform.buildRustPackage rec {
-   # in nixpkgs!
-   # For that, check the `<dependencies>` section of `appinfo/info.xml`
-   # in the app (https://github.com/nextcloud/notify_push/blob/main/appinfo/info.xml)
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "nextcloud";
-     repo = "notify_push";
-     tag = "v${version}";
--    hash = "sha256-mHoVNKvE4Hszi1wg9fIHjRMJp5+CIBCgUPzreJ6Jnew=";
-+    hash = "sha256-zefoazreNUc3agbdeQRusYWwGNDZnC375ZlLlG+SPeg=";
-   };
- 
--  cargoHash = "sha256-PkRWyz4Gd2gGg9n4yChtR96QNOjEK5HNVhBwkkVjVPE=";
-+  cargoHash = "sha256-+z9XaAzToLZg6/PoRigkvPVpZ/bX/t0VBR5bg3dCUVw=";
- 
-   passthru = rec {
-     app = fetchNextcloudApp {
-       appName = "notify_push";
-       appVersion = version;
--      hash = "sha256-nxbmzRaW4FYmwTF27P9K7SebKYiL5KOMdyU5unif+NQ=";
-+      hash = "sha256-KIgXruwYPTLmpO3bMbEcm9jlRYjqX8JgTJt5hd7QugM=";
-       license = "agpl3Plus";
-       homepage = "https://github.com/nextcloud/notify_push";
-       url = "https://github.com/nextcloud-releases/notify_push/releases/download/v${version}/notify_push-v${version}.tar.gz";
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
- 
-       buildAndTestSubdir = "test_client";
- 
--      cargoHash = "sha256-PkRWyz4Gd2gGg9n4yChtR96QNOjEK5HNVhBwkkVjVPE=";
-+      cargoHash = "sha256-+z9XaAzToLZg6/PoRigkvPVpZ/bX/t0VBR5bg3dCUVw=";
- 
-       meta = meta // {
-         mainProgram = "test_client";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 432034`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16835027554
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- chirpstack-concentratord
+- crush
+- gcalcli
+- gcalcli.dist
+- kcl
+- mdwatch
+- mlv-app
+- nix-update
+- nix-update.dist
+- sus-compiler
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- chirpstack-concentratord
+- crush
+- gcalcli
+- gcalcli.dist
+- kcl
+- mdwatch
+- nix-update
+- nix-update.dist
+- sus-compiler
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- crush
+- gcalcli
+- gcalcli.dist
+- kcl
+- mdwatch
+- nix-update
+- nix-update.dist
+- sus-compiler
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- crush
+- gcalcli
+- gcalcli.dist
+- kcl
+- mdwatch
+- nix-update
+- nix-update.dist
+- sus-compiler
