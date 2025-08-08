@@ -1,30 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.kaiterra-async-client: init at 1.1.0
-Date: Fri, 08 Aug 2025 22:07:51 +0000
-Message-ID: <431932.c3169417143@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 22:08:21 +0000
+Message-ID: <431932.r3102236672@nixpkgs.nixlore.dev>
 In-Reply-To: <431932@nixpkgs.nixlore.dev>
 References: <431932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431932#issuecomment-3169417143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431932#pullrequestreview-3102236672
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks good to me.
 
-Command: `nixpkgs-review pr 431932`
-Commit: `aff64cfbc2b445dcddf8be6325881fa8c4109db0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.kaiterra-async-client
-- python312Packages.kaiterra-async-client.dist
-- python313Packages.kaiterra-async-client
-- python313Packages.kaiterra-async-client.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
