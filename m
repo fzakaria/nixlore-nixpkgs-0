@@ -1,27 +1,49 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ansel: fix compilation, remove libsoup_2_4 and make improvements
-Date: Fri, 08 Aug 2025 20:30:20 +0000
-Message-ID: <432089.c3169214576@nixpkgs.nixlore.dev>
-In-Reply-To: <432089@nixpkgs.nixlore.dev>
-References: <432089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchtorrent: use free torrent file for tests
+Date: Fri, 08 Aug 2025 20:37:06 +0000
+Message-ID: <432091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432089#issuecomment-3169214576
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432091
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result (with NIXPKGS_ALLOW_INSECURE=1)
+The fetchtorrent tests have been broken for a while, per #432001.  This wasn't picked up promptly because, I suspect, the tests tried to download a non-free torrent, so would be silently skipped by most automated CI tools.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This replaces the non-free [Wired CD](https://creativecommons.org/extras/wired/) previously used in the tests with the free [Sintel](https://durian.blender.org/) short film.  It also marks the failing tests as such.
 
-Command: `nixpkgs-review pr 432089 --package ansel`
-Commit: `d25b272fa93e2d96b533af0c92a5795646793738`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- ansel
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432091
+base-commit: 3816b40605359ee250581d81585d0fd98b2f8c2e
