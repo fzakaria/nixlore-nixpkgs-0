@@ -1,17 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: let networkd handle privacy extensions
-Date: Fri, 08 Aug 2025 19:53:34 +0000
-Message-ID: <431967.c3169133560@nixpkgs.nixlore.dev>
-In-Reply-To: <431967@nixpkgs.nixlore.dev>
-References: <431967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-stack: 0.10.19 -> 0.10.20
+Date: Fri, 08 Aug 2025 19:55:06 +0000
+Message-ID: <431898.r3102012325@nixpkgs.nixlore.dev>
+In-Reply-To: <431898@nixpkgs.nixlore.dev>
+References: <431898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431967#issuecomment-3169133560
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431898#pullrequestreview-3102012325
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should set a default for systemd.network.config.networkConfig.IPv6PrivacyExtensions rather than adding a separate .network
+Approved.
 
-Done
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
