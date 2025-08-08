@@ -1,53 +1,53 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport 25.05]: zellij: 0.42.2 -> 0.43.1
-Date: Fri, 08 Aug 2025 14:23:43 +0000
-Message-ID: <432022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zellij: 0.42.2 -> 0.43.0
+Date: Fri, 08 Aug 2025 14:23:44 +0000
+Message-ID: <432022.patch.140ee7240a8c@nixpkgs.nixlore.dev>
+In-Reply-To: <432022@nixpkgs.nixlore.dev>
+References: <432022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432022/commits/140ee7240a8c5ce7a734732857075ec8eb9e5efa
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/zellij-org/zellij/compare/refs/tags/v0.42.2...refs/tags/v0.43.0
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/zellij-org/zellij/blob/v0.43.0/CHANGELOG.md
+(cherry picked from commit b760db34f1dabdb0433f6f5695eccb87b901c98f)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/by-name/ze/zellij/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432022
-base-commit: 9982e5da7eeba8c6418dd130e3e96d3f6ed8a58b
+diff --git a/pkgs/by-name/ze/zellij/package.nix b/pkgs/by-name/ze/zellij/package.nix
+index 8ff5788648ef..c93fe0ed1e1e 100644
+--- a/pkgs/by-name/ze/zellij/package.nix
++++ b/pkgs/by-name/ze/zellij/package.nix
+@@ -15,13 +15,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zellij";
+-  version = "0.42.2";
++  version = "0.43.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zellij-org";
+     repo = "zellij";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-O7BZlPSBWy+q349NYCUsw4Rb5X3xyl5Ar+a/uQPQhZY=";
++    hash = "sha256-VlK9ONyNQAlRqLQM62ZDCv/efJbj66DgM0P9DNhvRvk=";
+   };
+ 
+   # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
+@@ -31,8 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail ', "vendored_curl"' ""
+   '';
+ 
+-  useFetchCargoVendor = true;
+-  cargoHash = "sha256-Vo3bshaHjy2F2WFGgaIDEFFAh0e5VPp2G4fETgIH484=";
++  cargoHash = "sha256-P4VabkEFBvj2YkkhXqH/JZp3m3WMKcr0qUMhdorEm1Q=";
+ 
+   env.OPENSSL_NO_VENDOR = 1;
+ 
