@@ -1,38 +1,49 @@
 From: "Marc Bornand" <dev.mbornand@systemb.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] ansel: tell the build script we package ansel
-Date: Fri, 08 Aug 2025 20:20:12 +0000
-Message-ID: <432089.patch.fabd6242e2a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] ansel: add mbornand as maintainer
+Date: Fri, 08 Aug 2025 20:20:13 +0000
+Message-ID: <432089.patch.ecb90c5bc809@nixpkgs.nixlore.dev>
 In-Reply-To: <432089@nixpkgs.nixlore.dev>
 References: <432089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432089/commits/fabd6242e2a79380358be3695bdf85b5b03ea598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432089/commits/ecb90c5bc8096868fb2434c8fc264f43d012ce4a
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We set BINARY_PACKAGE_BUILD=1
-This removes the use of -march=native
-and also compiles some low-level function
-for different vector instruction sets
-
-The upstream repo uses it in ci and packaging instructions.
 ---
- pkgs/by-name/an/ansel/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ maintainers/maintainer-list.nix   | 6 ++++++
+ pkgs/by-name/an/ansel/package.nix | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4323b94b5762..abe5e2acaee2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16017,6 +16017,12 @@
+     githubId = 51356;
+     name = "Mathieu Boespflug";
+   };
++  mBornand = {
++    email = "dev.mbornand@systemb.ch";
++    github = "mBornand";
++    githubId = 63592189;
++    name = "Marc Bornand";
++  };
+   mbprtpmnr = {
+     name = "mbprtpmnr";
+     email = "mbprtpmnr@pm.me";
 diff --git a/pkgs/by-name/an/ansel/package.nix b/pkgs/by-name/an/ansel/package.nix
-index 6902a97d6de6..f0c317a1e3fb 100644
+index f0c317a1e3fb..4f94568f3568 100644
 --- a/pkgs/by-name/an/ansel/package.nix
 +++ b/pkgs/by-name/an/ansel/package.nix
-@@ -170,6 +170,9 @@ stdenv.mkDerivation {
-       --prefix LD_LIBRARY_PATH ":" "$out/lib/ansel"
-     )
-   '';
-+  cmakeFlags = [
-+    "-DBINARY_PACKAGE_BUILD=1"
-+  ];
- 
-   passthru.updateScript = unstableGitUpdater {
-     # Tags inherited from Darktable, + a "nightly" 0.0.0 tag that new artefacts get attached to
+@@ -183,7 +183,7 @@ stdenv.mkDerivation {
+     description = "Darktable fork minus the bloat plus some design vision";
+     homepage = "https://ansel.photos/";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ ];
++    maintainers = with lib.maintainers; [ mBornand ];
+     mainProgram = "ansel";
+     platforms = lib.platforms.linux;
+   };
