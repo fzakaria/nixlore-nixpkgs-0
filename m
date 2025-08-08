@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmqadmin-ng: 2.7.1 -> 2.7.2
-Date: Fri, 08 Aug 2025 19:42:08 +0000
-Message-ID: <431689.merged.1754682128@nixpkgs.nixlore.dev>
-In-Reply-To: <431689@nixpkgs.nixlore.dev>
-References: <431689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exercise-timer: 1.8.4 -> 1.8.5
+Date: Fri, 08 Aug 2025 19:45:07 +0000
+Message-ID: <431854.r3101990011@nixpkgs.nixlore.dev>
+In-Reply-To: <431854@nixpkgs.nixlore.dev>
+References: <431854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431854#pullrequestreview-3101990011
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e5b58fc29b2fb5404c58469f7820f38c8b1b236.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
