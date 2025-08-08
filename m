@@ -1,12 +1,12 @@
 From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ankiAddons.anki-button-colours: init at 2.1.1
-Date: Fri, 08 Aug 2025 18:15:52 +0000
-Message-ID: <430284.rc2263724570@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 18:19:56 +0000
+Message-ID: <430284.rc2263730637@nixpkgs.nixlore.dev>
 In-Reply-To: <430284.patch.6ccd594e9ba6@nixpkgs.nixlore.dev>
 References: <430284@nixpkgs.nixlore.dev> <430284.patch.6ccd594e9ba6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430284#discussion_r2263724570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430284#discussion_r2263730637
 X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    description = "Button colours for Anki";
 
-Maybe something more descriptive like "Change the colours of the answer buttons"?
+It would be nice to provide an example for changing the config like is done here: https://github.com/NixOS/nixpkgs/blob/fe160d408a55b77bf10830b39e5f4c5ea8fc6314/pkgs/games/anki/addons/local-audio-yomichan/default.nix#L38-L67
+
+Especially since this add-on doesn't have UI for changing the config (which would end up giving the user what they need to put into their Nix code once the config write fails).
