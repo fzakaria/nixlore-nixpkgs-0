@@ -1,35 +1,35 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix compiler-rt builds for Android
-Date: Fri, 08 Aug 2025 17:36:36 +0000
-Message-ID: <431477.rc2263654078@nixpkgs.nixlore.dev>
-In-Reply-To: <431477.rc2257546725@nixpkgs.nixlore.dev>
-References: <431477@nixpkgs.nixlore.dev> <431477.rc2257546725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ctrld: init at 1.4.5
+Date: Fri, 08 Aug 2025 17:56:20 +0000
+Message-ID: <431210.rc2263686461@nixpkgs.nixlore.dev>
+In-Reply-To: <431210.patch.502fc5e329ba@nixpkgs.nixlore.dev>
+References: <431210@nixpkgs.nixlore.dev> <431210.patch.502fc5e329ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2263654078
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431210#discussion_r2263686461
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-> @@ -512,7 +514,14 @@ let
+> diff --git a/pkgs/by-name/ct/ctrld/package.nix b/pkgs/by-name/ct/ctrld/package.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> -                overrideCC args.stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx
-> +                if args.stdenv.hostPlatform.isAndroid then
-> +                  # There's a hacky approach to build compiler-rt-no-libc on
-> +                  # aarch64-android, but libunwind fails.
-> +                  # But these aren't required for compiler-rt-libc's build, so let's skip them.
-> +                  overrideCC args.stdenv buildLlvmTools.clangNoCompilerRtWithLibc
-> +                else
-> +                  # TODO: make this not use compiler-rt-no-libc either? will cause rebuilds.
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Highly configurable, multi-protocol DNS forwarding proxy";
+> +    homepage = "https://github.com/Control-D-Inc/ctrld";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ GustavoWidman ];
+> +    platforms = platforms.all;
 
-`libxcrypt` from `pkgsLLVM.llvmPackages.compiler-rt`'s closure fails with `configure: error: C compiler cannot create executables`. Here's a snippet from `config-log`:
+```suggestion
+  meta = {
+    description = "Highly configurable, multi-protocol DNS forwarding proxy";
+    homepage = "https://github.com/Control-D-Inc/ctrld";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ GustavoWidman ];
+    platforms = lib.platforms.all;
 ```
-x86_64-unknown-linux-gnu-ld: error: cannot open crtbeginS.o: No such file or directory
-x86_64-unknown-linux-gnu-ld: error: unable to find library -lgcc
-x86_64-unknown-linux-gnu-ld: error: unable to find library -lgcc_s
-x86_64-unknown-linux-gnu-ld: error: unable to find library -lgcc
-x86_64-unknown-linux-gnu-ld: error: unable to find library -lgcc_s
-x86_64-unknown-linux-gnu-ld: error: cannot open crtendS.o: No such file or directory
-```
+with lib is outdate
