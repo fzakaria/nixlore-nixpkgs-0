@@ -1,95 +1,26 @@
-From: "wrenix" <wrenix@users.noreply.github.com>
+From: "GDBlaster" <GDBlaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cinny-desktop: use old libsoup2
-Date: Fri, 08 Aug 2025 06:47:01 +0000
-Message-ID: <431935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: Delay clean service so it doesnt slow down boot
+Date: Fri, 08 Aug 2025 06:47:37 +0000
+Message-ID: <431770.rc2262084387@nixpkgs.nixlore.dev>
+In-Reply-To: <431770.rc2261134670@nixpkgs.nixlore.dev>
+References: <431770@nixpkgs.nixlore.dev> <431770.rc2261134670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431935
-X-GitHub-Login: wrenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431770#discussion_r2262084387
+X-GitHub-Login: GDBlaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
+> @@ -99,6 +99,7 @@ in
+>          script = "exec ${lib.getExe cfg.package} clean all ${cfg.clean.extraArgs}";
+>          startAt = cfg.clean.dates;
+>          path = [ config.nix.package ];
+> +        after = [ "default.target" ];
 
-- Unstable (25.11)
+I see your point and I kinda agree but I dont really see a way to make it work
 
-### Describe the bug
+`multi-user.target`, `graphical.target` or `single-user.target` are the ones that respectively make the login screen popup any boot service that is allowed to run before those will do and be waited on
 
-libsoup v2 is dropped and throws warning, see #360897 ...
-
-### Steps to reproduce
-
-Install cinny-desktop
-
-### Expected behaviour
-
-Just work without warning
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-error: Package ‘libsoup-2.74.3’ in /nix/store/adimvwhbppan4sq5kyrk14ysrbskb8b9-nixos/nixos/pkgs/development/libraries/libsoup/default.nix:134 is marked as insecure, refusing to evaluate.
-
-
-       Known issues:
-        - libsoup 2 is EOL, with many known unfixed CVEs.
-       The last release happened 2023-10-11,
-       with few security backports since and no stable release.
-
-       Vulnerabilities likely include (incomplete list):
-       - CVE-2025-4948: https://gitlab.gnome.org/GNOME/libsoup/-/issues/449
-       - CVE-2025-46421: https://gitlab.gnome.org/GNOME/libsoup/-/issues/439
-       - CVE-2025-32914: https://gitlab.gnome.org/GNOME/libsoup/-/issues/436
-       - CVE-2025-32913: https://gitlab.gnome.org/GNOME/libsoup/-/issues/435
-       - CVE-2025-32912: https://gitlab.gnome.org/GNOME/libsoup/-/issues/434
-       - CVE-2025-32911: https://gitlab.gnome.org/GNOME/libsoup/-/issues/433
-       - CVE-2025-32910: https://gitlab.gnome.org/GNOME/libsoup/-/issues/432
-       - CVE-2025-32909: https://gitlab.gnome.org/GNOME/libsoup/-/issues/431
-       - CVE-2025-32907: https://gitlab.gnome.org/GNOME/libsoup/-/issues/428
-       - CVE-2025-32053: https://gitlab.gnome.org/GNOME/libsoup/-/issues/426
-       - CVE-2025-32052: https://gitlab.gnome.org/GNOME/libsoup/-/issues/425
-       - CVE-2025-32050: https://gitlab.gnome.org/GNOME/libsoup/-/issues/424
-       - CVE-2024-52531: https://gitlab.gnome.org/GNOME/libsoup/-/issues/423
-       - CVE-2025-2784: https://gitlab.gnome.org/GNOME/libsoup/-/issues/422
-
-       These vulnerabilities were fixed in libsoup 3,
-       with the vulnerable code present in libsoup 2 versions.
-```
-
-### Additional context
-
-It is loaded with webkitgtk=4.0, does cinny-desktop works with v4.1 (which does not required libsoup v2 (it use v3)
-
-### System metadata
-
-a
-
-### Notify maintainers
-
-@Qyriad @ryand56
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/431935
+I cant set after all 3 because you use 1 or 2 of them and nh-clean would never be able to run at all
