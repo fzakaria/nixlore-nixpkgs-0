@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.88.0 -> 1.89.0
-Date: Fri, 08 Aug 2025 17:17:37 +0000
-Message-ID: <431899.c3168779835@nixpkgs.nixlore.dev>
-In-Reply-To: <431899@nixpkgs.nixlore.dev>
-References: <431899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces: let networkd handle privacy extensions
+Date: Fri, 08 Aug 2025 17:19:45 +0000
+Message-ID: <431967.r3101665269@nixpkgs.nixlore.dev>
+In-Reply-To: <431967@nixpkgs.nixlore.dev>
+References: <431967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431899#issuecomment-3168779835
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431967#pullrequestreview-3101665269
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on x86_64-linux.
+Should set a default for `systemd.network.config.networkConfig.IPv6PrivacyExtensions` rather than adding a separate `.network`, but otherwise seems like a good idea. Scripted networking delenda est.
