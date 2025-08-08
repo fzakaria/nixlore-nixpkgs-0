@@ -1,15 +1,17 @@
-From: "bdim404" <bdim404@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/0]_gemini-cli:_0.1.14_=E2=80=94>_0.1.17?=
-Date: Fri, 08 Aug 2025 13:30:07 +0000
-Message-ID: <431966.c3167917597@nixpkgs.nixlore.dev>
-In-Reply-To: <431966@nixpkgs.nixlore.dev>
-References: <431966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.14.0 -> 0.19.0
+Date: Fri, 08 Aug 2025 13:33:12 +0000
+Message-ID: <431955.r3100857334@nixpkgs.nixlore.dev>
+In-Reply-To: <431955@nixpkgs.nixlore.dev>
+References: <431955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431966#issuecomment-3167917597
-X-GitHub-Login: bdim404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431955#pullrequestreview-3100857334
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all for your suggestions. I will rework and resubmit!
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
