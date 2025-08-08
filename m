@@ -1,43 +1,39 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/50] perlPackages.CompressSnappy: init at 0.25
-Date: Fri, 08 Aug 2025 17:23:52 +0000
-Message-ID: <432054.patch.d32fc7a5e4c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/50] perlPackages.SubCurrent: init at 0.03
+Date: Fri, 08 Aug 2025 17:23:53 +0000
+Message-ID: <432054.patch.3b086b88aedb@nixpkgs.nixlore.dev>
 In-Reply-To: <432054@nixpkgs.nixlore.dev>
 References: <432054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/d32fc7a5e4c59cefb2f21fa6dec85815e8ec3d59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/3b086b88aedb386838c539e271003e3b26eb0491
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ pkgs/top-level/perl-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f29d3b38b589..f25dfae6c205 100644
+index f25dfae6c205..d7530d84dac3 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -5873,6 +5873,27 @@ with self;
+@@ -31828,6 +31828,23 @@ with self;
      };
    };
  
-+  CompressSnappy = buildPerlPackage {
-+    pname = "Compress-Snappy";
-+    version = "0.25";
++  SubCurrent = buildPerlPackage {
++    pname = "Sub-Current";
++    version = "0.03";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/G/GR/GRAY/Compress-Snappy-0.25.tar.gz";
-+      hash = "sha256-VElkjBSGEk8j5WHtsIbrrUDhsc1Q5jkl0qXuib6WhWE=";
++      url = "mirror://cpan/authors/id/R/RG/RGARCIA/Sub-Current-0.03.tar.gz";
++      hash = "sha256-xqgATQAVlbHPdkueQJxfJFyD2qJJDuG7vlcM58aV5hA=";
 +    };
-+    buildInputs = [
-+      TestSimple13
-+      DevelChecklib
-+    ];
 +    meta = {
-+      description = "Perl interface to Google's Snappy (de)compressor";
-+      homepage = "http://github.com/gray/compress-snappy";
++      description = "Get the current subroutine";
++      homepage = "https://github.com/rgs/p5-Sub-Current";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
@@ -45,6 +41,6 @@ index f29d3b38b589..f25dfae6c205 100644
 +    };
 +  };
 +
-   CompressUnLZMA = buildPerlPackage {
-     pname = "Compress-unLZMA";
-     version = "0.05";
+   SubExporter = buildPerlPackage {
+     pname = "Sub-Exporter";
+     version = "0.990";
