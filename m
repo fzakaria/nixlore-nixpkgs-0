@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tests: run more of them in ci and hydra
-Date: Fri, 08 Aug 2025 12:10:49 +0000
-Message-ID: <428706.c3167672379@nixpkgs.nixlore.dev>
-In-Reply-To: <428706@nixpkgs.nixlore.dev>
-References: <428706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.4.4 -> 3.5.0
+Date: Fri, 08 Aug 2025 12:18:56 +0000
+Message-ID: <428667.r3100616983@nixpkgs.nixlore.dev>
+In-Reply-To: <428667@nixpkgs.nixlore.dev>
+References: <428667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428706#issuecomment-3167672379
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428667#pullrequestreview-3100616983
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old PR run seems to be stuck here: https://github.com/NixOS/nixpkgs/actions/runs/16829073601/job/47672217906
+Approved.
 
-I tried cancelling it, but that didn't change a thing. I guess we'll have to wait until this is killed after... 6 hours (?).
+Tested this against #416148, everything works fine still.
 
-(This reminds me of putting more reasonable time-limits in place for all the CI jobs...)
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
