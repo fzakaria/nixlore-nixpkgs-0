@@ -1,19 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "e-v-o-l-v-e" <e-v-o-l-v-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuatara: init at 1631040452-unstable-2025-04-29
-Date: Fri, 08 Aug 2025 03:54:16 +0000
-Message-ID: <426920.r3099376710@nixpkgs.nixlore.dev>
-In-Reply-To: <426920@nixpkgs.nixlore.dev>
-References: <426920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/local-content-share: init module
+Date: Fri, 08 Aug 2025 19:09:59 +0000
+Message-ID: <426887.c3169044228@nixpkgs.nixlore.dev>
+In-Reply-To: <426887@nixpkgs.nixlore.dev>
+References: <426887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426920#pullrequestreview-3099376710
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426887#issuecomment-3169044228
+X-GitHub-Login: e-v-o-l-v-e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Looks great
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Hi @SuperSandro2000,
+When you have a moment and if this looks good to you, could you please merge this? Thank you! 😊
