@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dwisiswant0" <dwisiswant0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scrypt: 0.8.27 -> 0.8.29
-Date: Thu, 07 Aug 2025 21:33:03 +0000
-Message-ID: <430625.closed.1754602383@nixpkgs.nixlore.dev>
-In-Reply-To: <430625@nixpkgs.nixlore.dev>
-References: <430625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mubeng: update GitHub repository owner
+Date: Fri, 08 Aug 2025 00:31:47 +0000
+Message-ID: <430703.c3166218610@nixpkgs.nixlore.dev>
+In-Reply-To: <430703@nixpkgs.nixlore.dev>
+References: <430703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430625
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430703#issuecomment-3166218610
+X-GitHub-Login: dwisiswant0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+thanks for this, @kachick.
