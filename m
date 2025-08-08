@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1439 -> 3.0.1441
-Date: Fri, 08 Aug 2025 22:19:47 +0000
-Message-ID: <432108.merged.1754691587@nixpkgs.nixlore.dev>
-In-Reply-To: <432108@nixpkgs.nixlore.dev>
-References: <432108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.functions-framework: 3.8.3 -> 3.9.2
+Date: Fri, 08 Aug 2025 22:20:02 +0000
+Message-ID: <432068.merged.1754691602@nixpkgs.nixlore.dev>
+In-Reply-To: <432068@nixpkgs.nixlore.dev>
+References: <432068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432068
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ba6e654fad3ff42a982537a55acec43566bf421.
+Merged into master as 7755f36c435d6995cd2b980fd29d5789abd2b684.
