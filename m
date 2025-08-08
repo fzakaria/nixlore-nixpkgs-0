@@ -1,173 +1,60 @@
-From: "Guillaume Matheron" <guillaume+github@matheron.eu>
+From: "f1nlay" <f1nlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flightgear: use forked openscenegraph
-Date: Fri, 08 Aug 2025 21:12:12 +0000
-Message-ID: <432102.patch.d03caf08fd5d@nixpkgs.nixlore.dev>
-In-Reply-To: <432102@nixpkgs.nixlore.dev>
-References: <432102@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_jellyfin-tui_1.2.3_=E2=86=92_1.2.4?=
+Date: Fri, 08 Aug 2025 21:14:05 +0000
+Message-ID: <432103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432102/commits/d03caf08fd5d86dac822c3916777a018cb1e65a1
-X-GitHub-Login: guillaumematheron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432103
+X-GitHub-Login: f1nlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed on https://gitlab.com/flightgear/flightgear/-/issues/3106 ,
-version 2024.1.1 of lfightgear should be compiled against a version of
-openscenegraph that was forked from the main project.
+### Nixpkgs version
 
-This fork includes several fixes such as
-https://gitlab.com/flightgear/openscenegraph/-/commit/724ff2ef687d84b266402724239f61a392d36f4c .
+- Unstable (25.11)
+
+### Package name
+
+jellyfin-tui
+
+### Upstream version
+
+1.2.4
+
+### Nixpkgs version
+
+1.2.3
+
+### Changelog
+
+https://github.com/dhonus/jellyfin-tui/releases/tag/v1.2.4
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@GKHWB 
+
 ---
- pkgs/games/flightgear/default.nix             |  9 +-
- .../flightgear/openscenegraph-flightgear.nix  | 93 +++++++++++++++++++
- 2 files changed, 97 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/games/flightgear/openscenegraph-flightgear.nix
 
-diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
-index 4bd4cbfab7ff..42c793c335b6 100644
---- a/pkgs/games/flightgear/default.nix
-+++ b/pkgs/games/flightgear/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitLab,
-   wrapQtAppsHook,
-+  callPackage,
-   libglut,
-   freealut,
-   libGLU,
-@@ -10,7 +11,6 @@
-   libICE,
-   libjpeg,
-   openal,
--  openscenegraph,
-   plib,
-   libSM,
-   libunwind,
-@@ -55,6 +55,7 @@ let
-       cp ${src}/* -a "$out/share/FlightGear/"
-     '';
-   };
-+  openscenegraph = callPackage ./openscenegraph-flightgear.nix { };
- in
- stdenv.mkDerivation rec {
-   pname = "flightgear";
-@@ -90,7 +91,7 @@ stdenv.mkDerivation rec {
-     libXi
-     libXmu
-     libXt
--    simgear
-+    (simgear.override { openscenegraph = openscenegraph; })
-     zlib
-     boost
-     libpng
-@@ -104,9 +105,7 @@ stdenv.mkDerivation rec {
-     curl
-   ];
- 
--  qtWrapperArgs = [
--    "--set FG_ROOT ${data}/share/FlightGear"
--  ];
-+  qtWrapperArgs = [ "--set FG_ROOT ${data}/share/FlightGear" ];
- 
-   meta = with lib; {
-     description = "Flight simulator";
-diff --git a/pkgs/games/flightgear/openscenegraph-flightgear.nix b/pkgs/games/flightgear/openscenegraph-flightgear.nix
-new file mode 100644
-index 000000000000..a1440f4dd253
---- /dev/null
-+++ b/pkgs/games/flightgear/openscenegraph-flightgear.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  pkg-config,
-+  cmake,
-+  doxygen,
-+  fetchpatch,
-+  fetchurl,
-+  glib,
-+  libxml2,
-+  pcre,
-+  zlib,
-+  libjpeg,
-+  giflib,
-+  libtiff,
-+  libpng,
-+  curl,
-+  freetype,
-+  boost,
-+  libGLU,
-+  libGL,
-+  libX11,
-+  libXinerama,
-+  libXrandr,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "openscenegraph";
-+  version = "2024-build";
-+
-+  src = fetchFromGitLab {
-+    owner = "flightgear";
-+    repo = "openscenegraph";
-+    # release/2024-build as of 2025-08-08
-+    rev = "a4ea8ec535cc969e31e2026b13be147dcb978689";
-+    sha256 = "sha256-wnxm4G40j2e6Paqx0vfAR4s4L7esfCHcgxUJWNxk1SM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    cmake
-+    doxygen
-+  ];
-+
-+  buildInputs =
-+    lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+      libX11
-+      libXinerama
-+      libXrandr
-+      libGLU
-+      libGL
-+    ]
-+    ++ [
-+      glib
-+      libxml2
-+      pcre
-+      zlib
-+      libjpeg
-+      giflib
-+      libtiff
-+      libpng
-+      curl
-+      freetype
-+      boost
-+    ];
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "opencascade-api-patch";
-+      url = "https://github.com/openscenegraph/OpenSceneGraph/commit/bc2daf9b3239c42d7e51ecd7947d31a92a7dc82b.patch";
-+      hash = "sha256-VR8YKOV/YihB5eEGZOGaIfJNrig1EPS/PJmpKsK284c=";
-+    })
-+    # Fix compiling with libtiff when libtiff is compiled using CMake
-+    (fetchurl {
-+      url = "https://github.com/openscenegraph/OpenSceneGraph/commit/9da8d428f6666427c167b951b03edd21708e1f43.patch";
-+      hash = "sha256-YGG/DIHU1f6StbeerZoZrNDm348wYB3ydmVIIGTM7fU=";
-+    })
-+  ];
-+
-+  cmakeFlags = [ "-DBUILD_OSG_APPLICATIONS=OFF" ];
-+
-+  meta = with lib; {
-+    description = "3D graphics toolkit";
-+    homepage = "http://www.openscenegraph.org/";
-+    maintainers = with maintainers; [
-+      aanderse
-+      raskin
-+    ];
-+    platforms = with platforms; linux ++ darwin;
-+    license = "OpenSceneGraph Public License - free LGPL-based license";
-+  };
-+}
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/432103
