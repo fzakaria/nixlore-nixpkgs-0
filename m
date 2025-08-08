@@ -1,53 +1,38 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "diniamo" <diniamo53@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] odin: dev-2025-07 -> dev-2025-08, ols: 0-unstable-2025-06-05 -> 0-unstable-2025-08-08
-Date: Fri, 08 Aug 2025 03:52:22 +0000
-Message-ID: <431916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] odin: dev-2025-07 -> dev-2025-08
+Date: Fri, 08 Aug 2025 03:52:23 +0000
+Message-ID: <431916.patch.5e3fae1957fe@nixpkgs.nixlore.dev>
+In-Reply-To: <431916@nixpkgs.nixlore.dev>
+References: <431916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431916/commits/5e3fae1957fe888008ff2ff5722b8b151a14e9e0
 X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/od/odin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431916
-base-commit: a2b5353b5103feed809d6e4981e170a2d9f458f9
+diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
+index 731fe7e8aaa9..e5ea311510e7 100644
+--- a/pkgs/by-name/od/odin/package.nix
++++ b/pkgs/by-name/od/odin/package.nix
+@@ -12,13 +12,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "odin";
+-  version = "dev-2025-07";
++  version = "dev-2025-08";
+ 
+   src = fetchFromGitHub {
+     owner = "odin-lang";
+     repo = "Odin";
+     tag = finalAttrs.version;
+-    hash = "sha256-4jhxvQHirNm4B4Wf5Ak0lhAbwaRw6ajWA0JhIn1NYwM=";
++    hash = "sha256-08a5MFnHiG/HsetF7V913Hozev2rm1PaXdA/QJcDXTk=";
+   };
+ 
+   patches = [
