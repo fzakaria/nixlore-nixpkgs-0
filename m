@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-webui: doesn't work anymore
-Date: Fri, 08 Aug 2025 13:59:52 +0000
-Message-ID: <430433.c3168016993@nixpkgs.nixlore.dev>
-In-Reply-To: <430433@nixpkgs.nixlore.dev>
-References: <430433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] open-policy-agent: 1.4.2 -> 1.6.0; modify tests
+Date: Fri, 08 Aug 2025 15:06:14 +0000
+Message-ID: <430394.r3101179644@nixpkgs.nixlore.dev>
+In-Reply-To: <430394@nixpkgs.nixlore.dev>
+References: <430394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430433#issuecomment-3168016993
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430394#pullrequestreview-3101179644
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I won't have the time to upgrade this for the next 2 to 3 weeks, so please go ahead and I'll review the PR at best effort.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
