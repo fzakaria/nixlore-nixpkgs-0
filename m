@@ -1,15 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.43.0 -> 0.43.1
-Date: Fri, 08 Aug 2025 14:15:58 +0000
-Message-ID: <432004.merged.1754662558@nixpkgs.nixlore.dev>
-In-Reply-To: <432004@nixpkgs.nixlore.dev>
-References: <432004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/byedpi: init
+Date: Fri, 08 Aug 2025 14:16:00 +0000
+Message-ID: <431963.rc2263118420@nixpkgs.nixlore.dev>
+In-Reply-To: <431963@nixpkgs.nixlore.dev>
+References: <431963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432004
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431963#discussion_r2263118420
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9199b0bc1b2c11f5335cb5637b3a5ea20a27408b.
+> diff --git a/nixos/modules/services/networking/byedpi.nix b/nixos/modules/services/networking/byedpi.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  cfg = config.services.byedpi;
+> +  params = lib.concatStringsSep " " cfg.params;
+> +in
+> +{
+> +  options.services.byedpi = {
+> +    enable = lib.mkEnableOption "the ByeDPI service";
+> +    package = lib.mkPackageOption pkgs "byedpi" { };
+> +    params = lib.mkOption {
+
+and it's more idiomatic to call the option for CLI args `extraArgs`
+```suggestion
+    extraArgs = lib.mkOption {
+```
+see the same Whoami module and many more for examples
