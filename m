@@ -1,39 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] home-assistant-custom-components.midea_ac_lan: 0.6.8 -> 0.6.9
-Date: Fri, 08 Aug 2025 22:09:33 +0000
-Message-ID: <432112.patch.ec5324111055@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] home-assistant-custom-lovelace-modules.universal-remote-card: 4.6.1 -> 4.6.5
+Date: Fri, 08 Aug 2025 22:09:34 +0000
+Message-ID: <432112.patch.17cfe7a55d59@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/ec532411105577f4bf5954814b81389fd132e8dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/17cfe7a55d598bcb228dffdea8a145993a7ce52f
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wuwentao/midea_ac_lan/releases/tag/v0.6.9
 ---
- .../home-assistant/custom-components/midea_ac_lan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../universal-remote-card/dont-call-git.patch          | 10 +++++-----
+ .../universal-remote-card/package.nix                  |  6 +++---
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/midea_ac_lan/package.nix b/pkgs/servers/home-assistant/custom-components/midea_ac_lan/package.nix
-index a44ccbed54c9..d2fa3dc53326 100644
---- a/pkgs/servers/home-assistant/custom-components/midea_ac_lan/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/midea_ac_lan/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "wuwentao";
-   domain = "midea_ac_lan";
--  version = "0.6.8";
-+  version = "0.6.9";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/dont-call-git.patch b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/dont-call-git.patch
+index ad409a30dc26..411500f42a10 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/dont-call-git.patch
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/dont-call-git.patch
+@@ -1,8 +1,8 @@
+-diff --git a/webpack.config.js b/webpack.config.js
+-index 469ffe1..3233c4b 100644
+---- a/webpack.config.js
+-+++ b/webpack.config.js
+-@@ -1,11 +1,7 @@
++diff --git a/rspack.config.js b/rspack.config.js
++index 30b7568..dc10273 100644
++--- a/rspack.config.js
+++++ b/rspack.config.js
++@@ -2,11 +2,7 @@
+  const path = require('path');
+  const { execSync } = require('child_process');
+  
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
+index 92d757819a53..fbe5635f1b17 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
+@@ -6,18 +6,18 @@
+ 
+ buildNpmPackage rec {
+   pname = "universal-remote-card";
+-  version = "4.6.1";
++  version = "4.6.5";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = domain;
-     tag = "v${version}";
--    hash = "sha256-y78Leb+XxEpijP7XbmjDGSD2RArfxlSgdtXkeYggxto=";
-+    hash = "sha256-pPPJFs4earRbh6ovR57k9xgZtrYN0L26eupOoFuBVz8=";
+     owner = "Nerwyn";
+     repo = "android-tv-card";
+     rev = version;
+-    hash = "sha256-cJu07eIluZFZfIq+3D0xlQs2L3NmSKf3EBSA/S2jx7Y=";
++    hash = "sha256-ciIWo2m4Cvktzqz6fPLdvBEfGoxH98L/AtzWsrIJmgg=";
    };
  
-   dependencies = [ midea-local ];
+   patches = [ ./dont-call-git.patch ];
+ 
+-  npmDepsHash = "sha256-eldbaWZq/TV7V3wPOmgZrYNQsNP1Dgt6vqEc0hiqy+c=";
++  npmDepsHash = "sha256-NHt0CB8DCcMMaNvH4eERcSxMar2Uhc3BoUqy1KnqYqQ=";
+ 
+   installPhase = ''
+     runHook preInstall
