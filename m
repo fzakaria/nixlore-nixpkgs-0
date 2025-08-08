@@ -1,15 +1,17 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "neutralinsomniac" <neutralinsomniac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscripten: 4.0.11 -> 4.0.12
-Date: Fri, 08 Aug 2025 15:45:07 +0000
-Message-ID: <430973.merged.1754667907@nixpkgs.nixlore.dev>
-In-Reply-To: <430973@nixpkgs.nixlore.dev>
-References: <430973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rns-page-node: init at 1.1.0
+Date: Fri, 08 Aug 2025 17:45:35 +0000
+Message-ID: <430984.r3101722350@nixpkgs.nixlore.dev>
+In-Reply-To: <430984@nixpkgs.nixlore.dev>
+References: <430984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430973
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430984#pullrequestreview-3101722350
+X-GitHub-Login: neutralinsomniac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffb57b96ebcbd585b2204e084c48cb31b6d7e716.
+Approved.
+
+Reviewed-by: neutralinsomniac <neutralinsomniac@users.noreply.github.com>
