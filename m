@@ -1,66 +1,49 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/50] perlPackages.RDFQuery: init at 2.919
-Date: Fri, 08 Aug 2025 17:24:18 +0000
-Message-ID: <432054.patch.17e5d2dd1383@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/50] perlPackages.TestAPI: init at 0.010
+Date: Fri, 08 Aug 2025 17:24:19 +0000
+Message-ID: <432054.patch.06b3fce78a43@nixpkgs.nixlore.dev>
 In-Reply-To: <432054@nixpkgs.nixlore.dev>
 References: <432054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/17e5d2dd1383d8630f1c4269137e8587d1ee4e4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/06b3fce78a43153d7954cc7acb0375a30e0eb529
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 37 ++++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+ pkgs/top-level/perl-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index df396d93362d..28d136cb6a1d 100644
+index 28d136cb6a1d..38a419427fa8 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -30107,6 +30107,43 @@ with self;
+@@ -33956,6 +33956,26 @@ with self;
      };
    };
  
-+  RDFQuery = buildPerlPackage {
-+    pname = "RDFQuery";
-+    version = "2.919";
++  TestAPI = buildPerlPackage {
++    pname = "Test-API";
++    version = "0.010";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/G/GW/GWILLIAMS/RDF-Query-2.919.tar.gz";
-+      hash = "sha256-H+WzAoAI9ukI54WLGWItk/jUbf7gRQU13I5wLcfxL0k=";
++      url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/Test-API-0.010.tar.gz";
++      hash = "sha256-fmA08OspMU0x0zVIKBBqzidF8hYM08FEOim2j1PKIxM=";
 +    };
-+    buildInputs = [
-+      TestException
-+      TestJSON
-+      YAML
-+    ];
-+    propagatedBuildInputs = [
-+      DataUUID
-+      DateTimeFormatW3CDTF
-+      Error
-+      GetoptSimple
-+      JSON
-+      LWP
-+      ModulePluggable
-+      ParseRecDescent
++    checkInputs = [
++      ExtUtilsMakeMaker
 +      PathTools
-+      RDFTrine
-+      ScalarListUtils
-+      SetScalar
-+      URI
 +    ];
 +    meta = {
-+      description = "A complete SPARQL 1.1 Query and Update implementation for use with RDF::Trine";
-+      homepage = "https://github.com/kasei/perlrdf";
++      description = "Test a list of subroutines provided by a module";
++      homepage = "https://github.com/dagolden/Test-API";
 +      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
++        asl20
 +      ];
 +    };
 +  };
 +
-   RDFTrine = buildPerlPackage {
-     pname = "RDFTrine";
-     version = "1.109";
+   TestAssert = buildPerlModule {
+     pname = "Test-Assert";
+     version = "0.0504";
