@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelorama: 1.1.1 -> 1.1.3
-Date: Fri, 08 Aug 2025 18:14:54 +0000
-Message-ID: <431853.c3168925845@nixpkgs.nixlore.dev>
-In-Reply-To: <431853@nixpkgs.nixlore.dev>
-References: <431853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: init at 0-unstable-2025-08-22
+Date: Fri, 08 Aug 2025 18:16:14 +0000
+Message-ID: <432035.c3168928643@nixpkgs.nixlore.dev>
+In-Reply-To: <432035@nixpkgs.nixlore.dev>
+References: <432035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431853#issuecomment-3168925845
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432035#issuecomment-3168928643
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #432063
+Nice! I was looking into packaging this myself.
+
+I _think_ we maybe able to swap out its bundled node for `nodejs_22`. But it's bundled `rg` appears to be a fork.
