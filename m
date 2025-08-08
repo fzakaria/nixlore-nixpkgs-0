@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fx: 38.0.0 -> 39.0.1
-Date: Fri, 08 Aug 2025 21:52:10 +0000
-Message-ID: <432109.patch.6e971135705e@nixpkgs.nixlore.dev>
-In-Reply-To: <432109@nixpkgs.nixlore.dev>
-References: <432109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] openbao: 2.3.1 -> 2.3.2
+Date: Fri, 08 Aug 2025 21:52:52 +0000
+Message-ID: <432105.merged.1754689972@nixpkgs.nixlore.dev>
+In-Reply-To: <432105@nixpkgs.nixlore.dev>
+References: <432105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432109/commits/6e971135705efc4ed87aec7c9c24384ada30a469
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432105
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fx/fx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fx/fx/package.nix b/pkgs/by-name/fx/fx/package.nix
-index 8e7292884ab3..ff7a3448c29e 100644
---- a/pkgs/by-name/fx/fx/package.nix
-+++ b/pkgs/by-name/fx/fx/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fx";
--  version = "38.0.0";
-+  version = "39.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "antonmedv";
-     repo = "fx";
-     tag = finalAttrs.version;
--    hash = "sha256-9g9xtnmM3ANsvfxqE8pMTxiiUj+uQadhBooRQYKQpTg=";
-+    hash = "sha256-KVnPESE0Fp1liOZtpDgNpAggROnGHYdefAAECkbgZDE=";
-   };
- 
--  vendorHash = "sha256-yVAoswClpf5+1nwLyrLKLYFt9Noh2HRemif1e1nWm7M=";
-+  vendorHash = "sha256-7x0nbgMzEJznDH6Wf5iaTYXLh/2IGUSeSVvb0UKKTOQ=";
- 
-   ldflags = [ "-s" ];
- 
+Merged into release-25.05 as fc756aa6f5d3e2e5666efcf865d190701fef150a.
