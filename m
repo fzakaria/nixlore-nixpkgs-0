@@ -1,15 +1,22 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 138.0.3351.121 -> 139.0.3405.86
-Date: Fri, 08 Aug 2025 12:01:33 +0000
-Message-ID: <431892.c3167640172@nixpkgs.nixlore.dev>
-In-Reply-To: <431892@nixpkgs.nixlore.dev>
-References: <431892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: Delay clean service so it doesnt slow down boot
+Date: Fri, 08 Aug 2025 12:02:09 +0000
+Message-ID: <431770.rc2262771801@nixpkgs.nixlore.dev>
+In-Reply-To: <431770.rc2261134670@nixpkgs.nixlore.dev>
+References: <431770@nixpkgs.nixlore.dev> <431770.rc2261134670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431892#issuecomment-3167640172
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431770#discussion_r2262771801
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonhermansen btw I think since this always includes upstream chromium fixes, you can just default to adding the security label
+> diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
+> @@ -99,6 +99,7 @@ in
+>          script = "exec ${lib.getExe cfg.package} clean all ${cfg.clean.extraArgs}";
+>          startAt = cfg.clean.dates;
+>          path = [ config.nix.package ];
+> +        after = [ "default.target" ];
+
+Doesn't seem so 😔 : https://nix-community.github.io/home-manager/options.xhtml#opt-systemd.user.enable and below
