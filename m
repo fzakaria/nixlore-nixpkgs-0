@@ -1,19 +1,62 @@
-From: "mattfield" <mattfield@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd-operator-mcp: 0.26.0 -> 0.27.0
-Date: Fri, 08 Aug 2025 20:34:19 +0000
-Message-ID: <431829.c3169222276@nixpkgs.nixlore.dev>
-In-Reply-To: <431829@nixpkgs.nixlore.dev>
-References: <431829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup-toolchain-install-master: 1.7.3 -> 1.9.0
+Date: Fri, 08 Aug 2025 20:35:34 +0000
+Message-ID: <431717.r3102096263@nixpkgs.nixlore.dev>
+In-Reply-To: <431717@nixpkgs.nixlore.dev>
+References: <431717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431829#issuecomment-3169222276
-X-GitHub-Login: mattfield
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431717#pullrequestreview-3102096263
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @NickCao Hey, sorry, I’m not sure of the formalities here but as the package maintainer I haven’t had the opportunity to test this update. In fact I was just sitting down to do so. Is it normal procedure for someone with a commit bit to bypass maintainer review like this?
-> 
-> The majority of nixpkgs maintainers are not as responsive as you do (thanks for your contributions!), thus causing such a confusing phenomenon that a lot of PRs are merged without feedback from maintainers. While I certainly do not know the ins and outs of every package as the maintainers do, I always do my due diligence to review upstream changes if possible. Next time please leave a comment saying you would be reviewing/testing this later, and I and other committers would know to leave it alone.
+Approved.
 
-@NickCao Understood! Much obliged, and in future I’ll drop a note that I’ll be round to the review.
+Looks good. If you are doing some good mopping up I think it could be worth it to clean up the patch section as well. 
+```patch
+diff --git a/pkgs/development/tools/rust/rustup-toolchain-install-master/default.nix b/pkgs/development/tools/rust/rustup-toolchain-install-master/default.nix
+index aace64a71a..1529566ab5 100644
+--- a/pkgs/development/tools/rust/rustup-toolchain-install-master/default.nix
++++ b/pkgs/development/tools/rust/rustup-toolchain-install-master/default.nix
+@@ -26,24 +26,16 @@
+     lockFile = ./Cargo.lock;
+   };
+ 
+-  patches =
+-    let
+-      patchelfPatch =
+-        runCommand "0001-dynamically-patchelf-binaries.patch"
+-          {
+-            CC = stdenv.cc;
+-            patchelf = patchelf;
+-            libPath = "$ORIGIN/../lib:${lib.makeLibraryPath [ zlib ]}";
+-          }
+-          ''
+-            export dynamicLinker=$(cat $CC/nix-support/dynamic-linker)
+-            substitute ${./0001-dynamically-patchelf-binaries.patch} $out \
+-              --subst-var patchelf \
+-              --subst-var dynamicLinker \
+-              --subst-var libPath
+-          '';
+-    in
+-    lib.optionals stdenv.hostPlatform.isLinux [ patchelfPatch ];
++  patches = lib.optional stdenv.hostPlatform.isLinux (
++    lib.replaceVars ./0001-dynamically-patchelf-binaries.patch {
++      inherit patchelf;
++      dynamicLinker = "${stdenv.cc.libc}/lib/ld-linux-x86-64.so.2";
++      libPath = lib.makeLibraryPath [
++        zlib
++        (placeholder "out" + "/lib")
++      ];
++    }
++  );
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+```
+
+Or something similar.
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
