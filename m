@@ -1,21 +1,43 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/pgbackrest: Default configuration issues
-Date: Fri, 08 Aug 2025 06:40:32 +0000
-Message-ID: <431640.c3166745703@nixpkgs.nixlore.dev>
-In-Reply-To: <431640@nixpkgs.nixlore.dev>
-References: <431640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pymodbus: 3.10.0 -> 3.11.0
+Date: Fri, 08 Aug 2025 06:40:35 +0000
+Message-ID: <431931.c3166745798@nixpkgs.nixlore.dev>
+In-Reply-To: <431931@nixpkgs.nixlore.dev>
+References: <431931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431640#issuecomment-3166745703
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431931#issuecomment-3166745798
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `archive_command` runs in the `postgres` process, so allowing `postgres` to become `pgbackrest` during that time even worse security: now any issue with `postgres` can result in deletion of `/var/lib/pgbackrest/backup` too!
+## `nixpkgs-review` result
 
-Note that I am *not* saying that `postgres` should be able to run *arbitrary* commands as the pgbackrest user. I am saying that `postgres` should be allowed to run *exactly one command*: `sudo -u pgbackrest pgbackrest archive-push ...`. Once you limit to this command, the `postgres` user can't delete any existing WAL files, it can only append.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> The WAL archive is only maintained for recovering the database state between two backups -- a rogue `postgres` instance deleting the files does not mean all is lost. But if you allow `postgres` to use `sudo` to become `pgbackrest`, then that is no longer true.
+Command: `nixpkgs-review pr 431931`
+Commit: `6c52c38ca9bfd9091c33135ccabde07c8e7d6880`
 
-If you set up backups with PITR via WAL, then WAL is just part of the backup. It doesn't matter whether "all" is lost or not - a part of the backup is lost - and that's enough to be problematic.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- expliot
+- expliot.dist
+- home-assistant-component-tests.iskra
+- home-assistant-component-tests.modbus
+- home-assistant-custom-components.solax_modbus
+- python312Packages.pyiskra
+- python312Packages.pyiskra.dist
+- python312Packages.pymodbus
+- python312Packages.pymodbus.dist
+- python312Packages.python-dali
+- python312Packages.python-dali.dist
+- python313Packages.pyiskra
+- python313Packages.pyiskra.dist
+- python313Packages.pymodbus
+- python313Packages.pymodbus.dist
+- python313Packages.python-dali
+- python313Packages.python-dali.dist
