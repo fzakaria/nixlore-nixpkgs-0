@@ -1,22 +1,33 @@
-From: "74k1" <74k1@users.noreply.github.com>
+From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-webui: doesn't work anymore
-Date: Fri, 08 Aug 2025 12:25:18 +0000
-Message-ID: <430433.c3167713548@nixpkgs.nixlore.dev>
-In-Reply-To: <430433@nixpkgs.nixlore.dev>
-References: <430433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.136.0 -> 1.137.3
+Date: Fri, 08 Aug 2025 12:34:56 +0000
+Message-ID: <430306.c3167739304@nixpkgs.nixlore.dev>
+In-Reply-To: <430306@nixpkgs.nixlore.dev>
+References: <430306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430433#issuecomment-3167713548
-X-GitHub-Login: 74k1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430306#issuecomment-3167739304
+X-GitHub-Login: Alper-Celik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Salut
+> > > > But that would mean we would have to maintain multiple versions of Immich at the same time :/
+> > > 
+> > > 
+> > > @Scrumplex I have limited understanding of nixos. But wouldn't old versions of immich be maintenance-free because they don't change anymore?
+> > > Well, at least every time nixos stable gets upgraded and the old nixos stable gets deprecated, all the older immich state versions can be deprecated or simply removed as well.
+> > 
+> > 
+> > i mean there needs to be extra code to support multiple versions like in the [nextcloud](https://github.com/NixOS/nixpkgs/tree/nixos-25.05/pkgs/servers/nextcloud) case.
+> > and even if old immich version isn't moving its dependencies might and it might require to be fixed by removing old version or by doing more maintainence to its dependencies.
+> 
+> These are good points.
+> 
+> It may be the easiest to write in the docs everywhere that immich requires regular NixOS upgrades. Immich does not have these kind of unskippable upgrades that often anyways, so it may just be fine.
+> 
+> If someone really wants to implement a state version system for immich, they can of course still make a pull request :)
 
-Just to let everyone here know, I went ahead and contacted @pinage404 directly to try to solve his issue.
+i feel like it is good idead too we can even provide git hash of nixpkgs upgrade you need to do before fully updating if you were updating from old version
 
-The steps outlined in https://github.com/NixOS/nixpkgs/pull/431395#issuecomment-3161532401 seem to have worked for them. 👍
-
-@drupol / @shivaraj-bh
-Would it be a good idea to add something like a `preStart` script to the NixOS module for everyone below 0.6.18, so that they won't have to experience data losses?
+also it should be fine to update from lastest stable to new stable fine but this shouldnt be a problem since versions seems to be backported.
