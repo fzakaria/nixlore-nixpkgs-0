@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.14.0 -> 0.19.0
-Date: Fri, 08 Aug 2025 12:49:38 +0000
-Message-ID: <431955.r3100706135@nixpkgs.nixlore.dev>
-In-Reply-To: <431955@nixpkgs.nixlore.dev>
-References: <431955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: Delay clean service so it doesnt slow down boot
+Date: Fri, 08 Aug 2025 12:49:57 +0000
+Message-ID: <431770.r3100706955@nixpkgs.nixlore.dev>
+In-Reply-To: <431770@nixpkgs.nixlore.dev>
+References: <431770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431955#pullrequestreview-3100706135
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431770#pullrequestreview-3100706955
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
