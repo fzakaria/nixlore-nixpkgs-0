@@ -1,27 +1,31 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
-Date: Fri, 08 Aug 2025 13:53:03 +0000
-Message-ID: <431612.rc2263047419@nixpkgs.nixlore.dev>
-In-Reply-To: <431612.rc2261280960@nixpkgs.nixlore.dev>
-References: <431612@nixpkgs.nixlore.dev> <431612.rc2261280960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.wsgitools: include missing module (fix build)
+Date: Fri, 08 Aug 2025 13:53:13 +0000
+Message-ID: <432011.c3167998180@nixpkgs.nixlore.dev>
+In-Reply-To: <432011@nixpkgs.nixlore.dev>
+References: <432011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#discussion_r2263047419
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432011#issuecomment-3167998180
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
-> @@ -24,28 +25,39 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    nativeBuildInputs = [
->      cmake
->      gfortran
-> +    bison
-> +    flex
-> +  ]
-> +  ++ lib.optionals withPtScotch [
-> +    mpi
+## `nixpkgs-review` result
 
-But i'll look into `MPI_HOME`, that is still a good pointer.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432011`
+Commit: `95dab8b63c2393ddc10022573d55ae62be265024`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- http2tcp
+- python312Packages.wsgitools
+- python312Packages.wsgitools.dist
+- python313Packages.wsgitools
+- python313Packages.wsgitools.dist
