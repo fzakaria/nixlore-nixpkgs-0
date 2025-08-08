@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.functions-framework: 3.8.3 -> 3.9.2
-Date: Fri, 08 Aug 2025 19:42:32 +0000
-Message-ID: <432068.c3169110154@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 19:44:08 +0000
+Message-ID: <432068.c3169113237@nixpkgs.nixlore.dev>
 In-Reply-To: <432068@nixpkgs.nixlore.dev>
 References: <432068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432068#issuecomment-3169110154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432068#issuecomment-3169113237
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
