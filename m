@@ -1,27 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] calamares: 3.3.13 -> 3.4.0, qt6-ize, clean up
-Date: Fri, 08 Aug 2025 08:18:28 +0000
-Message-ID: <430636.rc2262264661@nixpkgs.nixlore.dev>
-In-Reply-To: <430636.rc2260419800@nixpkgs.nixlore.dev>
-References: <430636@nixpkgs.nixlore.dev> <430636.rc2260419800@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.logs:_0.8.0_=E2=86=92_0.9.0;_refa?= =?utf-8?q?ctor_to_buildTokpkg?=
+Date: Fri, 08 Aug 2025 08:58:26 +0000
+Message-ID: <430848.rc2262360976@nixpkgs.nixlore.dev>
+In-Reply-To: <430848.patch.0d09262e2f92@nixpkgs.nixlore.dev>
+References: <430848@nixpkgs.nixlore.dev> <430848.patch.0d09262e2f92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636#discussion_r2262264661
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430848#discussion_r2262360976
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
-> @@ -1,144 +0,0 @@
+> diff --git a/pkgs/development/ocaml-modules/logs/default.nix b/pkgs/development/ocaml-modules/logs/default.nix
+> @@ -3,85 +3,77 @@
 > [...]
-> -  };
-> -
-> -  # On major changes, or when otherwise required, you *must* :
-> -  # 1. reformat the patches,
-> -  # 2. `git am path/to/00*.patch` them into a calamares worktree,
-> -  # 3. rebase to the more recent calamares version,
-> -  # 4. and export the patches again via
-> -  #   `git -c format.signoff=false format-patch v${version} --no-numbered --zero-commit --no-signature`.
+> -    nativeBuildInputs = [
+> -      ocaml
+> -      findlib
+> -      ocamlbuild
+> -      topkg
+> -    ];
+> -    buildInputs = [ topkg ] ++ optional_buildInputs;
+> -    propagatedBuildInputs = [ result ];
 
-I've done the opposite - renamed the patches to NOT be numbered, as they're not actually ordered in any meaningful way.
+Removing this line is wrong.
