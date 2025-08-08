@@ -1,15 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dunst: 1.12.1 -> 1.13.0
-Date: Fri, 08 Aug 2025 11:09:28 +0000
-Message-ID: <431677.closed.1754651368@nixpkgs.nixlore.dev>
-In-Reply-To: <431677@nixpkgs.nixlore.dev>
-References: <431677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] UFAS fonts: fix disappearing source
+Date: Fri, 08 Aug 2025 11:10:41 +0000
+Message-ID: <431982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431677
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431982
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-25.05`, triggered by a label in #425659.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431982
+base-commit: 0557eafd53193cc968e69c05058471ee5b3d483f
