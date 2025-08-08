@@ -1,79 +1,50 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/50] perlPackages.RDFTrine: init at 1.109
-Date: Fri, 08 Aug 2025 17:24:16 +0000
-Message-ID: <432054.patch.8c59377f4a33@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/50] perlPackages.GetoptSimple: init at 1.52
+Date: Fri, 08 Aug 2025 17:24:17 +0000
+Message-ID: <432054.patch.fab2f7a41767@nixpkgs.nixlore.dev>
 In-Reply-To: <432054@nixpkgs.nixlore.dev>
 References: <432054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/8c59377f4a3308063745444c94a350c20290b172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/fab2f7a41767f4b30a4b69cd8f4edd48eaebb36d
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 50 ++++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
+ pkgs/top-level/perl-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 67880591ee5f..f760cbf3b619 100644
+index f760cbf3b619..df396d93362d 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -30086,6 +30086,56 @@ with self;
+@@ -15033,6 +15033,27 @@ with self;
      };
    };
  
-+  RDFTrine = buildPerlPackage {
-+    pname = "RDFTrine";
-+    version = "1.109";
++  GetoptSimple = buildPerlPackage {
++    pname = "Getopt-Simple";
++    version = "1.52";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/G/GW/GWILLIAMS/RDF-Trine-1.019.tar.gz";
-+      hash = "sha256-G7B9qhB4Fziu7djnAVaGjJpw+9MQ8F8uwfbqAthpcGA=";
++      url = "mirror://cpan/authors/id/R/RS/RSAVAGE/Getopt-Simple-1.52.tgz";
++      hash = "sha256-kq6lBCFxL8vDaibh1ghVqhANRGso1U/iSIoPo9Z3SLs=";
 +    };
 +    buildInputs = [
-+      ExtUtilsMakeMaker
-+      TestDeep
-+      TestDifferences
-+      TestException
-+      TestJSON
++      TestPod
 +    ];
 +    propagatedBuildInputs = [
-+      AlgorithmCombinatorics
-+      CacheLRU
-+      DBDSQLite
-+      DBI
-+      DBIxConnector
-+      DataUUID
-+      Error
-+      HTTPNegotiate
-+      IRI
-+      JSON
-+      LWP
-+      LogLog4perl
-+      MathBigInt
-+      MooseXArrayRef
-+      Mouse
-+      ScalarListUtils
-+      SetScalar
-+      TextCSV_XS
-+      TextTable
-+      URI
-+      XMLCommonNS
-+      XMLLibXML
-+      XMLNamespace
-+      XMLSAX
++      GetoptLong
 +    ];
 +    meta = {
-+      description = "An RDF Framework for Perl";
-+      homepage = "https://github.com/kasei/perlrdf";
++      description = "Provide a simple wrapper around Getopt::Long";
 +      license = with lib.licenses; [
 +        artistic1
-+        gpl1Plus
 +      ];
 +    };
 +  };
 +
-   Readonly = buildPerlModule {
-     pname = "Readonly";
-     version = "2.05";
+   GetoptTabular = buildPerlPackage {
+     pname = "Getopt-Tabular";
+     version = "0.3";
