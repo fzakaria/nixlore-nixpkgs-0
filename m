@@ -1,39 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] re2: 2025-07-22 -> 2025-08-05
-Date: Fri, 08 Aug 2025 20:30:07 +0000
-Message-ID: <432090.patch.33faad38f9da@nixpkgs.nixlore.dev>
-In-Reply-To: <432090@nixpkgs.nixlore.dev>
-References: <432090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ansel: fix compilation, remove libsoup_2_4 and make improvements
+Date: Fri, 08 Aug 2025 20:30:20 +0000
+Message-ID: <432089.c3169214576@nixpkgs.nixlore.dev>
+In-Reply-To: <432089@nixpkgs.nixlore.dev>
+References: <432089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432090/commits/33faad38f9dabe8d98835fc1465636f3ca2a85ae
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432089#issuecomment-3169214576
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/google/re2/compare/2025-07-22...2025-08-05
----
- pkgs/by-name/re/re2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result (with NIXPKGS_ALLOW_INSECURE=1)
 
-diff --git a/pkgs/by-name/re/re2/package.nix b/pkgs/by-name/re/re2/package.nix
-index 5a02e01fb94f..39a5ecea8eff 100644
---- a/pkgs/by-name/re/re2/package.nix
-+++ b/pkgs/by-name/re/re2/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "re2";
--  version = "2025-07-22";
-+  version = "2025-08-05";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "re2";
-     rev = finalAttrs.version;
--    hash = "sha256-e1PvcpZFl1lGOjwaK2ocBsQEQCYtCusdWM3b1KpHHnQ=";
-+    hash = "sha256-Q4/xab6Jqhai/WIMND5YWOrPmNyDDf3HysKDqum3RgQ=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432089 --package ansel`
+Commit: `d25b272fa93e2d96b533af0c92a5795646793738`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ansel
