@@ -1,46 +1,52 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/50] perlPackages.TypesUUID: init at 0.007
-Date: Fri, 08 Aug 2025 17:24:28 +0000
-Message-ID: <432054.patch.e46326ca66b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/50] perlPackages.TypesURI: init at 0.007
+Date: Fri, 08 Aug 2025 17:24:29 +0000
+Message-ID: <432054.patch.e6d8b0155c39@nixpkgs.nixlore.dev>
 In-Reply-To: <432054@nixpkgs.nixlore.dev>
 References: <432054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/e46326ca66b0fb62a60362611863579d7a830d93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/e6d8b0155c39e3d0b05b4e295c73ca48c3f5c74f
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/top-level/perl-packages.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index fb6a8f99f226..f8089155ec83 100644
+index f8089155ec83..f9695a83efa8 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -38054,6 +38054,30 @@ with self;
+@@ -38078,6 +38078,36 @@ with self;
      };
    };
  
-+  TypesUUID = buildPerlPackage {
-+    pname = "Types-UUID";
-+    version = "0.004";
++  TypesURI = buildPerlPackage {
++    pname = "Types-URI";
++    version = "0.007";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TO/TOBYINK/Types-UUID-0.004.tar.gz";
-+      hash = "sha256-eTfkt0wxN9yd8OnWkaXq5wQWTrbmCIx7qOLvy8DHIjc=";
++      url = "mirror://cpan/authors/id/T/TO/TOBYINK/Types-URI-0.007.tar.gz";
++      hash = "sha256-TBWf9TxcOD647t+T1jELJrzIOuBUdWCWjmXFeSbfAwQ=";
 +    };
 +    propagatedBuildInputs = [
++      TypesPathTiny
 +      TypeTiny
-+      UUIDTiny
++      TypesUUID
++      URI
++      URIFromHash
 +    ];
 +    checkInputs = [
-+      URI
++      IRI
++      Moose
++      RDFTrine
++      TestRequires
 +    ];
 +    meta = {
-+      description = "Type constraints for UUIDs";
-+      homepage = "https://github.com/tobyink/p5-types-uuid";
++      description = "Type constraints and coercions for URIs";
++      homepage = "https://github.com/tobyink/p5-types-uri";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
