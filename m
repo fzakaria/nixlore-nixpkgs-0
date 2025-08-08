@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghidra-extensions.wasm: 2.3.1 -> 2.3.2
-Date: Fri, 08 Aug 2025 14:33:57 +0000
-Message-ID: <432026.patch.eaa2525ab540@nixpkgs.nixlore.dev>
-In-Reply-To: <432026@nixpkgs.nixlore.dev>
-References: <432026@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dotnetCorePackages.dotnet_10.vmr
+Date: Fri, 08 Aug 2025 14:37:02 +0000
+Message-ID: <431811.c3168168396@nixpkgs.nixlore.dev>
+In-Reply-To: <431811@nixpkgs.nixlore.dev>
+References: <431811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432026/commits/eaa2525ab54071e431fed6cdd3f73997777bac8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431811#issuecomment-3168168396
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ghidra/extensions/wasm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+#432003 adds an output `dotnetCorePackages.dotnet_10.vmr.debug` which should contain debug info for `libclrjit.so` et al.
 
-diff --git a/pkgs/tools/security/ghidra/extensions/wasm/default.nix b/pkgs/tools/security/ghidra/extensions/wasm/default.nix
-index 215797b59e09..d34e710a05e4 100644
---- a/pkgs/tools/security/ghidra/extensions/wasm/default.nix
-+++ b/pkgs/tools/security/ghidra/extensions/wasm/default.nix
-@@ -7,13 +7,13 @@
- }:
- buildGhidraExtension (finalAttrs: {
-   pname = "wasm";
--  version = "2.3.1";
-+  version = "2.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "nneonneo";
-     repo = "ghidra-wasm-plugin";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-aoSMNzv+TgydiXM4CbvAyu/YsxmdZPvpkZkYEE3C+V4=";
-+    hash = "sha256-JFUPhh4WUcfxYow3kLMyva1Ni/cQBIit983o/KbbKps=";
-   };
- 
-   nativeBuildInputs = [ ant ];
+Since it's not in the binary cache, and it's unlikely to be deterministic, you'll probably have to share the corresponding debug info with the core dump, or analyse the crash yourself.
+
+Note that if `dotnetCorePackages.dotnet_10.vmr` fails, it's going to be the runtime from `dotnetCorePackages.dotnet_10.stage0.vmr` that crashes, so you'll need to get debug info from `dotnetCorePackages.dotnet_10.stage0.vmr.debug`.
+
+Unfortunately, I still haven't been able to reproduce this.  I'm using a consumer desktop system with a Ryzen 5900X and 32G of RAM.  Could you give more info about the systems you're reproducing this on?  It does seem to be the worker processes crashing, so maybe it's somehow related to concurrency.
