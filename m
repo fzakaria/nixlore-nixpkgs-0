@@ -1,49 +1,42 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/50] perlPackages.IRI: init at 0.013
-Date: Fri, 08 Aug 2025 17:24:11 +0000
-Message-ID: <432054.patch.28016deafa55@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/50] perlPackages.MooseXArrayRef: init at 0.005
+Date: Fri, 08 Aug 2025 17:24:12 +0000
+Message-ID: <432054.patch.0057e4f150bf@nixpkgs.nixlore.dev>
 In-Reply-To: <432054@nixpkgs.nixlore.dev>
 References: <432054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/28016deafa55d6cd41886e1e31dc77b03091538e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/0057e4f150bf6b33ba8a3305c445dfcbf69c6671
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ pkgs/top-level/perl-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 1dff18476da9..ef59ed0f69ba 100644
+index ef59ed0f69ba..348bff18b3a2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -18281,6 +18281,33 @@ with self;
+@@ -23706,6 +23706,26 @@ with self;
      };
    };
  
-+  IRI = buildPerlPackage {
-+    pname = "IRI";
-+    version = "0.013";
++  MooseXArrayRef = buildPerlPackage {
++    pname = "MooseX-ArrayRef";
++    version = "0.005";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/G/GW/GWILLIAMS/IRI-0.013.tar.gz";
-+      hash = "sha256-XAJJdfKmwgtQ/Csx/jbMJ2/9U5YN+8mwUXVSvIhm2gA=";
++      url = "mirror://cpan/authors/id/T/TO/TOBYINK/MooseX-ArrayRef-0.005.tar.gz";
++      hash = "sha256-jyGAq8vBEL7dkYLk6j54Ut8V85rkncPa3QILCB/86gg=";
 +    };
-+    buildInputs = [
-+      ExtUtilsMakeMaker
-+      TryTiny
-+      URI
-+    ];
 +    propagatedBuildInputs = [
-+      Moo
-+      MooXHandlesVia
-+      TypeTiny
++      Moose
 +    ];
 +    meta = {
-+      description = "Internationalized Resource Identifiers";
-+      homepage = "http://github.com/kasei/perl-iri/";
++      description = "Blessed arrayrefs with Moose";
++      homepage = "https://github.com/tobyink/p5-moosex-arrayref";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
@@ -51,6 +44,6 @@ index 1dff18476da9..ef59ed0f69ba 100644
 +    };
 +  };
 +
-   ImageExifTool = callPackage ../development/perl-modules/ImageExifTool { };
- 
-   Inline = buildPerlPackage {
+   MooseXStorageFormatJSONpm = buildPerlPackage {
+     pname = "MooseX-Storage-Format-JSONpm";
+     version = "0.093094";
