@@ -1,17 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dunst: 1.12.2 -> 1.13.0
-Date: Fri, 08 Aug 2025 10:56:55 +0000
-Message-ID: <431965.r3100362066@nixpkgs.nixlore.dev>
-In-Reply-To: <431965@nixpkgs.nixlore.dev>
-References: <431965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlist: 4.0.9 -> 4.1.0
+Date: Fri, 08 Aug 2025 11:00:07 +0000
+Message-ID: <431730.c3167484189@nixpkgs.nixlore.dev>
+In-Reply-To: <431730@nixpkgs.nixlore.dev>
+References: <431730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431965#pullrequestreview-3100362066
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431730#issuecomment-3167484189
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kilianar <kilianar@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
