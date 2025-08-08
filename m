@@ -1,15 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] promptfoo: 0.79.0 -> 0.117.4
-Date: Fri, 08 Aug 2025 11:48:51 +0000
-Message-ID: <429871.c3167602376@nixpkgs.nixlore.dev>
-In-Reply-To: <429871@nixpkgs.nixlore.dev>
-References: <429871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-serve-ng: 1.0.0-unstable-2024-12-02 -> 1.0.1-unstable-2025-05-28
+Date: Fri, 08 Aug 2025 17:11:31 +0000
+Message-ID: <429867.r3101642221@nixpkgs.nixlore.dev>
+In-Reply-To: <429867@nixpkgs.nixlore.dev>
+References: <429867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429871#issuecomment-3167602376
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429867#pullrequestreview-3101642221
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried updating to `0.117.5` but it has a type failure so if we could get `0.117.4` in that'd be a big improvement already
+Approved.
+
+Reviewed-by: agvantibo-again <agvantibo-again@users.noreply.github.com>
