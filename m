@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-tools: 1.235.0 -> 1.236.0
-Date: Fri, 08 Aug 2025 04:19:50 +0000
-Message-ID: <429164.merged.1754626790@nixpkgs.nixlore.dev>
-In-Reply-To: <429164@nixpkgs.nixlore.dev>
-References: <429164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ramparts: init at 0.8.10
+Date: Fri, 08 Aug 2025 04:21:58 +0000
+Message-ID: <429493.rc2261899672@nixpkgs.nixlore.dev>
+In-Reply-To: <429493.rc2243468895@nixpkgs.nixlore.dev>
+References: <429493@nixpkgs.nixlore.dev> <429493.rc2243468895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429164
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429493#discussion_r2261899672
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d2421672c4bb09a18e0e42179a9a3d9caa67f4f.
+> diff --git a/pkgs/by-name/ra/ramparts/package.nix b/pkgs/by-name/ra/ramparts/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    owner = "getjavelin";
+> +    repo = "ramparts";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-+MVVO9KV0Iej+jBdYpSMLHBwGYpvOqyKOuG78GIwaX0=";
+> +  };
+> +
+> +  cargoLock.lockFile = ./Cargo.lock;
+> +
+
+This is taken care of by the upstream in the current release.  Please see the force-push.
