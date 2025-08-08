@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix compiler-rt builds for Android
-Date: Fri, 08 Aug 2025 18:01:06 +0000
-Message-ID: <431477.rc2263698503@nixpkgs.nixlore.dev>
-In-Reply-To: <431477.patch.462b7326d13e@nixpkgs.nixlore.dev>
-References: <431477@nixpkgs.nixlore.dev> <431477.patch.462b7326d13e@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 18:07:17 +0000
+Message-ID: <431477.rc2263709691@nixpkgs.nixlore.dev>
+In-Reply-To: <431477.rc2263698503@nixpkgs.nixlore.dev>
+References: <431477@nixpkgs.nixlore.dev> <431477.rc2263698503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2263698503
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2263709691
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                  # `libxcrypt` fails to build without compiler-rt
 > +                  # See: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2263654078
 
-Do we understand the reason?
+Not fully. I'll explain what I think it is in that thread.
