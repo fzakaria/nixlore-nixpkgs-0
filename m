@@ -1,30 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ctrld: init at 1.4.5
-Date: Fri, 08 Aug 2025 17:56:38 +0000
-Message-ID: <431210.rc2263687287@nixpkgs.nixlore.dev>
-In-Reply-To: <431210.patch.502fc5e329ba@nixpkgs.nixlore.dev>
-References: <431210@nixpkgs.nixlore.dev> <431210.patch.502fc5e329ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix compiler-rt builds for Android
+Date: Fri, 08 Aug 2025 18:01:06 +0000
+Message-ID: <431477.rc2263698503@nixpkgs.nixlore.dev>
+In-Reply-To: <431477.patch.462b7326d13e@nixpkgs.nixlore.dev>
+References: <431477@nixpkgs.nixlore.dev> <431477.patch.462b7326d13e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431210#discussion_r2263687287
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2263698503
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ct/ctrld/package.nix b/pkgs/by-name/ct/ctrld/package.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+> @@ -512,7 +514,13 @@ let
 > [...]
-> +buildGoModule (finalAttrs: {
-> +  pname = "ctrld";
-> +  version = "1.4.5";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Control-D-Inc";
-> +    repo = "ctrld";
-> +    rev = "v${finalAttrs.version}";
+>                else if args.stdenv.hostPlatform.useLLVM or false then
+> -                overrideCC args.stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx
+> +                if args.stdenv.hostPlatform.isAndroid then
+> +                  # compiler-rt-no-libc isn't needed for compiler-rt-libc's build on Android
+> +                  overrideCC args.stdenv buildLlvmTools.clangNoCompilerRtWithLibc
+> +                else
+> +                  # `libxcrypt` fails to build without compiler-rt
+> +                  # See: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2263654078
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
-use tag for a tag
+Do we understand the reason?
