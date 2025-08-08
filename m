@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] homepage-dashboard: 1.3.2 -> 1.4.6
-Date: Fri, 08 Aug 2025 12:37:25 +0000
-Message-ID: <430906.c3167745202@nixpkgs.nixlore.dev>
-In-Reply-To: <430906@nixpkgs.nixlore.dev>
-References: <430906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frr: 10.4.0 -> 10.4.1
+Date: Fri, 08 Aug 2025 14:17:30 +0000
+Message-ID: <430624.c3168113987@nixpkgs.nixlore.dev>
+In-Reply-To: <430624@nixpkgs.nixlore.dev>
+References: <430624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430906#issuecomment-3167745202
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430624#issuecomment-3168113987
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test homepage-dashboard
+@thillux you can merge this package yourself via the merge bot
