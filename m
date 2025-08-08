@@ -1,55 +1,34 @@
-From: "Jon Hermansen" <jon@jh86.org>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cypress: 14.5.3 -> 14.5.4
-Date: Fri, 08 Aug 2025 01:26:40 +0000
-Message-ID: <431901.patch.5fd354ed409d@nixpkgs.nixlore.dev>
-In-Reply-To: <431901@nixpkgs.nixlore.dev>
-References: <431901@nixpkgs.nixlore.dev>
+Subject: Re: Where should DLLs be installed?
+Date: Fri, 08 Aug 2025 01:27:03 +0000
+Message-ID: <431820.c3166292491@nixpkgs.nixlore.dev>
+In-Reply-To: <431820@nixpkgs.nixlore.dev>
+References: <431820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431901/commits/5fd354ed409d7022b0457d0e8e35eb68ac70a217
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431820#issuecomment-3166292491
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cypress/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> With Nix however, we will have multiple store objects, and so no matter what, we need to symlink DLLs from dependencies into the `win-dll-link` directory.
+>
+> A question is, if we're already doing some symlinks, should we do more symlinks?
 
-diff --git a/pkgs/by-name/cy/cypress/package.nix b/pkgs/by-name/cy/cypress/package.nix
-index c6a06f607b98..2e5b3f765932 100644
---- a/pkgs/by-name/cy/cypress/package.nix
-+++ b/pkgs/by-name/cy/cypress/package.nix
-@@ -19,19 +19,19 @@ let
-   availableBinaries = {
-     x86_64-linux = {
-       platform = "linux-x64";
--      hash = "sha256-3zuKJ99/AJ2bG2MWs6J4YPznNeW+Cf5vkdM+wpfFZb0=";
-+      hash = "sha256-oCTpVD7W1NHWD0nJBrgtmWZZozbcJeAfr7mn/JjqdcM=";
-     };
-     aarch64-linux = {
-       platform = "linux-arm64";
--      hash = "sha256-73MtXLJLPUdrYKpdna4869f9JjDYhjlCkjKrv9qw5yk=";
-+      hash = "sha256-MIUVhWkfKN5056jhHN31h4dBcTHJI0iX+I2RbkNI80I=";
-     };
-     aarch64-darwin = {
-       platform = "darwin-arm64";
--      hash = "sha256-c8acBIdTVInl6C+BCegu91jTfc5Ug1hG7yXAvDnyuuQ=";
-+      hash = "sha256-8qvMsC+tRKK12jC2r1A54kS/PZ6q+sErvLvTkse6Kn4=";
-     };
-     x86_64-darwin = {
-       platform = "darwin-x64";
--      hash = "sha256-7pGw2AP2T4PtYhQdWzdP0oKzDCPiJqnkR70cj8382Y4=";
-+      hash = "sha256-cCLJloLcuCDgTEiMMJKY6rYiPPhZfFfqXFP5NAMhw4Q=";
-     };
-   };
-   inherit (stdenv.hostPlatform) system;
-@@ -41,7 +41,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "cypress";
--  version = "14.5.3";
-+  version = "14.5.4";
- 
-   src = fetchzip {
-     url = "https://cdn.cypress.io/desktop/${version}/${platform}/cypress.zip";
+Since no one is really running these files in situ, it seems like doing the symlinking into the final target directory is already more than is actually necessary. However, as someone who regularly distributes binaries based on our MinGW toolchain I must say that it is super handy (I can just create a tar of the `result` symlink's contents and tell tar to dereference the symlinks). Unless I'm completely wrong, it doesn't seem like the real target user is someone who is on a NixOS system but rather a person creating an artifact that they can distribute to Windows users.
+
+> I thought this was a good plan and everything was done. Well, almost. The putting of the stub libraries in `${!outputDev}/lib` was never properly implemented, which meant that the development-only stubs were getting mixed with the final artifact DLLs (no good) and bloating runtime closures. But that is not a problem in the design, that is just a problem in the execution. (Unless having two separate `..../lib` dirs will cause other problems.)
+>
+
+By no means do I have every MinGW/ucrt/ucrtAarch64 target installed, but here's a quick snapshot of where they currently keep their DLL files, for the ones I'm leveraging. Of these, currently 770 DLL files are under a `bin/` directory while only 15 of them are located in a `lib/` directory. This is likely because autotools and CMake both follow the Windows/MinGW convention of treating DLL files as an executable.
+
+https://github.com/user-attachments/assets/dc92db0d-1d75-4b40-823a-7516b82072b2
+
+And taking a major package, here's where the MinGW version of Python 3.11 puts its resulting files. Noting, of course, that it treats DLLs as executables and goes so far as to set the `+x` flag on them. This is pretty consistent, as all DLLs that I have dealt with also carry the executable flag.
+
+https://github.com/user-attachments/assets/61a39289-8a21-4ca2-ba7e-7d379b45ca86
+
+> However [@greg-hellings](https://github.com/greg-hellings) in [#366922](https://github.com/NixOS/nixpkgs/pull/366922) and [#428871](https://github.com/NixOS/nixpkgs/pull/428871) is claiming that this is _not_ a good plan. I should let him move his own points over here, rather than try to restate them. A PR doing a bunch of other (good!) changes to zlib in particular is not the right place to debate the general policy, so I am opening this issue instead so we can finally settle it.
+
+More than either particular side of this, I mostly would love for it to be written up somewhere officially as the Nixpkgs policy. If it's not, I know I'm just going to be answering the same questions on each PR. My preference is to not buck the trend of MinGW which has also been adopted by the major build frameworks. It would be a lot of post-build shifting around. And especially for files that are not really intended to be consumed inside of a Nix environment in the first place, it doesn't seem like it's worth the hassle to re-shift everything that comes out of the build tools. I remember back in the early Fedora MinGW packaging days we had to manually relocate all the DLL files to `bin/` after the install, because those tools did not yet put the libraries there. It became an effort to upstream fixes that handled it in the build tool chain. I don't know if any of those tools look for the presence of a dependent DLL at compile time - I haven't observed that behavior as they mostly care only about the stub library and leave runtime dependencies alone, so I doubt it.
