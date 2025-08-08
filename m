@@ -1,24 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zellij: 0.43.0 -> 0.43.1
-Date: Fri, 08 Aug 2025 14:16:40 +0000
-Message-ID: <432004.c3168111693@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 14:18:26 +0000
+Message-ID: <432004.c3168116594@nixpkgs.nixlore.dev>
 In-Reply-To: <432004@nixpkgs.nixlore.dev>
 References: <432004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432004#issuecomment-3168111693
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432004#issuecomment-3168116594
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-432004-to-release-25.05 origin/release-25.05
-cd .worktree/backport-432004-to-release-25.05
-git switch --create backport-432004-to-release-25.05
-git cherry-pick -x 67216908b352d4f2f1adf6211fbc0dca07a2e53c
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432004`
+Commit: `67216908b352d4f2f1adf6211fbc0dca07a2e53c`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zellij
+- zmate
