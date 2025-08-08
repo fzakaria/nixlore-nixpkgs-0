@@ -1,57 +1,70 @@
-From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
+From: "Max" <max@privatevoid.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ninja: remove impure dependency on /bin/sh
-Date: Fri, 08 Aug 2025 18:22:49 +0000
-Message-ID: <432064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ninja: remove impure dependency on /bin/sh
+Date: Fri, 08 Aug 2025 18:22:50 +0000
+Message-ID: <432064.patch.0c0992bb9931@nixpkgs.nixlore.dev>
+In-Reply-To: <432064@nixpkgs.nixlore.dev>
+References: <432064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432064/commits/0c0992bb993108c67f33e795112441885cd87099
 X-GitHub-Login: max-privatevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead, `sh` is now looked up on `PATH`. Same idea as #120501
-
-I've built `systemdMinimal`, which uses ninja, on this branch to test it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../0001-spawn-sh-instead-of-bin-sh.patch     | 27 +++++++++++++++++++
+ pkgs/by-name/ni/ninja/package.nix             |  5 +++-
+ 2 files changed, 31 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ni/ninja/0001-spawn-sh-instead-of-bin-sh.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432064
-base-commit: af22617c6fb13c2cd2f0c207924237bfe4261931
+diff --git a/pkgs/by-name/ni/ninja/0001-spawn-sh-instead-of-bin-sh.patch b/pkgs/by-name/ni/ninja/0001-spawn-sh-instead-of-bin-sh.patch
+new file mode 100644
+index 000000000000..452f4deb69f4
+--- /dev/null
++++ b/pkgs/by-name/ni/ninja/0001-spawn-sh-instead-of-bin-sh.patch
+@@ -0,0 +1,27 @@
++From cf438f7a3ab2e70b06ec12653d1111e35084733f Mon Sep 17 00:00:00 2001
++From: Max <max@privatevoid.net>
++Date: Fri, 8 Aug 2025 18:20:48 +0200
++Subject: [PATCH] spawn sh instead of /bin/sh
++
++---
++ src/subprocess-posix.cc | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/src/subprocess-posix.cc b/src/subprocess-posix.cc
++index 0e62b3b..c1c31aa 100644
++--- a/src/subprocess-posix.cc
+++++ b/src/subprocess-posix.cc
++@@ -129,8 +129,8 @@ bool Subprocess::Start(SubprocessSet* set, const string& command) {
++   if (err != 0)
++     Fatal("posix_spawnattr_setflags: %s", strerror(err));
++ 
++-  const char* spawned_args[] = { "/bin/sh", "-c", command.c_str(), NULL };
++-  err = posix_spawn(&pid_, "/bin/sh", &action, &attr,
+++  const char* spawned_args[] = { "sh", "-c", command.c_str(), NULL };
+++  err = posix_spawnp(&pid_, "sh", &action, &attr,
++         const_cast<char**>(spawned_args), environ);
++   if (err != 0)
++     Fatal("posix_spawn: %s", strerror(err));
++-- 
++2.50.1
++
+diff --git a/pkgs/by-name/ni/ninja/package.nix b/pkgs/by-name/ni/ninja/package.nix
+index 2be38addad58..b2d143cbc63d 100644
+--- a/pkgs/by-name/ni/ninja/package.nix
++++ b/pkgs/by-name/ni/ninja/package.nix
+@@ -52,8 +52,11 @@ stdenv.mkDerivation (finalAttrs: {
+     libxslt.bin
+   ];
+ 
++  patches = [
++    ./0001-spawn-sh-instead-of-bin-sh.patch
++  ]
+   # TODO: remove together with ninja 1.11
+-  patches = lib.optionals (lib.versionOlder finalAttrs.version "1.12") [
++  ++ lib.optionals (lib.versionOlder finalAttrs.version "1.12") [
+     (fetchpatch {
+       name = "ninja1.11-python3.13-compat.patch";
+       url = "https://github.com/ninja-build/ninja/commit/9cf13cd1ecb7ae649394f4133d121a01e191560b.patch";
