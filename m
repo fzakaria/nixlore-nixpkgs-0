@@ -1,15 +1,19 @@
-From: "bdim404" <bdim404@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/0]_gemini-cli:_0.1.14_=E2=80=94>_0.1.17?=
-Date: Fri, 08 Aug 2025 13:13:35 +0000
-Message-ID: <431966.closed.1754658815@nixpkgs.nixlore.dev>
-In-Reply-To: <431966@nixpkgs.nixlore.dev>
-References: <431966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.augment-vim: from 0.25.1 to 0.34.0 & change the followed branch from master to prerelease
+Date: Fri, 08 Aug 2025 13:14:06 +0000
+Message-ID: <432005.r3100787006@nixpkgs.nixlore.dev>
+In-Reply-To: <432005@nixpkgs.nixlore.dev>
+References: <432005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431966
-X-GitHub-Login: bdim404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432005#pullrequestreview-3100787006
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Makes sense. Thanks!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
