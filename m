@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: caddy.withPlugins + protomaps/go-pmtiles/caddy
-Date: Wed, 06 Aug 2025 10:25:33 +0000
-Message-ID: <430090.c3159264638@nixpkgs.nixlore.dev>
-In-Reply-To: <430090@nixpkgs.nixlore.dev>
-References: <430090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.backtesting: 0.6.4 -> 0.6.5
+Date: Fri, 08 Aug 2025 04:21:58 +0000
+Message-ID: <430075.merged.1754626918@nixpkgs.nixlore.dev>
+In-Reply-To: <430075@nixpkgs.nixlore.dev>
+References: <430075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430090#issuecomment-3159264638
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430075
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record, what they are doing is totally alright. Caddy module's dependencies can be managed in the root go.mod or Caddy module's directory. Having mod/sum files inside the module directory will just be more convenient for our use case.
+Merged into master as d0e5de6aa4bedfc01dd8a19c9922c21057ca59ff.
