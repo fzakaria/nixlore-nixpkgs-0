@@ -1,26 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix compiler-rt builds for Android
-Date: Fri, 08 Aug 2025 15:40:52 +0000
-Message-ID: <431477.rc2263308501@nixpkgs.nixlore.dev>
-In-Reply-To: <431477.rc2257541307@nixpkgs.nixlore.dev>
-References: <431477@nixpkgs.nixlore.dev> <431477.rc2257541307@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 15:42:26 +0000
+Message-ID: <431477.rc2263311533@nixpkgs.nixlore.dev>
+In-Reply-To: <431477.rc2257546725@nixpkgs.nixlore.dev>
+References: <431477@nixpkgs.nixlore.dev> <431477.rc2257546725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2263308501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2263311533
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-> @@ -141,7 +141,11 @@ stdenv.mkDerivation (finalAttrs: {
->        url = "https://github.com/llvm/llvm-project/pull/99837/commits/14ae0a660a38e1feb151928a14f35ff0f4487351.patch";
->        hash = "sha256-JykABCaNNhYhZQxCvKiBn54DZ5ZguksgCHnpdwWF2no=";
->        relative = "compiler-rt";
-> -    });
-> +    })
-> +    ++ lib.optional (!haveLibc && isAndroid) [
-> +      # conditional for now to not cause mass rebuilds
-> +      ./no-libc-android.patch
+> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+> @@ -512,7 +514,14 @@ let
+> [...]
+> -                overrideCC args.stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx
+> +                if args.stdenv.hostPlatform.isAndroid then
+> +                  # There's a hacky approach to build compiler-rt-no-libc on
+> +                  # aarch64-android, but libunwind fails.
+> +                  # But these aren't required for compiler-rt-libc's build, so let's skip them.
+> +                  overrideCC args.stdenv buildLlvmTools.clangNoCompilerRtWithLibc
+> +                else
+> +                  # TODO: make this not use compiler-rt-no-libc either? will cause rebuilds.
 
-Great! Please link that PR in a comment.
+Are you able to do that testing?
