@@ -1,51 +1,38 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/50] perlPackages.TypesDateTime: init at 0.002
-Date: Fri, 08 Aug 2025 17:24:21 +0000
-Message-ID: <432054.patch.c57899f2e4da@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/50] perlPackages.MathCartesianProduct: init at 1.009
+Date: Fri, 08 Aug 2025 17:24:22 +0000
+Message-ID: <432054.patch.255bc5c92cb6@nixpkgs.nixlore.dev>
 In-Reply-To: <432054@nixpkgs.nixlore.dev>
 References: <432054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/c57899f2e4da4439519147c90f01c0fa3f188213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/255bc5c92cb67f1d8e40b521794a8854b783c8ab
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a665eb85aa9c..c7bc27202c1e 100644
+index c7bc27202c1e..fafd5eedfc34 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -37884,6 +37884,35 @@ with self;
+@@ -20966,6 +20966,22 @@ with self;
      };
    };
  
-+  TypesDateTime = buildPerlPackage {
-+    pname = "Types-DateTime";
-+    version = "0.002";
++  MathCartesianProduct = buildPerlModule {
++    pname = "Math-Cartesian-Product";
++    version = "1.009";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TO/TOBYINK/Types-DateTime-0.002.tar.gz";
-+      hash = "sha256-rNS7tVzI466nYFLN65QwHrh1OxiCDcOXldOu3Mqqip0=";
++      url = "mirror://cpan/authors/id/P/PR/PRBRENAN/Math-Cartesian-Product-1.009.tar.gz";
++      hash = "sha256-0L8k5WquvkfJ220Jwle8O/WvLQ1p8GD+M8GAqccZnzI=";
 +    };
-+    propagatedBuildInputs = [
-+      DateTime
-+      DateTimeLocale
-+      DateTimeTimeZone
-+      ModuleRuntime
-+      TypeTiny
-+    ];
-+    checkInputs = [
-+      DateTimeFormatISO8601
-+      Moose
-+      TestModern
-+    ];
 +    meta = {
-+      description = "Type constraints and coercions for datetime objects";
-+      homepage = "https://github.com/tobyink/p5-types-datetime";
++      description = "Generate the Cartesian product of zero or more lists";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
@@ -53,6 +40,6 @@ index a665eb85aa9c..c7bc27202c1e 100644
 +    };
 +  };
 +
-   TypesSerialiser = buildPerlPackage {
-     pname = "Types-Serialiser";
-     version = "1.01";
+   MathBigInt = buildPerlPackage {
+     pname = "Math-BigInt";
+     version = "1.999842";
