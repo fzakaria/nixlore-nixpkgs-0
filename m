@@ -1,22 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
-Date: Fri, 08 Aug 2025 07:44:43 +0000
-Message-ID: <431612.rc2262193071@nixpkgs.nixlore.dev>
-In-Reply-To: <431612.rc2261282900@nixpkgs.nixlore.dev>
-References: <431612@nixpkgs.nixlore.dev> <431612.rc2261282900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kor: 0.6.2 -> 0.6.3
+Date: Fri, 08 Aug 2025 07:46:54 +0000
+Message-ID: <431865.r3099795801@nixpkgs.nixlore.dev>
+In-Reply-To: <431865@nixpkgs.nixlore.dev>
+References: <431865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#discussion_r2262193071
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431865#pullrequestreview-3099795801
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
-> @@ -10,6 +10,7 @@
->    stdenv,
->    zlib,
->    xz,
-> +  withPtScotch ? !stdenv.hostPlatform.isMusl,
+Approved.
 
-What the hell is `petscPackages`? This is the first time i am hearing about it.
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>
