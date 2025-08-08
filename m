@@ -1,43 +1,44 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/50] perlPackages.CryptCamellia: init at 2.02
-Date: Fri, 08 Aug 2025 17:24:01 +0000
-Message-ID: <432054.patch.c0ea516d1078@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/50] perlPackages.CryptCamellia_PP: init at 0.02
+Date: Fri, 08 Aug 2025 17:24:02 +0000
+Message-ID: <432054.patch.2a43b99ea2e5@nixpkgs.nixlore.dev>
 In-Reply-To: <432054@nixpkgs.nixlore.dev>
 References: <432054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/c0ea516d10784de68f812923340b946176a6aa23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/2a43b99ea2e57b7902a92a214fecdf83cd67e0bf
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/top-level/perl-packages.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 69718681fcda..6f00e7bc4757 100644
+index 6f00e7bc4757..9400921e03a6 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7072,6 +7072,24 @@ with self;
+@@ -7090,6 +7090,25 @@ with self;
      };
    };
  
-+  CryptCamellia = buildPerlPackage {
-+    pname = "Crypt-Camellia";
-+    version = "2.02";
++  CryptCamellia_PP = buildPerlPackage {
++    pname = "Crypt-Camellia_PP";
++    version = "0.02";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/O/OY/OYAMA/Crypt-Camellia-2.02.tar.gz";
-+      hash = "sha256-fDo3VJF3cdmz0N/7cVDQ+yYiLk+ag8PIp3m4sAA5E9I=";
++      url = "mirror://cpan/authors/id/O/OY/OYAMA/Crypt-Camellia_PP-0.02.tar.gz";
++      hash = "sha256-cxxYMt0CdhugWN/+rRjKDbS/BoNn/DePgjncGcfjhrw=";
 +    };
++    propagatedBuildInputs = [
++      CryptCBC
++    ];
 +    meta = {
-+      description = "Perl Camellia encryption module";
++      description = "Pure Perl Camellia 128-bit block cipher module.";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
-+        gpl2Only
-+        mit
 +      ];
 +    };
 +  };
