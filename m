@@ -1,27 +1,20 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
-Date: Fri, 08 Aug 2025 08:25:07 +0000
-Message-ID: <431612.rc2262288111@nixpkgs.nixlore.dev>
-In-Reply-To: <431612.rc2262275244@nixpkgs.nixlore.dev>
-References: <431612@nixpkgs.nixlore.dev> <431612.rc2262275244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] recordbox: 0.9.3 -> 0.10.3
+Date: Fri, 08 Aug 2025 08:28:57 +0000
+Message-ID: <431954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#discussion_r2262288111
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431954
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
-> @@ -98,9 +98,12 @@ let
-> [...]
-> -    scotch = self.callPackage scotch.override { };
-> +    scotch = self.callPackage scotch.override { withPtScotch = withPtscotch; };
->      scalapack = self.callPackage scalapack.override { };
-> -    mumps = self.callPackage mumps.override { };
-> +    mumps = self.callPackage mumps.override {
-> +      withPtScotch = withPtscotch;
-> +      inherit mpiSupport;
-> +    };
+Bot-based backport to `release-25.05`, triggered by a label in #425279.
 
-i am also not super convinced `callPackage` is the best approach here, it probably should be `override`. But that is a different topic, and would balloon this PR out of proportion.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431954
+base-commit: 5c8ff8d6a76ae12f399ce646dba7aea9f0c8e6c4
