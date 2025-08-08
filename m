@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starpls: 0.1.21 -> 0.1.21 built from source
-Date: Fri, 08 Aug 2025 19:18:41 +0000
-Message-ID: <429706.merged.1754680721@nixpkgs.nixlore.dev>
-In-Reply-To: <429706@nixpkgs.nixlore.dev>
-References: <429706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lisp-modules: set lisp attrs in passthru
+Date: Fri, 08 Aug 2025 20:42:03 +0000
+Message-ID: <429897.c3169237733@nixpkgs.nixlore.dev>
+In-Reply-To: <429897@nixpkgs.nixlore.dev>
+References: <429897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429706
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429897#issuecomment-3169237733
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cbe754f699fc5f99033c713d3e385d4ed56b311.
+ah... sorry.. I have to get back to this probably next month...
