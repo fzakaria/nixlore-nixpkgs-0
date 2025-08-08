@@ -1,63 +1,104 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shadow: use /bin/sh as default shell
-Date: Fri, 08 Aug 2025 22:43:56 +0000
-Message-ID: <432117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shadow: use /bin/sh as default shell
+Date: Fri, 08 Aug 2025 22:43:57 +0000
+Message-ID: <432117.patch.494a1b4a17e5@nixpkgs.nixlore.dev>
+In-Reply-To: <432117@nixpkgs.nixlore.dev>
+References: <432117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432117/commits/494a1b4a17e5cfe30cf436c61c98f30171577c02
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop the patch and substituteInPlace in postPatch as this is much easier to maintain than a patch.
+See the comment in the code for the reason why using /bin/sh instead of
+the runtimeShell store path.
 
-See the comment in the code for the reason why using /bin/sh instead of the runtimeShell store path.
+Drop the patch and substituteInPlace in postPatch as this is much easier
+to maintain than a patch.
 
-Shadow shouldn't depend on bash to essentially bring it's own default shell. This is inherently something to be picked up from the ambient environment. Since /bin/sh is the only place that we are basically guaranteed  to have use that.
-
-Part of https://github.com/NixOS/nixpkgs/issues/428908
-
-Will only be bashless after the linux-pam changes from https://github.com/NixOS/nixpkgs/pull/429972 That's why I didn't add the usual outputChecks here.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Ldap users should now set `loginShell` to
+`/run/current-system/sw/bin/bash` if they want to retain bash as the
+default shell. If this is not set, the default shell for logins will be
+/bin/sh which can be "turned" into a normal interactive bash by typing
+"bash".
 ---
+ nixos/tests/sssd-ldap.nix                  |  1 +
+ pkgs/by-name/sh/shadow/package.nix         | 11 ++++++-----
+ pkgs/by-name/sh/shadow/runtime-shell.patch | 13 -------------
+ 3 files changed, 7 insertions(+), 18 deletions(-)
+ delete mode 100644 pkgs/by-name/sh/shadow/runtime-shell.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432117
-base-commit: 7f352f80d344940b38bc0d4e7f5f9991c3e459ea
+diff --git a/nixos/tests/sssd-ldap.nix b/nixos/tests/sssd-ldap.nix
+index 9bc991f6ddce..9d18ef64f39d 100644
+--- a/nixos/tests/sssd-ldap.nix
++++ b/nixos/tests/sssd-ldap.nix
+@@ -99,6 +99,7 @@ import ./make-test-python.nix (
+               objectClass: posixAccount
+               userPassword: ${testPassword}
+               homeDirectory: /home/${testUser}
++              loginShell: /run/current-system/sw/bin/bash
+               uidNumber: 1234
+               gidNumber: 1234
+               cn: ""
+diff --git a/pkgs/by-name/sh/shadow/package.nix b/pkgs/by-name/sh/shadow/package.nix
+index 43577e3280ea..1164d803d530 100644
+--- a/pkgs/by-name/sh/shadow/package.nix
++++ b/pkgs/by-name/sh/shadow/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  runtimeShell,
+   nixosTests,
+   autoreconfHook,
+   bison,
+@@ -49,8 +48,6 @@ stdenv.mkDerivation rec {
+     "man"
+   ];
+ 
+-  RUNTIME_SHELL = runtimeShell;
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     bison
+@@ -74,13 +71,17 @@ stdenv.mkDerivation rec {
+     ./keep-path.patch
+     # Obtain XML resources from XML catalog (patch adapted from gtk-doc)
+     ./respect-xml-catalog-files-var.patch
+-    ./runtime-shell.patch
+     ./fix-install-with-tcb.patch
+   ];
+ 
+-  # The nix daemon often forbids even creating set[ug]id files.
+   postPatch = ''
++    # The nix daemon often forbids even creating set[ug]id files
+     sed 's/^\(s[ug]idperms\) = [0-9]755/\1 = 0755/' -i src/Makefile.am
++
++    # The default shell is not defined at build time of the package. It is
++    # decided at build time of the NixOS configration. Thus, don't decide this
++    # here but just point to the location of the shell on the system.
++    substituteInPlace configure.ac --replace-fail '$SHELL' /bin/sh
+   '';
+ 
+   # `AC_FUNC_SETPGRP' is not cross-compilation capable.
+diff --git a/pkgs/by-name/sh/shadow/runtime-shell.patch b/pkgs/by-name/sh/shadow/runtime-shell.patch
+deleted file mode 100644
+index 0b2e68e330e4..000000000000
+--- a/pkgs/by-name/sh/shadow/runtime-shell.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/configure.ac b/configure.ac
+-index e4c6aaec..03883ad7 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -682,7 +682,7 @@ if test "$enable_utmpx" = "yes"; then
+- 	          [Define if utmpx should be used])
+- fi
+- 
+--AC_DEFINE_UNQUOTED(SHELL, ["$SHELL"], [The default shell.])
+-+AC_DEFINE_UNQUOTED(SHELL, ["$RUNTIME_SHELL"], [The runtime shell.])
+- 
+- AM_GNU_GETTEXT_VERSION(0.16)
+- AM_GNU_GETTEXT([external], [need-ngettext])
