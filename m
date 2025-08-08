@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.azure-mgmt-resource-deployments: init at 1.0.0b1
-Date: Fri, 08 Aug 2025 13:45:02 +0000
-Message-ID: <432016.patch.824e83d32ce0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.azure-mgmt-containerservice: 37.0.0 -> 38.0.0
+Date: Fri, 08 Aug 2025 13:45:03 +0000
+Message-ID: <432016.patch.3ba0af45548e@nixpkgs.nixlore.dev>
 In-Reply-To: <432016@nixpkgs.nixlore.dev>
 References: <432016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432016/commits/824e83d32ce0cb9df4b72279adb9e2f5c99aa583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432016/commits/3ba0af45548e59da3ae2f2d84c0f50f47532bd13
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,77 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../default.nix                               | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-mgmt-resource-deployments/default.nix
+ .../python-modules/azure-mgmt-containerservice/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-resource-deployments/default.nix b/pkgs/development/python-modules/azure-mgmt-resource-deployments/default.nix
-new file mode 100644
-index 000000000000..801fca8e5a4f
---- /dev/null
-+++ b/pkgs/development/python-modules/azure-mgmt-resource-deployments/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  wheel,
-+  azure-common,
-+  azure-mgmt-core,
-+  isodate,
-+  typing-extensions,
-+  azure-cli,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "azure-mgmt-resource-deployments";
-+  version = "1.0.0b1";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "azure_mgmt_resource_deployments";
-+    inherit version;
-+    hash = "sha256-c1m0JliCbn5/8T5tuwxJDpX8yV28oiTSuFz3GtdTXx0=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  dependencies = [
-+    azure-common
-+    azure-mgmt-core
-+    isodate
-+    typing-extensions
-+  ];
-+
-+  pythonImportsCheck = [
-+    "azure.mgmt.resource.deployments"
-+    "azure.mgmt.resource.deployments.models"
-+  ];
-+
-+  meta = {
-+    description = "Microsoft Azure Resource Deployments Management Client Library for Python";
-+    homepage = "https://pypi.org/project/azure-mgmt-resource-deployments/";
-+    license = lib.licenses.mit;
-+    maintainers = azure-cli.meta.maintainers;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 85b9b1b3553c..44552b56f24d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1530,6 +1530,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/azure-mgmt-resource-deploymentscripts
-       { };
+diff --git a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
+index cab199d3eaa4..49cc87584129 100644
+--- a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
+@@ -11,7 +11,7 @@
  
-+  azure-mgmt-resource-deployments =
-+    callPackage ../development/python-modules/azure-mgmt-resource-deployments
-+      { };
-+
-   azure-mgmt-scheduler = callPackage ../development/python-modules/azure-mgmt-scheduler { };
+ buildPythonPackage rec {
+   pname = "azure-mgmt-containerservice";
+-  version = "37.0.0";
++  version = "38.0.0";
+   pyproject = true;
  
-   azure-mgmt-search = callPackage ../development/python-modules/azure-mgmt-search { };
+   disabled = pythonOlder "3.8";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "azure_mgmt_containerservice";
+     inherit version;
+-    hash = "sha256-F02cVmGhYuxDoK95BbzxHNIJpugARaj0I31TcB0qkTs=";
++    hash = "sha256-WwIX4HZ52aIFzdqzdQFIG+kmMoFqwebd4TGi3u4vmYQ=";
+   };
+ 
+   build-system = [ setuptools ];
