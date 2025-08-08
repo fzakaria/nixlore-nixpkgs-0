@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.logs:_0.8.0_=E2=86=92_0.9.0;_refa?= =?utf-8?q?ctor_to_buildTokpkg?=
-Date: Fri, 08 Aug 2025 06:28:25 +0000
-Message-ID: <430848.c3166721463@nixpkgs.nixlore.dev>
-In-Reply-To: <430848@nixpkgs.nixlore.dev>
-References: <430848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] updating hyprshade to 4.0.0
+Date: Fri, 08 Aug 2025 06:32:23 +0000
+Message-ID: <430611.closed.1754634743@nixpkgs.nixlore.dev>
+In-Reply-To: <430611@nixpkgs.nixlore.dev>
+References: <430611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430848#issuecomment-3166721463
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430611
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl @ulrikstrid  could you help resolve this argumentation with the direction y’all want OCaml packages to go?
+Closed without merging.
