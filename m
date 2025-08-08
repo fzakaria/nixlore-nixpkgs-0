@@ -1,17 +1,21 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ollama: build failure (regression) on aarch64-darwin
-Date: Fri, 08 Aug 2025 13:21:30 +0000
-Message-ID: <431464.c3167891678@nixpkgs.nixlore.dev>
-In-Reply-To: <431464@nixpkgs.nixlore.dev>
-References: <431464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/open-webui: try to fix the database readonly issue
+Date: Fri, 08 Aug 2025 13:23:48 +0000
+Message-ID: <431395.c3167897698@nixpkgs.nixlore.dev>
+In-Reply-To: <431395@nixpkgs.nixlore.dev>
+References: <431395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431464#issuecomment-3167891678
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431395#issuecomment-3167897698
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about applying [the patch offered to upstream](https://github.com/ollama/ollama/issues/11795#issuecomment-3165903544) to fix builds on darwin?
+I unfortunately also have no idea why this change suddenly seems to work.
 
-I feel that it's better to mark it as broken for now and it sounds like they are fixing it upstream. So I will leave it to the ollama team to fix this then doing a patch then later removing the patch because it's not used anymore is just a waste of time personally.
+When testing this PR, I noticed, new data (databases, etc.) would be saved and written under `/var/lib/open-webui/data` (as per DATA_DIR). This prompted me to test the behaviour with upgrading as well. And lo and behold, it worked.
+
+https://github.com/NixOS/nixpkgs/issues/430433#issuecomment-3148711073 mentions, that it was just to match [upstream defaults](https://docs.openwebui.com/getting-started/env-configuration#directories).
+
+Happy to test anything if wanted. 👍
