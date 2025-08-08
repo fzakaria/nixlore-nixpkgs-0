@@ -1,47 +1,58 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/50] perlPackages.DBDCassandra: init at 0.57
-Date: Fri, 08 Aug 2025 17:23:55 +0000
-Message-ID: <432054.patch.2b6be5b41c16@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/50] perlPackages.RedisFast: init at 0.37
+Date: Fri, 08 Aug 2025 17:23:56 +0000
+Message-ID: <432054.patch.d898007e6872@nixpkgs.nixlore.dev>
 In-Reply-To: <432054@nixpkgs.nixlore.dev>
 References: <432054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/2b6be5b41c16fef525086bd9f86809c8ed7606ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/d898007e68722f79d4d362d74bc30d4c3bda521f
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/top-level/perl-packages.nix | 36 ++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 37c94b37bc66..e2a724ddce98 100644
+index e2a724ddce98..dbc2c1cfcf42 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9762,6 +9762,31 @@ with self;
+@@ -29807,6 +29807,42 @@ with self;
      };
    };
  
-+  DBDCassandra = buildPerlPackage {
-+    pname = "DBD-Cassandra";
-+    version = "0.57";
++  RedisFast = buildPerlModule {
++    pname = "Redis-Fast";
++    version = "0.37";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TV/TVDW/DBD-Cassandra-0.57.tar.gz";
-+      hash = "sha256-098XDQbDrhgIaPfYHgAMABVjRQlIn7YPx/SeYmsaRmU=";
++      url = "mirror://cpan/authors/id/S/SH/SHOGO/Redis-Fast-0.37.tar.gz";
++      hash = "sha256-9FZctiL4YR5K0q/eSAw1mAmVywZLfsUvk0/8wE2D1eI=";
 +    };
++    buildInputs = [
++      pkgs.openssl
++      FileWhich
++      ModuleBuildXSUtil
++    ];
 +    propagatedBuildInputs = [
-+      CassandraClient
-+      DBI
-+      DevelGlobalDestruction
++      TryTiny
++      IOSocketSSL
 +    ];
 +    checkInputs = [
-+      RefUtil
++      pkgs.redis
++      ParallelForkManager
++      TestDeep
++      TestFatal
++      TestLeakTrace
++      TestSharedFork
++      TestTCP
++      TestUNIXSock
 +    ];
 +    meta = {
-+      description = "DBI database backend for Cassandra";
-+      homepage = "https://github.com/tvdw/perl-dbd-cassandra";
++      description = "Perl binding for Redis database";
++      homepage = "https://github.com/shogo82148/Redis-Fast";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
@@ -49,6 +60,6 @@ index 37c94b37bc66..e2a724ddce98 100644
 +    };
 +  };
 +
-   DBDCSV = buildPerlPackage {
-     pname = "DBD-CSV";
-     version = "0.60";
+   RefUtil = buildPerlPackage {
+     pname = "Ref-Util";
+     version = "0.204";
