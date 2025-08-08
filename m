@@ -1,34 +1,21 @@
-From: "valentinegb" <valentinegb@users.noreply.github.com>
+From: "bdim404" <bdim404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.88.0 -> 1.89.0
-Date: Fri, 08 Aug 2025 15:16:41 +0000
-Message-ID: <431899.c3168277237@nixpkgs.nixlore.dev>
-In-Reply-To: <431899@nixpkgs.nixlore.dev>
-References: <431899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.1.14 -> 0.1.18
+Date: Fri, 08 Aug 2025 15:18:03 +0000
+Message-ID: <432020.c3168280858@nixpkgs.nixlore.dev>
+In-Reply-To: <432020@nixpkgs.nixlore.dev>
+References: <432020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431899#issuecomment-3168277237
-X-GitHub-Login: valentinegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#issuecomment-3168280858
+X-GitHub-Login: bdim404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-llvm fails to build on aarch64-darwin for me so I can't even get to building rustc, but I think that's just because I'm on a beta version of macOS. Not sure if there's anything I can do about that.
+> There are still 2 occurrences of the version attribute, this is wrong.
+> 
+> How about a different approach here? You're doing that to get the a revision ID, how about doing like in here?
+> 
+> https://github.com/NixOS/nixpkgs/blob/9e4218613d3bf5601aef760f4301997183198294/pkgs/by-name/gl/glab/package.nix#L24
 
-```
-********************
-Failed Tests (1):
-  LLVM-Unit :: TargetParser/./TargetParserTests/HostTest/getMacOSHostVersion
-
-
-Testing Time: 3225.17s
-
-Total Discovered Tests: 61827
-  Skipped          :    32 (0.05%)
-  Unsupported      :  2552 (4.13%)
-  Passed           : 59063 (95.53%)
-  Expectedly Failed:   179 (0.29%)
-  Failed           :     1 (0.00%)
-FAILED: [code=1] CMakeFiles/check-all /tmp/nix-build-llvm-19.1.7.drv-0/llvm-src-19.1.7/llvm/build/CMakeFiles/check-all
-cd /tmp/nix-build-llvm-19.1.7.drv-0/llvm-src-19.1.7/llvm/build && /nix/store/fnkxpb3jq5rpaj4m7h5zmbcw6lqad61q-python3-3.13.5-env/bin/python3.13 /tmp/nix-build>
-ninja: build stopped: subcommand failed.
-```
+The version number is used in two places in package.nix: once as the tag for fetchFromGitHub, and once as the version attribute for the package. This is not a mistake—Nix needs the tag to fetch the correct source code, and the version attribute to declare the package version.
