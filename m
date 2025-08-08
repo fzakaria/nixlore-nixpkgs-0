@@ -1,44 +1,85 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "christo-auer" <christo-auer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emmylua-doc-cli: 0.10.0 -> 0.11.0
-Date: Fri, 08 Aug 2025 17:08:47 +0000
-Message-ID: <432050.patch.4ce19d45cc8f@nixpkgs.nixlore.dev>
-In-Reply-To: <432050@nixpkgs.nixlore.dev>
-References: <432050@nixpkgs.nixlore.dev>
+Subject: opencode: libstdc++.so.6: cannot open shared object file when using bash tool
+Date: Fri, 08 Aug 2025 17:08:57 +0000
+Message-ID: <432051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432050/commits/4ce19d45cc8fe78acffcda39a850cac2dcdf45b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432051
+X-GitHub-Login: christo-auer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/em/emmylua-doc-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/em/emmylua-doc-cli/package.nix b/pkgs/by-name/em/emmylua-doc-cli/package.nix
-index 740ede7c14f1..03d11fdd46f0 100644
---- a/pkgs/by-name/em/emmylua-doc-cli/package.nix
-+++ b/pkgs/by-name/em/emmylua-doc-cli/package.nix
-@@ -6,18 +6,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "emmylua_doc_cli";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "EmmyLuaLs";
-     repo = "emmylua-analyzer-rust";
-     tag = finalAttrs.version;
--    hash = "sha256-Fvg3G0C/YECDEWZ4mDC5b8qocWvyDJ9KdLYNtwIu0+I=";
-+    hash = "sha256-HbjGOvK/b7SyhNF/Jff0SgJdOfSbzjkDkqQwuflOABA=";
-   };
- 
-   buildAndTestSubdir = "crates/emmylua_doc_cli";
- 
--  cargoHash = "sha256-MIGYx1qMxsCCq3QkFeOuKbM4w/sJ2K0T+SRIDJQjf/8=";
-+  cargoHash = "sha256-3x71VNWCTFb75STx8w/T++dLo1s2FwNhFm+lyZHS7qI=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+- Unstable (25.11)
+
+### Describe the bug
+
+when the LLM is trying to use the bash tool, it fails with
+
+```bash
+Error [ERR_DLOPEN_FAILED]: libstdc++.so.6: cannot open shared object file: No such
+file or directory
+```
+
+### Steps to reproduce
+
+- install/launch opencode
+- tell LLM: `run ls using bash tool`
+- observe error
+
+### Expected behaviour
+
+execution of bash tool is succesful
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Error [ERR_DLOPEN_FAILED]: libstdc++.so.6: cannot open shared object file: No such
+file or directory
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.41, NixOS, 25.11 (Xantusia), 25.11.20250805.a683adc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/201v6s1hyhfb4m6flp3gqiva1yy23dvj-source`
+
+### Notify maintainers
+
+  @zestsystem @delafthi
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/432051
