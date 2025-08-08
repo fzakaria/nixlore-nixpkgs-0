@@ -1,44 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghost-cli: 1.28.1 -> 1.28.3
-Date: Fri, 08 Aug 2025 00:37:44 +0000
-Message-ID: <431893.patch.c23b976f4bf7@nixpkgs.nixlore.dev>
-In-Reply-To: <431893@nixpkgs.nixlore.dev>
-References: <431893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 138.0.3351.121 -> 139.0.3405.86
+Date: Fri, 08 Aug 2025 00:38:23 +0000
+Message-ID: <431892.c3166228426@nixpkgs.nixlore.dev>
+In-Reply-To: <431892@nixpkgs.nixlore.dev>
+References: <431892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431893/commits/c23b976f4bf7681f4991bed941bc3a126e2b2264
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431892#issuecomment-3166228426
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghost-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/ghost-cli/package.nix b/pkgs/by-name/gh/ghost-cli/package.nix
-index e2b673498be9..8bb91e624f9a 100644
---- a/pkgs/by-name/gh/ghost-cli/package.nix
-+++ b/pkgs/by-name/gh/ghost-cli/package.nix
-@@ -11,18 +11,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ghost-cli";
--  version = "1.28.1";
-+  version = "1.28.3";
- 
-   src = fetchFromGitHub {
-     owner = "TryGhost";
-     repo = "Ghost-CLI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gpOaoR/UB8ermQCXlYgoVA3h+OdUGvP6ofjlFlMHA58=";
-+    hash = "sha256-hmLEkYivIH3uNOz6umEYU+A843a7d1M31OE5RCQ9WRQ=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-4GJ6I0Iynu+/lmiKat3p/MIivVjcyxxhpXKPSOheBls=";
-+    hash = "sha256-ncZ5ULF1nE0vl+WISfEGZKtABT+pkJtWjHMkT1BjPCE=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431892`
+
+Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/16818952938
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-431892-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/n9r7hbhagjsqk0jb4j2zj7vw004zdvrw-microsoft-edge-139.0.3405.86
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- microsoft-edge
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
