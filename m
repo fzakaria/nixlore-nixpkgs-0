@@ -1,59 +1,71 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openbao: 2.3.1 -> 2.3.2
-Date: Fri, 08 Aug 2025 06:56:20 +0000
-Message-ID: <431937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openbao: 2.3.1 -> 2.3.2
+Date: Fri, 08 Aug 2025 06:56:21 +0000
+Message-ID: <431937.patch.787fd4f84b89@nixpkgs.nixlore.dev>
+In-Reply-To: <431937@nixpkgs.nixlore.dev>
+References: <431937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431937/commits/787fd4f84b89c51f286b1fc49bb8355f53ccb687
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff : https://github.com/openbao/openbao/compare/v2.3.1...v2.3.2
-Changelog : https://github.com/openbao/openbao/releases/tag/v2.3.2
-
-Need Go 1.24.6
-Wait for https://nixpk.gs/pr-tracker.html?pr=431669
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/openbao/package.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431937
-base-commit: 55abd9841e394d3149e8a895c458d7808830a7dd
+diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
+index 132f3ae08e2d..836848227e49 100644
+--- a/pkgs/by-name/op/openbao/package.nix
++++ b/pkgs/by-name/op/openbao/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch2,
+   buildGoModule,
+   installShellFiles,
+   versionCheckHook,
+@@ -14,26 +15,36 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "openbao";
+-  version = "2.3.1";
++  version = "2.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "openbao";
+     repo = "openbao";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-X0O3JwJS49yReTEIjRfk0GGzgGDUZjNadKMZXUuor/I=";
++    hash = "sha256-r3ZopogeRqsgaM/HEKlS6B0ipaDG/5mKUyzGET3P1e0=";
+   };
+ 
+-  vendorHash = "sha256-uOWLCyLCSGMTjRpPbOWlJJYKbZmkkOWnzr5o3zvRLU0=";
++  vendorHash = "sha256-D4uZmQKe4VuSpuW8JD5NOOq7Nvx8HRXzyvgzkBhsKLQ=";
+ 
+   proxyVendor = true;
+ 
++  patches = [
++    (fetchpatch2 {
++      # Temporarily revert upstream raising the min go version to 1.24.6
++      # until that go version lands from staging in master.
++      name = "revert-Bump-to-Go-1.24.6.patch";
++      url = "https://github.com/openbao/openbao/commit/85504045ecf2d343b74be2c1cda6c2c0b0d6acff.patch?full_index=1";
++      revert = true;
++      hash = "sha256-tXSnnqrNxgnJ2ya4HjLSh4e+6hdyPgKRsFsmkMNfNRU=";
++    })
++  ];
++
+   subPackages = [ "." ];
+ 
+   tags = lib.optional withHsm "hsm" ++ lib.optional withUi "ui";
+ 
+   ldflags = [
+     "-s"
+-    "-w"
+     "-X github.com/openbao/openbao/version.GitCommit=${finalAttrs.src.rev}"
+     "-X github.com/openbao/openbao/version.fullVersion=${finalAttrs.version}"
+     "-X github.com/openbao/openbao/version.buildDate=1970-01-01T00:00:00Z"
