@@ -1,48 +1,73 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tilinggallery: init at 0.3.0
-Date: Fri, 08 Aug 2025 09:48:07 +0000
-Message-ID: <431968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tilinggallery: init at 0.3.0
+Date: Fri, 08 Aug 2025 09:48:08 +0000
+Message-ID: <431968.patch.da72675b7cef@nixpkgs.nixlore.dev>
+In-Reply-To: <431968@nixpkgs.nixlore.dev>
+References: <431968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431968/commits/da72675b7cef25c3aa8fcc19d5511c170029bde8
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ti/tilinggallery/package.nix | 48 +++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/ti/tilinggallery/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431968
-base-commit: 56078c1dcc8df0f31c07f7f06a23d79bda722bba
+diff --git a/pkgs/by-name/ti/tilinggallery/package.nix b/pkgs/by-name/ti/tilinggallery/package.nix
+new file mode 100644
+index 000000000000..9ba4ffa3bfbd
+--- /dev/null
++++ b/pkgs/by-name/ti/tilinggallery/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  fontconfig,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "tiling-gallery";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "roothch";
++    repo = "TilingGallery";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-k6AHNvizXitrdY/K13B/eVBCvdmfVou7Zv3tslHA4T8=";
++  };
++
++  cargoHash = "sha256-xr+gVDaxGtu7U/HaJoFXzNztvp+LNYAGuMqKA9QyXHg=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ fontconfig ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLI tool for generating aperiodic tilings";
++    longDescription = ''
++      Tiling Gallery is a Rust-based CLI tool for generating SVG
++      images of two types of aperiodic tilings:
++
++      - Penrose tiling using the De Bruijn pentagrid method Pinwheel
++
++      - tiling with recursive triangle subdivision
++
++      This project is ideal for generating mathematical and artistic
++      patterns based on non-periodic tilings.
++    '';
++    homepage = "https://github.com/roothch/TilingGallery";
++    changelog = "https://github.com/roothch/TilingGallery/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "tiling-gallery";
++  };
++})
