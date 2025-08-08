@@ -1,19 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "bdim404" <bdim404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] matrix-authentication-service: 0.19.0 -> 0.20.0
-Date: Fri, 08 Aug 2025 18:08:29 +0000
-Message-ID: <431676.r3101779662@nixpkgs.nixlore.dev>
-In-Reply-To: <431676@nixpkgs.nixlore.dev>
-References: <431676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.1.14 -> 0.1.18
+Date: Fri, 08 Aug 2025 18:09:54 +0000
+Message-ID: <432020.c3168911699@nixpkgs.nixlore.dev>
+In-Reply-To: <432020@nixpkgs.nixlore.dev>
+References: <432020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431676#pullrequestreview-3101779662
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#issuecomment-3168911699
+X-GitHub-Login: bdim404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you! Built on x86_64-linux and aarch64-linux.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+I don't know why, but the same packages-lock file works fine when I use the local one, but fails when I fetch it. Also, the modified package.nix file cannot be built successfully. Only my original configuration works. I need to look into this further.
