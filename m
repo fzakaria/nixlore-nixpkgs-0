@@ -1,60 +1,50 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/50] perlPackages.ApacheSessionBrowseable: init at 1.3.17
-Date: Fri, 08 Aug 2025 17:23:57 +0000
-Message-ID: <432054.patch.c8da897f8947@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/50] perlPackages.CBORXS: init at 1.87
+Date: Fri, 08 Aug 2025 17:23:58 +0000
+Message-ID: <432054.patch.7ef08e85c2e3@nixpkgs.nixlore.dev>
 In-Reply-To: <432054@nixpkgs.nixlore.dev>
 References: <432054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/c8da897f8947dad7e687db0f73371f452a853df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/7ef08e85c2e3025e8e84ab83250de143b692a8ae
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ pkgs/top-level/perl-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index dbc2c1cfcf42..a05e01942564 100644
+index a05e01942564..32ce900f7f69 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1054,6 +1054,37 @@ with self;
+@@ -4371,6 +4371,27 @@ with self;
      };
    };
  
-+  ApacheSessionBrowseable = buildPerlModule {
-+    pname = "Apache-Session-Browseable";
-+    version = "1.3.17";
++  CBORXS = buildPerlPackage {
++    pname = "CBOR-XS";
++    version = "1.87";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/G/GU/GUIMARD/Apache-Session-Browseable-1.3.17.tar.gz";
-+      hash = "sha256-QE3Mk91hkKXe1R8EGVlJQCRCSomW2vWL1X0oLtnYtzY=";
++      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/CBOR-XS-1.87.tar.gz";
++      hash = "sha256-6sFecwqvYS7dnt9x5qqVRlNhG65aEEO5YK/1qbHlcf8=";
 +    };
-+    propagatedBuildInputs = [
-+      ApacheSession
-+      DBDCassandra
-+      DBI
-+      JSON
-+      RedisFast
-+      perlldap
++    buildInputs = [
++      CanaryStability
++      ExtUtilsMakeMaker
 +    ];
-+    checkInputs = [
-+      DBDPg
-+      DBDSQLite
-+      DBDmysql
-+      DBI
-+      Redis
++    propagatedBuildInputs = [
++      commonsense
++      TypesSerialiser
 +    ];
 +    meta = {
-+      description = "Add index and search methods to Apache::Session";
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
++      description = "Concise Binary Object Representation (CBOR, RFC7049)";
++      license = [ ];
 +    };
 +  };
 +
-   ApacheTest = buildPerlPackage {
-     pname = "Apache-Test";
-     version = "1.43";
+   CDB_File = buildPerlPackage {
+     pname = "CDB_File";
+     version = "1.05";
