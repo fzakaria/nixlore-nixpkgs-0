@@ -1,53 +1,52 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gfortran:_disable_`-Werror`_on_non=E2=80=90GCC_plat?= =?utf-8?q?forms_for_now?=
-Date: Fri, 08 Aug 2025 15:28:45 +0000
-Message-ID: <432030@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gfortran:_disable_`-Werror`_on_non=E2=80=90GCC_plat?= =?utf-8?q?forms_for_now?=
+Date: Fri, 08 Aug 2025 15:28:46 +0000
+Message-ID: <432030.patch.0314e8819e27@nixpkgs.nixlore.dev>
+In-Reply-To: <432030@nixpkgs.nixlore.dev>
+References: <432030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432030/commits/0314e8819e279fc4116f2be83fa2d2e35ce95e39
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../compilers/gcc/common/configure-flags.nix  | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432030
-base-commit: 4f5a5cff52856b0cd5e1f50bced71624290ff9dc
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index 7afc8ca9079f..1b5215115e36 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -299,11 +299,24 @@ let
+         [
+           "--disable-libsanitizer"
+         ]
+-    ++ lib.optionals targetPlatform.isAlpha [
+-      # Workaround build failures like:
+-      #   cc1: error: fp software completion requires '-mtrap-precision=i' [-Werror]
+-      "--disable-werror"
+-    ];
++    ++
++      lib.optionals
++        (
++          # The build extracts `-fmacro-prefix-map` options from
++          # `cc-wrapper` and passes them along to the built Fortran
++          # compiler, which prints warnings about them, which breaks
++          # the build.
++          #
++          # TODO: Someone please fix this to do things that make sense.
++          (!stdenv.cc.isGNU && langFortran)
++
++          # Workaround build failures like:
++          #   cc1: error: fp software completion requires '-mtrap-precision=i' [-Werror]
++          || targetPlatform.isAlpha
++        )
++        [
++          "--disable-werror"
++        ];
+ 
+ in
+ configureFlags
