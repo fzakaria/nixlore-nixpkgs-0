@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] codex: 0.14.0 -> 0.19.0
-Date: Fri, 08 Aug 2025 13:33:12 +0000
-Message-ID: <431955.r3100857334@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 13:33:32 +0000
+Message-ID: <431955.merged.1754660012@nixpkgs.nixlore.dev>
 In-Reply-To: <431955@nixpkgs.nixlore.dev>
 References: <431955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431955#pullrequestreview-3100857334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431955
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 58ef21e6dd25c82c08a1cd39378319cdbf4b4e14.
