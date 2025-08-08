@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polyml: 5.9.1 -> 5.9.2
-Date: Fri, 08 Aug 2025 13:37:39 +0000
-Message-ID: <432014.patch.4454940477a6@nixpkgs.nixlore.dev>
-In-Reply-To: <432014@nixpkgs.nixlore.dev>
-References: <432014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.49.0 -> 0.54.0 + split up + relicense
+Date: Fri, 08 Aug 2025 13:38:03 +0000
+Message-ID: <431976.c3167947097@nixpkgs.nixlore.dev>
+In-Reply-To: <431976@nixpkgs.nixlore.dev>
+References: <431976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432014/commits/4454940477a67aa1c123853fb6387b947da6fc38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431976#issuecomment-3167947097
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/polyml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
-index b93840c44d1e..c3c78d99990a 100644
---- a/pkgs/development/compilers/polyml/default.nix
-+++ b/pkgs/development/compilers/polyml/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "polyml";
--  version = "5.9.1";
-+  version = "5.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "polyml";
-     repo = "polyml";
-     rev = "v${version}";
--    sha256 = "sha256-72wm8dt+Id59A5058mVE5P9TkXW5/LZRthZoxUustVA=";
-+    sha256 = "sha256-dHP5XNoLcFIqASfZVWu3MtY3B3H66skEl8ohlwTGyyM=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431976`
+Commit: `f9c4ffbf82996d0e570277b08e3c94c90a72bfa5`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 7 packages built:
+
+- netbird
+- netbird-management
+- netbird-relay
+- netbird-signal
+- netbird-ui
+- netbird-upload
+- nixpkgs-manual
