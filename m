@@ -1,18 +1,15 @@
-From: "alper-han" <alper-han@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: add FHS support
-Date: Fri, 08 Aug 2025 16:53:33 +0000
-Message-ID: <431116.c3168696039@nixpkgs.nixlore.dev>
-In-Reply-To: <431116@nixpkgs.nixlore.dev>
-References: <431116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flameshot: 12.1.0-unstable-2025-05-04 -> 13.0.1
+Date: Fri, 08 Aug 2025 17:00:19 +0000
+Message-ID: <431307.c3168710426@nixpkgs.nixlore.dev>
+In-Reply-To: <431307@nixpkgs.nixlore.dev>
+References: <431307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431116#issuecomment-3168696039
-X-GitHub-Login: alper-han
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431307#issuecomment-3168710426
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/350147 & A solution is needed for Rider & Avalonia
-The user should be able to run it without having to do anything extra.
-
-Of course, I'm not saying anything about what kind of solution it will be.
+Basically make the Linux-specific dependencies in pkgs/kde actually conditional on Linux, and then possibly add more precise `meta.platforms` and make the auto-dep logic in `mkKdeDerivation` consider that (probably via `availableOn`).
