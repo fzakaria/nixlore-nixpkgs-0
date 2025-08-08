@@ -1,51 +1,62 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/50] perlPackages.namespacesweep: init at 0.006
-Date: Fri, 08 Aug 2025 17:24:33 +0000
-Message-ID: <432054.patch.a6849cfaa8b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/50] perlPackages.WebID: init at 1.927
+Date: Fri, 08 Aug 2025 17:24:34 +0000
+Message-ID: <432054.patch.af729990566b@nixpkgs.nixlore.dev>
 In-Reply-To: <432054@nixpkgs.nixlore.dev>
 References: <432054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/a6849cfaa8b2845ac4af2eaf096945194bc7f995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/af729990566b42528f9f0e4bd261ceb39d7da1d9
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ pkgs/top-level/perl-packages.nix | 40 ++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3ad2284347bc..8b7e1d31c1b7 100644
+index 8b7e1d31c1b7..4dc99cdf7a58 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -25338,6 +25338,35 @@ with self;
+@@ -38785,6 +38785,46 @@ with self;
      };
    };
  
-+  namespacesweep = buildPerlPackage {
-+    pname = "namespace-sweep";
-+    version = "0.006";
++  WebID = buildPerlPackage {
++    pname = "Web-ID";
++    version = "1.927";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/F/FR/FRIEDO/namespace-sweep-0.006.tar.gz";
-+      hash = "sha256-3pnOkVqw+TeBWA40M9fcnCWFoniWJxc7KAxgMKwLGVM=";
++      url = "mirror://cpan/authors/id/T/TO/TOBYINK/Web-ID-1.927.tar.gz";
++      hash = "sha256-7hEab/PiLgcKZS4IZ/3T2xg6SeQ2/v/B/4nKPIdsRFw=";
 +    };
++    prePatch = ''
++      substituteInPlace lib/Web/ID/Util/FindOpenSSL.pm \
++        --replace-fail "/usr/bin/openssl" "${lib.getExe pkgs.openssl}"
++    '';
 +    propagatedBuildInputs = [
-+      BHooksEndOfScope
-+      PackageStash
-+      ScalarListUtils
-+      SubIdentify
-+    ];
-+    checkInputs = [
-+      Moo
++      pkgs.openssl
++      CryptX509
++      DateTime
++      ExporterTiny
++      FileShareDir
++      ListMoreUtils
 +      Moose
-+      Mouse
-+      SubName
++      PathTiny
++      Plack
++      RDFQuery
++      RDFTrine
++      TypesDateTime
++      TypesURI
++      TypeTiny
++      URI
++      matchsimple
++      namespacesweep
 +    ];
 +    meta = {
-+      description = "Sweep up imported subs in your classes";
-+      homepage = "http://github.com/friedo/perl-namespace-sweep";
++      description = "Implementation of WebID (a.k.a. FOAF+SSL)";
++      homepage = "https://github.com/tobyink/p5-web-id";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
@@ -53,6 +64,6 @@ index 3ad2284347bc..8b7e1d31c1b7 100644
 +    };
 +  };
 +
-   NeovimExt = buildPerlPackage rec {
-     pname = "Neovim-Ext";
-     version = "0.06";
+   WWWCurl = buildPerlPackage rec {
+     pname = "WWW-Curl";
+     version = "4.17";
