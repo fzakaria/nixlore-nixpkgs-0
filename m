@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-firmware: 20250708 -> 20250808
-Date: Fri, 08 Aug 2025 12:40:20 +0000
-Message-ID: <431994.merged.1754656820@nixpkgs.nixlore.dev>
-In-Reply-To: <431994@nixpkgs.nixlore.dev>
-References: <431994@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_claude-code_0.2.109_=E2=86=92_1.0.69?=
+Date: Fri, 08 Aug 2025 12:40:23 +0000
+Message-ID: <431974.c3167754169@nixpkgs.nixlore.dev>
+In-Reply-To: <431974@nixpkgs.nixlore.dev>
+References: <431974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431994
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431974#issuecomment-3167754169
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04d778ad667378fad69bf31dcfb9eff4bd3cc379.
+Sounds reasonable! I tried to create an automatic port PR which failed (see: https://github.com/NixOS/nixpkgs/pull/431864#issuecomment-3167744097). I'll create a PR to back-port when I find some time, or someone else is free to and I can review.
