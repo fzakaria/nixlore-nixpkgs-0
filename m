@@ -1,15 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "elafarge" <elafarge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/0]_gemini-cli:_0.1.14_=E2=80=94>_0.1.17?=
-Date: Fri, 08 Aug 2025 13:20:08 +0000
-Message-ID: <431966.c3167888104@nixpkgs.nixlore.dev>
-In-Reply-To: <431966@nixpkgs.nixlore.dev>
-References: <431966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.augment-vim: from 0.25.1 to 0.34.0 & change the followed branch from master to prerelease
+Date: Fri, 08 Aug 2025 13:20:41 +0000
+Message-ID: <432005.c3167889518@nixpkgs.nixlore.dev>
+In-Reply-To: <432005@nixpkgs.nixlore.dev>
+References: <432005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431966#issuecomment-3167888104
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432005#issuecomment-3167889518
+X-GitHub-Login: elafarge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And one more tip: do not use master branch for your own commit, make your own branch
+> Makes sense. Thanks!
+
+Wow, thanks for the super-quick approval... and since you're there Gaétan... a million thanks for NixVim :heart: :heart: :heart: 
+
+Thanks to you (and Nix in general), I finally have a durable, robust & easy way to organize my Neovim configuration in a way that helps me keep up with the pace at which the NeoVim ecosystem evolves :raised_hands: :raised_hands: .
