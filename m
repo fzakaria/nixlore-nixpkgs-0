@@ -1,55 +1,103 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3.pkgs.pykulersky: 0.5.8 -> 0.6.0
-Date: Fri, 08 Aug 2025 22:09:46 +0000
-Message-ID: <432112.patch.25f73edbe205@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.pysnooz: fix bleak 1.0.0 compat
+Date: Fri, 08 Aug 2025 22:09:47 +0000
+Message-ID: <432112.patch.d3e1b7e11dfe@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/25f73edbe2050e1035a2c16e0be265a8c3770998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/d3e1b7e11dfee5cd2521749ac3d9d52c3e882a50
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/emlove/pykulersky/compare/0.5.8...0.6.0
 ---
- .../python-modules/pykulersky/default.nix          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../python-modules/pysnooz/bleak-compat.patch | 39 +++++++++++++++++++
+ .../python-modules/pysnooz/default.nix        | 15 ++++---
+ 2 files changed, 49 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pysnooz/bleak-compat.patch
 
-diff --git a/pkgs/development/python-modules/pykulersky/default.nix b/pkgs/development/python-modules/pykulersky/default.nix
-index 2af5ad5c402b..1a543582d2af 100644
---- a/pkgs/development/python-modules/pykulersky/default.nix
-+++ b/pkgs/development/python-modules/pykulersky/default.nix
-@@ -7,24 +7,24 @@
-   pytest-asyncio,
-   pytest-mock,
-   pytestCheckHook,
--  pythonOlder,
-+  setuptools,
- }:
- 
+diff --git a/pkgs/development/python-modules/pysnooz/bleak-compat.patch b/pkgs/development/python-modules/pysnooz/bleak-compat.patch
+new file mode 100644
+index 000000000000..1f5c1c2ed070
+--- /dev/null
++++ b/pkgs/development/python-modules/pysnooz/bleak-compat.patch
+@@ -0,0 +1,39 @@
++diff --git a/tests/test_api.py b/tests/test_api.py
++index 3289252..30388b2 100644
++--- a/tests/test_api.py
+++++ b/tests/test_api.py
++@@ -25,7 +25,7 @@ DBUS_ERROR_UNKNOWN = BleakDBusError("org.bluez.Error.SomethingNotHandled", [])
++ @pytest.fixture()
++ def mock_client() -> MockSnoozClient:
++     return MockSnoozClient(
++-        BLEDevice("Snooz-ABCD", "00:00:00:00:12:34", [], 0), SnoozDeviceModel.ORIGINAL
+++        BLEDevice("Snooz-ABCD", "00:00:00:00:12:34", []), SnoozDeviceModel.ORIGINAL
++     )
++ 
++ 
++diff --git a/tests/test_device.py b/tests/test_device.py
++index f24a7c6..38240e4 100644
++--- a/tests/test_device.py
+++++ b/tests/test_device.py
++@@ -127,7 +127,7 @@ def snooz(
++     model_name = (
++         MODEL_NAME_BREEZ if model == SnoozDeviceModel.BREEZ else MODEL_NAME_SNOOZ
++     )
++-    device = BLEDevice("AA:BB:CC:DD:EE:FF", f"{model_name}-EEFF", [], 0)
+++    device = BLEDevice("AA:BB:CC:DD:EE:FF", f"{model_name}-EEFF", [])
++     password = "AABBCCDDEEFF"
++     adv_data = SnoozAdvertisementData(
++         model,
++diff --git a/tests/test_testing.py b/tests/test_testing.py
++index d8ce6f2..7a1002d 100644
++--- a/tests/test_testing.py
+++++ b/tests/test_testing.py
++@@ -22,7 +22,7 @@ from pysnooz.testing import MockSnoozClient, MockSnoozDevice
++ 
++ from . import SUPPORTED_MODELS
++ 
++-TEST_BLE_DEVICE = BLEDevice("00:00:00:00:AB:CD", "Snooz-ABCD", [], 0)
+++TEST_BLE_DEVICE = BLEDevice("00:00:00:00:AB:CD", "Snooz-ABCD", [])
++ 
++ 
++ @pytest.mark.asyncio
+diff --git a/pkgs/development/python-modules/pysnooz/default.nix b/pkgs/development/python-modules/pysnooz/default.nix
+index 7a0d35c59c9d..5edc25c0c78d 100644
+--- a/pkgs/development/python-modules/pysnooz/default.nix
++++ b/pkgs/development/python-modules/pysnooz/default.nix
+@@ -20,7 +20,7 @@
  buildPythonPackage rec {
-   pname = "pykulersky";
--  version = "0.5.8";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.6";
-+  version = "0.6.0";
+   pname = "pysnooz";
+   version = "0.10.0";
+-  format = "pyproject";
 +  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "emlove";
-     repo = "pykulersky";
-     rev = version;
--    hash = "sha256-BaGcsHlQpuEnUn8OgSUsJi2q89vFl7vpkinviKnUZJk=";
-+    hash = "sha256-YHGEDAsbQN3sYu7mdVUbb3xX7FMnR0xAhXkvf7Ok7qs=";
+   disabled = pythonOlder "3.9";
+ 
+@@ -31,15 +31,20 @@ buildPythonPackage rec {
+     hash = "sha256-jOXmaJprU35sdNRrBBx/YUyiDyyaE1qodWksXkTSEe0=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
++  patches = [
++    # https://github.com/AustinBrunkhorst/pysnooz/pull/20
++    ./bleak-compat.patch
++  ];
 +
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace 'transitions = "^0.8.11"' 'transitions = ">=0.8.11"' \
+-      --replace 'Events = "^0.4"' 'Events = ">=0.4"'
++      --replace-fail 'transitions = "^0.8.11"' 'transitions = ">=0.8.11"' \
++      --replace-fail 'Events = "^0.4"' 'Events = ">=0.4"'
+   '';
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
 +  dependencies = [
      bleak
-     click
-   ];
+     bleak-retry-connector
+     bluetooth-sensor-state-data
