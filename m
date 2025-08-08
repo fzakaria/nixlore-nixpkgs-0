@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wrrrzr" <wrrrzr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313: 3.13.5 -> 3.13.6
-Date: Fri, 08 Aug 2025 12:54:15 +0000
-Message-ID: <431722.c3167790495@nixpkgs.nixlore.dev>
-In-Reply-To: <431722@nixpkgs.nixlore.dev>
-References: <431722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/byedpi: init
+Date: Fri, 08 Aug 2025 12:57:37 +0000
+Message-ID: <431963.rc2262904252@nixpkgs.nixlore.dev>
+In-Reply-To: <431963.rc2262865808@nixpkgs.nixlore.dev>
+References: <431963@nixpkgs.nixlore.dev> <431963.rc2262865808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431722#issuecomment-3167790495
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431963#discussion_r2262904252
+X-GitHub-Login: wrrrzr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied https://github.com/Python-Markdown/markdown/commit/23c301de28e12426408656efdfa153b11d4ff558.patch on python-updates.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -27392,6 +27392,12 @@
+> [...]
+>      name = "Woze Parrot";
+>    };
+> +  wozrer = {
+> +    name = "wozrer";
+> +    email = "wozrer@proton.me";
+> +    github = "wrrrzr";
+> +    githubId = 161970349;
+> +  };
 
-And currently looking into https://github.com/django/django/pull/19639.
+Thanks for review, i did what you asked
