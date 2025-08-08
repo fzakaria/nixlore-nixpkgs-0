@@ -1,19 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/byedpi: init
-Date: Fri, 08 Aug 2025 17:01:50 +0000
-Message-ID: <431963.r3101598624@nixpkgs.nixlore.dev>
-In-Reply-To: <431963@nixpkgs.nixlore.dev>
-References: <431963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
+Date: Fri, 08 Aug 2025 17:01:55 +0000
+Message-ID: <431612.rc2263568149@nixpkgs.nixlore.dev>
+In-Reply-To: <431612.rc2261280960@nixpkgs.nixlore.dev>
+References: <431612@nixpkgs.nixlore.dev> <431612.rc2261280960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431963#pullrequestreview-3101598624
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#discussion_r2263568149
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
+> @@ -24,28 +25,39 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    nativeBuildInputs = [
+>      cmake
+>      gfortran
+> +    bison
+> +    flex
+> +  ]
+> +  ++ lib.optionals withPtScotch [
+> +    mpi
 
-So far, looks great. Thank you for the contribution :pray:
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+i also tried around a bit and neither `MPI_HOME` as cmakeFlag or environment variable nor `MPI_C_LIBRARIES` and `MPI_C_ADDITIONAL_INCLUDE_DIRS` seem to work
