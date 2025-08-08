@@ -1,80 +1,43 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] matrix-alertmanager-receiver: 2025.5.21 -> 2025.7.2
-Date: Fri, 08 Aug 2025 19:34:33 +0000
-Message-ID: <432078.patch.3281ce4c62d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] matrix-alertmanager-receiver: 2025.7.2 -> 2025.7.23
+Date: Fri, 08 Aug 2025 19:34:34 +0000
+Message-ID: <432078.patch.f1ac10c981c3@nixpkgs.nixlore.dev>
 In-Reply-To: <432078@nixpkgs.nixlore.dev>
 References: <432078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432078/commits/3281ce4c62d607c607df8e8bc22e358c1517c349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432078/commits/f1ac10c981c38fb90870689ade3ff5f2ef6be114
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9e90ad6b301d05677ad8a17090c20d8517959917)
+(cherry picked from commit f31b95e344ea8c08582b1a3e3ea647878ae67738)
 ---
- .../matrix-alertmanager-receiver/package.nix  | 28 ++++++++++++-------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-index 83f4095e941e..653e69d6cf86 100644
+index 653e69d6cf86..9f8fb9fcee57 100644
 --- a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
 +++ b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-@@ -1,28 +1,36 @@
- {
-   lib,
--  buildGo124Module,
-+  buildGoModule,
-   fetchFromGitHub,
-+  versionCheckHook,
-   nix-update-script,
- }:
+@@ -8,16 +8,16 @@
  
--buildGo124Module rec {
-+buildGoModule (finalAttrs: {
+ buildGoModule (finalAttrs: {
    pname = "matrix-alertmanager-receiver";
--  version = "2025.5.21";
-+  version = "2025.7.2";
+-  version = "2025.7.2";
++  version = "2025.7.23";
  
    src = fetchFromGitHub {
      owner = "metio";
      repo = "matrix-alertmanager-receiver";
--    tag = version;
--    hash = "sha256-W0dvaJ1o43un5UskAmpKomZjIHiclOoiOkxGawP0fyk=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Dz2oP3lNxO75Lqmke0WprvI1yuuQIv3HffNxMYCSJso=";
+     tag = finalAttrs.version;
+-    hash = "sha256-Dz2oP3lNxO75Lqmke0WprvI1yuuQIv3HffNxMYCSJso=";
++    hash = "sha256-DkltZsWcCFLMDzTMxDv+amwbTVNHxpQVBtgpnTJOFsU=";
    };
  
--  vendorHash = "sha256-ZM7qA73fPPRgs378uDQoYs32e7i8LmBjqZ7RjzWEW28=";
-+  vendorHash = "sha256-+tkxK3h6N45XA4OvdNYrRFNbqJLGflY2v8oF36Gpwm4=";
-+
-+  env.CGO_ENABLED = "0";
+-  vendorHash = "sha256-+tkxK3h6N45XA4OvdNYrRFNbqJLGflY2v8oF36Gpwm4=";
++  vendorHash = "sha256-6N0G0JGFp+dIUyTFHwpp526QmVZlp071NX+H6CB0uVE=";
  
-   ldflags = [
-     "-s"
--    "-w"
--    "-X main.matrixAlertmanagerReceiverVersion=${version}"
-+    "-X main.matrixAlertmanagerReceiverVersion=${finalAttrs.version}"
-+  ];
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-   ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
+   env.CGO_ENABLED = "0";
  
-   passthru = {
-     updateScript = nix-update-script { };
-@@ -31,9 +39,9 @@ buildGo124Module rec {
-   meta = {
-     description = "Alertmanager client that forwards alerts to a Matrix room";
-     homepage = "https://github.com/metio/matrix-alertmanager-receiver";
--    changelog = "https://github.com/metio/matrix-alertmanager-receiver/releases/tag/${version}";
-+    changelog = "https://github.com/metio/matrix-alertmanager-receiver/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ liberodark ];
-     mainProgram = "matrix-alertmanager-receiver";
-   };
--}
-+})
