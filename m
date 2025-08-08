@@ -1,53 +1,42 @@
-From: "janvotava" <janvotava@users.noreply.github.com>
+From: "Jan Votava" <votava@deployment.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timoni: 0.25.1 -> 0.25.2
-Date: Fri, 08 Aug 2025 07:57:12 +0000
-Message-ID: <431948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timoni: 0.25.1 -> 0.25.2
+Date: Fri, 08 Aug 2025 07:57:13 +0000
+Message-ID: <431948.patch.049d4a76494a@nixpkgs.nixlore.dev>
+In-Reply-To: <431948@nixpkgs.nixlore.dev>
+References: <431948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431948/commits/049d4a76494af00c3c223e91a0b65763f2d22792
 X-GitHub-Login: janvotava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ti/timoni/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431948
-base-commit: 67bb48c4c8e327417d6d5aa7e538244b209e852b
+diff --git a/pkgs/by-name/ti/timoni/package.nix b/pkgs/by-name/ti/timoni/package.nix
+index 98bdda4b15c2..5d56c991b8c7 100644
+--- a/pkgs/by-name/ti/timoni/package.nix
++++ b/pkgs/by-name/ti/timoni/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "timoni";
+-  version = "0.25.1";
++  version = "0.25.2";
+ 
+   src = fetchFromGitHub {
+     owner = "stefanprodan";
+     repo = "timoni";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-iTVTlxMCLHTXQj3I+nDHhE5w4fDaaM7p52wuvZY2uy4=";
++    hash = "sha256-u59+FGBURP3p1zosZU+6IfCZMHl4plrf/8/FUUgj/qw=";
+   };
+ 
+-  vendorHash = "sha256-JFJZguXpPrLbIC5lzvcOMDv5n2K7OoNXKJvWWcNOzKc=";
++  vendorHash = "sha256-bWhXhZJHdiWY/Yz0l2VAPKJrMVb9XbvVEGPNZIQtvFQ=";
+ 
+   subPackages = [ "cmd/timoni" ];
+   nativeBuildInputs = [ installShellFiles ];
