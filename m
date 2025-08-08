@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.midea-local: 6.3.0 -> 6.4.0
-Date: Fri, 08 Aug 2025 22:09:32 +0000
-Message-ID: <432112.patch.3b812abc4eba@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] home-assistant-custom-components.midea_ac_lan: 0.6.8 -> 0.6.9
+Date: Fri, 08 Aug 2025 22:09:33 +0000
+Message-ID: <432112.patch.ec5324111055@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/3b812abc4ebae2c754f35e1c6be5259a759727d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/ec532411105577f4bf5954814b81389fd132e8dd
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/midea-lan/midea-local/releases/tag/v6.4.0
+https://github.com/wuwentao/midea_ac_lan/releases/tag/v0.6.9
 ---
- pkgs/development/python-modules/midea-local/default.nix | 4 ++--
+ .../home-assistant/custom-components/midea_ac_lan/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/midea-local/default.nix b/pkgs/development/python-modules/midea-local/default.nix
-index 98d9cd483c26..3d438efcab5a 100644
---- a/pkgs/development/python-modules/midea-local/default.nix
-+++ b/pkgs/development/python-modules/midea-local/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "midea-local";
--  version = "6.3.0";
-+  version = "6.4.0";
-   pyproject = true;
+diff --git a/pkgs/servers/home-assistant/custom-components/midea_ac_lan/package.nix b/pkgs/servers/home-assistant/custom-components/midea_ac_lan/package.nix
+index a44ccbed54c9..d2fa3dc53326 100644
+--- a/pkgs/servers/home-assistant/custom-components/midea_ac_lan/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/midea_ac_lan/package.nix
+@@ -8,13 +8,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "wuwentao";
+   domain = "midea_ac_lan";
+-  version = "0.6.8";
++  version = "0.6.9";
  
    src = fetchFromGitHub {
-     owner = "midea-lan";
-     repo = "midea-local";
+     inherit owner;
+     repo = domain;
      tag = "v${version}";
--    hash = "sha256-J044JyRrpig2RmX39tvxBbjFExFouK3++0mvaPN+8To=";
-+    hash = "sha256-jeQ5PXkKxVz041VJ58lJVpqIoj1Y054VADFtnutddg4=";
+-    hash = "sha256-y78Leb+XxEpijP7XbmjDGSD2RArfxlSgdtXkeYggxto=";
++    hash = "sha256-pPPJFs4earRbh6ovR57k9xgZtrYN0L26eupOoFuBVz8=";
    };
  
-   build-system = [ setuptools ];
+   dependencies = [ midea-local ];
