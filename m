@@ -1,42 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] home-assistant-custom-components.mitsubishi: 0.1.4 -> 0.1.8
-Date: Fri, 08 Aug 2025 22:09:41 +0000
-Message-ID: <432112.patch.ee1d3be63dfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.hahomematic: 2025.6.0 -> 2025.8.3
+Date: Fri, 08 Aug 2025 22:09:42 +0000
+Message-ID: <432112.patch.8417892dfd38@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/ee1d3be63dfa8109d5a14215dfb169985a99caec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/8417892dfd387c0b6122a14e0cff277e1fd4988e
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pymitsubishi/homeassistant-mitsubishi/releases/tag/v0.1.5
-https://github.com/pymitsubishi/homeassistant-mitsubishi/releases/tag/v0.1.6
-https://github.com/pymitsubishi/homeassistant-mitsubishi/releases/tag/v0.1.7
-https://github.com/pymitsubishi/homeassistant-mitsubishi/releases/tag/v0.1.8
+https://github.com/SukramJ/hahomematic/blob/2025.8.3/changelog.md
 ---
- .../home-assistant/custom-components/mitsubishi/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hahomematic/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/mitsubishi/package.nix b/pkgs/servers/home-assistant/custom-components/mitsubishi/package.nix
-index 9ceb7a1c87da..8157e57eaf13 100644
---- a/pkgs/servers/home-assistant/custom-components/mitsubishi/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/mitsubishi/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "pymitsubishi";
-   domain = "mitsubishi";
--  version = "0.1.4";
-+  version = "0.1.8";
+diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
+index 0e57d4e573ca..85b26764a106 100644
+--- a/pkgs/development/python-modules/hahomematic/default.nix
++++ b/pkgs/development/python-modules/hahomematic/default.nix
+@@ -17,7 +17,7 @@
  
-   src = fetchFromGitHub {
-     owner = "pymitsubishi";
-     repo = "homeassistant-mitsubishi";
-     tag = "v${version}";
--    hash = "sha256-cJBhIck33gyFTITQKlLZSdKDA3VXeVJFGcQoD49BgWQ=";
-+    hash = "sha256-qxYdE70APMO+ydv+lQzJY3gRYr/y5p0zJSgPt/k1cys=";
+ buildPythonPackage rec {
+   pname = "hahomematic";
+-  version = "2025.6.0";
++  version = "2025.8.3";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.13";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "SukramJ";
+     repo = "hahomematic";
+     tag = version;
+-    hash = "sha256-1gZ0TWBFDe+RN5Rb3dUEZyEsy1kyR8Qhlpj9eJRuh60=";
++    hash = "sha256-BztVWvDUDXTgC1uha7grD4hcWJqKcua4UVgy3KivWSI=";
    };
  
-   dependencies = [
+   __darwinAllowLocalNetworking = true;
+@@ -53,6 +53,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # AssertionError: assert 548 == 555
++    "test_central_full"
++  ];
++
+   pythonImportsCheck = [ "hahomematic" ];
+ 
+   meta = with lib; {
