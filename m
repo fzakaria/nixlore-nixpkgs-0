@@ -1,53 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python3Packages.hahomematic: 2025.6.0 -> 2025.8.3
-Date: Fri, 08 Aug 2025 22:09:42 +0000
-Message-ID: <432112.patch.8417892dfd38@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] home-assistant-custom-components.homematicip_local: 1.84.1 -> 1.85.1b2
+Date: Fri, 08 Aug 2025 22:09:43 +0000
+Message-ID: <432112.patch.dd43ede06a5e@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/8417892dfd387c0b6122a14e0cff277e1fd4988e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/dd43ede06a5ec16246442bc3aed7bd87cfa84123
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/SukramJ/hahomematic/blob/2025.8.3/changelog.md
+https://github.com/SukramJ/custom_homematic/blob/1.85.1b2/changelog.md
 ---
- pkgs/development/python-modules/hahomematic/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../custom-components/homematicip_local/package.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index 0e57d4e573ca..85b26764a106 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+index a7f6c7e1c8f5..056824f5e659 100644
+--- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+@@ -9,13 +9,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "SukramJ";
+   domain = "homematicip_local";
+-  version = "1.84.1";
++  version = "1.85.1b2";
  
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "2025.6.0";
-+  version = "2025.8.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "SukramJ";
-     repo = "hahomematic";
+     repo = "custom_homematic";
      tag = version;
--    hash = "sha256-1gZ0TWBFDe+RN5Rb3dUEZyEsy1kyR8Qhlpj9eJRuh60=";
-+    hash = "sha256-BztVWvDUDXTgC1uha7grD4hcWJqKcua4UVgy3KivWSI=";
+-    hash = "sha256-iR+y2hY8wF4flMWsh52gcupZbnaAlbwibHx1sY5JmmM=";
++    hash = "sha256-6dZKr65uGW67pExyhIYDu+3U7QmCVU9CaeUcBl2XPm4=";
    };
  
-   __darwinAllowLocalNetworking = true;
-@@ -53,6 +53,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    # AssertionError: assert 548 == 555
-+    "test_central_full"
-+  ];
-+
-   pythonImportsCheck = [ "hahomematic" ];
- 
-   meta = with lib; {
+   postPatch = ''
