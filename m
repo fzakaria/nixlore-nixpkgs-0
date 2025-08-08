@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git: packaging cleanup
-Date: Fri, 08 Aug 2025 15:06:48 +0000
-Message-ID: <432010.reopened.1754665608@nixpkgs.nixlore.dev>
-In-Reply-To: <432010@nixpkgs.nixlore.dev>
-References: <432010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tempo: 2.8.1 -> 2.8.2
+Date: Fri, 08 Aug 2025 15:10:04 +0000
+Message-ID: <432025.merged.1754665804@nixpkgs.nixlore.dev>
+In-Reply-To: <432025@nixpkgs.nixlore.dev>
+References: <432025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432010
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432025
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as d282d8667b3656e745c1015b570e07a1aaa25f95.
