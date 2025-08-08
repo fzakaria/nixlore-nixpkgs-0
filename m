@@ -1,59 +1,50 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zellij: 0.43.0 -> 0.43.1
-Date: Fri, 08 Aug 2025 13:08:06 +0000
-Message-ID: <432004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zellij: 0.43.0 -> 0.43.1
+Date: Fri, 08 Aug 2025 13:08:07 +0000
+Message-ID: <432004.patch.67216908b352@nixpkgs.nixlore.dev>
+In-Reply-To: <432004@nixpkgs.nixlore.dev>
+References: <432004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432004/commits/67216908b352d4f2f1adf6211fbc0dca07a2e53c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/zellij-org/zellij/compare/v0.43.0...v0.43.1
+
 Changelog: https://github.com/zellij-org/zellij/blob/v0.43.1/CHANGELOG.md
-
-cc @therealansh @0x4A6F @wahjava @pyrox0 @matthiasbeyer @ryan4yin
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ze/zellij/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432004
-base-commit: bf2c362f5656539f7da19d46f8a03776e33b121f
+diff --git a/pkgs/by-name/ze/zellij/package.nix b/pkgs/by-name/ze/zellij/package.nix
+index c93fe0ed1e1e..99a15c2e45ed 100644
+--- a/pkgs/by-name/ze/zellij/package.nix
++++ b/pkgs/by-name/ze/zellij/package.nix
+@@ -15,13 +15,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zellij";
+-  version = "0.43.0";
++  version = "0.43.1";
+ 
+   src = fetchFromGitHub {
+     owner = "zellij-org";
+     repo = "zellij";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VlK9ONyNQAlRqLQM62ZDCv/efJbj66DgM0P9DNhvRvk=";
++    hash = "sha256-pUExOToThqDBrNNKHh8Z+PFkijx22I7gpYXTAywlSxM=";
+   };
+ 
+   # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
+@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail ', "vendored_curl"' ""
+   '';
+ 
+-  cargoHash = "sha256-P4VabkEFBvj2YkkhXqH/JZp3m3WMKcr0qUMhdorEm1Q=";
++  cargoHash = "sha256-KWE9K7M2pelow5I2rvEZho9L0kmnSXVLDD9XBpzlEEY=";
+ 
+   env.OPENSSL_NO_VENDOR = 1;
+ 
