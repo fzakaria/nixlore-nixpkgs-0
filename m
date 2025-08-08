@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] home-assistant-custom-components.localtuya: 2025.6.0 -> 2025.7.0
-Date: Fri, 08 Aug 2025 22:09:27 +0000
-Message-ID: <432112.patch.79fcde827044@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] home-assistant-custom-components.oref_alert: 3.1.3 -> 3.2.1
+Date: Fri, 08 Aug 2025 22:09:28 +0000
+Message-ID: <432112.patch.cd6c8b88b77f@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/79fcde8270444e1b31f6dd5f1d1da22b7d595f1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/cd6c8b88b77f4372d7ecf941d6f14d067a2d317d
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xZetsubou/hass-localtuya/releases/tag/2025.7.0
+https://github.com/amitfin/oref_alert/releases/tag/v3.2.1
 ---
- .../home-assistant/custom-components/localtuya/package.nix    | 4 ++--
+ .../home-assistant/custom-components/oref_alert/package.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/localtuya/package.nix b/pkgs/servers/home-assistant/custom-components/localtuya/package.nix
-index 81214caa1a72..93da2609f447 100644
---- a/pkgs/servers/home-assistant/custom-components/localtuya/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/localtuya/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
+index 37cb64d622e3..66e9d5027e41 100644
+--- a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
+@@ -13,13 +13,13 @@
  buildHomeAssistantComponent rec {
-   owner = "xZetsubou";
-   domain = "localtuya";
--  version = "2025.6.0";
-+  version = "2025.7.0";
+   owner = "amitfin";
+   domain = "oref_alert";
+-  version = "3.1.3";
++  version = "3.2.1";
  
    src = fetchFromGitHub {
-     owner = "xZetsubou";
-     repo = "hass-localtuya";
-     rev = version;
--    hash = "sha256-P5qUvlpKwcbIERzDyImc79Gzmr1IHweH8SLM6QFhb5I=";
-+    hash = "sha256-H1/7bAjxjpw4mlzcPh0gztxw6XcSG98VPD9wE9RNrAM=";
+     owner = "amitfin";
+     repo = "oref_alert";
+     tag = "v${version}";
+-    hash = "sha256-Mr9zNq5KMuzwRAGoxi0P7ruYpKHoxy/DQWWjCisn7tA=";
++    hash = "sha256-DnxHF24YQOQoeAHNzWFd0omEStaJBeuy8Jpsqp2VkGY=";
    };
  
-   meta = with lib; {
+   dependencies = [
