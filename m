@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] payme: 1.2.3 -> 1.2.4
-Date: Fri, 08 Aug 2025 19:27:28 +0000
-Message-ID: <432076.patch.ee16c22c8abe@nixpkgs.nixlore.dev>
-In-Reply-To: <432076@nixpkgs.nixlore.dev>
-References: <432076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] matrix-alertmanager-receiver: 2025.4.23 -> 2025.5.21
+Date: Fri, 08 Aug 2025 19:27:33 +0000
+Message-ID: <432077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432076/commits/ee16c22c8abe63f9fcd347882f66509cf8250e79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432077
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/payme/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #410571.
 
-diff --git a/pkgs/by-name/pa/payme/package.nix b/pkgs/by-name/pa/payme/package.nix
-index 70df0c753a3c..10a2f21b6bb9 100644
---- a/pkgs/by-name/pa/payme/package.nix
-+++ b/pkgs/by-name/pa/payme/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "payme";
--  version = "1.2.3";
-+  version = "1.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "jovandeginste";
-     repo = "payme";
-     rev = "v${version}";
--    hash = "sha256-jkJGR6i68kNzA60T5ZOu2u+fPvZht4ssEtr8aYocGUk=";
-+    hash = "sha256-GXJjjCruDjL5+ag3aUJAHPLOvbwux9FBnyqXJ52WifE=";
-     leaveDotGit = true;
-     postFetch = ''
-       cd "$out"
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432077
+base-commit: 6fb716af691d1785c46678d698329032287a2caf
