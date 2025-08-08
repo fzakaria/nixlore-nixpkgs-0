@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.canopen: 2.3.0 -> 2.4.1
-Date: Fri, 08 Aug 2025 22:21:57 +0000
-Message-ID: <431788.c3169439883@nixpkgs.nixlore.dev>
-In-Reply-To: <431788@nixpkgs.nixlore.dev>
-References: <431788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uroman-rs: init at 0.7.0
+Date: Fri, 08 Aug 2025 22:23:20 +0000
+Message-ID: <431646.r3102255176@nixpkgs.nixlore.dev>
+In-Reply-To: <431646@nixpkgs.nixlore.dev>
+References: <431646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431788#issuecomment-3169439883
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431646#pullrequestreview-3102255176
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431788`
-Commit: `71263d016a93915a8ab3b1a1f7c20af9ece8630d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.canopen
-- python312Packages.canopen.dist
-- python313Packages.canopen
-- python313Packages.canopen.dist
+It looks like [0.4.2 was published](https://github.com/fulm-o/uroman-rs/commit/c863e49f4985a30e8eab0db70e931fb0c37c505a) in the past day. Mind updating to that latest version?
