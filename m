@@ -1,61 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pymodbus: 3.10.0 -> 3.11.0
-Date: Fri, 08 Aug 2025 06:27:59 +0000
-Message-ID: <431931.patch.6c52c38ca9bf@nixpkgs.nixlore.dev>
-In-Reply-To: <431931@nixpkgs.nixlore.dev>
-References: <431931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.huum: refactor
+Date: Fri, 08 Aug 2025 06:28:34 +0000
+Message-ID: <431930.c3166721738@nixpkgs.nixlore.dev>
+In-Reply-To: <431930@nixpkgs.nixlore.dev>
+References: <431930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431931/commits/6c52c38ca9bfd9091c33135ccabde07c8e7d6880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431930#issuecomment-3166721738
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pymodbus-dev/pymodbus/releases/tag/v3.11.0
----
- pkgs/development/python-modules/pymodbus/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
-index bcab34d61452..d6d3986506ba 100644
---- a/pkgs/development/python-modules/pymodbus/default.nix
-+++ b/pkgs/development/python-modules/pymodbus/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "pymodbus";
--  version = "3.10.0";
-+  version = "3.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pymodbus-dev";
-     repo = "pymodbus";
-     tag = "v${version}";
--    hash = "sha256-Frrx3FXtz4GCCv106t/pMpfsPSCINH74Ner+WlccbgQ=";
-+    hash = "sha256-bwTc2tzgGNcsDDeHkjq9ZeTuYLc7u76WbMvzOmzOTI4=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -70,6 +70,11 @@ buildPythonPackage rec {
-     "test_simulator"
-   ];
- 
-+  disabledTestPaths = [
-+    # Don't test the examples
-+    "examples/"
-+  ];
-+
-   meta = with lib; {
-     description = "Python implementation of the Modbus protocol";
-     longDescription = ''
-@@ -80,7 +85,7 @@ buildPythonPackage rec {
-     '';
-     homepage = "https://github.com/pymodbus-dev/pymodbus";
-     changelog = "https://github.com/pymodbus-dev/pymodbus/releases/tag/${src.tag}";
--    license = with licenses; [ bsd3 ];
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "pymodbus.simulator";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431930`
+Commit: `6f9aedc4c5e69884842117c3a9731eff73c55003`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.huum
+- python312Packages.huum
+- python312Packages.huum.dist
+- python313Packages.huum
+- python313Packages.huum.dist
