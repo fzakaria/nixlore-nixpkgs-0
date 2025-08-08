@@ -1,15 +1,17 @@
-From: "bdim404" <bdim404@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.1.14 -> 0.1.18
-Date: Fri, 08 Aug 2025 15:44:18 +0000
-Message-ID: <432020.c3168352512@nixpkgs.nixlore.dev>
-In-Reply-To: <432020@nixpkgs.nixlore.dev>
-References: <432020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.49.0 -> 0.54.0 + split up + relicense
+Date: Fri, 08 Aug 2025 15:45:04 +0000
+Message-ID: <431976.r3101293957@nixpkgs.nixlore.dev>
+In-Reply-To: <431976@nixpkgs.nixlore.dev>
+References: <431976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#issuecomment-3168352512
-X-GitHub-Login: bdim404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431976#pullrequestreview-3101293957
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+Changes requested.
+
+Please fetch the patch from upstream (https://github.com/netbirdio/netbird/pull/4309) instead of hosting a copy of the patch in `nixpkgs`.
