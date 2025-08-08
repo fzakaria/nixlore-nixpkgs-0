@@ -1,21 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dotnetCorePackages.dotnet_10.vmr
-Date: Fri, 08 Aug 2025 14:37:02 +0000
-Message-ID: <431811.c3168168396@nixpkgs.nixlore.dev>
-In-Reply-To: <431811@nixpkgs.nixlore.dev>
-References: <431811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] goresym: 3.0.2 -> 3.1.1
+Date: Fri, 08 Aug 2025 14:38:47 +0000
+Message-ID: <432024.c3168173175@nixpkgs.nixlore.dev>
+In-Reply-To: <432024@nixpkgs.nixlore.dev>
+References: <432024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431811#issuecomment-3168168396
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432024#issuecomment-3168173175
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#432003 adds an output `dotnetCorePackages.dotnet_10.vmr.debug` which should contain debug info for `libclrjit.so` et al.
+## `nixpkgs-review` result
 
-Since it's not in the binary cache, and it's unlikely to be deterministic, you'll probably have to share the corresponding debug info with the core dump, or analyse the crash yourself.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Note that if `dotnetCorePackages.dotnet_10.vmr` fails, it's going to be the runtime from `dotnetCorePackages.dotnet_10.stage0.vmr` that crashes, so you'll need to get debug info from `dotnetCorePackages.dotnet_10.stage0.vmr.debug`.
+Command: `nixpkgs-review pr 432024`
+Commit: `acd96baaa98a3241f08b0995120d1cf190f9f0f6`
 
-Unfortunately, I still haven't been able to reproduce this.  I'm using a consumer desktop system with a Ryzen 5900X and 32G of RAM.  Could you give more info about the systems you're reproducing this on?  It does seem to be the worker processes crashing, so maybe it's somehow related to concurrency.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goresym
