@@ -1,40 +1,53 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opencode: use `_api.json` produced by `models-dev` instead of `api.json`
-Date: Fri, 08 Aug 2025 07:14:21 +0000
-Message-ID: <431939.patch.a5230b17933b@nixpkgs.nixlore.dev>
-In-Reply-To: <431939@nixpkgs.nixlore.dev>
-References: <431939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat: 11.0.9 -> 11.0.10
+Date: Fri, 08 Aug 2025 07:19:09 +0000
+Message-ID: <431904.c3166829056@nixpkgs.nixlore.dev>
+In-Reply-To: <431904@nixpkgs.nixlore.dev>
+References: <431904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431939/commits/a5230b17933bf4131498cfce8c9af888285fa339
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431904#issuecomment-3166829056
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencode/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index d75e46322002..cb172fc383f2 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -114,7 +114,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   patches = [
-     # Patch `packages/opencode/src/provider/models-macro.ts` to get contents of
--    # `api.json` from the file bundled with `bun build`.
-+    # `_api.json` from the file bundled with `bun build`.
-     ./local-models-dev.patch
-   ];
- 
-@@ -126,7 +126,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postConfigure
-   '';
- 
--  env.MODELS_DEV_API_JSON = "${models-dev}/dist/api.json";
-+  env.MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
- 
-   buildPhase = ''
-     runHook preBuild
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431904`
+
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/16824412217
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tomcat (tomcat11)
+- tomcat.webapps (tomcat11.webapps)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tomcat (tomcat11)
+- tomcat.webapps (tomcat11.webapps)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat (tomcat11)
+- tomcat.webapps (tomcat11.webapps)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat (tomcat11)
+- tomcat.webapps (tomcat11.webapps)
