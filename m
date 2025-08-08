@@ -1,15 +1,16 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jenkins: 2.504.3 -> 2.516.1
-Date: Fri, 08 Aug 2025 19:53:30 +0000
-Message-ID: <427811.c3169133437@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 19:54:11 +0000
+Message-ID: <427811.c3169134712@nixpkgs.nixlore.dev>
 In-Reply-To: <427811@nixpkgs.nixlore.dev>
 References: <427811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427811#issuecomment-3169133437
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427811#issuecomment-3169134712
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are these changes backportable?
+Successfully created backport PR for `release-25.05`:
+- #432084
