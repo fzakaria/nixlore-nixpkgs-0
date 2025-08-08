@@ -1,17 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openwebrx: migrate to by-name
-Date: Fri, 08 Aug 2025 19:35:42 +0000
-Message-ID: <432006.r3101972698@nixpkgs.nixlore.dev>
-In-Reply-To: <432006@nixpkgs.nixlore.dev>
-References: <432006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avbroot: 3.17.2 -> 3.18.1
+Date: Fri, 08 Aug 2025 19:35:45 +0000
+Message-ID: <431674.r3101972800@nixpkgs.nixlore.dev>
+In-Reply-To: <431674@nixpkgs.nixlore.dev>
+References: <431674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432006#pullrequestreview-3101972698
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431674#pullrequestreview-3101972800
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
