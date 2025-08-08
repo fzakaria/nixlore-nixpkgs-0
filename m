@@ -1,34 +1,53 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode 0.3.132 -> 0.4.1
-Date: Fri, 08 Aug 2025 07:32:24 +0000
-Message-ID: <431941.c3166858852@nixpkgs.nixlore.dev>
-In-Reply-To: <431941@nixpkgs.nixlore.dev>
-References: <431941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] scikit-build-core: Add setup hook to handle cmake flags
+Date: Fri, 08 Aug 2025 07:34:05 +0000
+Message-ID: <431701.rc2262170306@nixpkgs.nixlore.dev>
+In-Reply-To: <431701.rc2261645064@nixpkgs.nixlore.dev>
+References: <431701@nixpkgs.nixlore.dev> <431701.rc2261645064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431941#issuecomment-3166858852
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431701#discussion_r2262170306
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/scikit-build-core/append-cmakeFlags.sh b/pkgs/development/python-modules/scikit-build-core/append-cmakeFlags.sh
+> @@ -0,0 +1,18 @@
+> +scikitBuildFlagsHook() {
+> +  OLD_IFS="$IFS"
+> +  IFS=';'
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> can we use local IFS, otherwise LGTM.
 
-Command: `nixpkgs-review pr 431941`
-Commit: `c2e897a78006f216f178d1b68de67966156eca27`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- opencode
+You know @qbisi I tried that initially, and encountered very hard to diagnose issues! Check this hook:
+```sh
+scikitBuildFlagsHook() {
+  local args=()
+  local IFS=';'
+  echo IFS write after setting it is \'$IFS\'
+  if [[ -n "$SKBUILD_CMAKE_ARGS" ]]; then
+    echo IFS in if statement now is \'$IFS\'
+    read -ra existing_args <<< "$SKBUILD_CMAKE_ARGS"
+    echo IFS after read -ra is \'$IFS\'
+    args+=("${existing_args[@]}")
+  else
+    echo IFS inside \'else\' is \'$IFS\'
+  fi
+  echo IFS after if statement is \'$IFS\'
+  args+=($cmakeFlags)
+  args+=("${cmakeFlagsArray[@]}")
+  echo IFS before export is \'$IFS\'
+  # Something resets IFS, so it needs to be set again
+  #local IFS=";"
+  export SKBUILD_CMAKE_ARGS="${args[*]}"
+}
+```
+I see with it:
+```
+IFS immediately after setting it is ' '
+IFS inside 'else' is ' '
+IFS after if statement is ' '
+IFS before export is ' '
+```
+And I failed to reproduce the issue in a simple Bash script.
