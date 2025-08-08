@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musializer: init at alpha2
-Date: Fri, 08 Aug 2025 21:27:16 +0000
-Message-ID: <431986.rc2264015507@nixpkgs.nixlore.dev>
-In-Reply-To: <431986.patch.558611a52d2c@nixpkgs.nixlore.dev>
-References: <431986@nixpkgs.nixlore.dev> <431986.patch.558611a52d2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: 2.3.1 -> 2.3.2
+Date: Fri, 08 Aug 2025 21:28:11 +0000
+Message-ID: <431937.merged.1754688491@nixpkgs.nixlore.dev>
+In-Reply-To: <431937@nixpkgs.nixlore.dev>
+References: <431937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431986#discussion_r2264015507
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431937
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/musializer/package.nix b/pkgs/by-name/mu/musializer/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +let
-> +  xorgDeps = with xorg; [
-> +    libX11
-> +    libXcursor
-> +    libXrandr
-> +    libXinerama
-> +    libXi
-> +  ];
-
-You can import them directly, to avoid having `with xorg;`!
+Merged into master as 65742b9d5638798fdc59060801e2d8446dbadce0.
