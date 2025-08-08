@@ -1,15 +1,15 @@
 From: "s0ssh" <s0ssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] amazon-q-cli: 1.12.7 -> 1.13.1 (#431214)
-Date: Fri, 08 Aug 2025 22:09:58 +0000
-Message-ID: <432112.patch.70c5a0e7a63a@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] tellico: 4.1.2 -> 4.1.3 (#431160)
+Date: Fri, 08 Aug 2025 22:09:59 +0000
+Message-ID: <432112.patch.b2a82f45e6d0@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/70c5a0e7a63a548377f6bb44c637332397a2527b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/b2a82f45e6d0fba1b0fb06834e7b6ce742eba4c9
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 70c5a0e7a63a548377f6bb44c637332397a2527b is a merge and has no patch of its own.]
+[nixlore: commit b2a82f45e6d0fba1b0fb06834e7b6ce742eba4c9 is a merge and has no patch of its own.]
