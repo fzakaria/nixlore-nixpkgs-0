@@ -1,22 +1,41 @@
-From: "GDBlaster" <GDBlaster@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: Delay clean service so it doesnt slow down boot
-Date: Fri, 08 Aug 2025 10:00:31 +0000
-Message-ID: <431770.rc2262520839@nixpkgs.nixlore.dev>
-In-Reply-To: <431770.rc2261134670@nixpkgs.nixlore.dev>
-References: <431770@nixpkgs.nixlore.dev> <431770.rc2261134670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyobjc-framework-Quartz: init at 11.1
+Date: Fri, 08 Aug 2025 10:02:41 +0000
+Message-ID: <431855.c3167304450@nixpkgs.nixlore.dev>
+In-Reply-To: <431855@nixpkgs.nixlore.dev>
+References: <431855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431770#discussion_r2262520839
-X-GitHub-Login: GDBlaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431855#issuecomment-3167304450
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
-> @@ -99,6 +99,7 @@ in
->          script = "exec ${lib.getExe cfg.package} clean all ${cfg.clean.extraArgs}";
->          startAt = cfg.clean.dates;
->          path = [ config.nix.package ];
-> +        after = [ "default.target" ];
+## `nixpkgs-review` result
 
-actually yeah I wrote this under the assumption it had to be comptatible with non nixos nix implementation but yes a nix standalone or home manager only setup would not eval this
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431855`
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16827531510
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyobjc-framework-Quartz
+- python312Packages.pyobjc-framework-Quartz.dist
+- python313Packages.pyobjc-framework-Quartz
+- python313Packages.pyobjc-framework-Quartz.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyobjc-framework-Quartz
+- python312Packages.pyobjc-framework-Quartz.dist
+- python313Packages.pyobjc-framework-Quartz
+- python313Packages.pyobjc-framework-Quartz.dist
