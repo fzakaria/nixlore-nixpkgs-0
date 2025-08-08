@@ -1,31 +1,24 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/byedpi: init
-Date: Fri, 08 Aug 2025 14:16:00 +0000
-Message-ID: <431963.rc2263118420@nixpkgs.nixlore.dev>
-In-Reply-To: <431963@nixpkgs.nixlore.dev>
-References: <431963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.43.0 -> 0.43.1
+Date: Fri, 08 Aug 2025 14:16:40 +0000
+Message-ID: <432004.c3168111693@nixpkgs.nixlore.dev>
+In-Reply-To: <432004@nixpkgs.nixlore.dev>
+References: <432004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431963#discussion_r2263118420
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432004#issuecomment-3168111693
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/byedpi.nix b/nixos/modules/services/networking/byedpi.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  cfg = config.services.byedpi;
-> +  params = lib.concatStringsSep " " cfg.params;
-> +in
-> +{
-> +  options.services.byedpi = {
-> +    enable = lib.mkEnableOption "the ByeDPI service";
-> +    package = lib.mkPackageOption pkgs "byedpi" { };
-> +    params = lib.mkOption {
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-and it's more idiomatic to call the option for CLI args `extraArgs`
-```suggestion
-    extraArgs = lib.mkOption {
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-432004-to-release-25.05 origin/release-25.05
+cd .worktree/backport-432004-to-release-25.05
+git switch --create backport-432004-to-release-25.05
+git cherry-pick -x 67216908b352d4f2f1adf6211fbc0dca07a2e53c
 ```
-see the same Whoami module and many more for examples
