@@ -1,13 +1,13 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] goresym: 3.0.2 -> 3.1.1
-Date: Fri, 08 Aug 2025 14:38:47 +0000
-Message-ID: <432024.c3168173175@nixpkgs.nixlore.dev>
-In-Reply-To: <432024@nixpkgs.nixlore.dev>
-References: <432024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport 25.05]: zellij: 0.42.2 -> 0.43.1
+Date: Fri, 08 Aug 2025 14:40:26 +0000
+Message-ID: <432022.c3168177513@nixpkgs.nixlore.dev>
+In-Reply-To: <432022@nixpkgs.nixlore.dev>
+References: <432022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432024#issuecomment-3168173175
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432022#issuecomment-3168177513
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 432024`
-Commit: `acd96baaa98a3241f08b0995120d1cf190f9f0f6`
+Command: `nixpkgs-review pr 432022`
+Commit: `c372e7ebb3cbc3394513f5896e1bcf8ee2da783b`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- goresym
+- zellij
