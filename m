@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.phan: 5.5.0 -> 5.5.1
-Date: Fri, 08 Aug 2025 12:49:58 +0000
-Message-ID: <431992.merged.1754657398@nixpkgs.nixlore.dev>
-In-Reply-To: <431992@nixpkgs.nixlore.dev>
-References: <431992@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/0]_gemini-cli:_0.1.14_=E2=80=94>_0.1.17?=
+Date: Fri, 08 Aug 2025 12:51:12 +0000
+Message-ID: <431966.r3100710203@nixpkgs.nixlore.dev>
+In-Reply-To: <431966@nixpkgs.nixlore.dev>
+References: <431966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431992
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431966#pullrequestreview-3100710203
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25de98e56ed0589f6f82770c4db72adcba91d97e.
+Changes requested.
+
+And a couple more tips:
+- pay attention to CI, one of the checks fails (in its log you can find the solution) 
+- do not merge inside a PR branch, it must remain linear
