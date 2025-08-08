@@ -1,50 +1,65 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "elafarge" <elafarge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zellij: 0.43.0 -> 0.43.1
-Date: Fri, 08 Aug 2025 13:08:07 +0000
-Message-ID: <432004.patch.67216908b352@nixpkgs.nixlore.dev>
-In-Reply-To: <432004@nixpkgs.nixlore.dev>
-References: <432004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.augment-vim: from 0.25.1 to 0.34.0 & change the followed branch from master to prerelease
+Date: Fri, 08 Aug 2025 13:08:22 +0000
+Message-ID: <432005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432004/commits/67216908b352d4f2f1adf6211fbc0dca07a2e53c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432005
+X-GitHub-Login: elafarge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zellij-org/zellij/compare/v0.43.0...v0.43.1
+The augment team has seemingly switched their development branch from
+`master` to `prerelease`.
 
-Changelog: https://github.com/zellij-org/zellij/blob/v0.43.1/CHANGELOG.md
+They haven't been merging anything on `master` and yet, they've been
+releasing new tags from the `prerelease` branch on a regular basis.
+
+This commit changes the tracked branch for this vim plugin from `master`
+to `prerelease` so that we get all of Augment's recent good stuff :)
+
+Last version on master is v0.25.1 while on prerelease it's v0.34.0, I have therefore
+compiled a changelog accordingly [here](https://github.com/augmentcode/augment.vim/compare/v0.25.1...v0.34.0).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ze/zellij/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zellij/package.nix b/pkgs/by-name/ze/zellij/package.nix
-index c93fe0ed1e1e..99a15c2e45ed 100644
---- a/pkgs/by-name/ze/zellij/package.nix
-+++ b/pkgs/by-name/ze/zellij/package.nix
-@@ -15,13 +15,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zellij";
--  version = "0.43.0";
-+  version = "0.43.1";
- 
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VlK9ONyNQAlRqLQM62ZDCv/efJbj66DgM0P9DNhvRvk=";
-+    hash = "sha256-pUExOToThqDBrNNKHh8Z+PFkijx22I7gpYXTAywlSxM=";
-   };
- 
-   # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
-@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail ', "vendored_curl"' ""
-   '';
- 
--  cargoHash = "sha256-P4VabkEFBvj2YkkhXqH/JZp3m3WMKcr0qUMhdorEm1Q=";
-+  cargoHash = "sha256-KWE9K7M2pelow5I2rvEZho9L0kmnSXVLDD9XBpzlEEY=";
- 
-   env.OPENSSL_NO_VENDOR = 1;
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432005
+base-commit: bf2c362f5656539f7da19d46f8a03776e33b121f
