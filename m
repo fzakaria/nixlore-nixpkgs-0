@@ -1,19 +1,42 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "landure" <landure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] firefox-bin-unwrapped: 141.0.2 -> 141.0.3
-Date: Fri, 08 Aug 2025 03:39:52 +0000
-Message-ID: <431910.r3099362297@nixpkgs.nixlore.dev>
-In-Reply-To: <431910@nixpkgs.nixlore.dev>
-References: <431910@nixpkgs.nixlore.dev>
+Subject: Re: rofi-rbw: rofi-rbw miss dependency on Typer python library.
+Date: Fri, 08 Aug 2025 03:50:23 +0000
+Message-ID: <431670.c3166473763@nixpkgs.nixlore.dev>
+In-Reply-To: <431670@nixpkgs.nixlore.dev>
+References: <431670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431910#pullrequestreview-3099362297
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431670#issuecomment-3166473763
+X-GitHub-Login: landure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+For info, ROFI_RBW_TYPER var doesn't exist in rofi-rbw code.
 
-Built and briefly tested the PR locally. LGTM.
+A working config for wayland is:
 
-Reviewed-by: jonhermansen <jonhermansen@users.noreply.github.com>
+```nix
+  home.packages = with pkgs; [
+    wtype
+  ];
+
+programs.rofi = {
+    enable = true;
+    # Modes to enable. For custom modes see man 5 rofi-script.
+    modes = [
+      "drun"
+      {
+        name = "rbw";
+        path = lib.getExe pkgs.rofi-rbw;
+      }
+    ];
+    # List of rofi plugins to be installed.
+    plugins = with pkgs; [
+      rofi-rbw
+    ];
+
+  };
+```
+
+Either xdotool or wtype should be automatically installed when installing rofi-rbw.
