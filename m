@@ -1,17 +1,35 @@
-From: "sudosubin" <sudosubin@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cursor-agent
-Date: Fri, 08 Aug 2025 16:05:10 +0000
-Message-ID: <431915.c3168423129@nixpkgs.nixlore.dev>
-In-Reply-To: <431915@nixpkgs.nixlore.dev>
-References: <431915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devspace: 6.3.15 -> 6.3.16
+Date: Fri, 08 Aug 2025 16:07:31 +0000
+Message-ID: <431636.r3101386025@nixpkgs.nixlore.dev>
+In-Reply-To: <431636@nixpkgs.nixlore.dev>
+References: <431636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431915#issuecomment-3168423129
-X-GitHub-Login: sudosubin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431636#pullrequestreview-3101386025
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I apologize, @AndrewBastin. I opened #432035 without checking if there were any open issues.
+Approved.
 
-If you have any suggestions for improvement in the pull request I created, please feel free to review or comment it. If you'd like, I'd appreciate it if you could add yourself as an additional maintainer.
+LGTM, builds and runs well :ok_hand:!
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431636`
+Commit: `c83b5a448bb9f97853b960f7a93ea50b028ce56c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devspace
+
+Reviewed-by: DarkOnion0 <DarkOnion0@users.noreply.github.com>
