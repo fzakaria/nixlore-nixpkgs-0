@@ -1,61 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.pysnmp: 7.1.16 -> 7.1.21
-Date: Fri, 08 Aug 2025 22:09:20 +0000
-Message-ID: <432112.patch.59684a9cb686@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] home-assistant.intents: 2025.6.23 -> 2025.7.30
+Date: Fri, 08 Aug 2025 22:09:21 +0000
+Message-ID: <432112.patch.ab000261ef94@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/59684a9cb68629941d3b2be9dc211a71ab19f09e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/ab000261ef94c1a9c5b04f72c0458020def17186
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lextudio/pysnmp/blob/refs/tags/v7.1.21/CHANGES.rst
+https://github.com/home-assistant/intents/releases/tag/2025.7.30
 ---
- pkgs/development/python-modules/pysnmp/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/servers/home-assistant/intents.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysnmp/default.nix b/pkgs/development/python-modules/pysnmp/default.nix
-index 3670a44d325c..e979bc82acf0 100644
---- a/pkgs/development/python-modules/pysnmp/default.nix
-+++ b/pkgs/development/python-modules/pysnmp/default.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
- 
-   # build-system
--  poetry-core,
-+  flit-core,
- 
-   # dependencies
-   pyasn1,
-@@ -19,17 +19,17 @@
+diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
+index d9292a9aec02..126ee182e4d7 100644
+--- a/pkgs/servers/home-assistant/intents.nix
++++ b/pkgs/servers/home-assistant/intents.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "pysnmp";
--  version = "7.1.16";
-+  version = "7.1.21";
+   pname = "home-assistant-intents";
+-  version = "2025.6.23";
++  version = "2025.7.30";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "lextudio";
-     repo = "pysnmp";
-     tag = "v${version}";
--    hash = "sha256-HGIbxvq4twyZavtjkf2Uu9SEFIXzPCT34lAJEeprwXU=";
-+    hash = "sha256-IbVs/fjNRDhp4a78ZbgqUOxyrlZjEwsKSlQV3+mmCjo=";
+   disabled = pythonOlder "3.9";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     repo = "intents-package";
+     rev = "refs/tags/${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-0xFa4Xz2zjN5EQVd9XafkUvroAH4AIiF/9bqFAZcJ9U=";
++    hash = "sha256-eXEZNeEWeTFFwnMuDS9HqTGmqQ23NN5WTiklhcoOWbg=";
    };
  
--  build-system = [ poetry-core ];
-+  build-system = [ flit-core ];
- 
-   dependencies = [
-     pyasn1
-@@ -71,6 +71,7 @@ buildPythonPackage rec {
-     "test_syntax_integer"
-     "test_syntax_unsigned"
-     "test_add_asn1_mib_source"
-+    "test_syntax_fixed_length_octet_string"
-   ];
- 
-   disabledTestPaths = [
+   build-system = [
