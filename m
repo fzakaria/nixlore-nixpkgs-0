@@ -1,58 +1,51 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/50] perlPackages.TestModern: init at 0.013
-Date: Fri, 08 Aug 2025 17:24:20 +0000
-Message-ID: <432054.patch.29906e582d0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/50] perlPackages.TypesDateTime: init at 0.002
+Date: Fri, 08 Aug 2025 17:24:21 +0000
+Message-ID: <432054.patch.c57899f2e4da@nixpkgs.nixlore.dev>
 In-Reply-To: <432054@nixpkgs.nixlore.dev>
 References: <432054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/29906e582d0cc41757ebecaf22fe591fe87274a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432054/commits/c57899f2e4da4439519147c90f01c0fa3f188213
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 36 ++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ pkgs/top-level/perl-packages.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 38a419427fa8..a665eb85aa9c 100644
+index a665eb85aa9c..c7bc27202c1e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -35083,6 +35083,42 @@ with self;
+@@ -37884,6 +37884,35 @@ with self;
      };
    };
  
-+  TestModern = buildPerlPackage {
-+    pname = "Test-Modern";
-+    version = "0.013";
++  TypesDateTime = buildPerlPackage {
++    pname = "Types-DateTime";
++    version = "0.002";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TO/TOBYINK/Test-Modern-0.013.tar.gz";
-+      hash = "sha256-Y+vAS3YcV0ihIQBtDiZypoNtOc+54LQt2oDIFh96EkY=";
++      url = "mirror://cpan/authors/id/T/TO/TOBYINK/Types-DateTime-0.002.tar.gz";
++      hash = "sha256-rNS7tVzI466nYFLN65QwHrh1OxiCDcOXldOu3Mqqip0=";
 +    };
 +    propagatedBuildInputs = [
-+      ExporterTiny
-+      ImportInto
++      DateTime
++      DateTimeLocale
++      DateTimeTimeZone
 +      ModuleRuntime
-+      TestAPI
-+      TestDeep
-+      TestFatal
-+      TestLongString
-+      TestPod
-+      TestPodCoverage
-+      TestVersion
-+      TestWarnings
-+      TryTiny
++      TypeTiny
 +    ];
 +    checkInputs = [
-+      LWP
++      DateTimeFormatISO8601
 +      Moose
-+      namespaceclean
++      TestModern
 +    ];
 +    meta = {
-+      description = "Precision testing for modern perl";
-+      homepage = "https://github.com/tobyink/p5-test-modern";
++      description = "Type constraints and coercions for datetime objects";
++      homepage = "https://github.com/tobyink/p5-types-datetime";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
@@ -60,6 +53,6 @@ index 38a419427fa8..a665eb85aa9c 100644
 +    };
 +  };
 +
-   TestMojibake = buildPerlPackage {
-     pname = "Test-Mojibake";
-     version = "1.3";
+   TypesSerialiser = buildPerlPackage {
+     pname = "Types-Serialiser";
+     version = "1.01";
