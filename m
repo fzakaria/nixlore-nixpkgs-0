@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chawan: 0.2.1 -> 0.2.2
-Date: Fri, 08 Aug 2025 04:19:39 +0000
-Message-ID: <429648.merged.1754626779@nixpkgs.nixlore.dev>
-In-Reply-To: <429648@nixpkgs.nixlore.dev>
-References: <429648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.rextendr: fix missing cargo
+Date: Fri, 08 Aug 2025 04:20:54 +0000
+Message-ID: <430012.c3166520502@nixpkgs.nixlore.dev>
+In-Reply-To: <430012@nixpkgs.nixlore.dev>
+References: <430012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429648
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430012#issuecomment-3166520502
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bf8ec7a89799ee92c7862eba18840b6ff6a06b6.
+The thing seems to work after pushing new changes. The closure size of cargo is about 1.5G, mostly due to rustc. This package is for development only, no need to add it in Imports/Depends. so that makes it a bit less of an issue, I think.
