@@ -1,34 +1,44 @@
 From: "t-monaghan" <tomaghan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sesh: add t-monaghan to maintainers
-Date: Fri, 08 Aug 2025 07:34:46 +0000
-Message-ID: <431945.patch.92d23e02622b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sesh: fix version command and add version check
+Date: Fri, 08 Aug 2025 07:34:47 +0000
+Message-ID: <431945.patch.b29384f7f908@nixpkgs.nixlore.dev>
 In-Reply-To: <431945@nixpkgs.nixlore.dev>
 References: <431945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431945/commits/92d23e02622b3f15919cc3081b3943dac26c9dec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431945/commits/b29384f7f908f847580682aef11e889f04656f9b
 X-GitHub-Login: t-monaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/sesh/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/se/sesh/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/se/sesh/package.nix b/pkgs/by-name/se/sesh/package.nix
-index 8c7e8dd3a897..d3c8cdaaeed1 100644
+index d3c8cdaaeed1..eda3938abb6a 100644
 --- a/pkgs/by-name/se/sesh/package.nix
 +++ b/pkgs/by-name/se/sesh/package.nix
-@@ -26,7 +26,10 @@ buildGoModule rec {
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   buildGoModule,
++  versionCheckHook,
+ }:
+ buildGoModule rec {
+   pname = "sesh";
+@@ -19,8 +20,13 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
++    "-X main.version=${version}"
+   ];
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckKeepEnvironment = [ "HOME" ];
++  doInstallCheck = true;
++
+   meta = {
+     description = "Smart session manager for the terminal";
      homepage = "https://github.com/joshmedeski/sesh";
-     changelog = "https://github.com/joshmedeski/sesh/releases/tag/${src.rev}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ gwg313 ];
-+    maintainers = with lib.maintainers; [
-+      gwg313
-+      t-monaghan
-+    ];
-     mainProgram = "sesh";
-   };
- }
