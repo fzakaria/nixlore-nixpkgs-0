@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cyclopts: 3.22.3 -> 3.22.5
-Date: Fri, 08 Aug 2025 07:29:45 +0000
-Message-ID: <431942.patch.390d2a7a8064@nixpkgs.nixlore.dev>
-In-Reply-To: <431942@nixpkgs.nixlore.dev>
-References: <431942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] corosync: apply patch for CVE-2025-30472
+Date: Fri, 08 Aug 2025 07:29:57 +0000
+Message-ID: <431943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431942/commits/390d2a7a8064139ab2d891c8616c413066df2257
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431943
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cyclopts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #420780.
 
-diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
-index adea4c8a8c2d..886923113b9f 100644
---- a/pkgs/development/python-modules/cyclopts/default.nix
-+++ b/pkgs/development/python-modules/cyclopts/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "cyclopts";
--  version = "3.22.3";
-+  version = "3.22.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "BrianPugh";
-     repo = "cyclopts";
-     tag = "v${version}";
--    hash = "sha256-QBB6HhkMLnoFAbXeKnqZ/C4b7fmH/Y7sR9YX06Cha+I=";
-+    hash = "sha256-Jts60OLapLBM9tZCPd9OtRgqyrQveUVDHTIz302cCrI=";
-   };
- 
-   build-system = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/431943
+base-commit: 5c8ff8d6a76ae12f399ce646dba7aea9f0c8e6c4
