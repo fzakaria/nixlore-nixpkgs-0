@@ -1,39 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] home-assistant-custom-components.oref_alert: 3.1.3 -> 3.2.1
-Date: Fri, 08 Aug 2025 22:09:28 +0000
-Message-ID: <432112.patch.cd6c8b88b77f@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] home-assistant-custom-lovelace-modules.card-mod: 3.5.0 -> 3.4.5
+Date: Fri, 08 Aug 2025 22:09:29 +0000
+Message-ID: <432112.patch.03cbed2da461@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/cd6c8b88b77f4372d7ecf941d6f14d067a2d317d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/03cbed2da461eaa11ce79084cec17c4732478ba8
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/amitfin/oref_alert/releases/tag/v3.2.1
+https://github.com/thomasloven/lovelace-card-mod/compare/v3.5.0...v3.4.5
 ---
- .../home-assistant/custom-components/oref_alert/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-lovelace-modules/card-mod/package.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-index 37cb64d622e3..66e9d5027e41 100644
---- a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-@@ -13,13 +13,13 @@
- buildHomeAssistantComponent rec {
-   owner = "amitfin";
-   domain = "oref_alert";
--  version = "3.1.3";
-+  version = "3.2.1";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/package.nix
+index 8a6df713f416..2aa1a3ab3ab7 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "lovelace-card-mod";
+-  version = "3.5.0";
++  version = "3.4.5";
  
    src = fetchFromGitHub {
-     owner = "amitfin";
-     repo = "oref_alert";
-     tag = "v${version}";
--    hash = "sha256-Mr9zNq5KMuzwRAGoxi0P7ruYpKHoxy/DQWWjCisn7tA=";
-+    hash = "sha256-DnxHF24YQOQoeAHNzWFd0omEStaJBeuy8Jpsqp2VkGY=";
+     owner = "thomasloven";
+     repo = "lovelace-card-mod";
+     rev = "v${version}";
+-    hash = "sha256-MjeLbo1r/PMbzDfZurZYm1fHUukHfzOx6njRgEB8rWk=";
++    hash = "sha256-yd07C3/tpnoclrztWBAVwU6Ic2a4hY45xcjmgSp/uZA=";
    };
  
-   dependencies = [
+-  npmDepsHash = "sha256-JJexFmVbDHi2JCiCpcDupzVf0xfwy+vqWILq/dLVcBo=";
++  npmDepsHash = "sha256-IjN0sBWa6y/j0x5XRvDU0F6kA9RTfKFlVsnqwBkgx2Q=";
+ 
+   installPhase = ''
+     runHook preInstall
