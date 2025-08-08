@@ -1,40 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "s0ssh" <s0ssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] postgresqlPackages.plr: 8.4.7 -> 8.4.8
-Date: Fri, 08 Aug 2025 22:10:52 +0000
-Message-ID: <432112.patch.adaab0a3f9a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] models-dev: 0-unstable-2025-08-01 -> 0-unstable-2025-08-07 (#431939)
+Date: Fri, 08 Aug 2025 22:10:53 +0000
+Message-ID: <432112.patch.ce0a8cb7b93f@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/adaab0a3f9a3e2fe71e8b47c44128b9b43786459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/ce0a8cb7b93ff5e5c8626d8df3b8d16f3f139539
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/postgres-plr/plr/blob/master/changelog.md#848---2025-05-17
----
- pkgs/servers/sql/postgresql/ext/plr.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/plr.nix b/pkgs/servers/sql/postgresql/ext/plr.nix
-index ae3f7ecaaf20..731bb75cc7d6 100644
---- a/pkgs/servers/sql/postgresql/ext/plr.nix
-+++ b/pkgs/servers/sql/postgresql/ext/plr.nix
-@@ -13,13 +13,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "plr";
--  version = "8.4.7";
-+  version = "8.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "postgres-plr";
-     repo = "plr";
-     tag = "REL${lib.replaceString "." "_" finalAttrs.version}";
--    hash = "sha256-PdvFEmtKfLT/xfaf6obomPR5hKC9F+wqpfi1heBphRk=";
-+    hash = "sha256-FLL61HsZ6WaWBP9NqrJjhMFSVyVBIpVO0wv+kXMuAaU=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+[nixlore: commit ce0a8cb7b93ff5e5c8626d8df3b8d16f3f139539 is a merge and has no patch of its own.]
