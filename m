@@ -1,20 +1,30 @@
-From: "Vuks69" <Vuks69@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
-Date: Fri, 08 Aug 2025 17:47:16 +0000
-Message-ID: <425607.c3168844467@nixpkgs.nixlore.dev>
-In-Reply-To: <425607@nixpkgs.nixlore.dev>
-References: <425607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] booklore: init at 1.18.5, nixos/booklore: init module, nixos/tests/booklore: init tests
+Date: Fri, 08 Aug 2025 18:50:15 +0000
+Message-ID: <425872.rc2263780586@nixpkgs.nixlore.dev>
+In-Reply-To: <425872.patch.247baec32e57@nixpkgs.nixlore.dev>
+References: <425872@nixpkgs.nixlore.dev> <425872.patch.247baec32e57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#issuecomment-3168844467
-X-GitHub-Login: Vuks69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425872#discussion_r2263780586
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@deftdawg - thanks for the heads up and the update script - I let myself beautify it a little.
-@normalcea - I think I've addressed all of your concerns now, let me know if anything's still off.
+> diff --git a/pkgs/by-name/bo/booklore/package.nix b/pkgs/by-name/bo/booklore/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +
+> +      runHook postInstall
+> +    '';
+> +
+> +    passthru.tests = nixosTests.booklore;
+> +
+> +    meta = {
+> +      description = "BookLore is a web app for hosting, managing, and exploring books, with support for PDFs, eBooks, reading progress, metadata, and stats";
 
-Tested the update script and building/running Kiro on x64 linux.
-
-aaand of course I forgor to format it.
+```suggestion
+      description = "Web app for hosting, managing, and exploring books, with support for PDFs, eBooks, reading progress, metadata, and stats";
+```
+Not start with the package name.
