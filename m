@@ -1,47 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] home-assistant-custom-components.solax_modbus: 2025.06.1 -> 2025.07.8b1
-Date: Fri, 08 Aug 2025 22:09:37 +0000
-Message-ID: <432112.patch.c80af08e24fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.tinytuya: 1.17.1 -> 1.17.2
+Date: Fri, 08 Aug 2025 22:09:38 +0000
+Message-ID: <432112.patch.a74c602e05f8@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/c80af08e24fbc03e906fc333183ed56980bfa6b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112/commits/a74c602e05f8bf8e5a7b6355cb7a63223c7ec379
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wills106/homeassistant-solax-modbus/releases/tag/2025.07.8b1
+https://github.com/jasonacox/tinytuya/releases/tag/v1.17.2
 ---
- .../custom-components/solax_modbus/package.nix         | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/tinytuya/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-index 7f127bd200a7..a23098e08503 100644
---- a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-@@ -8,21 +8,15 @@
- buildHomeAssistantComponent rec {
-   owner = "wills106";
-   domain = "solax_modbus";
--  version = "2025.06.1";
-+  version = "2025.07.8b1";
+diff --git a/pkgs/development/python-modules/tinytuya/default.nix b/pkgs/development/python-modules/tinytuya/default.nix
+index f19031c8fdc1..d666ea8b71e9 100644
+--- a/pkgs/development/python-modules/tinytuya/default.nix
++++ b/pkgs/development/python-modules/tinytuya/default.nix
+@@ -11,7 +11,7 @@
  
-   src = fetchFromGitHub {
-     owner = "wills106";
-     repo = "homeassistant-solax-modbus";
-     tag = version;
--    hash = "sha256-aKbd/eNzROHF4evFS4sH8+dJwj5f3xZsF4qjTzHIu9g=";
-+    hash = "sha256-6/fMAOSfdj5jTTJa8ySygeipS+5P0ZCURhmkSv/e0Sk=";
+ buildPythonPackage rec {
+   pname = "tinytuya";
+-  version = "1.17.1";
++  version = "1.17.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "jasonacox";
+     repo = "tinytuya";
+     tag = "v${version}";
+-    hash = "sha256-ivtd61r68kUP/OOIkdTjVI5FiD7QsYe6eSr2WiVF7OI=";
++    hash = "sha256-x6ZfpT3ucby95uthHX4KLLZNLWxyh6+ERDd5jb7p09g=";
    };
  
--  postPatch = ''
--    substituteInPlace custom_components/solax_modbus/payload.py --replace-fail \
--      'from pymodbus.utilities import (' \
--      'from pymodbus.pdu.pdu import ('
--  '';
--
-   dependencies = [ pymodbus ];
- 
-   meta = {
+   build-system = [ setuptools ];
