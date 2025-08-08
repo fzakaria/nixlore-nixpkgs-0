@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.fenics: drop
-Date: Fri, 08 Aug 2025 19:46:50 +0000
-Message-ID: <431840.r3101993359@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 19:46:56 +0000
+Message-ID: <431840.merged.1754682416@nixpkgs.nixlore.dev>
 In-Reply-To: <431840@nixpkgs.nixlore.dev>
 References: <431840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431840#pullrequestreview-3101993359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431840
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as d317b496284445e79db9584fe1fd050fce8cd72f.
