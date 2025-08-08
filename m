@@ -1,22 +1,63 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: Delay clean service so it doesnt slow down boot
-Date: Fri, 08 Aug 2025 12:02:09 +0000
-Message-ID: <431770.rc2262771801@nixpkgs.nixlore.dev>
-In-Reply-To: <431770.rc2261134670@nixpkgs.nixlore.dev>
-References: <431770@nixpkgs.nixlore.dev> <431770.rc2261134670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.ollama: 0.5.1 -> 0.5.3
+Date: Fri, 08 Aug 2025 12:03:04 +0000
+Message-ID: <431969.c3167646189@nixpkgs.nixlore.dev>
+In-Reply-To: <431969@nixpkgs.nixlore.dev>
+References: <431969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431770#discussion_r2262771801
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431969#issuecomment-3167646189
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
-> @@ -99,6 +99,7 @@ in
->          script = "exec ${lib.getExe cfg.package} clean all ${cfg.clean.extraArgs}";
->          startAt = cfg.clean.dates;
->          path = [ config.nix.package ];
-> +        after = [ "default.target" ];
+## `nixpkgs-review` result
 
-Doesn't seem so 😔 : https://nix-community.github.io/home-manager/options.xhtml#opt-systemd.user.enable and below
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431969`
+Commit: `ea8555c087a60e30e6b536d6d25cdf070d16a495`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 37 packages built:
+
+- frigate
+- home-assistant-component-tests.ollama
+- newelle
+- oterm
+- oterm.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llm-ollama
+- python312Packages.llm-ollama.dist
+- python312Packages.ollama
+- python312Packages.ollama.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.langchain-ollama
+- python313Packages.langchain-ollama.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llm-ollama
+- python313Packages.llm-ollama.dist
+- python313Packages.ollama
+- python313Packages.ollama.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
+- seagoat
+- seagoat.dist
+- textlsp
+- textlsp.dist
