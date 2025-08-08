@@ -1,15 +1,16 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.11.3 -> 1.11.5
-Date: Fri, 08 Aug 2025 11:29:24 +0000
-Message-ID: <431863.merged.1754652564@nixpkgs.nixlore.dev>
-In-Reply-To: <431863@nixpkgs.nixlore.dev>
-References: <431863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .git-blame-ignore-revs: add missing treewide commit
+Date: Fri, 08 Aug 2025 11:29:47 +0000
+Message-ID: <431985.c3167557085@nixpkgs.nixlore.dev>
+In-Reply-To: <431985@nixpkgs.nixlore.dev>
+References: <431985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431863
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431985#issuecomment-3167557085
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 250481b9397803bc7160913040b2faee17b8d7ed.
+Nevermind: GitHub just doesn't seem to pick it up
+https://github.com/user-attachments/assets/b073bade-654e-4a5c-ab9c-ca407d983a5b
