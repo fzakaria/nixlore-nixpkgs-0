@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-stack: 0.10.19 -> 0.10.20
-Date: Fri, 08 Aug 2025 19:55:06 +0000
-Message-ID: <431898.r3102012325@nixpkgs.nixlore.dev>
-In-Reply-To: <431898@nixpkgs.nixlore.dev>
-References: <431898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 11.66.0 -> 11.66.1
+Date: Fri, 08 Aug 2025 19:55:07 +0000
+Message-ID: <431971.merged.1754682907@nixpkgs.nixlore.dev>
+In-Reply-To: <431971@nixpkgs.nixlore.dev>
+References: <431971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431898#pullrequestreview-3102012325
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431971
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 7cc40c8fcf471f78a1d9e40047d0d55ac84d6214.
