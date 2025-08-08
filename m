@@ -1,27 +1,29 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql18Packages: fix build or mark as broken
-Date: Fri, 08 Aug 2025 08:04:05 +0000
-Message-ID: <429371.rc2262232930@nixpkgs.nixlore.dev>
-In-Reply-To: <429371.rc2262201124@nixpkgs.nixlore.dev>
-References: <429371@nixpkgs.nixlore.dev> <429371.rc2262201124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] cp2k: 2025.1 -> 2025.2, switch to CMake build
+Date: Fri, 08 Aug 2025 08:07:24 +0000
+Message-ID: <429106.rc2262240193@nixpkgs.nixlore.dev>
+In-Reply-To: <429106.patch.734dae1f8b77@nixpkgs.nixlore.dev>
+References: <429106@nixpkgs.nixlore.dev> <429106.patch.734dae1f8b77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429371#discussion_r2262232930
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429106#discussion_r2262240193
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/citus.nix b/pkgs/servers/sql/postgresql/ext/citus.nix
-> @@ -66,7 +66,12 @@ postgresqlBuildExtension (finalAttrs: {
+> diff --git a/pkgs/by-name/mc/mctc-lib/cmake.patch b/pkgs/by-name/mc/mctc-lib/cmake.patch
+> @@ -0,0 +1,29 @@
 > [...]
->      # https://www.citusdata.com/updates/v12-0/#deprecated_features
-> -    broken = lib.versionOlder postgresql.version "15";
-> +    broken =
-> +      lib.versionOlder postgresql.version "15"
-> +      ||
-> +        # PostgreSQL 18 support issue upstream: https://github.com/citusdata/citus/issues/7978
-> +        # Check after next package update.
-> +        (lib.versionAtLeast postgresql.version "18" && finalAttrs.version == "13.0.3");
+> +index 84c3498c..2da50191 100644
+> +--- a/config/template.pc
+> ++++ b/config/template.pc
+> +@@ -1,6 +1,6 @@
+> +-prefix=@CMAKE_INSTALL_PREFIX@
+> +-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+> +-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+> ++refix=@CMAKE_INSTALL_PREFIX@
 
-Sounds much better, will change it later today
+```suggestion
++prefix=@CMAKE_INSTALL_PREFIX@
+```
