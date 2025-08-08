@@ -1,15 +1,18 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uroman-rs: init at 0.7.0
-Date: Fri, 08 Aug 2025 22:23:20 +0000
-Message-ID: <431646.r3102255176@nixpkgs.nixlore.dev>
-In-Reply-To: <431646@nixpkgs.nixlore.dev>
-References: <431646@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tests.fetchtorrent.{http,magnet}-link-rqbit
+Date: Fri, 08 Aug 2025 22:25:12 +0000
+Message-ID: <432001.c3169443777@nixpkgs.nixlore.dev>
+In-Reply-To: <432001@nixpkgs.nixlore.dev>
+References: <432001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431646#pullrequestreview-3102255176
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432001#issuecomment-3169443777
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like [0.4.2 was published](https://github.com/fulm-o/uroman-rs/commit/c863e49f4985a30e8eab0db70e931fb0c37c505a) in the past day. Mind updating to that latest version?
+Seems best to disable or fix the rqbit variant sooner rather than later, so that fewer users accidentally pin the wrong hash in their FOD expressions.
+The fix will have to be a "breaking fix" for those who have recorded the wrong hash.
+
+What's a good fix? I suppose the script for rqbit could flatten one directory in $out? Or maybe something could be done with a flag?
