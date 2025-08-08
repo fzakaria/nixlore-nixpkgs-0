@@ -1,55 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "valentinegb" <valentinegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-dotnettools.csharp: 2.84.19 -> 2.87.31
-Date: Fri, 08 Aug 2025 15:12:48 +0000
-Message-ID: <432029.patch.ccd90a5627aa@nixpkgs.nixlore.dev>
-In-Reply-To: <432029@nixpkgs.nixlore.dev>
-References: <432029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.88.0 -> 1.89.0
+Date: Fri, 08 Aug 2025 15:13:17 +0000
+Message-ID: <431899.c3168268588@nixpkgs.nixlore.dev>
+In-Reply-To: <431899@nixpkgs.nixlore.dev>
+References: <431899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432029/commits/ccd90a5627aaecc881b00d4f95c8f9a2b957c8fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431899#issuecomment-3168268588
+X-GitHub-Login: valentinegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/ms-dotnettools.csharp/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> Is the only reason this is a draft that you need the builds? Next staging cycle is about to start.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
-index 5c2b46d5fe72..7d6318ca2093 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
-@@ -17,19 +17,19 @@ let
-     {
-       x86_64-linux = {
-         arch = "linux-x64";
--        hash = "sha256-2UeXsvj1W62Ath0hcNomgyQF58uCKkwr8UfjoLhOyWs=";
-+        hash = "sha256-PlA1uuudUPnKCas5brviS8ZMDweFEdti6N5fu8XCzvY=";
-       };
-       aarch64-linux = {
-         arch = "linux-arm64";
--        hash = "sha256-Qn2PFh2O3ouoH1T9pDPDKVVoowTSyKYqY+FZ579J0nU=";
-+        hash = "sha256-DyOT9AZAdW48G7SZfiFdveY9JwZDZjtT4Mp/LYY2JRk=";
-       };
-       x86_64-darwin = {
-         arch = "darwin-x64";
--        hash = "sha256-lXwkoVw/t+1A0sVPSYaCoXtOusQtCZEjACEE0bLpr14=";
-+        hash = "sha256-vew5YkrX7soPNiYO+KX5Uy2HOiJ701YWWZULtH5Aq+I=";
-       };
-       aarch64-darwin = {
-         arch = "darwin-arm64";
--        hash = "sha256-b7NaFjoAlyeW5PJc4OwnvJ18FSbcpchDjhGQPahM8tg=";
-+        hash = "sha256-rc6KVNZWNJYt8RkbqyPB4Q7aJB6jtlWMsd4UHGbqsoI=";
-       };
-     }
-     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}")
-@@ -39,7 +39,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "csharp";
-     publisher = "ms-dotnettools";
--    version = "2.84.19";
-+    version = "2.87.31";
-     inherit (extInfo) hash arch;
-   };
- 
+Yeah, sorry, I'll un-draft now ^^'
