@@ -1,55 +1,39 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] models-dev: 0-unstable-2025-08-01 -> 0-unstable-2025-08-07
-Date: Fri, 08 Aug 2025 07:53:41 +0000
-Message-ID: <431939.c3166908674@nixpkgs.nixlore.dev>
-In-Reply-To: <431939@nixpkgs.nixlore.dev>
-References: <431939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llama-swap: init at 156, nixos/llama-swap: init module
+Date: Fri, 08 Aug 2025 07:55:14 +0000
+Message-ID: <431871.rc2262214611@nixpkgs.nixlore.dev>
+In-Reply-To: <431871.rc2262018303@nixpkgs.nixlore.dev>
+References: <431871@nixpkgs.nixlore.dev> <431871.rc2262018303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431939#issuecomment-3166908674
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431871#discussion_r2262214611
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +    # can delete .git afterwards and maintain better reproducibility of the src.
+> +    leaveDotGit = true;
+> +    postFetch = ''
+> +      cd "$out"
+> +      git rev-parse HEAD > $out/COMMIT
+> +      # '0000-00-00T00:00:00Z'
+> +      date -u -d "@$(git log -1 --pretty=%ct)" "+'%Y-%m-%dT%H:%M:%SZ'" > $out/SOURCE_DATE_EPOCH
+> +      find "$out" -name .git -print0 | xargs -0 rm -rf
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+this is a common pattern.
 
-Command: `nixpkgs-review pr 431939`
-Commit: `a5230b17933bf4131498cfce8c9af888285fa339`
+```
+λ rg "\-name \.git \-print0" --count-matches | awk -F: '{s+=$2} END {print s}'
+45
+```
 
----
-### `x86_64-linux`
+https://github.com/NixOS/nixpkgs/commit/9d7932e349942db74ec2c3a7030085c77d7a3716#diff-2781420d92792cbc2471e058d776f10a032c5519459f07df791f395b9bde29f5R12-R22
 
-  :x: 1 package failed to build:
+It'll find any `.git` dirs across the whole output and is the exact command ran if you don't enable `leaveDotGit`.
+Since the intention is to: grab extra info, then go back to `leaveDotGit = false;` behavior, I'd rather keep it
 
-- opencode
-
-  :white_check_mark: 1 package built:
-
-- models-dev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- models-dev
-- opencode
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- models-dev
-- opencode
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- models-dev
-- opencode
+https://github.com/NixOS/nixpkgs/blob/67bb48c4c8e327417d6d5aa7e538244b209e852b/pkgs/build-support/fetchgit/nix-prefetch-git#L348
