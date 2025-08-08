@@ -1,30 +1,31 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomlc17: init at 250712
-Date: Fri, 08 Aug 2025 17:31:51 +0000
-Message-ID: <432041.rc2263645139@nixpkgs.nixlore.dev>
-In-Reply-To: <432041.patch.52f6dc3efc4c@nixpkgs.nixlore.dev>
-References: <432041@nixpkgs.nixlore.dev> <432041.patch.52f6dc3efc4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flytectl: init at 0.9.8
+Date: Fri, 08 Aug 2025 17:31:59 +0000
+Message-ID: <432031.rc2263645365@nixpkgs.nixlore.dev>
+In-Reply-To: <432031.patch.6e82548f5255@nixpkgs.nixlore.dev>
+References: <432031@nixpkgs.nixlore.dev> <432031.patch.6e82548f5255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432041#discussion_r2263645139
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432031#discussion_r2263645365
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tomlc17/package.nix b/pkgs/by-name/to/tomlc17/package.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/by-name/fl/flytectl/package.nix b/pkgs/by-name/fl/flytectl/package.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "cktan";
-> +    repo = "tomlc17";
-> +    tag = "R${finalAttrs.version}";
-> +    hash = "sha256-0if07Zj7Og+DBc/gxmAEHQh7QwAo8C/4S+x9IttEUjI=";
-> +  };
+> +buildGoModule rec {
+> +  pname = "flytectl";
+> +  version = "0.9.5";
 > +
-> +  dontConfigure = true;
+> +  src = fetchFromGitHub {
+> +    owner = "flyteorg";
+> +    repo = "flyte";
+> +    rev = "flytectl/v${version}";
 
-there's no `configure` in the source, the phase will get skipped without an error anyway
+If this is a tagged release, use the `tag` attribute
+
 ```suggestion
-
+    tag = "flytectl/v${finalAttrs.version}";
 ```
