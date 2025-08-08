@@ -1,53 +1,48 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cue.passthru: ensure all attrs use final overriden package
-Date: Fri, 08 Aug 2025 01:59:38 +0000
-Message-ID: <431906.patch.3ff790d0c24d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cue: add tests.cue-validation to tests
+Date: Fri, 08 Aug 2025 01:59:39 +0000
+Message-ID: <431906.patch.9a1f4b3212b9@nixpkgs.nixlore.dev>
 In-Reply-To: <431906@nixpkgs.nixlore.dev>
 References: <431906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431906/commits/3ff790d0c24d2c38cae448508c27e516f7d5deee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431906/commits/9a1f4b3212b92d7a8f9e0d14407b1dbd7e95a287
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/cue/package.nix | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ pkgs/by-name/cu/cue/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/cu/cue/package.nix b/pkgs/by-name/cu/cue/package.nix
-index fb0909a5d2ae..221b11d99ee5 100644
+index 221b11d99ee5..bd15a40265ce 100644
 --- a/pkgs/by-name/cu/cue/package.nix
 +++ b/pkgs/by-name/cu/cue/package.nix
-@@ -38,17 +38,21 @@ buildGoModule (finalAttrs: {
-       --zsh <($out/bin/cue completion zsh)
-   '';
+@@ -5,6 +5,7 @@
+   stdenv,
+   installShellFiles,
+   testers,
++  tests,
+   callPackage,
+ }:
  
--  passthru = {
--    writeCueValidator = callPackage ./validator.nix { };
--    tests = {
--      test-001-all-good = callPackage ./tests/001-all-good.nix { };
--      version = testers.testVersion {
--        package = finalAttrs.finalPackage;
--        command = "cue version";
--        version = "v${finalAttrs.version}";
-+  passthru =
-+    let
-+      cue = finalAttrs.finalPackage;
-+    in
-+    {
+@@ -41,10 +42,16 @@ buildGoModule (finalAttrs: {
+   passthru =
+     let
+       cue = finalAttrs.finalPackage;
 +      writeCueValidator = callPackage ./validator.nix { inherit cue; };
-+      tests = {
-+        test-001-all-good = callPackage ./tests/001-all-good.nix { inherit cue; };
-+        version = testers.testVersion {
-+          package = cue;
-+          command = "cue version";
-+          version = "v${finalAttrs.version}";
+     in
+     {
+-      writeCueValidator = callPackage ./validator.nix { inherit cue; };
++      inherit writeCueValidator;
++
+       tests = {
++        validation = tests.cue-validation.override {
++          callPackage = (path: attrs: callPackage path (attrs // { inherit writeCueValidator; }));
 +        };
-       };
-     };
--  };
- 
-   meta = {
-     description = "Data constraint language which aims to simplify tasks involving defining and using data";
++
+         test-001-all-good = callPackage ./tests/001-all-good.nix { inherit cue; };
+         version = testers.testVersion {
+           package = cue;
