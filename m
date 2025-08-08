@@ -1,15 +1,16 @@
-From: "vunnyso" <vunnyso@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: 10.0.2 -> 10.1.0
-Date: Fri, 08 Aug 2025 13:19:34 +0000
-Message-ID: <428258.c3167886577@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 15:37:30 +0000
+Message-ID: <428258.c3168334867@nixpkgs.nixlore.dev>
 In-Reply-To: <428258@nixpkgs.nixlore.dev>
 References: <428258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428258#issuecomment-3167886577
-X-GitHub-Login: vunnyso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428258#issuecomment-3168334867
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @alyssais, could you please let me know if you plan to update Qemu soon or if it will be done at a later time?
+This PR won't be merged until QEMU 10.1.0 (non-RC) is released.  I'll
+be updating the PR to rc2 when I confirm it builds.
