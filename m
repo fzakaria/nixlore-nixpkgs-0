@@ -1,55 +1,33 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "mangoiv" <contact@mangoiv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.fused-effects: jailbreak for inspection-testing >= 0.6
-Date: Fri, 08 Aug 2025 11:56:17 +0000
-Message-ID: <431990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.fused-effects: jailbreak for inspection-testing >= 0.6
+Date: Fri, 08 Aug 2025 11:56:18 +0000
+Message-ID: <431990.patch.847899e52b79@nixpkgs.nixlore.dev>
+In-Reply-To: <431990@nixpkgs.nixlore.dev>
+References: <431990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431990/commits/847899e52b79d20a26009c76b474fe3f3fd36117
 X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should fix both of my broken packages
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/431990
-base-commit: 41527dc3fe21838798c98eb000103ff7c76c6af7
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 16f9dfef9e68..78b3aecfb25e 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -396,6 +396,10 @@ with haskellLib;
+     };
+   }) super.leveldb-haskell;
+ 
++  # 2025-08-08: Allow inspection-testing >= 0.6 in fused-effects' test-suite
++  # https://github.com/fused-effects/fused-effects/pull/466
++  fused-effects = doJailbreak super.fused-effects;
++
+   # 2024-06-23: Hourglass is archived and had its last commit 6 years ago.
+   # Patch is needed to add support for time 1.10, which is only used in the tests
+   # https://github.com/vincenthz/hs-hourglass/pull/56
