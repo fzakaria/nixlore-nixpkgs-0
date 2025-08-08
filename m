@@ -1,56 +1,36 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvirt: change firewall backend priority
-Date: Fri, 08 Aug 2025 19:50:23 +0000
-Message-ID: <432083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvirt: change firewall backend priority
+Date: Fri, 08 Aug 2025 19:50:24 +0000
+Message-ID: <432083.patch.71eb9cdfbe59@nixpkgs.nixlore.dev>
+In-Reply-To: <432083@nixpkgs.nixlore.dev>
+References: <432083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432083/commits/71eb9cdfbe59bc8c28e47e7eb3f0271cd3b1d3d1
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change firewall backend priority.
-Fix issue - https://github.com/NixOS/nixpkgs/pull/424422#issuecomment-3157300461
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libvirt/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432083
-base-commit: 8622b0537c144ce4047ea09433f247fefe79f813
+diff --git a/pkgs/by-name/li/libvirt/package.nix b/pkgs/by-name/li/libvirt/package.nix
+index cd3d4cef3ab8..7febea6ac8a1 100644
+--- a/pkgs/by-name/li/libvirt/package.nix
++++ b/pkgs/by-name/li/libvirt/package.nix
+@@ -357,6 +357,13 @@ stdenv.mkDerivation rec {
+       (storage "scsi" true)
+       (storage "vstorage" isLinux)
+       (storage "zfs" enableZfs)
++
++      (lib.mesonOption "firewall_backend_priority" (
++        lib.concatStringsSep "," [
++          "iptables"
++          "nftables"
++        ]
++      ))
+     ];
+ 
+   doCheck = true;
