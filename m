@@ -1,27 +1,35 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
-Date: Fri, 08 Aug 2025 08:31:21 +0000
-Message-ID: <431612.rc2262301497@nixpkgs.nixlore.dev>
-In-Reply-To: <431612.rc2262275244@nixpkgs.nixlore.dev>
-References: <431612@nixpkgs.nixlore.dev> <431612.rc2262275244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: 0.13.0 -> 0.14.0
+Date: Fri, 08 Aug 2025 08:39:09 +0000
+Message-ID: <431950.c3167034352@nixpkgs.nixlore.dev>
+In-Reply-To: <431950@nixpkgs.nixlore.dev>
+References: <431950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#discussion_r2262301497
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431950#issuecomment-3167034352
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
-> @@ -98,9 +98,12 @@ let
-> [...]
-> -    scotch = self.callPackage scotch.override { };
-> +    scotch = self.callPackage scotch.override { withPtScotch = withPtscotch; };
->      scalapack = self.callPackage scalapack.override { };
-> -    mumps = self.callPackage mumps.override { };
-> +    mumps = self.callPackage mumps.override {
-> +      withPtScotch = withPtscotch;
-> +      inherit mpiSupport;
-> +    };
+## `nixpkgs-review` result
 
-Ok, just remove this commit in petsc, i will open a pr fixing it seprately.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431950`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16825835242
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- waybar
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- waybar
