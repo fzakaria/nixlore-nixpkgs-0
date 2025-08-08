@@ -1,15 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "JMendyk" <JMendyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmoji-black: 15.1.0 -> 16.0.0
-Date: Fri, 08 Aug 2025 11:59:13 +0000
-Message-ID: <431980.closed.1754654353@nixpkgs.nixlore.dev>
-In-Reply-To: <431980@nixpkgs.nixlore.dev>
-References: <431980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-brother-dcpt720dw: init at 3.5.0-1
+Date: Fri, 08 Aug 2025 12:00:55 +0000
+Message-ID: <431797.c3167638749@nixpkgs.nixlore.dev>
+In-Reply-To: <431797@nixpkgs.nixlore.dev>
+References: <431797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431980
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431797#issuecomment-3167638749
+X-GitHub-Login: JMendyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Got it, done!
