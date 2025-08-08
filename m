@@ -1,40 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/byedpi: init
-Date: Fri, 08 Aug 2025 14:10:20 +0000
-Message-ID: <431963.rc2263100800@nixpkgs.nixlore.dev>
-In-Reply-To: <431963@nixpkgs.nixlore.dev>
-References: <431963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.43.0 -> 0.43.1
+Date: Fri, 08 Aug 2025 14:12:57 +0000
+Message-ID: <432004.r3101016462@nixpkgs.nixlore.dev>
+In-Reply-To: <432004@nixpkgs.nixlore.dev>
+References: <432004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431963#discussion_r2263100800
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432004#pullrequestreview-3101016462
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/byedpi.nix b/nixos/modules/services/networking/byedpi.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +        [
-> +          "--split 1"
-> +          "--disorder 3+s"
-> +          "--mod-http=h,d"
-> +          "--auto=torst"
-> +          "--tlsrec 1+s"
-> +        ]
-> +      '';
+Approved.
 
-```suggestion
-      example = [
-          "--split"
-          "1"
-          "--disorder"
-          "3+s"
-          "--mod-http=h,d"
-          "--auto=torst"
-          "--tlsrec"
-          "1+s"
-        ];
-```
-1. example doesn't have to be a string, these simple types can also be used
-2. separate attrs should remain separate
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
