@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_18.lldbPlugins.llef: 1.2.1 -> 2.0.0
-Date: Fri, 08 Aug 2025 16:44:46 +0000
-Message-ID: <432044.patch.80e248b39e6e@nixpkgs.nixlore.dev>
-In-Reply-To: <432044@nixpkgs.nixlore.dev>
-References: <432044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 257.7 -> 257.8
+Date: Fri, 08 Aug 2025 16:50:50 +0000
+Message-ID: <431789.c3168689135@nixpkgs.nixlore.dev>
+In-Reply-To: <431789@nixpkgs.nixlore.dev>
+References: <431789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432044/commits/80e248b39e6e4547dedce10ac99c26a178dd0d2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431789#issuecomment-3168689135
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Okay, i ran all VM tests. Most look fine, but `openvpn` and `linuxPackages.zfs_2_3` have failing builds, the zfs *probably* not because of systemd here (`checking whether the C compiler works... no`, though it does have systemd integration. Needs some digging). Most of the tests passed, with the following stalling for me:
+```
+┃ ⏵ vm-test-run-systemd-repart-after-initrd ⏱ 38m27s
+┃ ⏵ vm-test-run-systemd-networkd-dhcpserver ⏱ 38m55s
+┃ ⏵ vm-test-run-systemd-machinectl ⏱ 38m55s
+┃ ⏵ vm-test-run-systemd-journal ⏱ 38m56s
+┃ ⏵ vm-test-run-systemd-journal-gateway ⏱ 38m56s
+┃ ⏵ vm-test-run-systemd-initrd-vconsole ⏱ 38m56s
+┃ ⏵ vm-test-run-systemd-confinement ⏱ 38m56s
+```
 
-diff --git a/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix b/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix
-index ba1afd633fa6..eb4fe6753ee9 100644
---- a/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix
-+++ b/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "llef";
--  version = "1.2.1";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "foundryzero";
-     repo = "llef";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-gbZDs3uurmi5YrnjumjQgzKhEumphvgYMk3R73vZiUA=";
-+    hash = "sha256-pAFjLaZi4Sjlq3evKT2IG+0/imf4Fp5bM2gknLKpRvs=";
-   };
- 
-   dontBuild = true;
+Some of those stalled tests (such as the journal tests) actually failed on re-running them.
