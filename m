@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nh: add runtime dependency: `gitMinimal`
-Date: Fri, 08 Aug 2025 06:46:19 +0000
-Message-ID: <431805.closed.1754635579@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 06:46:33 +0000
+Message-ID: <431805.c3166759077@nixpkgs.nixlore.dev>
 In-Reply-To: <431805@nixpkgs.nixlore.dev>
 References: <431805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431805#issuecomment-3166759077
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'll add it to nix then :)
