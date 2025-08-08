@@ -1,22 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: allow use with other WM/DE
-Date: Fri, 08 Aug 2025 12:28:33 +0000
-Message-ID: <428803.rc2262844023@nixpkgs.nixlore.dev>
-In-Reply-To: <428803.patch.f4d06754ed08@nixpkgs.nixlore.dev>
-References: <428803@nixpkgs.nixlore.dev> <428803.patch.f4d06754ed08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tests: run more of them in ci and hydra
+Date: Fri, 08 Aug 2025 13:02:31 +0000
+Message-ID: <428706.c3167837726@nixpkgs.nixlore.dev>
+In-Reply-To: <428706@nixpkgs.nixlore.dev>
+References: <428706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428803#discussion_r2262844023
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428706#issuecomment-3167837726
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/display-managers/cosmic-greeter.nix b/nixos/modules/services/display-managers/cosmic-greeter.nix
-> @@ -12,6 +12,7 @@
->  
->  let
->    cfg = config.services.displayManager.cosmic-greeter;
-> +  cfgCosmic = config.services.desktopManager.cosmic;
+So, I guess the big question is whether we really want to add all these calls to `pkgsCross` and friends to Eval. This will likely increase Eval time significantly, if it already increased memory usage for it that way.
 
-CI Manual job is failing for some reason here?
+An alternative would be to explicitly *not* recurse into these attrsets, but add comments explaining why.
+
+(I do think the change to an attrset instead of a list is a good one in any case, we should keep that)
