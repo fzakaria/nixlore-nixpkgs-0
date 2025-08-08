@@ -1,20 +1,15 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] djview: 4.12 -> 4.12.3
-Date: Fri, 08 Aug 2025 09:56:54 +0000
-Message-ID: <431309.c3167288999@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 09:57:03 +0000
+Message-ID: <431309.merged.1754647023@nixpkgs.nixlore.dev>
 In-Reply-To: <431309@nixpkgs.nixlore.dev>
 References: <431309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431309#issuecomment-3167288999
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431309
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested good on aarch64-darwin with bash 5.2 as the builder; see:
-- https://github.com/NixOS/nixpkgs/issues/431934
-
-This issue is darwin-only and already appeared before the version bump, so merging this patch first before resolving the darwin issue (which might be tricky).
-
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 58f6a2cd88b0a58644b966c6b3c2167b436e721f.
