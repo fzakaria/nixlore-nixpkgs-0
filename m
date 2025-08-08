@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyexploitdb: 0.2.91 -> 0.2.92
-Date: Fri, 08 Aug 2025 07:44:42 +0000
-Message-ID: <431946.patch.2ac52df051a0@nixpkgs.nixlore.dev>
-In-Reply-To: <431946@nixpkgs.nixlore.dev>
-References: <431946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
+Date: Fri, 08 Aug 2025 07:44:43 +0000
+Message-ID: <431612.rc2262193071@nixpkgs.nixlore.dev>
+In-Reply-To: <431612.rc2261282900@nixpkgs.nixlore.dev>
+References: <431612@nixpkgs.nixlore.dev> <431612.rc2261282900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431946/commits/2ac52df051a07819a6a089ead6e57e47c0df4604
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#discussion_r2262193071
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyexploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
+> @@ -10,6 +10,7 @@
+>    stdenv,
+>    zlib,
+>    xz,
+> +  withPtScotch ? !stdenv.hostPlatform.isMusl,
 
-diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
-index 46d719799600..5d0893783abc 100644
---- a/pkgs/development/python-modules/pyexploitdb/default.nix
-+++ b/pkgs/development/python-modules/pyexploitdb/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyexploitdb";
--  version = "0.2.91";
-+  version = "0.2.92";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "pyExploitDb";
-     inherit version;
--    hash = "sha256-WBAy4z5Xlfw2Eszp5eczWzwzTH1aw9nn5mExM4xbUFY=";
-+    hash = "sha256-tjNOSTDPmi+Ml3HBN+I+iPGerrAHtoaPNSGisWIYaxM=";
-   };
- 
-   build-system = [ setuptools ];
+What the hell is `petscPackages`? This is the first time i am hearing about it.
