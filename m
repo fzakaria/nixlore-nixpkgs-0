@@ -1,65 +1,39 @@
-From: "elafarge" <elafarge@users.noreply.github.com>
+From: =?utf-8?q?=C3=89tienne_Lafarge?= <etienne.lafarge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.augment-vim: from 0.25.1 to 0.34.0 & change the followed branch from master to prerelease
-Date: Fri, 08 Aug 2025 13:08:22 +0000
-Message-ID: <432005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins(augment.vim): change main branch to prerelease
+Date: Fri, 08 Aug 2025 13:08:23 +0000
+Message-ID: <432005.patch.c214b7fc2c06@nixpkgs.nixlore.dev>
+In-Reply-To: <432005@nixpkgs.nixlore.dev>
+References: <432005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432005/commits/c214b7fc2c061186bf051c479735f188e8daed53
 X-GitHub-Login: elafarge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The augment team has seemingly switched their development branch from
-`master` to `prerelease`.
+master to prerelease.
 
-They haven't been merging anything on `master` and yet, they've been
-releasing new tags from the `prerelease` branch on a regular basis.
+They haven't been merging anything on master and yet, they've been
+releasing new tags from the prerelease branch on a regular basis.
 
 This commit changes the tracked branch for this vim plugin from `master`
 to `prerelease` so that we get all of Augment's recent good stuff :)
-
-Last version on master is v0.25.1 while on prerelease it's v0.34.0, I have therefore
-compiled a changelog accordingly [here](https://github.com/augmentcode/augment.vim/compare/v0.25.1...v0.34.0).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432005
-base-commit: bf2c362f5656539f7da19d46f8a03776e33b121f
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index bd3bb2a47c2e..e3d3bc31cb84 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -83,7 +83,7 @@ https://github.com/prabirshrestha/asyncomplete.vim/,,
+ https://github.com/skywind3000/asyncrun.vim/,,
+ https://github.com/skywind3000/asynctasks.vim/,,
+ https://github.com/vmchale/ats-vim/,,
+-https://github.com/augmentcode/augment.vim/,HEAD,
++https://github.com/augmentcode/augment.vim/,prerelease,
+ https://github.com/ray-x/aurora/,,
+ https://github.com/Jay-Madden/auto-fix-return.nvim/,HEAD,
+ https://github.com/hotwatermorning/auto-git-diff/,,
