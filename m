@@ -1,26 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 257.7 -> 257.8
-Date: Fri, 08 Aug 2025 16:50:50 +0000
-Message-ID: <431789.c3168689135@nixpkgs.nixlore.dev>
-In-Reply-To: <431789@nixpkgs.nixlore.dev>
-References: <431789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igs-client: init at 0-unstable-2025-07-14
+Date: Fri, 08 Aug 2025 16:50:53 +0000
+Message-ID: <431563.rc2263549125@nixpkgs.nixlore.dev>
+In-Reply-To: <431563.rc2258996458@nixpkgs.nixlore.dev>
+References: <431563@nixpkgs.nixlore.dev> <431563.rc2258996458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431789#issuecomment-3168689135
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431563#discussion_r2263549125
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, i ran all VM tests. Most look fine, but `openvpn` and `linuxPackages.zfs_2_3` have failing builds, the zfs *probably* not because of systemd here (`checking whether the C compiler works... no`, though it does have systemd integration. Needs some digging). Most of the tests passed, with the following stalling for me:
-```
-┃ ⏵ vm-test-run-systemd-repart-after-initrd ⏱ 38m27s
-┃ ⏵ vm-test-run-systemd-networkd-dhcpserver ⏱ 38m55s
-┃ ⏵ vm-test-run-systemd-machinectl ⏱ 38m55s
-┃ ⏵ vm-test-run-systemd-journal ⏱ 38m56s
-┃ ⏵ vm-test-run-systemd-journal-gateway ⏱ 38m56s
-┃ ⏵ vm-test-run-systemd-initrd-vconsole ⏱ 38m56s
-┃ ⏵ vm-test-run-systemd-confinement ⏱ 38m56s
-```
+> diff --git a/pkgs/by-name/ig/igs-client/package.nix b/pkgs/by-name/ig/igs-client/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    cp -r ./* $out/share/igs-client
+> +
+> +    install -Dm644 $src/assets/pandanet.png $out/share/icons/hicolor/32x32/apps/igs-client.png
+> +
+> +    makeWrapper ${lib.getExe electron} $out/bin/igs-client \
+> +      --add-flags $out/share/igs-client \
+> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+> +      --inherit-argv0
 
-Some of those stalled tests (such as the journal tests) actually failed on re-running them.
+yeah, it's better to have one to avoid potential collisions
