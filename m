@@ -1,64 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "KeyZox71" <KeyZox71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.djangorestframework-stubs: 3.16.0 -> 3.16.1
-Date: Sat, 09 Aug 2025 13:04:45 +0000
-Message-ID: <432253.patch.359e3ac531f1@nixpkgs.nixlore.dev>
-In-Reply-To: <432253@nixpkgs.nixlore.dev>
-References: <432253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vscode-extensions.zxwy9.evenbettercomments: init at 5.0.7
+Date: Sat, 09 Aug 2025 13:08:09 +0000
+Message-ID: <432254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432253/commits/359e3ac531f1efe1d62489feba77c362d238bc9e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432254
+X-GitHub-Login: KeyZox71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/typeddjango/djangorestframework-stubs/releases/tag/3.16.1
----
- .../djangorestframework-stubs/default.nix       | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+Added the package to the VS Code extensions, didn't add a maintainer since the extensions is not updated since 2022.
+(Resolves #432099)
 
-diff --git a/pkgs/development/python-modules/djangorestframework-stubs/default.nix b/pkgs/development/python-modules/djangorestframework-stubs/default.nix
-index b0434f169f43..f78eba4dc99f 100644
---- a/pkgs/development/python-modules/djangorestframework-stubs/default.nix
-+++ b/pkgs/development/python-modules/djangorestframework-stubs/default.nix
-@@ -19,21 +19,26 @@
- 
- buildPythonPackage rec {
-   pname = "djangorestframework-stubs";
--  version = "3.16.0";
-+  version = "3.16.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "typeddjango";
-     repo = "djangorestframework-stubs";
-     tag = version;
--    hash = "sha256-q/9tCMT79TMHIQ4KH8tiunaTt7L6IItwNYBFlbNxBcE=";
-+    hash = "sha256-TTv6v7G3LODrUDSYSNNa4+dujih7QElmvK3mMQg9EuQ=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "<79.0.0" ""
-+  '';
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     django-stubs
-     requests
-     types-pyyaml
-@@ -54,7 +59,7 @@ buildPythonPackage rec {
-   ]
-   ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
--  # Upstream recommends mypy > 1.7 which we don't have yet, thus all testsare failing with 3.14.5 and below
-+  # Upstream recommends mypy > 1.7 which we don't have yet, thus all tests are failing with 3.14.5 and below
-   doCheck = false;
- 
-   pythonImportsCheck = [ "rest_framework-stubs" ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432254
+base-commit: fcb0b3f2cc932d16f7b71f19545a950bbe6ac3d8
