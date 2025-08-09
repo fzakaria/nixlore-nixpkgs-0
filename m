@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aider-chat-with-bedrock: 0.85.2 -> 0.86.0
+Subject: [PATCH 1/1] aider-chat-full: 0.85.2 -> 0.86.0
 Date: Sat, 09 Aug 2025 22:43:36 +0000
-Message-ID: <432373.patch.62678b942288@nixpkgs.nixlore.dev>
-In-Reply-To: <432373@nixpkgs.nixlore.dev>
-References: <432373@nixpkgs.nixlore.dev>
+Message-ID: <432374.patch.ab06429e996e@nixpkgs.nixlore.dev>
+In-Reply-To: <432374@nixpkgs.nixlore.dev>
+References: <432374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432373/commits/62678b942288223c184c117b12e6bcb283f24cab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432374/commits/ab06429e996e0041042fd4d3b7eafc733d7be9aa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
