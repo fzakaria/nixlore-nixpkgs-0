@@ -1,17 +1,27 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musializer: init at alpha2
-Date: Sat, 09 Aug 2025 01:17:43 +0000
-Message-ID: <431986.r3102367501@nixpkgs.nixlore.dev>
-In-Reply-To: <431986@nixpkgs.nixlore.dev>
-References: <431986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uroman-rs: init at 0.7.0
+Date: Sat, 09 Aug 2025 01:23:38 +0000
+Message-ID: <431646.c3169615624@nixpkgs.nixlore.dev>
+In-Reply-To: <431646@nixpkgs.nixlore.dev>
+References: <431646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431986#pullrequestreview-3102367501
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431646#issuecomment-3169615624
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431646`
+Commit: `eba0e5747ec85e2a663e71e83e3cb3714e0cb57f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uroman-rs
