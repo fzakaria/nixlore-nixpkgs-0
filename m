@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veilid: 0.4.7 -> 0.4.8
-Date: Sat, 09 Aug 2025 16:00:56 +0000
-Message-ID: <431860.c3171880052@nixpkgs.nixlore.dev>
-In-Reply-To: <431860@nixpkgs.nixlore.dev>
-References: <431860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenv-cli: 9.0.0 -> 10.0.0
+Date: Sat, 09 Aug 2025 16:11:32 +0000
+Message-ID: <431776.c3171888998@nixpkgs.nixlore.dev>
+In-Reply-To: <431776@nixpkgs.nixlore.dev>
+References: <431776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431860#issuecomment-3171880052
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431776#issuecomment-3171888998
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #432292
+You're welcome! PR is #432295.
