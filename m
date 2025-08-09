@@ -1,42 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] hydra: 0-unstable-2025-06-15 -> 0-unstable-2025-07-17
-Date: Sat, 09 Aug 2025 23:26:56 +0000
-Message-ID: <432382.patch.46cfbb2297f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] [Backport release-25.05] alt-tab-macos: 7.25.0 -> 7.26.0 (#431152)
+Date: Sat, 09 Aug 2025 23:26:57 +0000
+Message-ID: <432382.patch.93bb97a67a85@nixpkgs.nixlore.dev>
 In-Reply-To: <432382@nixpkgs.nixlore.dev>
 References: <432382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432382/commits/46cfbb2297f574d5d0d1bc64df98ed4d1cf9e164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432382/commits/93bb97a67a85cf75686036684482305aeb28328f
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/hydra/compare/ed500ca4345f7edaa6c3d84027a7599d38b15a29...b812bb5017cac055fa56ffeac5440b6365830d67
-(cherry picked from commit cc255e52331a8ddf7ee3e42883ba7ff8982f7cf9)
----
- pkgs/by-name/hy/hydra/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
-index 1e5c1d91ab9b..5ec48a6624b0 100644
---- a/pkgs/by-name/hy/hydra/package.nix
-+++ b/pkgs/by-name/hy/hydra/package.nix
-@@ -130,14 +130,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hydra";
--  version = "0-unstable-2025-06-15";
-+  version = "0-unstable-2025-07-17";
-   # nixpkgs-update: no auto update
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "hydra";
--    rev = "ed500ca4345f7edaa6c3d84027a7599d38b15a29";
--    hash = "sha256-Mxz4n40VKxA2ILtIHX6fObgcy2WlgsM+ERfpjuVJ0BU=";
-+    rev = "b812bb5017cac055fa56ffeac5440b6365830d67";
-+    hash = "sha256-XmoecWRUvUX8jf0U0cGyP4AfLHb0D2D4Ec69jqwrWVI=";
-   };
- 
-   outputs = [
+[nixlore: commit 93bb97a67a85cf75686036684482305aeb28328f is a merge and has no patch of its own.]
