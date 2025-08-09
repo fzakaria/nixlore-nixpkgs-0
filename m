@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libucontext: 1.2 -> 1.3.2
-Date: Sat, 09 Aug 2025 19:18:21 +0000
-Message-ID: <432321.c3172048472@nixpkgs.nixlore.dev>
-In-Reply-To: <432321@nixpkgs.nixlore.dev>
-References: <432321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.199 -> 2.223
+Date: Sat, 09 Aug 2025 19:18:24 +0000
+Message-ID: <432305.c3172048509@nixpkgs.nixlore.dev>
+In-Reply-To: <432305@nixpkgs.nixlore.dev>
+References: <432305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432321#issuecomment-3172048472
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432305#issuecomment-3172048509
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-432321-to-release-25.05 origin/release-25.05
-cd .worktree/backport-432321-to-release-25.05
-git switch --create backport-432321-to-release-25.05
-git cherry-pick -x cea61254193cb5cf80832183883e0c0fa509005b
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432305`
+Commit: `cb0f932205d3d21e50df393f8cf000d67377f8b3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ed-odyssey-materials-helper
