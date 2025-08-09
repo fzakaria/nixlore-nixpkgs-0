@@ -1,43 +1,55 @@
-From: "Alex Withrow" <awithrow@gmail.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cook-cli: 0.12.1 -> 0.14.0
-Date: Sat, 09 Aug 2025 18:34:25 +0000
-Message-ID: <432322.patch.844718737e14@nixpkgs.nixlore.dev>
-In-Reply-To: <432322@nixpkgs.nixlore.dev>
-References: <432322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] capnproto: fix fibers on static builds
+Date: Sat, 09 Aug 2025 18:35:19 +0000
+Message-ID: <432323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432322/commits/844718737e14a68621b04fd45c91574abe0e7d72
-X-GitHub-Login: awwithro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432323
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cooklang/cookcli/releases/tag/v0.14.0
----
- pkgs/by-name/co/cook-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/co/cook-cli/package.nix b/pkgs/by-name/co/cook-cli/package.nix
-index 6f5d8dc24195..30552686f8d1 100644
---- a/pkgs/by-name/co/cook-cli/package.nix
-+++ b/pkgs/by-name/co/cook-cli/package.nix
-@@ -8,16 +8,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "cook-cli";
--  version = "0.12.1";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "cooklang";
-     repo = "cookcli";
-     rev = "v${version}";
--    hash = "sha256-2vY68PUoHDyyH3hJ/Fvjxbof7RzWFWYTg1UhsjWNpww=";
-+    hash = "sha256-jaAgmqUuqldcBlrwqXsausXPP35RZqM1VasYyA0pPO8=";
-   };
- 
--  cargoHash = "sha256-H4soSp9fDwrqcv3eL5WqGYHWAt07gyVLoEVp1VbYchQ=";
-+  cargoHash = "sha256-JVWa5vQcskXEgOqAxr2CKQDMjYakA1HqinDbKfRp/Wo=";
- 
-   nativeBuildInputs = [
-     pkg-config
+built `pkgsStatic.capnproto`. depends on https://github.com/NixOS/nixpkgs/pull/432321
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432323
+base-commit: 511f6efea22457e60c162433865597890880de34
