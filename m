@@ -1,19 +1,34 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] linuxKernel.kernels.linux_lqx: 6.15.8 -> 6.15.9
-Date: Sat, 09 Aug 2025 01:15:04 +0000
-Message-ID: <432104.r3102366610@nixpkgs.nixlore.dev>
-In-Reply-To: <432104@nixpkgs.nixlore.dev>
-References: <432104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvs: init at 1.10.6
+Date: Sat, 09 Aug 2025 01:15:55 +0000
+Message-ID: <432062.rc2264177957@nixpkgs.nixlore.dev>
+In-Reply-To: <432062.patch.2d8d13ae35fb@nixpkgs.nixlore.dev>
+References: <432062@nixpkgs.nixlore.dev> <432062.patch.2d8d13ae35fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432104#pullrequestreview-3102366610
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432062#discussion_r2264177957
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/nv/nvs/package.nix b/pkgs/by-name/nv/nvs/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    repo = "nvs";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-Qp5c2F383Z0MxTtDt3wmLgxiAwfIJWupVDCePrBxNQI=";
+> +  };
+> +
+> +  vendorHash = "sha256-l2FdnXA+vKVRekcIKt1R+MxppraTsmo0b/B7RNqnxjA=";
+> +
+> +  # Completions
 
-LGTM
+```suggestion
+  ldflags = [
+    "-s"
+    "-w"
+   ];
 
-Reviewed-by: JerrySM64 <JerrySM64@users.noreply.github.com>
+  # Completions
+```
