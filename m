@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kmicklas" <kmicklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] orca-slicer, wxGTK31: remove dependency on libsoup2
-Date: Sat, 09 Aug 2025 19:53:57 +0000
-Message-ID: <430171.merged.1754769237@nixpkgs.nixlore.dev>
-In-Reply-To: <430171@nixpkgs.nixlore.dev>
-References: <430171@nixpkgs.nixlore.dev>
+Subject: Re: Niri won't launch from login manager
+Date: Sat, 09 Aug 2025 20:19:04 +0000
+Message-ID: <430230.c3172074264@nixpkgs.nixlore.dev>
+In-Reply-To: <430230@nixpkgs.nixlore.dev>
+References: <430230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430171
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430230#issuecomment-3172074264
+X-GitHub-Login: kmicklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5efd679ae51e3f7116480fff457e68486dabf1f6.
+I think I am facing the same bug, but the manifestation is slightly different. When I try to launch niri in lightdm, rather than a blank screen, I get a quick flash, as if whatever was launched crashed immediately, and am brought back to lightdm. Then, ~15 seconds later, if I have switched to some other TTY, lightdm will suddenly take over the screen again.
+
+I don't see anything related to niri in `journalctl`.
+
+Running `niri --session` from a TTY works fine.
