@@ -1,100 +1,57 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3*Packages.cfn-lint
-Date: Sat, 09 Aug 2025 21:13:17 +0000
-Message-ID: <432354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drupal: fix update script
+Date: Sat, 09 Aug 2025 21:15:36 +0000
+Message-ID: <432355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432354
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432355
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This PR fixes a [bug](https://github.com/NixOS/nixpkgs/issues/432120) with the updater script where the `vendorHash` attribute doesn't get updated.
 
-- Unstable (25.11)
+The only change here was to use the `nix-update` package instead of what we're currently using.
 
-### Steps to reproduce
+## Things done
 
-`nix build github:NixOS/nixpkgs/00b574b1ba8a#python3Packages.cfn-lint --rebuild`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-(00b574b1ba8a is, at time of writing, the tip of nixpkgs-unstable.)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Can Hydra reproduce this build failure?
-
-No, Hydra cannot reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/304359829
-
-### Relevant log output
-```console
-self = <test.unit.module.override.test_exclude.TestExclude testMethod=test_success_run>
-
-    def test_success_run(self):
-        """Success test"""
-        filename = "test/fixtures/templates/good/generic.yaml"
-    
-        PROVIDER_SCHEMA_MANAGER.patch(
-            "test/fixtures/templates/override_spec/exclude.json", regions=[self.region]
-        )
-    
-        config = ConfigMixIn(
-            regions=[self.region],
-            templates=[filename],
-        )
-        runner = Runner(config)
-        runner.rules = self.collection
-    
->       self.assertEqual([], list(runner.run()))
-E       AssertionError: Lists differ: [] != [[W2531: Check if EOL Lambda Function Runt[226 chars]:174]
-E       
-E       Second list contains 1 additional elements.
-E       First extra element 0:
-E       [W2531: Check if EOL Lambda Function Runtimes are used] (Runtime 'nodejs18.x' was deprecated on '2025-07-31'. Creation was disabled on '2025-10-01' and update on '2025-11-01'. Please consider updating>
-E       
-E       - []
-E       + [[W2531: Check if EOL Lambda Function Runtimes are used] (Runtime 'nodejs18.x' was deprecated on '2025-07-31'. Creation was disabled on '2025-10-01' and update on '2025-11-01'. Please consider updat>
-
-test/unit/module/override/test_exclude.py:43: AssertionError
-```
-### Additional context
-
-It looks like at least part of the problem is a dependency on the system date, which would explain why the package is failing to build now but succeeded previously.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.35, NixOS, 25.05 (Warbler), 25.05.20250629.b43c397`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.28.3`
- - channels(root): `"nixos-24.11"`
- - nixpkgs: `/nix/store/j95fcik6rzsydwips4m89dmlvfj9hg9y-source`
-
-### Notify maintainers
-
-No package maintainers 😢
-
-Tagging a few people who have recently updated this package: @K900 @leona-ya @mweinelt
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/432354
+GitHub: https://github.com/NixOS/nixpkgs/pull/432355
+base-commit: 1ef586712f85b4b004caecd385d6b023e7fd2450
