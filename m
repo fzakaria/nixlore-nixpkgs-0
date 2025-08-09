@@ -1,128 +1,166 @@
 From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] heroic-unwrapped: Add missing dependencies
-Date: Sat, 09 Aug 2025 05:41:32 +0000
-Message-ID: <432183.patch.bf8f6f0d2f42@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] legendary-heroic: move beside heroic-unwrapped
+Date: Sat, 09 Aug 2025 05:41:33 +0000
+Message-ID: <432183.patch.043ee2d9c71c@nixpkgs.nixlore.dev>
 In-Reply-To: <432183@nixpkgs.nixlore.dev>
 References: <432183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183/commits/bf8f6f0d2f42c3e769d8d71570d2911dcff962ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183/commits/043ee2d9c71c43079635200e70fe7dadfb1fc4e4
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- comet-gog.dummy-service
-- epic-integration
+This is a fork only for Heroic, so move the nix file for this derivation
+to beside heroic-unwrapped, but expose it as a passthru for ease of
+overriding.
 ---
- .../he/heroic-unwrapped/epic-integration.nix  | 49 +++++++++++++++++++
- pkgs/by-name/he/heroic-unwrapped/package.nix  | 13 ++++-
- 2 files changed, 61 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/he/heroic-unwrapped/epic-integration.nix
+ .../by-name/he/heroic-unwrapped/legendary.nix | 45 +++++++++++++++++++
+ pkgs/by-name/he/heroic-unwrapped/package.nix  |  8 ++--
+ pkgs/by-name/le/legendary-heroic/package.nix  | 45 -------------------
+ 3 files changed, 50 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/by-name/he/heroic-unwrapped/legendary.nix
+ delete mode 100644 pkgs/by-name/le/legendary-heroic/package.nix
 
-diff --git a/pkgs/by-name/he/heroic-unwrapped/epic-integration.nix b/pkgs/by-name/he/heroic-unwrapped/epic-integration.nix
+diff --git a/pkgs/by-name/he/heroic-unwrapped/legendary.nix b/pkgs/by-name/he/heroic-unwrapped/legendary.nix
 new file mode 100644
-index 000000000000..d025a13a1b99
+index 000000000000..e917395009f0
 --- /dev/null
-+++ b/pkgs/by-name/he/heroic-unwrapped/epic-integration.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/he/heroic-unwrapped/legendary.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
-+  stdenv,
 +  gitUpdater,
 +  fetchFromGitHub,
-+  cmake,
-+  pkgsCross,
++  python3Packages,
 +}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "heroic-epic-integration";
-+  version = "0.3";
++let
++  version = "0.20.37";
++in
++python3Packages.buildPythonApplication {
++  pname = "legendary-heroic";
++  inherit version;
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "Etaash-mathamsetty";
-+    repo = "heroic-epic-integration";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Zn0MsaQd8Ro6eu8IQkMcLNGLVTUukwajkn8PRLfB+Yw=";
++    owner = "Heroic-Games-Launcher";
++    repo = "legendary";
++    rev = version;
++    sha256 = "sha256-mOys7lOPrrzBUBMIM/JvKygFQ/qIGD68BDNigk5BCIo=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkgsCross.mingwW64.buildPackages.gcc
++  build-system = with python3Packages; [
++    setuptools
 +  ];
 +
-+  cmakeFlags = [ (lib.cmakeFeature "CMAKE_TOOLCHAIN_FILE" "../windows.cmake") ];
++  dependencies = with python3Packages; [
++    requests
++    filelock
++  ];
 +
-+  installPhase = ''
-+    runHook preInstall
++  pythonImportsCheck = [ "legendary" ];
 +
-+    mkdir $out
-+    cp heroic-epic-integration.exe $out/EpicGamesLauncher.exe
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Wrapper process for games launched through Heroic Games Launcher";
++  meta = with lib; {
++    description = "Free and open-source Epic Games Launcher alternative";
 +    longDescription = ''
-+      This is a Windows executable that pretends to be EpicGamesLauncher.exe for
-+      games that expect it to be their parent process.
++      This is the Heroic Games Launcher's fork of legendary.
 +    '';
-+    homepage = "https://github.com/Etaash-mathamsetty/heroic-epic-integration";
-+    changelog = "https://github.com/Etaash-mathamsetty/heroic-epic-integration/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ aidalgol ];
++    homepage = "https://github.com/Heroic-Games-Launcher/legendary";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ aidalgol ];
++    mainProgram = "legendary";
 +  };
 +
 +  passthru.updateScript = gitUpdater { };
-+})
++}
 diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
-index 79ff693f5316..6eb9aed9a7a5 100644
+index 6eb9aed9a7a5..01b7d196013b 100644
 --- a/pkgs/by-name/he/heroic-unwrapped/package.nix
 +++ b/pkgs/by-name/he/heroic-unwrapped/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  callPackage,
-   stdenv,
-   fetchFromGitHub,
-   # Pinned, because our FODs are not guaranteed to be stable between major versions.
-@@ -18,6 +19,7 @@
+@@ -12,13 +12,13 @@
+   electron_36,
+   vulkan-helper,
+   gogdl,
+-  legendary-heroic,
+   nile,
+   comet-gog,
+   umu-launcher,
  }:
  
  let
-+  epic-integration = callPackage ./epic-integration.nix { };
++  legendary = callPackage ./legendary.nix { };
+   epic-integration = callPackage ./epic-integration.nix { };
    electron = electron_36;
  in
- stdenv.mkDerivation (finalAttrs: {
-@@ -78,7 +80,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     cp -r public "$out/opt/heroic/resources/app.asar.unpacked/build"
-     rm -rf "$out/opt/heroic/resources/app.asar.unpacked/build/bin"
--    mkdir -p "$out/opt/heroic/resources/app.asar.unpacked/build/bin/x64/linux"
-+    mkdir -p \
-+      "$out/opt/heroic/resources/app.asar.unpacked/build/bin/x64/linux" \
-+      "$out/opt/heroic/resources/app.asar.unpacked/build/bin/x64/win32"
+@@ -85,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "$out/opt/heroic/resources/app.asar.unpacked/build/bin/x64/win32"
      ln -s \
        "${lib.getExe gogdl}" \
-       "${lib.getExe legendary-heroic}" \
-@@ -86,6 +90,11 @@ stdenv.mkDerivation (finalAttrs: {
+-      "${lib.getExe legendary-heroic}" \
++      "${lib.getExe legendary}" \
+       "${lib.getExe nile}" \
        "${lib.getExe comet-gog}" \
        "${lib.getExe vulkan-helper}" \
-       "$out/opt/heroic/resources/app.asar.unpacked/build/bin/x64/linux"
-+    # Don't symlink these so we don't confuse Windows applications under Wine/Proton.
-+    cp \
-+      "${comet-gog.dummy-service}/GalaxyCommunication.exe" \
-+      "${epic-integration}/EpicGamesLauncher.exe" \
-+      "$out/opt/heroic/resources/app.asar.unpacked/build/bin/x64/win32"
- 
-     makeWrapper "${electron}/bin/electron" "$out/bin/heroic" \
-       --inherit-argv0 \
-@@ -103,6 +112,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -112,7 +112,9 @@ stdenv.mkDerivation (finalAttrs: {
      runHook postInstall
    '';
  
-+  passthru.epic-integration = epic-integration;
-+
+-  passthru.epic-integration = epic-integration;
++  passthru = {
++    inherit epic-integration legendary;
++  };
+ 
    meta = with lib; {
      description = "Native GOG, Epic, and Amazon Games Launcher for Linux, Windows and Mac";
-     homepage = "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher";
+diff --git a/pkgs/by-name/le/legendary-heroic/package.nix b/pkgs/by-name/le/legendary-heroic/package.nix
+deleted file mode 100644
+index e917395009f0..000000000000
+--- a/pkgs/by-name/le/legendary-heroic/package.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{
+-  lib,
+-  gitUpdater,
+-  fetchFromGitHub,
+-  python3Packages,
+-}:
+-let
+-  version = "0.20.37";
+-in
+-python3Packages.buildPythonApplication {
+-  pname = "legendary-heroic";
+-  inherit version;
+-  format = "pyproject";
+-
+-  src = fetchFromGitHub {
+-    owner = "Heroic-Games-Launcher";
+-    repo = "legendary";
+-    rev = version;
+-    sha256 = "sha256-mOys7lOPrrzBUBMIM/JvKygFQ/qIGD68BDNigk5BCIo=";
+-  };
+-
+-  build-system = with python3Packages; [
+-    setuptools
+-  ];
+-
+-  dependencies = with python3Packages; [
+-    requests
+-    filelock
+-  ];
+-
+-  pythonImportsCheck = [ "legendary" ];
+-
+-  meta = with lib; {
+-    description = "Free and open-source Epic Games Launcher alternative";
+-    longDescription = ''
+-      This is the Heroic Games Launcher's fork of legendary.
+-    '';
+-    homepage = "https://github.com/Heroic-Games-Launcher/legendary";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ aidalgol ];
+-    mainProgram = "legendary";
+-  };
+-
+-  passthru.updateScript = gitUpdater { };
+-}
