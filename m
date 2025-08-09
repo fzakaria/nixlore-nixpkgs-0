@@ -1,49 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lspx: init at 0.3.1
-Date: Sat, 09 Aug 2025 13:59:46 +0000
-Message-ID: <427318.c3170851191@nixpkgs.nixlore.dev>
-In-Reply-To: <427318@nixpkgs.nixlore.dev>
-References: <427318@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2025 15:26:15 +0000
+Message-ID: <427318.rc2264820958@nixpkgs.nixlore.dev>
+In-Reply-To: <427318.patch.5d61fe121e91@nixpkgs.nixlore.dev>
+References: <427318@nixpkgs.nixlore.dev> <427318.patch.5d61fe121e91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427318#issuecomment-3170851191
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427318#discussion_r2264820958
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ls/lspx/package.nix b/pkgs/by-name/ls/lspx/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    mkdir --parent $out/lib
+> +    cp --recursive * $out/lib
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  postInstall = ''
+> +    makeWrapper ${lib.getExe' deno "deno"} $out/bin/${finalAttrs.meta.mainProgram} \
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 427318`
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16850128140
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lspx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lspx
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- lspx
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- lspx
+Don't use mainProgram like this. It's unnecessary
