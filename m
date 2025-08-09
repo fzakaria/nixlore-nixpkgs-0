@@ -1,17 +1,33 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git: packaging cleanup
-Date: Sat, 09 Aug 2025 21:14:49 +0000
-Message-ID: <432010.c3172103258@nixpkgs.nixlore.dev>
-In-Reply-To: <432010@nixpkgs.nixlore.dev>
-References: <432010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.10.2 -> 0.11.0
+Date: Sat, 09 Aug 2025 21:44:48 +0000
+Message-ID: <431600.r3103289582@nixpkgs.nixlore.dev>
+In-Reply-To: <431600@nixpkgs.nixlore.dev>
+References: <431600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432010#issuecomment-3172103258
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431600#pullrequestreview-3103289582
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I think the cfn-lint problem is just that the package has a dependency on the system date. I've raised that as #432354, and I'm mildly annoyed at myself for taking this long to work out what was going on.
+Approved.
 
-Anyway, with that explained, this LGTM!
+LGTM, compiled and tested on NixOS x86-64.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431600`
+Commit: `b8405477fba2aaeef5ef050714db398830d5996d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bottom
+
+Reviewed-by: Erethon <Erethon@users.noreply.github.com>
