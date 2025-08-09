@@ -1,17 +1,17 @@
-From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
+From: "K4R7IK" <K4R7IK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.05] python3Packages.ansible: 11.4.0 -> 11.8.0
-Date: Sat, 09 Aug 2025 17:57:23 +0000
-Message-ID: <431635.c3171978352@nixpkgs.nixlore.dev>
-In-Reply-To: <431635@nixpkgs.nixlore.dev>
-References: <431635@nixpkgs.nixlore.dev>
+Subject: Re: Heroic: The way Heroic is packaged it's leads to GTA V not launching
+Date: Sat, 09 Aug 2025 18:06:34 +0000
+Message-ID: <431569.c3171995613@nixpkgs.nixlore.dev>
+In-Reply-To: <431569@nixpkgs.nixlore.dev>
+References: <431569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431635#issuecomment-3171978352
-X-GitHub-Login: HarisDotParis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431569#issuecomment-3171995613
+X-GitHub-Login: K4R7IK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are only true minor release changes, so this PR can and should be merged.
+@aidalgol Tested. It's working now. Thank You.
 
-@mdaniels5757 Thank you for helping with backporting manually.
+https://github.com/user-attachments/assets/b28a619e-ed34-415f-95ee-1451dbaf0fe0
