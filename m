@@ -1,27 +1,20 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.23.5 -> 0.23.6
-Date: Sat, 09 Aug 2025 16:04:09 +0000
-Message-ID: <432270.c3171883557@nixpkgs.nixlore.dev>
-In-Reply-To: <432270@nixpkgs.nixlore.dev>
-References: <432270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] television: 0.11.9 -> 0.13.2
+Date: Sat, 09 Aug 2025 16:06:09 +0000
+Message-ID: <432294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432270#issuecomment-3171883557
-X-GitHub-Login: nilathedragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432294
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #423662.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 432270`
-Commit: `0c4ba5aec13da2bff6c32a64f4dfbcf6af262e76`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- freetube
+GitHub: https://github.com/NixOS/nixpkgs/pull/432294
+base-commit: 7ce605d5c3f86b4ce9745348be42429b6c1b1739
