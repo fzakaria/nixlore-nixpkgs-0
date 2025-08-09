@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparkle: fix and update to 1.6.10
+Subject: Re: [PATCH 0/1] server-box: 1.0.1189 -> 1.0.1201
 Date: Sat, 09 Aug 2025 23:50:13 +0000
-Message-ID: <432387.closed.1754783413@nixpkgs.nixlore.dev>
-In-Reply-To: <432387@nixpkgs.nixlore.dev>
-References: <432387@nixpkgs.nixlore.dev>
+Message-ID: <432388.closed.1754783413@nixpkgs.nixlore.dev>
+In-Reply-To: <432388@nixpkgs.nixlore.dev>
+References: <432388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432388
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
