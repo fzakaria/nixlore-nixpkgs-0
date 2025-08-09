@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "bitterlox" <bitterlox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbear: disable wtmp when using musl
-Date: Sat, 09 Aug 2025 08:46:25 +0000
-Message-ID: <431885.r3102859092@nixpkgs.nixlore.dev>
-In-Reply-To: <431885@nixpkgs.nixlore.dev>
-References: <431885@nixpkgs.nixlore.dev>
+Subject: Re: opencode: libstdc++.so.6: cannot open shared object file when using bash tool
+Date: Sat, 09 Aug 2025 08:49:55 +0000
+Message-ID: <432051.c3170503362@nixpkgs.nixlore.dev>
+In-Reply-To: <432051@nixpkgs.nixlore.dev>
+References: <432051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431885#pullrequestreview-3102859092
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432051#issuecomment-3170503362
+X-GitHub-Login: bitterlox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+tried to test this but there's still a reference to stdenvNoCC on line 138, it won't build. On mobile so can't easily edit the patch. I'll give it a try later if noone's tested yet.
