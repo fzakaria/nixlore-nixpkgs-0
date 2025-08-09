@@ -1,41 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] containerd: 2.1.3 -> 2.1.4
-Date: Sat, 09 Aug 2025 23:27:28 +0000
-Message-ID: <432382.patch.655b0aaa8759@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] garnet: 1.0.78 -> 1.0.79
+Date: Sat, 09 Aug 2025 23:27:29 +0000
+Message-ID: <432382.patch.3b095008a549@nixpkgs.nixlore.dev>
 In-Reply-To: <432382@nixpkgs.nixlore.dev>
 References: <432382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432382/commits/655b0aaa8759ed1ab56b0dc6e7b0797126e4f7c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432382/commits/3b095008a5490125b140a6bdfd2a29185766054b
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e91a1270c2a3ab76243a4016f54e88b96c8a697c)
+(cherry picked from commit 7068fb8b30af78b774e7adbed28e69591afe7ec6)
 ---
- pkgs/by-name/co/containerd/package.nix | 4 ++--
+ pkgs/by-name/ga/garnet/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/containerd/package.nix b/pkgs/by-name/co/containerd/package.nix
-index cac2dfd530a7..f6d10b64b689 100644
---- a/pkgs/by-name/co/containerd/package.nix
-+++ b/pkgs/by-name/co/containerd/package.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/by-name/ga/garnet/package.nix b/pkgs/by-name/ga/garnet/package.nix
+index b9e34afaeed6..211eff07fb64 100644
+--- a/pkgs/by-name/ga/garnet/package.nix
++++ b/pkgs/by-name/ga/garnet/package.nix
+@@ -8,13 +8,13 @@
  
- buildGoModule rec {
-   pname = "containerd";
--  version = "2.1.3";
-+  version = "2.1.4";
+ buildDotnetModule rec {
+   pname = "garnet";
+-  version = "1.0.78";
++  version = "1.0.79";
  
-   outputs = [
-     "out"
-@@ -28,7 +28,7 @@ buildGoModule rec {
-     owner = "containerd";
-     repo = "containerd";
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "garnet";
      tag = "v${version}";
--    hash = "sha256-MqHcwomsVYbjziO0vIpGAcREChe5mbJVGsvM96bszLA=";
-+    hash = "sha256-eC9mfB/FWDxOGucNizHBiRkhkEFDdSxu9vRnXZp5Tug=";
+-    hash = "sha256-V/h0X4CZ9FOcUetyyvo9umYS+VqJbYehg3QS/yp4OBM=";
++    hash = "sha256-EXI/6yctbAX2tcUYsb9sHXed5pik/uttXoY0gCnH9H8=";
    };
  
-   postPatch = "patchShebangs .";
+   projectFile = "main/GarnetServer/GarnetServer.csproj";
