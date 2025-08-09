@@ -1,15 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qogir-cursors-recolored: init at 2023-10-03
-Date: Sat, 09 Aug 2025 15:07:51 +0000
-Message-ID: <432246.c3171480384@nixpkgs.nixlore.dev>
-In-Reply-To: <432246@nixpkgs.nixlore.dev>
-References: <432246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] ananicy-rules-cachyos: 0-unstable-2025-03-19 -> 0-unstable-2025-08-06
+Date: Sat, 09 Aug 2025 15:08:03 +0000
+Message-ID: <432283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432246#issuecomment-3171480384
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432283
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thang about commits: do not merge inside a PR branch, it must remain linear. Just rebase the branch on a fresher master commit instead
+Manual backport of #424635 #431608 to `release-25.05`.
+
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432283
+base-commit: 7ce605d5c3f86b4ce9745348be42429b6c1b1739
