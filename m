@@ -1,55 +1,33 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Backport 431468 to release 25.05
-Date: Sat, 09 Aug 2025 23:26:54 +0000
-Message-ID: <432382@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] hydra: disable nixpkgs-update
+Date: Sat, 09 Aug 2025 23:26:55 +0000
+Message-ID: <432382.patch.a1af4674aabb@nixpkgs.nixlore.dev>
+In-Reply-To: <432382@nixpkgs.nixlore.dev>
+References: <432382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432382/commits/a1af4674aabb2b0c6ed6324297ff6831edc27a13
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #431468
+prevent the bot from sending PRs where the only upstream change is a flake.lock update
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 3ebec4d8ca7f14392db8fad958ae0a77aeb8fd3c)
 ---
+ pkgs/by-name/hy/hydra/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432382
-base-commit: 737e95ffe59a6d6d4d5790c1fd4179d6b2975051
+diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
+index 3feeeed41fb1..1e5c1d91ab9b 100644
+--- a/pkgs/by-name/hy/hydra/package.nix
++++ b/pkgs/by-name/hy/hydra/package.nix
+@@ -131,6 +131,7 @@ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hydra";
+   version = "0-unstable-2025-06-15";
++  # nixpkgs-update: no auto update
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
