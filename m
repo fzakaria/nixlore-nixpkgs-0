@@ -1,65 +1,19 @@
-From: "Jade Lovelace" <software@lfcode.ca>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libucontext: 1.2 -> 1.3.2
-Date: Sat, 09 Aug 2025 18:30:58 +0000
-Message-ID: <432321.patch.cea61254193c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libucontext: 1.2 -> 1.3.2
+Date: Sat, 09 Aug 2025 18:34:08 +0000
+Message-ID: <432321.r3103200337@nixpkgs.nixlore.dev>
 In-Reply-To: <432321@nixpkgs.nixlore.dev>
 References: <432321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432321/commits/cea61254193cb5cf80832183883e0c0fa509005b
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432321#pullrequestreview-3103200337
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package was previously busted: there were random things in
-result/usr, which is very much wrong. I rewrote it to use the meson
-build since the makefile is pretty highly busted.
----
- pkgs/by-name/li/libucontext/package.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libucontext/package.nix b/pkgs/by-name/li/libucontext/package.nix
-index 0e921bd02efc..b7b56b4ff3f4 100644
---- a/pkgs/by-name/li/libucontext/package.nix
-+++ b/pkgs/by-name/li/libucontext/package.nix
-@@ -2,26 +2,34 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  meson,
-+  ninja,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "libucontext";
--  version = "1.2";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "kaniini";
-     repo = "libucontext";
--    rev = "v${version}";
--    hash = "sha256-fk3ZKkp3dsyeF6SOWSccr5MkKEwS4AAuosD/h+6wjSw=";
-+    rev = "libucontext-${version}";
-+    hash = "sha256-aBmGt8O/HTWM9UJMKWz37uDLDkq1JEYTUb1SeGu9j9M=";
-   };
- 
--  makeFlags = [ "DESTDIR=$(out)" ];
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
-     homepage = "https://github.com/kaniini/libucontext";
-     description = "ucontext implementation featuring glibc-compatible ABI";
-     license = licenses.isc;
-     platforms = platforms.linux;
--    maintainers = [ ];
-+    teams = [ teams.lix ];
-   };
- }
+Diff LGTM
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
