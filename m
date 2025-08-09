@@ -1,27 +1,84 @@
-From: "XBagon" <XBagon@users.noreply.github.com>
+From: "ascyii" <ascyii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] huenicorn: init at 1.0.11
-Date: Sat, 09 Aug 2025 00:08:35 +0000
-Message-ID: <432136.rc2264147211@nixpkgs.nixlore.dev>
-In-Reply-To: <432136.patch.934f49dc19be@nixpkgs.nixlore.dev>
-References: <432136@nixpkgs.nixlore.dev> <432136.patch.934f49dc19be@nixpkgs.nixlore.dev>
+Subject: Sioyek: Couldn't load pipewire
+Date: Sat, 09 Aug 2025 00:13:29 +0000
+Message-ID: <432137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432136#discussion_r2264147211
-X-GitHub-Login: XBagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432137
+X-GitHub-Login: ascyii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hu/huenicorn/package.nix b/pkgs/by-name/hu/huenicorn/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    pipewire
-> +
-> +    # builds without these, but cmake complains
-> +    libsysprof-capture
-> +    pcre2
-> +    util-linux
-> +    libselinux
-> +    libsepol
+### Nixpkgs version
 
-Unsure about this part, should I just leave them in to be sure?
+- Stable (25.05)
+
+### Describe the bug
+
+When I want to start sioyek I get the erorr
+
+`qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
+qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
+QEGLPlatformContext: Failed to create context: 3009`
+
+### Steps to reproduce
+
+1. Install sioyek with flakes from the 25.05 upstream
+2. Run sioyek
+
+### Expected behaviour
+
+Sioyek should just start
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+~ as SUDO took 11s ❯ sioyek        
+qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
+qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
+QEGLPlatformContext: Failed to create context: 3009
+```
+
+### Additional context
+
+spotify_player also has no sound in the terminal
+Sound from firefox and the real spotify app work
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.41, NixOS, 25.05 (Warbler), 25.05.20250807.e728d7a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/lzd7sl4vyf28jbpr78i9rk2jxl7f4sp4-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/432137
