@@ -1,10 +1,12 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zigbee2mqtt: Update homeassistant setting
-Date: Sat, 09 Aug 2025 23:01:19 +0000
-Message-ID: <432380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zigbee2mqtt: Update homeassistant setting
+Date: Sat, 09 Aug 2025 23:01:20 +0000
+Message-ID: <432380.patch.1c6b721b62bc@nixpkgs.nixlore.dev>
+In-Reply-To: <432380@nixpkgs.nixlore.dev>
+References: <432380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432380/commits/1c6b721b62bc45f568e3f218aa0c1322e4d59739
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +16,29 @@ This is now no longer a top-level boolean:
 
 * https://www.zigbee2mqtt.io/guide/configuration/homeassistant.html
 * https://github.com/Koenkk/zigbee2mqtt.io/commit/ae8965a0589789449cd9478adced39a2fb69760c#diff-aa9667dbf49ded55b85667093efbf5f706f30496292182850e7f94bb2e1e0774
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/home-automation/zigbee2mqtt.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432380
-base-commit: bb8a04eb36987ec7641a575f8a802aeca14fdfe0
+diff --git a/nixos/modules/services/home-automation/zigbee2mqtt.nix b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+index 678942950ca1..d02cc7484991 100644
+--- a/nixos/modules/services/home-automation/zigbee2mqtt.nix
++++ b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+@@ -41,7 +41,7 @@ in
+       default = { };
+       example = lib.literalExpression ''
+         {
+-          homeassistant = config.services.home-assistant.enable;
++          homeassistant.enabled = config.services.home-assistant.enable;
+           permit_join = true;
+           serial = {
+             port = "/dev/ttyACM1";
+@@ -60,7 +60,7 @@ in
+ 
+     # preset config values
+     services.zigbee2mqtt.settings = {
+-      homeassistant = lib.mkDefault config.services.home-assistant.enable;
++      homeassistant.enabled = lib.mkDefault config.services.home-assistant.enable;
+       permit_join = lib.mkDefault false;
+       mqtt = {
+         base_topic = lib.mkDefault "zigbee2mqtt";
