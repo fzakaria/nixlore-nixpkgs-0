@@ -1,15 +1,20 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sev-snp-measure: 0.0.11 -> 0.0.12
-Date: Sat, 09 Aug 2025 15:53:29 +0000
-Message-ID: <432095.merged.1754754809@nixpkgs.nixlore.dev>
-In-Reply-To: <432095@nixpkgs.nixlore.dev>
-References: <432095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] veilid: 0.4.7 -> 0.4.8
+Date: Sat, 09 Aug 2025 16:00:55 +0000
+Message-ID: <432292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432095
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432292
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b6377f109a5bc8104162d4cdd445f8d8a237bc3.
+Bot-based backport to `release-25.05`, triggered by a label in #431860.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432292
+base-commit: 7ce605d5c3f86b4ce9745348be42429b6c1b1739
