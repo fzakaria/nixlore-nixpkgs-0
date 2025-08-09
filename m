@@ -1,48 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] scotty: 0.7.0 -> 0.7.1
-Date: Sat, 09 Aug 2025 23:27:15 +0000
-Message-ID: <432382.patch.f62dea380232@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] cargo-tauri: 2.6.2 -> 2.7.0
+Date: Sat, 09 Aug 2025 23:27:16 +0000
+Message-ID: <432382.patch.2b6e4da18729@nixpkgs.nixlore.dev>
 In-Reply-To: <432382@nixpkgs.nixlore.dev>
 References: <432382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432382/commits/f62dea3802329c2bc98834107286521dd33cd396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432382/commits/2b6e4da18729b2331fde37e6e14d01c5dead2faf
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 229dc3ac12df427a9dbacbb4d61ce05eebfbee19)
+https://github.com/tauri-apps/tauri/releases/tag/tauri-cli-v2.7.0
+Diff: https://github.com/tauri-apps/tauri/compare/tauri-cli-v2.6.2...tauri-cli-v2.7.0
+(cherry picked from commit 228dcb14bb8d568e4bb72e387985041c30bba78e)
 ---
- pkgs/by-name/sc/scotty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/cargo-tauri/package.nix  | 6 +++---
+ pkgs/by-name/ca/cargo-tauri/test-app.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scotty/package.nix b/pkgs/by-name/sc/scotty/package.nix
-index 888772891a33..dced2150fd0e 100644
---- a/pkgs/by-name/sc/scotty/package.nix
-+++ b/pkgs/by-name/sc/scotty/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
+index 5f1f91640822..23998fa836d2 100644
+--- a/pkgs/by-name/ca/cargo-tauri/package.nix
++++ b/pkgs/by-name/ca/cargo-tauri/package.nix
+@@ -13,17 +13,17 @@
  
- buildGoModule (finalAttrs: {
-   pname = "scotty";
--  version = "0.7.0";
-+  version = "0.7.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "tauri";
+-  version = "2.6.2";
++  version = "2.7.0";
  
-   src = fetchFromSourcehut {
-     owner = "~phw";
-     repo = "scotty";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-NvFvayz8B69Vtl+Ghl9UBXqJqvka8p6hi2ClcQ7Xeys=";
-+    hash = "sha256-Sf1JuIWCscHPn7bA7spQ1zTKt+1kEehR+rEZ1+MTnoE=";
+   src = fetchFromGitHub {
+     owner = "tauri-apps";
+     repo = "tauri";
+     tag = "tauri-cli-v${version}";
+-    hash = "sha256-QdboIHbRKC/0k6FGKDuCA7AR3eIa7KVij3fGekD9kNk=";
++    hash = "sha256-nEt4xoVHozqxWnyrXTn7XDgH2HYCzrfqBgt71+goYms=";
    };
  
-   # Otherwise checks fail with `panic: open /etc/protocols: operation not permitted` when sandboxing is enabled on Darwin
-@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
-       --replace-fail '!os.IsNotExist(err)' '!os.IsNotExist(err) && !os.IsPermission(err)'
-   '';
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-GFqUQLLURfm6sRpf4MwAp89aKpTwWIlxk3NNRf9QgC0=";
++  cargoHash = "sha256-av5UF0MgKnTwEX4dHhekvj2tz/BOZyUbs1YqLwx28Cw=";
  
--  vendorHash = "sha256-+Hypr514lp0MuZVH9R9LUP93TYq2VNGuZ+6OWytohc8=";
-+  vendorHash = "sha256-AfCSp/f8jAy1a6PyYHMErmOOgADXTfliJPQgyNLhVFo=";
+   nativeBuildInputs = [ pkg-config ];
  
-   env = {
-     # *Some* locale is required to be set
+diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
+index f01a1daaffcf..bfc6cac5eaae 100644
+--- a/pkgs/by-name/ca/cargo-tauri/test-app.nix
++++ b/pkgs/by-name/ca/cargo-tauri/test-app.nix
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+ 
+     fetcherVersion = 1;
+-    hash = "sha256-plANa/+9YEQ4ipgdQ7QzPyxgz6eDCBhO7qFlxK6Ab58=";
++    hash = "sha256-I++iYwqSxACmXFvfPYAnY/0WSWSY6ElJYnylJDC03D8=";
+   };
+ 
+   nativeBuildInputs = [
