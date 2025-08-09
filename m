@@ -1,15 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchtorrent: use free torrent file for tests
-Date: Sat, 09 Aug 2025 12:31:51 +0000
-Message-ID: <432091.c3170679991@nixpkgs.nixlore.dev>
-In-Reply-To: <432091@nixpkgs.nixlore.dev>
-References: <432091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] structorizer: 3.32-27 -> 3.32-30
+Date: Sat, 09 Aug 2025 12:32:36 +0000
+Message-ID: <432116.r3102940513@nixpkgs.nixlore.dev>
+In-Reply-To: <432116@nixpkgs.nixlore.dev>
+References: <432116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432091#issuecomment-3170679991
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432116#pullrequestreview-3102940513
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Different backend producing different results doesn't sound so good to me though.
+Approved.
+
+tested it and it works like usual.
+nothing in the changelog warranting a change of packaging.
+
+Reviewed-by: auroraanna <auroraanna@users.noreply.github.com>
