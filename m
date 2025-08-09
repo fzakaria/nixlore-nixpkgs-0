@@ -1,19 +1,53 @@
-From: "Dmitrii Stepanidenko" <dimitrij.stepanidenko@gmail.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] surrealist: 3.2.4 -> 3.5.3
-Date: Sat, 09 Aug 2025 11:18:09 +0000
-Message-ID: <432234.patch.820eae2b6908@nixpkgs.nixlore.dev>
-In-Reply-To: <432234@nixpkgs.nixlore.dev>
-References: <432234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat9: 9.0.107 -> 9.0.108
+Date: Sat, 09 Aug 2025 11:26:51 +0000
+Message-ID: <432223.c3170637447@nixpkgs.nixlore.dev>
+In-Reply-To: <432223@nixpkgs.nixlore.dev>
+References: <432223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432234/commits/820eae2b69086f48abe2d4b134815367f42107e6
-X-GitHub-Login: dmitriiStepanidenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432223#issuecomment-3170637447
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 432223`
+
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/16848834817
 
 ---
-[nixlore: this commit changes 49015 files, too many to show as a patch.]
+### `x86_64-linux`
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/820eae2b69086f48abe2d4b134815367f42107e6.patch
+  :white_check_mark: 2 packages built:
+
+- tomcat9
+- tomcat9.webapps
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tomcat9
+- tomcat9.webapps
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat9
+- tomcat9.webapps
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat9
+- tomcat9.webapps
