@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] basedmypy: 2.10.0 -> 2.10.1
-Date: Sat, 09 Aug 2025 16:16:32 +0000
-Message-ID: <432297.patch.6591f46d75ea@nixpkgs.nixlore.dev>
-In-Reply-To: <432297@nixpkgs.nixlore.dev>
-References: <432297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] dotenv-cli: 8.0.0 -> 10.0.0
+Date: Sat, 09 Aug 2025 16:18:30 +0000
+Message-ID: <432295.c3171894587@nixpkgs.nixlore.dev>
+In-Reply-To: <432295@nixpkgs.nixlore.dev>
+References: <432295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432297/commits/6591f46d75eaaa0ba319733faab8cafa1b7fa54e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432295#issuecomment-3171894587
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/basedmypy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#432295](https://github.com/NixOS/nixpkgs/pull/432295)
 
-diff --git a/pkgs/development/python-modules/basedmypy/default.nix b/pkgs/development/python-modules/basedmypy/default.nix
-index 288b5852f8bc..0ffba2cfe3a5 100644
---- a/pkgs/development/python-modules/basedmypy/default.nix
-+++ b/pkgs/development/python-modules/basedmypy/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "basedmypy";
--  version = "2.10.0";
-+  version = "2.10.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "KotlinIsland";
-     repo = "basedmypy";
-     tag = "v${version}";
--    hash = "sha256-/43wVQoW/BbRD8j8Oypq5yz79ZTyAkLD4T8/aUg/QT8=";
-+    hash = "sha256-IzRKOReSgio5S5PG8iD9VQF9R1GEqBAIDeeCtq+ZVXg=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 432295 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16851270894
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dotenv-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dotenv-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dotenv-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dotenv-cli
