@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starlark: 0-unstable-2025-07-17 -> 0-unstable-2025-08-04
-Date: Sat, 09 Aug 2025 23:36:38 +0000
-Message-ID: <432278.c3172238626@nixpkgs.nixlore.dev>
-In-Reply-To: <432278@nixpkgs.nixlore.dev>
-References: <432278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.154.0 -> 3.157.0
+Date: Sat, 09 Aug 2025 23:36:56 +0000
+Message-ID: <432306.c3172238759@nixpkgs.nixlore.dev>
+In-Reply-To: <432306@nixpkgs.nixlore.dev>
+References: <432306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432278#issuecomment-3172238626
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432306#issuecomment-3172238759
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge
