@@ -1,15 +1,15 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ghc: 9.8.4 -> 9.10.3; Stackage LTS: 23.27 -> 24.9
-Date: Sat, 09 Aug 2025 17:14:29 +0000
-Message-ID: <429810.c3171941662@nixpkgs.nixlore.dev>
-In-Reply-To: <429810@nixpkgs.nixlore.dev>
-References: <429810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] firefly-iii-data-importer: 1.7.8 -> 1.7.9
+Date: Sat, 09 Aug 2025 17:14:31 +0000
+Message-ID: <429778.merged.1754759671@nixpkgs.nixlore.dev>
+In-Reply-To: <429778@nixpkgs.nixlore.dev>
+References: <429778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810#issuecomment-3171941662
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429778
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pinboard-notes-backup will be fixed on the next update from Hackage 👍
+Merged into release-25.05 as c8d7142e569bab7d6d0af0d11d7fa5dc0e1d2b96.
