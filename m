@@ -1,19 +1,23 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kdePackages: Frameworks 6.16 -> 6.17
-Date: Sat, 09 Aug 2025 09:53:35 +0000
-Message-ID: <432198.r3102896407@nixpkgs.nixlore.dev>
-In-Reply-To: <432198@nixpkgs.nixlore.dev>
-References: <432198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/traefik: add WorkingDirectory
+Date: Sat, 09 Aug 2025 09:53:58 +0000
+Message-ID: <432214.rc2264637954@nixpkgs.nixlore.dev>
+In-Reply-To: <432214.rc2264636358@nixpkgs.nixlore.dev>
+References: <432214@nixpkgs.nixlore.dev> <432214.rc2264636358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432198#pullrequestreview-3102896407
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432214#discussion_r2264637954
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -95,6 +95,14 @@ in
+>        '';
+>      };
+>  
+> +    workDir = mkOption {
+> +      default = "/var/lib/traefik";
 
-Builds fine and looks good to me!
-
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+I think it would be better as a default, to allow the user more options
