@@ -1,61 +1,31 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-instrumentation: use bash directly
-Date: Sat, 09 Aug 2025 15:50:16 +0000
-Message-ID: <432290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-instrumentation: use bash directly
+Date: Sat, 09 Aug 2025 15:50:17 +0000
+Message-ID: <432290.patch.3ae92296001d@nixpkgs.nixlore.dev>
+In-Reply-To: <432290@nixpkgs.nixlore.dev>
+References: <432290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432290/commits/3ae92296001da9f508a8b6f2b67e2919b354aff3
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change avoids depending on `/bin/sh` in a test and thus makes it possible to use the test driver in a system that doesn't have `/bin/sh`. Now, the module pulls in bash directly instead of delegating figuring out which shell to use to `env`.
-
-This enables me to write a test that ensures there is no bash in the closure besides the one from the test driver.
-
-Ran about 20 systemd tests so I'm very confident that this works just as well as before.
-
-Part https://github.com/NixOS/nixpkgs/issues/428908
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/testing/test-instrumentation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432290
-base-commit: e83eaf441be2138f1350b84eeb2ee685ca9c064d
+diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
+index 5afdcc868a3f..9fb3ad6ab774 100644
+--- a/nixos/modules/testing/test-instrumentation.nix
++++ b/nixos/modules/testing/test-instrumentation.nix
+@@ -67,7 +67,7 @@ let
+       # we can also run non-NixOS guests during tests. This, however, is
+       # mostly futureproofing as the test instrumentation is still very
+       # tightly coupled to NixOS.
+-      PS1="" exec ${pkgs.coreutils}/bin/env bash --norc /dev/hvc0
++      PS1="" exec ${pkgs.bashNonInteractive}/bin/bash --norc /dev/hvc0
+     '';
+     serviceConfig.KillSignal = "SIGHUP";
+   };
