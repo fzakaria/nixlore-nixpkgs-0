@@ -1,15 +1,26 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] firefox-{beta,devedition}-unwrapped: 142.0b3 -> 142.0b8
-Date: Sat, 09 Aug 2025 09:46:39 +0000
-Message-ID: <432218.merged.1754732799@nixpkgs.nixlore.dev>
-In-Reply-To: <432218@nixpkgs.nixlore.dev>
-References: <432218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/traefik: add WorkingDirectory
+Date: Sat, 09 Aug 2025 09:47:38 +0000
+Message-ID: <432214.rc2264636358@nixpkgs.nixlore.dev>
+In-Reply-To: <432214.patch.f26c52e8cf78@nixpkgs.nixlore.dev>
+References: <432214@nixpkgs.nixlore.dev> <432214.patch.f26c52e8cf78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432218
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432214#discussion_r2264636358
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 2ca6ffdafdcd847e46d49c233580a1adda725ca5.
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -95,6 +95,14 @@ in
+>        '';
+>      };
+>  
+> +    workDir = mkOption {
+> +      default = "/var/lib/traefik";
+
+```suggestion
+      default = cfg.dataDir;
+      defaultText = "config.services.traefik.dataDir";
+```
