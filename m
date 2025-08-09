@@ -1,59 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] virglrenderer: refactor; add myself as maintainer
-Date: Sat, 09 Aug 2025 04:51:33 +0000
-Message-ID: <432171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] virglrenderer: add normalcea as maintainer
+Date: Sat, 09 Aug 2025 04:51:34 +0000
+Message-ID: <432171.patch.c20d9c02ec03@nixpkgs.nixlore.dev>
+In-Reply-To: <432171@nixpkgs.nixlore.dev>
+References: <432171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432171/commits/c20d9c02ec03c312fae248f51b437c18476937c1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Polishes the derivation builder code for virglrenderer and adds myself as maintainer in preparation for the next release which adds asahi DRM native context support which is needed for x86 emulation workloads upstream.
-
-Currently the update script gets erroneously chooses the `virglrenderer-1.1.1` tag when updating (which causes the automated update to fail) but it seems like upstream is moving towards plain version strings so I don't think this has to be addressed now.
-
-I have also removed `maintainers.xeji` due to inactivity (6 years and no github activity in 2025) and it seems due for a treewide removal as well (has a maintainer listing in only a couple of packages).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vi/virglrenderer/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432171
-base-commit: f43a56ac70ae83cadec79d0544b834730d45dbe0
+diff --git a/pkgs/by-name/vi/virglrenderer/package.nix b/pkgs/by-name/vi/virglrenderer/package.nix
+index b7f7f9fd69c4..9bbd7582d6a7 100644
+--- a/pkgs/by-name/vi/virglrenderer/package.nix
++++ b/pkgs/by-name/vi/virglrenderer/package.nix
+@@ -76,6 +76,9 @@ stdenv.mkDerivation rec {
+     homepage = "https://virgil3d.github.io/";
+     license = licenses.mit;
+     platforms = platforms.unix;
+-    maintainers = [ maintainers.xeji ];
++    maintainers = [
++      maintainers.xeji
++      maintainers.normalcea
++    ];
+   };
+ }
