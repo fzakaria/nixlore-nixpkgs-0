@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "christo-auer" <christo-auer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emmylua-doc-cli: 0.10.0 -> 0.11.0
-Date: Sat, 09 Aug 2025 05:06:01 +0000
-Message-ID: <432050.c3170272571@nixpkgs.nixlore.dev>
-In-Reply-To: <432050@nixpkgs.nixlore.dev>
-References: <432050@nixpkgs.nixlore.dev>
+Subject: Re: opencode: libstdc++.so.6: cannot open shared object file when using bash tool
+Date: Sat, 09 Aug 2025 05:12:55 +0000
+Message-ID: <432051.c3170302667@nixpkgs.nixlore.dev>
+In-Reply-To: <432051@nixpkgs.nixlore.dev>
+References: <432051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432050#issuecomment-3170272571
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432051#issuecomment-3170302667
+X-GitHub-Login: christo-auer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Can confirm: PR didn't make any change. Thanks for reopening.
