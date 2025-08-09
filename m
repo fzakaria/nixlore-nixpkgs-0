@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foxglove-cli: 1.0.24 -> 1.0.25
-Date: Sat, 09 Aug 2025 21:49:45 +0000
-Message-ID: <432365.patch.ee91d52ed451@nixpkgs.nixlore.dev>
-In-Reply-To: <432365@nixpkgs.nixlore.dev>
-References: <432365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Heroic: fix helper programs
+Date: Sat, 09 Aug 2025 21:50:55 +0000
+Message-ID: <432183.r3103296047@nixpkgs.nixlore.dev>
+In-Reply-To: <432183@nixpkgs.nixlore.dev>
+References: <432183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432365/commits/ee91d52ed451f23ea29afcd766d2a3474aa7755c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183#pullrequestreview-3103296047
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/foxglove-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fo/foxglove-cli/package.nix b/pkgs/by-name/fo/foxglove-cli/package.nix
-index f696e387a562..0810cd04cb85 100644
---- a/pkgs/by-name/fo/foxglove-cli/package.nix
-+++ b/pkgs/by-name/fo/foxglove-cli/package.nix
-@@ -11,13 +11,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "foxglove-cli";
--  version = "1.0.24";
-+  version = "1.0.25";
- 
-   src = fetchFromGitHub {
-     owner = "foxglove";
-     repo = "foxglove-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JYaBVXSKn4zgWHq+s/tMgHCpQ2z5ZYh/+e+ex4MaUmo=";
-+    hash = "sha256-zmX3eCh5NYCbYlbx6bIxwF6Qktj+kwV4KpVsTI9ofZ8=";
-   };
- 
-   vendorHash = "sha256-fL/eOGx81pdIPWHt14cf4VoIqmfUmbkKa8/y0QQKYko=";
+## `nixpkgs-review` result for [#432183](https://github.com/NixOS/nixpkgs/pull/432183)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 432183`
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/16854007428
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- galaxy-dummy-service
+- heroic
+- heroic-epic-integration
+- heroic-unwrapped
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- galaxy-dummy-service
+- heroic-epic-integration
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- galaxy-dummy-service
+- heroic-epic-integration
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- galaxy-dummy-service
+- heroic-epic-integration
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
