@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mount-zip: 1.8 -> 1.10
-Date: Sat, 09 Aug 2025 06:07:18 +0000
-Message-ID: <432188.patch.35e0bd89298c@nixpkgs.nixlore.dev>
-In-Reply-To: <432188@nixpkgs.nixlore.dev>
-References: <432188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] tutanota-desktop: 277.250414.1 -> 301.250806.1, adopt by s0ssh
+Date: Sat, 09 Aug 2025 06:08:52 +0000
+Message-ID: <432112.r3102792485@nixpkgs.nixlore.dev>
+In-Reply-To: <432112@nixpkgs.nixlore.dev>
+References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432188/commits/35e0bd89298c820c51979af75e2a495a8738ca29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112#pullrequestreview-3102792485
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mount-zip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/mo/mount-zip/package.nix b/pkgs/by-name/mo/mount-zip/package.nix
-index 26cbce771521..037bc80413c0 100644
---- a/pkgs/by-name/mo/mount-zip/package.nix
-+++ b/pkgs/by-name/mo/mount-zip/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mount-zip";
--  version = "1.8";
-+  version = "1.10";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "mount-zip";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-HxHXQfyX3jdTJ5s/QwC9tkjU+JbPDEm7FUGss7tB0EM=";
-+    hash = "sha256-d6cjqsqIYFPuAWKxjlLXCWNKT33xbMW8gLriZWj0SSc=";
-   };
- 
-   strictDeps = true;
+1. DO NOT target `nixos-*` branches: they are automatically populated by Hydra. Target `master` (for new content), `release-YY.MM` (for backports to stable) or `staging`/`staging-YY.MM` (the counterparts of the former two, specifically for mass-rebuild changes).
+2. PR titles adhere to the same conventions as commit titles. Your should be named `tutanota-desktop: 277.250414.1 -> 301.250806.1, adopt by s0ssh`.
+3. Speaking of adopting while updating: this PR should consist of 3 commits -- version bump > new maintainer entry > add to `meta.maintainers` (the exact order doesn't matter much, just make sure that the `maintainers: add s0ssh` should precede `tutanota-desktop: add s0ssh to maintainers`)
