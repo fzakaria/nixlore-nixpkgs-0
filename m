@@ -1,19 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat9: 9.0.107 -> 9.0.108
-Date: Sat, 09 Aug 2025 11:26:52 +0000
-Message-ID: <432223.r3102926842@nixpkgs.nixlore.dev>
-In-Reply-To: <432223@nixpkgs.nixlore.dev>
-References: <432223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: 10.5.0 -> 10.6.0
+Date: Sat, 09 Aug 2025 11:28:27 +0000
+Message-ID: <432229.c3170638263@nixpkgs.nixlore.dev>
+In-Reply-To: <432229@nixpkgs.nixlore.dev>
+References: <432229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432223#pullrequestreview-3102926842
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432229#issuecomment-3170638263
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+works as expected
