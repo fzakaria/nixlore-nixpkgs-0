@@ -1,27 +1,15 @@
-From: "cupcakearmy" <cupcakearmy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvs: init at 1.10.6
-Date: Sat, 09 Aug 2025 10:16:04 +0000
-Message-ID: <432062.rc2264644587@nixpkgs.nixlore.dev>
-In-Reply-To: <432062.rc2264177957@nixpkgs.nixlore.dev>
-References: <432062@nixpkgs.nixlore.dev> <432062.rc2264177957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.synology-srm: init at 0.2.3
+Date: Sat, 09 Aug 2025 10:20:56 +0000
+Message-ID: <432197.merged.1754734856@nixpkgs.nixlore.dev>
+In-Reply-To: <432197@nixpkgs.nixlore.dev>
+References: <432197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432062#discussion_r2264644587
-X-GitHub-Login: cupcakearmy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432197
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nv/nvs/package.nix b/pkgs/by-name/nv/nvs/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    repo = "nvs";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-Qp5c2F383Z0MxTtDt3wmLgxiAwfIJWupVDCePrBxNQI=";
-> +  };
-> +
-> +  vendorHash = "sha256-l2FdnXA+vKVRekcIKt1R+MxppraTsmo0b/B7RNqnxjA=";
-> +
-> +  # Completions
-
-I am also confused
+Merged into master as a95d18749510a441f59e3413b74f68e67a70462e.
