@@ -1,15 +1,19 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] treewide: remove useFetchCargoVendor usages
-Date: Sat, 09 Aug 2025 08:19:32 +0000
-Message-ID: <432070.merged.1754727572@nixpkgs.nixlore.dev>
-In-Reply-To: <432070@nixpkgs.nixlore.dev>
-References: <432070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agenix-cli: 0.1.0 -> 0.1.2
+Date: Sat, 09 Aug 2025 08:24:50 +0000
+Message-ID: <432199.r3102851569@nixpkgs.nixlore.dev>
+In-Reply-To: <432199@nixpkgs.nixlore.dev>
+References: <432199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432070
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432199#pullrequestreview-3102851569
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 85b97a53f7067dc0f7157dcb98188b22b8c5f9af.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
