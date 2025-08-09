@@ -1,27 +1,21 @@
-From: "bdim404" <bdim404@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gemini-cli: 0.1.14 -> 0.1.18
-Date: Sat, 09 Aug 2025 18:43:14 +0000
-Message-ID: <432020.rc2264916967@nixpkgs.nixlore.dev>
-In-Reply-To: <432020.rc2264916408@nixpkgs.nixlore.dev>
-References: <432020@nixpkgs.nixlore.dev> <432020.rc2264916408@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2025 18:46:12 +0000
+Message-ID: <432020.c3172027553@nixpkgs.nixlore.dev>
+In-Reply-To: <432020@nixpkgs.nixlore.dev>
+References: <432020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#discussion_r2264916967
-X-GitHub-Login: bdim404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#issuecomment-3172027553
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-> @@ -8,18 +8,18 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "google-gemini";
->      repo = "gemini-cli";
-> -    tag = "v${finalAttrs.version}";
-> -    hash = "sha256-u73aqh7WnfetHj/64/HyzSR6aJXRKt0OXg3bddhhQq8=";
-> +    rev = "pull/5336/head";
-> +    hash = "sha256-5Fs0LpimZsChFFM3r0ZezyYHxhMUUNfOqA6QYAuyek8=";
+> > No, this is not acceptable in nixpkgs. Please use the official repository and add patches as I already mentioned before.
+> 
+> How about this one?
 
-I have removed it.
+This looks better, but I guess it won't work, this is my you manually modified the package-lock.json.
+
+I guess you're now missing the patches from upstream to fix it, you can fetch them using fetchpatch.
