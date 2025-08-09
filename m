@@ -1,37 +1,52 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_7/8]_gnome-software:_48.3_=E2=86=92_48.4?=
-Date: Sat, 09 Aug 2025 08:33:51 +0000
-Message-ID: <432208.patch.0e85d45a339c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_8/8]_papers:_48.4_=E2=86=92_48.5?=
+Date: Sat, 09 Aug 2025 08:33:52 +0000
+Message-ID: <432208.patch.44f532c26dbd@nixpkgs.nixlore.dev>
 In-Reply-To: <432208@nixpkgs.nixlore.dev>
 References: <432208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432208/commits/0e85d45a339cb83884fe3f91fc6dbb2168deeb94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432208/commits/44f532c26dbd4474e28b10129f2eca39a0a78687
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-software/-/compare/48.3...48.4
+https://gitlab.gnome.org/GNOME/papers/-/compare/48.4...48.5
 ---
- pkgs/by-name/gn/gnome-software/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pa/papers/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-software/package.nix b/pkgs/by-name/gn/gnome-software/package.nix
-index aca565e89de5..a82d9f541d8e 100644
---- a/pkgs/by-name/gn/gnome-software/package.nix
-+++ b/pkgs/by-name/gn/gnome-software/package.nix
-@@ -48,11 +48,11 @@ in
+diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
+index ebe8e21421ad..242026223cca 100644
+--- a/pkgs/by-name/pa/papers/package.nix
++++ b/pkgs/by-name/pa/papers/package.nix
+@@ -37,7 +37,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-software";
--  version = "48.3";
-+  version = "48.4";
+   pname = "papers";
+-  version = "48.4";
++  version = "48.5";
+ 
+   outputs = [
+     "out"
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-software/${lib.versions.major finalAttrs.version}/gnome-software-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Emlx6LwADdwgAXjI+sj3EU7tQt5KTiASugaz/+cH4jo=";
-+    hash = "sha256-nNEwvGLNCLY6Ii6yZmG8xxfnXVjuGzwYgMTRt2zNJjs=";
+     url = "mirror://gnome/sources/papers/${lib.versions.major finalAttrs.version}/papers-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-8RqhxUSsIRJZ4jC0DIBK5kB3M5pXve+j2761f5Fm4/0=";
++    hash = "sha256-DMjXLHHT2KqxvhCuGUGkzZLNHip+gwq3aA4sgt+xnAs=";
    };
  
-   patches = [
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -125,8 +125,8 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://wiki.gnome.org/Apps/papers";
+-    changelog = "https://gitlab.gnome.org/GNOME/Incubator/papers/-/blob/${finalAttrs.version}/NEWS?ref_type=tags";
++    homepage = "https://gitlab.gnome.org/GNOME/papers";
++    changelog = "https://gitlab.gnome.org/GNOME/papers/-/blob/${finalAttrs.version}/NEWS?ref_type=tags";
+     description = "GNOME's document viewer";
+ 
+     longDescription = ''
