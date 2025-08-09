@@ -1,27 +1,27 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
-Date: Sat, 09 Aug 2025 22:10:40 +0000
-Message-ID: <428076.rc2265012449@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2025 22:11:53 +0000
+Message-ID: <428076.rc2265013403@nixpkgs.nixlore.dev>
 In-Reply-To: <428076.patch.fa0cba1c398f@nixpkgs.nixlore.dev>
 References: <428076@nixpkgs.nixlore.dev> <428076.patch.fa0cba1c398f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#discussion_r2265012449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#discussion_r2265013403
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/release.nix b/lib/tests/release.nix
-> @@ -2,21 +2,14 @@
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+> @@ -121,9 +121,9 @@ python3Packages.buildPythonApplication rec {
 > [...]
->    pkgsBB ? pkgs.pkgsBuildBuild,
->    nix ? pkgs-nixVersions.stable,
->    nixVersions ? [
-> -    pkgs-nixVersions.minimum
-> +    pkgs-nixVersions.nix_2_24
->      nix
->      pkgs-nixVersions.latest
->    ],
+>            nix = nixVersions.stable;
+>          };
+> -        with_nix_2_3 = nixos-rebuild-ng.override {
+> -          # oldest / minimum supported version in nixpkgs
+> -          nix = nixVersions.nix_2_3;
+> +        with_nix_2_24 = nixos-rebuild-ng.override {
+> +          # oldest supported version in nixpkgs
+> +          nix = nixVersions.nix_2_24;
 
-And/or a TODO comment here for testing the minver?
+As these are passthru tests, it feels reasonable to add back `with_minimum` at some point. Should we have a TODO here?
