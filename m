@@ -1,31 +1,37 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drone-cli: doCheck = true
-Date: Sat, 09 Aug 2025 13:11:48 +0000
-Message-ID: <432255.patch.9c89ed249c45@nixpkgs.nixlore.dev>
-In-Reply-To: <432255@nixpkgs.nixlore.dev>
-References: <432255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.86.2 -> 1.86.4
+Date: Sat, 09 Aug 2025 13:12:09 +0000
+Message-ID: <432170.r3102952379@nixpkgs.nixlore.dev>
+In-Reply-To: <432170@nixpkgs.nixlore.dev>
+References: <432170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432255/commits/9c89ed249c45847aa299850f4f4a3fffea638b94
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432170#pullrequestreview-3102952379
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drone-cli/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/dr/drone-cli/package.nix b/pkgs/by-name/dr/drone-cli/package.nix
-index d7c1222e1643..36b42718c186 100644
---- a/pkgs/by-name/dr/drone-cli/package.nix
-+++ b/pkgs/by-name/dr/drone-cli/package.nix
-@@ -26,8 +26,6 @@ buildGoModule rec {
-     "-X main.version=${version}"
-   ];
- 
--  doCheck = false;
--
-   meta = with lib; {
-     mainProgram = "drone";
-     maintainers = with maintainers; [ techknowlogick ];
+LGTM. I build it on NixOS x86-64 and works fine even with my older tailscaled version.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432170`
+Commit: `0cd2f02f3f78eed1e2efecd29bd2ac8cdc3ad327`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- tailscale
+- tailscale-gitops-pusher
+- tailscale-nginx-auth
+- tailscale.derper
+- trayscale
+
+Reviewed-by: Erethon <Erethon@users.noreply.github.com>
