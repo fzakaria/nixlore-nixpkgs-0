@@ -1,19 +1,45 @@
-From: "t-monaghan" <t-monaghan@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sesh: 2.16.0 -> 2.17.1, add randomdude to maintainers list
-Date: Fri, 08 Aug 2025 23:25:42 +0000
-Message-ID: <430134.c3169514827@nixpkgs.nixlore.dev>
-In-Reply-To: <430134@nixpkgs.nixlore.dev>
-References: <430134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnsh: init at 0.1.5
+Date: Sat, 09 Aug 2025 00:39:09 +0000
+Message-ID: <430126.c3169586533@nixpkgs.nixlore.dev>
+In-Reply-To: <430126@nixpkgs.nixlore.dev>
+References: <430126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430134#issuecomment-3169514827
-X-GitHub-Login: t-monaghan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430126#issuecomment-3169586533
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~From a review suggestion from @acid-bong I've combined the work here into my PR #431945~~
+## `nixpkgs-review` result
 
-Looks like me cherry-picking this work isn't possible due to difficulties with the commit verification. I'll try find another approach.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-@randomdude16671 I'm happy for you to cherry pick my commits onto this PR if that works for you.
+Command: `nixpkgs-review pr 430126`
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16843275179
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rnsh
+- rnsh.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rnsh
+- rnsh.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
