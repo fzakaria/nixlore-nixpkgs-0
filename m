@@ -1,17 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
-Date: Sat, 09 Aug 2025 21:48:37 +0000
-Message-ID: <428076.c3172117117@nixpkgs.nixlore.dev>
-In-Reply-To: <428076@nixpkgs.nixlore.dev>
-References: <428076@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2025 22:08:41 +0000
+Message-ID: <428076.rc2265011529@nixpkgs.nixlore.dev>
+In-Reply-To: <428076.patch.fa0cba1c398f@nixpkgs.nixlore.dev>
+References: <428076@nixpkgs.nixlore.dev> <428076.patch.fa0cba1c398f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#issuecomment-3172117117
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#discussion_r2265011529
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `--option eval-system`, thus we'd have to run this eval on 4 different GitHub actions runners instead of `ubuntu-24.04-arm`. This is not going to work well, especially for darwin.
+> diff --git a/ci/default.nix b/ci/default.nix
+> @@ -110,8 +104,7 @@ rec {
+>    parse = pkgs.lib.recurseIntoAttrs {
+>      latest = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.latest; };
+>      lix = pkgs.callPackage ./parse.nix { nix = pkgs.lix; };
+> -    # TODO: Raise nixVersions.minimum to 2.24 and flip back to it.
+> -    minimum = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.nix_2_24; };
+> +    nix_2_24 = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.nix_2_24; };
 
-Why are we setting `eval-system`? Nixpkgs can be called purely and I'd say any place that uses `builtins.currentSystem` instead of the appropriate  `localSystem`/`crossSystem`/`*Platform` is arguably a bug.
+Could we have a "TODO test the minimum version (2.18)" style comment?
+
+Ideally referencing a relevant comment on this PR or a tracking issue.
