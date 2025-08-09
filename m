@@ -1,27 +1,15 @@
 From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capnproto: fix fibers on static builds
-Date: Sat, 09 Aug 2025 19:01:57 +0000
-Message-ID: <432323.rc2264929410@nixpkgs.nixlore.dev>
-In-Reply-To: <432323.rc2264916997@nixpkgs.nixlore.dev>
-References: <432323@nixpkgs.nixlore.dev> <432323.rc2264916997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.05] lixPackageSets.git: 2.94.0-pre-20250704_362bfd827f52 -> 2.94.0-pre-20250711_ae00b1298353
+Date: Sat, 09 Aug 2025 19:03:25 +0000
+Message-ID: <432256.merged.1754766205@nixpkgs.nixlore.dev>
+In-Reply-To: <432256@nixpkgs.nixlore.dev>
+References: <432256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432323#discussion_r2264929410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432256
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/capnproto/package.nix b/pkgs/by-name/ca/capnproto/package.nix
-> @@ -40,12 +43,16 @@ clangStdenv.mkDerivation rec {
-> [...]
-> +  ];
->    propagatedBuildInputs = [
->      openssl
->      zlib
->    ]
-> -  ++ lib.optional (clangStdenv.cc.isClang && clangStdenv.hostPlatform.isStatic) empty-libgcc_eh;
-> +  ++ lib.optional (clangStdenv.cc.isClang && clangStdenv.hostPlatform.isStatic) empty-libgcc_eh
-> +  ++ lib.optional clangStdenv.hostPlatform.isMusl libucontext;
-
-I *think* apple libc supports setcontext, so probably not?
+Merged into release-25.05 as 189292fe209223f774a9980968b597576cfc95fb.
