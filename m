@@ -1,31 +1,26 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
-Date: Sat, 09 Aug 2025 22:15:51 +0000
-Message-ID: <428076.rc2265015148@nixpkgs.nixlore.dev>
-In-Reply-To: <428076.patch.fa0cba1c398f@nixpkgs.nixlore.dev>
-References: <428076@nixpkgs.nixlore.dev> <428076.patch.fa0cba1c398f@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2025 22:19:50 +0000
+Message-ID: <428076.r3103324508@nixpkgs.nixlore.dev>
+In-Reply-To: <428076@nixpkgs.nixlore.dev>
+References: <428076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#discussion_r2265015148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#pullrequestreview-3103324508
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -233,23 +207,6 @@ lib.makeExtensible (
-> [...]
-> -          attribute = "nix_${major}_${minor}";
-> -          nix = self.${attribute};
-> -        in
-> -        if !self ? ${attribute} then
-> -          throw "The minimum supported Nix version is ${minver} (declared in lib/minver.nix), but pkgs.nixVersions.${attribute} does not exist."
-> -        else
-> -          nix;
-> -
+> We can then still discuss in a follow up:
+> * Do we want to keep or replace the concept of "minver"?
+> * If we keep "minver": Do we need to Eval _with the exact minimum version_, at least sometimes?
 
-Should this alias to 2.24 as the oldest supported (and packaged) version?
 
-It feels slightly out-of-place for us to remove the `nixVersion.miniumum` attribute entirely, without input from the nix team.
+Yes, that SGTM. My earlier feedback wasn't intended to be actioned in this PR, but this PR felt like the most relevant place to have the discussion.
 
-That said, if the nix team are ok with removing the attribute, then I'm fine with it.
+ - I'm strongly in favour of removing the unmaintained `nix_2_3` package.
+ - I'm neutral to bumping the minver.
+ - I'd like the minver to get some eval testing, but in a separate PR.
+
+Nits and discussion below:
