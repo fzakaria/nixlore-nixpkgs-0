@@ -1,35 +1,28 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "sudosubin" <sudosubin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musializer: init at alpha2
-Date: Sat, 09 Aug 2025 04:28:27 +0000
-Message-ID: <431986.c3170149001@nixpkgs.nixlore.dev>
-In-Reply-To: <431986@nixpkgs.nixlore.dev>
-References: <431986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: init at 0-unstable-2025-08-22
+Date: Sat, 09 Aug 2025 04:51:27 +0000
+Message-ID: <432035.rc2264507792@nixpkgs.nixlore.dev>
+In-Reply-To: <432035.rc2264288256@nixpkgs.nixlore.dev>
+References: <432035@nixpkgs.nixlore.dev> <432035.rc2264288256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431986#issuecomment-3170149001
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432035#discussion_r2264507792
+X-GitHub-Login: sudosubin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cu/cursor-agent/package.nix b/pkgs/by-name/cu/cursor-agent/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +in
+> +stdenv.mkDerivation {
+> +  pname = "cursor-agent";
+> +  inherit version;
+> +
+> +  src = sources.${hostPlatform.system};
+> +
+> +  nativeBuildInputs = lib.optionals hostPlatform.isLinux [ autoPatchelfHook ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 431986`
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16845397943
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- musializer
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- musializer
+Thanks for your suggestion!
+I made https://github.com/NixOS/nixpkgs/pull/432035/commits/40f68c14bed852c7c4fc839e07c0ca603242d321, and tested it builds and works well in my linux x64 container instance. 👍
