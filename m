@@ -1,29 +1,20 @@
-From: "utopiatopia" <98685984+utopiatopia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cemu-ti: mark package not broken
-Date: Sat, 09 Aug 2025 09:18:09 +0000
-Message-ID: <432217.patch.41cb59b748cc@nixpkgs.nixlore.dev>
-In-Reply-To: <432217@nixpkgs.nixlore.dev>
-References: <432217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] firefox-{beta,devedition}-unwrapped: 142.0b3 -> 142.0b8
+Date: Sat, 09 Aug 2025 09:19:42 +0000
+Message-ID: <432218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432217/commits/41cb59b748cc53276e0336022000c155af58663e
-X-GitHub-Login: utopiatopia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432218
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/cemu-ti/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #430170.
 
-diff --git a/pkgs/applications/science/math/cemu-ti/default.nix b/pkgs/applications/science/math/cemu-ti/default.nix
-index bb900c3f3d47..594ec4f600aa 100644
---- a/pkgs/applications/science/math/cemu-ti/default.nix
-+++ b/pkgs/applications/science/math/cemu-ti/default.nix
-@@ -47,6 +47,5 @@ stdenv.mkDerivation (finalAttrs: {
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ ];
-     platforms = lib.platforms.unix;
--    broken = stdenv.hostPlatform.isDarwin || (stdenv.system == "x86_64-linux");
-   };
- })
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432218
+base-commit: 224a2fe3665f16188fc82bd7387e22d2277011e1
