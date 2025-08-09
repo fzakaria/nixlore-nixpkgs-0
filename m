@@ -1,45 +1,15 @@
-From: "adjoly" <contact@adjoly.fr>
+From: "KeyZox71" <KeyZox71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vscode-extensions.zxwy9.evenbettercomments: init at 5.0.7
-Date: Sat, 09 Aug 2025 13:08:10 +0000
-Message-ID: <432254.patch.a9d1997c049f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Merge branch 'NixOS:master' into init-evenbettercomments
+Date: Sat, 09 Aug 2025 13:08:11 +0000
+Message-ID: <432254.patch.0c0b0712c8d5@nixpkgs.nixlore.dev>
 In-Reply-To: <432254@nixpkgs.nixlore.dev>
 References: <432254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432254/commits/a9d1997c049fc23c655fdaa1ee56f8e1c332d484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432254/commits/0c0b0712c8d5bcc1719369017e41631b09732b79
 X-GitHub-Login: KeyZox71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 185f48bfdd96..79cbb525905c 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5605,6 +5605,22 @@ let
-           license = lib.licenses.mit;
-         };
-       };
-+
-+      zxwy9.evenbettercomments = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "evenbettercomments";
-+          publisher = "Tion";
-+          version = "5.0.7";
-+          hash = "sha256-DiII4jFoaBkyQRt7BCAWgCMfYZt4GicRAdo8F4+g0bo=";
-+        };
-+        meta = {
-+          description = "Improve your code commenting by using stylised comments for Alerts, Infos, Warnings, TODOs, and more!";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=Tion.evenbettercomments";
-+          homepage = "";
-+          license = lib.licenses.mit;
-+          maintainers = [ ];
-+        };
-+      };
-     };
- 
-   aliases = super: {
+[nixlore: commit 0c0b0712c8d5bcc1719369017e41631b09732b79 is a merge and has no patch of its own.]
