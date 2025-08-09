@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: 0.9.1 -> 0.10.0
-Date: Sat, 09 Aug 2025 11:45:26 +0000
-Message-ID: <432009.c3170648631@nixpkgs.nixlore.dev>
-In-Reply-To: <432009@nixpkgs.nixlore.dev>
-References: <432009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.80.125 -> 1.81.131
+Date: Sat, 09 Aug 2025 11:50:43 +0000
+Message-ID: <431996.r3102932022@nixpkgs.nixlore.dev>
+In-Reply-To: <431996@nixpkgs.nixlore.dev>
+References: <431996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432009#issuecomment-3170648631
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431996#pullrequestreview-3102932022
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+A quick functional test shows no issue.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
