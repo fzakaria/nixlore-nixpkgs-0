@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: orca-slicer: can't install due to dependency on insecure package
-Date: Sat, 09 Aug 2025 19:53:59 +0000
-Message-ID: <429433.closed.1754769239@nixpkgs.nixlore.dev>
-In-Reply-To: <429433@nixpkgs.nixlore.dev>
-References: <429433@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm-gps-map:_patch_libsoup_2.4_=E2=86=92_3.0?=
+Date: Sat, 09 Aug 2025 22:52:01 +0000
+Message-ID: <429473.c3172172080@nixpkgs.nixlore.dev>
+In-Reply-To: <429473@nixpkgs.nixlore.dev>
+References: <429473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429433
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429473#issuecomment-3172172080
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merging this, because it seems to build & run fine and security impact for other packages might be non-negligible. 
+
+Patch source can be changed later if needed, but salsa.debian.org seems good enough to me. Especially if they are already upstreamed and so expected to be gone by next release.
