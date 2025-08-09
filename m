@@ -1,53 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mirrord: 3.154.0 -> 3.157.0
-Date: Sat, 09 Aug 2025 16:56:51 +0000
-Message-ID: <432306.patch.650167ada9e0@nixpkgs.nixlore.dev>
-In-Reply-To: <432306@nixpkgs.nixlore.dev>
-References: <432306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.airos: init at 0.2.4
+Date: Sat, 09 Aug 2025 16:58:01 +0000
+Message-ID: <432304.c3171920565@nixpkgs.nixlore.dev>
+In-Reply-To: <432304@nixpkgs.nixlore.dev>
+References: <432304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432306/commits/650167ada9e01b1669342e829fa374c2ebe06dae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432304#issuecomment-3171920565
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mirrord/manifest.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/mirrord/manifest.json b/pkgs/by-name/mi/mirrord/manifest.json
-index fa25bd58c788..08ffdd816051 100644
---- a/pkgs/by-name/mi/mirrord/manifest.json
-+++ b/pkgs/by-name/mi/mirrord/manifest.json
-@@ -1,21 +1,21 @@
- {
--  "version": "3.154.0",
-+  "version": "3.157.0",
-   "assets": {
-     "x86_64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.154.0/mirrord_linux_x86_64",
--      "hash": "sha256-MLLUVAsmOwyTzWw/Kr9dU4o8+YQnZCG7Iu2izEqV3vU="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.157.0/mirrord_linux_x86_64",
-+      "hash": "sha256-DZ3YupNsRUYqqzVUr5P/cCJTjpM89bnoYIHIbSyqQAI="
-     },
-     "aarch64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.154.0/mirrord_linux_aarch64",
--      "hash": "sha256-ssOU8DNpgbNwo9MdTuzqoQ9Z9d2zXzaxtDFgiMrnWPg="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.157.0/mirrord_linux_aarch64",
-+      "hash": "sha256-Tot3Wm7XRr71fPwAbr4CGzqOh8wLX831h5M3APv8Sb4="
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.154.0/mirrord_mac_universal",
--      "hash": "sha256-fc3BTnojzNsjIYXYIYOfQTmif7TBvK0pay2ucng+gxg="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.157.0/mirrord_mac_universal",
-+      "hash": "sha256-QYt60hwlF2Cb9nY4fmPXYZiOeQ98MLPIxVi+D2jJHe0="
-     },
-     "x86_64-darwin": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.154.0/mirrord_mac_universal",
--      "hash": "sha256-fc3BTnojzNsjIYXYIYOfQTmif7TBvK0pay2ucng+gxg="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.157.0/mirrord_mac_universal",
-+      "hash": "sha256-QYt60hwlF2Cb9nY4fmPXYZiOeQ98MLPIxVi+D2jJHe0="
-     }
-   }
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432304`
+Commit: `56f8c7ac4906ff9a15d29b2bfa8a116ffb8fcf28`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.airos
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.airos
+- python313Packages.airos.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+home-assistant-component-tests.airos
+<pre>
+tests/components/airos/conftest.py:19: InvalidFieldValue
+--------------------------- snapshot report summary ----------------------------
+19 snapshots unused.
+
+Re-run pytest with --snapshot-update to delete unused snapshots.
+=========================== short test summary info ============================
+ERROR tests/components/airos/test_config_flow.py::test_form_creates_entry - mashumaro.exceptions.InvalidFieldValue: Field "derived" of type Derived in ...
+ERROR tests/components/airos/test_config_flow.py::test_form_duplicate_entry - mashumaro.exceptions.InvalidFieldValue: Field "derived" of type Derived in ...
+ERROR tests/components/airos/test_config_flow.py::test_form_exception_handling[AirOSConnectionAuthenticationError-invalid_auth] - mashumaro.exceptions.InvalidFieldValue: Field "derived" of type Derived in ...
+ERROR tests/components/airos/test_config_flow.py::test_form_exception_handling[AirOSDeviceConnectionError-cannot_connect] - mashumaro.exceptions.InvalidFieldValue: Field "derived" of type Derived in ...
+ERROR tests/components/airos/test_config_flow.py::test_form_exception_handling[AirOSKeyDataMissingError-key_data_missing] - mashumaro.exceptions.InvalidFieldValue: Field "derived" of type Derived in ...
+ERROR tests/components/airos/test_config_flow.py::test_form_exception_handling[Exception-unknown] - mashumaro.exceptions.InvalidFieldValue: Field "derived" of type Derived in ...
+ERROR tests/components/airos/test_diagnostics.py::test_diagnostics - mashumaro.exceptions.InvalidFieldValue: Field "derived" of type Derived in ...
+ERROR tests/components/airos/test_sensor.py::test_all_entities - mashumaro.exceptions.InvalidFieldValue: Field "derived" of type Derived in ...
+ERROR tests/components/airos/test_sensor.py::test_sensor_update_exception_handling[AirOSConnectionAuthenticationError] - mashumaro.exceptions.InvalidFieldValue: Field "derived" of type Derived in ...
+ERROR tests/components/airos/test_sensor.py::test_sensor_update_exception_handling[TimeoutError] - mashumaro.exceptions.InvalidFieldValue: Field "derived" of type Derived in ...
+ERROR tests/components/airos/test_sensor.py::test_sensor_update_exception_handling[AirOSDeviceConnectionError] - mashumaro.exceptions.InvalidFieldValue: Field "derived" of type Derived in ...
+ERROR tests/components/airos/test_sensor.py::test_sensor_update_exception_handling[AirOSDataMissingError] - mashumaro.exceptions.InvalidFieldValue: Field "derived" of type Derived in ...
+============================== 12 errors in 0.53s ==============================</pre>
