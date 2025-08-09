@@ -1,57 +1,31 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bpkg: re-enable darwin tests
-Date: Sat, 09 Aug 2025 13:45:44 +0000
-Message-ID: <432265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bpkg: re-enable darwin tests
+Date: Sat, 09 Aug 2025 13:45:45 +0000
+Message-ID: <432265.patch.9cf01873ef69@nixpkgs.nixlore.dev>
+In-Reply-To: <432265@nixpkgs.nixlore.dev>
+References: <432265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432265/commits/9cf01873ef6993720dddd9ae7c6d1bb6335302f1
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests were disabled 4 years ago: https://github.com/ofalvai/nixpkgs/commit/3332be9a8b0a704f28229899052adf7be8108a51
-
-They seem to execute just fine today
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/tools/build-managers/build2/bpkg.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432265
-base-commit: 4dcfd5b6729c6af759b7d190cd68652b95ee9f90
+diff --git a/pkgs/development/tools/build-managers/build2/bpkg.nix b/pkgs/development/tools/build-managers/build2/bpkg.nix
+index 70ae1ca8d048..3aba98bac711 100644
+--- a/pkgs/development/tools/build-managers/build2/bpkg.nix
++++ b/pkgs/development/tools/build-managers/build2/bpkg.nix
+@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+     openssl
+   ];
+ 
+-  doCheck = !stdenv.hostPlatform.isDarwin; # tests hang
++  doCheck = true;
+ 
+   # Failing test
+   postPatch = ''
