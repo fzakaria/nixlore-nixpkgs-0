@@ -1,17 +1,17 @@
-From: "K4R7IK" <K4R7IK@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Heroic: The way Heroic is packaged it's leads to GTA V not launching
-Date: Sat, 09 Aug 2025 18:06:34 +0000
-Message-ID: <431569.c3171995613@nixpkgs.nixlore.dev>
-In-Reply-To: <431569@nixpkgs.nixlore.dev>
-References: <431569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.1.14 -> 0.1.18
+Date: Sat, 09 Aug 2025 18:16:56 +0000
+Message-ID: <432020.r3103192045@nixpkgs.nixlore.dev>
+In-Reply-To: <432020@nixpkgs.nixlore.dev>
+References: <432020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431569#issuecomment-3171995613
-X-GitHub-Login: K4R7IK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#pullrequestreview-3103192045
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aidalgol Tested. It's working now. Thank You.
+Changes requested.
 
-https://github.com/user-attachments/assets/b28a619e-ed34-415f-95ee-1451dbaf0fe0
+No, this is not acceptable in nixpkgs. Please use the official repository and add patches as I already mentioned before.
