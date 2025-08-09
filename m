@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libucontext: 1.2 -> 1.3.2
-Date: Sat, 09 Aug 2025 19:31:47 +0000
-Message-ID: <432332.merged.1754767907@nixpkgs.nixlore.dev>
-In-Reply-To: <432332@nixpkgs.nixlore.dev>
-References: <432332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-mobile2: 0.20.3 -> 0.20.4
+Date: Sat, 09 Aug 2025 19:32:05 +0000
+Message-ID: <432241.merged.1754767925@nixpkgs.nixlore.dev>
+In-Reply-To: <432241@nixpkgs.nixlore.dev>
+References: <432241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432332
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432241
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as c5f08b62ed75415439d48152c2a784e36909b1bc.
+Merged into master as cb0dffb41626023d3672057f529c9d557d4df47b.
