@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jd-diff-patch: 2.2.3 -> 2.2.5
-Date: Sat, 09 Aug 2025 03:49:24 +0000
-Message-ID: <432168.patch.5350a3b312a4@nixpkgs.nixlore.dev>
-In-Reply-To: <432168@nixpkgs.nixlore.dev>
-References: <432168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.198.3 -> 0.198.5
+Date: Sat, 09 Aug 2025 03:51:37 +0000
+Message-ID: <432148.c3170039549@nixpkgs.nixlore.dev>
+In-Reply-To: <432148@nixpkgs.nixlore.dev>
+References: <432148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432168/commits/5350a3b312a4a8af59477af3c469f4599d7f310e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432148#issuecomment-3170039549
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jd/jd-diff-patch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/jd/jd-diff-patch/package.nix b/pkgs/by-name/jd/jd-diff-patch/package.nix
-index 9169f5eecd16..6a04560238a0 100644
---- a/pkgs/by-name/jd/jd-diff-patch/package.nix
-+++ b/pkgs/by-name/jd/jd-diff-patch/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "jd-diff-patch";
--  version = "2.2.3";
-+  version = "2.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "josephburnett";
-     repo = "jd";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ucSJfzkcOpLfI2IcsnKvjpR/hwHNne+liE1b/L/H96g=";
-+    hash = "sha256-E11Hd2uvF5LrgrWpR8OzXqEjoUrBkBHDDuuCujznfbE=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/v2";
+nix-build was successful! Marking this PR as ready for review.
+
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/16843967447)
