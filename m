@@ -1,22 +1,15 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.49.0 -> 0.54.0 + split up + relicense
-Date: Sat, 09 Aug 2025 13:59:22 +0000
-Message-ID: <431976.rc2264732674@nixpkgs.nixlore.dev>
-In-Reply-To: <431976.rc2264679260@nixpkgs.nixlore.dev>
-References: <431976@nixpkgs.nixlore.dev> <431976.rc2264679260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.80.125 -> 1.81.131
+Date: Sat, 09 Aug 2025 13:59:43 +0000
+Message-ID: <431996.merged.1754747983@nixpkgs.nixlore.dev>
+In-Reply-To: <431996@nixpkgs.nixlore.dev>
+References: <431996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431976#discussion_r2264732674
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431996
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-> @@ -59,6 +59,8 @@
->  
->  - `telegram-desktop` packages now uses `Telegram` for its binary. The previous name was `telegram-desktop`. This is due to [an upstream decision](https://github.com/telegramdesktop/tdesktop/commit/56ff5808a3d766f892bc3c3305afb106b629ef6f) to make the name consistent with other platforms.
->  
-> +- `netbird-management` & `netbird-signal` packages got split out of `netbird` due to relicensing of server components to AGPLv3 with version `0.53.0`,
-
-Could you clarify? I'm not 100% sure what you mean.
+Merged into release-25.05 as 7ce605d5c3f86b4ce9745348be42429b6c1b1739.
