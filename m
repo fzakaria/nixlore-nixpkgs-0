@@ -1,19 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer: 1.4.1 -> 1.4.2
-Date: Sat, 09 Aug 2025 05:24:58 +0000
-Message-ID: <431951.r3102766127@nixpkgs.nixlore.dev>
-In-Reply-To: <431951@nixpkgs.nixlore.dev>
-References: <431951@nixpkgs.nixlore.dev>
+Subject: Re: Heroic: The way Heroic is packaged it's leads to GTA V not launching
+Date: Sat, 09 Aug 2025 05:27:56 +0000
+Message-ID: <431569.c3170363962@nixpkgs.nixlore.dev>
+In-Reply-To: <431569@nixpkgs.nixlore.dev>
+References: <431569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431951#pullrequestreview-3102766127
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431569#issuecomment-3170363962
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It needs Epic Game Launcher from ..../bin/x64/win32, but win32 doesn't exist as it was removed during the installation.
 
-I verified the source hash with `nix-prefetch-github`, built and run the test image. LGTM.
-
-Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
+That's not quite correct.  There is no `win32` folder when the `bin` folder is removed from the build output, because we never run the step that fetches the helper binaries.  We will need these added to nixpkgs.
