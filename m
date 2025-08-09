@@ -1,31 +1,21 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomlc17: init at 250712
-Date: Sat, 09 Aug 2025 01:08:13 +0000
-Message-ID: <432041.rc2264174813@nixpkgs.nixlore.dev>
-In-Reply-To: <432041.patch.52f6dc3efc4c@nixpkgs.nixlore.dev>
-References: <432041@nixpkgs.nixlore.dev> <432041.patch.52f6dc3efc4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uroman-rs: init at 0.7.0
+Date: Sat, 09 Aug 2025 01:08:15 +0000
+Message-ID: <431646.c3169605888@nixpkgs.nixlore.dev>
+In-Reply-To: <431646@nixpkgs.nixlore.dev>
+References: <431646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432041#discussion_r2264174813
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431646#issuecomment-3169605888
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tomlc17/package.nix b/pkgs/by-name/to/tomlc17/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  };
-> +
-> +  doCheck = false; # tries to download toml-test suite
-> +
-> +  installFlags = [
-> +    "prefix=${placeholder "out"}"
-> +  ];
-> +
+> > It looks like [0.4.2 was published](https://github.com/fulm-o/uroman-rs/commit/c863e49f4985a30e8eab0db70e931fb0c37c505a) in the past day. Mind updating to that latest version?
+> 
+> Fixed!
 
-```suggestion
+Can you update the commit message and PR description too?
 
-  passthru.updateScript = nix-update-script { };
-
-```
+EDIT: Actually, it looks like the only commit is still referencing 0.4.0. Possibly a force-push was missed?
