@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix-tlspol: 1.8.12 -> 1.8.13
-Date: Sat, 09 Aug 2025 02:50:42 +0000
-Message-ID: <432155.merged.1754707842@nixpkgs.nixlore.dev>
-In-Reply-To: <432155@nixpkgs.nixlore.dev>
-References: <432155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] postfix-tlspol: 1.8.12 -> 1.8.13
+Date: Sat, 09 Aug 2025 02:51:23 +0000
+Message-ID: <432159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432155
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432159
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 658178b0aac8ab989921948cac559431554b27b4.
+Bot-based backport to `release-25.05`, triggered by a label in #432155.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432159
+base-commit: fc756aa6f5d3e2e5666efcf865d190701fef150a
