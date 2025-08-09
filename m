@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "KeyZox71" <KeyZox71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.st-pages: init at 1.0.1
-Date: Sat, 09 Aug 2025 15:22:04 +0000
-Message-ID: <432281.rc2264819259@nixpkgs.nixlore.dev>
-In-Reply-To: <432281.rc2264792967@nixpkgs.nixlore.dev>
-References: <432281@nixpkgs.nixlore.dev> <432281.rc2264792967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add keyzox
+Date: Sat, 09 Aug 2025 15:24:11 +0000
+Message-ID: <432284.closed.1754753051@nixpkgs.nixlore.dev>
+In-Reply-To: <432284@nixpkgs.nixlore.dev>
+References: <432284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432281#discussion_r2264819259
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432284
+X-GitHub-Login: KeyZox71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/st-pages/default.nix b/pkgs/development/python-modules/st-pages/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    streamlit
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "An experimental version of Streamlit Multi-Page Apps";
-> +    homepage = "https://github.com/blackary/st_pages";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ ];
-
-bruh, why? just make a commit in this PR (it should precede the new package)
+Closed without merging.
