@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gperftools: 2.15 -> 2.17
-Date: Sat, 09 Aug 2025 15:51:24 +0000
-Message-ID: <431675.c3171871433@nixpkgs.nixlore.dev>
-In-Reply-To: <431675@nixpkgs.nixlore.dev>
-References: <431675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces: let networkd handle privacy extensions
+Date: Sat, 09 Aug 2025 15:52:47 +0000
+Message-ID: <431967.r3103117632@nixpkgs.nixlore.dev>
+In-Reply-To: <431967@nixpkgs.nixlore.dev>
+References: <431967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431675#issuecomment-3171871433
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431967#pullrequestreview-3103117632
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ceph's arrow-cpp is broken on master too fwiw
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
