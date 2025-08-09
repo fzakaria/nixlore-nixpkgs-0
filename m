@@ -1,30 +1,31 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Heroic: fix helper programs
-Date: Sat, 09 Aug 2025 16:47:43 +0000
-Message-ID: <432183.rc2264851961@nixpkgs.nixlore.dev>
-In-Reply-To: <432183.r3103135100@nixpkgs.nixlore.dev>
-References: <432183@nixpkgs.nixlore.dev> <432183.r3103135100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.moehlenhoff-alpha2: init at 1.4.0
+Date: Sat, 09 Aug 2025 16:52:19 +0000
+Message-ID: <432302.c3171916949@nixpkgs.nixlore.dev>
+In-Reply-To: <432302@nixpkgs.nixlore.dev>
+References: <432302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183#discussion_r2264851961
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432302#issuecomment-3171916949
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/galaxy-dummy-service/package.nix b/pkgs/by-name/ga/galaxy-dummy-service/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    inherit (comet-gog.meta) changelog homepage license;
-> +  }
-> +  // {
-> +    description = "A dummy Windows service for Galaxy64.dll";
+## `nixpkgs-review` result
 
-```suggestion
-    description = "Dummy Windows service for Galaxy64.dll";
-```
-Description can't start with an article.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432302`
+Commit: `6fdf4bc19f3c68ab3054295ca7b5d32775e706b1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.moehlenhoff_alpha2
+- python312Packages.moehlenhoff-alpha2
+- python312Packages.moehlenhoff-alpha2.dist
+- python313Packages.moehlenhoff-alpha2
+- python313Packages.moehlenhoff-alpha2.dist
