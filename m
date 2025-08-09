@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aider-chat-full: 0.85.2 -> 0.86.0
+Subject: [PATCH 1/1] aider-chat-with-browser: 0.85.2 -> 0.86.0
 Date: Sat, 09 Aug 2025 22:43:36 +0000
-Message-ID: <432374.patch.ab06429e996e@nixpkgs.nixlore.dev>
-In-Reply-To: <432374@nixpkgs.nixlore.dev>
-References: <432374@nixpkgs.nixlore.dev>
+Message-ID: <432375.patch.457232a80fdd@nixpkgs.nixlore.dev>
+In-Reply-To: <432375@nixpkgs.nixlore.dev>
+References: <432375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432374/commits/ab06429e996e0041042fd4d3b7eafc733d7be9aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432375/commits/457232a80fddca61d432b65190bd73b257f33cf3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
