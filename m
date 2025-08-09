@@ -1,32 +1,30 @@
-From: "K900" <me@0upti.me>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] deepin-desktop-theme: set dontWrapQtApps
-Date: Sat, 09 Aug 2025 06:53:43 +0000
-Message-ID: <432198.patch.e7d497599882@nixpkgs.nixlore.dev>
-In-Reply-To: <432198@nixpkgs.nixlore.dev>
-References: <432198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.synology-srm: init at 0.2.3
+Date: Sat, 09 Aug 2025 06:55:29 +0000
+Message-ID: <432197.c3170427181@nixpkgs.nixlore.dev>
+In-Reply-To: <432197@nixpkgs.nixlore.dev>
+References: <432197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432198/commits/e7d497599882f4cee568fe9b3bfc1fe1547e9501
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432197#issuecomment-3170427181
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix b/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
-index b22202590b92..d52b7cb3b2f6 100644
---- a/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
-+++ b/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
-@@ -37,6 +37,9 @@ stdenv.mkDerivation rec {
-     deepin-icon-theme
-   ];
- 
-+  # breeze-icons propagates qtbase
-+  dontWrapQtApps = true;
-+
-   dontDropIconThemeCache = true;
- 
-   preFixup = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432197`
+Commit: `d2c587c5899b0afc2eb7b0dad38a8200f8e94af5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.synology-srm
+- python312Packages.synology-srm.dist
+- python313Packages.synology-srm
+- python313Packages.synology-srm.dist
