@@ -1,31 +1,48 @@
 From: "lassulus" <git@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jitsi-meet: fix infinite recursion with prosody package
-Date: Sat, 09 Aug 2025 22:20:08 +0000
-Message-ID: <432371.patch.6f224e65ea99@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/prosody: fix serialization error if httpFileShare is null
+Date: Sat, 09 Aug 2025 22:20:09 +0000
+Message-ID: <432371.patch.804919a7f4a1@nixpkgs.nixlore.dev>
 In-Reply-To: <432371@nixpkgs.nixlore.dev>
 References: <432371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432371/commits/6f224e65ea99481dec08c03bcbd4d237391c988f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432371/commits/804919a7f4a119af2c7ba45d19bdb687f7b69b6c
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/jitsi-meet.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/networking/prosody.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
-index 0d55f5e31b70..d89920e7ef5f 100644
---- a/nixos/modules/services/web-apps/jitsi-meet.nix
-+++ b/nixos/modules/services/web-apps/jitsi-meet.nix
-@@ -235,7 +235,7 @@ in
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+index d1de1854c938..ebf5d19d6817 100644
+--- a/nixos/modules/services/networking/prosody.nix
++++ b/nixos/modules/services/networking/prosody.nix
+@@ -585,18 +585,14 @@ let
+             ${muc.extraConfig}
+       '') cfg.muc}
  
-       # required for muc_breakout_rooms
-       package = lib.mkDefault (
--        config.services.prosody.package.override {
-+        pkgs.prosody.override {
-           withExtraLuaPackages = p: with p; [ cjson ];
-         }
-       );
+-      ${
+-        lib.optionalString (cfg.httpFileShare != null) ''
+-          Component ${toLua cfg.httpFileShare.domain} "http_file_share"
+-            modules_disabled = { "s2s" }
+-        ''
+-        + lib.optionalString (cfg.httpFileShare.http_host != null) ''
++      ${lib.optionalString (cfg.httpFileShare != null) ''
++        Component ${toLua cfg.httpFileShare.domain} "http_file_share"
++          modules_disabled = { "s2s" }
++        ${lib.optionalString (cfg.httpFileShare.http_host != null) ''
+           http_host = "${cfg.httpFileShare.http_host}"
+-        ''
+-        + ''
+-          ${settingsToLua "  http_file_share_" (cfg.httpFileShare // { domain = null; })}
+-        ''
+-      }
++        ''}
++        ${settingsToLua "  http_file_share_" (cfg.httpFileShare // { domain = null; })}
++      ''}
+ 
+       ${lib.concatStringsSep "\n" (
+         lib.mapAttrsToList (n: v: ''
