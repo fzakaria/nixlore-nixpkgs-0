@@ -1,127 +1,58 @@
-From: "SimmyD" <SimmyD@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/networking.wireguard: resetting DHCPCD will remove IP address of WG interface
-Date: Sat, 09 Aug 2025 22:57:17 +0000
-Message-ID: <432379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zigbee2mqtt: Update homeassistant setting
+Date: Sat, 09 Aug 2025 23:01:19 +0000
+Message-ID: <432380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432379
-X-GitHub-Login: SimmyD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432380
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This is now no longer a top-level boolean:
 
-- Stable (25.05)
+* https://www.zigbee2mqtt.io/guide/configuration/homeassistant.html
+* https://github.com/Koenkk/zigbee2mqtt.io/commit/ae8965a0589789449cd9478adced39a2fb69760c#diff-aa9667dbf49ded55b85667093efbf5f706f30496292182850e7f94bb2e1e0774
 
-### Describe the bug
+## Things done
 
-When creating a Wireguard tunnel like this:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
-  networking.wireguard.enable = true;
-  networking.wireguard.interfaces = {
-    wg0 = {
-      ips = [ "10.100.100.1/24" ];
-      listenPort = 51820;
-      privateKeyFile = "xxx";
-      peers = [
-        {
-	  name = "host2";
-          publicKey = "xxx";
-          allowedIPs = [ "10.100.100.2" ];
-        }
-	{
-	  name = "monitoring";
-  	  publicKey = "xxx";
-          allowedIPs = [ "10.100.100.200" ];
-	}
-      ];
-    };
-  };
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```
-
-Then doing something that runs a "systemctl restart dhcpcd". 
-
-The ip address on wg0 is removed.  I assume this is because DHCPD doesnt know to ignore the wg0 interface.
-
-I have worked around this by adding.
-
-```
-
-  networking.interfaces."wg0".ipv4.addresses = [
-    {
-      address = "10.100.100.1";
-      prefixLength = 24;
-    }
-  ];
-
-```
-
-But I a not sure this is the intended way for it to work.
-
-
-### Steps to reproduce
-
-1.  Add wg0 config to nixos and run nixos-rebuild
-2. Confirm IP address is on wg0 with ip addr.
-3. Run systemctl restart dhcpcd
-4. Observe wg0 no longer has an IP address.
-
-### Expected behaviour
-
-DHCPCD does not touch the wg0 interface.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-[nix-shell:~]# nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.40, NixOS, 25.05 (Warbler), 25.05.807209.1f08a4df998e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.20.1`
- - channels(root): `"nixos-25.05, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-### Notify maintainers
-
-@zx2c4 @globin @Ma27 @d-xo 
-
-Apologies i got this list from the wireguard-tools.  I struggled to find who would be working on the Nixos Options.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/432379
+GitHub: https://github.com/NixOS/nixpkgs/pull/432380
+base-commit: bb8a04eb36987ec7641a575f8a802aeca14fdfe0
