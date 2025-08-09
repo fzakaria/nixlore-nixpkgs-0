@@ -1,57 +1,94 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-open-router: init at 0.3.1
-Date: Sat, 09 Aug 2025 17:31:02 +0000
-Message-ID: <432312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-open-router: init at 0.3.1
+Date: Sat, 09 Aug 2025 17:31:03 +0000
+Message-ID: <432312.patch.b531aec6418c@nixpkgs.nixlore.dev>
+In-Reply-To: <432312@nixpkgs.nixlore.dev>
+References: <432312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432312/commits/b531aec6418c2cf404a91fd87687a3deebc9245f
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/python-open-router/
-- https://github.com/joostlek/python-open-router
-- https://www.home-assistant.io/integrations/open_router/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-open-router/default.nix            | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-open-router/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432312
-base-commit: b5b18aab9956b44b858f68fef3bae7b1f556a6d9
+diff --git a/pkgs/development/python-modules/python-open-router/default.nix b/pkgs/development/python-modules/python-open-router/default.nix
+new file mode 100644
+index 000000000000..76abdf1da097
+--- /dev/null
++++ b/pkgs/development/python-modules/python-open-router/default.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  aiohttp,
++  yarl,
++  mashumaro,
++  orjson,
++  pytestCheckHook,
++  pytest-asyncio,
++  pytest-cov-stub,
++  aioresponses,
++  syrupy,
++}:
++
++buildPythonPackage rec {
++  pname = "python-open-router";
++  version = "0.3.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "joostlek";
++    repo = "python-open-router";
++    tag = "v${version}";
++    hash = "sha256-EoLBlgXKrAo2DKOuLGvN3MbWIJIG+Ehtznegnq3VX44=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    aiohttp
++    yarl
++    mashumaro
++    orjson
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++    pytest-cov-stub
++    aioresponses
++    syrupy
++  ];
++
++  pythonImportsCheck = [ "python_open_router" ];
++
++  meta = {
++    description = "Asynchronous Python client for Open Router";
++    homepage = "https://github.com/joostlek/python-open-router";
++    changelog = "https://github.com/joostlek/python-open-router/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4870605e1404..3f618c5dd799 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14735,6 +14735,8 @@ self: super: with self; {
+ 
+   python-on-whales = callPackage ../development/python-modules/python-on-whales { };
+ 
++  python-open-router = callPackage ../development/python-modules/python-open-router { };
++
+   python-opendata-transport = callPackage ../development/python-modules/python-opendata-transport { };
+ 
+   python-openems = callPackage ../development/python-modules/python-openems { };
