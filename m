@@ -1,17 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "futu2" <futu2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-render-docs: Improve redirects hint
-Date: Sat, 09 Aug 2025 09:17:28 +0000
-Message-ID: <431457.r3102876627@nixpkgs.nixlore.dev>
-In-Reply-To: <431457@nixpkgs.nixlore.dev>
-References: <431457@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[25.05]_Update_Request:_ollama_0.9.6_=E2=86=92_0.11.3?=
+Date: Sat, 09 Aug 2025 09:43:57 +0000
+Message-ID: <431519.c3170551824@nixpkgs.nixlore.dev>
+In-Reply-To: <431519@nixpkgs.nixlore.dev>
+References: <431519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431457#pullrequestreview-3102876627
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431519#issuecomment-3170551824
+X-GitHub-Login: futu2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+`0.11.4` released yesterday, which support `gpt-oss`
