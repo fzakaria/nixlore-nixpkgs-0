@@ -1,37 +1,33 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iproute2: 6.15.0 -> 6.16.0
-Date: Sat, 09 Aug 2025 21:05:33 +0000
-Message-ID: <432353.patch.43bd726e1bd5@nixpkgs.nixlore.dev>
-In-Reply-To: <432353@nixpkgs.nixlore.dev>
-References: <432353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cook-cli: 0.12.1 -> 0.14.0
+Date: Sat, 09 Aug 2025 21:08:48 +0000
+Message-ID: <432322.r3103266992@nixpkgs.nixlore.dev>
+In-Reply-To: <432322@nixpkgs.nixlore.dev>
+References: <432322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432353/commits/43bd726e1bd532c8adeaf1c5e2606cee381acb6f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432322#pullrequestreview-3103266992
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lore.kernel.org/netdev/20250803143154.2d700ad4@hermes.local/
----
- pkgs/by-name/ip/iproute2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ip/iproute2/package.nix b/pkgs/by-name/ip/iproute2/package.nix
-index 254c37e6b473..566dddcd3458 100644
---- a/pkgs/by-name/ip/iproute2/package.nix
-+++ b/pkgs/by-name/ip/iproute2/package.nix
-@@ -17,11 +17,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iproute2";
--  version = "6.15.0";
-+  version = "6.16.0";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-gEGFSoglg61SY0ZnNsnIxox0saNXVKt3DSM0P5R1KPs=";
-+    hash = "sha256-WQDMwV+aw797fq6B3rWTcSPfNemTR6fxGiKBhILwqNA=";
-   };
- 
-   patches = [
+LGTM, build on NixOS x86-64 and works fine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432322`
+Commit: `844718737e14a68621b04fd45c91574abe0e7d72`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cook-cli
+
+Reviewed-by: Erethon <Erethon@users.noreply.github.com>
