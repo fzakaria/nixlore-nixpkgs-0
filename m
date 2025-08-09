@@ -1,74 +1,100 @@
 From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] virglrenderer: use `fetchFromGitLab`; use `finalAttrs`
-Date: Sat, 09 Aug 2025 04:51:36 +0000
-Message-ID: <432171.patch.4802caea5798@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] virglrenderer: refactor
+Date: Sat, 09 Aug 2025 04:51:37 +0000
+Message-ID: <432171.patch.accd401c6616@nixpkgs.nixlore.dev>
 In-Reply-To: <432171@nixpkgs.nixlore.dev>
 References: <432171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432171/commits/4802caea57987e99fa7c53bea9520b4b418a2ca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432171/commits/accd401c6616d963ccbb42551ffb7d800e2aac98
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/virglrenderer/package.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/by-name/vi/virglrenderer/package.nix | 47 +++++++++++++----------
+ 1 file changed, 27 insertions(+), 20 deletions(-)
 
 diff --git a/pkgs/by-name/vi/virglrenderer/package.nix b/pkgs/by-name/vi/virglrenderer/package.nix
-index 0456ca04ee1d..cebde9224bfd 100644
+index cebde9224bfd..046c23c10acc 100644
 --- a/pkgs/by-name/vi/virglrenderer/package.nix
 +++ b/pkgs/by-name/vi/virglrenderer/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitLab,
-   meson,
-   ninja,
-   pkg-config,
-@@ -17,16 +17,19 @@
-   vulkanSupport ? stdenv.hostPlatform.isLinux,
+@@ -11,13 +11,13 @@
+   libX11,
+   libdrm,
+   libgbm,
+-  nativeContextSupport ? stdenv.hostPlatform.isLinux,
+-  vaapiSupport ? !stdenv.hostPlatform.isDarwin,
+   libva,
+-  vulkanSupport ? stdenv.hostPlatform.isLinux,
    vulkan-headers,
    vulkan-loader,
--  gitUpdater,
-+  nix-update-script,
+   nix-update-script,
++  vulkanSupport ? stdenv.hostPlatform.isLinux,
++  nativeContextSupport ? stdenv.hostPlatform.isLinux,
++  vaapiSupport ? !stdenv.hostPlatform.isDarwin,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "virglrenderer";
-   version = "1.1.1";
- 
--  src = fetchurl {
--    url = "https://gitlab.freedesktop.org/virgl/virglrenderer/-/archive/${version}/virglrenderer-${version}.tar.bz2";
--    hash = "sha256-D+SJqBL76z1nGBmcJ7Dzb41RvFxU2Ak6rVOwDRB94rM=";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.freedesktop.org";
-+    owner = "virgl";
-+    repo = "virglrenderer";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ah6+AAf7B15rPMb4uO873wieT3+gf/5iGH+ZFoZKAAI=";
-   };
+ stdenv.mkDerivation (finalAttrs: {
+@@ -34,36 +34,43 @@ stdenv.mkDerivation (finalAttrs: {
  
    separateDebugInfo = true;
-@@ -64,10 +67,7 @@ stdenv.mkDerivation rec {
+ 
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    (buildPackages.python3.withPackages (ps: [
++      ps.pyyaml
++    ]))
++  ];
++
+   buildInputs = [
+     libepoxy
+   ]
+-  ++ lib.optionals vaapiSupport [ libva ]
+-  ++ lib.optionals vulkanSupport [
+-    vulkan-headers
+-    vulkan-loader
+-  ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     libGLU
+     libX11
+     libdrm
+     libgbm
+-  ];
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    (buildPackages.python3.withPackages (ps: [
+-      ps.pyyaml
+-    ]))
++  ]
++  ++ lib.optionals vaapiSupport [
++    libva
++  ]
++  ++ lib.optionals vulkanSupport [
++    vulkan-headers
++    vulkan-loader
+   ];
+ 
+   mesonFlags = [
+     (lib.mesonBool "video" vaapiSupport)
+     (lib.mesonBool "venus" vulkanSupport)
+-  ]
+-  ++ lib.optionals nativeContextSupport [
+-    (lib.mesonOption "drm-renderers" "amdgpu-experimental,msm")
++    (lib.mesonOption "drm-renderers" (
++      lib.optionalString nativeContextSupport (
++        lib.concatStringsSep "," [
++          "amdgpu-experimental"
++          "msm"
++        ]
++      )
++    ))
    ];
  
    passthru = {
--    updateScript = gitUpdater {
--      url = "https://gitlab.freedesktop.org/virgl/virglrenderer.git";
--      rev-prefix = "virglrenderer-";
--    };
-+    updateScript = nix-update-script { };
-   };
- 
-   meta = {
-@@ -80,4 +80,4 @@ stdenv.mkDerivation rec {
-     mainProgram = "virgl_test_server";
-     platforms = lib.platforms.unix;
-   };
--}
-+})
