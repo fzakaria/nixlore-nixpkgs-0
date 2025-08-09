@@ -1,15 +1,15 @@
-From: "non-bin" <non-bin@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesen: .desktop tries to launch /lib/mesen/Mesen instead of /bin/Mesen
-Date: Sat, 09 Aug 2025 09:53:49 +0000
-Message-ID: <431957.closed.1754733229@nixpkgs.nixlore.dev>
-In-Reply-To: <431957@nixpkgs.nixlore.dev>
-References: <431957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/eval: reduce closure size
+Date: Sat, 09 Aug 2025 10:01:08 +0000
+Message-ID: <431769.merged.1754733668@nixpkgs.nixlore.dev>
+In-Reply-To: <431769@nixpkgs.nixlore.dev>
+References: <431769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431957
-X-GitHub-Login: non-bin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431769
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 92efecab2d92fbe6433a44df9d04b5b4465becb1.
