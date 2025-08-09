@@ -1,19 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.80.125 -> 1.81.131
-Date: Sat, 09 Aug 2025 11:50:43 +0000
-Message-ID: <431996.r3102932022@nixpkgs.nixlore.dev>
-In-Reply-To: <431996@nixpkgs.nixlore.dev>
-References: <431996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesen: don't use absolute path for Exec in generated .desktop files
+Date: Sat, 09 Aug 2025 12:00:01 +0000
+Message-ID: <431989.c3170656998@nixpkgs.nixlore.dev>
+In-Reply-To: <431989@nixpkgs.nixlore.dev>
+References: <431989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431996#pullrequestreview-3102932022
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431989#issuecomment-3170656998
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-A quick functional test shows no issue.
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+I'll merge this for now, but I am in the process of making a better solution.
