@@ -1,16 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.redhat.ansible: 25.7.2 -> 25.8.1
-Date: Sat, 09 Aug 2025 13:19:13 +0000
-Message-ID: <432123.c3170710999@nixpkgs.nixlore.dev>
-In-Reply-To: <432123@nixpkgs.nixlore.dev>
-References: <432123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: 25.1.3 -> 25.1.4
+Date: Sat, 09 Aug 2025 13:21:47 +0000
+Message-ID: <432239.r3102954272@nixpkgs.nixlore.dev>
+In-Reply-To: <432239@nixpkgs.nixlore.dev>
+References: <432239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432123#issuecomment-3170710999
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432239#pullrequestreview-3102954272
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TheMaxMur merge not permitted (#305350): 
-pkgs/applications/editors/vscode/extensions/default.nix is not in pkgs/by-name/
+Approved.
+
+Tested on x86_64-linux, looks good
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
