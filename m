@@ -1,17 +1,24 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.199 -> 2.223
-Date: Sat, 09 Aug 2025 19:18:15 +0000
-Message-ID: <432305.c3172048413@nixpkgs.nixlore.dev>
-In-Reply-To: <432305@nixpkgs.nixlore.dev>
-References: <432305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libucontext: 1.2 -> 1.3.2
+Date: Sat, 09 Aug 2025 19:18:21 +0000
+Message-ID: <432321.c3172048472@nixpkgs.nixlore.dev>
+In-Reply-To: <432321@nixpkgs.nixlore.dev>
+References: <432321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432305#issuecomment-3172048413
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432321#issuecomment-3172048472
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the network problems happened to line up with me testing the patch, so that patch I made is unnecessary.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Since we can merge this ourselves, I think it's easier to close your PR and just merge this.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-432321-to-release-25.05 origin/release-25.05
+cd .worktree/backport-432321-to-release-25.05
+git switch --create backport-432321-to-release-25.05
+git cherry-pick -x cea61254193cb5cf80832183883e0c0fa509005b
+```
