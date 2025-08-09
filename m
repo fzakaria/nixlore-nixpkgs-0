@@ -1,27 +1,31 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
-Date: Sat, 09 Aug 2025 22:11:53 +0000
-Message-ID: <428076.rc2265013403@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2025 22:15:51 +0000
+Message-ID: <428076.rc2265015148@nixpkgs.nixlore.dev>
 In-Reply-To: <428076.patch.fa0cba1c398f@nixpkgs.nixlore.dev>
 References: <428076@nixpkgs.nixlore.dev> <428076.patch.fa0cba1c398f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#discussion_r2265013403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#discussion_r2265015148
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-> @@ -121,9 +121,9 @@ python3Packages.buildPythonApplication rec {
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -233,23 +207,6 @@ lib.makeExtensible (
 > [...]
->            nix = nixVersions.stable;
->          };
-> -        with_nix_2_3 = nixos-rebuild-ng.override {
-> -          # oldest / minimum supported version in nixpkgs
-> -          nix = nixVersions.nix_2_3;
-> +        with_nix_2_24 = nixos-rebuild-ng.override {
-> +          # oldest supported version in nixpkgs
-> +          nix = nixVersions.nix_2_24;
+> -          attribute = "nix_${major}_${minor}";
+> -          nix = self.${attribute};
+> -        in
+> -        if !self ? ${attribute} then
+> -          throw "The minimum supported Nix version is ${minver} (declared in lib/minver.nix), but pkgs.nixVersions.${attribute} does not exist."
+> -        else
+> -          nix;
+> -
 
-As these are passthru tests, it feels reasonable to add back `with_minimum` at some point. Should we have a TODO here?
+Should this alias to 2.24 as the oldest supported (and packaged) version?
+
+It feels slightly out-of-place for us to remove the `nixVersion.miniumum` attribute entirely, without input from the nix team.
+
+That said, if the nix team are ok with removing the attribute, then I'm fine with it.
