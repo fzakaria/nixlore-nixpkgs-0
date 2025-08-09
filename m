@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: Document commit prefixes & automatic CI builds
-Date: Sat, 09 Aug 2025 12:29:06 +0000
-Message-ID: <431688.merged.1754742546@nixpkgs.nixlore.dev>
-In-Reply-To: <431688@nixpkgs.nixlore.dev>
-References: <431688@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tests.fetchtorrent.{http,magnet}-link-rqbit
+Date: Sat, 09 Aug 2025 12:39:28 +0000
+Message-ID: <432001.c3170684685@nixpkgs.nixlore.dev>
+In-Reply-To: <432001@nixpkgs.nixlore.dev>
+References: <432001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431688
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432001#issuecomment-3170684685
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fc07c2e20f0c21bfb48711ae910d1fdad82b882.
+I like the flatten argument, but I don't like the idea of letting it stick around.
+It's nice to have an easy fix for these hypothetical users, but should we really have to maintain this misfeature indefinitely?
+I'd say add a warning to `flatten = false;` too and remove it in a year or so.
