@@ -1,15 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] scikit-build-core: Add setup hook to handle cmake flags
-Date: Sat, 09 Aug 2025 20:20:27 +0000
-Message-ID: <431701.c3172074995@nixpkgs.nixlore.dev>
-In-Reply-To: <431701@nixpkgs.nixlore.dev>
-References: <431701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.triton-bin: 3.3.1 -> 3.4.0
+Date: Sat, 09 Aug 2025 20:33:13 +0000
+Message-ID: <432045.r3103243659@nixpkgs.nixlore.dev>
+In-Reply-To: <432045@nixpkgs.nixlore.dev>
+References: <432045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431701#issuecomment-3172074995
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432045#pullrequestreview-3103243659
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed merge conflicts. Will merge in a few days unless someone will find out how to use `local IFS`.
+Approved.
+
+Diff lgtm, but haven't tested.
+
+(for future reference: bump of torch-bin was done in https://github.com/NixOS/nixpkgs/pull/431698, https://github.com/pytorch/pytorch/blob/v2.8.0/.ci/docker/triton_version.txt gives the version of triton torch expects.)
+
+Reviewed-by: stephen-huan <stephen-huan@users.noreply.github.com>
