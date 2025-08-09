@@ -1,15 +1,17 @@
-From: "mhkarimi1383" <mhkarimi1383@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sane-backends-1.4.0: hang on lt-scanimage: trying to stop scanner
-Date: Sat, 09 Aug 2025 15:38:22 +0000
-Message-ID: <431528.c3171842910@nixpkgs.nixlore.dev>
-In-Reply-To: <431528@nixpkgs.nixlore.dev>
-References: <431528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] Major updates 2025-08-05
+Date: Sat, 09 Aug 2025 17:17:04 +0000
+Message-ID: <431074.c3171945318@nixpkgs.nixlore.dev>
+In-Reply-To: <431074@nixpkgs.nixlore.dev>
+References: <431074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431528#issuecomment-3171842910
-X-GitHub-Login: mhkarimi1383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431074#issuecomment-3171945318
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it is solved by the provided temporary workaround...
+https://shells.darmstadt.ccc.de/~hexa/817.html
+
+Finish. I'm not going to fix more packages, spent enough time dealing with this mess.
