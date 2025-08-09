@@ -1,56 +1,58 @@
-From: "C4 Patino" <c4patino@gmail.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.project-nvim: switch to maintained fork
-Date: Sat, 09 Aug 2025 05:40:42 +0000
-Message-ID: <432182.patch.37e9f2f2cdda@nixpkgs.nixlore.dev>
-In-Reply-To: <432182@nixpkgs.nixlore.dev>
-References: <432182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Heroic: fix helper programs
+Date: Sat, 09 Aug 2025 05:41:26 +0000
+Message-ID: <432183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432182/commits/37e9f2f2cddaf6754e3018a48aef7c3d5c098e82
-X-GitHub-Login: c4patino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix    | 10 +++++-----
- pkgs/applications/editors/vim/plugins/vim-plugin-names |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+- Package missing Windows helper executables for Heroic Games Launcher.
+- Pin versions of helper programs where there is a newer version upstream.
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 22985184032c..904f40498048 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -12639,14 +12639,14 @@ final: prev: {
- 
-   project-nvim = buildVimPlugin {
-     pname = "project.nvim";
--    version = "2023-04-04";
-+    version = "2025-08-09";
-     src = fetchFromGitHub {
--      owner = "ahmedkhalf";
-+      owner = "DrKJeff16";
-       repo = "project.nvim";
--      rev = "8c6bad7d22eef1b71144b401c9f74ed01526a4fb";
--      sha256 = "1md639mcs3dgvhvx93wi0rxiwjnb195r9al9bfqvcvl3r307gxba";
-+      rev = "91d52b8ac227918a26d85daf6774cd5f340202fa";
-+      sha256 = "1a4cn58482ilcs5dw6szk98zkv090fb1whgjlfp2h8hy77773skr";
-     };
--    meta.homepage = "https://github.com/ahmedkhalf/project.nvim/";
-+    meta.homepage = "https://github.com/DrKJeff16/project.nvim/";
-     meta.hydraPlatforms = [ ];
-   };
- 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index c5cba23c71fe..ba68fdab8dc2 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -970,7 +970,7 @@ https://github.com/sotte/presenting.vim/,,
- https://github.com/ewilazarus/preto/,HEAD,
- https://github.com/anuvyklack/pretty-fold.nvim/,HEAD,
- https://github.com/vim-scripts/prev_indent/,,
--https://github.com/ahmedkhalf/project.nvim/,,
-+https://github.com/DrKJeff16/project.nvim/,,
- https://github.com/GnikDroy/projections.nvim/,HEAD,
- https://github.com/kevinhwang91/promise-async/,HEAD,
- https://github.com/frigoeu/psc-ide-vim/,,
+Fixes #431569
+Closes #434055
+
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432183
+base-commit: f0ceb982688f1d75c0859ad43009bdb0eb22420d
