@@ -1,55 +1,92 @@
-From: "ElrohirGT" <ElrohirGT@users.noreply.github.com>
+From: "ElrohirGT" <elrohirgt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.openeo: init at 0.43.0
-Date: Sat, 09 Aug 2025 05:53:18 +0000
-Message-ID: <432186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.openeo: init at version 0.43.0
+Date: Sat, 09 Aug 2025 05:53:19 +0000
+Message-ID: <432186.patch.4ab266e87310@nixpkgs.nixlore.dev>
+In-Reply-To: <432186@nixpkgs.nixlore.dev>
+References: <432186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432186/commits/4ab266e87310020ccfc58714fe639b9715ac4951
 X-GitHub-Login: ElrohirGT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds openeo 0.43.0 to python packages. I've only tested this package with 3.12. It doesn't support 3.13 yet.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/openeo/default.nix         | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openeo/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432186
-base-commit: 5a983011e0f4b3b286aaa73e011ce32b1449a528
+diff --git a/pkgs/development/python-modules/openeo/default.nix b/pkgs/development/python-modules/openeo/default.nix
+new file mode 100644
+index 000000000000..c0f3267919c3
+--- /dev/null
++++ b/pkgs/development/python-modules/openeo/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  # Build functions
++  buildPythonPackage,
++  setuptools,
++  fetchFromGitHub,
++  pythonAtLeast,
++  # Python deps
++  requests,
++  urllib3,
++  shapely,
++  numpy,
++  pandas,
++  pystac,
++  deprecated,
++  xarray,
++}:
++buildPythonPackage rec {
++  pname = "openeo";
++  version = "0.43.0";
++  pyproject = true;
++  disabled = pythonAtLeast "3.13";
++
++  src = fetchFromGitHub {
++    owner = "Open-EO";
++    repo = "openeo-python-client";
++    tag = "v${version}";
++    hash = "sha256-zeUASaj1XbcH8NE2+AalH8Jc0tocwotKwJ5QAtrf0kE=";
++  };
++
++  pythonRelaxDeps = true;
++  build-system = [ setuptools ];
++  dependencies = [
++    requests
++    urllib3
++    shapely
++    numpy
++    pandas
++    pystac
++    deprecated
++    xarray
++  ];
++
++  meta = {
++    changelog = "https://github.com/Open-EO/openeo-python-client/releases/tag/${src.tag}";
++    description = "Python client API for OpenEO";
++    homepage = "https://open-eo.github.io/openeo-python-client/";
++    license = lib.licenses.apsl20;
++    maintainers = with lib.maintainers; [
++      elrohirgt
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 323b48f55023..06c3fa0073c7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10790,6 +10790,8 @@ self: super: with self; {
+     }
+   );
+ 
++  openeo = callPackage ../development/python-modules/openeo { };
++
+   openerz-api = callPackage ../development/python-modules/openerz-api { };
+ 
+   openevsewifi = callPackage ../development/python-modules/openevsewifi { };
