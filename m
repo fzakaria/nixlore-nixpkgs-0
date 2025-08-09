@@ -1,37 +1,76 @@
-From: "Jon Hermansen" <jon@jh86.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 138.0.3351.121 -> 139.0.3405.86
-Date: Sat, 09 Aug 2025 14:18:29 +0000
-Message-ID: <432273.patch.b43aaa1d487b@nixpkgs.nixlore.dev>
-In-Reply-To: <432273@nixpkgs.nixlore.dev>
-References: <432273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.django-stubs-ext: 5.2.0 -> 5.2.2, python313Packages.django-stubs: 5.2.0 -> 5.2.2, python313Packages.djangorestframework-stubs: 3.16.0 -> 3.16.1
+Date: Sat, 09 Aug 2025 14:20:37 +0000
+Message-ID: <432253.c3171046751@nixpkgs.nixlore.dev>
+In-Reply-To: <432253@nixpkgs.nixlore.dev>
+References: <432253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432273/commits/b43aaa1d487b1be893de568e1cec4101078cf4c2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432253#issuecomment-3171046751
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ce53065b40dc1b7c8b31875c008808343a3ff897)
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 74926a3f7e8c..a0de5f803673 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -178,11 +178,11 @@ in
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "138.0.3351.121";
-+  version = "139.0.3405.86";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-1Oi6Q2/2Pk0BG937Ij0zI7tgBSnwhPwGx34b+HlpXTU=";
-+    hash = "sha256-S1/RUSwRQsBQno/I31xjw1CGs0tJpl5HRatat+wOqmE=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432253`
+Commit: `359e3ac531f1efe1d62489feba77c362d238bc9e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 50 packages built:
+
+- glitchtip
+- healthchecks
+- python312Packages.django-autoslug
+- python312Packages.django-autoslug.dist
+- python312Packages.django-modeltranslation
+- python312Packages.django-modeltranslation.dist
+- python312Packages.django-organizations
+- python312Packages.django-organizations.dist
+- python312Packages.django-stubs
+- python312Packages.django-stubs-ext
+- python312Packages.django-stubs-ext.dist
+- python312Packages.django-stubs.dist
+- python312Packages.django-tasks
+- python312Packages.django-tasks.dist
+- python312Packages.djangorestframework-stubs
+- python312Packages.djangorestframework-stubs.dist
+- python312Packages.pyngo
+- python312Packages.pyngo.dist
+- python312Packages.wagtail
+- python312Packages.wagtail-factories
+- python312Packages.wagtail-factories.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python312Packages.wagtail-modeladmin
+- python312Packages.wagtail-modeladmin.dist
+- python312Packages.wagtail.dist
+- python313Packages.django-autoslug
+- python313Packages.django-autoslug.dist
+- python313Packages.django-modeltranslation
+- python313Packages.django-modeltranslation.dist
+- python313Packages.django-organizations
+- python313Packages.django-organizations.dist
+- python313Packages.django-stubs
+- python313Packages.django-stubs-ext
+- python313Packages.django-stubs-ext.dist
+- python313Packages.django-stubs.dist
+- python313Packages.django-tasks
+- python313Packages.django-tasks.dist
+- python313Packages.djangorestframework-stubs
+- python313Packages.djangorestframework-stubs.dist
+- python313Packages.pyngo
+- python313Packages.pyngo.dist
+- python313Packages.wagtail
+- python313Packages.wagtail-factories
+- python313Packages.wagtail-factories.dist
+- python313Packages.wagtail-localize
+- python313Packages.wagtail-localize.dist
+- python313Packages.wagtail-modeladmin
+- python313Packages.wagtail-modeladmin.dist
+- python313Packages.wagtail.dist
