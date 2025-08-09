@@ -1,48 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.project-nvim: switch to maintained fork
-Date: Sat, 09 Aug 2025 14:57:34 +0000
-Message-ID: <432182.c3171380823@nixpkgs.nixlore.dev>
-In-Reply-To: <432182@nixpkgs.nixlore.dev>
-References: <432182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions.zxwy9.evenbettercomments: init at 5.0.7
+Date: Sat, 09 Aug 2025 14:59:33 +0000
+Message-ID: <432254.c3171399052@nixpkgs.nixlore.dev>
+In-Reply-To: <432254@nixpkgs.nixlore.dev>
+References: <432254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432182#issuecomment-3171380823
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432254#issuecomment-3171399052
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> didn't add a maintainer since the extensions is not updated since 2022
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+you still gotta, if that file is not auto-generated: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
 
-Command: `nixpkgs-review pr 432182 --package vimPlugins.project-nvim`
-Commit: `37e9f2f2cddaf6754e3018a48aef7c3d5c098e82`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.project-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.project-nvim
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.project-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.project-nvim
+maintenance isn't only about updates, it's also about addressing distro-specific issues
