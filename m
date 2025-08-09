@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zigbee2mqtt: Update homeassistant setting
-Date: Sat, 09 Aug 2025 23:57:33 +0000
-Message-ID: <432380.c3172245961@nixpkgs.nixlore.dev>
-In-Reply-To: <432380@nixpkgs.nixlore.dev>
-References: <432380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pint-xarray: 0.5.0 -> 0.5.1
+Date: Sat, 09 Aug 2025 23:59:54 +0000
+Message-ID: <432389.merged.1754783994@nixpkgs.nixlore.dev>
+In-Reply-To: <432389@nixpkgs.nixlore.dev>
+References: <432389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432380#issuecomment-3172245961
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432389
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that module changes should use the `nixos/zigbee2mqtt:` prefix in the commit message.
+Merged into master as bb8a04eb36987ec7641a575f8a802aeca14fdfe0.
