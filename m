@@ -1,32 +1,57 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.luxer_one: init at 0-unstable-2023-03-27
-Date: Sat, 09 Aug 2025 23:17:09 +0000
-Message-ID: <432339.rc2265046301@nixpkgs.nixlore.dev>
-In-Reply-To: <432339.patch.6eb15d0d4586@nixpkgs.nixlore.dev>
-References: <432339@nixpkgs.nixlore.dev> <432339.patch.6eb15d0d4586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] koodo-reader: set mac signing identity to null
+Date: Sat, 09 Aug 2025 23:22:31 +0000
+Message-ID: <432381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432339#discussion_r2265046301
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432381
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix b/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    repo = "home-assistant-luxer-one";
-> +    rev = "f6a810034ab76e6a8635de755c4a1750e86b1674";
-> +    hash = "sha256-WmsL0NLe2ICqNGbEQ4vg1EzcZgIGi++G9aDyKjnmJMs=";
-> +  };
-> +
-> +  dependencies = [
-> +    ruff
-> +  ];
+Followup to https://github.com/NixOS/nixpkgs/pull/395560#issuecomment-3172158590
 
-Ruff is a linter/formatter. If you've got it from [requirements.txt](https://github.com/tjhorner/home-assistant-luxer-one/blob/main/requirements.txt), those are dev dependencies.
+I just made this blindly, so please try to build this on your aarch64-darwin machine.
 
-You are looking for `requirements` in the [manifest.json](https://github.com/tjhorner/home-assistant-luxer-one/blob/main/custom_components/luxer/manifest.json#L13), which for this component is empty because it reuses the aiohttp library that home-assistant already depends on.
+## Things done
 
-```suggestion
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432381
+base-commit: febe951bcd924ada9fefe5bd362236189426d884
