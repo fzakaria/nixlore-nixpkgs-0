@@ -1,17 +1,16 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.openeo: init at 0.43.0
-Date: Sat, 09 Aug 2025 06:23:30 +0000
-Message-ID: <432186.c3170408006@nixpkgs.nixlore.dev>
-In-Reply-To: <432186@nixpkgs.nixlore.dev>
-References: <432186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tessen: update `meta.homepage`
+Date: Sat, 09 Aug 2025 06:25:19 +0000
+Message-ID: <432184.c3170408968@nixpkgs.nixlore.dev>
+In-Reply-To: <432184@nixpkgs.nixlore.dev>
+References: <432184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432186#issuecomment-3170408006
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432184#issuecomment-3170408968
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It doesn't support 3.13 yet.
-
-add `disabled = pythonAtLeast "3.13";`
+Thanks, @acid-bong, I didn’t know!
+I’ll drop the other changes.
