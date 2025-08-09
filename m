@@ -1,19 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "KeyZox71" <KeyZox71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.project-nvim: switch to maintained fork
-Date: Sat, 09 Aug 2025 15:17:26 +0000
-Message-ID: <432182.r3103101983@nixpkgs.nixlore.dev>
-In-Reply-To: <432182@nixpkgs.nixlore.dev>
-References: <432182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.st-pages: init at 1.0.1
+Date: Sat, 09 Aug 2025 15:17:49 +0000
+Message-ID: <432281.rc2264817423@nixpkgs.nixlore.dev>
+In-Reply-To: <432281.rc2264792967@nixpkgs.nixlore.dev>
+References: <432281@nixpkgs.nixlore.dev> <432281.rc2264792967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432182#pullrequestreview-3103101983
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432281#discussion_r2264817423
+X-GitHub-Login: KeyZox71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/st-pages/default.nix b/pkgs/development/python-modules/st-pages/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    streamlit
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "An experimental version of Streamlit Multi-Page Apps";
+> +    homepage = "https://github.com/blackary/st_pages";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ ];
 
-Seems to work fine as a drop in
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Thx for the info, just opened a PR to add myself as maintainers 👍🏻
