@@ -1,57 +1,95 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.synology-srm: init at 0.2.3
-Date: Sat, 09 Aug 2025 06:49:59 +0000
-Message-ID: <432197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.synology-srm: init at 0.2.3
+Date: Sat, 09 Aug 2025 06:50:00 +0000
+Message-ID: <432197.patch.903ad7eeeedf@nixpkgs.nixlore.dev>
+In-Reply-To: <432197@nixpkgs.nixlore.dev>
+References: <432197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432197/commits/903ad7eeeedfd727106ce8871d9c2ebcd0af20ac
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/synology-srm/
-- https://github.com/aerialls/synology-srm
-- https://www.home-assistant.io/integrations/synology_srm/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/synology-srm/default.nix   | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/synology-srm/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432197
-base-commit: 42ec6658d2ff73e913cdacd90133b7faaa0dc3a8
+diff --git a/pkgs/development/python-modules/synology-srm/default.nix b/pkgs/development/python-modules/synology-srm/default.nix
+new file mode 100644
+index 000000000000..193ed83d258f
+--- /dev/null
++++ b/pkgs/development/python-modules/synology-srm/default.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  requests,
++  poetry-core,
++  pythonRelaxDepsHook,
++  pytestCheckHook,
++  requests-mock,
++}:
++
++buildPythonPackage rec {
++  pname = "synology-srm";
++  version = "0.2.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "aerialls";
++    repo = "synology-srm";
++    tag = "v${version}";
++    hash = "sha256-qQxctw1UUs3jYve//irBni8rNKeld5u/bVtOwD2ofEQ=";
++  };
++
++  build-system = [
++    poetry-core
++  ];
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    "requests"
++  ];
++
++  dependencies = [
++    requests
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    requests-mock
++  ];
++
++  pythonImportsCheck = [
++    "synology_srm"
++  ];
++
++  meta = {
++    description = "Python 3 library for Synology SRM (Router Manager)";
++    homepage = "https://github.com/aerialls/synology-srm";
++    changelog = "https://github.com/aerialls/synology-srm/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 323b48f55023..4870605e1404 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17595,6 +17595,8 @@ self: super: with self; {
+ 
+   synergy = callPackage ../development/python-modules/synergy { };
+ 
++  synology-srm = callPackage ../development/python-modules/synology-srm { };
++
+   syrupy = callPackage ../development/python-modules/syrupy { };
+ 
+   syslog-rfc5424-formatter = callPackage ../development/python-modules/syslog-rfc5424-formatter { };
