@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] Revert "workflows/eval: disable swap"
-Date: Sat, 09 Aug 2025 19:16:58 +0000
-Message-ID: <432328.merged.1754767018@nixpkgs.nixlore.dev>
-In-Reply-To: <432328@nixpkgs.nixlore.dev>
-References: <432328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libucontext: 1.2 -> 1.3.2
+Date: Sat, 09 Aug 2025 19:17:32 +0000
+Message-ID: <432321.merged.1754767052@nixpkgs.nixlore.dev>
+In-Reply-To: <432321@nixpkgs.nixlore.dev>
+References: <432321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432328
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432321
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as cffb7daaceab203d7158c7878b13031b1f68b41d.
+Merged into master as cf8279333d1a9973ed0eb099a2ce7b881d79b8a7.
