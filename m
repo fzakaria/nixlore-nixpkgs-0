@@ -1,181 +1,93 @@
 From: "rowan amber-jones" <roarch@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/restic: add command option
-Date: Sat, 09 Aug 2025 19:11:22 +0000
-Message-ID: <432329.patch.6434cf0b18be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/restic: add test for command option, add release notes
+Date: Sat, 09 Aug 2025 19:11:23 +0000
+Message-ID: <432329.patch.73f8c1e61ef9@nixpkgs.nixlore.dev>
 In-Reply-To: <432329@nixpkgs.nixlore.dev>
 References: <432329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432329/commits/6434cf0b18befedbe99f006505c0fc07c4883da6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432329/commits/73f8c1e61ef9adca6aba6f13c892c027d3cf6547
 X-GitHub-Login: mushrowan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add module support for --stdin-from-command flag, which was added to
-restic in https://github.com/restic/restic/pull/4410. I also made a few
-very small changes here and there in the nix code to make it look a
-little neater in my opinion.
-
-I could potentially add support for the --stdin flag too, but this would
-require prepending the restic command with an external command and a
-pipe, which seems a bit messy - and the restic documentation says to
-prefer --stdin-from-command over --stdin anyway.
-
-I could add an option for --stdin-filename, but I feel that this would
-be better for users to do in extraBackupArgs.
+Test checks that we are able to run a backup from a command, and that
+the resulting backup has the contents that we passed into it.
 ---
- nixos/modules/services/backup/restic.nix | 79 +++++++++++++++++++-----
- 1 file changed, 65 insertions(+), 14 deletions(-)
+ .../manual/release-notes/rl-2511.section.md   |  2 ++
+ nixos/tests/restic.nix                        | 22 ++++++++++++++++++-
+ 2 files changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-index 3df51858bce8..63ff7916ab10 100644
---- a/nixos/modules/services/backup/restic.nix
-+++ b/nixos/modules/services/backup/restic.nix
-@@ -146,6 +146,21 @@ in
-               ];
-             };
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index b13dac4e5e6e..08abce583e06 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -204,6 +204,8 @@
  
-+            command = lib.mkOption {
-+              type = lib.types.listOf lib.types.str;
-+              default = [ ];
-+              description = ''
-+                Command to pass to --stdin-from-command. If null or an empty array, and `paths`/`dynamicFilesFrom`
-+                are also null, no backup command will be run.
-+              '';
-+              example = [
-+                "sudo"
-+                "-u"
-+                "postgres"
-+                "pg_dumpall"
-+              ];
-+            };
+ - Immich now has support for [VectorChord](https://github.com/tensorchord/VectorChord) when using the PostgreSQL configuration provided by `services.immich.database.enable`, which replaces `pgvecto-rs`. VectorChord support can be toggled with the option `services.immich.database.enableVectorChord`. Additionally, `pgvecto-rs` support is now disabled from NixOS 25.11 onwards using the option `services.immich.database.enableVectors`. This option will be removed fully in the future once Immich drops support for `pgvecto-rs` fully. See [Immich migration instructions](#module-services-immich-vectorchord-migration)
+ 
++- `services.restic.backups` now includes a `command` option for passing a command to the [--stdin-from-command](https://github.com/restic/restic/pull/4410) flag.
 +
-             exclude = lib.mkOption {
-               type = lib.types.listOf lib.types.str;
-               default = [ ];
-@@ -238,7 +253,7 @@ in
+ - `services.postsrsd` now automatically integrates with the local Postfix instance, when enabled. This behavior can disabled using the [services.postsrsd.configurePostfix](#opt-services.postsrsd.configurePostfix) option.
  
-             runCheck = lib.mkOption {
-               type = lib.types.bool;
--              default = (builtins.length config.services.restic.backups.${name}.checkOpts > 0);
-+              default = builtins.length config.services.restic.backups.${name}.checkOpts > 0;
-               defaultText = lib.literalExpression ''builtins.length config.services.backups.${name}.checkOpts > 0'';
-               description = "Whether to run the `check` command with the provided `checkOpts` options.";
-               example = true;
-@@ -327,14 +342,44 @@ in
-           RandomizedDelaySec = "5h";
-         };
-       };
-+      commandbackup = {
-+        command = [
-+          "\${lib.getExe pkgs.sudo}"
-+          "-u postgres"
-+          "\${pkgs.postgresql}/bin/pg_dumpall"
-+        ];
-+        extraBackupArgs = [ "--tag database" ];
-+        repository = "s3:example.com/mybucket";
-+        passwordFile = "/etc/nixos/secrets/restic-password";
-+        environmentFile = "/etc/nixos/secrets/restic-environment";
-+        pruneOpts = [
-+          "--keep-daily 14"
-+          "--keep-weekly 4"
-+          "--keep-monthly 2"
-+          "--group-by tags"
-+        ];
-+      };
-     };
-   };
+ - `services.pfix-srsd` now automatically integrates with the local Postfix instance, when enabled. This behavior can disabled using the [services.pfix-srsd.configurePostfix](#opt-services.pfix-srsd.configurePostfix) option.
+diff --git a/nixos/tests/restic.nix b/nixos/tests/restic.nix
+index 343c75cb9948..68777215c035 100644
+--- a/nixos/tests/restic.nix
++++ b/nixos/tests/restic.nix
+@@ -1,5 +1,4 @@
+ { pkgs, ... }:
+-
+ let
+   inherit (import ./ssh-keys.nix pkgs)
+     snakeOilEd25519PrivateKey
+@@ -8,6 +7,7 @@ let
  
-   config = {
--    assertions = lib.mapAttrsToList (n: v: {
--      assertion = (v.repository == null) != (v.repositoryFile == null);
--      message = "services.restic.backups.${n}: exactly one of repository or repositoryFile should be set";
--    }) config.services.restic.backups;
-+    assertions = lib.flatten (
-+      lib.mapAttrsToList (name: backup: [
-+        {
-+          assertion = (backup.repository == null) != (backup.repositoryFile == null);
-+          message = "services.restic.backups.${name}: exactly one of repository or repositoryFile should be set";
-+        }
-+        {
-+          assertion =
-+            let
-+              fileBackup = (backup.paths != null && backup.paths != [ ]) || backup.dynamicFilesFrom != null;
-+              commandBackup = backup.command != [ ];
-+            in
-+            !(fileBackup && commandBackup);
-+          message = "services.restic.backups.${name}: cannot do both a command backup and a file backup at the same time.";
-+        }
-+      ]) config.services.restic.backups
-+    );
-     systemd.services = lib.mapAttrs' (
-       name: backup:
-       let
-@@ -351,7 +396,9 @@ in
-           backup.exclude != [ ]
-         ) "--exclude-file=${pkgs.writeText "exclude-patterns" (lib.concatStringsSep "\n" backup.exclude)}";
-         filesFromTmpFile = "/run/restic-backups-${name}/includes";
--        doBackup = (backup.dynamicFilesFrom != null) || (backup.paths != null && backup.paths != [ ]);
-+        fileBackup = (backup.dynamicFilesFrom != null) || (backup.paths != null && backup.paths != [ ]);
-+        commandBackup = backup.command != [ ];
-+        doBackup = fileBackup || commandBackup;
-         pruneCmd = lib.optionals (builtins.length backup.pruneOpts > 0) [
-           (resticCmd + " unlock")
-           (resticCmd + " forget --prune " + (lib.concatStringsSep " " backup.pruneOpts))
-@@ -397,11 +444,15 @@ in
-           serviceConfig = {
-             Type = "oneshot";
-             ExecStart =
--              (lib.optionals doBackup [
-+              lib.optionals doBackup [
-                 "${resticCmd} backup ${
--                  lib.concatStringsSep " " (backup.extraBackupArgs ++ excludeFlags)
--                } --files-from=${filesFromTmpFile}"
--              ])
-+                  lib.concatStringsSep " " (
-+                    backup.extraBackupArgs
-+                    ++ lib.optionals fileBackup (excludeFlags ++ [ "--files-from=${filesFromTmpFile}" ])
-+                    ++ lib.optionals commandBackup ([ "--stdin-from-command=true --" ] ++ backup.command)
-+                  )
-+                }"
-+              ]
-               ++ pruneCmd
-               ++ checkCmd;
-             User = backup.user;
-@@ -419,7 +470,7 @@ in
-             ${lib.optionalString (backup.backupPrepareCommand != null) ''
-               ${pkgs.writeScript "backupPrepareCommand" backup.backupPrepareCommand}
-             ''}
--            ${lib.optionalString (backup.initialize) ''
-+            ${lib.optionalString backup.initialize ''
-               ${resticCmd} cat config > /dev/null || ${resticCmd} init
-             ''}
-             ${lib.optionalString (backup.paths != null && backup.paths != [ ]) ''
-@@ -435,7 +486,7 @@ in
-             ${lib.optionalString (backup.backupCleanupCommand != null) ''
-               ${pkgs.writeScript "backupCleanupCommand" backup.backupCleanupCommand}
-             ''}
--            ${lib.optionalString doBackup ''
-+            ${lib.optionalString fileBackup ''
-               rm ${filesFromTmpFile}
-             ''}
-           '';
-@@ -446,7 +497,7 @@ in
-       name: backup:
-       lib.nameValuePair "restic-backups-${name}" {
-         wantedBy = [ "timers.target" ];
--        timerConfig = backup.timerConfig;
-+        inherit (backup) timerConfig;
-       }
-     ) (lib.filterAttrs (_: backup: backup.timerConfig != null) config.services.restic.backups);
+   remoteRepository = "/root/restic-backup";
+   remoteFromFileRepository = "/root/restic-backup-from-file";
++  remoteFromCommandRepository = "/root/restic-backup-from-command";
+   remoteInhibitTestRepository = "/root/restic-backup-inhibit-test";
+   remoteNoInitRepository = "/root/restic-backup-no-init";
+   rcloneRepository = "rclone:local:/root/restic-rclone-backup";
+@@ -45,6 +45,12 @@ let
+     "--keep-monthly 1"
+     "--keep-yearly 99"
+   ];
++  commandString = "testing";
++  command = [
++    "echo"
++    "-n"
++    commandString
++  ];
+ in
+ {
+   name = "restic";
+@@ -127,6 +133,15 @@ in
+               find /opt -mindepth 1 -maxdepth 1 ! -name a_dir # all files in /opt except for a_dir
+             '';
+           };
++          remote-from-command-backup = {
++            inherit
++              passwordFile
++              pruneOpts
++              command
++              ;
++            initialize = true;
++            repository = remoteFromCommandRepository;
++          };
+           inhibit-test = {
+             inherit
+               passwordFile
+@@ -267,6 +282,11 @@ in
+         "${pkgs.restic}/bin/restic -r ${remoteRepository} -p ${passwordFile} restore latest -t /tmp/restore-3",
+         "diff -ru ${testDir} /tmp/restore-3/opt",
  
-@@ -464,7 +515,7 @@ in
-         ${lib.pipe config.systemd.services."restic-backups-${name}".environment [
-           (lib.filterAttrs (n: v: v != null && n != "PATH"))
-           (lib.mapAttrs (_: v: "${v}"))
--          (lib.toShellVars)
-+          lib.toShellVars
-         ]}
-         PATH=${config.systemd.services."restic-backups-${name}".environment.PATH}:$PATH
- 
++        # test that remote-from-command-backup produces a snapshot, with the expected contents
++        "systemctl start restic-backups-remote-from-command-backup.service",
++        'restic-remote-from-command-backup snapshots --json | ${pkgs.jq}/bin/jq "length | . == 1"',
++        '[[ $(restic-remote-from-command-backup dump --path /stdin latest stdin) == ${commandString} ]]',
++
+         # test that rclonebackup produces a snapshot
+         "systemctl start restic-backups-rclonebackup.service",
+         'restic-rclonebackup snapshots --json | ${pkgs.jq}/bin/jq "length | . == 1"',
