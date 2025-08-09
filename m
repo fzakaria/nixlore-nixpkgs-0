@@ -1,27 +1,28 @@
-From: "Kiyotoko" <Kiyotoko@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.oracle.oracle-java: init at 24.0.0
-Date: Sat, 09 Aug 2025 10:15:06 +0000
-Message-ID: <431463.rc2264644336@nixpkgs.nixlore.dev>
-In-Reply-To: <431463.rc2260159279@nixpkgs.nixlore.dev>
-References: <431463@nixpkgs.nixlore.dev> <431463.rc2260159279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomb: 2.12 -> 2.13
+Date: Sat, 09 Aug 2025 11:42:18 +0000
+Message-ID: <431098.rc2264678532@nixpkgs.nixlore.dev>
+In-Reply-To: <431098.patch.3be7b9f72a59@nixpkgs.nixlore.dev>
+References: <431098@nixpkgs.nixlore.dev> <431098.patch.3be7b9f72a59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431463#discussion_r2264644336
-X-GitHub-Login: Kiyotoko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431098#discussion_r2264678532
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/oracle.oracle-java/default.nix b/pkgs/applications/editors/vscode/extensions/oracle.oracle-java/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    name = "oracle-java";
-> +    publisher = "oracle";
-> +    version = "24.0.0";
-> +    hash = "sha256-sw+FJbpdkHABKgnRsA5tS6FYEjBD0/iVRCHHzf49Xx4=";
-> +  };
+> diff --git a/pkgs/by-name/to/tomb/package.nix b/pkgs/by-name/to/tomb/package.nix
+> @@ -63,6 +63,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      # if not, it shows .tomb-wrapped when running
+>      substituteInPlace tomb \
+>        --replace-fail 'TOMBEXEC=$0' 'TOMBEXEC=tomb'
 > +
-> +  buildInputs = [
-> +    zulu24
+> +    # Fix version variable
+> +    sed -i 's/VERSION=".*"/VERSION="${finalAttrs.version}"/' tomb
 
-This extension requires a JDK that at least supports Java 24. Zulu is a OpenJDK build that I have used in the past, but I can replace it with `jdk24`.
+
+**Note for reviewers:**
+Updated the `VERSION` environment variable to prevent `passthru.tests.version` from failing.
+
+For this 2.13.0 hotfix release, `VERSION` remains set to `2.12.0`: [https://github.com/dyne/tomb/blob/v2.13/tomb#L33](https://github.com/dyne/tomb/blob/v2.13/tomb#L33)
