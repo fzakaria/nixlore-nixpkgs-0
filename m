@@ -1,37 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/8]_glycin-loaders:_1.2.2_=E2=86=92_1.2.3?=
-Date: Sat, 09 Aug 2025 08:33:46 +0000
-Message-ID: <432208.patch.f3d8cfb2fe52@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/8]_gnome-control-center:_48.3_=E2=86=92_48.4?=
+Date: Sat, 09 Aug 2025 08:33:47 +0000
+Message-ID: <432208.patch.184281270709@nixpkgs.nixlore.dev>
 In-Reply-To: <432208@nixpkgs.nixlore.dev>
 References: <432208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432208/commits/f3d8cfb2fe529b2d4ee4d25f6fc9138fd9838239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432208/commits/184281270709913603175d765d49a3c796fe3bbe
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glycin/-/compare/1.2.2...1.2.3
+https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/48.3...48.4
 ---
- pkgs/by-name/gl/glycin-loaders/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-control-center/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
-index cb6d963cf508..06bc12716d63 100644
---- a/pkgs/by-name/gl/glycin-loaders/package.nix
-+++ b/pkgs/by-name/gl/glycin-loaders/package.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
+index 1319042ba1cb..2d5710716277 100644
+--- a/pkgs/by-name/gn/gnome-control-center/package.nix
++++ b/pkgs/by-name/gn/gnome-control-center/package.nix
+@@ -75,11 +75,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "glycin-loaders";
--  version = "1.2.2";
-+  version = "1.2.3";
+   pname = "gnome-control-center";
+-  version = "48.3";
++  version = "48.4";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
--    hash = "sha256-SrRG1YsQx2KDInplSHuLvbdLpQCentIwRfz6i6P7KGE=";
-+    hash = "sha256-OAqv4r+07KDEW0JmDr/0SWANAKQ7YJ1bHIP3lfXI+zw=";
+     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-wGmCRaZCC63Qd8Fv+yGIYORXzXMAYScY6r+aukciK64=";
++    hash = "sha256-KiDu5uBcjTrdru+lJNzh7p+Ip32Djj/R7e88DC5GetI=";
    };
  
    patches = [
