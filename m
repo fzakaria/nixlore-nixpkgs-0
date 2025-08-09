@@ -1,45 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dotenv-cli: 9.0.0 -> 10.0.0
-Date: Sat, 09 Aug 2025 16:10:50 +0000
-Message-ID: <432295.patch.527a77b032ca@nixpkgs.nixlore.dev>
-In-Reply-To: <432295@nixpkgs.nixlore.dev>
-References: <432295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] lmstudio: 0.3.18-3 -> 0.3.22-1
+Date: Sat, 09 Aug 2025 16:12:17 +0000
+Message-ID: <432293.c3171889475@nixpkgs.nixlore.dev>
+In-Reply-To: <432293@nixpkgs.nixlore.dev>
+References: <432293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432295/commits/527a77b032ca9f0940f0e8ce7912ebe15594009e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432293#issuecomment-3171889475
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 77c5a1d6db8497751341a8b5caea59a6f8532c25)
----
- pkgs/by-name/do/dotenv-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#432293](https://github.com/NixOS/nixpkgs/pull/432293)
 
-diff --git a/pkgs/by-name/do/dotenv-cli/package.nix b/pkgs/by-name/do/dotenv-cli/package.nix
-index 4204344e9e68..169c9ea0b3fe 100644
---- a/pkgs/by-name/do/dotenv-cli/package.nix
-+++ b/pkgs/by-name/do/dotenv-cli/package.nix
-@@ -10,18 +10,18 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "dotenv-cli";
--  version = "9.0.0";
-+  version = "10.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "entropitor";
-     repo = "dotenv-cli";
-     rev = "v${version}";
--    hash = "sha256-mpVObsilwVCq1V2Z11uqK1T7VgwpfTYng2vqrTqJZE4=";
-+    hash = "sha256-prSGIEHf6wRqOFVsn3Ws25yG7Ga2YEbiU/IMP3QeLXU=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-ak6QD9Z0tE0XgFVt3QkjZxk2kelUFPX9bEF855RiY2w=";
-+    hash = "sha256-rbG1oM1mEZSB/eYp87YMi6v9ves5YR7u7rkQRlziz7I=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 432293 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16851200406
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lmstudio
