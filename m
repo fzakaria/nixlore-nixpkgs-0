@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ping3: 4.0.8 -> 5.1.3
-Date: Sat, 09 Aug 2025 07:40:08 +0000
-Message-ID: <432189.merged.1754725208@nixpkgs.nixlore.dev>
-In-Reply-To: <432189@nixpkgs.nixlore.dev>
-References: <432189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tessen: update `meta.homepage`
+Date: Sat, 09 Aug 2025 07:43:16 +0000
+Message-ID: <432184.r3102832951@nixpkgs.nixlore.dev>
+In-Reply-To: <432184@nixpkgs.nixlore.dev>
+References: <432184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432189
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432184#pullrequestreview-3102832951
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1d5e993ec4ea2fed991c4ce77d6645fc7a9a274.
+Approved.
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
