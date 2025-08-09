@@ -1,27 +1,17 @@
 From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uroman-rs: init at 0.7.0
-Date: Sat, 09 Aug 2025 13:36:00 +0000
-Message-ID: <431646.c3170723598@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2025 13:36:31 +0000
+Message-ID: <431646.r3102957740@nixpkgs.nixlore.dev>
 In-Reply-To: <431646@nixpkgs.nixlore.dev>
 References: <431646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431646#issuecomment-3170723598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431646#pullrequestreview-3102957740
 X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431646`
-Commit: `048cf0d7301598f735b9c18659c5f0a6cdb60739`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- uroman-rs
+Reviewed-by: lafrenierejm <lafrenierejm@users.noreply.github.com>
