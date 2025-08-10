@@ -1,31 +1,34 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holesail: init at 1.10.1
-Date: Sun, 10 Aug 2025 10:01:42 +0000
-Message-ID: <432474.rc2265211519@nixpkgs.nixlore.dev>
-In-Reply-To: <432474.patch.4558d071c021@nixpkgs.nixlore.dev>
-References: <432474@nixpkgs.nixlore.dev> <432474.patch.4558d071c021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.google-genai: 1.20.0 -> 1.29.0
+Date: Sun, 10 Aug 2025 10:03:00 +0000
+Message-ID: <432467.c3172517860@nixpkgs.nixlore.dev>
+In-Reply-To: <432467@nixpkgs.nixlore.dev>
+References: <432467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432474#discussion_r2265211519
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432467#issuecomment-3172517860
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/holesail/package.nix b/pkgs/by-name/ho/holesail/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +  npmDepsHash = "sha256-TKxm8WdsJ6fbs8WBAN7yxNQoJ43fTQghD0KYGxRRd50=";
-> +
-> +  dontNpmBuild = true;
-> +
-> +  meta = with lib; {
-> +    description = "Peer-to-peer network tunneling and reverse proxy software.";
+## `nixpkgs-review` result
 
-```suggestion
-    description = "Peer-to-peer network tunneling and reverse proxy software";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
+Command: `nixpkgs-review pr 432467`
+Commit: `ae4cae1e97f66f7951b4da203096e3e40f3bcab7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- home-assistant-component-tests.google_generative_ai_conversation
+- newelle
+- open-webui
+- open-webui.dist
+- python312Packages.google-genai
+- python312Packages.google-genai.dist
+- python313Packages.google-genai
+- python313Packages.google-genai.dist
