@@ -1,17 +1,23 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "ZachDavies" <ZachDavies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remmina: move wayland to linux to fix darwin build
-Date: Sun, 10 Aug 2025 10:46:18 +0000
-Message-ID: <432484.r3103574345@nixpkgs.nixlore.dev>
-In-Reply-To: <432484@nixpkgs.nixlore.dev>
-References: <432484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] LycheeSlicer: fix mainProgram, wayland and extraPkgs, add maintainer ZachDavies
+Date: Sun, 10 Aug 2025 10:48:39 +0000
+Message-ID: <432482.rc2265226153@nixpkgs.nixlore.dev>
+In-Reply-To: <432482.rc2265224353@nixpkgs.nixlore.dev>
+References: <432482@nixpkgs.nixlore.dev> <432482.rc2265224353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432484#pullrequestreview-3103574345
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432482#discussion_r2265226153
+X-GitHub-Login: ZachDavies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ly/LycheeSlicer/package.nix b/pkgs/by-name/ly/LycheeSlicer/package.nix
+> @@ -39,16 +41,18 @@ appimageTools.wrapType2 {
+>      install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*
+>    '';
+>  
+> -  extraLibraries = [
+> +  extraPkgs = pkgs: with pkgs; [
 
-Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
+thats the same error i was getting with the current latest. Testing it rn.
