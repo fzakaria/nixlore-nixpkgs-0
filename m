@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sasl-xoauth2: init at 0.27
-Date: Sun, 10 Aug 2025 18:51:44 +0000
-Message-ID: <432579.rc2265398949@nixpkgs.nixlore.dev>
+Date: Sun, 10 Aug 2025 18:52:45 +0000
+Message-ID: <432579.rc2265399362@nixpkgs.nixlore.dev>
 In-Reply-To: <432579.patch.4bf1d7340cda@nixpkgs.nixlore.dev>
 References: <432579@nixpkgs.nixlore.dev> <432579.patch.4bf1d7340cda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432579#discussion_r2265398949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432579#discussion_r2265399362
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,21 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sa/sasl-xoauth2/package.nix b/pkgs/by-name/sa/sasl-xoauth2/package.nix
 > @@ -0,0 +1,63 @@
 > [...]
-> +  pythonEnv = python3.withPackages (
-> +    ps: with ps; [
-> +      argparse-manpage
-> +      msal
-> +    ]
-> +  );
-> +in
-> +stdenv.mkDerivation rec {
+> +  buildInputs = [
+> +    cyrus_sasl
+> +    jsoncpp
+> +  ];
+> +
+> +  fixupPhase = ''
+> +    patchShebangs $out/bin
+> +  '';
 
-Can you migrate this to use `finalAttrs`?
+```suggestion
+  fixupPhase = ''
+    runHook preFixup
+
+    patchShebangs $out/bin
+
+    runHook postFixup
+  '';
+```
