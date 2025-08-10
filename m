@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] hydra: 0-unstable-2025-04-16 -> 0-unstable-2025-04-23
-Date: Sun, 10 Aug 2025 11:53:16 +0000
-Message-ID: <432504.patch.06c376ed3783@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] hydra: 0-unstable-2025-04-23 -> 0-unstable-2025-05-27
+Date: Sun, 10 Aug 2025 11:53:17 +0000
+Message-ID: <432504.patch.8867ddb4bd7f@nixpkgs.nixlore.dev>
 In-Reply-To: <432504@nixpkgs.nixlore.dev>
 References: <432504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432504/commits/06c376ed37831cc8346d01cca86e25492df71956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432504/commits/8867ddb4bd7f4ba653c43d77c2765bead03567b4
 X-GitHub-Login: Sean-on-Git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ab5bbdad9ce7dea4e9495d156837dca97eca6c76)
+Diff: https://github.com/NixOS/hydra/compare/455f1a0665c6ca55df2a17679f6103402a9e9431...2e3c168ec49fb78554247bf1aa7d11fbf716e107
+(cherry picked from commit cd9bf3369b9fc4ea0a6a8d91902a41d520580cb9)
 ---
  pkgs/by-name/hy/hydra/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix   | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
-index 84d326b54865..3c8422635c82 100644
+index 3c8422635c82..61d8d1606397 100644
 --- a/pkgs/by-name/hy/hydra/package.nix
 +++ b/pkgs/by-name/hy/hydra/package.nix
 @@ -130,13 +130,13 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
    pname = "hydra";
--  version = "0-unstable-2025-04-16";
-+  version = "0-unstable-2025-04-23";
+-  version = "0-unstable-2025-04-23";
++  version = "0-unstable-2025-05-27";
  
    src = fetchFromGitHub {
      owner = "NixOS";
      repo = "hydra";
--    rev = "bdde73acbd66c569e8171b42b810adf92a56f76a";
--    hash = "sha256-1hj8JJ4ngqzJ8Xt3WvCBnQmwTnzzaZaQlCJcPWQvvM4=";
-+    rev = "455f1a0665c6ca55df2a17679f6103402a9e9431";
-+    hash = "sha256-rn9ZE4ERml8ZkT9ziDrqGEJfzr0rJlzYfu2PHL71oiI=";
+-    rev = "455f1a0665c6ca55df2a17679f6103402a9e9431";
+-    hash = "sha256-rn9ZE4ERml8ZkT9ziDrqGEJfzr0rJlzYfu2PHL71oiI=";
++    rev = "2e3c168ec49fb78554247bf1aa7d11fbf716e107";
++    hash = "sha256-S3gG8xXItXdefeSIaR4tTzjHv+pceu/i5s+wGQNHAWQ=";
    };
  
    outputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 434eb08f7c60..8cf0ed5f9eca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8542,7 +8542,7 @@ with pkgs;
+ 
+   hunspellWithDicts = dicts: callPackage ../by-name/hu/hunspell/wrapper.nix { inherit dicts; };
+ 
+-  hydra = callPackage ../by-name/hy/hydra/package.nix { nix = nixVersions.nix_2_28; };
++  hydra = callPackage ../by-name/hy/hydra/package.nix { nix = nixVersions.nix_2_29; };
+ 
+   icu-versions = callPackages ../development/libraries/icu { };
+   inherit (icu-versions)
