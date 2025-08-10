@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: Do not remove bundled-python.
-Date: Sun, 10 Aug 2025 11:01:34 +0000
-Message-ID: <431428.c3172547480@nixpkgs.nixlore.dev>
-In-Reply-To: <431428@nixpkgs.nixlore.dev>
-References: <431428@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[25.05]_Update_Request:_ollama_0.9.6_=E2=86=92_0.11.3?=
+Date: Sun, 10 Aug 2025 11:34:35 +0000
+Message-ID: <431519.closed.1754825675@nixpkgs.nixlore.dev>
+In-Reply-To: <431519@nixpkgs.nixlore.dev>
+References: <431519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431428#issuecomment-3172547480
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431519
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given we wrap the cli tools to use python from nixpkgs, I'm not sure how this would change anything. Do you have an example of a gcloud cli command that is broken and gets fixed by this PR?
+Closed.
