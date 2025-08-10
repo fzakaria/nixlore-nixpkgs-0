@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stackit-cli: 0.37.3 -> 0.38.0
-Date: Sun, 10 Aug 2025 13:17:46 +0000
-Message-ID: <432162.merged.1754831866@nixpkgs.nixlore.dev>
-In-Reply-To: <432162@nixpkgs.nixlore.dev>
-References: <432162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-kms-plugin: 0.14.0 -> 0.14.2
+Date: Sun, 10 Aug 2025 13:17:59 +0000
+Message-ID: <432161.r3103622584@nixpkgs.nixlore.dev>
+In-Reply-To: <432161@nixpkgs.nixlore.dev>
+References: <432161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432161#pullrequestreview-3103622584
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30ba80cd571223c71cbaab8d0d66260a2174835a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
