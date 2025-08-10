@@ -1,19 +1,17 @@
-From: "botnk" <botnk@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] shader-slang: 2025.12.1 -> 2025.14.3
-Date: Sun, 10 Aug 2025 02:17:56 +0000
-Message-ID: <427622.c3172307403@nixpkgs.nixlore.dev>
-In-Reply-To: <427622@nixpkgs.nixlore.dev>
-References: <427622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-polystat-panel: 2.1.14 -> 2.1.15
+Date: Sun, 10 Aug 2025 09:17:46 +0000
+Message-ID: <427727.r3103547210@nixpkgs.nixlore.dev>
+In-Reply-To: <427727@nixpkgs.nixlore.dev>
+References: <427727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427622#issuecomment-3172307403
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427727#pullrequestreview-3103547210
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-nix-build failed. Push commits to this branch and mark as "ready for review"
-once the build issues have been resolved.
-
-[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/16856039655)
+Reviewed-by: nagisa <nagisa@users.noreply.github.com>
