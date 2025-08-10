@@ -1,30 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Qusic" <Qusic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyitachip2ir: init at 0.0.7
-Date: Sun, 10 Aug 2025 06:40:56 +0000
-Message-ID: <432451.c3172412629@nixpkgs.nixlore.dev>
-In-Reply-To: <432451@nixpkgs.nixlore.dev>
-References: <432451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] st: 0.9.2 -> 0.9.3
+Date: Sun, 10 Aug 2025 06:44:40 +0000
+Message-ID: <432357.c3172414309@nixpkgs.nixlore.dev>
+In-Reply-To: <432357@nixpkgs.nixlore.dev>
+References: <432357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432451#issuecomment-3172412629
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432357#issuecomment-3172414309
+X-GitHub-Login: Qusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@NixOS/nixpkgs-merge-bot merge
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 432451`
-Commit: `aabec82c928476e727373a6c3f96ba4b6766c418`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pyitachip2ir
-- python312Packages.pyitachip2ir.dist
-- python313Packages.pyitachip2ir
-- python313Packages.pyitachip2ir.dist
+manually tested the built binary and looks good to me
