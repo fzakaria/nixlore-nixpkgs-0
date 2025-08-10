@@ -1,44 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] bign-handheld-thumbnailer: 1.1.2 -> 1.1.3
-Date: Sun, 10 Aug 2025 10:22:24 +0000
-Message-ID: <432483.patch.fccff6b6e947@nixpkgs.nixlore.dev>
-In-Reply-To: <432483@nixpkgs.nixlore.dev>
-References: <432483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cemu-ti: platform changes
+Date: Sun, 10 Aug 2025 10:22:25 +0000
+Message-ID: <432217.rc2265217987@nixpkgs.nixlore.dev>
+In-Reply-To: <432217.rc2264687563@nixpkgs.nixlore.dev>
+References: <432217@nixpkgs.nixlore.dev> <432217.rc2264687563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/fccff6b6e94752dc00f7a8bb1c3f06296d766cc4
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432217#discussion_r2265217987
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0d7c59768637bbadf45a783e3ea7b4cc2bdb805b)
----
- pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/science/math/cemu-ti/default.nix b/pkgs/applications/science/math/cemu-ti/default.nix
+> @@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        "x86_64-linux"
+>        "x86_64-darwin"
+>        "aarch64-linux"
+> +      "aarch64-darwin"
 
-diff --git a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-index c8a82da9e1b1..c1866ff4759b 100644
---- a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-+++ b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bign-handheld-thumbnailer";
--  version = "1.1.2";
-+  version = "1.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "MateusRodCosta";
-     repo = "bign-handheld-thumbnailer";
-     tag = "v${version}";
--    hash = "sha256-DJbJ4l1QqaEuBI5lja3iCEq0QnlAgwPXg2N4MBPBvUY=";
-+    hash = "sha256-qS1bKEkZPmNMfiLUZVlx8EAXMMYCcGGTTZFhWwlZ3gQ=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-cnl8H4+rqIS0sfwq+breJSuabX3vT16xLtaVnK96Q/4=";
-+  cargoHash = "sha256-LyT0HDR51/bYnXtavgtff1nCKuJn41UmZuH/uJmykkk=";
- 
-   strictDeps = true;
- 
+We are building from source, right? So it doesn't really matter much whether upstream provides builds for other platforms or not.
+
+Listing these platforms explicitly should only really be done when there are reasons inherent in the project that will only make these supported on these specific architectures. If that's not the case, then just set `lib.platforms.unix`.
+
+There is no expectation of "this should work with all unix platforms" connected to it, far from it. Everyone on a non-tier-1 platform (the 4 you have here) will need to work around many other issues anyway.
+
+TLDR: Let's change it to `lib.platforms.unix`.
