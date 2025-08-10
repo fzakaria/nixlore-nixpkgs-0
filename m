@@ -1,42 +1,44 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "Jeremy Kescher" <jeremy@kescher.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] util-linux: don't build pam support on static
-Date: Sun, 10 Aug 2025 10:36:28 +0000
-Message-ID: <432489.patch.002e2897e6ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] nixos/systemd: drop kbrequest.target symlink
+Date: Sun, 10 Aug 2025 10:36:29 +0000
+Message-ID: <432489.patch.a1545a073cf5@nixpkgs.nixlore.dev>
 In-Reply-To: <432489@nixpkgs.nixlore.dev>
 References: <432489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489/commits/002e2897e6eeeaeee41735e3e3259eb74275126b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489/commits/a1545a073cf5db69ab2ac0642fa57db8c96cfc9f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ut/util-linux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
+ nixos/lib/systemd-lib.nix                         | 1 -
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-index c7015881927e..1f2a43e18275 100644
---- a/pkgs/by-name/ut/util-linux/package.nix
-+++ b/pkgs/by-name/ut/util-linux/package.nix
-@@ -17,7 +17,7 @@
-   cryptsetup,
-   ncursesSupport ? true,
-   ncurses,
--  pamSupport ? true,
-+  pamSupport ? lib.meta.availableOn stdenv.hostPlatform pam,
-   pam,
-   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-   systemd,
-@@ -28,8 +28,8 @@
-   installShellFiles,
-   writeSupport ? stdenv.hostPlatform.isLinux,
-   shadowSupport ? stdenv.hostPlatform.isLinux,
--  # Doesn't build on Darwin, also doesn't really make sense on Darwin
--  withLastlog ? !stdenv.hostPlatform.isDarwin,
-+  # Doesn't build on Darwin, only makes sense on systems which have pam
-+  withLastlog ? !stdenv.hostPlatform.isDarwin && lib.meta.availableOn stdenv.hostPlatform pam,
-   gitUpdater,
-   nixosTests,
- }:
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index cd6b9b10644b..6e9e9373e4b1 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -153,6 +153,8 @@
+ 
+ - `command-not-found` package is now disabled by default; it works only for nix-channels based systems, and requires setup for it to work.
+ 
++- The systemd target `kbrequest.target` is now unset by default, instead of being forcibly symlinked to `rescue.target`. In case you were relying on this behavior (Alt + ArrowUp on the tty causing the current target to be changed to `rescue.target`), you can restore it by setting `systemd.targets.rescue.aliases = [ "kbrequest.target" ];` in your configuration.
++
+ ## Other Notable Changes {#sec-release-25.11-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+index 97a797b47b0f..03d0705b3e92 100644
+--- a/nixos/lib/systemd-lib.nix
++++ b/nixos/lib/systemd-lib.nix
+@@ -524,7 +524,6 @@ rec {
+           # Stupid misc. symlinks.
+           ln -s ${cfg.defaultUnit} $out/default.target
+           ln -s ${cfg.ctrlAltDelUnit} $out/ctrl-alt-del.target
+-          ln -s rescue.target $out/kbrequest.target
+ 
+           ln -s ../remote-fs.target $out/multi-user.target.wants/
+         ''}
