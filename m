@@ -1,27 +1,55 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Sean-on-Git" <Sean-on-Git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashplotlib: 2021-03-31 -> 0.6.5-unstable-2021-03-31
-Date: Sun, 10 Aug 2025 11:59:06 +0000
-Message-ID: <432496.rc2265251098@nixpkgs.nixlore.dev>
-In-Reply-To: <432496.patch.65f8190bb4a0@nixpkgs.nixlore.dev>
-References: <432496@nixpkgs.nixlore.dev> <432496.patch.65f8190bb4a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tutanota-desktop: 299.250725.1 -> 301.250806.1
+Date: Sun, 10 Aug 2025 11:59:37 +0000
+Message-ID: <432506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432496#discussion_r2265251098
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432506
+X-GitHub-Login: Sean-on-Git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bashplotlib/package.nix b/pkgs/by-name/ba/bashplotlib/package.nix
-> @@ -1,32 +1,26 @@
-> [...]
->  
-> -python3Packages.buildPythonApplication {
-> +python3Packages.buildPythonApplication rec {
->    pname = "bashplotlib";
-> -  version = "2021-03-31";
-> -  format = "pyproject";
-> +  version = "0.6.5";
-> +  format = "setuptools";
+Current Tutanota app is unsupported in 25.05. This is latest version for 2025-08.
 
-`format = "setuptools"` is the opposite of modernizing. `pyproject` is what the goal is, there were treewide PRs to change most of setuptools->pyproject in by-name already.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432506
+base-commit: ed467ca0c344718944b061698ba26b47bc395cbf
