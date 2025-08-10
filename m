@@ -1,52 +1,24 @@
-From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: fix darwin check phase
-Date: Sun, 10 Aug 2025 09:12:43 +0000
-Message-ID: <432471.patch.b3c39be617c3@nixpkgs.nixlore.dev>
-In-Reply-To: <432471@nixpkgs.nixlore.dev>
-References: <432471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capnproto: fix fibers on static builds
+Date: Sun, 10 Aug 2025 09:13:56 +0000
+Message-ID: <432323.c3172491904@nixpkgs.nixlore.dev>
+In-Reply-To: <432323@nixpkgs.nixlore.dev>
+References: <432323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432471/commits/b3c39be617c35e4d789235089bb9caef08ba75eb
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432323#issuecomment-3172491904
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #431464
----
- pkgs/by-name/ol/ollama/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+`pkgsStatic.lixPackageSets.git.lix` fails with errors like:
+```
+FAILED: lix/nix/nix 
+x86_64-unknown-linux-musl-clang++  -o lix/nix/nix lix/nix/nix.p/add-to-store.cc.o lix/nix/nix.p/app.cc.o lix/nix/nix.p/build.cc.o lix/nix/nix.p/bundle.cc.o lix/nix/nix.p/cat.cc.o lix/nix/nix.p/config.cc.o lix/nix/nix.p/copy.cc.o lix/nix/nix.p/daemon.cc.o lix/nix/nix.p/derivation-add.cc.o lix/nix/nix.p/derivation-show.cc.o lix/nix/nix.p/derivation.cc.o lix/nix/nix.p/develop.cc.o lix/nix/nix.p/diff-closures.cc.o lix/nix/nix.p/doctor.cc.o lix/nix/nix.p/dump-path.cc.o lix/nix/nix.p/edit.cc.o lix/nix/nix.p/eval.cc.o lix/nix/nix.p/flake.cc.o lix/nix/nix.p/fmt.cc.o lix/nix/nix.p/hash.cc.o lix/nix/nix.p/log.cc.o lix/nix/nix.p/ls.cc.o lix/nix/nix.p/main.cc.o lix/nix/nix.p/make-content-addressed.cc.o lix/nix/nix.p/nar.cc.o lix/nix/nix.p/optimise-store.cc.o lix/nix/nix.p/path-from-hash-part.cc.o lix/nix/nix.p/path-info.cc.o lix/nix/nix.p/ping-store.cc.o lix/nix/nix.p/prefetch.cc.o lix/nix/nix.p/profile.cc.o lix/nix/nix.p/realisation.cc.o lix/nix/nix.p/registry.cc.o lix/nix/nix.p/repl.cc.o lix/nix/nix.p/run.cc.o lix/nix/nix.p/search.cc.o lix/nix/nix.p/sigs.cc.o lix/nix/nix.p/store-copy-log.cc.o lix/nix/nix.p/store-delete.cc.o lix/nix/nix.p/store-gc.cc.o lix/nix/nix.p/store-repair.cc.o lix/nix/nix.p/store.cc.o lix/nix/nix.p/upgrade-nix.cc.o lix/nix/nix.p/verify.cc.o lix/nix/nix.p/why-depends.cc.o lix/nix/nix.p/.._legacy_build-remote.cc.o lix/nix/nix.p/.._legacy_dotgraph.cc.o lix/nix/nix.p/.._legacy_graphml.cc.o lix/nix/nix.p/.._legacy_nix-build.cc.o lix/nix/nix.p/.._legacy_nix-channel.cc.o lix/nix/nix.p/.._legacy_nix-collect-garbage.cc.o lix/nix/nix.p/.._legacy_nix-copy-closure.cc.o lix/nix/nix.p/.._legacy_nix-env.cc.o lix/nix/nix.p/.._legacy_nix-instantiate.cc.o lix/nix/nix.p/.._legacy_nix-store.cc.o lix/nix/nix.p/.._legacy_user-env.cc.o -Wl,--as-needed -Wl,--no-undefined -Wl,--whole-archive -Wl,--start-group lix/liblibasanoptions.a -Wl,--no-whole-archive -fsanitize=signed-integer-overflow -fsanitize-undefined-trap-on-error -shared-libsan -pthread -Wl,--no-copy-dt-needed-entries -Wl,-rpath,XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX lix/libutil/liblixutil.a lix/libstore/liblixstore.a lix/libfetchers/liblixfetchers.a lix/libexpr/liblixexpr.a lix/libmain/liblixmain.a lix/libcmd/liblixcmd.a lix/lix-doc/liblix_doc.a /nix/store/z8lh6xj0zlriby46ask43r8ad5w112xs-capnproto-static-x86_64-unknown-linux-musl-1.2.0/lib/libkj-async.a /nix/store/z8lh6xj0zlriby46ask43r8ad5w112xs-capnproto-static-x86_64-unknown-linux-musl-1.2.0/lib/libkj.a /nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib/libarchive.a /nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib/libcrypto.a /nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib/liblzma.a -lpthread /nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib/libxml2.a -lm -ldl -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib -L/nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib -L/nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib -lacl -lzstd -lbz2 -lz /nix/store/xalxwybk1gn1gmi7mi45qrdvpkidndb0-boehm-gc-static-x86_64-unknown-linux-musl-8.2.8/lib/libgc.a /nix/store/z8lh6xj0zlriby46ask43r8ad5w112xs-capnproto-static-x86_64-unknown-linux-musl-1.2.0/lib/libcapnp-rpc.a /nix/store/z8lh6xj0zlriby46ask43r8ad5w112xs-capnproto-static-x86_64-unknown-linux-musl-1.2.0/lib/libcapnp.a /nix/store/623b15b6p3qi3x0b7lrmz3invd57qix4-brotli-static-x86_64-unknown-linux-musl-1.1.0-lib/lib/libbrotlicommon.a /nix/store/623b15b6p3qi3x0b7lrmz3invd57qix4-brotli-static-x86_64-unknown-linux-musl-1.1.0-lib/lib/libbrotlidec.a /nix/store/623b15b6p3qi3x0b7lrmz3invd57qix4-brotli-static-x86_64-unknown-linux-musl-1.1.0-lib/lib/libbrotlienc.a /nix/store/w9024j0i1l2p1wp0zlxzmcn9zcs203ic-libcpuid-static-x86_64-unknown-linux-musl-0.8.0/lib/libcpuid.a -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib -L/nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib -L/nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib -lacl -lzstd -lbz2 -lz -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib -L/nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib -L/nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib -lacl -lzstd -lbz2 -lz /nix/store/qiamim7zrjv4dj1pwx4gmpyr52xsf2l7-curl-static-x86_64-unknown-linux-musl-8.14.1/lib/libcurl.a /nix/store/xs5z9i17ns2na47kfyv3x7la3kqyachz-nghttp2-static-x86_64-unknown-linux-musl-1.65.0-lib/lib/libnghttp2.a /nix/store/a83k8yhkk5r77bw7590j9vc1lg06l1w8-libidn2-static-x86_64-unknown-linux-musl-2.3.8/lib/libidn2.a /nix/store/mvdkgbwcac1k0p1zqqaq6v3apm4sp2bq-libssh2-static-x86_64-unknown-linux-musl-1.11.1/lib/libssh2.a /nix/store/17xy7m7lh883jx5xpm1ld0zhgp8w71c6-libpsl-static-x86_64-unknown-linux-musl-0.21.5/lib/libpsl.a /nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib/libssl.a /nix/store/40kja02wfnw1gdlrcyh75c7x7iibrwvn-zstd-static-x86_64-unknown-linux-musl-1.5.7/lib/libzstd.a /nix/store/8r4xf3v70mqdl8f3jy1y5zjgwrd4x4ym-zlib-static-x86_64-unknown-linux-musl-1.3.1/lib/libz.a -L/nix/store/8r4xf3v70mqdl8f3jy1y5zjgwrd4x4ym-zlib-static-x86_64-unknown-linux-musl-1.3.1/lib -L/nix/store/40kja02wfnw1gdlrcyh75c7x7iibrwvn-zstd-static-x86_64-unknown-linux-musl-1.5.7/lib -L/nix/store/qiamim7zrjv4dj1pwx4gmpyr52xsf2l7-curl-static-x86_64-unknown-linux-musl-8.14.1/lib -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/17xy7m7lh883jx5xpm1ld0zhgp8w71c6-libpsl-static-x86_64-unknown-linux-musl-0.21.5/lib -L/nix/store/a83k8yhkk5r77bw7590j9vc1lg06l1w8-libidn2-static-x86_64-unknown-linux-musl-2.3.8/lib -L/nix/store/xs5z9i17ns2na47kfyv3x7la3kqyachz-nghttp2-static-x86_64-unknown-linux-musl-1.65.0-lib/lib -L/nix/store/mvdkgbwcac1k0p1zqqaq6v3apm4sp2bq-libssh2-static-x86_64-unknown-linux-musl-1.11.1/lib -L/nix/store/rr598iz9x2p5ll8l97mm7pkgdbqmcsl9-libssh2-static-x86_64-unknown-linux-musl-1.11.1-dev/lib -lunistring /nix/store/g12lm22lmymf4rdj5v1h9irwr95pqk77-libseccomp-static-x86_64-unknown-linux-musl-2.6.0-lib/lib/libseccomp.a /nix/store/z9n2156vfm07nycrcd7z04sjgdypijkf-libsodium-static-x86_64-unknown-linux-musl-1.0.20/lib/libsodium.a /nix/store/3ckxla4d8hsx7mb4mdn5y0chg8d7qzy3-sqlite-static-x86_64-unknown-linux-musl-3.50.2/lib/libsqlite3.a -L/nix/store/3ckxla4d8hsx7mb4mdn5y0chg8d7qzy3-sqlite-static-x86_64-unknown-linux-musl-3.50.2/lib -lz -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib -L/nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib -L/nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib -lacl -lzstd -lbz2 -lz -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib -L/nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib -L/nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib -lacl -lzstd -lbz2 -lz -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib -L/nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib -L/nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib -lacl -lzstd -lbz2 -lz -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib -L/nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib -L/nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib -lacl -lzstd -lbz2 -lz /nix/store/xvwkab4bym338r29hqabhnh45ab6lp9c-editline-static-x86_64-unknown-linux-musl-1.17.1/lib/libeditline.a /nix/store/i571p6fapdkp2mlarjbkfqcpgbcjr4fq-lowdown-static-x86_64-unknown-linux-musl-2.0.2-lib/lib/liblowdown.a /nix/store/q1qsj9zr3r5hxpp2nb1ks2zblp8ixckc-ncurses-static-x86_64-unknown-linux-musl-6.5/lib/libncursesw.a -lunwind -Wl,--end-group
+clang++: warning: argument unused during compilation: '-pie' [-Wunused-command-line-argument]
+/nix/store/0adymgz38j1xgca61fgg14lvaq0iwq1b-x86_64-unknown-linux-musl-binutils-2.44/bin/x86_64-unknown-linux-musl-ld: /nix/store/z8lh6xj0zlriby46ask43r8ad5w112xs-capnproto-static-x86_64-unknown-linux-musl-1.2.0/lib/libkj-async.a(async.c++.o): in function `kj::_::FiberStack::FiberStack(unsigned long)':
+(.text+0x45b8): undefined reference to `makecontext'
+```
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index f4d4c1be7154..98f6264cf8b3 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -11,6 +11,7 @@
- 
-   cmake,
-   gitMinimal,
-+  apple-sdk_15,
-   clblast,
-   libdrm,
-   rocmPackages,
-@@ -152,7 +153,11 @@ goBuild (finalAttrs: {
-   ];
- 
-   buildInputs =
--    lib.optionals enableRocm (rocmLibs ++ [ libdrm ]) ++ lib.optionals enableCuda cudaLibs;
-+    lib.optionals enableRocm (rocmLibs ++ [ libdrm ])
-+    ++ lib.optionals enableCuda cudaLibs
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      apple-sdk_15
-+    ];
- 
-   # replace inaccurate version number with actual release version
-   postPatch = ''
-@@ -251,7 +256,6 @@ goBuild (finalAttrs: {
-     changelog = "https://github.com/ollama/ollama/releases/tag/v${finalAttrs.version}";
-     license = licenses.mit;
-     platforms = if (rocmRequested || cudaRequested) then platforms.linux else platforms.unix;
--    broken = stdenv.hostPlatform.isDarwin; # TODO: Remove after upstream issue is fixed, see issue #431464 and comments.
-     mainProgram = "ollama";
-     maintainers = with maintainers; [
-       abysssol
+Which is caused by capnproto shipping broken pkg-config files.
