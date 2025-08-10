@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tert0" <tert0byte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] velocity: 3.4.0-unstable-2025-05-21 -> 3.4.0-unstable-2025-06-11
-Date: Sun, 10 Aug 2025 15:18:53 +0000
-Message-ID: <432549.patch.5c22e503e659@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/velocity: fix mcstatus command
+Date: Sun, 10 Aug 2025 15:18:54 +0000
+Message-ID: <432549.patch.4aa2c4aaaefd@nixpkgs.nixlore.dev>
 In-Reply-To: <432549@nixpkgs.nixlore.dev>
 References: <432549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432549/commits/5c22e503e6591d3208424c356265e2cb663ca6b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432549/commits/4aa2c4aaaefdd8ecfbbb5aa2300961965114f52c
 X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d27ee43bc3ef4a6b24ebdf68272d1ea25c173217)
+(cherry picked from commit 4999e4345a2707d93e6ac2f69055b5cb9a2e5cc3)
 ---
- pkgs/by-name/ve/velocity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/velocity.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ve/velocity/package.nix b/pkgs/by-name/ve/velocity/package.nix
-index 98322838b98a..3df1e5d94d65 100644
---- a/pkgs/by-name/ve/velocity/package.nix
-+++ b/pkgs/by-name/ve/velocity/package.nix
-@@ -35,13 +35,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "velocity";
--  version = "3.4.0-unstable-2025-05-21";
-+  version = "3.4.0-unstable-2025-06-11";
+diff --git a/nixos/tests/velocity.nix b/nixos/tests/velocity.nix
+index d9ae4e75d87e..d448e5fa7255 100644
+--- a/nixos/tests/velocity.nix
++++ b/nixos/tests/velocity.nix
+@@ -37,7 +37,7 @@
+           (mkVelocityService "velocity-with-native" (pkgs.velocity.override { withVelocityNative = true; }))
+         ];
  
-   src = fetchFromGitHub {
-     owner = "PaperMC";
-     repo = "Velocity";
--    rev = "678c7aa3a42aaf64b8b1b7df75e787cbec9fe2ad";
--    hash = "sha256-///JQxm+YlQQFyokqCoApxYCNVhvCK+XxwXM7psa+us=";
-+    rev = "669fda298c670c55686f34d868383052b192518d";
-+    hash = "sha256-UI6SqVAaM4NANf9cGvsIgYO1jSkWDOk5ysyufrPWTgg=";
-   };
+-      environment.systemPackages = [ pkgs.mcstatus ];
++      environment.systemPackages = [ (pkgs.python3.withPackages (p: [ p.mcstatus ])) ];
+     };
  
-   nativeBuildInputs = [
+   testScript = ''
+@@ -50,7 +50,7 @@
+       server.wait_until_succeeds(f"journalctl -b -u {name} | grep -q -E '{connections_startup_query}'")
+       server.wait_until_succeeds(f"journalctl -b -u {name} | grep -q 'Done ([0-9]*.[0-9]*s)!'");
+ 
+-      _, status_result = server.execute("mcstatus localhost:25565 status")
++      _, status_result = server.execute("python -m mcstatus localhost:25565 status")
+       assert "A Velocity Server" in status_result
+ 
+       server.execute(f"echo stop > /run/{name}.stdin")
