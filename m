@@ -1,31 +1,22 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 299.250725.1 -> 301.250806.1
-Date: Sun, 10 Aug 2025 16:07:11 +0000
-Message-ID: <432506.rc2265345108@nixpkgs.nixlore.dev>
-In-Reply-To: <432506.patch.df955a9eeffa@nixpkgs.nixlore.dev>
-References: <432506@nixpkgs.nixlore.dev> <432506.patch.df955a9eeffa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl540Packages.DigestHMAC: 1.04 -> 1.05
+Date: Sun, 10 Aug 2025 16:07:12 +0000
+Message-ID: <432073.c3172739255@nixpkgs.nixlore.dev>
+In-Reply-To: <432073@nixpkgs.nixlore.dev>
+References: <432073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432506#discussion_r2265345108
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432073#issuecomment-3172739255
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-> @@ -7,11 +7,11 @@
-> [...]
->    pname = "tutanota-desktop";
-> -  version = "299.250725.1";
-> +  version = "301.250806.1";
->  
->    src = fetchurl {
->      url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
-> -    hash = "sha256-nZ9LdXqGAEeCM/1tzfz0jnq6AyamobmP/vNgJoHjfhs=";
-> +    sha256 = "1ab8rnv83vpjvj9a12a3m435f7mjgahmbb0qcdcy4bmgqgaz0wdy";
-
-and `hash` is now preferred over hash-specific fields
-```suggestion
-    hash = "1ab8rnv83vpjvj9a12a3m435f7mjgahmbb0qcdcy4bmgqgaz0wdy";
-```
-have you read some outdated docs?
+The PR's base branch is set to master, but 1721 commits from the python-updates branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the python-updates branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to python-updates
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/python-updates HEAD)
+  git rebase --onto 641d909c4a7538f1539da9240dedb1755c907e40 00bc155a5e0a172d779284fa5511dbaec6a1e706
+  git push --force-with-lease
+  ```
