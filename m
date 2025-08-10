@@ -1,109 +1,72 @@
-From: "dfarmer" <dfarmer@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mathematica: Local docs not installed
-Date: Sun, 10 Aug 2025 05:23:46 +0000
-Message-ID: <432438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/systemd/{homed,userdbd}: add module options, SSH integration support
+Date: Sun, 10 Aug 2025 05:25:20 +0000
+Message-ID: <432439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432438
-X-GitHub-Login: dfarmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432439
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Improves support for systemd-homed by adding SSH integration support and a few basic module options.
 
-- Stable (25.05)
+It includes 5 commits:
 
-### Describe the bug
+- One to add systemd NSS module to the shadow database:
+  - This is part of integrating homed and userdb with NSS and is documented in `nss-systemd(8)` as being needed for a correct setup.
+- One to add OpenSSH integration to userdb:
+  - OpenSSH calls `userdbctl ssh-authorized-keys <username>` to retrieve keys from userdb when no other keys are found (see Integration with SSH section in `userdbctl(1)`)
+  - A wrapper is needed because the executable needs to be owned by root/root, and OpenSSH throws an error when using it directly from the Nix store, complaining about `/nix/store` permissions
+  - A warning is added as a reminder that this causes SSH keys to be modifiable at runtime, whether through systemd-homed users modifying their own key, or for any user by creating a drop-in file at `/run/userdb/<username>.user-privileged` with something like `{"privileged": "sshAuthorizedKeys": ["ssh-ed25519 AAAAC3..."]}`
+- One to add configuration and OpenSSH integration to homed:
+  - The initial module options allow setting options in `homed.conf(5)`, which is only two options: default storage type and filesystem for LUKS
+  - I enabled Btrfs, ext4, and XFS to allow mounting and manipulating home areas with all filesystems supported by systemd. Since users can define the filesystem using `homectl create --fs-type` anyway, it made more sense to me to allow all 3 filesystems by default than to have the command fail with errors.
+  - The SSH integration is enabled by default if homed and OpenSSH are enabled. Note that after authentication, when the home area is not active, the user will still be required to enter their password (if they didn't authenticate with one). This works even with OpenSSH password authentication disabled.
+  - Also I added support for `systemd-homed-firstboot` which should prompt for creation of a homed user on first boot, if no other non-system account (homed or not) exists. This requires no users with UID >= 1000 to exist during the system's first boot.
+- One to add a warning when `userdb` is active and system users with UIDs above 1000 exist:
+  - This is to inform users that these users will be mistakenly treated as "regular" disposition instead of "system" disposition, and that it will completely break the `systemd-homed-firstboot` service (it will simply exit saying that a regular user already exists).
+- One to update the `systemd-homed` tests with the new functionality.
 
-After overriding the installer as the comment suggests in mathematica/default.nix I was able to successfully install Mathematica and it works -- but the local docs don't come up (the help browser is available but none of the links work). The installer I used does include the local docs. I see in the nix expressions there is some checks for webdocs vs local but it seems webdocs defaults to false so it seems like it should have worked?
+## Things done
 
-### Steps to reproduce
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I created a mathematica.nix like this 
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```nix
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-let
-  my_mathematica = pkgs.mathematica.override {
-    cudaSupport = true;
-    source = pkgs.requireFile {
-      name = "Wolfram_14.3.0_LIN_Bndl.sh";
-      # Get this hash via a command similar to this:
-      # nix-store --query --hash \
-      # $(nix store add-path Mathematica_XX.X.X_BNDL_LINUX.sh --name 'Mathematica_XX.X.X_BNDL_LINUX.sh')
-      sha256 = "0zgl62wmrsrsza7835sl8jri8imwvlqcb303n9qpyayspjaqhhnb";
-      message = ''
-        Your override for Mathematica includes a different src for the installer,
-        and it is missing.
-      '';
-      hashMode = "recursive";
-    };
-  };
-in
-{
-  environment.systemPackages = [ my_mathematica ];
-}
-```
-
-nixos-rebuild switch and then launch Mathematica. Click "Help" > "Wolfram Documentation" then click any topic. It should open a documentation page but instead nothing happens.
-
-### Expected behaviour
-
-Clicking any topic from the "Wolfram Documentation browser" should open the help page. 
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.41, NixOS, 25.05 (Warbler), 25.05.20250804.ce01dae`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - channels(root): `"nixos-25.05, nixos-unstable"`
- - nixpkgs: `/nix/store/5jrv34dcsm9zjl666ann69sw5k4rv30w-source`
-
-
-### Notify maintainers
-
-
-@herberteuler @rafaelrc7 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/432438
+GitHub: https://github.com/NixOS/nixpkgs/pull/432439
+base-commit: 4acdc758690beaf9b37b0608074f757618f4c9d3
