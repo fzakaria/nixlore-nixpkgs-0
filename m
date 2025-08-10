@@ -1,42 +1,74 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/tayga: fix config reload
-Date: Sun, 10 Aug 2025 13:43:52 +0000
-Message-ID: <432528.patch.73582e4158a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] tayga: 0.9.2 -> 0.9.5
+Date: Sun, 10 Aug 2025 13:43:53 +0000
+Message-ID: <432528.patch.c6c3bb09d8f3@nixpkgs.nixlore.dev>
 In-Reply-To: <432528@nixpkgs.nixlore.dev>
 References: <432528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432528/commits/73582e4158a1d365ae11ee504075efb6759a89bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432528/commits/c6c3bb09d8f3166cb1511e3fe4a61de31df92895
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use a trampoline at /etc/tayga.conf for the config, so reload actually
-picks up a changed config file.
+Upstream has changed to there, and it's actively maintained.
 ---
- nixos/modules/services/networking/tayga.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ta/tayga/package.nix | 29 +++++++++++++++++++----------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/services/networking/tayga.nix b/nixos/modules/services/networking/tayga.nix
-index 062d8fe52317..bac0005781b2 100644
---- a/nixos/modules/services/networking/tayga.nix
-+++ b/nixos/modules/services/networking/tayga.nix
-@@ -171,13 +171,16 @@ in
-       };
-     };
+diff --git a/pkgs/by-name/ta/tayga/package.nix b/pkgs/by-name/ta/tayga/package.nix
+index bc6052464938..5e6adac35c75 100644
+--- a/pkgs/by-name/ta/tayga/package.nix
++++ b/pkgs/by-name/ta/tayga/package.nix
+@@ -1,23 +1,32 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   nixosTests,
+ }:
  
-+    environment.etc."tayga.conf".source = configFile;
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "0.9.2";
++  version = "0.9.5";
+   pname = "tayga";
+ 
+-  src = fetchurl {
+-    url = "http://www.litech.org/tayga/tayga-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-Kx95J6nS3P+Qla/zwnGSSwUsz9L6ypWIsndDGkTwAJw=";
++  src = fetchFromGitHub {
++    owner = "apalrd";
++    repo = "tayga";
++    tag = finalAttrs.version;
++    hash = "sha256-xOm4fetFq2UGuhOojrT8WOcX78c6MLTMVbDv+O62x2E=";
+   };
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    "-Wno-address-of-packed-member"
+-    "-Wno-implicit-function-declaration"
+-  ];
++  preBuild = ''
++    echo "#define TAYGA_VERSION \"${finalAttrs.version}\"" > version.h
++  '';
 +
-     systemd.services.tayga = {
-       description = "Stateless NAT64 implementation";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
++  installPhase = ''
++    install -Dm755 tayga $out/bin/tayga
++    install -D tayga.conf.5 $out/share/man/man5/tayga.conf.5
++    install -D tayga.8 $out/share/man/man8/tayga.8
++    cp -R docs $out/share/
++    cp tayga.conf.example $out/share/docs/
++  '';
  
-+      reloadTriggers = [ configFile ];
-       serviceConfig = {
--        ExecStart = "${cfg.package}/bin/tayga -d --nodetach --config ${configFile}";
-+        ExecStart = "${cfg.package}/bin/tayga -d --nodetach --config /etc/tayga.conf";
-         ExecReload = "${pkgs.coreutils}/bin/kill -SIGHUP $MAINPID";
-         Restart = "always";
+   passthru.tests.tayga = nixosTests.tayga;
  
+@@ -30,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+       It is intended to provide production-quality NAT64 service
+       for networks where dedicated NAT64 hardware would be overkill.
+     '';
+-    homepage = "http://www.litech.org/tayga";
++    homepage = "https://github.com/apalrd/tayga";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ _0x4A6F ];
+     platforms = platforms.linux;
