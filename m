@@ -1,36 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.routeros: 1.86.1 -> 1.86.2
-Date: Sun, 10 Aug 2025 13:00:40 +0000
-Message-ID: <432521.patch.3d1aa18b0bc6@nixpkgs.nixlore.dev>
-In-Reply-To: <432521@nixpkgs.nixlore.dev>
-References: <432521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.luxer_one: init at 0-unstable-2023-03-27
+Date: Sun, 10 Aug 2025 13:02:16 +0000
+Message-ID: <432339.rc2265275838@nixpkgs.nixlore.dev>
+In-Reply-To: <432339.patch.6eb15d0d4586@nixpkgs.nixlore.dev>
+References: <432339@nixpkgs.nixlore.dev> <432339.patch.6eb15d0d4586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432521/commits/3d1aa18b0bc6383d250faded376c0b4a176fb960
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432339#discussion_r2265275838
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix b/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  buildHomeAssistantComponent,
+> +  ruff,
+> +}:
+> +
+> +buildHomeAssistantComponent rec {
+> +  owner = "tjhorner";
+> +  domain = "luxer";
+> +  version = "0-unstable-2023-05-06";
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index eef901703000..f94230a44ec6 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1138,11 +1138,11 @@
-     "vendorHash": "sha256-75GQmp/ybD+VugrrB8qTbP3OPHy3eyBGe5u7CM7CRcc="
-   },
-   "routeros": {
--    "hash": "sha256-1qdq09QFijxQDUaoPJwJB4F5aZ0AHXJSGndcdR9iqOs=",
-+    "hash": "sha256-q0ZRAip6mgHkdBcns8G7VlDnMNB+ux6ITKwcSL4WrcY=",
-     "homepage": "https://registry.terraform.io/providers/terraform-routeros/routeros",
-     "owner": "terraform-routeros",
-     "repo": "terraform-provider-routeros",
--    "rev": "v1.86.1",
-+    "rev": "v1.86.2",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-et1xqcaCKTRz9bJjTlRnxhXBoc6PaeSwJgBI4pAzcdg="
-   },
+```suggestion
+  version = "0-unstable-2023-03-27";
+```
+
+This is the date of the last commit.
+
+https://github.com/tjhorner/home-assistant-luxer-one/commit/f6a810034ab76e6a8635de755c4a1750e86b1674
