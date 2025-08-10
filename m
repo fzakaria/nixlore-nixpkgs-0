@@ -1,15 +1,15 @@
-From: "izelnakri" <izelnakri@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] level-zero: 1.22.4 -> 1.24.1
-Date: Sun, 10 Aug 2025 06:27:49 +0000
-Message-ID: <431764.closed.1754807269@nixpkgs.nixlore.dev>
-In-Reply-To: <431764@nixpkgs.nixlore.dev>
-References: <431764@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gfortran:_disable_`-Werror`_on_non=E2=80=90GCC_?= =?utf-8?q?platforms_for_now?=
+Date: Sun, 10 Aug 2025 06:50:38 +0000
+Message-ID: <432030.c3172416964@nixpkgs.nixlore.dev>
+In-Reply-To: <432030@nixpkgs.nixlore.dev>
+References: <432030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431764
-X-GitHub-Login: izelnakri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432030#issuecomment-3172416964
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing in favour of https://github.com/NixOS/nixpkgs/pull/432060.
