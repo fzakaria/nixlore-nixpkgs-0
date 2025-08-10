@@ -1,45 +1,27 @@
-From: "ZachDavies" <ZachDavies@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] LycheeSlicer: fix mainProgram, wayland and extraPkgs, add maintainer ZachDavies
-Date: Sun, 10 Aug 2025 10:51:30 +0000
-Message-ID: <432482.rc2265227196@nixpkgs.nixlore.dev>
-In-Reply-To: <432482.rc2265224353@nixpkgs.nixlore.dev>
-References: <432482@nixpkgs.nixlore.dev> <432482.rc2265224353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holesail: init at 1.10.1
+Date: Sun, 10 Aug 2025 10:53:25 +0000
+Message-ID: <432474.c3172543290@nixpkgs.nixlore.dev>
+In-Reply-To: <432474@nixpkgs.nixlore.dev>
+References: <432474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432482#discussion_r2265227196
-X-GitHub-Login: ZachDavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432474#issuecomment-3172543290
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ly/LycheeSlicer/package.nix b/pkgs/by-name/ly/LycheeSlicer/package.nix
-> @@ -39,16 +41,18 @@ appimageTools.wrapType2 {
->      install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*
->    '';
->  
-> -  extraLibraries = [
-> +  extraPkgs = pkgs: with pkgs; [
+## `nixpkgs-review` result
 
-building[nix@nixos:/etc/nixos/custom]$ export NIXPKGS_ALLOW_UNFREE=1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[nix@nixos:/etc/nixos/custom]$ nix-build -E 'with import <nixpkgs> {}; callPackage ./lychee.nix {}'
-/nix/store/4b126ylnpz3am75dh26gq44ns81wg83v-LycheeSlicer-7.4.2
+Command: `nixpkgs-review pr 432474`
+Commit: `a7f2aaadd6823e31b6f6ec2f0227af44b9998046`
 
-[nix@nixos:/etc/nixos/custom]$ cd /nix/store/4b126ylnpz3am75dh26gq44ns81wg83v-LycheeSlicer-7.4.2
+---
+### `x86_64-linux`
 
-[nix@nixos:/nix/store/4b126ylnpz3am75dh26gq44ns81wg83v-LycheeSlicer-7.4.2]$ ls
- bin   share
+  :white_check_mark: 1 package built:
 
-[nix@nixos:/nix/store/4b126ylnpz3am75dh26gq44ns81wg83v-LycheeSlicer-7.4.2]$ cd bin
-
-[nix@nixos:/nix/store/4b126ylnpz3am75dh26gq44ns81wg83v-LycheeSlicer-7.4.2/bin]$ ls
- LycheeSlicer
-
-[nix@nixos:/nix/store/4b126ylnpz3am75dh26gq44ns81wg83v-LycheeSlicer-7.4.2/bin]$ ./LycheeSlicer
-isStaging undefined
-isLocal undefined
-Settings  {
-
-i got this and it worked for me both through the desktop icon and from terminal
-
-I think you are using the previous version 7.3.2, this is 7.4.2
+- holesail
