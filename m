@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.amazonka-test: use src override
-Date: Sun, 10 Aug 2025 13:02:55 +0000
-Message-ID: <432519.r3103617936@nixpkgs.nixlore.dev>
-In-Reply-To: <432519@nixpkgs.nixlore.dev>
-References: <432519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl540Packages.DigestHMAC: 1.04 -> 1.05
+Date: Sun, 10 Aug 2025 13:03:24 +0000
+Message-ID: <432073.c3172616920@nixpkgs.nixlore.dev>
+In-Reply-To: <432073@nixpkgs.nixlore.dev>
+References: <432073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432519#pullrequestreview-3103617936
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432073#issuecomment-3172616920
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't you be able to just comment in `amazonka-test` in the list above?
+And please follow the commit message conventions documented in `pkgs/README.md`
