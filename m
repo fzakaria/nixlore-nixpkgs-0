@@ -1,41 +1,19 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuba: 0.10.0 -> 0.10.1
-Date: Sun, 10 Aug 2025 14:18:00 +0000
-Message-ID: <432534.patch.83f5f0e44e60@nixpkgs.nixlore.dev>
-In-Reply-To: <432534@nixpkgs.nixlore.dev>
-References: <432534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] television: 0.11.9 -> 0.13.2
+Date: Sun, 10 Aug 2025 14:20:02 +0000
+Message-ID: <432294.r3103642240@nixpkgs.nixlore.dev>
+In-Reply-To: <432294@nixpkgs.nixlore.dev>
+References: <432294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432534/commits/83f5f0e44e60cfb6297b710b8f919381692e80ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432294#pullrequestreview-3103642240
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/GeopJr/Tuba/compare/v0.10.0...v0.10.1
+Changes requested.
 
-Changelog: https://github.com/GeopJr/Tuba/releases/tag/v0.10.1
----
- pkgs/by-name/tu/tuba/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Build fails with `television@0.13.2 requires rustc 1.87`
 
-diff --git a/pkgs/by-name/tu/tuba/package.nix b/pkgs/by-name/tu/tuba/package.nix
-index 71f7a5893875..81a566154812 100644
---- a/pkgs/by-name/tu/tuba/package.nix
-+++ b/pkgs/by-name/tu/tuba/package.nix
-@@ -37,13 +37,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tuba";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "GeopJr";
-     repo = "Tuba";
-     rev = "v${version}";
--    hash = "sha256-q+AwtmvLf0AFrCK2YlRFrrXakULHLh749TV/iwapIlw=";
-+    hash = "sha256-t1L1TP1G6jr/jjhBYelidobzHSrjupgus19T+cMdj0I=";
-   };
- 
-   nativeBuildInputs = [
+We'll need to backport the last version that supports Rust 1.86 instead
