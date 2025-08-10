@@ -1,52 +1,38 @@
-From: "Frede Braendstrup" <frederikbraendstrup@gmail.com>
+From: "Diego" <diego@strebel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jan: 0.6.6 -> 0.6.8
+Subject: [PATCH 1/1] cdncheck: 1.1.30 -> 1.1.31
 Date: Sun, 10 Aug 2025 19:43:04 +0000
-Message-ID: <432606.patch.358735dc70a4@nixpkgs.nixlore.dev>
-In-Reply-To: <432606@nixpkgs.nixlore.dev>
-References: <432606@nixpkgs.nixlore.dev>
+Message-ID: <432607.patch.bce489340c6a@nixpkgs.nixlore.dev>
+In-Reply-To: <432607@nixpkgs.nixlore.dev>
+References: <432607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432606/commits/358735dc70a45f267ee2f0bfd16abcfb36c9caf5
-X-GitHub-Login: FredeHoey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432607/commits/bce489340c6a6f36d738e4452ac72fa92cb4f545
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ja/jan/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/cd/cdncheck/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ja/jan/package.nix b/pkgs/by-name/ja/jan/package.nix
-index 0b42e3ef0163..5659b97d13e1 100644
---- a/pkgs/by-name/ja/jan/package.nix
-+++ b/pkgs/by-name/ja/jan/package.nix
-@@ -6,10 +6,10 @@
+diff --git a/pkgs/by-name/cd/cdncheck/package.nix b/pkgs/by-name/cd/cdncheck/package.nix
+index 55989c4848a0..224fe159079e 100644
+--- a/pkgs/by-name/cd/cdncheck/package.nix
++++ b/pkgs/by-name/cd/cdncheck/package.nix
+@@ -6,13 +6,13 @@
  
- let
-   pname = "Jan";
--  version = "0.6.6";
-+  version = "0.6.8";
-   src = fetchurl {
--    url = "https://github.com/janhq/jan/releases/download/v${version}/Jan_${version}_amd64.AppImage";
--    hash = "sha256-KTU7jSouFCv4ER6cOzNYQJxRpgGTV5AnLs4i0Ne4GYQ=";
-+    url = "https://github.com/menloresearch/jan/releases/download/v${version}/jan_${version}_amd64.AppImage";
-+    hash = "sha256-JCG4ONJ4Ym/jMJnPJYYk0b+IYKtmWfrk8JxPy2k73hM=";
+ buildGoModule rec {
+   pname = "cdncheck";
+-  version = "1.1.30";
++  version = "1.1.31";
+ 
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
+     repo = "cdncheck";
+     tag = "v${version}";
+-    hash = "sha256-DA68sGa1CbWfNjmRjzh+/NpMPUIxe8HCj2QjzFjDXz4=";
++    hash = "sha256-1rt+vXfsM8hotCmZmel1MiP7VDqahhAMpJYn3Vyo3lY=";
    };
  
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
-@@ -23,11 +23,11 @@ appimageTools.wrapType2 {
-   '';
- 
-   meta = {
--    changelog = "https://github.com/janhq/jan/releases/tag/v${version}";
--    description = "Open source alternative to ChatGPT that runs 100% offline on your computer";
--    homepage = "https://github.com/janhq/jan";
-+    changelog = "https://github.com/menloresearch/jan/releases/tag/v${version}";
-+    description = "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer";
-+    homepage = "https://github.com/menloresearch/jan";
-     license = lib.licenses.agpl3Plus;
--    mainProgram = "jan";
-+    mainProgram = "Jan";
-     maintainers = [ ];
-     platforms = with lib.systems.inspect; patternLogicalAnd patterns.isLinux patterns.isx86_64;
-   };
+   vendorHash = "sha256-/1REkZ5+sz/H4T4lXhloz7fu5cLv1GoaD3dlttN+Qd4=";
