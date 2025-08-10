@@ -1,17 +1,28 @@
-From: "oknyshuk" <oknyshuk@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intell-media-sdk: build error
-Date: Sun, 10 Aug 2025 20:58:46 +0000
-Message-ID: <432403.c3172887277@nixpkgs.nixlore.dev>
-In-Reply-To: <432403@nixpkgs.nixlore.dev>
-References: <432403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Contracts RFC 189
+Date: Sun, 10 Aug 2025 20:59:46 +0000
+Message-ID: <432529.rc2265438630@nixpkgs.nixlore.dev>
+In-Reply-To: <432529.patch.fa1c5161517f@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev> <432529.patch.fa1c5161517f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432403#issuecomment-3172887277
-X-GitHub-Login: oknyshuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2265438630
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is that Google Test 1.17.0 requires C++17 or later, but the Intel Media SDK project doesn't explicitly set a C++ standard, so it defaults to an older standard that's incompatible with the newer GTest version.
+> diff --git a/nixos/modules/contracts/fileBackup.nix b/nixos/modules/contracts/fileBackup.nix
+> @@ -0,0 +1,212 @@
+> [...]
+> +            };
+> +          };
+> +        };
+> +      };
+> +    };
+> +
+> +    output = output: {
+> +      options.restoreScript = mkOption {
 
-Since this package is end-of-life *and* has known security vulnerabilities - disabling the tests is the most pragmatic solution.
+nitpick:
+Script-ness doesn't seem to be a requirement, yet this name suggests that the type might be `str`, containing bash statements or something. `restoreProgram`, `restoreCall`, `restoreExe`? Or if it's secretly bash, `restoreCommand`. Not sure.
