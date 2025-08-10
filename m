@@ -1,41 +1,49 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] maintainers: add transcaffeine
-Date: Sun, 10 Aug 2025 09:16:36 +0000
-Message-ID: <432472.patch.e44ac900967a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] python3Packages.strawberry-graphql: 0.263.1 -> 0.271.0
+Date: Sun, 10 Aug 2025 09:16:37 +0000
+Message-ID: <432472.patch.a3969d204ec9@nixpkgs.nixlore.dev>
 In-Reply-To: <432472@nixpkgs.nixlore.dev>
 References: <432472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432472/commits/e44ac900967ae007f382876439f07a01b72d0ab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432472/commits/a3969d204ec90c9aee7595b4757ea31edd72cbe1
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7971ba1d3790ab12777ab32362808db363d47949)
+(cherry picked from commit 929e944c38f79a9ff1434523b0c30f6270dd327c)
 ---
- maintainers/maintainer-list.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../python-modules/strawberry-graphql/default.nix            | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 80865df928d4..0f99118b6202 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25183,6 +25183,17 @@
-     github = "tpwrules";
-     githubId = 208010;
+diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
+index 52caeb41ba2e..83b346c90366 100644
+--- a/pkgs/development/python-modules/strawberry-graphql/default.nix
++++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
+@@ -44,7 +44,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "strawberry-graphql";
+-  version = "0.263.1";
++  version = "0.271.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+     owner = "strawberry-graphql";
+     repo = "strawberry";
+     tag = version;
+-    hash = "sha256-w36KY1zl/OguRFs6sM6K4F17bYQcA+bA6XS62VhRgA8=";
++    hash = "sha256-ypGv0ICGqCisOK0xVLWQXIZb5mF6wt3RukcUo0qM2nQ=";
    };
-+  transcaffeine = {
-+    name = "transcaffeine";
-+    email = "transcaffeine@finally.coffee";
-+    github = "transcaffeine";
-+    githubId = 139544537;
-+    keys = [
-+      {
-+        fingerprint = "5E0A 9CB3 9806 57CB 9AB9  4AE6 790E AEC8 F99A B41F";
-+      }
-+    ];
-+  };
-   traverseda = {
-     email = "traverse.da@gmail.com";
-     github = "traverseda";
+ 
+   postPatch = ''
+@@ -153,6 +153,7 @@ buildPythonPackage rec {
+     "tests/schema/extensions/"
+     "tests/schema/test_dataloaders.py"
+     "tests/schema/test_lazy/"
++    "tests/sanic/test_file_upload.py"
+     "tests/test_dataloaders.py"
+     "tests/utils/test_pretty_print.py"
+     "tests/websockets/test_graphql_transport_ws.py"
