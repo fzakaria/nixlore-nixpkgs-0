@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boring: 0.11.6 -> 0.11.7
-Date: Sun, 10 Aug 2025 03:59:19 +0000
-Message-ID: <432421.c3172346561@nixpkgs.nixlore.dev>
-In-Reply-To: <432421@nixpkgs.nixlore.dev>
-References: <432421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-code: 8.0.0 -> 8.1.0
+Date: Sun, 10 Aug 2025 04:02:50 +0000
+Message-ID: <432175.merged.1754798570@nixpkgs.nixlore.dev>
+In-Reply-To: <432175@nixpkgs.nixlore.dev>
+References: <432175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432421#issuecomment-3172346561
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432175
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as ea6374f096899fa72e92d848e87fc7842483284d.
