@@ -1,44 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "user.email" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] cargo-tauri: 2.7.0 -> 2.7.1
-Date: Sun, 10 Aug 2025 10:22:34 +0000
-Message-ID: <432483.patch.c82640597ddc@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] cargo-tauri: unbreak test app
+Date: Sun, 10 Aug 2025 10:22:35 +0000
+Message-ID: <432483.patch.08181f98f1de@nixpkgs.nixlore.dev>
 In-Reply-To: <432483@nixpkgs.nixlore.dev>
 References: <432483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/c82640597ddc7157f217caea1c077299c795d6b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/08181f98f1de13622a4c3de2648db74955d8a0ae
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e2cb4428655f20512e0b521b2eb6095343452db9)
+(cherry picked from commit ffb03c81d204c090768024f76424d7bb05113577)
 ---
- pkgs/by-name/ca/cargo-tauri/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/cargo-tauri/test-app.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
-index 23998fa836d2..929154a63e5e 100644
---- a/pkgs/by-name/ca/cargo-tauri/package.nix
-+++ b/pkgs/by-name/ca/cargo-tauri/package.nix
-@@ -13,17 +13,17 @@
+diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
+index bfc6cac5eaae..fd5f5f359972 100644
+--- a/pkgs/by-name/ca/cargo-tauri/test-app.nix
++++ b/pkgs/by-name/ca/cargo-tauri/test-app.nix
+@@ -16,6 +16,7 @@
+ let
+   pnpm = pnpm_9;
+ in
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "test-app";
+   inherit (cargo-tauri) version src;
+@@ -35,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
  
- rustPlatform.buildRustPackage rec {
-   pname = "tauri";
--  version = "2.7.0";
-+  version = "2.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "tauri-apps";
-     repo = "tauri";
-     tag = "tauri-cli-v${version}";
--    hash = "sha256-nEt4xoVHozqxWnyrXTn7XDgH2HYCzrfqBgt71+goYms=";
-+    hash = "sha256-0J55AvAvvqTVls4474GcgLPBtSC+rh8cXVKluMjAVBE=";
+     fetcherVersion = 1;
+-    hash = "sha256-I++iYwqSxACmXFvfPYAnY/0WSWSY6ElJYnylJDC03D8=";
++    hash = "sha256-7F2vk6WUeXunTuXX9J0rVhl2I0ENYagRdqTy+WAXBB8=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-av5UF0MgKnTwEX4dHhekvj2tz/BOZyUbs1YqLwx28Cw=";
-+  cargoHash = "sha256-nkY1ydc2VewRwY+B5nR68mz8Ff3FK1KoHE4dLzNtPkY=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+   nativeBuildInputs = [
