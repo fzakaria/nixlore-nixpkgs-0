@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "MelihDarcanxyz" <MelihDarcanxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] systemd: remove bash
-Date: Sun, 10 Aug 2025 18:41:16 +0000
-Message-ID: <429972.merged.1754851276@nixpkgs.nixlore.dev>
-In-Reply-To: <429972@nixpkgs.nixlore.dev>
-References: <429972@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_6_16.nvidia_x11_latest_open
+Date: Sun, 10 Aug 2025 19:21:28 +0000
+Message-ID: <429624.c3172841258@nixpkgs.nixlore.dev>
+In-Reply-To: <429624@nixpkgs.nixlore.dev>
+References: <429624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429972
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429624#issuecomment-3172841258
+X-GitHub-Login: MelihDarcanxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2781e0769346b3fb85b83520a519825771c28dc4.
+> interesting, could you tell me what value you have `hardware.nvidia.package` set to, if any?
+
+@redchess64 I didn't set that option.
