@@ -1,17 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Majitelll" <Majitelll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc.910.ghc-lib{,-parser,-parser-ex}: 9.10.2.20250515 -> 9.12.2.20250421
-Date: Sun, 10 Aug 2025 13:15:28 +0000
-Message-ID: <432505.c3172624579@nixpkgs.nixlore.dev>
-In-Reply-To: <432505@nixpkgs.nixlore.dev>
-References: <432505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labymod-launcher 2.1.10 to 2.1.12
+Date: Sun, 10 Aug 2025 13:16:55 +0000
+Message-ID: <432341.c3172625572@nixpkgs.nixlore.dev>
+In-Reply-To: <432341@nixpkgs.nixlore.dev>
+References: <432341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432505#issuecomment-3172624579
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432341#issuecomment-3172625572
+X-GitHub-Login: Majitelll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, we should remove the corresponding `extra-packages` entries in `configuration-hackage2nix/main.yaml` and regenerate the package set since there are no other references to the packages AFAIK.
+> > > I already created a PR, but it was ignored: #420552
+> > 
+> > 
+> > Should I close this PR?
+> 
+> I think so, since my PR makes the same changes as yours. We just need to promote it a bit more so it gets merged.
 
-I think this version is still used for 9.6 and 9.8 due to #431006.
+You could try putting the PR on the discourse forum https://discourse.nixos.org/t/prs-ready-for-review/3032
