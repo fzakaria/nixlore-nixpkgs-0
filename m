@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "rfaulhaber" <rfaulhaber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coin3d: 4.0.3 -> 4.0.4
-Date: Sun, 10 Aug 2025 21:40:46 +0000
-Message-ID: <430467.merged.1754862046@nixpkgs.nixlore.dev>
-In-Reply-To: <430467@nixpkgs.nixlore.dev>
-References: <430467@nixpkgs.nixlore.dev>
+Subject: Re: Niri won't launch from login manager
+Date: Sun, 10 Aug 2025 22:59:38 +0000
+Message-ID: <430230.c3172949981@nixpkgs.nixlore.dev>
+In-Reply-To: <430230@nixpkgs.nixlore.dev>
+References: <430230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430467
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430230#issuecomment-3172949981
+X-GitHub-Login: rfaulhaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bc8a5099d6247ba998d2ebdfbb3a9fb98df7207.
+fwiw I'm using GDM and experiencing the same issue
