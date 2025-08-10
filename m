@@ -1,15 +1,15 @@
-From: "bdim404" <bdim404@users.noreply.github.com>
+From: "christo-auer" <christo-auer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.1.14 -> 0.1.18
-Date: Sun, 10 Aug 2025 10:04:18 +0000
-Message-ID: <432020.c3172518623@nixpkgs.nixlore.dev>
-In-Reply-To: <432020@nixpkgs.nixlore.dev>
-References: <432020@nixpkgs.nixlore.dev>
+Subject: Re: opencode: libstdc++.so.6: cannot open shared object file when using bash tool
+Date: Sun, 10 Aug 2025 10:07:44 +0000
+Message-ID: <432051.c3172520810@nixpkgs.nixlore.dev>
+In-Reply-To: <432051@nixpkgs.nixlore.dev>
+References: <432051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#issuecomment-3172518623
-X-GitHub-Login: bdim404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432051#issuecomment-3172520810
+X-GitHub-Login: christo-auer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much @ljxfstorm  for the patch and guidance! This modification is now in line with @drupol  expectations.
+Great! If you need me to try other things out, drop a line.
