@@ -1,29 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-git-prompt: init at 2.7.1-unstable-23-04-2025
-Date: Sun, 10 Aug 2025 15:32:34 +0000
-Message-ID: <432533.rc2265333245@nixpkgs.nixlore.dev>
-In-Reply-To: <432533.patch.922f0e98a799@nixpkgs.nixlore.dev>
-References: <432533@nixpkgs.nixlore.dev> <432533.patch.922f0e98a799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: update maintainers
+Date: Sun, 10 Aug 2025 15:34:16 +0000
+Message-ID: <432547.merged.1754840056@nixpkgs.nixlore.dev>
+In-Reply-To: <432547@nixpkgs.nixlore.dev>
+References: <432547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432533#discussion_r2265333245
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432547
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bash-git-prompt/package.nix b/pkgs/by-name/ba/bash-git-prompt/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    repo = "bash-git-prompt";
-> +    rev = "e733ada3e93fd9fdb6e9d1890e38e6e523522da7";
-> +    sha256 = "sha256-FWeYzISY4+cS2xg6skfcpTXgbkBs41E/EzEb3JNdFoQ=";
-> +  };
-> +
-> +  buildInputs = [ python3 ];
-> +
-> +  dontBuild = true;
-
-```suggestion
-```
-unnecessary, `buildPhase` will be skipped since the source contains no Makefile
+Merged into master as 86c5b05ce40d7035e03184e21a3c6339124f7fe0.
