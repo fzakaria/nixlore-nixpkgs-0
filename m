@@ -1,45 +1,45 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] nixos/pam: fix lastlog2 import service
-Date: Sun, 10 Aug 2025 10:36:01 +0000
-Message-ID: <432489.patch.a1d47a4ca336@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] nixos/tests/pam-lastlog: test legacy lastlog importer
+Date: Sun, 10 Aug 2025 10:36:02 +0000
+Message-ID: <432489.patch.122c5aa7d98f@nixpkgs.nixlore.dev>
 In-Reply-To: <432489@nixpkgs.nixlore.dev>
 References: <432489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489/commits/a1d47a4ca33675e48868a6eb6dff57b0c448a22d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489/commits/122c5aa7d98f912aadc2c6d1e7dd2db1dc5f5323
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/pam.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ nixos/tests/pam/pam-lastlog.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index a02bf460a9eb..abc632c1c07d 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -2316,7 +2316,21 @@ in
-         (lib.any (service: service.updateWtmp) (lib.attrValues config.security.pam.services))
-         {
-           tmpfiles.packages = [ pkgs.util-linux.lastlog ]; # /lib/tmpfiles.d/lastlog2-tmpfiles.conf
--          services.lastlog2-import.enable = true;
-+          services.lastlog2-import = {
-+            enable = true;
-+            wantedBy = [ "default.target" ];
-+            after = [
-+              "local-fs.target"
-+              "systemd-tmpfiles-setup.service"
-+            ];
-+            # TODO: ${pkgs.util-linux.lastlog}/lib/systemd/system/lastlog2-import.service
-+            # uses unpatched /usr/bin/mv, needs to be fixed on staging
-+            # in the meantime, use a service drop-in here
-+            serviceConfig.ExecStartPost = [
-+              ""
-+              "${lib.getExe' pkgs.coreutils "mv"} /var/log/lastlog /var/log/lastlog.migrated"
-+            ];
-+          };
-           packages = [ pkgs.util-linux.lastlog ]; # lib/systemd/system/lastlog2-import.service
-         };
+diff --git a/nixos/tests/pam/pam-lastlog.nix b/nixos/tests/pam/pam-lastlog.nix
+index 837c84e1e601..cefc8a3d4e45 100644
+--- a/nixos/tests/pam/pam-lastlog.nix
++++ b/nixos/tests/pam/pam-lastlog.nix
+@@ -13,9 +13,18 @@
+     };
  
+   testScript = ''
+-    machine.wait_for_unit("multi-user.target")
+-    machine.succeed("run0 --pty true") # perform full login
+-    print(machine.succeed("lastlog2 --active --user root"))
+-    machine.succeed("stat /var/lib/lastlog/lastlog2.db")
++    with subtest("Test legacy lastlog import"):
++      # create old lastlog file to test import
++      # empty = nothing will actually be imported, but the service will run
++      machine.succeed("touch /var/log/lastlog")
++      machine.wait_for_unit("lastlog2-import.service")
++      machine.succeed("journalctl -b --grep 'Starting Import lastlog data into lastlog2 database'")
++      machine.succeed("stat /var/log/lastlog.migrated")
++
++    with subtest("Test lastlog entries are created by logins"):
++      machine.wait_for_unit("multi-user.target")
++      machine.succeed("run0 --pty true") # perform full login
++      print(machine.succeed("lastlog2 --active --user root"))
++      machine.succeed("stat /var/lib/lastlog/lastlog2.db")
+   '';
+ }
