@@ -1,67 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dependency-track: 4.13.2 -> 4.13.3
-Date: Sun, 10 Aug 2025 21:48:45 +0000
-Message-ID: <432638.patch.3b16f338a258@nixpkgs.nixlore.dev>
-In-Reply-To: <432638@nixpkgs.nixlore.dev>
-References: <432638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: calculate article to use in functionTo description
+Date: Sun, 10 Aug 2025 21:50:44 +0000
+Message-ID: <432639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432638/commits/3b16f338a258e292fd61db0de0a96b6f29f4e964
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432639
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/dependency-track/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+The `a(n)` form may be a bit confusing to a reader.
 
-diff --git a/pkgs/by-name/de/dependency-track/package.nix b/pkgs/by-name/de/dependency-track/package.nix
-index c0e58a8968aa..4be4e8cc6f1b 100644
---- a/pkgs/by-name/de/dependency-track/package.nix
-+++ b/pkgs/by-name/de/dependency-track/package.nix
-@@ -12,7 +12,7 @@
-   nixosTests,
- }:
- let
--  version = "4.13.2";
-+  version = "4.13.3";
- 
-   frontend = buildNpmPackage {
-     pname = "dependency-track-frontend";
-@@ -25,7 +25,7 @@ let
-       owner = "DependencyTrack";
-       repo = "frontend";
-       rev = version;
--      hash = "sha256-HshphdOvJMRdMWYNc+nOkoFGA9Rr+N7+Gs8THBZjKTM=";
-+      hash = "sha256-I6vR4FCVxyoNlj/iPopEJn98jsJWt4rGZZXS+iPDcmI=";
-     };
- 
-     installPhase = ''
-@@ -33,7 +33,7 @@ let
-       cp -R ./dist $out/
-     '';
- 
--    npmDepsHash = "sha256-u5yVJlW9LhptyHQddd1RCBgU/xNdSNX5FAmSEj6n7Ng=";
-+    npmDepsHash = "sha256-t+FPHb+OzavTUXjNw75EuFOuHmv8fQYqRQrUnF2zDXw=";
-     forceGitDeps = true;
-     makeCacheWritable = true;
- 
-@@ -50,7 +50,7 @@ maven.buildMavenPackage rec {
-     owner = "DependencyTrack";
-     repo = "dependency-track";
-     rev = version;
--    hash = "sha256-4A34lt6M0M1+HPGFFqH/Ik07FBNz6pI0XYiW9rIVsOk=";
-+    hash = "sha256-9kkWb1YfUANoVAb9mnLkmVswE4f+YdEtd5aPEP+TRFo=";
-   };
- 
-   patches = [
-@@ -65,7 +65,7 @@ maven.buildMavenPackage rec {
-   '';
- 
-   mvnJdk = jre_headless;
--  mvnHash = "sha256-V0EhfPN8htR4v/KQpQ9tec6dAe/FOxBCp8cUZqL7mFo=";
-+  mvnHash = "sha256-jsS8/xfvoowzcym3cxv9L5rYSr8YezPEQaUofs7yxUI=";
-   manualMvnArtifacts = [ "com.coderplus.maven.plugins:copy-rename-maven-plugin:1.0.1" ];
-   buildOffline = true;
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432639
+base-commit: a9083df24a3e249a98e3e47bfd34bb70a650918f
