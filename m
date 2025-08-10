@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.accelerate: 1.9.0 -> 1.10.0
-Date: Sun, 10 Aug 2025 19:35:39 +0000
-Message-ID: <432485.merged.1754854539@nixpkgs.nixlore.dev>
-In-Reply-To: <432485@nixpkgs.nixlore.dev>
-References: <432485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.31.0 -> 1.31.1
+Date: Sun, 10 Aug 2025 19:37:07 +0000
+Message-ID: <432406.c3172848750@nixpkgs.nixlore.dev>
+In-Reply-To: <432406@nixpkgs.nixlore.dev>
+References: <432406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432485
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432406#issuecomment-3172848750
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47446e2becdd5ae34554e5669ed5aecba7b31e0c.
+@NixOS/nixpkgs-merge-bot merge
