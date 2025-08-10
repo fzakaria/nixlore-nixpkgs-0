@@ -1,17 +1,19 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "cameronyule" <cameronyule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/regreet: replace deprecated package attrpath
-Date: Sun, 10 Aug 2025 12:25:22 +0000
-Message-ID: <431787.r3103605688@nixpkgs.nixlore.dev>
-In-Reply-To: <431787@nixpkgs.nixlore.dev>
-References: <431787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mlx: 0.26.3 -> 0.28.0
+Date: Sun, 10 Aug 2025 12:48:48 +0000
+Message-ID: <432032.r3103613444@nixpkgs.nixlore.dev>
+In-Reply-To: <432032@nixpkgs.nixlore.dev>
+References: <432032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431787#pullrequestreview-3103605688
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432032#pullrequestreview-3103613444
+X-GitHub-Login: cameronyule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+lgtm
+
+Reviewed-by: cameronyule <cameronyule@users.noreply.github.com>
