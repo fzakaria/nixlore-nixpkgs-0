@@ -1,55 +1,37 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [Backport release-25.05] python3Packages.django_5: 5.1 -> 5.2
-Date: Sun, 10 Aug 2025 09:45:07 +0000
-Message-ID: <432476@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python3Packages.django_5: 5.1 -> 5.2
+Date: Sun, 10 Aug 2025 09:45:08 +0000
+Message-ID: <432476.patch.920f61c58ef7@nixpkgs.nixlore.dev>
+In-Reply-To: <432476@nixpkgs.nixlore.dev>
+References: <432476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432476/commits/920f61c58ef7ff6d1c44678381bea80aa7b603cb
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport attempt of https://github.com/NixOS/nixpkgs/pull/416022#top
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 2fa44a6777ae30971f6f842882012d912df944d0)
 ---
+ pkgs/top-level/python-packages.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432476
-base-commit: 8452b40e025b8a40696f63e8a7832581767732f4
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3c5361b6589c..840127c1e0e9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3962,8 +3962,11 @@ self: super: with self; {
+ 
+   django_4 = callPackage ../development/python-modules/django/4.nix { };
+ 
+-  # Pre-release
+-  django_5 = callPackage ../development/python-modules/django/5.nix { };
++  django_5 = self.django_5_2;
++
++  django_5_1 = callPackage ../development/python-modules/django/5_1.nix { };
++
++  django_5_2 = callPackage ../development/python-modules/django/5_2.nix { };
+ 
+   djangocms-admin-style = callPackage ../development/python-modules/djangocms-admin-style { };
+ 
