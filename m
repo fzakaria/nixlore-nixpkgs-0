@@ -1,22 +1,19 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.1.14 -> 0.1.18
-Date: Sun, 10 Aug 2025 04:10:05 +0000
-Message-ID: <432020.rc2265105004@nixpkgs.nixlore.dev>
-In-Reply-To: <432020.patch.7ddd9ce3dd8b@nixpkgs.nixlore.dev>
-References: <432020@nixpkgs.nixlore.dev> <432020.patch.7ddd9ce3dd8b@nixpkgs.nixlore.dev>
+Subject: Re: Where should DLLs be installed?
+Date: Sun, 10 Aug 2025 04:15:48 +0000
+Message-ID: <431820.c3172353008@nixpkgs.nixlore.dev>
+In-Reply-To: <431820@nixpkgs.nixlore.dev>
+References: <431820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#discussion_r2265105004
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431820#issuecomment-3172353008
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-> @@ -8,18 +8,18 @@
->  
->  buildNpmPackage (finalAttrs: {
->    pname = "gemini-cli";
-> -  version = "0.1.14";
+It's not much fighting upstream build systems. move to output scripts + symlinks mean most stuff won't even notice that things are moved. (This is in stark contrast to moving *without* symlinks.)
 
-Since the upstream patch still works on 0.1.18, we can use it to update to the newer version.
+I understand all the upstream stuff has implemented to MinGW thing. But you need to also consider all the logic in Nixpkgs which has *not* been upgraded. Setup hooks etc. I mean. That is where we would have to do a lot of work, and that work would probably annoy a lot of people.
+
+I view the symlinks as thus not only making windows work at all (since no rpath), but also doing both convensions at the same time, to basically keep everyone happy. Also, had symlinks on windows existed when MinGW came up with their convention, I suspect they would have done my one instead.
