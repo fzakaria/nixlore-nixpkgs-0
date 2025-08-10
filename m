@@ -1,27 +1,27 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc.910.ghc-lib{,-parser,-parser-ex}: 9.10.2.20250515 -> 9.12.2.20250421
-Date: Sun, 10 Aug 2025 12:26:25 +0000
-Message-ID: <432505.rc2265262163@nixpkgs.nixlore.dev>
-In-Reply-To: <432505.rc2265252613@nixpkgs.nixlore.dev>
-References: <432505@nixpkgs.nixlore.dev> <432505.rc2265252613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mqtt-exporter: 1.7.0 -> 1.8.1-1
+Date: Sun, 10 Aug 2025 12:26:55 +0000
+Message-ID: <432469.rc2265262421@nixpkgs.nixlore.dev>
+In-Reply-To: <432469.rc2265259573@nixpkgs.nixlore.dev>
+References: <432469@nixpkgs.nixlore.dev> <432469.rc2265259573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432505#discussion_r2265262163
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432469#discussion_r2265262421
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-> @@ -77,9 +77,9 @@ in
+> diff --git a/pkgs/by-name/mq/mqtt-exporter/package.nix b/pkgs/by-name/mq/mqtt-exporter/package.nix
+> @@ -32,6 +32,16 @@ python3.pkgs.buildPythonApplication rec {
 > [...]
->    fourmolu = doDistribute self.fourmolu_0_16_0_0;
->    # https://github.com/digital-asset/ghc-lib/issues/600
-> -  ghc-lib = doDistribute self.ghc-lib_9_10_2_20250515;
-> -  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_10_2_20250515;
-> -  ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_10_0_0;
-> +  ghc-lib = doDistribute super.ghc-lib;
-> +  ghc-lib-parser = doDistribute super.ghc-lib-parser;
-> +  ghc-lib-parser-ex = doDistribute super.ghc-lib-parser-ex;
+> +  disabledTests = [
+> +    "test_expose_metrics__default"
+> +    "test_expose_metrics__default_client_set_exposed"
+> +    "test_expose_metrics__labels_from_user_properties"
+> +    "test_parse_metrics__nested_with_dash_in_metric_name"
+> +    "test_metrics_escaping"
+> +    "test_parse_metrics__value_is_list"
+> +    "test_normalize_prometheus_metric_name"
 
-`nix build .#haskellPackages.ghc-syntax-highlighter` worked, so pushed just the removal of these lines 👍
+Seems all tests are disabled due to missing 'METRIC_NAME_RE' I think we need to fetch patch https://github.com/kpetremann/mqtt-exporter/pull/104/commits/edc0a274085f01ca095e33e73bcb8400e7fffedb
