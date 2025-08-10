@@ -1,217 +1,263 @@
 From: "ibizaman" <ibizaman@tiserbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] stash: use secret contract for passwords
-Date: Sun, 10 Aug 2025 13:48:08 +0000
-Message-ID: <432529.patch.4137216103f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] file backup contract: init
+Date: Sun, 10 Aug 2025 13:48:09 +0000
+Message-ID: <432529.patch.fa1c5161517f@nixpkgs.nixlore.dev>
 In-Reply-To: <432529@nixpkgs.nixlore.dev>
 References: <432529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529/commits/4137216103f78afb02529d929473fff3f6e16dae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529/commits/fa1c5161517fb26dc1203ab58a863cf2b842fe68
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/stash.nix |  32 +++++--
- nixos/tests/stash.nix                     | 112 +++++++++++++---------
- 2 files changed, 91 insertions(+), 53 deletions(-)
+ nixos/modules/contracts/fileBackup.nix | 225 +++++++++++++++++++++++++
+ nixos/modules/module-list.nix          |   1 +
+ 2 files changed, 226 insertions(+)
+ create mode 100644 nixos/modules/contracts/fileBackup.nix
 
-diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
-index 72d4d67cd6cf..8ca657ff328d 100644
---- a/nixos/modules/services/web-apps/stash.nix
-+++ b/nixos/modules/services/web-apps/stash.nix
-@@ -418,7 +418,7 @@ in
-       };
- 
-       passwordFile = mkOption {
--        type = types.nullOr types.path;
-+        type = types.nullOr config.contracts.secret.consumer;
-         default = null;
-         example = "/path/to/password/file";
-         description = ''
-@@ -432,11 +432,11 @@ in
-       };
- 
-       jwtSecretKeyFile = mkOption {
--        type = types.path;
-+        type = config.contracts.secret.consumer;
-         description = "Path to file containing a secret used to sign JWT tokens.";
-       };
-       sessionStoreKeyFile = mkOption {
--        type = types.path;
-+        type = config.contracts.secret.consumer;
-         description = "Path to file containing a secret for session store.";
-       };
- 
-@@ -479,6 +479,26 @@ in
-       scrapers_path = mkIf (!cfg.mutableScrapers) cfg.scrapers;
-     };
- 
-+    # I would prefer to have these in the "default" attr of the `services.stash.passwordFile` option
-+    # but I couldn't make it work.
-+    services.stash.passwordFile.input = mkIf (cfg.passwordFile != null) {
-+      owner = cfg.user;
-+      group = cfg.group;
-+      mode = "0400";
-+    };
-+    # Just as an example, this is forbidden thanks to the readOnly property in consumer.output;
-+    # services.stash.jwtSecretKeyFile.output.path = "/ash";
-+    services.stash.jwtSecretKeyFile.input = {
-+      owner = cfg.user;
-+      group = cfg.group;
-+      mode = "0400";
-+    };
-+    services.stash.sessionStoreKeyFile.input = {
-+      owner = cfg.user;
-+      group = cfg.group;
-+      mode = "0400";
+diff --git a/nixos/modules/contracts/fileBackup.nix b/nixos/modules/contracts/fileBackup.nix
+new file mode 100644
+index 000000000000..0717f1b86395
+--- /dev/null
++++ b/nixos/modules/contracts/fileBackup.nix
+@@ -0,0 +1,225 @@
++{ lib, ... }:
++let
++  inherit (lib) mkOption;
++  inherit (lib.types)
++    str
++    path
++    nonEmptyListOf
++    listOf
++    submodule
++    ;
++in
++{
++  contracts.fileBackup = {
++    meta = {
++      maintainers = [ lib.maintainers.ibizaman ];
++      description = ''
++        File backup contract where a directory containing
++        regular files is to be backed up.
++      '';
 +    };
 +
-     networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.settings.port ];
- 
-     users.users.${cfg.user} = {
-@@ -514,9 +534,9 @@ in
-               install -d ${cfg.settings.generated}
-               if [[ -z "${toString cfg.mutableSettings}" || ! -f ${cfg.dataDir}/config.yml ]]; then
-                 env \
--                  password=$(< ${cfg.passwordFile}) \
--                  jwtSecretKeyFile=$(< ${cfg.jwtSecretKeyFile}) \
--                  sessionStoreKeyFile=$(< ${cfg.sessionStoreKeyFile}) \
-+                  password=$(< ${cfg.passwordFile.output.path}) \
-+                  jwtSecretKeyFile=$(< ${cfg.jwtSecretKeyFile.output.path}) \
-+                  sessionStoreKeyFile=$(< ${cfg.sessionStoreKeyFile.output.path}) \
-                   ${lib.getExe pkgs.yq-go} '
-                     .jwt_secret_key = strenv(jwtSecretKeyFile) |
-                     .session_store_key = strenv(sessionStoreKeyFile) |
-diff --git a/nixos/tests/stash.nix b/nixos/tests/stash.nix
-index 838a5e8a43c6..d7611cadb27a 100644
---- a/nixos/tests/stash.nix
-+++ b/nixos/tests/stash.nix
-@@ -9,61 +9,79 @@ import ./make-test-python.nix (
-     name = "stash";
-     meta.maintainers = pkgs.stash.meta.maintainers;
- 
--    nodes.machine = {
--      services.stash = {
--        inherit dataDir;
--        enable = true;
-+    nodes.machine =
-+      { config, ... }:
-+      {
-+        imports = [
-+          ../modules/testing/hardcodedSecret.nix
-+        ];
- 
--        username = "test";
--        passwordFile = pkgs.writeText "stash-password" "MyPassword";
-+        services.stash = {
-+          inherit dataDir;
-+          enable = true;
- 
--        jwtSecretKeyFile = pkgs.writeText "jwt_secret_key" "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
--        sessionStoreKeyFile = pkgs.writeText "session_store_key" "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
-+          username = "test";
-+          passwordFile.provider = config.testing.hardcodedSecret."stash-password".secret;
- 
--        plugins =
--          let
--            src = pkgs.fetchFromGitHub {
--              owner = "stashapp";
--              repo = "CommunityScripts";
--              rev = "9b6fac4934c2fac2ef0859ea68ebee5111fc5be5";
--              hash = "sha256-PO3J15vaA7SD4r/LyHlXjnpaeYAN9Q++O94bIWdz7OA=";
--            };
--          in
--          [
--            (pkgs.runCommand "stashNotes" { inherit src; } ''
--              mkdir -p $out/plugins
--              cp -r $src/plugins/stashNotes $out/plugins/stashNotes
--            '')
--            (pkgs.runCommand "Theme-Plex" { inherit src; } ''
--              mkdir -p $out/plugins
--              cp -r $src/themes/Theme-Plex $out/plugins/Theme-Plex
--            '')
--          ];
-+          jwtSecretKeyFile.provider = config.testing.hardcodedSecret."jwt_secret_key".secret;
-+          sessionStoreKeyFile.provider = config.testing.hardcodedSecret."session_store_key".secret;
- 
--        mutableScrapers = true;
--        scrapers =
--          let
--            src = pkgs.fetchFromGitHub {
--              owner = "stashapp";
--              repo = "CommunityScrapers";
--              rev = "2ece82d17ddb0952c16842b0775274bcda598d81";
--              hash = "sha256-AEmnvM8Nikhue9LNF9dkbleYgabCvjKHtzFpMse4otM=";
--            };
--          in
--          [
--            (pkgs.runCommand "FTV" { inherit src; } ''
--              mkdir -p $out/scrapers/FTV
--              cp -r $src/scrapers/FTV.yml $out/scrapers/FTV
--            '')
--          ];
-+          plugins =
-+            let
-+              src = pkgs.fetchFromGitHub {
-+                owner = "stashapp";
-+                repo = "CommunityScripts";
-+                rev = "9b6fac4934c2fac2ef0859ea68ebee5111fc5be5";
-+                hash = "sha256-PO3J15vaA7SD4r/LyHlXjnpaeYAN9Q++O94bIWdz7OA=";
-+              };
-+            in
-+            [
-+              (pkgs.runCommand "stashNotes" { inherit src; } ''
-+                mkdir -p $out/plugins
-+                cp -r $src/plugins/stashNotes $out/plugins/stashNotes
-+              '')
-+              (pkgs.runCommand "Theme-Plex" { inherit src; } ''
-+                mkdir -p $out/plugins
-+                cp -r $src/themes/Theme-Plex $out/plugins/Theme-Plex
-+              '')
-+            ];
- 
--        settings = {
--          inherit host port;
-+          mutableScrapers = true;
-+          scrapers =
-+            let
-+              src = pkgs.fetchFromGitHub {
-+                owner = "stashapp";
-+                repo = "CommunityScrapers";
-+                rev = "2ece82d17ddb0952c16842b0775274bcda598d81";
-+                hash = "sha256-AEmnvM8Nikhue9LNF9dkbleYgabCvjKHtzFpMse4otM=";
-+              };
-+            in
-+            [
-+              (pkgs.runCommand "FTV" { inherit src; } ''
-+                mkdir -p $out/scrapers/FTV
-+                cp -r $src/scrapers/FTV.yml $out/scrapers/FTV
-+              '')
-+            ];
- 
--          stash = [ { path = "/srv"; } ];
-+          settings = {
-+            inherit host port;
++    input = {
++      options.user = mkOption {
++        description = ''
++          Unix user doing the backups.
++        '';
++        type = str;
++        example = "vaultwarden";
++      };
 +
-+            stash = [ { path = "/srv"; } ];
++      options.sourceDirectories = mkOption {
++        description = "Directories to back up.";
++        type = nonEmptyListOf str;
++        example = "/var/lib/vaultwarden";
++      };
++
++      options.excludePatterns = mkOption {
++        description = "File patterns to exclude.";
++        type = listOf str;
++        default = [ ];
++      };
++
++      options.hooks = mkOption {
++        description = "Hooks to run around the backup.";
++        default = { };
++        type = submodule {
++          options = {
++            beforeBackup = mkOption {
++              description = "Hooks to run before backup.";
++              type = listOf path;
++              default = [ ];
++            };
++
++            afterBackup = mkOption {
++              description = "Hooks to run after backup.";
++              type = listOf path;
++              default = [ ];
++            };
 +          };
 +        };
-+        testing.hardcodedSecret."stash-password" = {
-+          secret.consumer = config.services.stash.passwordFile;
-+          content = "MyPassword";
-+        };
-+        testing.hardcodedSecret."jwt_secret_key" = {
-+          secret.consumer = config.services.stash.jwtSecretKeyFile;
-+          content = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
-+        };
-+        testing.hardcodedSecret."session_store_key" = {
-+          secret.consumer = config.services.stash.sessionStoreKeyFile;
-+          content = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
-         };
-       };
--    };
- 
-     testScript = ''
-       machine.wait_for_unit("stash.service")
++      };
++    };
++
++    output = output: {
++      options.restoreScript = mkOption {
++        description = ''
++          Name of script that can restore the database.
++          One can then list snapshots with:
++
++          ```bash
++          $ ${output.options.restoreScript.value} snapshots
++          ```
++
++          And restore the database with:
++
++          ```bash
++          $ ${output.options.restoreScript.value} restore latest
++          ```
++        '';
++        type = path;
++      };
++
++      options.backupService = mkOption {
++        description = ''
++          Name of service backing up the database.
++
++          This script can be ran manually to back up the database:
++
++          ```bash
++          $ systemctl start ${output.options.backupService.value}
++          ```
++        '';
++        type = str;
++      };
++    };
++
++    behaviorTest =
++      {
++        providerRoot,
++        extraModules ? [ ],
++      }:
++      {
++        nodes.machine =
++          { config, ... }:
++          {
++            imports = extraModules;
++
++            options.test = {
++              repository = mkOption {
++                type = str;
++                default = "/opt/repository";
++              };
++              username = mkOption {
++                type = str;
++                default = "me";
++              };
++              sourceDirectories = mkOption {
++                type = listOf str;
++                default = [
++                  "/opt/files/A"
++                  "/opt/files/B"
++                ];
++              };
++            };
++
++            config = lib.mkMerge [
++              (lib.setAttrByPath providerRoot {
++                consumer.input = {
++                  inherit (config.test) sourceDirectories;
++                  user = config.test.username;
++                };
++              })
++              (lib.mkIf (config.test.username != "root") {
++                users.users.${config.test.username} = {
++                  isSystemUser = true;
++                  group = config.test.username;
++                };
++                users.groups.${config.test.username} = { };
++              })
++            ];
++          };
++
++        extraPythonPackages = p: [ p.dictdiffer ];
++
++        testScript =
++          { nodes, ... }:
++          let
++            cfg = nodes.machine;
++            inherit (lib.getAttrFromPath providerRoot nodes.machine) output;
++          in
++          ''
++            from dictdiffer import diff # type: ignore
++
++            username = "${cfg.test.username}"
++            sourceDirectories = [ ${lib.concatMapStringsSep ", " (x: ''"${x}"'') cfg.test.sourceDirectories} ]
++
++            def list_files(dir):
++                files_and_content = {}
++
++                files = machine.succeed(f"""find {dir} -type f""").split("\n")[:-1]
++
++                for f in files:
++                    content = machine.succeed(f"""cat {f}""").strip()
++                    files_and_content[f] = content
++
++                return files_and_content
++
++            def assert_files(dir, files):
++                result = list(diff(list_files(dir), files))
++                if len(result) > 0:
++                    raise Exception("Unexpected files:", result)
++
++            with subtest("Create initial content"):
++                for path in sourceDirectories:
++                    machine.succeed(f"""
++                        mkdir -p {path}
++                        echo repo_fileA_1 > {path}/fileA
++                        echo repo_fileB_1 > {path}/fileB
++
++                        chown {username}: -R {path}
++                        chmod go-rwx -R {path}
++                    """)
++
++                for path in sourceDirectories:
++                    assert_files(path, {
++                        f'{path}/fileA': 'repo_fileA_1',
++                        f'{path}/fileB': 'repo_fileB_1',
++                    })
++
++            with subtest("First backup in repo"):
++                print(machine.succeed("systemctl cat ${output.backupService}"))
++                machine.succeed("systemctl start ${output.backupService}")
++
++            with subtest("New content"):
++                for path in sourceDirectories:
++                    machine.succeed(f"""
++                      echo repo_fileA_2 > {path}/fileA
++                      echo repo_fileB_2 > {path}/fileB
++                      """)
++
++                    assert_files(path, {
++                        f'{path}/fileA': 'repo_fileA_2',
++                        f'{path}/fileB': 'repo_fileB_2',
++                    })
++
++            with subtest("Delete content"):
++                for path in sourceDirectories:
++                    machine.succeed(f"""rm -r {path}/*""")
++
++                    assert_files(path, {})
++
++            with subtest("Restore initial content from repo"):
++                machine.succeed("""${output.restoreScript} restore latest""")
++
++                for path in sourceDirectories:
++                    assert_files(path, {
++                        f'{path}/fileA': 'repo_fileA_1',
++                        f'{path}/fileB': 'repo_fileB_1',
++                    })
++          '';
++      };
++  };
++
++  meta.buildDocsInSandbox = false;
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 1529385815be..ef8fb3c00617 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -49,6 +49,7 @@
+   ./config/xdg/terminal-exec.nix
+   ./config/zram.nix
+   ./contracts/default.nix
++  ./contracts/fileBackup.nix
+   ./contracts/secret.nix
+   ./hardware/acpilight.nix
+   ./hardware/all-firmware.nix
