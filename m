@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc.910.ghc-lib{,-parser,-parser-ex}: 9.10.2.20250515 -> 9.12.2.20250421
-Date: Sun, 10 Aug 2025 13:33:38 +0000
-Message-ID: <432505.r3103627410@nixpkgs.nixlore.dev>
-In-Reply-To: <432505@nixpkgs.nixlore.dev>
-References: <432505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.amazonka-test: use src override
+Date: Sun, 10 Aug 2025 13:34:29 +0000
+Message-ID: <432519.c3172636726@nixpkgs.nixlore.dev>
+In-Reply-To: <432519@nixpkgs.nixlore.dev>
+References: <432519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432505#pullrequestreview-3103627410
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432519#issuecomment-3172636726
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Doesn't work as the for the long list of services the source is in `"lib/services/${name}"`, but for some other packages such as amazonka-core and amazonka-test it's in `lib/` directly.
