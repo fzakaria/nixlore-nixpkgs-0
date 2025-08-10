@@ -1,31 +1,41 @@
-From: "Defelo" <mail@defelo.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] olivetin: update gen outputHash
-Date: Sun, 10 Aug 2025 14:22:08 +0000
-Message-ID: <432536.patch.4c85090d1367@nixpkgs.nixlore.dev>
-In-Reply-To: <432536@nixpkgs.nixlore.dev>
-References: <432536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/pr: run in pull_request context to test actions/get-merge-commit
+Date: Sun, 10 Aug 2025 14:23:49 +0000
+Message-ID: <432537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432536/commits/4c85090d136750a21066a88424d9c73635e07726
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432537
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/olivetin/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This must run in the pull_request context, otherwise changes to the actions are not tested.
 
-diff --git a/pkgs/by-name/ol/olivetin/package.nix b/pkgs/by-name/ol/olivetin/package.nix
-index c7502d403b72..2d8700577a87 100644
---- a/pkgs/by-name/ol/olivetin/package.nix
-+++ b/pkgs/by-name/ol/olivetin/package.nix
-@@ -49,7 +49,7 @@ buildGoModule (
-       '';
- 
-       outputHashMode = "recursive";
--      outputHash = "sha256-4mmpiI2GhjMBp662/+DiM7SjEd1cPhF/A4YpyU04/Fs=";
-+      outputHash = "sha256-o+Zt3rmTK7NmBQ9hDlbxZySUlCx6Ks7yQTtdm9+pJac=";
-     };
- 
-     webui = buildNpmPackage {
+Edge-case that only happens when *only* `actions/get-merge-commit` is changed, without additional changes to other workflow files.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432537
+base-commit: 315d587a764955f7bb68885226a2294d722bc919
