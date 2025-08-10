@@ -1,19 +1,21 @@
-From: "FredeHoey" <FredeHoey@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jan: 0.6.6 -> 0.6.8
+Subject: [PATCH 0/1] cdncheck: 1.1.30 -> 1.1.31
 Date: Sun, 10 Aug 2025 19:43:03 +0000
-Message-ID: <432606@nixpkgs.nixlore.dev>
+Message-ID: <432607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432606
-X-GitHub-Login: FredeHoey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432607
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Updated the cdncheck package to 1.1.31
+https://github.com/projectdiscovery/cdncheck/compare/v1.1.30...v1.1.31
 ## Things done
 
 - Built on platform:
-  - [x] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -21,7 +23,7 @@ Content-Transfer-Encoding: 8bit
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
@@ -49,5 +51,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/432606
-base-commit: 6207745fb2fb83330b7193fed31337050b075f40
+GitHub: https://github.com/NixOS/nixpkgs/pull/432607
+base-commit: 2872da6706b3a2cbb4cfde6c011e32e7485dd8f7
