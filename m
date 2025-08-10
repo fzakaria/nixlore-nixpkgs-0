@@ -1,72 +1,57 @@
-From: "Tyler Hardin" <th020394@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goose-cli: 1.0.30 -> 1.4.0
-Date: Sun, 10 Aug 2025 08:58:19 +0000
-Message-ID: <432465.patch.c58f8542c19d@nixpkgs.nixlore.dev>
-In-Reply-To: <432465@nixpkgs.nixlore.dev>
-References: <432465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.anthropic: 0.59.0 -> 0.62.0
+Date: Sun, 10 Aug 2025 09:01:13 +0000
+Message-ID: <432466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432465/commits/c58f8542c19d7686fb24fb352c00e8c6f376a438
-X-GitHub-Login: Tyler-Hardin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432466
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goose-cli/package.nix | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+Diff: https://github.com/anthropics/anthropic-sdk-python/compare/refs/tags/v0.59.0...refs/tags/v0.62.0
 
-diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
-index a141ede5fa8c..a34da7e22f16 100644
---- a/pkgs/by-name/go/goose-cli/package.nix
-+++ b/pkgs/by-name/go/goose-cli/package.nix
-@@ -27,16 +27,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "goose-cli";
--  version = "1.0.30";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "block";
-     repo = "goose";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Mhscs7yv3/FmJ/v1W0xcHya82ztrYGVULrtMyq4W4BY=";
-+    hash = "sha256-xXQFhGwI5aZfRzJ17WXcpOHnaE1MW2S6uje8qSC3NU4=";
-   };
- 
--  cargoHash = "sha256-TNmeu0nQHTFnbe7CY5b58ysN6+iMD6yFTktr4gjKNY0=";
-+  cargoHash = "sha256-b8u226CSW/85HoVuDYGc0cbCA61ZOsrngenZKMgY4us=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -76,6 +76,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=providers::factory::tests::test_create_lead_worker_provider"
-     "--skip=providers::factory::tests::test_create_regular_provider_without_lead_config"
-     "--skip=providers::factory::tests::test_lead_model_env_vars_with_defaults"
-+    # need network access
-+    "--skip=test_concurrent_access"
-+    "--skip=test_model_not_in_openrouter"
-+    "--skip=test_pricing_cache_performance"
-+    "--skip=test_pricing_refresh"
-+    "--skip=transport::streamable_http::tests::test_handle_outgoing_message_http_error"
-+    "--skip=transport::streamable_http::tests::test_handle_outgoing_message_invalid_json"
-+    "--skip=transport::streamable_http::tests::test_handle_outgoing_message_notification"
-+    "--skip=transport::streamable_http::tests::test_handle_outgoing_message_session_id_handling"
-+    "--skip=transport::streamable_http::tests::test_handle_outgoing_message_session_not_found"
-+    "--skip=transport::streamable_http::tests::test_handle_outgoing_message_successful_request"
-+    "--skip=context_mgmt::auto_compact::tests::test_auto_compact_respects_config"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     "--skip=providers::gcpauth::tests::test_load_from_metadata_server"
-@@ -83,6 +95,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=tracing::langfuse_layer::tests::test_batch_manager_spawn_sender"
-     "--skip=tracing::langfuse_layer::tests::test_batch_send_partial_failure"
-     "--skip=tracing::langfuse_layer::tests::test_batch_send_success"
-+    "--skip=logging::tests::test_log_file_name_session_without_error_capture"
-+    "--skip=recipes::extract_from_cli::tests::test_extract_recipe_info_from_cli_basic"
-+    "--skip=recipes::extract_from_cli::tests::test_extract_recipe_info_from_cli_with_additional_sub_recipes"
-+    "--skip=recipes::recipe::tests::load_recipe::test_load_recipe_success"
-   ];
- 
-   passthru.updateScript = nix-update-script { };
+Changelog: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v0.62.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432466
+base-commit: 91883328fbd25c4aa6bf51cc1da1b4ae21a2c78a
