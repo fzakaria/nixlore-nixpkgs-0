@@ -1,57 +1,45 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia-container-toolkit: skip create-symlinks hook on CDI generation
-Date: Sun, 10 Aug 2025 17:50:32 +0000
-Message-ID: <432580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia-container-toolkit: skip create-symlinks hook on CDI generation
+Date: Sun, 10 Aug 2025 17:50:33 +0000
+Message-ID: <432580.patch.5119972acc4e@nixpkgs.nixlore.dev>
+In-Reply-To: <432580@nixpkgs.nixlore.dev>
+References: <432580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432580/commits/5119972acc4e3d094b87422593b117ef596317dd
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/412324
-
-**Requires nvidia-container-toolkit v1.18.0**. Read more at https://github.com/NixOS/nixpkgs/issues/412324#issuecomment-3172776919
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../hardware/nvidia-container-toolkit/cdi-generate.nix         | 1 +
+ pkgs/by-name/nv/nvidia-container-toolkit/package.nix           | 3 ---
+ 2 files changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432580
-base-commit: 1bb040fae871ed638a64e4da7c76e3b8674d3e63
+diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
+index 33a47013bab4..f959e78a335d 100644
+--- a/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
++++ b/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
+@@ -37,6 +37,7 @@ writeScriptBin "nvidia-cdi-generator" ''
+       }
+       --discovery-mode ${discovery-mode} \
+       --device-name-strategy ${device-name-strategy} \
++      --disable-hook create-symlinks \
+       --ldconfig-path ${lib.getExe' glibc "ldconfig"} \
+       --library-search-path ${lib.getLib nvidia-driver}/lib \
+       --nvidia-cdi-hook-path ${lib.getOutput "tools" nvidia-container-toolkit}/bin/nvidia-cdi-hook \
+diff --git a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
+index 11bd87d34ed8..38f8ef8d3d5c 100644
+--- a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
++++ b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
+@@ -41,9 +41,6 @@ buildGoModule (finalAttrs: {
+       --replace-fail '/usr/bin/nvidia-container-runtime-hook' "$tools/bin/nvidia-container-runtime-hook" \
+       --replace-fail '/sbin/ldconfig' '${lib.getBin glibc}/sbin/ldconfig'
+ 
+-    substituteInPlace tools/container/toolkit/toolkit.go \
+-      --replace-fail '/sbin/ldconfig' '${lib.getBin glibc}/sbin/ldconfig'
+-
+     substituteInPlace cmd/nvidia-cdi-hook/update-ldcache/update-ldcache.go \
+       --replace-fail '/sbin/ldconfig' '${lib.getBin glibc}/sbin/ldconfig'
+   '';
