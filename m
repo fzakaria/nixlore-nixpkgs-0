@@ -1,17 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencode: libstdc++.so.6: cannot open shared object file when using bash tool
-Date: Sun, 10 Aug 2025 14:23:56 +0000
-Message-ID: <432051.c3172669807@nixpkgs.nixlore.dev>
-In-Reply-To: <432051@nixpkgs.nixlore.dev>
-References: <432051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] spirv-llvm-translator: update all versions, support LLVM 20 and 21
+Date: Sun, 10 Aug 2025 14:24:19 +0000
+Message-ID: <432015.c3172670074@nixpkgs.nixlore.dev>
+In-Reply-To: <432015@nixpkgs.nixlore.dev>
+References: <432015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432051#issuecomment-3172669807
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432015#issuecomment-3172670074
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jacobeulogio Great work, feel free to open a PR for the `makeWrapper` fix. However, use `makeBinaryWrapper` instead (see https://nixos.org/manual/nixpkgs/stable/#fun-makeWrapper).
-
-> Using the makeBinaryWrapper implementation is usually preferred, as it creates a tiny compiled wrapper executable, that can be used as a shebang interpreter. This is needed mostly on Darwin, where shebangs cannot point to scripts, [due to a limitation with the execve-syscall](https://stackoverflow.com/questions/67100831/macos-shebang-with-absolute-path-not-working).
+By the way, currently this defaults to LLVM 17 for ROCm, but `rocmPackages.llvm` is based on LLVM 18. Should this be updated?
