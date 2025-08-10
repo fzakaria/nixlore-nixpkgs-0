@@ -1,43 +1,28 @@
-From: =?utf-8?q?Dav=C3=AD=C3=B0_Steinn_Geirsson?= <david@dsg.is>
+From: "Tarinaky" <Tarinaky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nfs-ganesha: Coding style updates from review
-Date: Sun, 10 Aug 2025 10:41:31 +0000
-Message-ID: <432492.patch.49abca3fdee3@nixpkgs.nixlore.dev>
-In-Reply-To: <432492@nixpkgs.nixlore.dev>
-References: <432492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] LycheeSlicer: fix mainProgram, wayland and extraPkgs, add maintainer ZachDavies
+Date: Sun, 10 Aug 2025 10:42:44 +0000
+Message-ID: <432482.rc2265224353@nixpkgs.nixlore.dev>
+In-Reply-To: <432482.patch.a28ae98486b0@nixpkgs.nixlore.dev>
+References: <432482@nixpkgs.nixlore.dev> <432482.patch.a28ae98486b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432492/commits/49abca3fdee3a696410cbc755d65e4601fd6b82c
-X-GitHub-Login: dsg22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432482#discussion_r2265224353
+X-GitHub-Login: Tarinaky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Markus Kowalewski <markus.kowalewski@gmail.com>
----
- pkgs/by-name/nf/nfs-ganesha/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ly/LycheeSlicer/package.nix b/pkgs/by-name/ly/LycheeSlicer/package.nix
+> @@ -39,16 +41,18 @@ appimageTools.wrapType2 {
+>      install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*
+>    '';
+>  
+> -  extraLibraries = [
+> +  extraPkgs = pkgs: with pkgs; [
 
-diff --git a/pkgs/by-name/nf/nfs-ganesha/package.nix b/pkgs/by-name/nf/nfs-ganesha/package.nix
-index afeff6439196..8825d169e0da 100644
---- a/pkgs/by-name/nf/nfs-ganesha/package.nix
-+++ b/pkgs/by-name/nf/nfs-ganesha/package.nix
-@@ -59,8 +59,8 @@ stdenv.mkDerivation rec {
-   ++ lib.optionals useDbus [
-     "-DUSE_DBUS=ON"
-     "-DDBUS_NO_PKGCONFIG=ON"
--    "-DDBUS_LIBRARY_DIRS=${dbus.lib}/lib"
--    "-DDBUS_INCLUDE_DIRS=${dbus.dev}/include/dbus-1.0\\;${dbus.lib}/lib/dbus-1.0/include"
-+    "-DDBUS_LIBRARY_DIRS=${lib.getLib dbus}/lib"
-+    "-DDBUS_INCLUDE_DIRS=${lib.getDev dbus}/include/dbus-1.0\\;${lib.getLib dbus}/lib/dbus-1.0/include"
-     "-DDBUS_LIBRARIES=dbus-1"
-   ];
- 
-@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
-     flex
-     sphinx
-   ]
--  ++ lib.optional useDbus dbus.dev;
-+  ++ lib.optional useDbus dbus;
- 
-   buildInputs = [
-     acl
+So I get /nix/store/8zvh91xmmarr8ms5lfc0z64yysdhbx4f-LycheeSlicer-7.3.2-extracted/lycheeslicer: error while loading shared libraries: libxshmfence.so.1: cannot open shared object file: No such file or directory
+when I try to run the binary here...
+
+I think it might actually want to be
+  extraPkgs = pkgs: [
+but I'm not sure why, that's just what I have in the version I've been running that works.
