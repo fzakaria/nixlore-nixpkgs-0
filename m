@@ -1,29 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Contracts RFC 189
-Date: Sun, 10 Aug 2025 20:49:31 +0000
-Message-ID: <432529.rc2265435282@nixpkgs.nixlore.dev>
-In-Reply-To: <432529.patch.f2f49e34d0de@nixpkgs.nixlore.dev>
-References: <432529@nixpkgs.nixlore.dev> <432529.patch.f2f49e34d0de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.jump-to-char: Fix description
+Date: Sun, 10 Aug 2025 20:49:34 +0000
+Message-ID: <432468.merged.1754858974@nixpkgs.nixlore.dev>
+In-Reply-To: <432468@nixpkgs.nixlore.dev>
+References: <432468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2265435282
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432468
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/contracts/default.nix b/nixos/modules/contracts/default.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +                };
-> +              });
-> +            };
-> +            provider = mkOption {
-> +              description = ''
-> +                Provider type for a contract.
-> +
-> +                This option is setup automatically, define instead the `input` and `output` options.
-
-```suggestion
-                This option is set up automatically, define instead the `input` and `output` options.
-```
+Merged into master as b764ebceda569a98524d55470e6b64d03a2398ea.
