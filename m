@@ -1,15 +1,38 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] [Backport release-25.05] veloren: fixup (#431601)
-Date: Sun, 10 Aug 2025 10:23:46 +0000
-Message-ID: <432483.patch.171ab6ffb2e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] go_1_23: 1.23.11 -> 1.23.12
+Date: Sun, 10 Aug 2025 10:23:47 +0000
+Message-ID: <432483.patch.cbb826608f7d@nixpkgs.nixlore.dev>
 In-Reply-To: <432483@nixpkgs.nixlore.dev>
 References: <432483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/171ab6ffb2e4ad218927ca56869bf0e7515f4b67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/cbb826608f7d081948eeb4ea0211b0cbd867b9d1
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 171ab6ffb2e4ad218927ca56869bf0e7515f4b67 is a merge and has no patch of its own.]
+Changelog: https://go.dev/doc/devel/release#go1.23.12
+(cherry picked from commit 84fb6b57573396b671fb533894dd111208a78bf5)
+---
+ pkgs/development/compilers/go/1.23.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.23.nix b/pkgs/development/compilers/go/1.23.nix
+index 137f9f992700..b6147339ebd5 100644
+--- a/pkgs/development/compilers/go/1.23.nix
++++ b/pkgs/development/compilers/go/1.23.nix
+@@ -27,11 +27,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "go";
+-  version = "1.23.11";
++  version = "1.23.12";
+ 
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-KWOBYHpIOoqGZ9dpUzF1L5Sh8jHCBOJSfS8i4ePRJH0=";
++    hash = "sha256-4czpN5ok6JVxSkEsfd0VfSYU2e2+g6hESbbhhAtPEiY=";
+   };
+ 
+   strictDeps = true;
