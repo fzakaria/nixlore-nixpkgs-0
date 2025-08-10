@@ -1,33 +1,33 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/kernel: don't include append-initrd-secrets when unused
-Date: Sun, 10 Aug 2025 21:20:36 +0000
-Message-ID: <432630.patch.e63a403bfb14@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/network-interfaces: add packages to corePackages
+Date: Sun, 10 Aug 2025 21:20:37 +0000
+Message-ID: <432630.patch.f087e5c94b5d@nixpkgs.nixlore.dev>
 In-Reply-To: <432630@nixpkgs.nixlore.dev>
 References: <432630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432630/commits/e63a403bfb14e0d6a7e0168791d5c6ff1fc55384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432630/commits/f087e5c94b5d4c1f9f739032a309dcc1af1e646a
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This allows users to override (i.e. exclude) these packages from their
+system closure if they don't need them.
 ---
- nixos/modules/system/boot/kernel.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/tasks/network-interfaces.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-index 3a7f0d19db94..b19e3ac5c787 100644
---- a/nixos/modules/system/boot/kernel.nix
-+++ b/nixos/modules/system/boot/kernel.nix
-@@ -414,7 +414,9 @@ in
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 6f4ef6492026..09b6cec4e7ea 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -1767,7 +1767,7 @@ in
+       text = cfg.hostName + "\n";
+     };
  
-           ln -s ${initrdPath} $out/initrd
- 
--          ln -s ${config.system.build.initialRamdiskSecretAppender}/bin/append-initrd-secrets $out
-+          ${optionalString (config.boot.initrd.secrets != { }) ''
-+            ln -s ${config.system.build.initialRamdiskSecretAppender}/bin/append-initrd-secrets $out
-+          ''}
- 
-           ln -s ${config.hardware.firmware}/lib/firmware $out/firmware
-         '';
+-    environment.systemPackages = [
++    environment.corePackages = [
+       pkgs.host
+       pkgs.hostname-debian
+       pkgs.iproute2
