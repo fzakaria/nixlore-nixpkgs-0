@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.google-genai: 1.20.0 -> 1.29.0
-Date: Sun, 10 Aug 2025 19:13:24 +0000
-Message-ID: <432467.merged.1754853204@nixpkgs.nixlore.dev>
-In-Reply-To: <432467@nixpkgs.nixlore.dev>
-References: <432467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.letpot: 0.6.0 -> 0.6.1
+Date: Sun, 10 Aug 2025 19:29:14 +0000
+Message-ID: <432488.r3103724868@nixpkgs.nixlore.dev>
+In-Reply-To: <432488@nixpkgs.nixlore.dev>
+References: <432488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432488#pullrequestreview-3103724868
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 526bf38644e8269c739b2d9cfd18778ee16c25d7.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
