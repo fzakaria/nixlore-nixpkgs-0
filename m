@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yalexs-ble: 3.0.0 -> 3.1.0
-Date: Sun, 10 Aug 2025 19:34:05 +0000
-Message-ID: <429742.closed.1754854445@nixpkgs.nixlore.dev>
-In-Reply-To: <429742@nixpkgs.nixlore.dev>
-References: <429742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.identify: remove editdistance-s dependency; python3Packages.editdistance-s: remove
+Date: Sun, 10 Aug 2025 19:48:54 +0000
+Message-ID: <430024.merged.1754855334@nixpkgs.nixlore.dev>
+In-Reply-To: <430024@nixpkgs.nixlore.dev>
+References: <430024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430024
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 044007bb38a43351bce4d8c24988db3116745297.
