@@ -1,47 +1,89 @@
 From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] linux_xanmod: set isLTS
-Date: Sun, 10 Aug 2025 16:20:20 +0000
-Message-ID: <432561.patch.a6c61f062413@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] linux-rt: set isLTS
+Date: Sun, 10 Aug 2025 16:20:21 +0000
+Message-ID: <432561.patch.eb28e9287c61@nixpkgs.nixlore.dev>
 In-Reply-To: <432561@nixpkgs.nixlore.dev>
 References: <432561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432561/commits/a6c61f0624137f2711ec5d386c27b6460278efcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432561/commits/eb28e9287c61f057800fe189c5c74303a911cfa3
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eb85811eb974acaf22cd0602730c034f0d699586)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 3 +++
- 1 file changed, 3 insertions(+)
+These are all LTS kernels
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 37f23057c66f..9463d9d62df3 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -17,6 +17,7 @@ let
-     lts = {
-       version = "6.12.43";
-       hash = "sha256-Jc3VKpUaIc1nBbbCZ/jAx/kteuQBQBO6TEPlaNq8Jrk=";
-+      isLTS = true;
-     };
-     # ./update-xanmod.sh main
-     main = {
-@@ -30,6 +31,7 @@ let
-       version,
-       suffix ? "xanmod1",
-       hash,
-+      isLTS ? false,
-     }:
-     buildLinux (
-       args
-@@ -76,6 +78,7 @@ let
-           ./update-xanmod.sh
-           variant
-         ];
-+        inherit isLTS;
+(cherry picked from commit 1170dcdc89b2c640c449d215e8ba42fdb1b0e63b)
+---
+ pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 1 +
+ pkgs/os-specific/linux/kernel/linux-rt-5.15.nix | 2 ++
+ pkgs/os-specific/linux/kernel/linux-rt-5.4.nix  | 2 ++
+ pkgs/os-specific/linux/kernel/linux-rt-6.1.nix  | 2 ++
+ pkgs/os-specific/linux/kernel/linux-rt-6.6.nix  | 2 ++
+ 5 files changed, 9 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+index 6bc23341acad..08cc4cfce3cb 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+@@ -40,6 +40,7 @@ buildLinux (
+       in
+       [ rt-patch ] ++ kernelPatches;
  
-         extraMeta = {
-           branch = lib.versions.majorMinor version;
++    isLTS = true;
+     structuredExtraConfig =
+       with lib.kernel;
+       {
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
+index 0db95f0059c7..49c0f89f8a2b 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
+@@ -57,6 +57,8 @@ buildLinux (
+       }
+       // structuredExtraConfig;
+ 
++    isLTS = true;
++
+     extraMeta = extraMeta // {
+       inherit branch;
+     };
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
+index a621d24576fd..5c95493379da 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
+@@ -50,6 +50,8 @@ buildLinux (
+       }
+       // structuredExtraConfig;
+ 
++    isLTS = true;
++
+     extraMeta = extraMeta // {
+       inherit branch;
+     };
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
+index 6c6459e8b14e..f27de5421729 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
+@@ -60,6 +60,8 @@ buildLinux (
+     extraMeta = extraMeta // {
+       inherit branch;
+     };
++
++    isLTS = true;
+   }
+   // argsOverride
+ )
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
+index 5a877d6c32fb..037fb34519e1 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
+@@ -60,6 +60,8 @@ buildLinux (
+     extraMeta = extraMeta // {
+       inherit branch;
+     };
++
++    isLTS = true;
+   }
+   // argsOverride
+ )
