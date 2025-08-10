@@ -1,12 +1,12 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/pam: switch to lastlog2
-Date: Sun, 10 Aug 2025 15:12:47 +0000
-Message-ID: <429203.rc2265326131@nixpkgs.nixlore.dev>
+Date: Sun, 10 Aug 2025 16:57:47 +0000
+Message-ID: <429203.rc2265362172@nixpkgs.nixlore.dev>
 In-Reply-To: <429203.rc2265312365@nixpkgs.nixlore.dev>
 References: <429203@nixpkgs.nixlore.dev> <429203.rc2265312365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429203#discussion_r2265326131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429203#discussion_r2265362172
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +
 
-fair enough, i can do that in a follow-up. Any changes to the modules here at least won't be mass-rebuilds.
+Proposed https://github.com/NixOS/nixpkgs/pull/432567 as a fix, waiting for builds to finish before undrafting.
