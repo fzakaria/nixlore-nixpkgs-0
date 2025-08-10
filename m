@@ -1,25 +1,32 @@
-From: "Tarinaky" <Tarinaky@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] LycheeSlicer: fix mainProgram, wayland and extraPkgs, add maintainer ZachDavies
-Date: Sun, 10 Aug 2025 11:44:50 +0000
-Message-ID: <432482.rc2265245645@nixpkgs.nixlore.dev>
-In-Reply-To: <432482.rc2265224353@nixpkgs.nixlore.dev>
-References: <432482@nixpkgs.nixlore.dev> <432482.rc2265224353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_18: disable NUMA test-case
+Date: Sun, 10 Aug 2025 11:46:19 +0000
+Message-ID: <432495.rc2265246115@nixpkgs.nixlore.dev>
+In-Reply-To: <432495.patch.a1ab3bdb47f1@nixpkgs.nixlore.dev>
+References: <432495@nixpkgs.nixlore.dev> <432495.patch.a1ab3bdb47f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432482#discussion_r2265245645
-X-GitHub-Login: Tarinaky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432495#discussion_r2265246115
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ly/LycheeSlicer/package.nix b/pkgs/by-name/ly/LycheeSlicer/package.nix
-> @@ -39,16 +41,18 @@ appimageTools.wrapType2 {
->      install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*
->    '';
->  
-> -  extraLibraries = [
-> +  extraPkgs = pkgs: with pkgs; [
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -432,6 +425,18 @@ let
+> [...]
+> +        # the test checks on which NUMA nodes the allocated pages are which is >1
+> +        # on such hardware. This in turn triggers a safeguard in the view
+> +        # which breaks the test.
+> +        # Manual tests confirm that the testcase behaves properly outside of the
+> +        # Nix sandbox.
+> +        rm src/test/regress/{expected/numa.out,sql/numa.sql}
+> +        substituteInPlace src/test/regress/parallel_schedule \
+> +          --replace-fail numa ""
 
-Oh yeah, you're right - the command I was using to try and build/run your commit was silently failing and grabbing the package from... somewhere else, I guess the main channel idk.
+nit: I don't think we even need to remove the test files - it should be enough to remove from the schedule?
 
-Anyway, can confirm your package works for me so as long as acid-bong is happy with the commit history I'm happy :)
+```suggestion
+        substituteInPlace src/test/regress/parallel_schedule \
+          --replace-fail numa ""
+```
