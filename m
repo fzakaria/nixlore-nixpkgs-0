@@ -1,55 +1,32 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] hydra: 0-unstable-2025-04-23 -> 0-unstable-2025-05-27
-Date: Sun, 10 Aug 2025 11:53:17 +0000
-Message-ID: <432504.patch.8867ddb4bd7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] hydra: avoid drawing in development dependencies from nix 2.29 on runtime
+Date: Sun, 10 Aug 2025 11:53:18 +0000
+Message-ID: <432504.patch.512b42e95b6a@nixpkgs.nixlore.dev>
 In-Reply-To: <432504@nixpkgs.nixlore.dev>
 References: <432504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432504/commits/8867ddb4bd7f4ba653c43d77c2765bead03567b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432504/commits/512b42e95b6a3cd419871c886f6eef286d223d0f
 X-GitHub-Login: Sean-on-Git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/hydra/compare/455f1a0665c6ca55df2a17679f6103402a9e9431...2e3c168ec49fb78554247bf1aa7d11fbf716e107
-(cherry picked from commit cd9bf3369b9fc4ea0a6a8d91902a41d520580cb9)
+(cherry picked from commit b2d0cbc4a151c73e7e1c1bba1c955f096ef5e42c)
 ---
- pkgs/by-name/hy/hydra/package.nix | 6 +++---
- pkgs/top-level/all-packages.nix   | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/hy/hydra/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
-index 3c8422635c82..61d8d1606397 100644
+index 61d8d1606397..fceef1e4812b 100644
 --- a/pkgs/by-name/hy/hydra/package.nix
 +++ b/pkgs/by-name/hy/hydra/package.nix
-@@ -130,13 +130,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hydra";
--  version = "0-unstable-2025-04-23";
-+  version = "0-unstable-2025-05-27";
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "hydra";
--    rev = "455f1a0665c6ca55df2a17679f6103402a9e9431";
--    hash = "sha256-rn9ZE4ERml8ZkT9ziDrqGEJfzr0rJlzYfu2PHL71oiI=";
-+    rev = "2e3c168ec49fb78554247bf1aa7d11fbf716e107";
-+    hash = "sha256-S3gG8xXItXdefeSIaR4tTzjHv+pceu/i5s+wGQNHAWQ=";
-   };
- 
-   outputs = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 434eb08f7c60..8cf0ed5f9eca 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8542,7 +8542,7 @@ with pkgs;
- 
-   hunspellWithDicts = dicts: callPackage ../by-name/hu/hunspell/wrapper.nix { inherit dicts; };
- 
--  hydra = callPackage ../by-name/hy/hydra/package.nix { nix = nixVersions.nix_2_28; };
-+  hydra = callPackage ../by-name/hy/hydra/package.nix { nix = nixVersions.nix_2_29; };
- 
-   icu-versions = callPackages ../development/libraries/icu { };
-   inherit (icu-versions)
+@@ -239,7 +239,7 @@ stdenv.mkDerivation (finalAttrs: {
+         read -n 4 chars < $i
+         if [[ $chars =~ ELF ]]; then continue; fi
+         wrapProgram $i \
+-            --prefix PERL5LIB ':' $out/libexec/hydra/lib:$PERL5LIB \
++            --prefix PERL5LIB ':' "$out/libexec/hydra/lib:${perlPackages.makePerlPath [ perlDeps ]}" \
+             --prefix PATH ':' $out/bin:$hydraPath \
+             --set-default HYDRA_RELEASE ${finalAttrs.version} \
+             --set HYDRA_HOME $out/libexec/hydra \
