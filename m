@@ -1,77 +1,17 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spectral-cube: 0.6.6 -> 0.6.6-unstable-2025-06-11
-Date: Sun, 10 Aug 2025 13:04:43 +0000
-Message-ID: <432507.c3172617771@nixpkgs.nixlore.dev>
-In-Reply-To: <432507@nixpkgs.nixlore.dev>
-References: <432507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pywmspro: init at 0.3.2
+Date: Sun, 10 Aug 2025 13:04:53 +0000
+Message-ID: <432431.r3103618583@nixpkgs.nixlore.dev>
+In-Reply-To: <432431@nixpkgs.nixlore.dev>
+References: <432431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432507#issuecomment-3172617771
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432431#pullrequestreview-3103618583
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#432507](https://github.com/NixOS/nixpkgs/pull/432507)
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 432507`
-
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/16861555469
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.pvextractor
-- python312Packages.pvextractor.dist
-- python312Packages.spectral-cube
-- python312Packages.spectral-cube.dist
-- python313Packages.pvextractor
-- python313Packages.pvextractor.dist
-- python313Packages.spectral-cube
-- python313Packages.spectral-cube.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.pvextractor
-- python312Packages.pvextractor.dist
-- python312Packages.spectral-cube
-- python312Packages.spectral-cube.dist
-- python313Packages.pvextractor
-- python313Packages.pvextractor.dist
-- python313Packages.spectral-cube
-- python313Packages.spectral-cube.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.pvextractor
-- python312Packages.pvextractor.dist
-- python312Packages.spectral-cube
-- python312Packages.spectral-cube.dist
-- python313Packages.pvextractor
-- python313Packages.pvextractor.dist
-- python313Packages.spectral-cube
-- python313Packages.spectral-cube.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.pvextractor
-- python312Packages.pvextractor.dist
-- python312Packages.spectral-cube
-- python312Packages.spectral-cube.dist
-- python313Packages.pvextractor
-- python313Packages.pvextractor.dist
-- python313Packages.spectral-cube
-- python313Packages.spectral-cube.dist
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
