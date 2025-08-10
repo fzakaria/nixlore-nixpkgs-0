@@ -1,47 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kimai: 2.37.0 -> 2.38.0
-Date: Sun, 10 Aug 2025 12:56:24 +0000
-Message-ID: <432518.patch.210a73a21fe9@nixpkgs.nixlore.dev>
-In-Reply-To: <432518@nixpkgs.nixlore.dev>
-References: <432518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.amazonka-test: use src override
+Date: Sun, 10 Aug 2025 12:56:32 +0000
+Message-ID: <432519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432518/commits/210a73a21fe9e8263a8948eb442e100cda410d6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432519
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kimai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+amazonka-test right now causes all amazonka packages to fail. This can be fixed by also applying the amazonka override to amazonka-test.
 
-diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
-index 8b01e764bfbd..90106f4ecda3 100644
---- a/pkgs/by-name/ki/kimai/package.nix
-+++ b/pkgs/by-name/ki/kimai/package.nix
-@@ -7,13 +7,13 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "kimai";
--  version = "2.37.0";
-+  version = "2.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "kimai";
-     repo = "kimai";
-     tag = finalAttrs.version;
--    hash = "sha256-cxVPR1xNupIyT5nwWpia11MXwx48G5WwkoGhdj0KUJ8=";
-+    hash = "sha256-4wi87RvNrfd6vmRG/w6BY84j9NxXqNpAD/rfFN93QyY=";
-   };
- 
-   php = php.buildEnv {
-@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-scRFKOIb03poY94IpJ7Nj8p6AooTD+bSQjX48izfujY=";
-+  vendorHash = "sha256-U9yBSHL3682dWf2VZDw6/CiSmHLMS0EO/o/JgWbfwVM=";
- 
-   composerNoPlugins = false;
-   composerNoScripts = false;
+related build failure: https://hydra.nixos.org/build/304234224/nixlog/1
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432519
+base-commit: b6615377eef82e7b4c76e19c266a1467b8cdb695
