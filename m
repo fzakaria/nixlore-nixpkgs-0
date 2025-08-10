@@ -1,15 +1,28 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka-unwrapped: 1.12.206 -> 1.12.207
-Date: Sun, 10 Aug 2025 20:52:30 +0000
-Message-ID: <432456.merged.1754859150@nixpkgs.nixlore.dev>
-In-Reply-To: <432456@nixpkgs.nixlore.dev>
-References: <432456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Contracts RFC 189
+Date: Sun, 10 Aug 2025 20:54:12 +0000
+Message-ID: <432529.rc2265436732@nixpkgs.nixlore.dev>
+In-Reply-To: <432529.patch.f2f49e34d0de@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev> <432529.patch.f2f49e34d0de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432456
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2265436732
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9f0e5b62450b33d99444f9ee7f7468db7443bb5.
+> diff --git a/nixos/modules/contracts/default.nix b/nixos/modules/contracts/default.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +                    type = submodule interface.config.output;
+> +                  };
+> +                };
+> +              });
+> +            };
+> +            behaviorTest = mkOption {
+> +              # The type should be more precise of course.
+> +              # There should actually be a NixOSTest type.
+
+Not sure. We could make `deferredModuleWith { class = "nixosTest"; }` a thing (or even `_class` to align with the module attribute syntax).
+That's not an instantiated test though, but `package` would be a sufficent type for that. (quirky name though? probably fine)
