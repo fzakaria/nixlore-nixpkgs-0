@@ -1,17 +1,29 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "adamzwakk" <adamzwakk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos: allow more things to be disabled
-Date: Sun, 10 Aug 2025 21:52:49 +0000
-Message-ID: <432630.c3172917028@nixpkgs.nixlore.dev>
-In-Reply-To: <432630@nixpkgs.nixlore.dev>
-References: <432630@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tuigreet: Unrecognized option config
+Date: Sun, 10 Aug 2025 21:57:45 +0000
+Message-ID: <432629.c3172919270@nixpkgs.nixlore.dev>
+In-Reply-To: <432629@nixpkgs.nixlore.dev>
+References: <432629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432630#issuecomment-3172917028
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432629#issuecomment-3172919270
+X-GitHub-Login: adamzwakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This slipped through the last time because I didn't check the change again after appeasing the manual (e.g. defaultText). Definitely my bad.
+I seem to have fixed this with not specifying tuigreet as my package, even though I specified greetd.tuigreet before. /shrug
 
-Ran a significant subset of the systemd tests (~30) and the scripted networking tests.
+```
+services.greetd = {
+    enable = true;
+    settings = {
+      default_session = {
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd hyprland";
+        user = "greeter";
+      };
+    };
+  };
+```
+
+gets me in now, sorry for the issue!
