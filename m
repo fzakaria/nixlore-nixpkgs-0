@@ -1,15 +1,15 @@
-From: "rhnvrm" <rhnvrm@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: netbird: ERROR: pattern Name=NetBird doesn't match anything in file '.../netbird.desktop'
-Date: Sun, 10 Aug 2025 14:24:33 +0000
-Message-ID: <432454.c3172670213@nixpkgs.nixlore.dev>
-In-Reply-To: <432454@nixpkgs.nixlore.dev>
-References: <432454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/pr: run in pull_request context to test actions/get-merge-commit
+Date: Sun, 10 Aug 2025 14:29:02 +0000
+Message-ID: <432537.merged.1754836142@nixpkgs.nixlore.dev>
+In-Reply-To: <432537@nixpkgs.nixlore.dev>
+References: <432537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432454#issuecomment-3172670213
-X-GitHub-Login: rhnvrm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432537
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nazarewk I've created PR #432535 to fix this issue. I hope it is helpful.
+Merged into master as d905dba83fc239994167ac8f24790e55b3e26542.
