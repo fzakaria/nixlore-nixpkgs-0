@@ -1,17 +1,44 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-metricsdrilldown-app: 1.0.8 -> 1.0.9
+Subject: [PATCH 12/17] python313Packages.netbox-floorplan-plugin: 0.6.0 -> 0.7.0
 Date: Sun, 10 Aug 2025 09:16:47 +0000
-Message-ID: <432445.r3103546735@nixpkgs.nixlore.dev>
-In-Reply-To: <432445@nixpkgs.nixlore.dev>
-References: <432445@nixpkgs.nixlore.dev>
+Message-ID: <432472.patch.4c8ba1cc86f4@nixpkgs.nixlore.dev>
+In-Reply-To: <432472@nixpkgs.nixlore.dev>
+References: <432472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432445#pullrequestreview-3103546735
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432472/commits/4c8ba1cc86f4935945fc8773fefd334f2ad2e72b
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Release notes: https://github.com/netbox-community/netbox-floorplan-plugin/releases/tag/0.7.0
+Full changelog: https://github.com/netbox-community/netbox-floorplan-plugin/compare/0.6.0...0.7.0
 
-Reviewed-by: nagisa <nagisa@users.noreply.github.com>
+(cherry picked from commit 091247e303ce27338b0562da8115fe7705186c44)
+---
+ .../python-modules/netbox-floorplan-plugin/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix b/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix
+index 69a7e2ab661f..f54ed5813342 100644
+--- a/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix
++++ b/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix
+@@ -10,7 +10,7 @@
+ }:
+ buildPythonPackage rec {
+   pname = "netbox-floorplan-plugin";
+-  version = "0.6.0";
++  version = "0.7.0";
+   pyproject = true;
+ 
+   disabled = python.pythonVersion != netbox.python.pythonVersion;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "netbox-community";
+     repo = "netbox-floorplan-plugin";
+     tag = version;
+-    hash = "sha256-cJrqSXRCBedZh/pIozz/bHyhQosTy8cFYyji3KJva9Q=";
++    hash = "sha256-ecwPdcVuXU6OIVbafYGaY6+pbBHxhh1AlNmDBlUk1Ss=";
+   };
+ 
+   build-system = [ setuptools ];
