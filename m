@@ -1,19 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "jjacke13" <jjacke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] LycheeSlicer: fix mainProgram, wayland and extraPkgs, add maintainer ZachDavies
-Date: Sun, 10 Aug 2025 11:04:46 +0000
-Message-ID: <432482.c3172549441@nixpkgs.nixlore.dev>
-In-Reply-To: <432482@nixpkgs.nixlore.dev>
-References: <432482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holesail: init at 1.10.1
+Date: Sun, 10 Aug 2025 11:06:38 +0000
+Message-ID: <432474.c3172550469@nixpkgs.nixlore.dev>
+In-Reply-To: <432474@nixpkgs.nixlore.dev>
+References: <432474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432482#issuecomment-3172549441
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432474#issuecomment-3172550469
+X-GitHub-Login: jjacke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, it's not a new package, it's an update; apologies for misinformation. In this case the correct number of commits should be 4:
-- `maintainers: add ZachDavies`
-- `LycheeSlicer: add ZachDavies to maintainers`
-- `LycheeSlicer: fix program naming` (where you only edit the desktop item and `meta.mainProgram`)
-- `LycheeSlicer: add Wayland libraries to the wrapper`
+In the future i am planning to start a PR with a NixosModule for holesail. I have already  [built it](https://github.com/jjacke13/holesail-nix/tree/main/modules), but it needs some polishing.
