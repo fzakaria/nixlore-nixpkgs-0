@@ -1,42 +1,23 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] hydra: 0-unstable-2025-06-15 -> 0-unstable-2025-07-17
-Date: Sun, 10 Aug 2025 11:53:21 +0000
-Message-ID: <432504.patch.46cfbb2297f5@nixpkgs.nixlore.dev>
-In-Reply-To: <432504@nixpkgs.nixlore.dev>
-References: <432504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-notes: move some things from the nixpkgs changelog to here
+Date: Sun, 10 Aug 2025 11:54:03 +0000
+Message-ID: <432348.rc2265248978@nixpkgs.nixlore.dev>
+In-Reply-To: <432348.patch.8c1d1b0249b8@nixpkgs.nixlore.dev>
+References: <432348@nixpkgs.nixlore.dev> <432348.patch.8c1d1b0249b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432504/commits/46cfbb2297f574d5d0d1bc64df98ed4d1cf9e164
-X-GitHub-Login: Sean-on-Git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432348#discussion_r2265248978
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/hydra/compare/ed500ca4345f7edaa6c3d84027a7599d38b15a29...b812bb5017cac055fa56ffeac5440b6365830d67
-(cherry picked from commit cc255e52331a8ddf7ee3e42883ba7ff8982f7cf9)
----
- pkgs/by-name/hy/hydra/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -34,8 +34,6 @@
+>  
+>  - `conftest` since `0.60.0` has moved to use rego `v1` as default. To continue using `v0` use `--rego-version v0`. For more information about upgrading to Rego v1 syntax, see the [upstream docs](https://www.openpolicyagent.org/docs/latest/v0-upgrade/).
+>  
+> -- `stalwart-mail` since `0.13.0` "introduces a significant redesign of the MTA’s delivery and queueing subsystem". See [the upgrading announcement for the `0.13.0` release](https://github.com/stalwartlabs/stalwart/blob/89b561b5ca1c5a11f2a768b4a2cfef0f473b7a01/UPGRADING.md#upgrading-from-v012x-and-v011x-to-v013x).
+> -
 
-diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
-index 1e5c1d91ab9b..5ec48a6624b0 100644
---- a/pkgs/by-name/hy/hydra/package.nix
-+++ b/pkgs/by-name/hy/hydra/package.nix
-@@ -130,14 +130,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hydra";
--  version = "0-unstable-2025-06-15";
-+  version = "0-unstable-2025-07-17";
-   # nixpkgs-update: no auto update
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "hydra";
--    rev = "ed500ca4345f7edaa6c3d84027a7599d38b15a29";
--    hash = "sha256-Mxz4n40VKxA2ILtIHX6fObgcy2WlgsM+ERfpjuVJ0BU=";
-+    rev = "b812bb5017cac055fa56ffeac5440b6365830d67";
-+    hash = "sha256-XmoecWRUvUX8jf0U0cGyP4AfLHb0D2D4Ec69jqwrWVI=";
-   };
- 
-   outputs = [
+This seems like an entry about a *package*, not a NixOS module, so the nixpkgs release note seem to be the right place here?
