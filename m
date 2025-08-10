@@ -1,40 +1,37 @@
-From: "user.email" <getchoo@tuta.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] cargo-tauri: unbreak test app
-Date: Sun, 10 Aug 2025 10:22:35 +0000
-Message-ID: <432483.patch.08181f98f1de@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] ledger-live-desktop: 2.111.0 -> 2.113.0
+Date: Sun, 10 Aug 2025 10:22:36 +0000
+Message-ID: <432483.patch.817311fbfa07@nixpkgs.nixlore.dev>
 In-Reply-To: <432483@nixpkgs.nixlore.dev>
 References: <432483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/08181f98f1de13622a4c3de2648db74955d8a0ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/817311fbfa07c3e08c7294a2c22d5b21c88a2230
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ffb03c81d204c090768024f76424d7bb05113577)
+(cherry picked from commit 89d9c7fd2e9d63bd432692906948729790fe0247)
 ---
- pkgs/by-name/ca/cargo-tauri/test-app.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/le/ledger-live-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-index bfc6cac5eaae..fd5f5f359972 100644
---- a/pkgs/by-name/ca/cargo-tauri/test-app.nix
-+++ b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-@@ -16,6 +16,7 @@
- let
-   pnpm = pnpm_9;
- in
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "test-app";
-   inherit (cargo-tauri) version src;
-@@ -35,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
+diff --git a/pkgs/by-name/le/ledger-live-desktop/package.nix b/pkgs/by-name/le/ledger-live-desktop/package.nix
+index d142d6741b21..b6b3ddeea892 100644
+--- a/pkgs/by-name/le/ledger-live-desktop/package.nix
++++ b/pkgs/by-name/le/ledger-live-desktop/package.nix
+@@ -8,11 +8,11 @@
  
-     fetcherVersion = 1;
--    hash = "sha256-I++iYwqSxACmXFvfPYAnY/0WSWSY6ElJYnylJDC03D8=";
-+    hash = "sha256-7F2vk6WUeXunTuXX9J0rVhl2I0ENYagRdqTy+WAXBB8=";
+ let
+   pname = "ledger-live-desktop";
+-  version = "2.111.0";
++  version = "2.113.0";
+ 
+   src = fetchurl {
+     url = "https://download.live.ledger.com/${pname}-${version}-linux-x86_64.AppImage";
+-    hash = "sha256-doREuoX6Lpm9V0yPvf/Ne13v4xvSZ16WzqIVAdVBeMw=";
++    hash = "sha256-mF6YwgbqZF5ccJCABoagtEq5WpnhDNFcvij1wL+buF0=";
    };
  
-   nativeBuildInputs = [
+   appimageContents = appimageTools.extractType2 {
