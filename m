@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pacemaker: 3.0.0 -> 3.0.1
-Date: Sun, 10 Aug 2025 04:51:41 +0000
-Message-ID: <432432.patch.5076b5d3a099@nixpkgs.nixlore.dev>
-In-Reply-To: <432432@nixpkgs.nixlore.dev>
-References: <432432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pywmspro: init at 0.3.2
+Date: Sun, 10 Aug 2025 04:52:53 +0000
+Message-ID: <432431.c3172367481@nixpkgs.nixlore.dev>
+In-Reply-To: <432431@nixpkgs.nixlore.dev>
+References: <432431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432432/commits/5076b5d3a099dbb1ef2e7f454518e08dd550915c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432431#issuecomment-3172367481
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pacemaker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/pacemaker/package.nix b/pkgs/by-name/pa/pacemaker/package.nix
-index b271be6bcd94..82b916cc1de3 100644
---- a/pkgs/by-name/pa/pacemaker/package.nix
-+++ b/pkgs/by-name/pa/pacemaker/package.nix
-@@ -30,13 +30,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pacemaker";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "ClusterLabs";
-     repo = "pacemaker";
-     rev = "Pacemaker-${version}";
--    sha256 = "sha256-2Uj81hWNig30baS9a9Uc0+T1lZuADtcSDmn/TX5koL8=";
-+    sha256 = "sha256-23YkNzqiimLy/KjO+hxVQQ4rUhSEhn5Oc2jUJO/VRo0=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432431`
+Commit: `42ac6a0c531191c89471555c5b77ace37a91b1dc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.wmspro
+- python312Packages.pywmspro
+- python312Packages.pywmspro.dist
+- python313Packages.pywmspro
+- python313Packages.pywmspro.dist
