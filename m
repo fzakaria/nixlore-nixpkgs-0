@@ -1,45 +1,55 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/pam-lastlog: test legacy lastlog importer
-Date: Sun, 10 Aug 2025 16:57:02 +0000
-Message-ID: <432567.patch.122c5aa7d98f@nixpkgs.nixlore.dev>
-In-Reply-To: <432567@nixpkgs.nixlore.dev>
-References: <432567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] github-runner: disable intermittently failing test
+Date: Sun, 10 Aug 2025 16:57:18 +0000
+Message-ID: <432568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432567/commits/122c5aa7d98f912aadc2c6d1e7dd2db1dc5f5323
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432568
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/pam/pam-lastlog.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+I hit this quite often when doing nixpkgs-reviews.
 
-diff --git a/nixos/tests/pam/pam-lastlog.nix b/nixos/tests/pam/pam-lastlog.nix
-index 837c84e1e601..cefc8a3d4e45 100644
---- a/nixos/tests/pam/pam-lastlog.nix
-+++ b/nixos/tests/pam/pam-lastlog.nix
-@@ -13,9 +13,18 @@
-     };
- 
-   testScript = ''
--    machine.wait_for_unit("multi-user.target")
--    machine.succeed("run0 --pty true") # perform full login
--    print(machine.succeed("lastlog2 --active --user root"))
--    machine.succeed("stat /var/lib/lastlog/lastlog2.db")
-+    with subtest("Test legacy lastlog import"):
-+      # create old lastlog file to test import
-+      # empty = nothing will actually be imported, but the service will run
-+      machine.succeed("touch /var/log/lastlog")
-+      machine.wait_for_unit("lastlog2-import.service")
-+      machine.succeed("journalctl -b --grep 'Starting Import lastlog data into lastlog2 database'")
-+      machine.succeed("stat /var/log/lastlog.migrated")
-+
-+    with subtest("Test lastlog entries are created by logins"):
-+      machine.wait_for_unit("multi-user.target")
-+      machine.succeed("run0 --pty true") # perform full login
-+      print(machine.succeed("lastlog2 --active --user root"))
-+      machine.succeed("stat /var/lib/lastlog/lastlog2.db")
-   '';
- }
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432568
+base-commit: dd2b1cf212c6ea04ae9e0b7b65acdfe6957d65c3
