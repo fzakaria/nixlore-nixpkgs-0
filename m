@@ -1,82 +1,52 @@
 From: "ibizaman" <ibizaman@tiserbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] restic: implement streaming backup contract provider
-Date: Sun, 10 Aug 2025 13:48:15 +0000
-Message-ID: <432529.patch.434c6be32fb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] postgresql: implement streaming backup contract consumer
+Date: Sun, 10 Aug 2025 13:48:16 +0000
+Message-ID: <432529.patch.683ce9c886d0@nixpkgs.nixlore.dev>
 In-Reply-To: <432529@nixpkgs.nixlore.dev>
 References: <432529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529/commits/434c6be32fb53ab56737de959552241733203334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529/commits/683ce9c886d02caabe6ff050af0d9a791ac8aa3c
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/backup/restic.nix | 46 ++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
+ nixos/modules/services/databases/postgresql.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-index cff217aa93e6..004354228734 100644
---- a/nixos/modules/services/backup/restic.nix
-+++ b/nixos/modules/services/backup/restic.nix
-@@ -323,6 +323,10 @@ in
-               type = lib.types.nullOr config.contracts.fileBackup.provider;
-               default = null;
-             };
-+            streamingBackup = lib.mkOption {
-+              type = lib.types.nullOr config.contracts.streamingBackup.provider;
-+              default = null;
-+            };
-           };
- 
-           config = lib.mkMerge [
-@@ -356,6 +360,48 @@ in
-                 );
-               };
-             }
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index f4b309fbe4b6..0f90571cd39c 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -627,6 +627,10 @@ in
+           this value would lead to breakage while setting up databases.
+         '';
+       };
 +
-+            (lib.mkIf (mod.config.streamingBackup.input != null) (
-+              let
-+                inherit (mod.config.streamingBackup) input;
-+              in
-+              {
-+                command = [
-+                  (lib.getExe (
-+                    pkgs.writeShellApplication {
-+                      name = "dump.sh";
-+                      text = input.backupCmd;
-+                    }
-+                  ))
-+                ];
-+                extraBackupArgs = [
-+                  "--stdin-filename ${input.backupName}"
-+                ];
-+              }
-+            ))
-+            (
-+              let
-+                inherit (mod.config.streamingBackup) input;
-+              in
-+              {
-+                streamingBackup.output = {
-+                  backupService = "restic-backups-${name}.service";
-+                  restoreScript = lib.getExe (
-+                    pkgs.writeShellApplication {
-+                      name = "restic-${name}";
-+                      text = ''
-+                        if [ "$1" = "snapshots" ]; then
-+                          restic-${name} snapshots
-+                        elif [ "$1" = "restore" ]; then
-+                          shift
-+                          restic-${name} dump "$1" ${input.backupName} | ${input.restoreCmd}
-+                        fi
-+                      '';
-+                    }
-+                  );
-+                };
-+              }
-+            )
-           ];
-         }
-       )
++      streamingBackup = mkOption {
++        type = config.contracts.streamingBackup.consumer;
++      };
+     };
+ 
+   };
+@@ -957,6 +961,18 @@ in
+         ) cfg.ensureUsers}
+       '';
+     };
++
++    services.postgresql.streamingBackup = {
++      input.backupName = "postgres.sql";
++
++      input.backupCmd = ''
++        ${pkgs.sudo}/bin/sudo -u ${cfg.superUser} ${pkgs.postgresql}/bin/pg_dumpall -U ${cfg.superUser} | ${pkgs.gzip}/bin/gzip --rsyncable
++      '';
++
++      input.restoreCmd = ''
++        ${pkgs.gzip}/bin/gunzip | ${pkgs.sudo}/bin/sudo -u ${cfg.superUser} ${pkgs.postgresql}/bin/psql postgres -U ${cfg.superUser}
++      '';
++    };
+   };
+ 
+   meta.doc = ./postgresql.md;
