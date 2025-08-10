@@ -1,15 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flameshot: 12.1.0-unstable-2025-05-04 -> 13.0.1
-Date: Sun, 10 Aug 2025 15:18:13 +0000
-Message-ID: <431307.c3172705282@nixpkgs.nixlore.dev>
-In-Reply-To: <431307@nixpkgs.nixlore.dev>
-References: <431307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop tuynia
+Date: Sun, 10 Aug 2025 15:32:03 +0000
+Message-ID: <431156.c3172715159@nixpkgs.nixlore.dev>
+In-Reply-To: <431156@nixpkgs.nixlore.dev>
+References: <431156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431307#issuecomment-3172705282
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431156#issuecomment-3172715159
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-However with a strict sandbox Darwin build fails: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16862916259/job/47765766207#step:6:640
+It seems like the account is now actually deleted, not just blocked anymore. I take that from:
+
+> In a twist of fate, there's a reaction from @mivorasu on this PR 😵
+
+A few days ago, the `@mivorasu` was still a link to the 404-ed profile. Now it doesn't even show as a link anymore.
