@@ -1,12 +1,12 @@
 From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pybind11-stubgen: 2.5.4 -> 2.5.5
-Date: Sun, 10 Aug 2025 09:58:03 +0000
-Message-ID: <432417.c3172515042@nixpkgs.nixlore.dev>
-In-Reply-To: <432417@nixpkgs.nixlore.dev>
-References: <432417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.petsc4py: 3.23.4 -> 3.23.5
+Date: Sun, 10 Aug 2025 09:58:25 +0000
+Message-ID: <432447.c3172515242@nixpkgs.nixlore.dev>
+In-Reply-To: <432447@nixpkgs.nixlore.dev>
+References: <432447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432417#issuecomment-3172515042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432447#issuecomment-3172515242
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
