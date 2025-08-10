@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "myyra" <myyra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dotnet: august 2025 releases
-Date: Sat, 09 Aug 2025 22:32:58 +0000
-Message-ID: <431468.c3172149015@nixpkgs.nixlore.dev>
-In-Reply-To: <431468@nixpkgs.nixlore.dev>
-References: <431468@nixpkgs.nixlore.dev>
+Subject: Re: ollama: build failure (regression) on aarch64-darwin
+Date: Sun, 10 Aug 2025 04:16:36 +0000
+Message-ID: <431464.c3172353412@nixpkgs.nixlore.dev>
+In-Reply-To: <431464@nixpkgs.nixlore.dev>
+References: <431464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431468#issuecomment-3172149015
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431464#issuecomment-3172353412
+X-GitHub-Login: myyra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Pretty sure it's an issue with Nix. The proposed patch also breaks `gpt-oss` models.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-431468-to-release-25.05 origin/release-25.05
-cd .worktree/backport-431468-to-release-25.05
-git switch --create backport-431468-to-release-25.05
-git cherry-pick -x 15e0c31db6973e7678650d97a0980232ff605ba4 6ff2be3db6dc074b8c8a10a511f1f0bc0de778e8 51dddde44869ca92ab2044f705ff53607308fd5f 5b8f2fb93b1834af9a0ac3bcc87cdf5cb4716eef 283f9c0ab16f4039f9d93142655fa55bb37dd559
-```
+When building without Nix, all the test pass fine, and `gpt-oss` models work when running through `go run . serve`.
