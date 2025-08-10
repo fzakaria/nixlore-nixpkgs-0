@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jjacke13" <jjacke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: 6.15.0 -> 6.16.0
-Date: Sun, 10 Aug 2025 10:45:34 +0000
-Message-ID: <432353.merged.1754822734@nixpkgs.nixlore.dev>
-In-Reply-To: <432353@nixpkgs.nixlore.dev>
-References: <432353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holesail: init at 1.10.1
+Date: Sun, 10 Aug 2025 10:45:36 +0000
+Message-ID: <432474.c3172539035@nixpkgs.nixlore.dev>
+In-Reply-To: <432474@nixpkgs.nixlore.dev>
+References: <432474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432353
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432474#issuecomment-3172539035
+X-GitHub-Login: jjacke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 572ed50ad6d9b8755015b60ba6630e7375e433f2.
+I suppose this happened because now it doesn't fetch the zip file from the releases. I changed the hash as well as the npmdeps hash
