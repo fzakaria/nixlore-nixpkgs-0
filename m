@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2025-07-10 -> 0-unstable-2025-08-05
-Date: Sun, 10 Aug 2025 17:08:20 +0000
-Message-ID: <432532.c3172772458@nixpkgs.nixlore.dev>
-In-Reply-To: <432532@nixpkgs.nixlore.dev>
-References: <432532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.86.2 -> 1.86.4
+Date: Sun, 10 Aug 2025 17:41:11 +0000
+Message-ID: <432170.r3103698335@nixpkgs.nixlore.dev>
+In-Reply-To: <432170@nixpkgs.nixlore.dev>
+References: <432170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432532#issuecomment-3172772458
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432170#pullrequestreview-3103698335
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
