@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] buildMozillaMach: adjust macos sdk patch range
-Date: Sun, 10 Aug 2025 10:22:18 +0000
-Message-ID: <432483.patch.f500b9f328b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] firefox-unwrapped: 141.0 -> 141.0.2
+Date: Sun, 10 Aug 2025 10:22:19 +0000
+Message-ID: <432483.patch.d30a900d2ec5@nixpkgs.nixlore.dev>
 In-Reply-To: <432483@nixpkgs.nixlore.dev>
 References: <432483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/f500b9f328b8e776274aa32ebe0063d3a914bc51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/d30a900d2ec50db45f56d928f971f421874fa173
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 74587eb6453c97874c32a5407415200895a441c7)
+https://www.mozilla.org/en-US/firefox/141.0.2/releasenotes/
+(cherry picked from commit 7b133bd32c56beaa26e8851b37c3846e37aebb6e)
 ---
- pkgs/build-support/build-mozilla-mach/default.nix | 4 ++--
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index 84f140ef0998..43928cdccb2d 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -316,10 +316,10 @@ buildStdenv.mkDerivation {
-       # https://hg-edge.mozilla.org/mozilla-central/rev/aa8a29bd1fb9
-       ./139-wayland-drag-animation.patch
-     ]
--    ++ lib.optionals (lib.versionAtLeast version "139" && lib.versionOlder version "142") [
-+    ++ lib.optionals (lib.versionAtLeast version "139" && lib.versionOlder version "141.0.2") [
-       ./139-relax-apple-sdk.patch
-     ]
--    ++ lib.optionals (lib.versionAtLeast version "142") [
-+    ++ lib.optionals (lib.versionAtLeast version "141.0.2") [
-       ./142-relax-apple-sdk.patch
-     ]
-     ++ lib.optionals (lib.versionOlder version "139") [
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index 5dca8a58b55f..12c0a16b922e 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
+ 
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "141.0";
++  version = "141.0.2";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "bd6998bce927c5b5c186537bd41475fc9e3809829ceadb2277bb382d02d3780d2a5e5749487567a75b7c9e3726f97662c4ec28924bc491c5a3f21e2ec4828d63";
++    sha512 = "6d1552bc64d915e784a5d560c8bb35a5308f35ebcd2552b027f80f950c7f0c627cca46b0796cf6e17d8f50c82e6f70a3ec11471ce0e058794f500b7b15e17b43";
+   };
+ 
+   meta = {
