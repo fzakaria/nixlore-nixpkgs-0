@@ -1,17 +1,15 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-07-28 -> 0-unstable-2025-08-06
-Date: Sun, 10 Aug 2025 14:06:19 +0000
-Message-ID: <431611.c3172658157@nixpkgs.nixlore.dev>
+Date: Sun, 10 Aug 2025 14:06:29 +0000
+Message-ID: <431611.merged.1754834789@nixpkgs.nixlore.dev>
 In-Reply-To: <431611@nixpkgs.nixlore.dev>
 References: <431611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431611#issuecomment-3172658157
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431611
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on aarch64-darwin, looking good.
-
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 315d587a764955f7bb68885226a2294d722bc919.
