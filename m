@@ -1,101 +1,231 @@
 From: "ibizaman" <ibizaman@tiserbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] nextcloud: use file backup contract
-Date: Sun, 10 Aug 2025 13:48:13 +0000
-Message-ID: <432529.patch.83cff0602c1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] streaming backup contract: init
+Date: Sun, 10 Aug 2025 13:48:14 +0000
+Message-ID: <432529.patch.a8bc69d82775@nixpkgs.nixlore.dev>
 In-Reply-To: <432529@nixpkgs.nixlore.dev>
 References: <432529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529/commits/83cff0602c1cc4649c176b82ba14d013ef7ac834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529/commits/a8bc69d8277543761cf7ae0d623f9906825c02fe
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 16 ++++++++++++++
- nixos/tests/nextcloud/default.nix             | 22 +++++++++++++++++--
- 2 files changed, 36 insertions(+), 2 deletions(-)
+ nixos/modules/contracts/streamingBackup.nix | 193 ++++++++++++++++++++
+ nixos/modules/module-list.nix               |   1 +
+ 2 files changed, 194 insertions(+)
+ create mode 100644 nixos/modules/contracts/streamingBackup.nix
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 6e50d5e517a1..2bc8db41c88a 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -1188,6 +1188,10 @@ in
-     };
- 
-     imaginary.enable = lib.mkEnableOption "Imaginary";
+diff --git a/nixos/modules/contracts/streamingBackup.nix b/nixos/modules/contracts/streamingBackup.nix
+new file mode 100644
+index 000000000000..c185f3cf1795
+--- /dev/null
++++ b/nixos/modules/contracts/streamingBackup.nix
+@@ -0,0 +1,193 @@
++{ lib, ... }:
++let
++  inherit (lib) mkOption literalExpression;
++  inherit (lib.types) path str;
++in
++{
++  contracts.streamingBackup = {
++    meta = {
++      maintainers = [ lib.maintainers.ibizaman ];
++      description = ''
++        Streaming backup contract where what items to back up come from a stream.
 +
-+    fileBackup = lib.mkOption {
-+      type = config.contracts.fileBackup.consumer;
++        For example, this contract is well suited to back up a database or a tar file.
++      '';
 +    };
-   };
- 
-   config = lib.mkIf cfg.enable (
-@@ -1785,6 +1789,18 @@ in
-           settings.return-size = true;
-         };
-       }
 +
-+      {
-+        services.nextcloud.fileBackup.input = {
-+          user = "nextcloud";
-+          sourceDirectories = [
-+            cfg.datadir
-+          ];
-+          excludePatterns = [
-+            ".rnd"
-+          ];
++    input = {
++      options = {
++        backupName = mkOption {
++          description = "Name of the backup in the repository.";
++          type = str;
++          example = "postgresql.sql";
 +        };
-+      }
-     ]
-   );
- 
-diff --git a/nixos/tests/nextcloud/default.nix b/nixos/tests/nextcloud/default.nix
-index 72f7a28070b5..a3961ad2e0c5 100644
---- a/nixos/tests/nextcloud/default.nix
-+++ b/nixos/tests/nextcloud/default.nix
-@@ -54,7 +54,10 @@ let
-       nodes = {
-         client = { ... }: { };
-         nextcloud =
--          { lib, ... }:
-+          let
-+            topLevelConfig = config;
-+          in
-+          { lib, config, ... }:
-           {
-             networking.firewall.allowedTCPPorts = [ 80 ];
-             services.nextcloud = {
-@@ -63,8 +66,20 @@ let
-               https = false;
-               database.createLocally = lib.mkDefault true;
-               config = {
--                adminpassFile = "${pkgs.writeText "adminpass" config.adminpass}"; # Don't try this at home!
-+                adminpassFile = "${pkgs.writeText "adminpass" topLevelConfig.adminpass}"; # Don't try this at home!
-               };
-+              fileBackup.provider = config.services.restic.backups.nextcloud.fileBackup;
++
++        backupCmd = mkOption {
++          description = "A bash command that produces the database dump on stdout.";
++          type = str;
++          example = literalExpression ''
++            ''${pkgs.postgresql}/bin/pg_dumpall | ''${pkgs.gzip}/bin/gzip --rsyncable
++          '';
++        };
++
++        restoreCmd = mkOption {
++          description = ''
++            A bash command that reads the database dump on stdin and restores the database.
++          '';
++          type = str;
++          example = literalExpression ''
++            ''${pkgs.gzip}/bin/gunzip | ''${pkgs.postgresql}/bin/psql postgres
++          '';
++        };
++      };
++    };
++
++    output = output: {
++      options = {
++        restoreScript = mkOption {
++          description = ''
++            Name of script that can restore the database.
++            One can then list snapshots with:
++
++            ```bash
++            $ ${output.options.restoreScript.value} snapshots
++            ```
++
++            And restore the database with:
++
++            ```bash
++            $ ${output.options.restoreScript.value} restore latest
++            ```
++          '';
++          type = path;
++        };
++
++        backupService = mkOption {
++          description = ''
++            Name of service backing up the database.
++
++            This script can be ran manually to back up the database:
++
++            ```bash
++            $ systemctl start ${(lib.debug.traceValFn lib.attrNames output.config).backupService.value}
++            ```
++          '';
++          type = str;
++        };
++      };
++    };
++
++    behaviorTest =
++      {
++        providerRoot,
++        extraModules ? [ ],
++      }:
++      {
++        nodes.machine =
++          { config, ... }:
++          {
++            imports = extraModules;
++
++            options.test = {
++              repository = mkOption {
++                type = str;
++                default = "/opt/repository";
++              };
++              username = mkOption {
++                type = str;
++                default = "me";
++              };
++              backupName = mkOption {
++                type = str;
++                default = "db.bck";
++              };
 +            };
 +
-+            systemd.tmpfiles.rules = [
-+              "d '/var/lib/backups/nextcloud' 0750 nextcloud root - -"
++            config = lib.mkMerge [
++              (lib.setAttrByPath providerRoot {
++                consumer = config.services.postgresql.streamingBackup;
++              })
++              {
++                services.postgresql = {
++                  streamingBackup.provider = lib.getAttrFromPath providerRoot;
++
++                  enable = true;
++                  ensureDatabases = [
++                    config.test.username
++                    "testdb"
++                  ];
++                  ensureUsers = [
++                    {
++                      name = config.test.username;
++                      ensureDBOwnership = true;
++                      ensureClauses.login = true;
++                    }
++                  ];
++                };
++                test.backupName = "db.bck";
++                test.username = config.services.postgresql.superUser;
++              }
++              (lib.mkIf (config.test.username != "root") {
++                users.users.${config.test.username} = {
++                  isSystemUser = true;
++                  group = config.test.username;
++                };
++                users.groups.${config.test.username} = { };
++              })
 +            ];
-+            services.restic.backups.nextcloud = {
-+              repository = "/var/lib/backups/nextcloud";
-+              passwordFile = toString (pkgs.writeText "password" "password");
-+              initialize = true;
++          };
 +
-+              fileBackup.consumer = config.services.nextcloud.fileBackup;
-             };
-           };
-       };
-@@ -93,6 +108,9 @@ let
-                   "${test-helpers.rclone} ${test-helpers.check-sample}"
-               )
- 
-+          with subtest("Backup using file backup contract"):
-+              nextcloud.succeed("systemctl start ${nodes.nextcloud.services.nextcloud.fileBackup.output.backupService}")
++        testScript =
++          { nodes, ... }:
++          let
++            cfg = nodes.machine;
++            inherit (lib.getAttrFromPath providerRoot nodes.machine) output;
++          in
++          ''
++            import csv
 +
-           ${
-             if pkgs.lib.isFunction test-helpers.extraTests then
-               test-helpers.extraTests args
++            start_all()
++            machine.wait_for_unit("postgresql.service")
++            machine.wait_for_open_port(5432)
++
++            def peer_cmd(cmd, db="testdb"):
++                return "sudo -u ${cfg.test.username} psql -U ${cfg.test.username} {db} --csv --command \"{cmd}\"".format(cmd=cmd, db=db)
++
++            def query(query):
++                res = machine.succeed(peer_cmd(query))
++                return list(dict(l) for l in csv.DictReader(res.splitlines()))
++
++            def cmp_tables(a, b):
++                for i in range(max(len(a), len(b))):
++                    diff = set(a[i]) ^ set(b[i])
++                    if len(diff) > 0:
++                        raise Exception(i, diff)
++
++            table = [{'name': 'car', 'count': '1'}, {'name': 'lollipop', 'count': '2'}]
++
++            with subtest("create fixture"):
++                machine.succeed(peer_cmd("CREATE TABLE test (name text, count int)"))
++                machine.succeed(peer_cmd("INSERT INTO test VALUES ('car', 1), ('lollipop', 2)"))
++
++                res = query("SELECT * FROM test")
++                cmp_tables(res, table)
++
++            with subtest("backup"):
++                print(machine.succeed("systemctl start ${output.backupService}"))
++
++            with subtest("drop database"):
++                print(machine.succeed(peer_cmd("DROP DATABASE testdb", db="postgres")))
++                machine.fail(peer_cmd("SELECT * FROM test"))
++
++            with subtest("restore"):
++                print(machine.succeed("${output.restoreScript} restore latest"))
++
++            with subtest("check restoration"):
++                res = query("SELECT * FROM test")
++                cmp_tables(res, table)
++          '';
++      };
++  };
++
++  meta.buildDocsInSandbox = false;
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ef8fb3c00617..2ea91fca9962 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -51,6 +51,7 @@
+   ./contracts/default.nix
+   ./contracts/fileBackup.nix
+   ./contracts/secret.nix
++  ./contracts/streamingBackup.nix
+   ./hardware/acpilight.nix
+   ./hardware/all-firmware.nix
+   ./hardware/all-hardware.nix
