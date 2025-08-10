@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.7.30 -> 2025.8.6
-Date: Sun, 10 Aug 2025 13:02:33 +0000
-Message-ID: <432075.merged.1754830953@nixpkgs.nixlore.dev>
-In-Reply-To: <432075@nixpkgs.nixlore.dev>
-References: <432075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.amazonka-test: use src override
+Date: Sun, 10 Aug 2025 13:02:55 +0000
+Message-ID: <432519.r3103617936@nixpkgs.nixlore.dev>
+In-Reply-To: <432519@nixpkgs.nixlore.dev>
+References: <432519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432075
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432519#pullrequestreview-3103617936
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2ce3924c0b8d2fd5ba3834a9414318984d17328.
+Shouldn't you be able to just comment in `amazonka-test` in the list above?
