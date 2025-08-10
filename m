@@ -1,54 +1,57 @@
-From: "Sean-on-Git" <seanr707@tutanota.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tutanota-desktop: 299.250725.1 -> 301.250806.1
-Date: Sun, 10 Aug 2025 11:59:38 +0000
-Message-ID: <432506.patch.df955a9eeffa@nixpkgs.nixlore.dev>
-In-Reply-To: <432506@nixpkgs.nixlore.dev>
-References: <432506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.spectral-cube: 0.6.6 -> 0.6.6-unstable-2025-06-11
+Date: Sun, 10 Aug 2025 11:59:48 +0000
+Message-ID: <432507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432506/commits/df955a9eeffa4a38b6caac8f0148f8d51663cc6e
-X-GitHub-Login: Sean-on-Git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432507
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tutanota-desktop/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bump spectral-cube to an unreleased revision mainly to include https://github.com/radio-astro-tools/spectral-cube/pull/951, which fixes several issues with build and tests. Thanks to this, all 1520 enabled tests are passing on linux-x86_64.
 
-diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index e616657fd66b..91339b405121 100644
---- a/pkgs/by-name/tu/tutanota-desktop/package.nix
-+++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -7,11 +7,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "tutanota-desktop";
--  version = "299.250725.1";
-+  version = "301.250806.1";
- 
-   src = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
--    hash = "sha256-nZ9LdXqGAEeCM/1tzfz0jnq6AyamobmP/vNgJoHjfhs=";
-+    sha256 = "1ab8rnv83vpjvj9a12a3m435f7mjgahmbb0qcdcy4bmgqgaz0wdy";
-   };
- 
-   extraPkgs = pkgs: [ pkgs.libsecret ];
-@@ -34,13 +34,13 @@ appimageTools.wrapType2 rec {
-     allowedVersions = ".+\\.[0-9]{6}\\..+";
-   };
- 
--  meta = {
-+  meta = with lib; {
-     description = "Tuta official desktop client";
-     homepage = "https://tuta.com/";
-     changelog = "https://github.com/tutao/tutanota/releases/tag/tutanota-desktop-release-${version}";
--    license = lib.licenses.gpl3Only;
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = with lib.maintainers; [ ];
-+    license = licenses.gpl3Only;
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    maintainers = [ ];
-     mainProgram = "tutanota-desktop";
-     platforms = [ "x86_64-linux" ];
-   };
+Closes #419536
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432507
+base-commit: aadb3e60ec5d2d9f3222ed58fa33c06df0c82802
