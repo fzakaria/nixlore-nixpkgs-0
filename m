@@ -2,14 +2,14 @@ From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_Request:_jellyfin-tui_1.2.3_=E2=86=92_1.2.4?=
 Date: Sun, 10 Aug 2025 17:44:11 +0000
-Message-ID: <432103.c3172790387@nixpkgs.nixlore.dev>
+Message-ID: <432103.closed.1754847851@nixpkgs.nixlore.dev>
 In-Reply-To: <432103@nixpkgs.nixlore.dev>
 References: <432103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432103#issuecomment-3172790387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432103
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed by https://github.com/NixOS/nixpkgs/pull/432166
+Closed.
