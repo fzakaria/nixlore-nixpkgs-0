@@ -1,41 +1,44 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] python312Packages.netbox-contract: only build for python version of netbox
-Date: Sun, 10 Aug 2025 09:16:44 +0000
-Message-ID: <432472.patch.4db5f3a5b59c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] python313Packages.netbox-contract: 2.3.2 -> 2.4.0
+Date: Sun, 10 Aug 2025 09:16:45 +0000
+Message-ID: <432472.patch.fdb41f7bf14f@nixpkgs.nixlore.dev>
 In-Reply-To: <432472@nixpkgs.nixlore.dev>
 References: <432472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432472/commits/4db5f3a5b59cff356059b603d52f9896711f1e51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432472/commits/fdb41f7bf14fbfb68dbcafcc665a21cdb8328f9e
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2b2728c7774f40d57a19594afab50341ee8a7b20)
+Release notes: https://github.com/mlebreuil/netbox-contract/releases/tag/v2.4.0
+Full changelog: https://github.com/mlebreuil/netbox-contract/compare/v2.3.2...v2.4.0
+
+(cherry picked from commit d3ff75f1dc8b0c05012dbb0d24a68d1b490cd6d6)
 ---
  pkgs/development/python-modules/netbox-contract/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/netbox-contract/default.nix b/pkgs/development/python-modules/netbox-contract/default.nix
-index 852ece1fc516..db29914c2706 100644
+index db29914c2706..273fccee88d9 100644
 --- a/pkgs/development/python-modules/netbox-contract/default.nix
 +++ b/pkgs/development/python-modules/netbox-contract/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  pythonAtLeast,
-+  python,
-   fetchFromGitHub,
-   setuptools,
-   python-dateutil,
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-   version = "2.3.2";
+@@ -10,7 +10,7 @@
+ }:
+ buildPythonPackage rec {
+   pname = "netbox-contract";
+-  version = "2.3.2";
++  version = "2.4.0";
    pyproject = true;
  
--  disabled = pythonAtLeast "3.13";
-+  disabled = python.pythonVersion != netbox.python.pythonVersion;
- 
-   src = fetchFromGitHub {
+   disabled = python.pythonVersion != netbox.python.pythonVersion;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
      owner = "mlebreuil";
+     repo = "netbox-contract";
+     tag = "v${version}";
+-    hash = "sha256-e3N0m+oj2CMUXwI4dF/tXA+Lz+9+ZlbJAy+zHoRDNtw=";
++    hash = "sha256-duA53cuJ3q6CRp239xNMXQhGZHGn7IBIGNLoxt7hZh8=";
+   };
+ 
+   build-system = [ setuptools ];
