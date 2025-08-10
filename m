@@ -1,29 +1,23 @@
-From: "vinnybod" <vinnybod@users.noreply.github.com>
+From: "s0ssh" <s0ssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] empire-compiler: init at 0.3.3
-Date: Sun, 10 Aug 2025 18:36:50 +0000
-Message-ID: <432397.rc2265394297@nixpkgs.nixlore.dev>
-In-Reply-To: <432397.rc2265121129@nixpkgs.nixlore.dev>
-References: <432397@nixpkgs.nixlore.dev> <432397.rc2265121129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] tutanota-desktop: 277.250414.1 -> 301.250806.1, adopt by s0ssh
+Date: Sun, 10 Aug 2025 18:40:20 +0000
+Message-ID: <432112.c3172820805@nixpkgs.nixlore.dev>
+In-Reply-To: <432112@nixpkgs.nixlore.dev>
+References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432397#discussion_r2265394297
-X-GitHub-Login: vinnybod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112#issuecomment-3172820805
+X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/empire-compiler/package.nix b/pkgs/by-name/em/empire-compiler/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  dotnet-runtime = dotnetCorePackages.aspnetcore_9_0;
-> +  nugetDeps = ./deps.json;
-> +
-> +  projectFile = "EmpireCompiler/EmpireCompiler.csproj";
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/BC-SECURITY/Empire-Compiler";
-> +    description = "The Empire Compiler started as the compiler of the Covenant project. It has since evolved to be an integral part of the Empire framework, aiding in the dynamic compilation and obfuscation of payloads.";
+> 1. DO NOT target `nixos-*` branches: they are automatically populated by Hydra. Target `master` (for new content), `release-YY.MM` (for backports to stable) or `staging`/`staging-YY.MM` (the counterparts of the former two, specifically for mass-rebuild changes).
+> 
+>     2. PR titles adhere to the same conventions as commit titles. Your should be named `tutanota-desktop: 277.250414.1 -> 301.250806.1, adopt by s0ssh`.
+> 
+>     3. Speaking of adopting while updating: this PR should consist of 3 commits -- version bump > new maintainer entry > add to `meta.maintainers` (the exact order doesn't matter much, just make sure that the `maintainers: add s0ssh` should precede `tutanota-desktop: add s0ssh to maintainers`)
 
-```C# Compiler for Empire```
+Understood, thank you for bearing with me, since it's my first time contributing to nixpkgs. I've gone ahead and rebased the parent branch to `release-25.05`, changed the PR title, and split my changes into the commits as you described.
 
-@fzakaria
+Let me know if there's anything else I should do for this PR (or look out for in the future). Thanks! =)
