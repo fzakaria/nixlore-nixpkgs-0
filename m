@@ -1,37 +1,27 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] auto-rebase: add -f to the filter-branch invocation
-Date: Sun, 10 Aug 2025 12:26:12 +0000
-Message-ID: <432514.patch.b5f59f805bda@nixpkgs.nixlore.dev>
-In-Reply-To: <432514@nixpkgs.nixlore.dev>
-References: <432514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc.910.ghc-lib{,-parser,-parser-ex}: 9.10.2.20250515 -> 9.12.2.20250421
+Date: Sun, 10 Aug 2025 12:26:25 +0000
+Message-ID: <432505.rc2265262163@nixpkgs.nixlore.dev>
+In-Reply-To: <432505.rc2265252613@nixpkgs.nixlore.dev>
+References: <432505@nixpkgs.nixlore.dev> <432505.rc2265252613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432514/commits/b5f59f805bdab8d74c1a5ec0b9f06e740e6981d2
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432505#discussion_r2265262163
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...because it tells me to do so:
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+> @@ -77,9 +77,9 @@ in
+> [...]
+>    fourmolu = doDistribute self.fourmolu_0_16_0_0;
+>    # https://github.com/digital-asset/ghc-lib/issues/600
+> -  ghc-lib = doDistribute self.ghc-lib_9_10_2_20250515;
+> -  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_10_2_20250515;
+> -  ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_10_0_0;
+> +  ghc-lib = doDistribute super.ghc-lib;
+> +  ghc-lib-parser = doDistribute super.ghc-lib-parser;
+> +  ghc-lib-parser-ex = doDistribute super.ghc-lib-parser-ex;
 
-    + git filter-branch --parent-filter 'sed '\''s/2140bf39e41767f25a395d20fb0d5698b8934b33/374e6bcc403e02a35e07b650463c01a52b13a7c8/'\''' --tree-filter 'nix-shell --run treefmt' 374e6bcc403e02a35e07b650463c01a52b13a7c8..HEAD
-    Cannot create a new backup.
-    A previous backup already exists in refs/original/
-    Force overwriting the backup with -f
----
- maintainers/scripts/auto-rebase/run.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/maintainers/scripts/auto-rebase/run.sh b/maintainers/scripts/auto-rebase/run.sh
-index 1a8ad98c3723..65b7a9d16fb3 100755
---- a/maintainers/scripts/auto-rebase/run.sh
-+++ b/maintainers/scripts/auto-rebase/run.sh
-@@ -45,7 +45,7 @@ for line in "${autoLines[@]}"; do
-     #   commit is unchanged. This is why the following is also necessary:
-     # - The tree filter runs the command on each of our own commits,
-     #   effectively reapplying it.
--    FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch \
-+    FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f \
-         --parent-filter "sed 's/$parent/$autoCommit/'" \
-         --tree-filter "$autoCmd" \
-         "$autoCommit"..HEAD
+`nix build .#haskellPackages.ghc-syntax-highlighter` worked, so pushed just the removal of these lines 👍
