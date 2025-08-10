@@ -1,53 +1,40 @@
-From: "ZachDavies" <ZachDavies@users.noreply.github.com>
+From: "ZachDavies" <zdmalta@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bolt-launcher: 0.18.0 -> 0.19.0
-Date: Sun, 10 Aug 2025 09:26:19 +0000
-Message-ID: <432475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bolt-launcher: 0.18.0 -> 0.19.0
+Date: Sun, 10 Aug 2025 09:26:20 +0000
+Message-ID: <432475.patch.b8ff62868b1b@nixpkgs.nixlore.dev>
+In-Reply-To: <432475@nixpkgs.nixlore.dev>
+References: <432475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432475/commits/b8ff62868b1baa365417f18e6b384299370ff2f1
 X-GitHub-Login: ZachDavies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/Adamcake/Bolt/releases/tag/0.19.0
 ---
+ pkgs/by-name/bo/bolt-launcher/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432475
-base-commit: 675d8fcda574621bbe796bb0989e669ce555305b
+diff --git a/pkgs/by-name/bo/bolt-launcher/package.nix b/pkgs/by-name/bo/bolt-launcher/package.nix
+index 9e2ee2549e09..e524920e0918 100644
+--- a/pkgs/by-name/bo/bolt-launcher/package.nix
++++ b/pkgs/by-name/bo/bolt-launcher/package.nix
+@@ -38,14 +38,14 @@ in
+ let
+   bolt = stdenv.mkDerivation (finalAttrs: {
+     pname = "bolt-launcher";
+-    version = "0.18.0";
++    version = "0.19.0";
+ 
+     src = fetchFromGitHub {
+       owner = "AdamCake";
+       repo = "bolt";
+       tag = finalAttrs.version;
+       fetchSubmodules = true;
+-      hash = "sha256-S9SZ9UfohEHfwmXmHsTeSW45BHTJA4wPdFQXsX3Pk34=";
++      hash = "sha256-RTLlNB6eiesXZayC69hpnXQsAgmPuaJTC+18Q6KzAP0=";
+     };
+ 
+     nativeBuildInputs = [
