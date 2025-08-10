@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automatic-timezoned: 2.0.84 -> 2.0.85
-Date: Sun, 10 Aug 2025 13:53:32 +0000
-Message-ID: <432427.merged.1754834012@nixpkgs.nixlore.dev>
-In-Reply-To: <432427@nixpkgs.nixlore.dev>
-References: <432427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.13 -> 1.39.14
+Date: Sun, 10 Aug 2025 13:53:37 +0000
+Message-ID: <432502.r3103633919@nixpkgs.nixlore.dev>
+In-Reply-To: <432502@nixpkgs.nixlore.dev>
+References: <432502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432427
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432502#pullrequestreview-3103633919
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7450cd06f82c2e117174892fbfa46cab29b46d91.
+Approved.
+
+Tested the binary, looks good!
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
