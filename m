@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.catppuccin: 2.4.1 -> 2.5.0
-Date: Sun, 10 Aug 2025 09:43:54 +0000
-Message-ID: <431087.merged.1754819034@nixpkgs.nixlore.dev>
-In-Reply-To: <431087@nixpkgs.nixlore.dev>
-References: <431087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dte: init at 1.11.1
+Date: Sun, 10 Aug 2025 09:49:40 +0000
+Message-ID: <431127.r3103557977@nixpkgs.nixlore.dev>
+In-Reply-To: <431127@nixpkgs.nixlore.dev>
+References: <431127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431087
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431127#pullrequestreview-3103557977
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cce18966bbcc56d6dd046d3487aeebf5a39bae2.
+Approved.
+
+I don't like the overriding trap but otherwise looks good to me
+
+Reviewed-by: axelkar <axelkar@users.noreply.github.com>
