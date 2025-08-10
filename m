@@ -1,42 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "VlaDexa" <VlaDexa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdq: 0.7.2 -> 0.9.0
-Date: Sun, 10 Aug 2025 22:01:45 +0000
-Message-ID: <432641.patch.1600a25badd6@nixpkgs.nixlore.dev>
-In-Reply-To: <432641@nixpkgs.nixlore.dev>
-References: <432641@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_cloudflared_2025.7.0_=E2=86=92_2025.8.0?=
+Date: Sun, 10 Aug 2025 22:04:41 +0000
+Message-ID: <432642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432641/commits/1600a25badd64b093f5b3408a5a0cf93dbc05cb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432642
+X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdq/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/md/mdq/package.nix b/pkgs/by-name/md/mdq/package.nix
-index 55a7cb47ad53..046b1a37a8bb 100644
---- a/pkgs/by-name/md/mdq/package.nix
-+++ b/pkgs/by-name/md/mdq/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdq";
--  version = "0.7.2";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "yshavit";
-     repo = "mdq";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QGva+yuiNwez8z9j4SL8vpcHdUm8nxRFn+6WiZgdWjQ=";
-+    hash = "sha256-Ys5Ol/j4IZ4SNp6TjryfHCIgWoEu3ToNp7ffiTZp5BE=";
-   };
- 
--  cargoHash = "sha256-k+St07jA+F+c4md9OzFiDp9idie6zoNI65HEQ2JqynM=";
-+  cargoHash = "sha256-fwFi/OYlTqRuDDE2TKuvf9T7u0hLyrDejhOwjFDYHAk=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+- Unstable (25.11)
+
+### Package name
+
+cloudflared
+
+### Upstream version
+
+2025.8.0
+
+### Nixpkgs version
+
+2025.7.0
+
+### Changelog
+
+https://github.com/cloudflare/cloudflared/releases/tag/2025.8.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@bbigras
+@enorris
+@thoughtpolice
+@piperswe
+@qjoly
+@wrbbz
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/432642
