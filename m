@@ -1,15 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos: allow more things to be disabled
-Date: Sun, 10 Aug 2025 17:49:52 +0000
-Message-ID: <429695.merged.1754848192@nixpkgs.nixlore.dev>
-In-Reply-To: <429695@nixpkgs.nixlore.dev>
-References: <429695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] systemd: remove bash
+Date: Sun, 10 Aug 2025 18:24:49 +0000
+Message-ID: <429972.r3103709866@nixpkgs.nixlore.dev>
+In-Reply-To: <429972@nixpkgs.nixlore.dev>
+References: <429972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429695
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429972#pullrequestreview-3103709866
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bb040fae871ed638a64e4da7c76e3b8674d3e63.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
