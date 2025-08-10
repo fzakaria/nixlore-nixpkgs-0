@@ -1,43 +1,27 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibletime: 3.0.3 -> 3.1.1
-Date: Sun, 10 Aug 2025 12:44:14 +0000
-Message-ID: <432515.c3172603865@nixpkgs.nixlore.dev>
-In-Reply-To: <432515@nixpkgs.nixlore.dev>
-References: <432515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 9menu: unstable-2021-02-24 -> 1.11, add update script
+Date: Sun, 10 Aug 2025 12:46:41 +0000
+Message-ID: <432501.c3172605513@nixpkgs.nixlore.dev>
+In-Reply-To: <432501@nixpkgs.nixlore.dev>
+References: <432501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432515#issuecomment-3172603865
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432501#issuecomment-3172605513
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#432515](https://github.com/NixOS/nixpkgs/pull/432515)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 432515`
-
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/16861386498
+Command: `nixpkgs-review pr 432501`
+Commit: `be8b69d18518ce5ac4c906826837180e0678f0e5`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- bibletime
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bibletime
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- _9menu
