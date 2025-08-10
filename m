@@ -1,15 +1,15 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_6_12_hardened.dddvb: 0.9.38-pre.6 -> 0.9.40
-Date: Sun, 10 Aug 2025 13:04:33 +0000
-Message-ID: <428582.c3172617641@nixpkgs.nixlore.dev>
-In-Reply-To: <428582@nixpkgs.nixlore.dev>
-References: <428582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixseparatedebuginfod2: init package and module
+Date: Sun, 10 Aug 2025 13:46:24 +0000
+Message-ID: <428845.merged.1754833584@nixpkgs.nixlore.dev>
+In-Reply-To: <428845@nixpkgs.nixlore.dev>
+References: <428845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428582#issuecomment-3172617641
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428845
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased
+Merged into master as 63c4ed7e64fa9cf2829641b0ccbb53d7b48de2a9.
