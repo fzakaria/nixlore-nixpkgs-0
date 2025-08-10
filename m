@@ -1,17 +1,25 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] spirv-llvm-translator: update all versions, support LLVM 20 and 21
-Date: Sun, 10 Aug 2025 14:15:46 +0000
-Message-ID: <432015.c3172664877@nixpkgs.nixlore.dev>
-In-Reply-To: <432015@nixpkgs.nixlore.dev>
-References: <432015@nixpkgs.nixlore.dev>
+Subject: Re: gzdoom: some sounds are silent with BrutalDoom
+Date: Sun, 10 Aug 2025 14:19:47 +0000
+Message-ID: <431792.c3172667378@nixpkgs.nixlore.dev>
+In-Reply-To: <431792@nixpkgs.nixlore.dev>
+References: <431792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432015#issuecomment-3172664877
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431792#issuecomment-3172667378
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLVM 14-21 all build now.
+Well, I've found some errors in the Debug build:
+`You are using an unsupported OpenAL implementation` – during initialization. And...
 
-LLVM 21 requires a small workaround, as they need a nightly version of SPIRV-Headers. I've made it a conditional, so that once a new SPIRV-Headers version is released, it'll use that instead of the nightly
+```
+>>>> Received AL error Received AL Invalid Operation (0xa004), oalsound. cpp: 226
+>>>> Received AL error Received AL Invalid Operation (0xa004), oalsound. cpp: 1006
+>>>> Received AL error Received AL Invalid Operation (0xa004), oalsound. cpp: 1006
+>>>> Received AL error Received AL Invalid Operation (0xa004), oalsound. cpp: 1006
+>>>> Received AL error Received AL Invalid Operation (0xa004), oalsound. cpp: 1006
+```
+...while trying to play certain sound
