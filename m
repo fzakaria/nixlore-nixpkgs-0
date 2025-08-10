@@ -1,40 +1,47 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] mbedtls: restore patch to fix build on aarch64
-Date: Sun, 10 Aug 2025 10:36:12 +0000
-Message-ID: <432489.patch.3a115015cc8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] grafana: cherry-pick patch to fix build
+Date: Sun, 10 Aug 2025 10:36:13 +0000
+Message-ID: <432489.patch.2063bba9bddf@nixpkgs.nixlore.dev>
 In-Reply-To: <432489@nixpkgs.nixlore.dev>
 References: <432489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489/commits/3a115015cc8bb9aaa3d4e0f8b686289b87dc8a1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489/commits/2063bba9bddf20a2e57f640eac9da69b3419bd22
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still necessary on aarch64.
+Not entirely sure why it broke now, but this fixes it.
 ---
- pkgs/development/libraries/mbedtls/3.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/servers/monitoring/grafana/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/libraries/mbedtls/3.nix b/pkgs/development/libraries/mbedtls/3.nix
-index 1713280f2123..05793b55d070 100644
---- a/pkgs/development/libraries/mbedtls/3.nix
-+++ b/pkgs/development/libraries/mbedtls/3.nix
-@@ -3,4 +3,16 @@
- callPackage ./generic.nix {
-   version = "3.6.4";
-   hash = "sha256-y5YqKtjW4IXyIZkoJvwCGC4scx0qdeV40rynHza4NUE=";
-+
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index a4cf06a4f8d5..b8ba563931b7 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildGoModule,
+   fetchFromGitHub,
++  fetchpatch,
+   removeReferencesTo,
+   tzdata,
+   wire,
+@@ -56,6 +57,15 @@ buildGoModule rec {
+     hash = "sha256-yraCuPLe68ryCgFzOZPL1H/JYynEvxijjgxMmQvcPZE=";
+   };
+ 
++  # Fix build
++  # FIXME: remove in next update
 +  patches = [
-+    # Fixes the build with GCC 14 on aarch64.
-+    #
-+    # See:
-+    # * <https://github.com/openwrt/openwrt/pull/15479>
-+    # * <https://github.com/Mbed-TLS/mbedtls/issues/9003>
-+    (fetchurl {
-+      url = "https://raw.githubusercontent.com/openwrt/openwrt/52b6c9247997e51a97f13bb9e94749bc34e2d52e/package/libs/mbedtls/patches/100-fix-gcc14-build.patch";
-+      hash = "sha256-20bxGoUHkrOEungN3SamYKNgj95pM8IjbisNRh68Wlw=";
++    (fetchpatch {
++      url = "https://github.com/grafana/grafana/commit/21f305c6a0e242463f5219cc6944fb880ea809f0.patch";
++      hash = "sha256-sXooRlnKY5ax0+1CPhy4zxDQtDGspbSdOoHHciqLTD8=";
 +    })
 +  ];
- }
++
+   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
+   env = {
+     CYPRESS_INSTALL_BINARY = 0;
