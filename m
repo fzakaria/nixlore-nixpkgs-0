@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] mangojuice: 0.8.5 -> 0.8.6
-Date: Sun, 10 Aug 2025 10:22:26 +0000
-Message-ID: <432483.patch.31b395d107b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] lunatask: 2.1.2 -> 2.1.3
+Date: Sun, 10 Aug 2025 10:22:27 +0000
+Message-ID: <432483.patch.8dfda4eb6eb2@nixpkgs.nixlore.dev>
 In-Reply-To: <432483@nixpkgs.nixlore.dev>
 References: <432483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/31b395d107b5cdc9847f9c2eb0ff000829190b6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/8dfda4eb6eb2353055d7640916e64804c4e87127
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 69cec1b8e2ac5dc65f4ee7aa867e7cd40ab6bc4a)
+(cherry picked from commit 25c68589093b46eea64bae6671d641a0728ae99d)
 ---
- pkgs/by-name/ma/mangojuice/package.nix | 4 ++--
+ pkgs/by-name/lu/lunatask/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mangojuice/package.nix b/pkgs/by-name/ma/mangojuice/package.nix
-index f11a268a7a99..4f98f7961fff 100644
---- a/pkgs/by-name/ma/mangojuice/package.nix
-+++ b/pkgs/by-name/ma/mangojuice/package.nix
-@@ -25,13 +25,13 @@
+diff --git a/pkgs/by-name/lu/lunatask/package.nix b/pkgs/by-name/lu/lunatask/package.nix
+index 440c8047ae79..9b10af3ab239 100644
+--- a/pkgs/by-name/lu/lunatask/package.nix
++++ b/pkgs/by-name/lu/lunatask/package.nix
+@@ -6,12 +6,12 @@
  }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mangojuice";
--  version = "0.8.5";
-+  version = "0.8.6";
  
-   src = fetchFromGitHub {
-     owner = "radiolamp";
-     repo = "mangojuice";
-     tag = finalAttrs.version;
--    hash = "sha256-pqtzNJBMoKbF48JoIrbcJX78S+e3tb+otiG85YbBKYk=";
-+    hash = "sha256-EVjKO+03o8es2t2/K1QuUIhXey7+2VNF37yXiMrv4o4=";
+ let
+-  version = "2.1.2";
++  version = "2.1.3";
+   pname = "lunatask";
+ 
+   src = fetchurl {
+     url = "https://github.com/lunatask/lunatask/releases/download/v${version}/Lunatask-${version}.AppImage";
+-    hash = "sha256-MjzqoLPtTspLowDO3MV0joGoYuxjybuExC1h03AayB0=";
++    hash = "sha256-kVNuCtUyY8UkalXlIpfenjB4JApDZVabawLOhFxToyY=";
    };
  
-   patches = [
+   appimageContents = appimageTools.extract {
