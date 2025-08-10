@@ -1,40 +1,33 @@
-From: "adeci" <alex.decious@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-install: add root directory ownership check
-Date: Sun, 10 Aug 2025 00:34:09 +0000
-Message-ID: <432399.patch.c60ca373d5ee@nixpkgs.nixlore.dev>
-In-Reply-To: <432399@nixpkgs.nixlore.dev>
-References: <432399@nixpkgs.nixlore.dev>
+Subject: Re: frigate: preset-vulkan requires ffmpeg-full
+Date: Sun, 10 Aug 2025 00:37:04 +0000
+Message-ID: <432298.c3172264218@nixpkgs.nixlore.dev>
+In-Reply-To: <432298@nixpkgs.nixlore.dev>
+References: <432298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432399/commits/c60ca373d5ee0b21fd15dd2699f0c3fd261981a5
-X-GitHub-Login: adeci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432298#issuecomment-3172264218
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prevents installation when mount point is not owned by root:root, which can cause systemd warnings and session failures.
+Could be shaderc, which is apparently a more modern alternative to glslang.
 
-Fixes #432261
----
- pkgs/by-name/ni/nixos-install/nixos-install.sh | 8 ++++++++
- 1 file changed, 8 insertions(+)
+```patch
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 76bd9e39a938..0de1a0ca15ef 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -126,7 +126,7 @@
+   withRubberband ? withFullDeps && withGPL && !stdenv.hostPlatform.isFreeBSD, # Rubberband filter
+   withSamba ? withFullDeps && !stdenv.hostPlatform.isDarwin && withGPLv3, # Samba protocol
+   withSdl2 ? withSmallDeps,
+-  withShaderc ? withFullDeps && !stdenv.hostPlatform.isDarwin && lib.versionAtLeast version "5.0",
++  withShaderc ? withHeadlessDeps && !stdenv.hostPlatform.isDarwin && lib.versionAtLeast version "5.0",
+   withShine ? withFullDeps, # Fixed-point MP3 encoding
+   withSnappy ? withFullDeps, # Snappy compression, needed for hap encoding
+   withSoxr ? withHeadlessDeps, # Resampling via soxr
+```
 
-diff --git a/pkgs/by-name/ni/nixos-install/nixos-install.sh b/pkgs/by-name/ni/nixos-install/nixos-install.sh
-index 2a592223a921..b15103c5ce14 100755
---- a/pkgs/by-name/ni/nixos-install/nixos-install.sh
-+++ b/pkgs/by-name/ni/nixos-install/nixos-install.sh
-@@ -122,6 +122,14 @@ while [[ "$checkPath" != "/" ]]; do
-     checkPath="$(dirname "$checkPath")"
- done
- 
-+# Check if the mount point root directory is owned by root
-+if [[ "$(stat -c '%u:%g' "$mountPoint")" != "0:0" ]]; then
-+    echo "$0: $mountPoint is not owned by root:root (owned by $(stat -c '%U:%G' "$mountPoint"))"
-+    echo "$0: installation root directory must be owned by root to avoid system issues"
-+    echo "$0: run 'sudo chown root:root $mountPoint' to fix this"
-+    exit 1
-+fi
-+
- # Verify that user is not trying to use attribute building and flake
- # at the same time
- if [[ -z $buildingAttribute && -n $flake ]]; then
+This increases the closure size of ffmpeg-headless by from 288.2 MiB to 300.82 MiB.
