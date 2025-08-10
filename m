@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] agdaPackages.standard-library: 2.2-unstable-2025-07-03 -> 2.3
-Date: Sun, 10 Aug 2025 14:40:13 +0000
-Message-ID: <430358.closed.1754836813@nixpkgs.nixlore.dev>
+Date: Sun, 10 Aug 2025 14:40:14 +0000
+Message-ID: <430358.reopened.1754836814@nixpkgs.nixlore.dev>
 In-Reply-To: <430358@nixpkgs.nixlore.dev>
 References: <430358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
