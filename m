@@ -1,28 +1,39 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cemu-ti: platform changes
+Subject: [PATCH 010/100] easyeffects: 7.2.4 -> 7.2.5
 Date: Sun, 10 Aug 2025 10:22:25 +0000
-Message-ID: <432217.rc2265217987@nixpkgs.nixlore.dev>
-In-Reply-To: <432217.rc2264687563@nixpkgs.nixlore.dev>
-References: <432217@nixpkgs.nixlore.dev> <432217.rc2264687563@nixpkgs.nixlore.dev>
+Message-ID: <432483.patch.2a49f2183e40@nixpkgs.nixlore.dev>
+In-Reply-To: <432483@nixpkgs.nixlore.dev>
+References: <432483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432217#discussion_r2265217987
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/2a49f2183e40db38aa40522f125420f0fafce809
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/cemu-ti/default.nix b/pkgs/applications/science/math/cemu-ti/default.nix
-> @@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
->        "x86_64-linux"
->        "x86_64-darwin"
->        "aarch64-linux"
-> +      "aarch64-darwin"
+(cherry picked from commit d4bbd6814a5f9988d1cd43abca69a43e124fe81b)
+---
+ pkgs/by-name/ea/easyeffects/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-We are building from source, right? So it doesn't really matter much whether upstream provides builds for other platforms or not.
-
-Listing these platforms explicitly should only really be done when there are reasons inherent in the project that will only make these supported on these specific architectures. If that's not the case, then just set `lib.platforms.unix`.
-
-There is no expectation of "this should work with all unix platforms" connected to it, far from it. Everyone on a non-tier-1 platform (the 4 you have here) will need to work around many other issues anyway.
-
-TLDR: Let's change it to `lib.platforms.unix`.
+diff --git a/pkgs/by-name/ea/easyeffects/package.nix b/pkgs/by-name/ea/easyeffects/package.nix
+index 49db81c475b9..b3d361149720 100644
+--- a/pkgs/by-name/ea/easyeffects/package.nix
++++ b/pkgs/by-name/ea/easyeffects/package.nix
+@@ -48,13 +48,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "easyeffects";
+-  version = "7.2.4";
++  version = "7.2.5";
+ 
+   src = fetchFromGitHub {
+     owner = "wwmm";
+     repo = "easyeffects";
+     tag = "v${version}";
+-    hash = "sha256-C+zorQ7AFx72eOHUtjCHB2/1i1gnAoSMfEB+dWJIXHM=";
++    hash = "sha256-w3Mb13LOSF8vgcdJrqbesLqyyilI5AoA19jFquE5lEw=";
+   };
+ 
+   nativeBuildInputs = [
