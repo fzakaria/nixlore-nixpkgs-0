@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ghc{865,8107,902,924,963,984}Binary:_don?= =?utf-8?q?=E2=80=99t_depend_on_`gcc`_on_Darwin?=
-Date: Sun, 10 Aug 2025 06:50:19 +0000
-Message-ID: <431237.merged.1754808619@nixpkgs.nixlore.dev>
-In-Reply-To: <431237@nixpkgs.nixlore.dev>
-References: <431237@nixpkgs.nixlore.dev>
+Subject: Re: ollama: build failure (regression) on aarch64-darwin
+Date: Sun, 10 Aug 2025 07:50:36 +0000
+Message-ID: <431464.c3172446933@nixpkgs.nixlore.dev>
+In-Reply-To: <431464@nixpkgs.nixlore.dev>
+References: <431464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431237
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431464#issuecomment-3172446933
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e689c11edb09ccedc9aec4371e8f5ca7ec80371e.
+> Pretty sure it's an issue with Nix. The proposed patch also breaks `gpt-oss` models.
+> 
+> When building without Nix, all the test pass fine, and `gpt-oss` models work when running through `go run . serve`.
+
+Could you provide the go version you are using on both?
