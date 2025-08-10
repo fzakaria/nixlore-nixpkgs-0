@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka: 33.2.7 -> 33.2.8
-Date: Sun, 10 Aug 2025 14:56:14 +0000
-Message-ID: <432542.patch.dd3890a451e7@nixpkgs.nixlore.dev>
-In-Reply-To: <432542@nixpkgs.nixlore.dev>
-References: <432542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plus-jakarta-sans: init at 2.7.1
+Date: Sun, 10 Aug 2025 14:56:34 +0000
+Message-ID: <432478.r3103654089@nixpkgs.nixlore.dev>
+In-Reply-To: <432478@nixpkgs.nixlore.dev>
+References: <432478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432542/commits/dd3890a451e7f2d2b9faad5060cdf7545947e20a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432478#pullrequestreview-3103654089
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/io/iosevka/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/io/iosevka/package.nix b/pkgs/by-name/io/iosevka/package.nix
-index 0d27d83a06b1..ad3ede680110 100644
---- a/pkgs/by-name/io/iosevka/package.nix
-+++ b/pkgs/by-name/io/iosevka/package.nix
-@@ -56,16 +56,16 @@ assert (extraParameters != null) -> set != null;
- 
- buildNpmPackage rec {
-   pname = "Iosevka${toString set}";
--  version = "33.2.7";
-+  version = "33.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "be5invis";
-     repo = "iosevka";
-     rev = "v${version}";
--    hash = "sha256-LS4c79/QmBSgsgSY/Tddmf2M6U0LcISMapnWK7Eu1Ak=";
-+    hash = "sha256-rHkIvfS20A0cvFBcLfFLAvcVVF5BgbtMdDxMvwH0B+I=";
-   };
- 
--  npmDepsHash = "sha256-DyExvgNJBRlz8iVezlrJfTyobK0L6CMQN+gIMGoYYrw=";
-+  npmDepsHash = "sha256-PYzNg5gduwtwc99GyatXnmHCh9mpAulz43Ehdle0rAM=";
- 
-   nativeBuildInputs = [
-     remarshal
+Alright, fonts are simple enough. Thanks a lot for the contribution :pray:
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
