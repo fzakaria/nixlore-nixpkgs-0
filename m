@@ -1,37 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] ledger-live-desktop: 2.117.0 -> 2.118.1
-Date: Sun, 10 Aug 2025 10:22:40 +0000
-Message-ID: <432483.patch.d9c28e5b58e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] ledger-live-desktop: 2.118.1 -> 2.120.1
+Date: Sun, 10 Aug 2025 10:22:41 +0000
+Message-ID: <432483.patch.ec15f99cd4d4@nixpkgs.nixlore.dev>
 In-Reply-To: <432483@nixpkgs.nixlore.dev>
 References: <432483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/d9c28e5b58e710f152794e1c9698890ebf80e2a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/ec15f99cd4d4cc3033fe6e5f129cc297290c824a
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc9cfb3f1d6dda969536c167916fd5b7521f9ac3)
+(cherry picked from commit 18ccbfa9214d24cfd02b7c8488e07dc25cad27e7)
 ---
  pkgs/by-name/le/ledger-live-desktop/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/le/ledger-live-desktop/package.nix b/pkgs/by-name/le/ledger-live-desktop/package.nix
-index 6a976383dff5..d62fdcda95da 100644
+index d62fdcda95da..c94bb46d7d32 100644
 --- a/pkgs/by-name/le/ledger-live-desktop/package.nix
 +++ b/pkgs/by-name/le/ledger-live-desktop/package.nix
 @@ -8,11 +8,11 @@
  
  let
    pname = "ledger-live-desktop";
--  version = "2.117.0";
-+  version = "2.118.1";
+-  version = "2.118.1";
++  version = "2.120.1";
  
    src = fetchurl {
      url = "https://download.live.ledger.com/${pname}-${version}-linux-x86_64.AppImage";
--    hash = "sha256-YcnTJFbkbPTr9ZfiOEnN1oHjTMl9S2XsJyMxozPXxa8=";
-+    hash = "sha256-FG1vlcLUjQpXfoEczvTOyqLFuCYU/72KeAdsg/SMjLQ=";
+-    hash = "sha256-FG1vlcLUjQpXfoEczvTOyqLFuCYU/72KeAdsg/SMjLQ=";
++    hash = "sha256-zr+m0ytG5wcdI6IvCklpcQVmiaTUaQb5a90lRl1+YxQ=";
    };
  
    appimageContents = appimageTools.extractType2 {
