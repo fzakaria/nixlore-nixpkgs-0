@@ -1,15 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 33.2.7 -> 33.2.8
-Date: Sun, 10 Aug 2025 20:48:29 +0000
-Message-ID: <432542.merged.1754858909@nixpkgs.nixlore.dev>
-In-Reply-To: <432542@nixpkgs.nixlore.dev>
-References: <432542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Contracts RFC 189
+Date: Sun, 10 Aug 2025 20:49:31 +0000
+Message-ID: <432529.rc2265435282@nixpkgs.nixlore.dev>
+In-Reply-To: <432529.patch.f2f49e34d0de@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev> <432529.patch.f2f49e34d0de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432542
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2265435282
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b670304b2dc59c1044bb4b8cd28e0e9c61a2ede8.
+> diff --git a/nixos/modules/contracts/default.nix b/nixos/modules/contracts/default.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +                };
+> +              });
+> +            };
+> +            provider = mkOption {
+> +              description = ''
+> +                Provider type for a contract.
+> +
+> +                This option is setup automatically, define instead the `input` and `output` options.
+
+```suggestion
+                This option is set up automatically, define instead the `input` and `output` options.
+```
