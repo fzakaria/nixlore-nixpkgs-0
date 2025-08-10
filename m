@@ -1,10 +1,12 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] auto-rebase: add -f to the filter-branch invocation
-Date: Sun, 10 Aug 2025 12:26:11 +0000
-Message-ID: <432514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] auto-rebase: add -f to the filter-branch invocation
+Date: Sun, 10 Aug 2025 12:26:12 +0000
+Message-ID: <432514.patch.b5f59f805bda@nixpkgs.nixlore.dev>
+In-Reply-To: <432514@nixpkgs.nixlore.dev>
+References: <432514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432514/commits/b5f59f805bdab8d74c1a5ec0b9f06e740e6981d2
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,48 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 ...because it tells me to do so:
 
-    + git filter-branch --parent-filter 'sed '\''s/2140bf39e41767f25a395d20fb0d5698b8934b33/374e6bcc403e02a35e07b650463c01a52b13a7c8/'\''' --tree-filter 'nix-shell --run treefmt' 374e6bcc403e02a35e07b650463c01a52b13a7c8..HEAD Cannot create a new backup. A previous backup already exists in refs/original/ Force overwriting the backup with -f
-
-If this is the wrong thing to do, feel free to propose a better solution. I just want this to work somewhat reliably.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+    + git filter-branch --parent-filter 'sed '\''s/2140bf39e41767f25a395d20fb0d5698b8934b33/374e6bcc403e02a35e07b650463c01a52b13a7c8/'\''' --tree-filter 'nix-shell --run treefmt' 374e6bcc403e02a35e07b650463c01a52b13a7c8..HEAD
+    Cannot create a new backup.
+    A previous backup already exists in refs/original/
+    Force overwriting the backup with -f
 ---
+ maintainers/scripts/auto-rebase/run.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432514
-base-commit: aadb3e60ec5d2d9f3222ed58fa33c06df0c82802
+diff --git a/maintainers/scripts/auto-rebase/run.sh b/maintainers/scripts/auto-rebase/run.sh
+index 1a8ad98c3723..65b7a9d16fb3 100755
+--- a/maintainers/scripts/auto-rebase/run.sh
++++ b/maintainers/scripts/auto-rebase/run.sh
+@@ -45,7 +45,7 @@ for line in "${autoLines[@]}"; do
+     #   commit is unchanged. This is why the following is also necessary:
+     # - The tree filter runs the command on each of our own commits,
+     #   effectively reapplying it.
+-    FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch \
++    FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f \
+         --parent-filter "sed 's/$parent/$autoCommit/'" \
+         --tree-filter "$autoCmd" \
+         "$autoCommit"..HEAD
