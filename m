@@ -1,12 +1,12 @@
 From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fex: update to qt6, make qt optional
-Date: Sun, 10 Aug 2025 04:48:10 +0000
-Message-ID: <432411.rc2265112178@nixpkgs.nixlore.dev>
+Date: Sun, 10 Aug 2025 04:50:48 +0000
+Message-ID: <432411.rc2265112869@nixpkgs.nixlore.dev>
 In-Reply-To: <432411.rc2265107441@nixpkgs.nixlore.dev>
 References: <432411@nixpkgs.nixlore.dev> <432411.rc2265107441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432411#discussion_r2265112178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432411#discussion_r2265112869
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ]
 > +  );
 
-It's for when `qtPackages` is `qt5`, not `qt6`. So that building both with `qtPackages = qt6` and `qtPackages = qt5` works. The `qtquickcontrols{2}` aren't needed on qt6. `qt6.qt5compat` isn't needed when building native qt6 either.
+But since `qt5` is being dropped anyway it doesn't matter. I wanted to keep `qt5` as an option for compatibility, but since it's not allowed I'll remove it.
