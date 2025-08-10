@@ -1,25 +1,26 @@
-From: "jfietz" <jfietz@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jump: add shell completion for bash, zsh, fish
-Date: Sun, 10 Aug 2025 08:12:54 +0000
-Message-ID: <432450.rc2265170125@nixpkgs.nixlore.dev>
-In-Reply-To: <432450.rc2265155274@nixpkgs.nixlore.dev>
-References: <432450@nixpkgs.nixlore.dev> <432450.rc2265155274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: build scripts_gdb
+Date: Sun, 10 Aug 2025 08:15:21 +0000
+Message-ID: <432405.rc2265171490@nixpkgs.nixlore.dev>
+In-Reply-To: <432405.patch.c08ce34a7af8@nixpkgs.nixlore.dev>
+References: <432405@nixpkgs.nixlore.dev> <432405.patch.c08ce34a7af8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432450#discussion_r2265170125
-X-GitHub-Login: jfietz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432405#discussion_r2265171490
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ju/jump/package.nix b/pkgs/by-name/ju/jump/package.nix
-> @@ -27,6 +26,15 @@ buildGoModule rec {
->  
->    postInstall = ''
->      installManPage man/j.1 man/jump.1
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -432,6 +433,12 @@ lib.makeOverridable (
+>          postInstall = optionalString isModular ''
+>            mkdir -p $dev
+>            cp vmlinux $dev/
 > +
-> +    # need to set a home because jump always reads from the directory even
-> +    # when the subcommand doesn't need it
-> +    export HOME=$(mktemp -d)
+> +          mkdir -p $dev/lib/modules/${modDirVersion}/build/scripts/gdb
+> +          cp -r ../scripts/gdb/* $dev/lib/modules/${modDirVersion}/build/scripts/gdb
+> +          cp scripts/gdb/linux/constants.py $dev/lib/modules/${modDirVersion}/build/scripts/gdb/linux
+> +          cp scripts/gdb/linux/.*.cmd $dev/lib/modules/${modDirVersion}/build/scripts/gdb/linux
 
-Thanks, I had tried finding something like this, but didn't use the right terms. Although I had to give it a few tries and look for examples in other packages to understand how to use it still.
+`cp -L` wouldn't work to do the whole thing in one go, would it?
