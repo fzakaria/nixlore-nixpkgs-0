@@ -1,34 +1,48 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] psitransfer: add meta.changelog
-Date: Sun, 10 Aug 2025 11:52:08 +0000
-Message-ID: <432504.patch.c2ec0664dbf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] psitransfer: add updateScript
+Date: Sun, 10 Aug 2025 11:52:09 +0000
+Message-ID: <432504.patch.1e0c78320687@nixpkgs.nixlore.dev>
 In-Reply-To: <432504@nixpkgs.nixlore.dev>
 References: <432504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432504/commits/c2ec0664dbf5e57b54fbeaebb8bb31668e9b2f09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432504/commits/1e0c78320687bfb79f5b93e72082098d308dcd94
 X-GitHub-Login: Sean-on-Git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c87822031ad4f559a816b2f8d301bea83b345b7b)
+(cherry picked from commit 640d1f3005fcb34e762a5f675685efd8c87b9157)
 ---
- pkgs/by-name/ps/psitransfer/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/ps/psitransfer/package.nix | 2 ++
+ pkgs/by-name/ps/psitransfer/update.sh   | 8 ++++++++
+ 2 files changed, 10 insertions(+)
+ create mode 100755 pkgs/by-name/ps/psitransfer/update.sh
 
 diff --git a/pkgs/by-name/ps/psitransfer/package.nix b/pkgs/by-name/ps/psitransfer/package.nix
-index b8aa9b669c93..3d2acae9149c 100644
+index 3d2acae9149c..529d71891438 100644
 --- a/pkgs/by-name/ps/psitransfer/package.nix
 +++ b/pkgs/by-name/ps/psitransfer/package.nix
-@@ -49,8 +49,9 @@ buildNpmPackage (finalAttrs: {
+@@ -48,6 +48,8 @@ buildNpmPackage (finalAttrs: {
+ 
    dontBuild = true;
  
++  passthru.updateScript = ./update.sh;
++
    meta = {
--    homepage = "https://github.com/psi-4ward/psitransfer";
      description = "Simple open source self-hosted file sharing solution";
-+    homepage = "https://github.com/psi-4ward/psitransfer";
-+    changelog = "https://github.com/psi-4ward/psitransfer/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ hyshka ];
-     mainProgram = "psitransfer";
+     homepage = "https://github.com/psi-4ward/psitransfer";
+diff --git a/pkgs/by-name/ps/psitransfer/update.sh b/pkgs/by-name/ps/psitransfer/update.sh
+new file mode 100755
+index 000000000000..c4d410c717bf
+--- /dev/null
++++ b/pkgs/by-name/ps/psitransfer/update.sh
+@@ -0,0 +1,8 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix-update
++
++set -euo pipefail
++
++nix-update psitransfer --src-only --version-regex='^v(\d+\.\d+\.\d+)$'
++nix-update psitransfer.app --version=skip
++nix-update psitransfer --version=skip
