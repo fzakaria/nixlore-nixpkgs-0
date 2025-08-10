@@ -1,40 +1,27 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component pacakges
-Date: Sun, 10 Aug 2025 04:47:27 +0000
-Message-ID: <432431.patch.42ac6a0c5311@nixpkgs.nixlore.dev>
-In-Reply-To: <432431@nixpkgs.nixlore.dev>
-References: <432431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fex: update to qt6, make qt optional
+Date: Sun, 10 Aug 2025 04:48:10 +0000
+Message-ID: <432411.rc2265112178@nixpkgs.nixlore.dev>
+In-Reply-To: <432411.rc2265107441@nixpkgs.nixlore.dev>
+References: <432411@nixpkgs.nixlore.dev> <432411.rc2265107441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432431/commits/42ac6a0c531191c89471555c5b77ace37a91b1dc
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432411#discussion_r2265112178
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+> @@ -53,44 +54,50 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      qtdeclarative
+> +    ]
+> +    # Compatibility with Qt5
+> +    ++ lib.optionals (qtPackages ? qtquickcontrols) [
+> +      qtquickcontrols
+> +      qtquickcontrols2
+> +    ]
+> +  );
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 2991b78bb160..04e329beeaf3 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -6574,7 +6574,8 @@
-       ];
-     "wmspro" =
-       ps: with ps; [
--      ]; # missing inputs: pywmspro
-+        pywmspro
-+      ];
-     "wolflink" =
-       ps: with ps; [
-         wolf-comm
-@@ -7794,6 +7795,7 @@
-     "withings"
-     "wiz"
-     "wled"
-+    "wmspro"
-     "wolflink"
-     "workday"
-     "worldclock"
+It's for when `qtPackages` is `qt5`, not `qt6`. So that building both with `qtPackages = qt6` and `qtPackages = qt5` works. The `qtquickcontrols{2}` aren't needed on qt6. `qt6.qt5compat` isn't needed when building native qt6 either.
