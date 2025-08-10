@@ -1,25 +1,17 @@
-From: "myyra" <myyra@users.noreply.github.com>
+From: "astra90x" <astra90x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ollama: build failure (regression) on aarch64-darwin
-Date: Sun, 10 Aug 2025 08:27:51 +0000
-Message-ID: <431464.c3172466340@nixpkgs.nixlore.dev>
-In-Reply-To: <431464@nixpkgs.nixlore.dev>
-References: <431464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vista-fonts: Strip bitmaps out of Calibri and Cambria fonts
+Date: Sun, 10 Aug 2025 08:27:52 +0000
+Message-ID: <431335.c3172466350@nixpkgs.nixlore.dev>
+In-Reply-To: <431335@nixpkgs.nixlore.dev>
+References: <431335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431464#issuecomment-3172466340
-X-GitHub-Login: myyra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431335#issuecomment-3172466350
+X-GitHub-Login: astra90x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Eveeifyeve `go version go1.24.5 darwin/arm64`
+When I was originally trying to fix the issue myself with fontconfig, the problem I seemed to ran into was that `fonts.fontconfig.allowBitmaps` was overriding `fonts.fontconfig.localConf` no matter what the value was, so there's no way to selectively disable bitmaps. It's possible I was misinterpreting how the font matching rules were getting interpreted but I thought it'd be both easier and better to just fix the issue for everyone for good instead.
 
-But I might have found the actual issue, the build just needs a newer SDK. Adding `apple-sdk_15` to `buildInputs` seems to fix it for me. Nothing older worked.
-
-I also noticed that these environment variables don't match the Ollama [release workflow](https://github.com/ollama/ollama/blob/main/.github/workflows/release.yaml) (they don't seem to affect the build, though):
-
-```
-CGO_CPPFLAGS = "-mmacosx-version-min=11.3";
-CGO_CFLAGS = "-O3";
-CGO_CXXFLAGS = "-O3";
-```
+That said, if fontconfig works how I think it does, I could definitely see value in creating a way to add font rules with higher priority.
