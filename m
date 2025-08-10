@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubebuilder: 4.5.1 -> 4.7.1
-Date: Sat, 09 Aug 2025 20:39:59 +0000
-Message-ID: <427630.merged.1754771999@nixpkgs.nixlore.dev>
-In-Reply-To: <427630@nixpkgs.nixlore.dev>
-References: <427630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] shader-slang: 2025.12.1 -> 2025.14.3
+Date: Sun, 10 Aug 2025 02:17:56 +0000
+Message-ID: <427622.c3172307403@nixpkgs.nixlore.dev>
+In-Reply-To: <427622@nixpkgs.nixlore.dev>
+References: <427622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427630
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427622#issuecomment-3172307403
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f33d8f6d7fe976395acf47dfd793bc713f041170.
+
+nix-build failed. Push commits to this branch and mark as "ready for review"
+once the build issues have been resolved.
+
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/16856039655)
