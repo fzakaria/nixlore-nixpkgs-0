@@ -1,164 +1,66 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/system-path: add corePackages option
-Date: Sun, 10 Aug 2025 21:20:38 +0000
-Message-ID: <432630.patch.42cf56db0921@nixpkgs.nixlore.dev>
-In-Reply-To: <432630@nixpkgs.nixlore.dev>
-References: <432630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnet: fix problems with --runtime flags
+Date: Sun, 10 Aug 2025 21:25:13 +0000
+Message-ID: <432571.c3172903526@nixpkgs.nixlore.dev>
+In-Reply-To: <432571@nixpkgs.nixlore.dev>
+References: <432571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432630/commits/42cf56db0921e70703f9e4bcd9467bf6d425a668
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432571#issuecomment-3172903526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows users to override all packages. This is useful to build
-minimal systems that really don't required these packages that
-previously were "required".
----
- nixos/modules/config/system-path.nix | 104 +++++++++++++++++----------
- nixos/modules/programs/ssh.nix       |   2 +
- 2 files changed, 70 insertions(+), 36 deletions(-)
+I would solve the duplication like:
 
-diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-index 42e40e2af5e4..b9d58685f52a 100644
---- a/nixos/modules/config/system-path.nix
-+++ b/nixos/modules/config/system-path.nix
-@@ -8,41 +8,47 @@
+```diff
+diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
+index 385747878758..432c5530b7fb 100644
+--- a/pkgs/applications/misc/ArchiSteamFarm/default.nix
++++ b/pkgs/applications/misc/ArchiSteamFarm/default.nix
+@@ -9,6 +9,14 @@
+   callPackage,
  }:
- let
  
--  requiredPackages =
--    map (pkg: lib.setPrio ((pkg.meta.priority or lib.meta.defaultPriority) + 3) pkg)
--      [
--        pkgs.acl
--        pkgs.attr
--        pkgs.bashInteractive # bash with ncurses support
--        pkgs.bzip2
--        pkgs.coreutils-full
--        pkgs.cpio
--        pkgs.curl
--        pkgs.diffutils
--        pkgs.findutils
--        pkgs.gawk
--        pkgs.stdenv.cc.libc
--        pkgs.getent
--        pkgs.getconf
--        pkgs.gnugrep
--        pkgs.gnupatch
--        pkgs.gnused
--        pkgs.gnutar
--        pkgs.gzip
--        pkgs.xz
--        pkgs.less
--        pkgs.libcap
--        pkgs.ncurses
--        pkgs.netcat
--        config.programs.ssh.package
--        pkgs.mkpasswd
--        pkgs.procps
--        pkgs.su
--        pkgs.time
--        pkgs.util-linux
--        pkgs.which
--        pkgs.zstd
--      ];
-+  corePackageNames = [
-+    "acl"
-+    "attr"
-+    "bashInteractive" # bash with ncurses support
-+    "bzip2"
-+    "coreutils-full"
-+    "cpio"
-+    "curl"
-+    "diffutils"
-+    "findutils"
-+    "gawk"
-+    "getent"
-+    "getconf"
-+    "gnugrep"
-+    "gnupatch"
-+    "gnused"
-+    "gnutar"
-+    "gzip"
-+    "xz"
-+    "less"
-+    "libcap"
-+    "ncurses"
-+    "netcat"
-+    "mkpasswd"
-+    "procps"
-+    "su"
-+    "time"
-+    "util-linux"
-+    "which"
-+    "zstd"
++let
++  plugins = [
++    "ArchiSteamFarm.OfficialPlugins.ItemsMatcher"
++    "ArchiSteamFarm.OfficialPlugins.MobileAuthenticator"
++    "ArchiSteamFarm.OfficialPlugins.Monitoring"
++    "ArchiSteamFarm.OfficialPlugins.SteamTokenDumper"
 +  ];
-+  corePackages =
-+    (map (
-+      n:
-+      let
-+        pkg = pkgs.${n};
-+      in
-+      lib.setPrio ((pkg.meta.priority or lib.meta.defaultPriority) + 3) pkg
-+    ) corePackageNames)
-+    ++ [ pkgs.stdenv.cc.libc ];
-+  corePackagesText = "[ ${lib.concatMapStringsSep " " (n: "pkgs.${n}") corePackageNames} ]";
++in
+ buildDotnetModule rec {
+   pname = "ArchiSteamFarm";
+   # nixpkgs-update: no auto update
+@@ -26,13 +34,9 @@
  
-   defaultPackageNames = [
-     "perl"
-@@ -80,6 +86,28 @@ in
-         '';
-       };
+   nugetDeps = ./deps.json;
  
-+      corePackages = lib.mkOption {
-+        type = lib.types.listOf lib.types.package;
-+        defaultText = lib.literalMD ''
-+          these packages, with their `meta.priority` numerically increased
-+          (thus lowering their installation priority):
-+
-+              ${corePackagesText}
-+        '';
-+        example = [ ];
-+        description = ''
-+          Set of core packages for a normal interactive system.
-+
-+          Only change this if you know what you're doing!
-+
-+          Like with systemPackages, packages are installed to
-+          {file}`/run/current-system/sw`. They are
-+          automatically available to all users, and are
-+          automatically updated every time you rebuild the system
-+          configuration.
-+        '';
-+      };
-+
-       defaultPackages = lib.mkOption {
-         type = lib.types.listOf lib.types.package;
-         default = defaultPackages;
-@@ -151,7 +179,11 @@ in
+-  projectFile = [
++  projectFiles = [
+     "ArchiSteamFarm"
+-    "ArchiSteamFarm.OfficialPlugins.ItemsMatcher"
+-    "ArchiSteamFarm.OfficialPlugins.MobileAuthenticator"
+-    "ArchiSteamFarm.OfficialPlugins.Monitoring"
+-    "ArchiSteamFarm.OfficialPlugins.SteamTokenDumper"
+-  ];
++  ] ++ plugins;
+   testProjectFile = "ArchiSteamFarm.Tests";
  
-   config = {
+   executable = "ArchiSteamFarm";
+@@ -76,10 +80,7 @@
+       dotnetInstallPhase
+     }
  
--    environment.systemPackages = requiredPackages ++ config.environment.defaultPackages;
-+    # Set this here so that it has the right priority and allows ergonomic
-+    # merging.
-+    environment.corePackages = corePackages;
-+
-+    environment.systemPackages = config.environment.corePackages ++ config.environment.defaultPackages;
+-    buildPlugin ArchiSteamFarm.OfficialPlugins.ItemsMatcher
+-    buildPlugin ArchiSteamFarm.OfficialPlugins.MobileAuthenticator
+-    buildPlugin ArchiSteamFarm.OfficialPlugins.Monitoring
+-    buildPlugin ArchiSteamFarm.OfficialPlugins.SteamTokenDumper
++  '' + lib.concatStringsSep (p: "buildPlugin ${p}\n") plugins + ''
  
-     environment.pathsToLink = [
-       "/bin"
-diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-index a950a1c12b12..cbf1800e8e3b 100644
---- a/nixos/modules/programs/ssh.nix
-+++ b/nixos/modules/programs/ssh.nix
-@@ -335,6 +335,8 @@ in
-       }
-     );
- 
-+    environment.corePackages = [ cfg.package ];
-+
-     # SSH configuration. Slight duplication of the sshd_config
-     # generation in the sshd service.
-     environment.etc."ssh/ssh_config".text = ''
+     chmod +x $out/lib/ArchiSteamFarm/ArchiSteamFarm.dll
+     wrapDotnetProgram $out/lib/ArchiSteamFarm/ArchiSteamFarm.dll $out/bin/ArchiSteamFarm
+
+```
