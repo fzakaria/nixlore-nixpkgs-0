@@ -1,44 +1,43 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] python313Packages.netbox-topology-views: 4.2.1 -> 4.3.0
-Date: Sun, 10 Aug 2025 09:16:50 +0000
-Message-ID: <432472.patch.d7e6e227a5f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] netbox_4_3: 4.3.2 -> 4.3.3
+Date: Sun, 10 Aug 2025 09:16:51 +0000
+Message-ID: <432472.patch.e5e7b2052f0a@nixpkgs.nixlore.dev>
 In-Reply-To: <432472@nixpkgs.nixlore.dev>
 References: <432472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432472/commits/d7e6e227a5f6f5b0297ab71d5bbd8a26dc8bbb6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432472/commits/e5e7b2052f0ab6e334e6624118986f84ae63e98a
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/netbox-community/netbox-topology-views/releases/tag/v4.3.0
-Full changelog: https://github.com/netbox-community/netbox-topology-views/compare/v4.2.1...v4.3.0
+Release notes: https://github.com/netbox-community/netbox/releases/tag/v4.3.3
+Full changelog: https://github.com/netbox-community/netbox/compare/v4.3.2...v4.3.3
 
-(cherry picked from commit a861a2d60ec593936873b99c97b0270910db19dc)
+(cherry picked from commit 32fe7c58bac2de515885bcd0602b2a3c31464999)
 ---
- .../python-modules/netbox-topology-views/default.nix          | 4 ++--
+ pkgs/by-name/ne/netbox_4_3/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/netbox-topology-views/default.nix b/pkgs/development/python-modules/netbox-topology-views/default.nix
-index 84f7af665171..007a94a6225a 100644
---- a/pkgs/development/python-modules/netbox-topology-views/default.nix
-+++ b/pkgs/development/python-modules/netbox-topology-views/default.nix
-@@ -10,7 +10,7 @@
- }:
- buildPythonPackage rec {
-   pname = "netbox-topology-views";
--  version = "4.2.1";
-+  version = "4.3.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/ne/netbox_4_3/package.nix b/pkgs/by-name/ne/netbox_4_3/package.nix
+index 878cfd3315e6..b8a1cf816045 100644
+--- a/pkgs/by-name/ne/netbox_4_3/package.nix
++++ b/pkgs/by-name/ne/netbox_4_3/package.nix
+@@ -16,14 +16,14 @@ let
+ in
+ py.pkgs.buildPythonApplication rec {
+   pname = "netbox";
+-  version = "4.3.2";
++  version = "4.3.3";
+   pyproject = false;
  
-   disabled = python.pythonVersion != netbox.python.pythonVersion;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "netbox-community";
-     repo = "netbox-topology-views";
+     repo = "netbox";
      tag = "v${version}";
--    hash = "sha256-ysupqyRFOKVa+evNbfSdW2W57apI0jVEU92afz6+AaE=";
-+    hash = "sha256-K8hG2M8uWPk9+7u21z+hmedOovievkMNpn3p7I4+6t4=";
+-    hash = "sha256-20X/0k60q2cPsWuz+qpgcfXGkg+A2k5qaWx6zHkmpWc=";
++    hash = "sha256-KmnTDTb3k8WtDN7sWjKOriG9i5dHY7BHXty6zPDqPqA=";
    };
  
-   build-system = [ setuptools ];
+   patches = [
