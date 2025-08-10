@@ -1,27 +1,15 @@
-From: "pelikanade" <pelikanade@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbstack: init at 1.11.3-19358
-Date: Sun, 10 Aug 2025 09:39:38 +0000
-Message-ID: <427676.c3172505089@nixpkgs.nixlore.dev>
-In-Reply-To: <427676@nixpkgs.nixlore.dev>
-References: <427676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mediawiki: fix error from wfGetDB being removed
+Date: Sun, 10 Aug 2025 09:42:15 +0000
+Message-ID: <427623.merged.1754818935@nixpkgs.nixlore.dev>
+In-Reply-To: <427623@nixpkgs.nixlore.dev>
+References: <427623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427676#issuecomment-3172505089
-X-GitHub-Login: pelikanade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427623
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 427676`
-Commit: `af3fea3623397391753d3cdacb543a3bbb1aec7e`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- orbstack
+Merged into master as 4940959d2859debb59f5de798ab309738dae93e5.
