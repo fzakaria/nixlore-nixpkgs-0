@@ -1,26 +1,30 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capnproto: fix fibers on static builds
-Date: Sun, 10 Aug 2025 15:28:39 +0000
-Message-ID: <432323.rc2265331891@nixpkgs.nixlore.dev>
-In-Reply-To: <432323.rc2265255930@nixpkgs.nixlore.dev>
-References: <432323@nixpkgs.nixlore.dev> <432323.rc2265255930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-git-prompt: init at 2.7.1-unstable-23-04-2025
+Date: Sun, 10 Aug 2025 15:31:20 +0000
+Message-ID: <432533.rc2265332851@nixpkgs.nixlore.dev>
+In-Reply-To: <432533.patch.922f0e98a799@nixpkgs.nixlore.dev>
+References: <432533@nixpkgs.nixlore.dev> <432533.patch.922f0e98a799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432323#discussion_r2265331891
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432533#discussion_r2265332851
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/capnproto/package.nix b/pkgs/by-name/ca/capnproto/package.nix
-> @@ -40,12 +44,25 @@ clangStdenv.mkDerivation rec {
->      hash = "sha256-aDcn4bLZGq8915/NPPQsN5Jv8FRWd8cAspkG3078psc=";
->    };
->  
-> -  nativeBuildInputs = [ cmake ];
-> +  patches = [
-> +    # https://github.com/capnproto/capnproto/pull/2377
-> +    (fetchpatch {
-> +      url = "https://github.com/capnproto/capnproto/pull/2377/commits/f26dd335c8650a2f8ab7d6e4fb5dfc40ee6af618.patch";
+> diff --git a/pkgs/by-name/ba/bash-git-prompt/package.nix b/pkgs/by-name/ba/bash-git-prompt/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  python3,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "bash-git-prompt";
+> +  version = "2.7.1-unstable-23-04-2025";
 
-fair. done.
+```suggestion
+  version = "2.7.1-unstable-2025-04-23";
+```
+Year goes first
