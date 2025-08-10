@@ -1,33 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "cimm" <cimm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] authentik: pin django_5_1
-Date: Sun, 10 Aug 2025 09:45:18 +0000
-Message-ID: <432476.patch.0206049a91de@nixpkgs.nixlore.dev>
-In-Reply-To: <432476@nixpkgs.nixlore.dev>
-References: <432476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] payme: 1.2.3 -> 1.2.4
+Date: Sun, 10 Aug 2025 09:45:57 +0000
+Message-ID: <432076.r3103556267@nixpkgs.nixlore.dev>
+In-Reply-To: <432076@nixpkgs.nixlore.dev>
+References: <432076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432476/commits/0206049a91de75e79016741637959c8810facb9f
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432076#pullrequestreview-3103556267
+X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f3a937a2e41e11dd91a29eaf18e2e9529b7dcde)
----
- pkgs/by-name/au/authentik/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-index 0641a49ad101..ebfb644e0270 100644
---- a/pkgs/by-name/au/authentik/package.nix
-+++ b/pkgs/by-name/au/authentik/package.nix
-@@ -159,7 +159,8 @@ let
-   python = python312.override {
-     self = python;
-     packageOverrides = final: prev: {
--      django = final.django_5;
-+      # https://github.com/goauthentik/authentik/pull/14709
-+      django = final.django_5_1;
- 
-       # Running authentik currently requires a custom version.
-       # Look in `pyproject.toml` for changes to the rev in the `[tool.uv.sources]` section.
+Tested locally and can confirm it works.
+
+```
+$ result/bin/payme --version
+payme version v1.2.4 (115f87fd7baaefaaa9ffa96fb9c247235d1b238b), built 2025-08-08 17:41:27 +0000
+```
+
+Reviewed-by: cimm <cimm@users.noreply.github.com>
