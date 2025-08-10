@@ -1,22 +1,15 @@
-From: "nix-owners" <nix-owners@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [25.05] ollama: 0.9.6 -> 0.11.4
+Subject: =?utf-8?q?[PATCH_081/100]_[Backport_release-25.05]_librewolf-unwrapped:_1?= =?utf-8?q?41.0-1_->_141.0.2-1_(#=E2=80=A6?=
 Date: Sun, 10 Aug 2025 10:23:36 +0000
-Message-ID: <432483.c3172528241@nixpkgs.nixlore.dev>
+Message-ID: <432483.patch.9a0d8fcb4c29@nixpkgs.nixlore.dev>
 In-Reply-To: <432483@nixpkgs.nixlore.dev>
 References: <432483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483#issuecomment-3172528241
-X-GitHub-Login: nix-owners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/9a0d8fcb4c29ff157bbd3bc22c6c6d4f9adc0052
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to master, but 6491 commits from the release-25.05 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the release-25.05 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-25.05
-- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
-  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 8452b40e025b8a40696f63e8a7832581767732f4
-  git push --force-with-lease
-  ```
+[nixlore: commit 9a0d8fcb4c29ff157bbd3bc22c6c6d4f9adc0052 is a merge and has no patch of its own.]
