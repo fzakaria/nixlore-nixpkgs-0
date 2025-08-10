@@ -1,41 +1,53 @@
-From: "izelnakri" <izelnakri@users.noreply.github.com>
+From: "Izel Nakri" <contact@izelnakri.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] level-zero: Fix NixOS GPU driver lookup
-Date: Sun, 10 Aug 2025 06:10:11 +0000
-Message-ID: <432446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] level-zero: add setup-hook for Intel OpenGL driver lookups
+Date: Sun, 10 Aug 2025 06:10:12 +0000
+Message-ID: <432446.patch.abf2fec82680@nixpkgs.nixlore.dev>
+In-Reply-To: <432446@nixpkgs.nixlore.dev>
+References: <432446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432446/commits/abf2fec8268080e29913c88ff83235c674c25cd6
 X-GitHub-Login: izelnakri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+The Level Zero package requires /run/opengl-driver/lib and
+/run/opengl-driver-32/lib
+to be in LD_LIBRARY_PATH for the Intel GPU driver to function correctly.
 
-This update will fix a MAJOR issue in utilizing Intel GPUs for NixOS. It took us few weeks to arrive to this beautiful 12 LOC fix for every `nix develop` and removes the need for declaring this lookup explicitly in `devShell`s and `mkDerivation`s considering `setup-hooks` gets executed on every `nix develop` when `flake.nix` has `level-zero` in `buildInputs`: https://github.com/intel/llvm/issues/19751
-
-Also, potential upcoming `oneAPIPackages.llvm` (just like `rocmPackages.llvm`) compiler could provide this behavior to all binaries & development environments without needing any changes to a projects `flake.nix`, since `intel/llvm` compilation requires this `level-zero` nixpkgs as a dependency.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
+This change adds a setup-hook that prepends these paths if they exist,
+ensuring runtime linker can find the necessary driver libraries in
+NixOS and other Linux systems without manual environment modifications.
 ---
+ pkgs/by-name/le/level-zero/package.nix   | 2 ++
+ pkgs/by-name/le/level-zero/setup-hook.sh | 7 +++++++
+ 2 files changed, 9 insertions(+)
+ create mode 100644 pkgs/by-name/le/level-zero/setup-hook.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432446
-base-commit: 01b6809f7f9d1183a2b3e081f0a1e6f8f415cb09
+diff --git a/pkgs/by-name/le/level-zero/package.nix b/pkgs/by-name/le/level-zero/package.nix
+index 1637b1bd1d68..cba1ef9cc53b 100644
+--- a/pkgs/by-name/le/level-zero/package.nix
++++ b/pkgs/by-name/le/level-zero/package.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
+     addDriverRunpath $out/lib/libze_loader.so
+   '';
+ 
++  setupHook = ./setup-hook.sh;
++
+   passthru = {
+     tests = {
+       inherit intel-compute-runtime openvino;
+diff --git a/pkgs/by-name/le/level-zero/setup-hook.sh b/pkgs/by-name/le/level-zero/setup-hook.sh
+new file mode 100644
+index 000000000000..be0a59a05376
+--- /dev/null
++++ b/pkgs/by-name/le/level-zero/setup-hook.sh
+@@ -0,0 +1,7 @@
++if [ -d /run/opengl-driver/lib ]; then
++  export LD_LIBRARY_PATH="/run/opengl-driver/lib${LD_LIBRARY_PATH:+:}${LD_LIBRARY_PATH:-}"
++fi
++
++if [ -d /run/opengl-driver-32/lib ]; then
++  export LD_LIBRARY_PATH="/run/opengl-driver-32/lib${LD_LIBRARY_PATH:+:}${LD_LIBRARY_PATH:-}"
++fi
