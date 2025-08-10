@@ -1,15 +1,15 @@
-From: "caffineehacker" <caffineehacker@users.noreply.github.com>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/75] home-assistant: 2025.7.4 -> 2025.8.0
-Date: Sun, 10 Aug 2025 03:40:16 +0000
-Message-ID: <431577.c3172339899@nixpkgs.nixlore.dev>
-In-Reply-To: <431577@nixpkgs.nixlore.dev>
-References: <431577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airwindows: 0-unstable-2025-07-27 -> 0-unstable-2025-08-03
+Date: Sun, 10 Aug 2025 04:04:19 +0000
+Message-ID: <431822.c3172348565@nixpkgs.nixlore.dev>
+In-Reply-To: <431822@nixpkgs.nixlore.dev>
+References: <431822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577#issuecomment-3172339899
-X-GitHub-Login: caffineehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431822#issuecomment-3172348565
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI - it looks like the current version of zwave-js-server in nixpkgs is not compatible with the new 2025.8.0 version of home assistant. I don't have time tonight, but if I do I'll try to see about making a PR to update it.
+this one seems a lil sus going to close until the next update
