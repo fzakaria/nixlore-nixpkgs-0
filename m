@@ -1,51 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencode: libstdc++.so.6: cannot open shared object file when using bash tool
-Date: Sun, 10 Aug 2025 14:14:41 +0000
-Message-ID: <432051.c3172664124@nixpkgs.nixlore.dev>
-In-Reply-To: <432051@nixpkgs.nixlore.dev>
-References: <432051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] spirv-llvm-translator: update all versions, support LLVM 20 and 21
+Date: Sun, 10 Aug 2025 14:15:46 +0000
+Message-ID: <432015.c3172664877@nixpkgs.nixlore.dev>
+In-Reply-To: <432015@nixpkgs.nixlore.dev>
+References: <432015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432051#issuecomment-3172664124
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432015#issuecomment-3172664877
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jacobeulogio if your change looks something along
+LLVM 14-21 all build now.
 
-```diff
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 90868aea81..672c0bdcee 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -1,7 +1,9 @@
- {
-   lib,
-+  stdenv,
-   stdenvNoCC,
-   buildGoModule,
-+  autoPatchelfHook,
-   bun,
-   fetchFromGitHub,
-   models-dev,
-@@ -24,7 +26,7 @@
-     "x86_64-linux" = "bun-linux-x64";
-   };
- in
--stdenvNoCC.mkDerivation (finalAttrs: {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "opencode";
-   version = "0.4.1";
-   src = fetchFromGitHub {
-@@ -108,6 +110,7 @@
-   };
-
-   nativeBuildInputs = [
-+    autoPatchelfHook
-     bun
-     models-dev
-   ];
-```
-
-then I think everything is ok.
+LLVM 21 requires a small workaround, as they need a nightly version of SPIRV-Headers. I've made it a conditional, so that once a new SPIRV-Headers version is released, it'll use that instead of the nightly
