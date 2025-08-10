@@ -1,71 +1,127 @@
 From: "andre4ik3" <andre4ik3@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/systemd/userdbd: add SSH integration support
-Date: Sun, 10 Aug 2025 05:25:22 +0000
-Message-ID: <432439.patch.d54387fcd0cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/systemd/homed: add module options, SSH integration support
+Date: Sun, 10 Aug 2025 05:25:23 +0000
+Message-ID: <432439.patch.21a816c3ce8e@nixpkgs.nixlore.dev>
 In-Reply-To: <432439@nixpkgs.nixlore.dev>
 References: <432439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432439/commits/d54387fcd0ccd62acebb6ed02bdf60e749207f44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432439/commits/21a816c3ce8e1cba69d436b392e0067faf7c2ceb
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/systemd/userdbd.nix | 36 +++++++++++++++++--
- 1 file changed, 33 insertions(+), 3 deletions(-)
+ nixos/modules/system/boot/systemd/homed.nix | 68 +++++++++++++++++----
+ 1 file changed, 57 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd/userdbd.nix b/nixos/modules/system/boot/systemd/userdbd.nix
-index 0161a7c2c681..8d70afea7f55 100644
---- a/nixos/modules/system/boot/systemd/userdbd.nix
-+++ b/nixos/modules/system/boot/systemd/userdbd.nix
-@@ -4,15 +4,45 @@ let
-   cfg = config.services.userdbd;
- in
+diff --git a/nixos/modules/system/boot/systemd/homed.nix b/nixos/modules/system/boot/systemd/homed.nix
+index 1e7ae236af6b..e5087adf3289 100644
+--- a/nixos/modules/system/boot/systemd/homed.nix
++++ b/nixos/modules/system/boot/systemd/homed.nix
+@@ -1,40 +1,81 @@
  {
--  options.services.userdbd.enable = lib.mkEnableOption ''
--    the systemd JSON user/group record lookup service
+   config,
+   lib,
+-  pkgs,
++  utils,
+   ...
+ }:
+ 
+ let
+   cfg = config.services.homed;
+ in
++
+ {
+-  options.services.homed.enable = lib.mkEnableOption ''
+-    systemd home area/user account manager
 -  '';
-+  options.services.userdbd = {
-+    enable = lib.mkEnableOption ''
-+      the systemd JSON user/group record lookup service
-+    '';
++  options.services.homed = {
++    enable = lib.mkEnableOption "systemd home area/user account manager";
 +
-+    enableSSHSupport = lib.mkEnableOption ''
-+      exposing OpenSSH public keys defined in userdb. Be aware that this
-+      enables modifying public keys at runtime, either by users managed by
-+      {option}`services.homed`, or globally via drop-in files
-+    '';
-+  };
++    promptOnFirstBoot =
++      lib.mkEnableOption ''
++        interactively prompting for user creation on first boot
++      ''
++      // {
++        default = true;
++      };
 +
-   config = lib.mkIf cfg.enable {
-+    assertions = lib.singleton {
-+      assertion = cfg.enableSSHSupport -> config.security.enableWrappers;
-+      message = "OpenSSH userdb integration requires security wrappers.";
++    settings.Home = lib.mkOption {
++      default = { };
++      type = lib.types.submodule {
++        freeformType = lib.types.attrsOf utils.systemdUtils.unitOptions.unitOption;
++      };
++      example = {
++        DefaultStorage = "luks";
++        DefaultFileSystemType = "btrfs";
++      };
++      description = ''
++        Options for systemd-homed. See {manpage}`homed.conf(5)` man page for
++        available options.
++      '';
 +    };
-+
-     systemd.additionalUpstreamSystemUnits = [
-       "systemd-userdbd.socket"
-       "systemd-userdbd.service"
++  };
+ 
+   config = lib.mkIf cfg.enable {
+     assertions = [
+       {
+         assertion = config.services.nscd.enable;
+-        message = "systemd-homed requires the use of systemd nss module. services.nscd.enable must be set to true,";
++        message = ''
++          systemd-homed requires the use of the systemd nss module.
++          services.nscd.enable must be set to true.
++        '';
+       }
      ];
  
-     systemd.sockets.systemd-userdbd.wantedBy = [ "sockets.target" ];
+     systemd.additionalUpstreamSystemUnits = [
+       "systemd-homed.service"
+       "systemd-homed-activate.service"
++      "systemd-homed-firstboot.service"
+     ];
+ 
+-    # This is mentioned in homed's [Install] section.
+-    #
+-    # While homed appears to work without it, it's probably better
+-    # to follow upstream recommendations.
+-    services.userdbd.enable = lib.mkDefault true;
++    # homed exposes SSH public keys and other user metadata using userdb
++    services.userdbd = {
++      enable = true;
++      enableSSHSupport = lib.mkDefault config.services.openssh.enable;
++    };
 +
-+    # OpenSSH requires AuthorizedKeysCommand to be owned only by root.
-+    # Referencing `userdbctl` directly from the Nix store won't work, as
-+    # `/nix/store` is owned by the `nixbld` group.
-+    security.wrappers = lib.mkIf cfg.enableSSHSupport {
-+      userdbctl = {
-+        owner = "root";
-+        group = "root";
-+        source = lib.getExe' config.systemd.package "userdbctl";
++    # Enable creation and mounting of LUKS home areas with all filesystems
++    # supported by systemd-homed.
++    boot.supportedFilesystems = [
++      "btrfs"
++      "ext4"
++      "xfs"
++    ];
++
++    environment.etc."systemd/homed.conf".text = ''
++      [Home]
++      ${utils.systemdUtils.lib.attrsToSection cfg.settings.Home}
++    '';
+ 
+     systemd.services = {
+       systemd-homed = {
+-        # These packages are required to manage encrypted volumes
++        # These packages are required to manage home areas with LUKS storage
+         path = config.system.fsPackages;
+         aliases = [ "dbus-org.freedesktop.home1.service" ];
+         wantedBy = [ "multi-user.target" ];
+@@ -43,6 +84,11 @@ in
+       systemd-homed-activate = {
+         wantedBy = [ "systemd-homed.service" ];
+       };
++
++      systemd-homed-firstboot = {
++        enable = cfg.promptOnFirstBoot;
++        wantedBy = [ "systemd-homed.service" ];
 +      };
-+    };
-+
-+    services.openssh = lib.mkIf cfg.enableSSHSupport {
-+      authorizedKeysCommand = "/run/wrappers/bin/userdbctl ssh-authorized-keys %u";
-+      authorizedKeysCommandUser = "root";
-+    };
+     };
    };
  }
