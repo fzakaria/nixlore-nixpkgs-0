@@ -1,31 +1,15 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] cudaPackages.cuda_cudart: move *.pc file to lib/pkgconfig
-Date: Sun, 10 Aug 2025 10:23:19 +0000
-Message-ID: <432483.patch.c0396c00111a@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] nvidia-container-toolkit: add meta.mainProgram (#431579)
+Date: Sun, 10 Aug 2025 10:23:20 +0000
+Message-ID: <432483.patch.a53ddfb05c74@nixpkgs.nixlore.dev>
 In-Reply-To: <432483@nixpkgs.nixlore.dev>
 References: <432483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/c0396c00111ac483d7e8e57fae9eb77ca4f8f7d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/a53ddfb05c7484528044be38db84bb35f4e3f3ff
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52fb9ff20eecd6a39358338979120aa627d24df8)
----
- pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix b/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
-index 18d51bd2774d..d95b014cdca6 100644
---- a/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
-+++ b/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
-@@ -29,6 +29,7 @@ prevAttrs: {
-     '';
- 
-   postFixup = prevAttrs.postFixup or "" + ''
-+    mv "''${!outputDev}/share" "''${!outputDev}/lib"
-     moveToOutput lib/stubs "$stubs"
-     ln -s "$stubs"/lib/stubs/* "$stubs"/lib/
-     ln -s "$stubs"/lib/stubs "''${!outputLib}/lib/stubs"
+[nixlore: commit a53ddfb05c7484528044be38db84bb35f4e3f3ff is a merge and has no patch of its own.]
