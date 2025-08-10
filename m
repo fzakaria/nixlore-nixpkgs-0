@@ -1,31 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Contracts RFC 189
-Date: Sun, 10 Aug 2025 20:54:46 +0000
-Message-ID: <432529.rc2265436896@nixpkgs.nixlore.dev>
-In-Reply-To: <432529.patch.fa1c5161517f@nixpkgs.nixlore.dev>
-References: <432529@nixpkgs.nixlore.dev> <432529.patch.fa1c5161517f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-metricsdrilldown-app: 1.0.8 -> 1.0.9
+Date: Sun, 10 Aug 2025 20:55:41 +0000
+Message-ID: <432445.merged.1754859341@nixpkgs.nixlore.dev>
+In-Reply-To: <432445@nixpkgs.nixlore.dev>
+References: <432445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2265436896
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432445
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/contracts/fileBackup.nix b/nixos/modules/contracts/fileBackup.nix
-> @@ -0,0 +1,212 @@
-> [...]
-> +let
-> +  inherit (lib) mkOption;
-> +  inherit (lib.types) str path nonEmptyListOf listOf submodule;
-> +in
-> +{
-> +  contracts.fileBackup = {
-> +    meta = {
-> +      maitainers = [ lib.maintainers.ibizaman ];
-
-```suggestion
-      maintainers = [ lib.maintainers.ibizaman ];
-```
-
-Odd. Isn't this checked / tested?
+Merged into master as 6de5723bc9722b836aadf2e9f8ec5cf285f1a446.
