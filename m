@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] agdaPackages.cubical: 0.8 -> 0.9
-Date: Sun, 10 Aug 2025 14:41:34 +0000
-Message-ID: <430565.closed.1754836894@nixpkgs.nixlore.dev>
+Date: Sun, 10 Aug 2025 14:41:35 +0000
+Message-ID: <430565.reopened.1754836895@nixpkgs.nixlore.dev>
 In-Reply-To: <430565@nixpkgs.nixlore.dev>
 References: <430565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
