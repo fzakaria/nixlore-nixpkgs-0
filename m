@@ -1,17 +1,15 @@
-From: "Voxi0" <Voxi0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-bongocat: 1.2.3 -> 1.2.4
-Date: Sun, 10 Aug 2025 21:41:52 +0000
-Message-ID: <432620.r3103760763@nixpkgs.nixlore.dev>
-In-Reply-To: <432620@nixpkgs.nixlore.dev>
-References: <432620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.identify: 2.6.12 -> 2.6.13
+Date: Sun, 10 Aug 2025 21:43:48 +0000
+Message-ID: <432600.merged.1754862228@nixpkgs.nixlore.dev>
+In-Reply-To: <432600@nixpkgs.nixlore.dev>
+References: <432600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432620#pullrequestreview-3103760763
-X-GitHub-Login: Voxi0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432600
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Voxi0 <Voxi0@users.noreply.github.com>
+Merged into master as f319b4a5f1eb5dd6332345728854813a1a53d6c5.
