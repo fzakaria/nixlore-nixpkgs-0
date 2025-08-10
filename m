@@ -1,15 +1,41 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] [Backport release-25.05] skim: 0.18.0 -> 0.20.2 (#425259)
-Date: Sun, 10 Aug 2025 10:22:47 +0000
-Message-ID: <432483.patch.efc197110fb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] komikku: 1.83.0 -> 1.84.0
+Date: Sun, 10 Aug 2025 10:22:48 +0000
+Message-ID: <432483.patch.558bcd4fbd57@nixpkgs.nixlore.dev>
 In-Reply-To: <432483@nixpkgs.nixlore.dev>
 References: <432483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/efc197110fb6595038e3f09c0758dd1f61edb942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/558bcd4fbd57df021010ef628a323dfbef733502
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit efc197110fb6595038e3f09c0758dd1f61edb942 is a merge and has no patch of its own.]
+(cherry picked from commit 78545d5ec031c6d294d5d7960009220943df9d08)
+---
+ pkgs/by-name/ko/komikku/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
+index 83603a29bb42..3a86a338e38b 100644
+--- a/pkgs/by-name/ko/komikku/package.nix
++++ b/pkgs/by-name/ko/komikku/package.nix
+@@ -23,7 +23,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "komikku";
+-  version = "1.83.0";
++  version = "1.84.0";
+   pyproject = false;
+ 
+   src = fetchFromGitea {
+@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "valos";
+     repo = "Komikku";
+     tag = "v${version}";
+-    hash = "sha256-cwNSjzCy4lv71O3XAcDXVF+75MhQ6gMrMz/IuePCdak=";
++    hash = "sha256-bzz49ILpqzOStBdRGMhBKkxI4RlVuDjCqhcIjQGGQmk=";
+   };
+ 
+   nativeBuildInputs = [
