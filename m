@@ -1,74 +1,106 @@
-From: "ScoreUnder" <ScoreUnder@users.noreply.github.com>
+From: "Score_Under" <seejay.11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix double xprofile sourcing
-Date: Sun, 10 Aug 2025 01:31:30 +0000
-Message-ID: <432404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/display-managers: test xprofile runs only once
+Date: Sun, 10 Aug 2025 01:31:31 +0000
+Message-ID: <432404.patch.e935d551228b@nixpkgs.nixlore.dev>
+In-Reply-To: <432404@nixpkgs.nixlore.dev>
+References: <432404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432404/commits/e935d551228b7cc078dd1c10e3710fb804ff7a95
 X-GitHub-Login: ScoreUnder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tweaked the xsession wrapper script so that it doesn't launch the xprofile twice.
-
-Addresses #119513 (in which I [investigated](https://github.com/NixOS/nixpkgs/issues/119513#issuecomment-2846037310) the issue), and #188545.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-##### Reviewed points
-
-- [ ] changes are backward compatible
-- [ ] removed options are declared with `mkRemovedOptionModule`
-- [x] changes that are not backward compatible are documented in release notes
-- [x] module tests succeed on ARCHITECTURE
-- [ ] options types are appropriate
-- [ ] options description is set
-- [ ] options example is provided
-- [ ] documentation affected by the changes is updated
-
-##### Possible improvements
-
-##### Comments
-
-Not sure if I need to mark myself as test maintainer? I would rather not for now if that's allowed.
-
+This test currently fails, which is what needs fixing.
 ---
+ nixos/tests/all-tests.nix        |  1 +
+ nixos/tests/display-managers.nix | 67 ++++++++++++++++++++++++++++++++
+ 2 files changed, 68 insertions(+)
+ create mode 100644 nixos/tests/display-managers.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432404
-base-commit: 3c4f8c0608354e3d4a3d89420253065601deb09d
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 56c496713f21..9fb42904c55a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -463,6 +463,7 @@ in
+     imports = [ ./discourse.nix ];
+     _module.args.package = pkgs.discourseAllPlugins;
+   };
++  display-managers = runTest ./display-managers.nix;
+   dnscrypt-proxy = runTestOn [ "x86_64-linux" ] ./dnscrypt-proxy.nix;
+   dnsdist = import ./dnsdist.nix { inherit pkgs runTest; };
+   doas = runTest ./doas.nix;
+diff --git a/nixos/tests/display-managers.nix b/nixos/tests/display-managers.nix
+new file mode 100644
+index 000000000000..ce05edc9c02d
+--- /dev/null
++++ b/nixos/tests/display-managers.nix
+@@ -0,0 +1,67 @@
++{ pkgs, ... }:
++{
++  name = "display-managers";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ ];
++  };
++
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      imports = [
++        ./common/user-account.nix
++      ];
++
++      services = {
++        xserver = {
++          enable = true;
++          windowManager.icewm.enable = true;
++          displayManager.lightdm.enable = true;
++        };
++        displayManager = {
++          enable = true;
++          autoLogin.user = "alice";
++          defaultSession = "none+icewm";
++        };
++      };
++
++      systemd.services."give-alice-an-xprofile" = {
++        description = "Write out Alice's .xprofile before x11 starts";
++        wantedBy = [ "graphical.target" ];
++        before = [ "display-manager.service" ];
++        serviceConfig = {
++          User = "alice";
++          Type = "oneshot";
++        };
++        script = ''
++          printf "%s\n" "echo xprofile has been executed once | ${pkgs.systemd}/bin/systemd-cat -p crit" > ~alice/.xprofile
++        '';
++      };
++    };
++
++  testScript =
++    { nodes, ... }:
++    let
++      user = nodes.machine.users.users.alice;
++    in
++    ''
++      start_all()
++      machine.wait_for_x()
++
++      machine.wait_for_file("${user.home}/.Xauthority")
++      machine.succeed("xauth merge ${user.home}/.Xauthority")
++
++      machine.wait_for_window("^IceWM ")
++
++      # Look for our xprofile sentinel message in the logs
++      our_sentinel = "xprofile has been executed once"
++      log_contents = machine.succeed(f"journalctl --no-pager --boot --grep='{our_sentinel}'").strip()
++
++      # Do we have multiple lines in here?
++      num_lines = sum(1 for line in log_contents.split("\n")
++                      if our_sentinel in line)
++
++      assert num_lines != 0, "xprofile doesn't appear to have run"  # should result in command above failing anyway, but can't hurt to check
++      assert num_lines == 1, "xprofile appears to have run multiple times"
++    '';
++}
