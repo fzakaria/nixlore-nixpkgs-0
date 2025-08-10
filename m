@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomcat10: 10.1.43 -> 10.1.44
-Date: Sun, 10 Aug 2025 10:35:31 +0000
-Message-ID: <432490.patch.83432fe50679@nixpkgs.nixlore.dev>
-In-Reply-To: <432490@nixpkgs.nixlore.dev>
-References: <432490@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] meson: increase the maximum length of test logs (#430767)
+Date: Sun, 10 Aug 2025 10:35:32 +0000
+Message-ID: <432489.patch.9c42dc68cbca@nixpkgs.nixlore.dev>
+In-Reply-To: <432489@nixpkgs.nixlore.dev>
+References: <432489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432490/commits/83432fe50679da9ea9a4e2809b8779d23412b20d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489/commits/9c42dc68cbca1f35103767097c595f92c6fe9d9e
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 020efc57e85b..38fe473815e9 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -65,8 +65,8 @@ in
-   };
- 
-   tomcat10 = common {
--    version = "10.1.43";
--    hash = "sha256-hZ0Vx/DgjlQ6klv4RyjuIWbHELFKYvvJvn9Y8XqpZ10=";
-+    version = "10.1.44";
-+    hash = "sha256-4CDC+oZJ8d6au8LdznDdYemX0O0WHuAqMN5LIhJjvpw=";
-   };
- 
-   tomcat11 = common {
+[nixlore: commit 9c42dc68cbca1f35103767097c595f92c6fe9d9e is a merge and has no patch of its own.]
