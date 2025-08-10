@@ -1,42 +1,109 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] workflows: checkout pinned nixpkgs explicitly
-Date: Sun, 10 Aug 2025 12:49:48 +0000
-Message-ID: <432516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] workflows: remove extra_nix_config.sandbox
+Date: Sun, 10 Aug 2025 12:49:49 +0000
+Message-ID: <432516.patch.de7aa9f213ef@nixpkgs.nixlore.dev>
+In-Reply-To: <432516@nixpkgs.nixlore.dev>
+References: <432516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432516/commits/de7aa9f213ef0608decb52619d4b455fc5904a56
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is slightly faster than downloading and extracting a tarball and additionally allows a sparse checkout. No need to download docs or nixos for our purpose.
-
-The data is quite noisy, but suggests improvements from anywhere between 5-15 seconds for each job using the pinned nixpkgs.
-
-## Things done
-
-- [x] Tested in this PR.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is true by default anyway.
 ---
+ .github/workflows/build.yml     | 1 +
+ .github/workflows/eval.yml      | 6 ------
+ .github/workflows/lint.yml      | 6 ------
+ .github/workflows/reviewers.yml | 2 --
+ 4 files changed, 1 insertion(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432516
-base-commit: da4839720b2f7f6e1182aa468e9c819bd5b2792d
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index 87b52bce531c..1acfc105b98a 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -56,6 +56,7 @@ jobs:
+ 
+       - uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+         with:
++          # Sandbox is disabled on MacOS by default.
+           extra_nix_config: sandbox = true
+ 
+       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index aa0b2a304e2a..57e456fbfd37 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -52,8 +52,6 @@ jobs:
+ 
+       - name: Install Nix
+         uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+-        with:
+-          extra_nix_config: sandbox = true
+ 
+       - name: Evaluate the ${{ matrix.system }} output paths for all derivation attributes
+         env:
+@@ -173,8 +171,6 @@ jobs:
+ 
+       - name: Install Nix
+         uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+-        with:
+-          extra_nix_config: sandbox = true
+ 
+       - name: Combine all output paths and eval stats
+         run: |
+@@ -251,8 +247,6 @@ jobs:
+ 
+       - name: Install Nix
+         uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+-        with:
+-          extra_nix_config: sandbox = true
+ 
+       - name: Ensure flake outputs on all systems still evaluate
+         run: nix flake check --all-systems --no-build ./untrusted
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index feb7c2e196b4..62ff9832f3fb 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -31,8 +31,6 @@ jobs:
+           merged-as-untrusted: true
+ 
+       - uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+-        with:
+-          extra_nix_config: sandbox = true
+ 
+       - name: Check that files are formatted
+         run: |
+@@ -64,8 +62,6 @@ jobs:
+           merged-as-untrusted: true
+ 
+       - uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+-        with:
+-          extra_nix_config: sandbox = true
+ 
+       - name: Parse all nix files
+         run: |
+@@ -88,8 +84,6 @@ jobs:
+           target-as-trusted: true
+ 
+       - uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+-        with:
+-          extra_nix_config: sandbox = true
+ 
+       - name: Running nixpkgs-vet
+         env:
+diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
+index 43c009cdf3de..2cddb17a1018 100644
+--- a/.github/workflows/reviewers.yml
++++ b/.github/workflows/reviewers.yml
+@@ -37,8 +37,6 @@ jobs:
+ 
+       - name: Install Nix
+         uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+-        with:
+-          extra_nix_config: sandbox = true
+ 
+       - name: Build the requestReviews derivation
+         run: nix-build trusted/ci -A requestReviews
