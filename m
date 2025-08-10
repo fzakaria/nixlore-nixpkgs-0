@@ -1,57 +1,55 @@
 From: "saygo-png" <saygo-png@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.cutlass-nvim: init at 2023-12-18
-Date: Sun, 10 Aug 2025 18:57:08 +0000
-Message-ID: <432591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.cutlass-nvim: init at 2023-12-18
+Date: Sun, 10 Aug 2025 18:57:09 +0000
+Message-ID: <432591.patch.8e2edf583ffe@nixpkgs.nixlore.dev>
+In-Reply-To: <432591@nixpkgs.nixlore.dev>
+References: <432591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432591/commits/8e2edf583ffe22dca68ca2466deee8944cf8919b
 X-GitHub-Login: saygo-png
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [cutlass.nvim](https://github.com/gbprod/cutlass.nvim), a Neovim plugin that seperates "cut" and "delete" operations.
-
-I'm aware that the plugin has not been updated in 2 years but the actual code is less than 100 lines of lua. It does not have a backlog of open issues. It's a simple plugin that does not need much maintenance.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432591
-base-commit: f309ac2440ff8a91e40e00259c55889a8dd03b6d
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index d5821263522f..ef229b0defd5 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -3651,6 +3651,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  cutlass-nvim = buildVimPlugin {
++    pname = "cutlass.nvim";
++    version = "2023-12-18";
++    src = fetchFromGitHub {
++      owner = "gbprod";
++      repo = "cutlass.nvim";
++      rev = "1ac7e4b53d79410be52a9e464d44c60556282b3e";
++      sha256 = "0p00xjn6da7hj10vwnighsf1y0zmndfx9d2nb95whnq6awkbyr6f";
++    };
++    meta.homepage = "https://github.com/gbprod/cutlass.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   cyberdream-nvim = buildVimPlugin {
+     pname = "cyberdream.nvim";
+     version = "2025-07-25";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 019bd27b819a..d92bb8d7f387 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -279,6 +279,7 @@ https://github.com/JazzCore/ctrlp-cmatcher/,,
+ https://github.com/FelikZ/ctrlp-py-matcher/,,
+ https://github.com/amiorin/ctrlp-z/,,
+ https://github.com/ctrlpvim/ctrlp.vim/,,
++https://github.com/gbprod/cutlass.nvim/,HEAD,
+ https://github.com/scottmckendry/cyberdream.nvim/,,
+ https://github.com/JachymPutta/dailies.nvim/,HEAD,
+ https://github.com/Koalhack/darcubox-nvim/,HEAD,
