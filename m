@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "caffineehacker" <caffineehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git: packaging cleanup
-Date: Sun, 10 Aug 2025 03:00:34 +0000
-Message-ID: <432010.merged.1754794834@nixpkgs.nixlore.dev>
-In-Reply-To: <432010@nixpkgs.nixlore.dev>
-References: <432010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/75] home-assistant: 2025.7.4 -> 2025.8.0
+Date: Sun, 10 Aug 2025 03:40:16 +0000
+Message-ID: <431577.c3172339899@nixpkgs.nixlore.dev>
+In-Reply-To: <431577@nixpkgs.nixlore.dev>
+References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432010
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577#issuecomment-3172339899
+X-GitHub-Login: caffineehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6191a4bf2c422ccb429fa537b1f71cedd2d952f3.
+FYI - it looks like the current version of zwave-js-server in nixpkgs is not compatible with the new 2025.8.0 version of home assistant. I don't have time tonight, but if I do I'll try to see about making a PR to update it.
