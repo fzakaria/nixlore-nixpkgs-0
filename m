@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc.910.ghc-lib{,-parser,-parser-ex}: 9.10.2.20250515 -> 9.12.2.20250421
-Date: Sun, 10 Aug 2025 13:13:03 +0000
-Message-ID: <432505.c3172623050@nixpkgs.nixlore.dev>
-In-Reply-To: <432505@nixpkgs.nixlore.dev>
-References: <432505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jd-diff-patch: 2.2.3 -> 2.2.5
+Date: Sun, 10 Aug 2025 13:13:09 +0000
+Message-ID: <432168.r3103621079@nixpkgs.nixlore.dev>
+In-Reply-To: <432168@nixpkgs.nixlore.dev>
+References: <432168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432505#issuecomment-3172623050
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432168#pullrequestreview-3103621079
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, we should remove the corresponding `extra-packages` entries in `configuration-hackage2nix/main.yaml` and regenerate the package set since there are no other references to the packages AFAIK.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
