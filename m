@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_jellyfin-tui_1.2.3_=E2=86=92_1.2.4?=
-Date: Sun, 10 Aug 2025 17:44:11 +0000
-Message-ID: <432103.closed.1754847851@nixpkgs.nixlore.dev>
-In-Reply-To: <432103@nixpkgs.nixlore.dev>
-References: <432103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nfs-ganesha: Build with Ceph and DBus support
+Date: Sun, 10 Aug 2025 17:44:58 +0000
+Message-ID: <432492.r3103699073@nixpkgs.nixlore.dev>
+In-Reply-To: <432492@nixpkgs.nixlore.dev>
+References: <432492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432103
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432492#pullrequestreview-3103699073
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+ceph is currently broken on master (i.e. arrow-cpp is actually broken).
