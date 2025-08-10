@@ -1,33 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafadruid-druid-datasource: 1.4.1 -> 1.7.0
-Date: Sun, 10 Aug 2025 05:28:56 +0000
-Message-ID: <432440.patch.ec9f54559fc9@nixpkgs.nixlore.dev>
-In-Reply-To: <432440@nixpkgs.nixlore.dev>
-References: <432440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] empire-compiler: init at 0.3.3
+Date: Sun, 10 Aug 2025 05:29:28 +0000
+Message-ID: <432397.rc2265121129@nixpkgs.nixlore.dev>
+In-Reply-To: <432397.patch.5978a51e11d1@nixpkgs.nixlore.dev>
+References: <432397@nixpkgs.nixlore.dev> <432397.patch.5978a51e11d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432440/commits/ec9f54559fc9d2022bd7c0543201460c21e9ecb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432397#discussion_r2265121129
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/grafadruid-druid-datasource/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/em/empire-compiler/package.nix b/pkgs/by-name/em/empire-compiler/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  dotnet-runtime = dotnetCorePackages.aspnetcore_9_0;
+> +  nugetDeps = ./deps.json;
+> +
+> +  projectFile = "EmpireCompiler/EmpireCompiler.csproj";
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/BC-SECURITY/Empire-Compiler";
+> +    description = "The Empire Compiler started as the compiler of the Covenant project. It has since evolved to be an integral part of the Empire framework, aiding in the dynamic compilation and obfuscation of payloads.";
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafadruid-druid-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafadruid-druid-datasource/default.nix
-index 8abcd59560a4..dbd870d414e1 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafadruid-druid-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafadruid-druid-datasource/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "grafadruid-druid-datasource";
--  version = "1.4.1";
--  zipHash = "sha256-7atxqRqKqop6ABQ+ead6wR/YRpJaV8j/Ri4VB9FXMu8=";
-+  version = "1.7.0";
-+  zipHash = "sha256-aVAIk5x+zKdq5SYjsl5LekZ96LW7g/ykaq/lPUNUi7k=";
-   meta = with lib; {
-     description = "Connects Grafana to Druid";
-     license = licenses.asl20;
+```suggestion
+```
+Not start with the definite or an indefinite article.
+Not start with the package name.
+Be short, just one sentence.
+Not end with a period (or any punctuation for that matter).
