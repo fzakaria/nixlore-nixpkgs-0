@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jdenticon-cli: init at 3.3.0
-Date: Sun, 10 Aug 2025 22:34:36 +0000
-Message-ID: <432643.r3103773088@nixpkgs.nixlore.dev>
-In-Reply-To: <432643@nixpkgs.nixlore.dev>
-References: <432643@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tuigreet: Unrecognized option config
+Date: Sun, 10 Aug 2025 23:07:52 +0000
+Message-ID: <432629.c3172954356@nixpkgs.nixlore.dev>
+In-Reply-To: <432629@nixpkgs.nixlore.dev>
+References: <432629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432643#pullrequestreview-3103773088
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432629#issuecomment-3172954356
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Yes, that was the problem. `package` options are to _replace_ the main package itself, in this case — Greetd. Tuigreet isn't a replacement for Greetd, it's an auxiliary program.
+
+`services.greetd.package` is supposed to only have modifications of Greetd or (by default) the original Greetd derivation, not auxiliary programs
