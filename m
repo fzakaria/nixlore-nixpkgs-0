@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rstfmt: add meta.mainProgram
-Date: Sun, 10 Aug 2025 22:26:47 +0000
-Message-ID: <432463.merged.1754864807@nixpkgs.nixlore.dev>
-In-Reply-To: <432463@nixpkgs.nixlore.dev>
-References: <432463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drone-cli: doCheck = true
+Date: Sun, 10 Aug 2025 22:27:28 +0000
+Message-ID: <432255.r3103771319@nixpkgs.nixlore.dev>
+In-Reply-To: <432255@nixpkgs.nixlore.dev>
+References: <432255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432463
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432255#pullrequestreview-3103771319
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c15b17e84a35c80a3ff5ab4a0cba859922c8642.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
