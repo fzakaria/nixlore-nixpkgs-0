@@ -1,48 +1,41 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] deja-dup: 48.2 -> 48.3
-Date: Sun, 10 Aug 2025 10:22:44 +0000
-Message-ID: <432483.patch.9590f588dee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] containerd: 2.1.3 -> 2.1.4
+Date: Sun, 10 Aug 2025 10:22:45 +0000
+Message-ID: <432483.patch.655b0aaa8759@nixpkgs.nixlore.dev>
 In-Reply-To: <432483@nixpkgs.nixlore.dev>
 References: <432483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/9590f588dee8205edcc40067f96b074ffe0b7cc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/655b0aaa8759ed1ab56b0dc6e7b0797126e4f7c4
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ebd1ea7b46a3e9fb32dc44ccfaaaddebe3d832b)
+(cherry picked from commit e91a1270c2a3ab76243a4016f54e88b96c8a697c)
 ---
- pkgs/by-name/de/deja-dup/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/containerd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/de/deja-dup/package.nix b/pkgs/by-name/de/deja-dup/package.nix
-index 80b7a04c6fc9..3a57f319e647 100644
---- a/pkgs/by-name/de/deja-dup/package.nix
-+++ b/pkgs/by-name/de/deja-dup/package.nix
-@@ -28,14 +28,14 @@
+diff --git a/pkgs/by-name/co/containerd/package.nix b/pkgs/by-name/co/containerd/package.nix
+index cac2dfd530a7..f6d10b64b689 100644
+--- a/pkgs/by-name/co/containerd/package.nix
++++ b/pkgs/by-name/co/containerd/package.nix
+@@ -16,7 +16,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "deja-dup";
--  version = "48.2";
-+  version = "48.3";
+ buildGoModule rec {
+   pname = "containerd";
+-  version = "2.1.3";
++  version = "2.1.4";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "deja-dup";
-     rev = finalAttrs.version;
--    hash = "sha256-g6bGOlpiEMJ9d+xe2GJyTBWAuGlY9EZTlJaYhB/5Ldw=";
-+    hash = "sha256-3tjJljCdugfjfysd0afUYY7Gc1UcaP4w4jgxVDr5tBM=";
+   outputs = [
+     "out"
+@@ -28,7 +28,7 @@ buildGoModule rec {
+     owner = "containerd";
+     repo = "containerd";
+     tag = "v${version}";
+-    hash = "sha256-MqHcwomsVYbjziO0vIpGAcREChe5mbJVGsvM96bszLA=";
++    hash = "sha256-eC9mfB/FWDxOGucNizHBiRkhkEFDdSxu9vRnXZp5Tug=";
    };
  
-   patches = [
-@@ -92,6 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
-       and uses duplicity as the backend.
-     '';
-     homepage = "https://apps.gnome.org/DejaDup/";
-+    changelog = "https://gitlab.gnome.org/World/deja-dup/-/releases/${finalAttrs.version}";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ jtojnar ];
-     teams = [ teams.gnome-circle ];
+   postPatch = "patchShebangs .";
