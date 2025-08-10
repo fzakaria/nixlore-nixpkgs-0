@@ -1,15 +1,30 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.19.0 -> 0.20.0
-Date: Sun, 10 Aug 2025 10:04:44 +0000
-Message-ID: <432423.c3172518880@nixpkgs.nixlore.dev>
-In-Reply-To: <432423@nixpkgs.nixlore.dev>
-References: <432423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holesail: init at 1.10.1
+Date: Sun, 10 Aug 2025 10:05:44 +0000
+Message-ID: <432474.rc2265212660@nixpkgs.nixlore.dev>
+In-Reply-To: <432474.patch.4558d071c021@nixpkgs.nixlore.dev>
+References: <432474@nixpkgs.nixlore.dev> <432474.patch.4558d071c021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432423#issuecomment-3172518880
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432474#discussion_r2265212660
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/ho/holesail/package.nix b/pkgs/by-name/ho/holesail/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +      Holesail lets you share any locally running application on a specific port with third parties securely and with a single command.
+> +      No static IP or port forwarding required.
+> +    '';
+> +    homepage = "https://holesail.io";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with maintainers; [
+> +      jjacke13
+> +    ];
+
+```suggestion
+    ];
+    mainProgram = "holesail";
+```
