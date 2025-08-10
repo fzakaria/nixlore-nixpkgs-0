@@ -1,15 +1,19 @@
-From: "jjacke13" <jjacke13@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holesail: init at 1.10.1
-Date: Sun, 10 Aug 2025 11:01:33 +0000
-Message-ID: <432474.c3172547463@nixpkgs.nixlore.dev>
-In-Reply-To: <432474@nixpkgs.nixlore.dev>
-References: <432474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] LycheeSlicer: fix mainProgram, wayland and extraPkgs, add maintainer ZachDavies
+Date: Sun, 10 Aug 2025 11:04:46 +0000
+Message-ID: <432482.c3172549441@nixpkgs.nixlore.dev>
+In-Reply-To: <432482@nixpkgs.nixlore.dev>
+References: <432482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432474#issuecomment-3172547463
-X-GitHub-Login: jjacke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432482#issuecomment-3172549441
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only reason that i didn't add darwin in the available platforms, is that i haven't checked if this build process works well on darwin. I can't check it myself because i don't own a Mac. I was thinking that we could add another maintainer at some point if anyone tries it on Mac. Also, i will notify the owner of holesail repo and ask them if they want to be added as maintainers
+Ah, it's not a new package, it's an update; apologies for misinformation. In this case the correct number of commits should be 4:
+- `maintainers: add ZachDavies`
+- `LycheeSlicer: add ZachDavies to maintainers`
+- `LycheeSlicer: fix program naming` (where you only edit the desktop item and `meta.mainProgram`)
+- `LycheeSlicer: add Wayland libraries to the wrapper`
