@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dolphin: 0-unstable-2025-05-17 -> 0-unstable-2025-08-05
-Date: Sun, 10 Aug 2025 16:36:53 +0000
-Message-ID: <432503.merged.1754843813@nixpkgs.nixlore.dev>
-In-Reply-To: <432503@nixpkgs.nixlore.dev>
-References: <432503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 6.5.7.3298 -> 6.5.8.3527
+Date: Sun, 10 Aug 2025 16:40:26 +0000
+Message-ID: <432245.r3103683284@nixpkgs.nixlore.dev>
+In-Reply-To: <432245@nixpkgs.nixlore.dev>
+References: <432245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432503
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432245#pullrequestreview-3103683284
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6356b3b71465058cd8496cd6d3b3b818acb463d1.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
