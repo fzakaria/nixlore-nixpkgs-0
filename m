@@ -1,17 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.packages.ghc.910.ghc-lib{,-parser,-parser-ex}: 9.10.2.20250515 -> 9.12.2.20250421
-Date: Sun, 10 Aug 2025 12:02:44 +0000
-Message-ID: <432505.rc2265252224@nixpkgs.nixlore.dev>
+Date: Sun, 10 Aug 2025 12:03:30 +0000
+Message-ID: <432505.rc2265252613@nixpkgs.nixlore.dev>
 In-Reply-To: <432505.patch.7bc7258f0eeb@nixpkgs.nixlore.dev>
 References: <432505@nixpkgs.nixlore.dev> <432505.patch.7bc7258f0eeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432505#discussion_r2265252224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432505#discussion_r2265252613
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+> @@ -77,9 +77,9 @@ in
+> [...]
+>    fourmolu = doDistribute self.fourmolu_0_16_0_0;
+>    # https://github.com/digital-asset/ghc-lib/issues/600
+> -  ghc-lib = doDistribute self.ghc-lib_9_10_2_20250515;
+> -  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_10_2_20250515;
+> -  ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_10_0_0;
+> +  ghc-lib = doDistribute super.ghc-lib;
+> +  ghc-lib-parser = doDistribute super.ghc-lib-parser;
+> +  ghc-lib-parser-ex = doDistribute super.ghc-lib-parser-ex;
 
-The commit message mentions `ghc.98`, which should be `ghc910`, I guess?
+Isn't that a no-op? You could remove these 3 lines to the same effect, imho.
