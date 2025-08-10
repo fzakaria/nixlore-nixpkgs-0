@@ -1,37 +1,38 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] python312Packages.netbox-napalm-plugin: only build for python version of netbox
-Date: Sun, 10 Aug 2025 09:16:48 +0000
-Message-ID: <432472.patch.143cea0422d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] python312Packages.netbox-topology-views: only build for python version of netbox
+Date: Sun, 10 Aug 2025 09:16:49 +0000
+Message-ID: <432472.patch.1880cba52848@nixpkgs.nixlore.dev>
 In-Reply-To: <432472@nixpkgs.nixlore.dev>
 References: <432472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432472/commits/143cea0422d83d61914090fa990f30a8cfc4cdb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432472/commits/1880cba5284869037c0710fb9f601e43ebe89aac
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eafc151b91ca7e0f7947b509c3ce893c249c5af0)
+(cherry picked from commit ef18f6662715895809f3c592a1d7dd4280a6c3d9)
 ---
- .../python-modules/netbox-napalm-plugin/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/netbox-topology-views/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/netbox-napalm-plugin/default.nix b/pkgs/development/python-modules/netbox-napalm-plugin/default.nix
-index d3b03558148e..58dfc7ff2ae7 100644
---- a/pkgs/development/python-modules/netbox-napalm-plugin/default.nix
-+++ b/pkgs/development/python-modules/netbox-napalm-plugin/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/python-modules/netbox-topology-views/default.nix b/pkgs/development/python-modules/netbox-topology-views/default.nix
+index d1a08a5735ee..84f7af665171 100644
+--- a/pkgs/development/python-modules/netbox-topology-views/default.nix
++++ b/pkgs/development/python-modules/netbox-topology-views/default.nix
+@@ -4,14 +4,16 @@
    fetchFromGitHub,
    setuptools,
    netbox,
 -  pythonAtLeast,
++  django,
++  netaddr,
 +  python,
-   napalm,
  }:
  buildPythonPackage rec {
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
-   version = "0.3.1";
+   pname = "netbox-topology-views";
+   version = "4.2.1";
    pyproject = true;
  
 -  disabled = pythonAtLeast "3.13";
@@ -39,3 +40,16 @@ index d3b03558148e..58dfc7ff2ae7 100644
  
    src = fetchFromGitHub {
      owner = "netbox-community";
+@@ -22,7 +24,11 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  nativeCheckInputs = [ netbox ];
++  nativeCheckInputs = [
++    netbox
++    django
++    netaddr
++  ];
+ 
+   preFixup = ''
+     export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
