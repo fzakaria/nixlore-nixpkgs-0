@@ -1,49 +1,79 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.pycomposefile: fix build with flit-core
-Date: Sun, 10 Aug 2025 10:35:55 +0000
-Message-ID: <432489.patch.87a43e91e6a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.pgspecial: fix build, enable tests
+Date: Sun, 10 Aug 2025 10:35:56 +0000
+Message-ID: <432489.patch.f6c13bea6355@nixpkgs.nixlore.dev>
 In-Reply-To: <432489@nixpkgs.nixlore.dev>
 References: <432489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489/commits/87a43e91e6a5110c5cbe8c4649fdf258ea682384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489/commits/f6c13bea6355b2c74c4522b4218ffbb524b7ff40
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycomposefile/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ .../python-modules/pgspecial/default.nix      | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycomposefile/default.nix b/pkgs/development/python-modules/pycomposefile/default.nix
-index e8eb77a8ec00..f82c86315f93 100644
---- a/pkgs/development/python-modules/pycomposefile/default.nix
-+++ b/pkgs/development/python-modules/pycomposefile/default.nix
-@@ -2,9 +2,8 @@
-   lib,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/pgspecial/default.nix b/pkgs/development/python-modules/pgspecial/default.nix
+index 5876bab95168..10fe8a87c17c 100644
+--- a/pkgs/development/python-modules/pgspecial/default.nix
++++ b/pkgs/development/python-modules/pgspecial/default.nix
+@@ -4,10 +4,12 @@
+   click,
+   configobj,
    fetchPypi,
-+  flit-core,
-   pyyaml,
++  postgresql,
++  postgresqlTestHook,
+   psycopg,
+   pytestCheckHook,
 -  pythonOlder,
--  setuptools,
+   setuptools,
++  setuptools-scm,
+   sqlparse,
  }:
  
- buildPythonPackage rec {
-@@ -12,14 +11,12 @@ buildPythonPackage rec {
-   version = "0.0.34";
+@@ -16,14 +18,15 @@ buildPythonPackage rec {
+   version = "2.2.1";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
+-  disabled = pythonOlder "3.7";
 -
    src = fetchPypi {
      inherit pname version;
-     hash = "sha256-kzqTtDn4aSiCtNUP90ThKj2ZYEAGjpZlGjfdhCEmpQg=";
+     hash = "sha256-2mx/zHvve7ATLcIEb3TsZROx/m8MgOVSjWMNFLfEhJ0=";
    };
  
 -  build-system = [ setuptools ];
-+  build-system = [ flit-core ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
  
-   dependencies = [ pyyaml ];
+   dependencies = [
+     click
+@@ -34,11 +37,21 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     configobj
+     pytestCheckHook
++    postgresqlTestHook
++    postgresql
+   ];
  
++  pytestFlagsArray = [ "-vvv" ];
++
++  env = {
++    PGDATABASE = "_test_db";
++    PGUSER = "postgres";
++  };
++
+   disabledTests = [
+-    # Test requires a Postgresql server
+-    "test_slash_dp_pattern_schema"
++    "test_slash_d_view_verbose"
++    "test_slash_ddp"
++    "test_slash_ddp_pattern"
+   ];
+ 
+   meta = with lib; {
