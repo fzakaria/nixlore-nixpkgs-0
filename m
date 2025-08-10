@@ -1,57 +1,31 @@
-From: "Sean-on-Git" <Sean-on-Git@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] tutanota-desktop: 299.250725.1 -> 301.250806.1
-Date: Sun, 10 Aug 2025 11:51:41 +0000
-Message-ID: <432504@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] cjdns: enable darwin support
+Date: Sun, 10 Aug 2025 11:51:42 +0000
+Message-ID: <432504.patch.366c877654db@nixpkgs.nixlore.dev>
+In-Reply-To: <432504@nixpkgs.nixlore.dev>
+References: <432504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432504/commits/366c877654dbcda0d4d6767360712f6625c449e2
 X-GitHub-Login: Sean-on-Git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Tutanota desktop AppImage to latest version.
-
-Current version in repo is too old to be supported and run.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 4b5c5664cc66ff707cb09431d00ad528cc85950f)
 ---
+ pkgs/by-name/cj/cjdns/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432504
-base-commit: ed467ca0c344718944b061698ba26b47bc395cbf
+diff --git a/pkgs/by-name/cj/cjdns/package.nix b/pkgs/by-name/cj/cjdns/package.nix
+index 8334caec4890..34199ed5b181 100644
+--- a/pkgs/by-name/cj/cjdns/package.nix
++++ b/pkgs/by-name/cj/cjdns/package.nix
+@@ -85,6 +85,6 @@ rustPlatform.buildRustPackage rec {
+     description = "Encrypted networking for regular people";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ ehmry ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ }
