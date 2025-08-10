@@ -1,62 +1,41 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] [Backport release-25.05] netbox: 4.2.9 -> 4.3.5
-Date: Sun, 10 Aug 2025 09:16:35 +0000
-Message-ID: <432472@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] maintainers: add transcaffeine
+Date: Sun, 10 Aug 2025 09:16:36 +0000
+Message-ID: <432472.patch.e44ac900967a@nixpkgs.nixlore.dev>
+In-Reply-To: <432472@nixpkgs.nixlore.dev>
+References: <432472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432472/commits/e44ac900967ae007f382876439f07a01b72d0ab6
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports of:
-
-- https://github.com/NixOS/nixpkgs/pull/414367
-- https://github.com/NixOS/nixpkgs/pull/420568
-- https://github.com/NixOS/nixpkgs/pull/426429
-
-Needs backport of:
-- https://github.com/NixOS/nixpkgs/pull/416022 - see https://github.com/NixOS/nixpkgs/pull/440425
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 7971ba1d3790ab12777ab32362808db363d47949)
 ---
+ maintainers/maintainer-list.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432472
-base-commit: 8452b40e025b8a40696f63e8a7832581767732f4
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 80865df928d4..0f99118b6202 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25183,6 +25183,17 @@
+     github = "tpwrules";
+     githubId = 208010;
+   };
++  transcaffeine = {
++    name = "transcaffeine";
++    email = "transcaffeine@finally.coffee";
++    github = "transcaffeine";
++    githubId = 139544537;
++    keys = [
++      {
++        fingerprint = "5E0A 9CB3 9806 57CB 9AB9  4AE6 790E AEC8 F99A B41F";
++      }
++    ];
++  };
+   traverseda = {
+     email = "traverse.da@gmail.com";
+     github = "traverseda";
