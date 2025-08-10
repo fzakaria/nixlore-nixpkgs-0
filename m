@@ -1,21 +1,28 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Factor out the NixOS `meta.maintainers` module
-Date: Sun, 10 Aug 2025 13:56:07 +0000
-Message-ID: <431450.c3172650578@nixpkgs.nixlore.dev>
-In-Reply-To: <431450@nixpkgs.nixlore.dev>
-References: <431450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flameshot: 12.1.0-unstable-2025-05-04 -> 13.0.1
+Date: Sun, 10 Aug 2025 15:13:42 +0000
+Message-ID: <431307.rc2265326466@nixpkgs.nixlore.dev>
+In-Reply-To: <431307.patch.61d57f8bb49d@nixpkgs.nixlore.dev>
+References: <431307@nixpkgs.nixlore.dev> <431307.patch.61d57f8bb49d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431450#issuecomment-3172650578
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431307#discussion_r2265326466
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Slightly off-topic, but that's ok!
+> diff --git a/pkgs/development/libraries/qhotkey/default.nix b/pkgs/development/libraries/qhotkey/default.nix
+> @@ -0,0 +1,44 @@
+> +{
+> +  stdenv,
+> +  lib,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  qtbase,
+> +  qtx11extras ? lib.versions.major qtbase.version == "5",
 
-You're right. I don't want to bother the docs and website folks with this yet, but in principle I agree and we should move in that direction.
-For now afaict the main implementation is in NixOS so it makes sense from a UX perspective, but that should change.
-We do have some wave-particle duality going on here, whether the main value is in modularity/composition or portability. If we were to widely disagree on portability, we could skip that aspect and document everything in the NixOS manual, but I don't think that's where we're heading.
-
-Some of it definitely belongs in NixOS though, as it is one of the configuration systems that supports those service modules.
+```suggestion
+  qtx11extras,
+```
+your line turned a derivation into a boolean, because it sets the default value, not "to use or not to use". there's no overhead in an unused recipe's top arg, so having this condition on line 33 is more than enough
