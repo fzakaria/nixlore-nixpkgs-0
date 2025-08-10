@@ -1,32 +1,31 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] nvidia-container-toolkit: add meta.mainProgram
-Date: Sun, 10 Aug 2025 10:23:18 +0000
-Message-ID: <432483.patch.d40ee9c760a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] cudaPackages.cuda_cudart: move *.pc file to lib/pkgconfig
+Date: Sun, 10 Aug 2025 10:23:19 +0000
+Message-ID: <432483.patch.c0396c00111a@nixpkgs.nixlore.dev>
 In-Reply-To: <432483@nixpkgs.nixlore.dev>
 References: <432483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/d40ee9c760a26e8427b49d1d0e07401c94e31428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/c0396c00111ac483d7e8e57fae9eb77ca4f8f7d4
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
-(cherry picked from commit 093d9ba28cdcde43d760df1d5e8ea581f5e64a08)
+(cherry picked from commit 52fb9ff20eecd6a39358338979120aa627d24df8)
 ---
- pkgs/by-name/nv/nvidia-container-toolkit/package.nix | 1 +
+ pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
-index 2744d45e4490..8cda7ad2a52f 100644
---- a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
-+++ b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
-@@ -124,6 +124,7 @@ buildGoModule rec {
-   meta = with lib; {
-     homepage = "https://gitlab.com/nvidia/container-toolkit/container-toolkit";
-     description = "NVIDIA Container Toolkit";
-+    mainProgram = "nvidia-ctk";
-     license = licenses.asl20;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix b/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
+index 18d51bd2774d..d95b014cdca6 100644
+--- a/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
++++ b/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
+@@ -29,6 +29,7 @@ prevAttrs: {
+     '';
+ 
+   postFixup = prevAttrs.postFixup or "" + ''
++    mv "''${!outputDev}/share" "''${!outputDev}/lib"
+     moveToOutput lib/stubs "$stubs"
+     ln -s "$stubs"/lib/stubs/* "$stubs"/lib/
+     ln -s "$stubs"/lib/stubs "''${!outputLib}/lib/stubs"
