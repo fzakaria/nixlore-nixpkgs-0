@@ -1,118 +1,50 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] nixos/ntpd-rs: hardening
-Date: Sun, 10 Aug 2025 10:23:52 +0000
-Message-ID: <432483.patch.e728d7ae4bb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] chhoto-url: 6.2.11 -> 6.2.12
+Date: Sun, 10 Aug 2025 10:23:53 +0000
+Message-ID: <432483.patch.1f70705173ff@nixpkgs.nixlore.dev>
 In-Reply-To: <432483@nixpkgs.nixlore.dev>
 References: <432483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/e728d7ae4bb6394bbd19eec52b7358526a44c414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432483/commits/1f70705173ff2cbf5178bddc8715234edf3233fd
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a9cd681b8df39ca567cada7ff50d44f7b3fb225a)
+Changelog: https://github.com/SinTan1729/chhoto-url/releases/tag/6.2.12
+Diff: https://github.com/SinTan1729/chhoto-url/compare/6.2.11...6.2.12
+(cherry picked from commit 299e4f14bd9170f40ea4e9d0bd7a9e9c22ee0dfe)
 ---
- .../services/networking/ntp/ntpd-rs.nix       | 81 +++++++++++++++++++
- 1 file changed, 81 insertions(+)
+ pkgs/by-name/ch/chhoto-url/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ntp/ntpd-rs.nix b/nixos/modules/services/networking/ntp/ntpd-rs.nix
-index 14287ded9abf..358478b2e999 100644
---- a/nixos/modules/services/networking/ntp/ntpd-rs.nix
-+++ b/nixos/modules/services/networking/ntp/ntpd-rs.nix
-@@ -79,6 +79,49 @@ in
-           ""
-           "${lib.makeBinPath [ cfg.package ]}/ntp-daemon --config=${configFile}"
-         ];
-+
-+        CapabilityBoundingSet = [
-+          "CAP_SYS_TIME"
-+          "CAP_NET_BIND_SERVICE"
-+        ];
-+        AmbientCapabilities = [
-+          "CAP_SYS_TIME"
-+          "CAP_NET_BIND_SERVICE"
-+        ];
-+        LimitCORE = 0;
-+        LimitNOFILE = 65535;
-+        LockPersonality = true;
-+        MemorySwapMax = 0;
-+        MemoryZSwapMax = 0;
-+        PrivateTmp = true;
-+        ProcSubset = "pid";
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        Restart = "on-failure";
-+        RestartSec = "10s";
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+          "AF_NETLINK"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "@resources"
-+          "@network-io"
-+          "@clock"
-+        ];
-+        NoNewPrivileges = true;
-+        UMask = "0077";
-       };
-     };
+diff --git a/pkgs/by-name/ch/chhoto-url/package.nix b/pkgs/by-name/ch/chhoto-url/package.nix
+index e1af552d8fe9..2f73b19d3f68 100644
+--- a/pkgs/by-name/ch/chhoto-url/package.nix
++++ b/pkgs/by-name/ch/chhoto-url/package.nix
+@@ -8,13 +8,13 @@
  
-@@ -92,6 +135,44 @@ in
-           ""
-           "${lib.makeBinPath [ cfg.package ]}/ntp-metrics-exporter --config=${configFile}"
-         ];
-+
-+        CapabilityBoundingSet = [ ];
-+        LimitCORE = 0;
-+        LimitNOFILE = 65535;
-+        LockPersonality = true;
-+        MemorySwapMax = 0;
-+        MemoryZSwapMax = 0;
-+        PrivateTmp = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        PrivateDevices = true;
-+        RestrictSUIDSGID = true;
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "@network-io"
-+          "~@privileged"
-+          "~@resources"
-+          "~@mount"
-+        ];
-+        NoNewPrivileges = true;
-+        UMask = "0077";
-       };
-     };
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "chhoto-url";
+-  version = "6.2.11";
++  version = "6.2.12";
+ 
+   src = fetchFromGitHub {
+     owner = "SinTan1729";
+     repo = "chhoto-url";
+     tag = finalAttrs.version;
+-    hash = "sha256-3VQmTQ6ZlDTRL3nx/sQxWLKgW8ee0Ts+C1CiWkiX2/g=";
++    hash = "sha256-hV/YWxOPRTojVTFIXwzqImBKyQ1dCDq5+bgCdS7T1p0=";
    };
+ 
+   sourceRoot = "${finalAttrs.src.name}/actix";
+@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail "./resources/" "${placeholder "out"}/share/chhoto-url/resources/"
+   '';
+ 
+-  cargoHash = "sha256-QIqLzk/vAOrW0ain0Oq9tnqzCSyK4yDOYsjmil3xPc4=";
++  cargoHash = "sha256-9wXbd56KOQ7suZqtg2cSFf2FGQJADFMHJbwAAxJ2V4g=";
+ 
+   postInstall = ''
+     mkdir -p $out/share/chhoto-url
