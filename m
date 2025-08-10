@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.458 -> 3.2.460
+Subject: Re: [PATCH 0/1] python313Packages.mne: 1.9.0-unstable-2025-05-01 -> 1.10.0
 Date: Sun, 10 Aug 2025 21:44:31 +0000
-Message-ID: <432599.c3172913161@nixpkgs.nixlore.dev>
-In-Reply-To: <432599@nixpkgs.nixlore.dev>
-References: <432599@nixpkgs.nixlore.dev>
+Message-ID: <432633.c3172913164@nixpkgs.nixlore.dev>
+In-Reply-To: <432633@nixpkgs.nixlore.dev>
+References: <432633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432599#issuecomment-3172913161
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432633#issuecomment-3172913164
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 432599`
-Commit: `733f7ee8951a434e016c3a7b02424d2ef8a21033`
+Command: `nixpkgs-review pr 432633`
+Commit: `67d89b4d3e73aab63ed0eb5d3316152aa3c93dd7`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 4 packages built:
 
-- checkov
-- checkov.dist
+- python312Packages.mne
+- python312Packages.mne.dist
+- python313Packages.mne
+- python313Packages.mne.dist
