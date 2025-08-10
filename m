@@ -1,30 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-git-prompt: init at 2.7.1-unstable-23-04-2025
-Date: Sun, 10 Aug 2025 15:31:20 +0000
-Message-ID: <432533.rc2265332851@nixpkgs.nixlore.dev>
-In-Reply-To: <432533.patch.922f0e98a799@nixpkgs.nixlore.dev>
-References: <432533@nixpkgs.nixlore.dev> <432533.patch.922f0e98a799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tauno-monitor: 0.2.11 -> 0.2.14
+Date: Sun, 10 Aug 2025 15:31:21 +0000
+Message-ID: <432551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432533#discussion_r2265332851
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432551
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bash-git-prompt/package.nix b/pkgs/by-name/ba/bash-git-prompt/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  python3,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "bash-git-prompt";
-> +  version = "2.7.1-unstable-23-04-2025";
+Bot-based backport to `release-25.05`, triggered by a label in #432190.
 
-```suggestion
-  version = "2.7.1-unstable-2025-04-23";
-```
-Year goes first
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432551
+base-commit: 7f177d11d9bef451d9ddd44aa5b229229fe8d7b8
