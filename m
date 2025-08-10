@@ -1,18 +1,20 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] apacheHttpd: 2.6.62 -> 2.6.65
-Date: Sun, 10 Aug 2025 17:27:03 +0000
-Message-ID: <431944.r3103694828@nixpkgs.nixlore.dev>
+Date: Sun, 10 Aug 2025 17:28:22 +0000
+Message-ID: <431944.r3103695173@nixpkgs.nixlore.dev>
 In-Reply-To: <431944@nixpkgs.nixlore.dev>
 References: <431944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431944#pullrequestreview-3103694828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431944#pullrequestreview-3103695173
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No unexpected build failure, tests succeed.
+Approved.
+
+Also confirmed on Linux aarch64.
 
 ## `nixpkgs-review` result
 
@@ -22,14 +24,26 @@ Command: `nixpkgs-review pr 431944`
 Commit: `4316862eeb5c271cecbc1f4baf269ca20f83755c`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :x: 14 packages failed to build:
 
+- haxe (haxe_4_3)
+- haxePackages.format
+- haxePackages.heaps
+- haxePackages.hlopenal
+- haxePackages.hlsdl
+- hxcpp (haxePackages.hxcpp)
+- haxePackages.hxcs
+- haxePackages.hxjava
+- haxePackages.hxnodejs_4
+- haxe_4_0
+- haxe_4_1
+- neko
 - perl538Packages.libapreq2
 - perl540Packages.libapreq2
 
-  :white_check_mark: 86 packages built:
+  :white_check_mark: 71 packages built:
 
 - apacheHttpd (apacheHttpdPackages.apacheHttpd, apacheHttpdPackages_2_4.apacheHttpd, apacheHttpd_2_4)
 - apacheHttpd.dev (apacheHttpdPackages.apacheHttpd.dev, apacheHttpdPackages_2_4.apacheHttpd.dev, apacheHttpd_2_4.dev)
@@ -62,8 +76,6 @@ Commit: `4316862eeb5c271cecbc1f4baf269ca20f83755c`
 - cinnamon-gsettings-overrides
 - code-nautilus
 - collision
-- dropbox-cli
-- dropbox-cli.nautilusExtension
 - eiciel
 - eiciel.nautilusExtension
 - file-roller
@@ -72,18 +84,6 @@ Commit: `4316862eeb5c271cecbc1f4baf269ca20f83755c`
 - gnome-terminal
 - gnome-user-share
 - gnomeExtensions.gtk4-desktop-icons-ng-ding
-- haxe (haxe_4_3)
-- haxePackages.format
-- haxePackages.heaps
-- haxePackages.hlopenal
-- haxePackages.hlsdl
-- hxcpp (haxePackages.hxcpp)
-- haxePackages.hxcs
-- haxePackages.hxjava
-- haxePackages.hxnodejs_4
-- haxe_4_0
-- haxe_4_1
-- insync-nautilus
 - mapcache
 - mate.mate-user-share
 - modsecurity_standalone
@@ -98,7 +98,6 @@ Commit: `4316862eeb5c271cecbc1f4baf269ca20f83755c`
 - nautilus-python.doc
 - nautilus.dev
 - nautilus.devdoc
-- neko
 - nemo-fileroller
 - nemo-with-extensions
 - pantheon.file-roller-contract
@@ -120,26 +119,50 @@ Commit: `4316862eeb5c271cecbc1f4baf269ca20f83755c`
 
 ---
 
-Error logs: `x86_64-linux`
+Error logs: `aarch64-linux`
+
+neko
+<pre>List
+Array
+Core
+String
+Buffer
+IO
+WebServer
+Hashtbl
+Lexer
+LexEngine
+Stack
+Reflect
+Args
+Net
+[ 95%] Generating nekotools.c
+[ 96%] Building C object CMakeFiles/nekotools.dir/nekotools.c.o
+[ 97%] Linking C executable bin/nekotools
+[ 97%] Built target nekotools
+[ 97%] Built target nekoml.std
+make: *** [Makefile:156: all] Error 2</pre>
 
 perl538Packages.libapreq2
-<pre>/nix/store/cfqbabpc7xwg8akbcchqbq3cai6qq2vs-bash-5.2p37/bin/bash ../../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I../../include  -I/nix/store/8n2d9qkpmc7xb2wfy35qsbg0z5fs0jix-apache-httpd-2.4.65-dev/include  -I/nix/store/k93pvnnpibcsldbn0r0zk1dm40cy1ryp-apr-1.7.5-dev/include  -I/nix/store/nrxr1nrc7scqy4lhw550db3f5wdiw4jp-apr-util-1.6.3-dev/include -I/nix/store/wr6qvslzqrd3rsf2mw0ssxwmyi2sqjdh-openssl-3.4.2-dev/include -I/nix/store/w0g1ijrkwwkrp9n9wpmr8wa3zlfwdvqi-db-5.3.28-dev/include -I/nix/store/90pgdy6ayf98c8z6mcgir2p517121b9z-expat-2.7.1-dev/include -DLINUX -D_REENTRANT -D_GNU_SOURCE  -g -O2 -c -o handle.lo handle.c
-libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I../../include -I/nix/store/8n2d9qkpmc7xb2wfy35qsbg0z5fs0jix-apache-httpd-2.4.65-dev/include -I/nix/store/k93pvnnpibcsldbn0r0zk1dm40cy1ryp-apr-1.7.5-dev/include -I/nix/store/nrxr1nrc7scqy4lhw550db3f5wdiw4jp-apr-util-1.6.3-dev/include -I/nix/store/wr6qvslzqrd3rsf2mw0ssxwmyi2sqjdh-openssl-3.4.2-dev/include -I/nix/store/w0g1ijrkwwkrp9n9wpmr8wa3zlfwdvqi-db-5.3.28-dev/include -I/nix/store/90pgdy6ayf98c8z6mcgir2p517121b9z-expat-2.7.1-dev/include -DLINUX -D_REENTRANT -D_GNU_SOURCE -g -O2 -c handle.c  -fPIC -DPIC -o .libs/handle.o
-/nix/store/cfqbabpc7xwg8akbcchqbq3cai6qq2vs-bash-5.2p37/bin/bash ../../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I../../include  -I/nix/store/8n2d9qkpmc7xb2wfy35qsbg0z5fs0jix-apache-httpd-2.4.65-dev/include  -I/nix/store/k93pvnnpibcsldbn0r0zk1dm40cy1ryp-apr-1.7.5-dev/include  -I/nix/store/nrxr1nrc7scqy4lhw550db3f5wdiw4jp-apr-util-1.6.3-dev/include -I/nix/store/wr6qvslzqrd3rsf2mw0ssxwmyi2sqjdh-openssl-3.4.2-dev/include -I/nix/store/w0g1ijrkwwkrp9n9wpmr8wa3zlfwdvqi-db-5.3.28-dev/include -I/nix/store/90pgdy6ayf98c8z6mcgir2p517121b9z-expat-2.7.1-dev/include -DLINUX -D_REENTRANT -D_GNU_SOURCE  -g -O2 -c -o filter.lo filter.c
-libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I../../include -I/nix/store/8n2d9qkpmc7xb2wfy35qsbg0z5fs0jix-apache-httpd-2.4.65-dev/include -I/nix/store/k93pvnnpibcsldbn0r0zk1dm40cy1ryp-apr-1.7.5-dev/include -I/nix/store/nrxr1nrc7scqy4lhw550db3f5wdiw4jp-apr-util-1.6.3-dev/include -I/nix/store/wr6qvslzqrd3rsf2mw0ssxwmyi2sqjdh-openssl-3.4.2-dev/include -I/nix/store/w0g1ijrkwwkrp9n9wpmr8wa3zlfwdvqi-db-5.3.28-dev/include -I/nix/store/90pgdy6ayf98c8z6mcgir2p517121b9z-expat-2.7.1-dev/include -DLINUX -D_REENTRANT -D_GNU_SOURCE -g -O2 -c filter.c  -fPIC -DPIC -o .libs/filter.o
-/nix/store/cfqbabpc7xwg8akbcchqbq3cai6qq2vs-bash-5.2p37/bin/bash ../../libtool  --tag=CC   --mode=link gcc  -g -O2 -export-dynamic -module -avoid-version `/build/libapreq2-2.17/apreq2-config --link-libtool --libs`  /nix/store/3asfdcpxd5xlbfa9f59pl5d20zi706yv-apr-1.7.5/lib/libapr-1.la /nix/store/70hanhyhr7cbsqlk8knxvq1qzy7bmviy-apr-util-1.6.3/lib/libaprutil-1.la  -o mod_apreq2.la -rpath `apxs -q LIBEXECDIR` handle.lo filter.lo
-/build/libapreq2-2.17/apreq2-config: line 34: grep: command not found
+<pre>/nix/store/s68ja06r60xbs51k8lrdciva4di46y61-bash-5.2p37/bin/bash ../../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I../../include  -I/nix/store/ys15xvy7lbyxhnxh33p5cvm9bjl0hvdv-apache-httpd-2.4.65-dev/include  -I/nix/store/akfrvdp8fdq62vkrzmj6m8c9z7dsq5xa-apr-1.7.5-dev/include  -I/nix/store/ahxqwzmsl1x6d1l7gzw6rs0syavaz145-apr-util-1.6.3-dev/include -I/nix/store/09425xsfjnj6brdnz5xvw9mmvzc0qi7s-openssl-3.4.2-dev/include -I/nix/store/s38njq0ny9sid0m36h7d6a40mk37z62n-db-5.3.28-dev/include -I/nix/store/d54mpp0jgnll4p0amrgpqq4rnzpkw7m0-expat-2.7.1-dev/include -DLINUX -D_REENTRANT -D_GNU_SOURCE  -g -O2 -c -o handle.lo handle.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I../../include -I/nix/store/ys15xvy7lbyxhnxh33p5cvm9bjl0hvdv-apache-httpd-2.4.65-dev/include -I/nix/store/akfrvdp8fdq62vkrzmj6m8c9z7dsq5xa-apr-1.7.5-dev/include -I/nix/store/ahxqwzmsl1x6d1l7gzw6rs0syavaz145-apr-util-1.6.3-dev/include -I/nix/store/09425xsfjnj6brdnz5xvw9mmvzc0qi7s-openssl-3.4.2-dev/include -I/nix/store/s38njq0ny9sid0m36h7d6a40mk37z62n-db-5.3.28-dev/include -I/nix/store/d54mpp0jgnll4p0amrgpqq4rnzpkw7m0-expat-2.7.1-dev/include -DLINUX -D_REENTRANT -D_GNU_SOURCE -g -O2 -c handle.c  -fPIC -DPIC -o .libs/handle.o
+/nix/store/s68ja06r60xbs51k8lrdciva4di46y61-bash-5.2p37/bin/bash ../../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I../../include  -I/nix/store/ys15xvy7lbyxhnxh33p5cvm9bjl0hvdv-apache-httpd-2.4.65-dev/include  -I/nix/store/akfrvdp8fdq62vkrzmj6m8c9z7dsq5xa-apr-1.7.5-dev/include  -I/nix/store/ahxqwzmsl1x6d1l7gzw6rs0syavaz145-apr-util-1.6.3-dev/include -I/nix/store/09425xsfjnj6brdnz5xvw9mmvzc0qi7s-openssl-3.4.2-dev/include -I/nix/store/s38njq0ny9sid0m36h7d6a40mk37z62n-db-5.3.28-dev/include -I/nix/store/d54mpp0jgnll4p0amrgpqq4rnzpkw7m0-expat-2.7.1-dev/include -DLINUX -D_REENTRANT -D_GNU_SOURCE  -g -O2 -c -o filter.lo filter.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I../../include -I/nix/store/ys15xvy7lbyxhnxh33p5cvm9bjl0hvdv-apache-httpd-2.4.65-dev/include -I/nix/store/akfrvdp8fdq62vkrzmj6m8c9z7dsq5xa-apr-1.7.5-dev/include -I/nix/store/ahxqwzmsl1x6d1l7gzw6rs0syavaz145-apr-util-1.6.3-dev/include -I/nix/store/09425xsfjnj6brdnz5xvw9mmvzc0qi7s-openssl-3.4.2-dev/include -I/nix/store/s38njq0ny9sid0m36h7d6a40mk37z62n-db-5.3.28-dev/include -I/nix/store/d54mpp0jgnll4p0amrgpqq4rnzpkw7m0-expat-2.7.1-dev/include -DLINUX -D_REENTRANT -D_GNU_SOURCE -g -O2 -c filter.c  -fPIC -DPIC -o .libs/filter.o
+/nix/store/s68ja06r60xbs51k8lrdciva4di46y61-bash-5.2p37/bin/bash ../../libtool  --tag=CC   --mode=link gcc  -g -O2 -export-dynamic -module -avoid-version `/build/libapreq2-2.17/apreq2-config --link-libtool --libs`  /nix/store/0fazg9lqa31s1rx4jshd5zrgf942kh3x-apr-1.7.5/lib/libapr-1.la /nix/store/98k1hx08am4m8hvv9aarn72g4vlaafvw-apr-util-1.6.3/lib/libaprutil-1.la  -o mod_apreq2.la -rpath `apxs -q LIBEXECDIR` handle.lo filter.lo
+/build/libapreq2-2.17/apreq2-config: line 33: grep: not found
 libtool: link: ( cd ".libs" && rm -f "mod_apreq2.la" && ln -s "../mod_apreq2.la" "mod_apreq2.la" )
 make[2]: Leaving directory '/build/libapreq2-2.17/module/apache2'
 make[2]: Entering directory '/build/libapreq2-2.17/module'
-gcc -DHAVE_CONFIG_H -I. -I../include  -I/nix/store/k93pvnnpibcsldbn0r0zk1dm40cy1ryp-apr-1.7.5-dev/include  -I/nix/store/nrxr1nrc7scqy4lhw550db3f5wdiw4jp-apr-util-1.6.3-dev/include -I/nix/store/wr6qvslzqrd3rsf2mw0ssxwmyi2sqjdh-openssl-3.4.2-dev/include -I/nix/store/w0g1ijrkwwkrp9n9wpmr8wa3zlfwdvqi-db-5.3.28-dev/include -I/nix/store/90pgdy6ayf98c8z6mcgir2p517121b9z-expat-2.7.1-dev/include -DLINUX -D_REENTRANT -D_GNU_SOURCE  -g -O2 -c -o test_cgi.o test_cgi.c
-/nix/store/cfqbabpc7xwg8akbcchqbq3cai6qq2vs-bash-5.2p37/bin/bash ../libtool  --tag=CC   --mode=link gcc  -g -O2 `/build/libapreq2-2.17/apreq2-config --link-libtool`  -L/nix/store/70hanhyhr7cbsqlk8knxvq1qzy7bmviy-apr-util-1.6.3/lib -laprutil-1 -L/nix/store/adh72qn1r2c4nflkgkv3sdv7aag0p9z5-openssl-3.4.2/lib -L/nix/store/wwk19x7ccylmqnnsbcaxlh2hnjwgjcxq-db-5.3.28/lib -L/nix/store/070s6fml7n4g0c2n32bzydc06955b6ab-expat-2.7.1/lib -L/nix/store/3asfdcpxd5xlbfa9f59pl5d20zi706yv-apr-1.7.5/lib -lapr-1  -o test_cgi test_cgi.o
-/build/libapreq2-2.17/apreq2-config: line 34: grep: command not found
-libtool: link: gcc -g -O2 -o .libs/test_cgi test_cgi.o  /build/libapreq2-2.17/library/.libs/libapreq2.so -lpthread /nix/store/070s6fml7n4g0c2n32bzydc06955b6ab-expat-2.7.1/lib/libexpat.so -L/nix/store/70hanhyhr7cbsqlk8knxvq1qzy7bmviy-apr-util-1.6.3/lib /nix/store/70hanhyhr7cbsqlk8knxvq1qzy7bmviy-apr-util-1.6.3/lib/libaprutil-1.so -L/nix/store/adh72qn1r2c4nflkgkv3sdv7aag0p9z5-openssl-3.4.2/lib -L/nix/store/wwk19x7ccylmqnnsbcaxlh2hnjwgjcxq-db-5.3.28/lib -L/nix/store/070s6fml7n4g0c2n32bzydc06955b6ab-expat-2.7.1/lib -L/nix/store/3asfdcpxd5xlbfa9f59pl5d20zi706yv-apr-1.7.5/lib /nix/store/3asfdcpxd5xlbfa9f59pl5d20zi706yv-apr-1.7.5/lib/libapr-1.so
-/nix/store/ap35np2bkwaba3rxs3qlxpma57n2awyb-binutils-2.44/bin/ld: cannot find /build/libapreq2-2.17/library/.libs/libapreq2.so: No such file or directory
+gcc -DHAVE_CONFIG_H -I. -I../include  -I/nix/store/akfrvdp8fdq62vkrzmj6m8c9z7dsq5xa-apr-1.7.5-dev/include  -I/nix/store/ahxqwzmsl1x6d1l7gzw6rs0syavaz145-apr-util-1.6.3-dev/include -I/nix/store/09425xsfjnj6brdnz5xvw9mmvzc0qi7s-openssl-3.4.2-dev/include -I/nix/store/s38njq0ny9sid0m36h7d6a40mk37z62n-db-5.3.28-dev/include -I/nix/store/d54mpp0jgnll4p0amrgpqq4rnzpkw7m0-expat-2.7.1-dev/include -DLINUX -D_REENTRANT -D_GNU_SOURCE  -g -O2 -c -o test_cgi.o test_cgi.c
+/nix/store/s68ja06r60xbs51k8lrdciva4di46y61-bash-5.2p37/bin/bash ../libtool  --tag=CC   --mode=link gcc  -g -O2 `/build/libapreq2-2.17/apreq2-config --link-libtool`  -L/nix/store/98k1hx08am4m8hvv9aarn72g4vlaafvw-apr-util-1.6.3/lib -laprutil-1 -L/nix/store/lvrhjq814a273b4c30iym9f9ly2v2mjx-openssl-3.4.2/lib -L/nix/store/8fsgyrrqp6brrj35l7ma3g9nsgklr1qh-db-5.3.28/lib -L/nix/store/cwiglb4p8lg667lv2yxv4rbfszsip3lw-expat-2.7.1/lib -L/nix/store/0fazg9lqa31s1rx4jshd5zrgf942kh3x-apr-1.7.5/lib -lapr-1  -o test_cgi test_cgi.o
+/build/libapreq2-2.17/apreq2-config: line 33: grep: not found
+libtool: link: gcc -g -O2 -o .libs/test_cgi test_cgi.o  /build/libapreq2-2.17/library/.libs/libapreq2.so -lpthread /nix/store/cwiglb4p8lg667lv2yxv4rbfszsip3lw-expat-2.7.1/lib/libexpat.so -L/nix/store/98k1hx08am4m8hvv9aarn72g4vlaafvw-apr-util-1.6.3/lib /nix/store/98k1hx08am4m8hvv9aarn72g4vlaafvw-apr-util-1.6.3/lib/libaprutil-1.so -L/nix/store/lvrhjq814a273b4c30iym9f9ly2v2mjx-openssl-3.4.2/lib -L/nix/store/8fsgyrrqp6brrj35l7ma3g9nsgklr1qh-db-5.3.28/lib -L/nix/store/cwiglb4p8lg667lv2yxv4rbfszsip3lw-expat-2.7.1/lib -L/nix/store/0fazg9lqa31s1rx4jshd5zrgf942kh3x-apr-1.7.5/lib /nix/store/0fazg9lqa31s1rx4jshd5zrgf942kh3x-apr-1.7.5/lib/libapr-1.so
+/nix/store/ll82pfjsgww6cmi7mazcpsbv4b1szd9b-binutils-2.44/bin/ld: cannot find /build/libapreq2-2.17/library/.libs/libapreq2.so: No such file or directory
 collect2: error: ld returned 1 exit status
 make[2]: *** [Makefile:411: test_cgi] Error 1
 make[2]: Leaving directory '/build/libapreq2-2.17/module'
 make[1]: *** [Makefile:461: all-recursive] Error 1
 make[1]: Leaving directory '/build/libapreq2-2.17/module'
 make: *** [Makefile:500: all-recursive] Error 1</pre>
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
