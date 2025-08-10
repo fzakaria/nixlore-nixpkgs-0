@@ -1,57 +1,67 @@
-From: "bleetube" <bleetube@users.noreply.github.com>
+From: "Brian Lee" <blee@satstack.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix albyhub v1.18.5
-Date: Sun, 10 Aug 2025 06:16:19 +0000
-Message-ID: <432448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] albyhub: fix previous update by nixpkgs-update
+Date: Sun, 10 Aug 2025 06:16:20 +0000
+Message-ID: <432448.patch.2c7e951c1a7a@nixpkgs.nixlore.dev>
+In-Reply-To: <432448@nixpkgs.nixlore.dev>
+References: <432448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432448/commits/2c7e951c1a7abc94a5eaddd0de62f6147251375f
 X-GitHub-Login: bleetube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- Fixes the submodule versions for the latest update that nixpkgs-update missed.
-- Disable nixpkgs-update for this package
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/al/albyhub/ldk-node-go/default.nix | 6 +++---
+ pkgs/by-name/al/albyhub/ldk-node/default.nix    | 8 ++++----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432448
-base-commit: 641d909c4a7538f1539da9240dedb1755c907e40
+diff --git a/pkgs/by-name/al/albyhub/ldk-node-go/default.nix b/pkgs/by-name/al/albyhub/ldk-node-go/default.nix
+index a01ee2ffcb67..1500fc7b3e11 100644
+--- a/pkgs/by-name/al/albyhub/ldk-node-go/default.nix
++++ b/pkgs/by-name/al/albyhub/ldk-node-go/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule {
+   pname = "ldk-node-go";
+-  version = "0-unstable-2025-06-30";
++  version = "0-unstable-2025-07-18";
+ 
+   src = fetchFromGitHub {
+     owner = "getAlby";
+     repo = "ldk-node-go";
+-    rev = "fc4853954f5259762ec91e6627f371a7a1241b08";
+-    hash = "sha256-M96Yx4jEIKa83gKx4ofWh19QZFUxSdwH2J8h1aIrbys=";
++    rev = "503d48dfa69f79bdd6e6aba91be9054456ca7589";
++    hash = "sha256-cApPjYxBh0TiK168ISDQNSX5dT9AZPhd0ZGS3306lKw=";
+   };
+ 
+   vendorHash = null;
+diff --git a/pkgs/by-name/al/albyhub/ldk-node/default.nix b/pkgs/by-name/al/albyhub/ldk-node/default.nix
+index 800618bd28e3..3da904b110a1 100644
+--- a/pkgs/by-name/al/albyhub/ldk-node/default.nix
++++ b/pkgs/by-name/al/albyhub/ldk-node/default.nix
+@@ -8,18 +8,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ldk-node";
+-  version = "0-unstable-2025-06-30";
++  version = "0-unstable-2025-07-18";
+ 
+   src = fetchFromGitHub {
+     owner = "getAlby";
+     repo = "ldk-node";
+-    rev = "b00326e36445312a55f9fb583a8b54cc5763b6bf";
+-    hash = "sha256-SDuHM7aawLXGSUxsKMlU0iH5+xs35VULX4vDGkS6xMA=";
++    rev = "7ada683f2edf05207caf88ba79ce2f857a9646c7";
++    hash = "sha256-y4yU+sRuyFmspy0HA7qxfbrYG9FQw6HCKwSVNFEXA+I=";
+   };
+ 
+   buildFeatures = [ "uniffi" ];
+ 
+-  cargoHash = "sha256-ONlN5xMU4A7ZTF4+XRbs5qAv8xQVYuMsU0bnD8Eh2gE=";
++  cargoHash = "sha256-hNiI14N2AlMOtU6HaXMBV7tVqdkVpA3NXZvHvpa1Kio=";
+ 
+   # Skip tests because they download bitcoin-core and electrs zip files, and then fail
+   doCheck = false;
