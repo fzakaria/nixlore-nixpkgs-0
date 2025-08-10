@@ -1,41 +1,70 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python3Packages.django-apscheduler: don't pin django_5
-Date: Sun, 10 Aug 2025 09:45:09 +0000
-Message-ID: <432476.patch.ae8e1547bf39@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python3Packages.django-postgres-partition: don't pin django_5_2
+Date: Sun, 10 Aug 2025 09:45:10 +0000
+Message-ID: <432476.patch.40d1c15eb745@nixpkgs.nixlore.dev>
 In-Reply-To: <432476@nixpkgs.nixlore.dev>
 References: <432476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432476/commits/ae8e1547bf3918db2f3bc23c36c098569f5de761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432476/commits/40d1c15eb745d21079ea8ea3dcc25fdf32c98ac0
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5d0bac880feb851703fc5460b0615e31f8a35c80)
+(cherry picked from commit 127252b5ed85c83416c6de760d97b00dd14cab8e)
 ---
- .../development/python-modules/django-apscheduler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../django-postgres-partition/default.nix     | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-postgres-partition/default.nix
 
-diff --git a/pkgs/development/python-modules/django-apscheduler/default.nix b/pkgs/development/python-modules/django-apscheduler/default.nix
-index e2f544615b0a..7fe31d8d3129 100644
---- a/pkgs/development/python-modules/django-apscheduler/default.nix
-+++ b/pkgs/development/python-modules/django-apscheduler/default.nix
-@@ -5,7 +5,7 @@
-   setuptools,
-   wheel,
-   # dependencies
--  django_5,
+diff --git a/pkgs/development/python-modules/django-postgres-partition/default.nix b/pkgs/development/python-modules/django-postgres-partition/default.nix
+new file mode 100644
+index 000000000000..ad4069ab1e66
+--- /dev/null
++++ b/pkgs/development/python-modules/django-postgres-partition/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
 +  django,
-   apscheduler,
-   # tests
-   pytestCheckHook,
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
--    django_5
++  psycopg,
++  python-dateutil,
++}:
++
++buildPythonPackage rec {
++  pname = "django-postgres-partition";
++  version = "0.1.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit version;
++    pname = "django_postgres_partition";
++    hash = "sha256-KUrgnfUXWyRerW4dqtVZO9bu5jHYnHcVOIg97w695RU=";
++  };
++
++  build-system = [ setuptools ];
++
++  pythonRelaxDeps = [
++    "django"
++  ];
++
++  dependencies = [
 +    django
-     apscheduler
-   ];
- 
++    psycopg
++    python-dateutil
++  ];
++
++  doCheck = false; # pypi version doesn't ship with tests
++
++  pythonImportsCheck = [ "psql_partition" ];
++
++  meta = {
++    description = "Partition support for django, based on django-postgres-extra";
++    homepage = "https://gitlab.com/burke-software/django-postgres-partition";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ defelo ];
++  };
++}
