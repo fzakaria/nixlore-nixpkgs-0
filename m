@@ -1,16 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ghostunnel: Documentation rendering bug
-Date: Sun, 10 Aug 2025 16:15:53 +0000
-Message-ID: <432550.c3172744216@nixpkgs.nixlore.dev>
-In-Reply-To: <432550@nixpkgs.nixlore.dev>
-References: <432550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capnproto: fix fibers on static builds
+Date: Sun, 10 Aug 2025 16:18:06 +0000
+Message-ID: <432323.r3103677432@nixpkgs.nixlore.dev>
+In-Reply-To: <432323@nixpkgs.nixlore.dev>
+References: <432323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432550#issuecomment-3172744216
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432323#pullrequestreview-3103677432
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A more proper solution would be to have parallel docs infrastructure for these kinds of modules, or a more general framework for this kind of thing, but in https://github.com/NixOS/nixpkgs/pull/430876 I've opted for a simpler implementation for the purpose of agility as we develop the Modular Service feature before deciding whether to keep it.
-Apologies for the disruption here.
+Approved.
+
+`pkgsStatic.lixPackageSets.git.lix` (as well as the non-musl `lixPackageSets.git.lix` which should be unaffected) also builds on x86_64-linux. Diff looks good as well.
+
+Reviewed-by: alois31 <alois31@users.noreply.github.com>
