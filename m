@@ -1,48 +1,39 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] matrix-synapse: 1.134.0 -> 1.135.0
-Date: Sun, 10 Aug 2025 11:52:58 +0000
-Message-ID: <432504.patch.3f8c22ec353a@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] alt-tab-macos: 7.25.0 -> 7.26.0
+Date: Sun, 10 Aug 2025 11:52:59 +0000
+Message-ID: <432504.patch.7285a7c47bfe@nixpkgs.nixlore.dev>
 In-Reply-To: <432504@nixpkgs.nixlore.dev>
 References: <432504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432504/commits/3f8c22ec353ae6a3716953e87c1af79ef954893b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432504/commits/7285a7c47bfe1660ab0c4048fe8630431c2b49a3
 X-GitHub-Login: Sean-on-Git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/synapse/releases/tag/v1.135.0
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
-(cherry picked from commit c8d34e88f49b8c51d4cf2090b163a82954813ed2)
+Changelog: https://github.com/lwouis/alt-tab-macos/releases/tag/v7.26.0
+Diff: https://github.com/lwouis/alt-tab-macos/compare/v7.25.0...v7.26.0
+(cherry picked from commit 5fb4d7f28a00b4c440c0a646e2d802c900ad9e56)
 ---
- pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/al/alt-tab-macos/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-index 67c06eb783d0..754981730432 100644
---- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-+++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-@@ -17,19 +17,19 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.134.0";
-+  version = "1.135.0";
-   format = "pyproject";
+diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
+index 48da2357d034..276820dd29dc 100644
+--- a/pkgs/by-name/al/alt-tab-macos/package.nix
++++ b/pkgs/by-name/al/alt-tab-macos/package.nix
+@@ -8,11 +8,11 @@
  
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-q7+yVKFzyu8ccuroZsTSMRRKMwmr3TDojtXNx4bChTE";
-+    hash = "sha256-ygLWjI6HzBMTPDhEmf1rT18UhoRekzpG8DkeZXo2dts=";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "alt-tab-macos";
+-  version = "7.25.0";
++  version = "7.26.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/lwouis/alt-tab-macos/releases/download/v${finalAttrs.version}/AltTab-${finalAttrs.version}.zip";
+-    hash = "sha256-e13en0fQHO0i49gP1zU6ms9TDMAwo1qsubsTi/DdIUo=";
++    hash = "sha256-tDy+GFZw9hD2kelPOJioRvcmbPZ9bQu+IRDBEOamsJs=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-BfLj+cqS6zpX2qLb+Rur4cy7CyPH2KzdXaTXpNK20DM=";
-+    hash = "sha256-4J92s6cSgsEIYQpbU6OOLI/USIJX2Gc7UdEHgWQgmXc=";
-   };
- 
-   postPatch = ''
+   sourceRoot = ".";
