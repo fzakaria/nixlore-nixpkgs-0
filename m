@@ -1,50 +1,27 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] ollama: unbreak on darwin by using apple-sdk_15
-Date: Sun, 10 Aug 2025 10:25:18 +0000
-Message-ID: <432486.patch.7174fa21e87a@nixpkgs.nixlore.dev>
-In-Reply-To: <432486@nixpkgs.nixlore.dev>
-References: <432486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plus-jakarta-sans: init at 2.7.1
+Date: Sun, 10 Aug 2025 10:25:28 +0000
+Message-ID: <432478.rc2265219034@nixpkgs.nixlore.dev>
+In-Reply-To: <432478.patch.4cf97d64a179@nixpkgs.nixlore.dev>
+References: <432478@nixpkgs.nixlore.dev> <432478.patch.4cf97d64a179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432486/commits/7174fa21e87a50cb39850c7f5eaa4c571fd9d4b4
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432478#discussion_r2265219034
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a188ff8f04c416199643f4941c7aaeb0ac6d7ad1)
----
- pkgs/by-name/ol/ollama/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pl/plus-jakarta-sans/package.nix b/pkgs/by-name/pl/plus-jakarta-sans/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    cp PlusJakartaSans-$version/*/PlusJakartaSans*.ttf $out/share/fonts/truetype
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://www.tokotype.com/custom-fonts/plusjakarta";
+> +    description = "Typeface designed for Jakarta 'City of collaboration' program in 2020";
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index f4d4c1be7154..b05ca97d35a1 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -18,6 +18,7 @@
-   cudaPackages,
-   cudaArches ? cudaPackages.flags.realArches or [ ],
-   autoAddDriverRunpath,
-+  apple-sdk_15,
- 
-   # passthru
-   nixosTests,
-@@ -152,7 +153,9 @@ goBuild (finalAttrs: {
-   ];
- 
-   buildInputs =
--    lib.optionals enableRocm (rocmLibs ++ [ libdrm ]) ++ lib.optionals enableCuda cudaLibs;
-+    lib.optionals enableRocm (rocmLibs ++ [ libdrm ])
-+    ++ lib.optionals enableCuda cudaLibs
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
- 
-   # replace inaccurate version number with actual release version
-   postPatch = ''
-@@ -251,7 +254,6 @@ goBuild (finalAttrs: {
-     changelog = "https://github.com/ollama/ollama/releases/tag/v${finalAttrs.version}";
-     license = licenses.mit;
-     platforms = if (rocmRequested || cudaRequested) then platforms.linux else platforms.unix;
--    broken = stdenv.hostPlatform.isDarwin; # TODO: Remove after upstream issue is fixed, see issue #431464 and comments.
-     mainProgram = "ollama";
-     maintainers = with maintainers; [
-       abysssol
+Personally, I prefer writing descriptions that include details, like: "A fresh take on geometric sans serif styles, designed by Gumpita Rahayu of Tokotype."
