@@ -1,55 +1,31 @@
-From: "jinluchang" <jinluchang@users.noreply.github.com>
+From: "Luchang Jin" <ljin.luchang@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typora: Update alternative src url
-Date: Sun, 10 Aug 2025 05:46:07 +0000
-Message-ID: <432443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typora: Update alternative src url
+Date: Sun, 10 Aug 2025 05:46:08 +0000
+Message-ID: <432443.patch.c1a16c342713@nixpkgs.nixlore.dev>
+In-Reply-To: <432443@nixpkgs.nixlore.dev>
+References: <432443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432443/commits/c1a16c342713d70855e110b81217d679e73c7be0
 X-GitHub-Login: jinluchang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Update alternative src url.
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ty/typora/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432443
-base-commit: 641d909c4a7538f1539da9240dedb1755c907e40
+diff --git a/pkgs/by-name/ty/typora/package.nix b/pkgs/by-name/ty/typora/package.nix
+index fd8e2a6944dd..b09e6039f341 100644
+--- a/pkgs/by-name/ty/typora/package.nix
++++ b/pkgs/by-name/ty/typora/package.nix
+@@ -26,7 +26,7 @@ let
+   src = fetchurl {
+     urls = [
+       "https://download.typora.io/linux/typora_${version}_amd64.deb"
+-      "https://download2.typoraio.cn/linux/typora_${version}_amd64.deb"
++      "https://downloads.typoraio.cn/linux/typora_${version}_amd64.deb"
+     ];
+     hash = "sha256-7auxTtdVafvM2fIpQVvEey1Q6eLVG3mLdjdZXcqSE/Q=";
+   };
