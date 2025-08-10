@@ -1,13 +1,13 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauno-monitor: 0.2.11 -> 0.2.13
-Date: Sun, 10 Aug 2025 10:44:38 +0000
-Message-ID: <430493.closed.1754822678@nixpkgs.nixlore.dev>
-In-Reply-To: <430493@nixpkgs.nixlore.dev>
-References: <430493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agdaPackages.standard-library: 2.2-unstable-2025-07-03 -> 2.3
+Date: Sun, 10 Aug 2025 14:40:13 +0000
+Message-ID: <430358.closed.1754836813@nixpkgs.nixlore.dev>
+In-Reply-To: <430358@nixpkgs.nixlore.dev>
+References: <430358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430493
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430358
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
