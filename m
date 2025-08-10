@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] spirv-llvm-translator: update all versions, support LLVM 20 and 21
-Date: Sun, 10 Aug 2025 21:33:25 +0000
-Message-ID: <432015.rc2265452981@nixpkgs.nixlore.dev>
-In-Reply-To: <432015.patch.9eaf6ae3682c@nixpkgs.nixlore.dev>
-References: <432015@nixpkgs.nixlore.dev> <432015.patch.9eaf6ae3682c@nixpkgs.nixlore.dev>
+Subject: Re: Where should DLLs be installed?
+Date: Sun, 10 Aug 2025 21:48:39 +0000
+Message-ID: <431820.c3172915051@nixpkgs.nixlore.dev>
+In-Reply-To: <431820@nixpkgs.nixlore.dev>
+References: <431820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432015#discussion_r2265452981
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431820#issuecomment-3172915051
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spirv-llvm-translator/package.nix b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
-> @@ -60,9 +60,27 @@ let
-> [...]
-> +    else
-> +      fetchFromGitHub {
-> +        owner = "KhronosGroup";
-> +        repo = "SPIRV-Headers";
-> +        # Latest commit on main branch as of 2025-08-10
-> +        rev = "a7361efd139bf65de0e86d43b01b01e0b34d387f";
-> +        hash = "sha256-Z03gXioXxtUviAmOXmPLHB/QaW3DQUGyaSXiAQj5UE4=";
-> +      };
+No, stub libraries are mandatory. If you build libfoo statically you'll get `libfoo.a`. If you build shared you get both `libfoo.dll` and `libfoo.dll.a`. The appropriate `.a` file is linked into an executable or calling DLL. Static libraries work more or less how they do on Unix. The stub library (`.dll.a`) has implementations of each exported symbol that will open the DLL and invoke the binary code inside of it. This is because Windows executables and DLL files must have no undefined symbols, so the stub file gives you that internal definition with the dynamic, external code flexibility. 
 
-Can we update spirv-headers instead or apply the change as a patch?
+The location of the DLL file at build time is irrelevant, as it is not used at all. Only the stub file is used to link.
