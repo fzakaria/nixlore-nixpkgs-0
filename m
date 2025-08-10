@@ -1,60 +1,15 @@
-From: "Jonas" <1020064+jfietz@user.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jump: add shell completion scripts for bash, zsh, fish
-Date: Sun, 10 Aug 2025 06:23:08 +0000
-Message-ID: <432450.patch.cd4aef9809d1@nixpkgs.nixlore.dev>
-In-Reply-To: <432450@nixpkgs.nixlore.dev>
-References: <432450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fex: update to qt6, make qt optional
+Date: Sun, 10 Aug 2025 06:32:10 +0000
+Message-ID: <432411.c3172408701@nixpkgs.nixlore.dev>
+In-Reply-To: <432411@nixpkgs.nixlore.dev>
+References: <432411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432450/commits/cd4aef9809d155e17b1cf496502f732bd5e5896d
-X-GitHub-Login: jfietz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432411#issuecomment-3172408701
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding the shell completion scripts is a core step for integrating with
-supported shells: https://github.com/gsamokovarov/jump?tab=readme-ov-file#integration
----
- pkgs/by-name/ju/jump/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ju/jump/package.nix b/pkgs/by-name/ju/jump/package.nix
-index 8b8c57d69a44..0228ab8d4418 100644
---- a/pkgs/by-name/ju/jump/package.nix
-+++ b/pkgs/by-name/ju/jump/package.nix
-@@ -3,8 +3,9 @@
-   fetchFromGitHub,
-   lib,
-   installShellFiles,
-+  stdenv,
-+  writableTmpDirAsHomeHook,
- }:
--
- buildGoModule rec {
-   pname = "jump";
-   version = "0.51.0";
-@@ -18,7 +19,10 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-nMUqZWdq//q/DNthvpKiYLq8f95O0QoItyX5w4vHzSA=";
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    writableTmpDirAsHomeHook
-+  ];
- 
-   ldflags = [
-     "-s"
-@@ -27,6 +31,12 @@ buildGoModule rec {
- 
-   postInstall = ''
-     installManPage man/j.1 man/jump.1
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd jump \
-+       --bash <($out/bin/jump shell bash) \
-+       --fish <($out/bin/jump shell fish) \
-+       --zsh <($out/bin/jump shell zsh)
-   '';
- 
-   meta = with lib; {
+Done :)
