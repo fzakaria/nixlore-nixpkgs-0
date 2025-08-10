@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] calamares: 3.3.13 -> 3.4.0, qt6-ize, clean up
-Date: Sun, 10 Aug 2025 20:11:27 +0000
-Message-ID: <430636.c3172865468@nixpkgs.nixlore.dev>
-In-Reply-To: <430636@nixpkgs.nixlore.dev>
-References: <430636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.105.1 -> 0.106.1
+Date: Sun, 10 Aug 2025 20:47:41 +0000
+Message-ID: <430618.r3103741673@nixpkgs.nixlore.dev>
+In-Reply-To: <430618@nixpkgs.nixlore.dev>
+References: <430618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636#issuecomment-3172865468
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430618#pullrequestreview-3103741673
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably make the systemd side checks smarter for this, to be honest.
+Approved.
+
+Builds and tests cleanly in merged state, LGTM.
+
+Reviewed-by: dtomvan <dtomvan@users.noreply.github.com>
