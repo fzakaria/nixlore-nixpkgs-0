@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] ollama: 0.11.3 -> 0.11.4
-Date: Sun, 10 Aug 2025 10:25:17 +0000
-Message-ID: <432486.patch.435b9d1c88e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] ollama: unbreak on darwin by using apple-sdk_15
+Date: Sun, 10 Aug 2025 10:25:18 +0000
+Message-ID: <432486.patch.7174fa21e87a@nixpkgs.nixlore.dev>
 In-Reply-To: <432486@nixpkgs.nixlore.dev>
 References: <432486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432486/commits/435b9d1c88e27afcca599938c0eda31f8d9414f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432486/commits/7174fa21e87a50cb39850c7f5eaa4c571fd9d4b4
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a7e6e3bdf31856d84dcba749fc5232e9fb4b554)
+(cherry picked from commit a188ff8f04c416199643f4941c7aaeb0ac6d7ad1)
 ---
- pkgs/by-name/ol/ollama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ol/ollama/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index d0f7d8fa7640..f4d4c1be7154 100644
+index f4d4c1be7154..b05ca97d35a1 100644
 --- a/pkgs/by-name/ol/ollama/package.nix
 +++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -116,13 +116,13 @@ in
- goBuild (finalAttrs: {
-   pname = "ollama";
-   # don't forget to invalidate all hashes each update
--  version = "0.11.3";
-+  version = "0.11.4";
+@@ -18,6 +18,7 @@
+   cudaPackages,
+   cudaArches ? cudaPackages.flags.realArches or [ ],
+   autoAddDriverRunpath,
++  apple-sdk_15,
  
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FghgCtVQIxc9qB5vZZlblugk6HLnxoT8xanZK+N8qEc=";
-+    hash = "sha256-joIA/rH8j+SJH5EVMr6iqKLve6bkntPQM43KCN9JTZ8=";
-   };
+   # passthru
+   nixosTests,
+@@ -152,7 +153,9 @@ goBuild (finalAttrs: {
+   ];
  
-   vendorHash = "sha256-SlaDsu001TUW+t9WRp7LqxUSQSGDF1Lqu9M1bgILoX4=";
+   buildInputs =
+-    lib.optionals enableRocm (rocmLibs ++ [ libdrm ]) ++ lib.optionals enableCuda cudaLibs;
++    lib.optionals enableRocm (rocmLibs ++ [ libdrm ])
++    ++ lib.optionals enableCuda cudaLibs
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
+ 
+   # replace inaccurate version number with actual release version
+   postPatch = ''
+@@ -251,7 +254,6 @@ goBuild (finalAttrs: {
+     changelog = "https://github.com/ollama/ollama/releases/tag/v${finalAttrs.version}";
+     license = licenses.mit;
+     platforms = if (rocmRequested || cudaRequested) then platforms.linux else platforms.unix;
+-    broken = stdenv.hostPlatform.isDarwin; # TODO: Remove after upstream issue is fixed, see issue #431464 and comments.
+     mainProgram = "ollama";
+     maintainers = with maintainers; [
+       abysssol
