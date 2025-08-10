@@ -1,19 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.inlinestyler: remove
-Date: Sun, 10 Aug 2025 20:23:06 +0000
-Message-ID: <432259.r3103736315@nixpkgs.nixlore.dev>
-In-Reply-To: <432259@nixpkgs.nixlore.dev>
-References: <432259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Contracts RFC 189
+Date: Sun, 10 Aug 2025 20:43:18 +0000
+Message-ID: <432529.rc2265433122@nixpkgs.nixlore.dev>
+In-Reply-To: <432529.patch.f2f49e34d0de@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev> <432529.patch.f2f49e34d0de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432259#pullrequestreview-3103736315
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2265433122
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/contracts/default.nix b/nixos/modules/contracts/default.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +{
+> +  options.contracts = mkOption {
+> +    description = ''
+> +      Base option for a contract.
+> +
+> +      To create a new contract, add an instance of `config.contracts.<name>`
+> +      and define the `meta`, `input` and `output` options.
+> +      The `consumer` and `provider` options will then be setup automatically
 
-Unmaintained for 7 years
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+```suggestion
+      The `consumer` and `provider` options will then be set up automatically
+```
