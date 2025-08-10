@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
-Date: Sun, 10 Aug 2025 21:12:29 +0000
-Message-ID: <427944.c3172894889@nixpkgs.nixlore.dev>
-In-Reply-To: <427944@nixpkgs.nixlore.dev>
-References: <427944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaq: init passthru.tests
+Date: Sun, 10 Aug 2025 23:49:43 +0000
+Message-ID: <427899.c3172975348@nixpkgs.nixlore.dev>
+In-Reply-To: <427899@nixpkgs.nixlore.dev>
+References: <427899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#issuecomment-3172894889
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427899#issuecomment-3172975348
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me know if you have trouble getting this update merged. I am not a ROCM maintainer, but rather a consumer of its opencl implementation, so I'd be happy to get an update :)
+@phaer any input on this PR?
