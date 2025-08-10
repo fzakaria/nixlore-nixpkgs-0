@@ -1,19 +1,32 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plus-jakarta-sans: init at 2.7.1
-Date: Sun, 10 Aug 2025 10:33:06 +0000
-Message-ID: <432478.r3103568898@nixpkgs.nixlore.dev>
-In-Reply-To: <432478@nixpkgs.nixlore.dev>
-References: <432478@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2025-08-10
+Date: Sun, 10 Aug 2025 10:35:27 +0000
+Message-ID: <432489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432478#pullrequestreview-3103568898
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+##### Helpful links
 
-Hi there, hello and welcome to Nixpkgs. Here's a couple tips and nitpicks. And a general one: here only two commits should remain, new maintainer and, after it, new package -- every commit in a PR should remain functioning by itself.
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/425387
 
-Do not close the PR and open a new one, you can just rebase locally and force-push here.
+
+##### Important breakages
+
+_nothing notable so far_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432489
+base-commit: e098b1d03a0f7718f412948e9c44ed641400f6f1
