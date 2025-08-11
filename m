@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib/systems: Add IEEE longdouble format
-Date: Mon, 11 Aug 2025 14:01:13 +0000
-Message-ID: <432809.rc2266873913@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 14:01:20 +0000
+Message-ID: <432809.rc2266874257@nixpkgs.nixlore.dev>
 In-Reply-To: <432809.patch.7425ef5eef9a@nixpkgs.nixlore.dev>
 References: <432809@nixpkgs.nixlore.dev> <432809.patch.7425ef5eef9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432809#discussion_r2266873913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432809#discussion_r2266874257
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
 > @@ -926,6 +926,32 @@ rec {
 > [...]
-> +      "microblaze" = "IEEE_DOUBLE_BE";
-> +      "microblazeel" = "IEEE_DOUBLE_LE";
-> +      "mips" = "IEEE_DOUBLE_BE";
-> +      "mips64" = "IEEE_QUAD_BE";
-> +      "mips64el" = "IEEE_QUAD_LE";
-> +      "mipsel" = "IEEE_DOUBLE_LE";
-> +      "powerpc64" = "IEEE_QUAD_BE"; # on modern Linux (POWER9+)
-> +      "powerpc64le" = "IEEE_QUAD_LE"; # recent distros switched to IEEE quad
+> +    builtins.getAttr cpu.name {
+> +      "aarch64" = "IEEE_QUAD_LE";
+> +      "armv5tel" = "IEEE_DOUBLE_LE";
+> +      "armv6l" = "IEEE_DOUBLE_LE";
+> +      "armv7a" = "IEEE_DOUBLE_LE";
+> +      "armv7l" = "IEEE_DOUBLE_LE";
+> +      "i686" = "IEEE_EXTENDED_LE";
+> +      "loongarch64" = "IEEE_DOUBLE_LE"; # not well documented; usually binary64
 
-cc @OPNA2608 – does this depend on the ELFv1 vs. ELFv2 ABI stuff?
+cc @Aleksanaa
