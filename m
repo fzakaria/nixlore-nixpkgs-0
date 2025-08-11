@@ -1,24 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-clap: don't build xtask
-Date: Mon, 11 Aug 2025 14:39:23 +0000
-Message-ID: <432828.r3106212990@nixpkgs.nixlore.dev>
-In-Reply-To: <432828@nixpkgs.nixlore.dev>
-References: <432828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.asvetliakov.vscode-neovim: 1.18.22 -> 1.18.23
+Date: Mon, 11 Aug 2025 14:39:32 +0000
+Message-ID: <432774.merged.1754923172@nixpkgs.nixlore.dev>
+In-Reply-To: <432774@nixpkgs.nixlore.dev>
+References: <432774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432828#pullrequestreview-3106212990
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432774
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-question: Is this actually necessary?
-
-I had a look [at the Cargo.toml](https://github.com/liuchengxu/vim-clap/blob/master/Cargo.toml) and it specifies:
-
-```toml
-[workspace]
-default-members = ["crates/maple"]
-```
-
-So if not specifying any packages, cargo should just build the `maple` package.
+Merged into master as 30d4e931443bb585c8f14f624a6d27f2d232d284.
