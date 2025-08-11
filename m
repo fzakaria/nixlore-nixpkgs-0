@@ -1,33 +1,61 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paretosecurity: Add support for declarative linking
-Date: Mon, 11 Aug 2025 12:24:49 +0000
-Message-ID: <432756.rc2266546246@nixpkgs.nixlore.dev>
-In-Reply-To: <432756.rc2266493523@nixpkgs.nixlore.dev>
-References: <432756@nixpkgs.nixlore.dev> <432756.rc2266493523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05]: nixos/slurm: remove mysql/InnoDB tuning settings, unbreak test
+Date: Mon, 11 Aug 2025 12:26:35 +0000
+Message-ID: <432790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432756#discussion_r2266546246
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432790
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/paretosecurity.nix b/nixos/modules/services/security/paretosecurity.nix
-> @@ -6,16 +6,38 @@
-> [...]
-> +        default = true;
-> +        description = "Set to false to disable the tray icon and run as a CLI tool only.";
-> +      };
-> +    };
-> +
-> +    users.users = lib.mkOption {
-> +      type = with lib.types; attrsOf (submodule userOptions);
->      };
+The tuning settings are recommended for production setups: (https://slurm.schedmd.com/accounting.html#slurm-accounting-configuration-before-build)
 
-> I want nix to complain.
+These are not needed in the test and broke the MySQL service.
 
-You could write an assertion that checks this at build time of the system.
+(cherry picked from commit 68d450a5b8102f104db6e9f2ea133730398256d5)
 
-However, you should also consider that some people manage their users outside of Nix. I.e. via mutable users or LDAP, where they won't show up in Nix. Especially for larger organizations LDAP is quite common.
+manual back port of https://github.com/NixOS/nixpkgs/pull/415523
 
-I think that runtime checking (i.e. in the service) would be the most flexibe and future proof, but I don't have strong opinions about this. Just some pointers.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432790
+base-commit: fb2688cd3d972b500dbebcd840a9d2f1dced1073
