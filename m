@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.49.0 -> 0.54.0 + split up + relicense
-Date: Mon, 11 Aug 2025 18:57:01 +0000
-Message-ID: <431976.r3107271850@nixpkgs.nixlore.dev>
-In-Reply-To: <431976@nixpkgs.nixlore.dev>
-References: <431976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/75] home-assistant: 2025.7.4 -> 2025.8.0
+Date: Mon, 11 Aug 2025 19:28:45 +0000
+Message-ID: <431577.c3176573119@nixpkgs.nixlore.dev>
+In-Reply-To: <431577@nixpkgs.nixlore.dev>
+References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431976#pullrequestreview-3107271850
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577#issuecomment-3176573119
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It was the version that nix-update defaulted to.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+There's no way to limit the tags it considers, except using a command line flag, is there?
