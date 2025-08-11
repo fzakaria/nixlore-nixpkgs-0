@@ -1,62 +1,61 @@
 From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fetch-yarn-deps: follow relative redirects
-Date: Mon, 11 Aug 2025 16:02:52 +0000
-Message-ID: <432857.patch.232365363376@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] outline: 0.85.1 -> 0.86.1
+Date: Mon, 11 Aug 2025 16:02:53 +0000
+Message-ID: <432857.patch.a5d61d0a19e2@nixpkgs.nixlore.dev>
 In-Reply-To: <432857@nixpkgs.nixlore.dev>
 References: <432857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432857/commits/23236536337670da935e23502124d6d15a65d152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432857/commits/a5d61d0a19e2c09dbd1c42c8eefcb5cb081b8e18
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/node/fetch-yarn-deps/index.js | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/servers/web-apps/outline/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix           | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
-index ea2f4a73ca12..1799fbc71d68 100755
---- a/pkgs/build-support/node/fetch-yarn-deps/index.js
-+++ b/pkgs/build-support/node/fetch-yarn-deps/index.js
-@@ -10,6 +10,7 @@ const path = require('path')
- const lockfile = require('./yarnpkg-lockfile.js')
- const { promisify } = require('util')
- const url = require('url')
-+const { URL } = url;
- const { urlToName } = require('./common.js')
+diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
+index 1423876c41b5..1c91181dc8f7 100644
+--- a/pkgs/servers/web-apps/outline/default.nix
++++ b/pkgs/servers/web-apps/outline/default.nix
+@@ -14,13 +14,13 @@
  
- const execFile = promisify(child_process.execFile)
-@@ -20,7 +21,7 @@ const exec = async (...args) => {
-   return res
- }
+ stdenv.mkDerivation rec {
+   pname = "outline";
+-  version = "0.85.1";
++  version = "0.86.1";
  
--const downloadFileHttps = (fileName, url, expectedHash, hashType = 'sha1') => {
-+const downloadFileHttps = (fileName, url, expectedHash, verbose, hashType = 'sha1') => {
-   return new Promise((resolve, reject) => {
-     const get = (url, redirects = 0) => https.get(url, (res) => {
-       if(redirects > 10) {
-@@ -28,7 +29,9 @@ const downloadFileHttps = (fileName, url, expectedHash, hashType = 'sha1') => {
-         return;
-       }
-       if(res.statusCode === 301 || res.statusCode === 302) {
--        return get(res.headers.location, redirects + 1)
-+        const location = new URL(res.headers.location, url);
-+        if (verbose) console.log('following redirect to ' + location);
-+        return get(location, redirects + 1);
-       }
-       const file = fs.createWriteStream(fileName)
-       const hash = crypto.createHash(hashType)
-@@ -119,9 +122,9 @@ const downloadPkg = (pkg, verbose) => {
-   } else if (url.startsWith('https://')) {
-     if (typeof pkg.integrity === 'string' || pkg.integrity instanceof String) {
-       const [ type, checksum ] = pkg.integrity.split('-')
--      return downloadFileHttps(fileName, url, Buffer.from(checksum, 'base64').toString('hex'), type)
-+      return downloadFileHttps(fileName, url, Buffer.from(checksum, 'base64').toString('hex'), verbose, type)
-     }
--    return downloadFileHttps(fileName, url, hash)
-+    return downloadFileHttps(fileName, url, hash, verbose)
-   } else if (url.startsWith('file:')) {
-     console.warn(`ignoring unsupported file:path url "${url}"`)
-   } else {
+   src = fetchFromGitHub {
+     owner = "outline";
+     repo = "outline";
+     rev = "v${version}";
+-    hash = "sha256-lErNsYzxqZYVl1MAQdMk062nBORjQGd3C+UbGbZMzvA=";
++    hash = "sha256-lsiwTpmb9E6C5FuYFfko4PqulDcqWU9sQnzSEJ3Y4NE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-/CXIZKI8eeK21PRIVZnRMOkwNNbj0vC0PZuT6rZBwG4=";
++    hash = "sha256-9xJ+N+UaHTlBzXvFPyYgB4jNwdiWCkvCSN22kEGuIxI=";
+   };
+ 
+   configurePhase = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6ac586e25d62..6db5d5906e5e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10276,7 +10276,7 @@ with pkgs;
+   outline = callPackage ../servers/web-apps/outline (
+     lib.fix (super: {
+       yarn = yarn.override { inherit (super) nodejs; };
+-      nodejs = nodejs_20;
++      nodejs = nodejs_22;
+     })
+   );
+ 
