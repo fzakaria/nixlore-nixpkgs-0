@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.3.164 -> 0.3.169
-Date: Mon, 11 Aug 2025 22:00:14 +0000
-Message-ID: <432942.patch.61e0168e41ef@nixpkgs.nixlore.dev>
-In-Reply-To: <432942@nixpkgs.nixlore.dev>
-References: <432942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparkle: 1.6.9 -> 1.6.10
+Date: Mon, 11 Aug 2025 22:00:38 +0000
+Message-ID: <432694.r3107901789@nixpkgs.nixlore.dev>
+In-Reply-To: <432694@nixpkgs.nixlore.dev>
+References: <432694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432942/commits/61e0168e41ef644d6ea71bb492559ee1aeab3603
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432694#pullrequestreview-3107901789
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flyctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index f6d2950af349..0b4acad8a12e 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.3.164";
-+  version = "0.3.169";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-pAWdyKBiDr1opIO9P0+4Fm2wwZXaL5Nt0YJiuB+mWHo=";
-+    hash = "sha256-F2QMQ24+wSKH8zmTFSWsSl9O9+Hc4e7Rmn2K9YXJi4k=";
-   };
- 
--  vendorHash = "sha256-l4EAOQeDLU+J7suKLzg+UAxrKGxoCpoPvQtj62u5VHE=";
-+  vendorHash = "sha256-boaz0fR97NtU/wzIE2uPbDmP89ovkzNy8bpe0nrItMw=";
- 
-   subPackages = [ "." ];
- 
+App launches, however i cant review it further has it is entirely in Chinese (i think, please forgive me if i'm wrong :sweat_smile:)
