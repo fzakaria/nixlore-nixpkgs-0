@@ -1,27 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcd_3_4: 3.4.28 -> 3.4.37
-Date: Mon, 11 Aug 2025 15:23:40 +0000
-Message-ID: <430420.c3175350067@nixpkgs.nixlore.dev>
-In-Reply-To: <430420@nixpkgs.nixlore.dev>
-References: <430420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_6: init 3.6.4
+Date: Mon, 11 Aug 2025 16:14:00 +0000
+Message-ID: <430436.c3175672677@nixpkgs.nixlore.dev>
+In-Reply-To: <430436@nixpkgs.nixlore.dev>
+References: <430436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430420#issuecomment-3175350067
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430436#issuecomment-3175672677
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+In general, once we do get some common nix file for etcd builds, we can hopefully just do:
+```nix
+# in pkgs/by-name/etcd_some_non_default_version/package.nix
+{ etcd }: etcd.overrideAttrs {
+  version = "x.y.z";
+  src = ...;
+  vendorHash = "sha256-AAAAAAAAAAAAAAAAAAA=";
+}
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 430420`
-Commit: `4201d698d30f58cd4051bfce11f17db5309bf7fc`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- etcd_3_4
+Though as of 3.5 we have 4 vendor hashes... sigh... But that's indeed out of scope...
