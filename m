@@ -1,17 +1,28 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/traefik: add WorkingDirectory
-Date: Mon, 11 Aug 2025 09:28:54 +0000
-Message-ID: <432214.r3104846044@nixpkgs.nixlore.dev>
-In-Reply-To: <432214@nixpkgs.nixlore.dev>
-References: <432214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Contracts RFC 189
+Date: Mon, 11 Aug 2025 09:32:54 +0000
+Message-ID: <432529.rc2266149842@nixpkgs.nixlore.dev>
+In-Reply-To: <432529.rc2265440067@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev> <432529.rc2265440067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432214#pullrequestreview-3104846044
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2266149842
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/contracts/secret.nix b/nixos/modules/contracts/secret.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +in
+> +{
+> +  contracts.secret = {
+> +    meta = {
+> +      maitainers = [ lib.maintainers.ibizaman ];
+> +      description = ''
+> +        Secret contract where a consumer requests a secret
+> +        and a provider provides it at runtime at a given file path.
 
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+`s/statically/at evaluation time` ?
+Also would "at activation time" instead of at "runtime" be more accurate?
