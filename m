@@ -1,26 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "secufoe" <secufoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
-Date: Mon, 11 Aug 2025 10:17:08 +0000
-Message-ID: <432725.rc2266252296@nixpkgs.nixlore.dev>
-In-Reply-To: <432725.rc2266188457@nixpkgs.nixlore.dev>
-References: <432725@nixpkgs.nixlore.dev> <432725.rc2266188457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfsTools: fix hash
+Date: Mon, 11 Aug 2025 10:17:11 +0000
+Message-ID: <432769.c3174088760@nixpkgs.nixlore.dev>
+In-Reply-To: <432769@nixpkgs.nixlore.dev>
+References: <432769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#discussion_r2266252296
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432769#issuecomment-3174088760
+X-GitHub-Login: secufoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gz-tools/package.nix b/pkgs/by-name/gz/gz-tools/package.nix
-> @@ -0,0 +1,35 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  cmake,
-> +  pkg-config,
-> +  gz-cmake,
-> +}:
-
-done
+sorry, duplicate of https://github.com/NixOS/nixpkgs/pull/421152
