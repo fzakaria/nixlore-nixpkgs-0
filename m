@@ -1,15 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.102.35058 -> 1.103.05312
-Date: Mon, 11 Aug 2025 15:04:33 +0000
-Message-ID: <432730.merged.1754924673@nixpkgs.nixlore.dev>
-In-Reply-To: <432730@nixpkgs.nixlore.dev>
-References: <432730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protopedal: init at 2.5
+Date: Mon, 11 Aug 2025 15:05:33 +0000
+Message-ID: <432559.rc2267070792@nixpkgs.nixlore.dev>
+In-Reply-To: <432559.patch.c70771cc5fa6@nixpkgs.nixlore.dev>
+References: <432559@nixpkgs.nixlore.dev> <432559.patch.c70771cc5fa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432730
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432559#discussion_r2267070792
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55da0d5eba01af7d7923be007fdb578451f500eb.
+> diff --git a/pkgs/by-name/pr/protopedal/package.nix b/pkgs/by-name/pr/protopedal/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  passthru.tests.help = testers.runCommand {
+> +    name = "${finalAttrs.pname}-help-test";
+> +    nativeBuildInputs = [ protopedal ];
+> +    script = ''
+> +      protopedal --help
+> +      touch $out
+> +    '';
+> +  };
+
+```suggestion
+  passthru = {
+    updateScript = nix-update-script { };
+    tests.help = testers.runCommand {
+      name = "${finalAttrs.finalPackage}-help-test";
+      nativeBuildInputs = [ finalAttrs.finalPackage ];
+      script = ''
+        protopedal --help
+        touch $out
+      '';
+    };
+  };
+```
