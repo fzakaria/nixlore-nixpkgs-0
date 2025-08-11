@@ -1,37 +1,28 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audiothekar: remove version test
-Date: Mon, 11 Aug 2025 16:21:09 +0000
-Message-ID: <432862.patch.7e4648b7909a@nixpkgs.nixlore.dev>
-In-Reply-To: <432862@nixpkgs.nixlore.dev>
-References: <432862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modrinth-app: 0.9.5 -> 0.10.3
+Date: Mon, 11 Aug 2025 16:21:31 +0000
+Message-ID: <432663.c3175735418@nixpkgs.nixlore.dev>
+In-Reply-To: <432663@nixpkgs.nixlore.dev>
+References: <432663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432862/commits/7e4648b7909a8dbe7b0a717f31a54510a6a63af9
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432663#issuecomment-3175735418
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-audiothekar-cli is a TUI which doesn't seem to support a --version flag.
+## `nixpkgs-review` result
 
-Currently the test fails in the sandbox because it's trying to connect
-to a server on the internet.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432663`
+Commit: `537f5bab3bd0dc4677dfaa46d8a5f21bac9c435e`
+
 ---
- pkgs/by-name/au/audiothekar/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/au/audiothekar/package.nix b/pkgs/by-name/au/audiothekar/package.nix
-index 38fdbf9e1110..a653cf0324ec 100644
---- a/pkgs/by-name/au/audiothekar/package.nix
-+++ b/pkgs/by-name/au/audiothekar/package.nix
-@@ -38,10 +38,6 @@ buildDotnetModule rec {
- 
-   passthru = {
-     updateScript = ./update.sh;
--    tests.version = testers.testVersion {
--      package = audiothekar;
--      command = "audiothekar-cli --version";
--    };
-   };
- 
-   meta = with lib; {
+  :white_check_mark: 2 packages built:
+
+- modrinth-app
+- modrinth-app-unwrapped
