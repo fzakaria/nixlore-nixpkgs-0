@@ -1,19 +1,19 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "mushrowan" <mushrowan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] tutanota-desktop: 277.250414.1 -> 301.250806.1, adopt by s0ssh
-Date: Mon, 11 Aug 2025 18:42:56 +0000
-Message-ID: <432112.c3176338466@nixpkgs.nixlore.dev>
-In-Reply-To: <432112@nixpkgs.nixlore.dev>
-References: <432112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/restic: add command option
+Date: Mon, 11 Aug 2025 18:56:49 +0000
+Message-ID: <432329.c3176390251@nixpkgs.nixlore.dev>
+In-Reply-To: <432329@nixpkgs.nixlore.dev>
+References: <432329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112#issuecomment-3176338466
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432329#issuecomment-3176390251
+X-GitHub-Login: mushrowan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > add the backport: release 25.05 label
-> 
-> they can't, they don't have NixOS org membership. only manual backport is the way: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#manually-backporting-changes
+ok should be all ready now! it took me longer than i'd like to admit that everything passed into server.succeed was just bash...
 
-I can add the label for them :3
+the test runs locally now so i'm not really sure what's up with the ofborg skipping, but if anyone has any ideas i'm all ears.
+
+I could potentially add a test to make sure that you can't pass both backups.a.paths and backups.a.command, but maybe this is overdoing it? If it's not I'm more than happy to do that.
