@@ -1,27 +1,22 @@
-From: "ZachDavies" <ZachDavies@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] LycheeSlicer: fix mainProgram, wayland and extraPkgs, add maintainer ZachDavies
-Date: Mon, 11 Aug 2025 16:27:33 +0000
-Message-ID: <432482.rc2267356994@nixpkgs.nixlore.dev>
-In-Reply-To: <432482.rc2266355632@nixpkgs.nixlore.dev>
-References: <432482@nixpkgs.nixlore.dev> <432482.rc2266355632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Contracts RFC 189
+Date: Mon, 11 Aug 2025 16:40:58 +0000
+Message-ID: <432529.rc2267396393@nixpkgs.nixlore.dev>
+In-Reply-To: <432529.rc2267102929@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev> <432529.rc2267102929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432482#discussion_r2267356994
-X-GitHub-Login: ZachDavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2267396393
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ly/LycheeSlicer/package.nix b/pkgs/by-name/ly/LycheeSlicer/package.nix
-> @@ -39,16 +41,21 @@ appimageTools.wrapType2 {
-> [...]
->    ];
->  
->    meta = {
->      description = "All-in-one 3D slicer for resin and FDM printers";
->      homepage = "https://lychee.mango3d.io/";
->      license = lib.licenses.unfree;
-> -    maintainers = with lib.maintainers; [ tarinaky ];
-> +    maintainers = with lib.maintainers; [
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -47,6 +47,10 @@
+>    ./config/xdg/sounds.nix
+>    ./config/xdg/terminal-exec.nix
+>    ./config/zram.nix
+> +  ./contracts/default.nix
 
-should be fixed now thx for pointing it out :)
+hm, `config` seems introspected at plenty other tests tho?
