@@ -1,27 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-authentication-service: fix `http_listener_assets_path_default()`
-Date: Mon, 11 Aug 2025 10:48:13 +0000
-Message-ID: <432594.c3174202612@nixpkgs.nixlore.dev>
-In-Reply-To: <432594@nixpkgs.nixlore.dev>
-References: <432594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openstack-rs: 0.12.4 -> 0.13.0
+Date: Mon, 11 Aug 2025 10:51:28 +0000
+Message-ID: <432751.r3105271223@nixpkgs.nixlore.dev>
+In-Reply-To: <432751@nixpkgs.nixlore.dev>
+References: <432751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432594#issuecomment-3174202612
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432751#pullrequestreview-3105271223
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 432594`
-Commit: `0387f7cba4d9d2cc1993cc79b1da5750403d555c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- matrix-authentication-service
+Reviewed-by: Lykos153 <Lykos153@users.noreply.github.com>
