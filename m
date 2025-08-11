@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickable: 8.3.1 -> 8.4.0
-Date: Mon, 11 Aug 2025 07:03:58 +0000
-Message-ID: <432338.c3173496004@nixpkgs.nixlore.dev>
-In-Reply-To: <432338@nixpkgs.nixlore.dev>
-References: <432338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnomeExtensions.gsconnect: 62 -> 66
+Date: Mon, 11 Aug 2025 07:05:26 +0000
+Message-ID: <432366.c3173499524@nixpkgs.nixlore.dev>
+In-Reply-To: <432366@nixpkgs.nixlore.dev>
+References: <432366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432338#issuecomment-3173496004
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432366#issuecomment-3173499524
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I'm running this for a day or two now and without this it doesn't work. The changes are trivial so I'm merging.
