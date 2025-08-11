@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sane-backends-1.4.0: hang on lt-scanimage: trying to stop scanner
-Date: Mon, 11 Aug 2025 19:33:53 +0000
-Message-ID: <431528.c3176600635@nixpkgs.nixlore.dev>
-In-Reply-To: <431528@nixpkgs.nixlore.dev>
-References: <431528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impression: 3.4.0 -> 3.5.0
+Date: Mon, 11 Aug 2025 19:34:58 +0000
+Message-ID: <431499.merged.1754940898@nixpkgs.nixlore.dev>
+In-Reply-To: <431499@nixpkgs.nixlore.dev>
+References: <431499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431528#issuecomment-3176600635
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431499
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-your flake.lock has nixpkgs on 3816b40605359ee250581d81585d0fd98b2f8c2e for which sane-backends is in cache.
+Merged into master as 98498daae130bf236b5a15134defde8b90b88e42.
