@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/75] home-assistant: 2025.7.4 -> 2025.8.0
-Date: Mon, 11 Aug 2025 19:33:09 +0000
-Message-ID: <431577.c3176595400@nixpkgs.nixlore.dev>
-In-Reply-To: <431577@nixpkgs.nixlore.dev>
-References: <431577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.49.0 -> 0.54.0 + split up + relicense
+Date: Mon, 11 Aug 2025 20:10:25 +0000
+Message-ID: <431976.merged.1754943025@nixpkgs.nixlore.dev>
+In-Reply-To: <431976@nixpkgs.nixlore.dev>
+References: <431976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577#issuecomment-3176595400
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431976
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usually it should only go for unstable versions with `--version=unstable`, but that's clearly not the case.
+Merged into master as 086d8553559732ebdfc4873dc93a535d2c3c56cf.
