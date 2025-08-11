@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hypercore: 11.11.2 -> 11.12.1
-Date: Mon, 11 Aug 2025 20:15:54 +0000
-Message-ID: <432913.c3176754849@nixpkgs.nixlore.dev>
-In-Reply-To: <432913@nixpkgs.nixlore.dev>
-References: <432913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.135.0 -> 1.135.2
+Date: Mon, 11 Aug 2025 20:18:45 +0000
+Message-ID: <432878.r3107660570@nixpkgs.nixlore.dev>
+In-Reply-To: <432878@nixpkgs.nixlore.dev>
+References: <432878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432913#issuecomment-3176754849
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432878#pullrequestreview-3107660570
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 432913`
-Commit: `e1634805548361018e1231724454ed11ab8d1d89`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hypercore
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
