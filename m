@@ -1,57 +1,73 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-blockchain-api: init at 0.0.2
-Date: Mon, 11 Aug 2025 05:56:51 +0000
-Message-ID: <432709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-blockchain-api: init at 0.0.2
+Date: Mon, 11 Aug 2025 05:56:52 +0000
+Message-ID: <432709.patch.af92342df56a@nixpkgs.nixlore.dev>
+In-Reply-To: <432709@nixpkgs.nixlore.dev>
+References: <432709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432709/commits/af92342df56a2bb14308eab86ea9f940f165db8f
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/python-blockchain-api/
-- https://github.com/nkgilley/python-blockchain-api
-- https://www.home-assistant.io/integrations/blockchain/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-blockchain-api/default.nix         | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-blockchain-api/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432709
-base-commit: 23d5ce0b471237d498ff3cd995f8d56d2e8300af
+diff --git a/pkgs/development/python-modules/python-blockchain-api/default.nix b/pkgs/development/python-modules/python-blockchain-api/default.nix
+new file mode 100644
+index 000000000000..8f966a7354f5
+--- /dev/null
++++ b/pkgs/development/python-modules/python-blockchain-api/default.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  requests,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "python-blockchain-api";
++  version = "0.0.2";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-JC/FWkSq+Rc/XX39RQgLBnlncuRRumFNArODNJDzAHw=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ requests ];
++
++  pythonImportsCheck = [ "pyblockchain" ];
++
++  # Package has no tests
++  doCheck = false;
++
++  meta = {
++    description = "Python API for interacting with blockchain.info";
++    homepage = "https://github.com/nkgilley/python-blockchain-api";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 39a62538ad78..03592863684b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14479,6 +14479,8 @@ self: super: with self; {
+ 
+   python-bitcoinlib = callPackage ../development/python-modules/python-bitcoinlib { };
+ 
++  python-blockchain-api = callPackage ../development/python-modules/python-blockchain-api { };
++
+   python-box = callPackage ../development/python-modules/python-box { };
+ 
+   python-bring-api = callPackage ../development/python-modules/python-bring-api { };
