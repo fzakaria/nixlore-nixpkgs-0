@@ -1,37 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
-Date: Mon, 11 Aug 2025 10:30:02 +0000
-Message-ID: <432725.c3174131035@nixpkgs.nixlore.dev>
-In-Reply-To: <432725@nixpkgs.nixlore.dev>
-References: <432725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: fix build of packages maintained by me
+Date: Mon, 11 Aug 2025 10:30:13 +0000
+Message-ID: <432634.c3174131608@nixpkgs.nixlore.dev>
+In-Reply-To: <432634@nixpkgs.nixlore.dev>
+References: <432634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#issuecomment-3174131035
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432634#issuecomment-3174131608
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ```
-> > $ ./result/bin/gz
-> > I cannot find any available 'gz' command:
-> > 	* Did you install any Gazebo library?
-> > 	* Did you set the GZ_CONFIG_PATH environment variable?
-> > 	    E.g.: export GZ_CONFIG_PATH=$HOME/local/share/gz
-> > ```
-> > 
-> > 
-> >     
-> >       
-> >     
-> > 
-> >       
-> >     
-> > 
-> >     
-> >   
-> > I guess `GZ_CONFIG_PATH` needs to be set?
-> 
-> gc does have a cli tool? I only build them as librarys
-
-Yes.  That's why I used `makeWrapper` to inject `ruby` into `PATH`.
+I think giving the patch a name will give better output on the build failure (?), which would be especially relevant for an override with *multiple patches*. Even the automated script can't tell you *which* patch should be removed, right?
