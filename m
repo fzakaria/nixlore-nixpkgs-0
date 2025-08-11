@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: fix out-of-date github accounts
-Date: Mon, 11 Aug 2025 14:20:59 +0000
-Message-ID: <432818.r3106138187@nixpkgs.nixlore.dev>
-In-Reply-To: <432818@nixpkgs.nixlore.dev>
-References: <432818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboost: 3.0.3 -> 3.0.4
+Date: Mon, 11 Aug 2025 14:21:29 +0000
+Message-ID: <432807.c3175071953@nixpkgs.nixlore.dev>
+In-Reply-To: <432807@nixpkgs.nixlore.dev>
+References: <432807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432818#pullrequestreview-3106138187
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432807#issuecomment-3175071953
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
