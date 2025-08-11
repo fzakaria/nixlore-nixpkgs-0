@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonDS: 1.0-unstable-2025-07-13 -> 1.0-unstable-2025-08-10
-Date: Mon, 11 Aug 2025 21:45:45 +0000
-Message-ID: <432861.merged.1754948745@nixpkgs.nixlore.dev>
-In-Reply-To: <432861@nixpkgs.nixlore.dev>
-References: <432861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ddgs: 9.5.1 -> 9.5.2
+Date: Mon, 11 Aug 2025 21:46:36 +0000
+Message-ID: <432852.merged.1754948796@nixpkgs.nixlore.dev>
+In-Reply-To: <432852@nixpkgs.nixlore.dev>
+References: <432852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432852
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c59cacf9c04aa6c1b646a511343f5ce45cd7462e.
+Merged into master as 7342adfe6c2db661ffd4eb6b9d2b5bd1ab11f234.
