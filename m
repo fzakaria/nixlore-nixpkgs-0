@@ -1,28 +1,20 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] modrinth-app: 0.9.5 -> 0.10.3
-Date: Mon, 11 Aug 2025 15:57:15 +0000
-Message-ID: <432663.c3175539495@nixpkgs.nixlore.dev>
-In-Reply-To: <432663@nixpkgs.nixlore.dev>
-References: <432663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] virtualbox: fix 3D acceleration
+Date: Mon, 11 Aug 2025 16:01:20 +0000
+Message-ID: <432856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432663#issuecomment-3175539495
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432856
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #428689.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 432663`
-Commit: `537f5bab3bd0dc4677dfaa46d8a5f21bac9c435e`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- modrinth-app
-- modrinth-app-unwrapped
+GitHub: https://github.com/NixOS/nixpkgs/pull/432856
+base-commit: a9caa34a585a6a7bc68ad7f3e1cb6590aadb6b2d
