@@ -1,38 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/84] nakama: 3.29.0 -> 3.30.0
-Date: Mon, 11 Aug 2025 07:14:35 +0000
-Message-ID: <432727.patch.73243ce338c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/84] linuxPackages.ecapture: 1.3.1 -> 1.4.0
+Date: Mon, 11 Aug 2025 07:14:36 +0000
+Message-ID: <432727.patch.a61334c103ff@nixpkgs.nixlore.dev>
 In-Reply-To: <432727@nixpkgs.nixlore.dev>
 References: <432727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/73243ce338c0da108ba565e60404c513e660a390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/a61334c103ffb99c9a5f1cddaf4b03b5626e7165
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/na/nakama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ec/ecapture/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/na/nakama/package.nix b/pkgs/by-name/na/nakama/package.nix
-index 8dd1f286076a..5f26b8548a8e 100644
---- a/pkgs/by-name/na/nakama/package.nix
-+++ b/pkgs/by-name/na/nakama/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/ec/ecapture/package.nix b/pkgs/by-name/ec/ecapture/package.nix
+index e9f1d32455c0..9931361b1c87 100644
+--- a/pkgs/by-name/ec/ecapture/package.nix
++++ b/pkgs/by-name/ec/ecapture/package.nix
+@@ -24,13 +24,13 @@
  
  buildGoModule rec {
-   pname = "nakama";
--  version = "3.29.0";
-+  version = "3.30.0";
+   pname = "ecapture";
+-  version = "1.3.1";
++  version = "1.4.0";
  
    src = fetchFromGitHub {
-     owner = "heroiclabs";
-     repo = "nakama";
+     owner = "gojue";
+     repo = "ecapture";
      tag = "v${version}";
--    hash = "sha256-mgHvgq/sbwWVIKpfQuZVp9xHgVHOMYJt2YEdeKTaDqA=";
-+    hash = "sha256-G+cNR4Ny8aR3ByuKvrCTp3U+GXpdYaHlrZqifoWDce0=";
+-    hash = "sha256-SY7Q8WlxE473An6/MntjPaIT3mFE/u9JJS6nb8BWiuQ=";
++    hash = "sha256-2YuBgN7KUH8pgFSvvk0gpkAc1YCL8NLrU/UtQ9ykyqw=";
+     fetchSubmodules = true;
    };
  
-   vendorHash = null;
+@@ -122,7 +122,7 @@ buildGoModule rec {
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+ 
+-  vendorHash = "sha256-B2Jq6v1PibZ1P9OylFsVp/ULZa/ne5T+vCsBWWrjW/4=";
++  vendorHash = "sha256-cN6pCfc9LEItASCoZ4+BU1AOtwMmFaUEzOM/BZ13jcI=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
