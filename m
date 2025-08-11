@@ -1,15 +1,25 @@
-From: "secufoe" <secufoe@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfsTools: fix hash
-Date: Mon, 11 Aug 2025 10:17:11 +0000
-Message-ID: <432769.closed.1754907431@nixpkgs.nixlore.dev>
-In-Reply-To: <432769@nixpkgs.nixlore.dev>
-References: <432769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
+Date: Mon, 11 Aug 2025 10:18:09 +0000
+Message-ID: <432725.c3174091805@nixpkgs.nixlore.dev>
+In-Reply-To: <432725@nixpkgs.nixlore.dev>
+References: <432725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432769
-X-GitHub-Login: secufoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#issuecomment-3174091805
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> ```
+> $ ./result/bin/gz
+> I cannot find any available 'gz' command:
+> 	* Did you install any Gazebo library?
+> 	* Did you set the GZ_CONFIG_PATH environment variable?
+> 	    E.g.: export GZ_CONFIG_PATH=$HOME/local/share/gz
+> ```
+> 
+> I guess `GZ_CONFIG_PATH` needs to be set?
+
+gc does have a cli tool? I only build them as librarys
