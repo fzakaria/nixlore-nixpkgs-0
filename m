@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "powpingdone" <powpingdone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboost: 3.0.3 -> 3.0.4
-Date: Mon, 11 Aug 2025 14:21:39 +0000
-Message-ID: <432807.c3175072569@nixpkgs.nixlore.dev>
-In-Reply-To: <432807@nixpkgs.nixlore.dev>
-References: <432807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-slint: init tree-sitter-slint
+Date: Mon, 11 Aug 2025 14:22:57 +0000
+Message-ID: <432680.c3175078476@nixpkgs.nixlore.dev>
+In-Reply-To: <432680@nixpkgs.nixlore.dev>
+References: <432680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432807#issuecomment-3175072569
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432680#issuecomment-3175078476
+X-GitHub-Login: powpingdone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@acid-bong seems to depend on #431280 for the ABI, applied patch to local tree and it did build afterwards.
