@@ -1,15 +1,19 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oxidized: allow for providing config by other means
-Date: Mon, 11 Aug 2025 08:37:33 +0000
-Message-ID: <431687.merged.1754901453@nixpkgs.nixlore.dev>
-In-Reply-To: <431687@nixpkgs.nixlore.dev>
-References: <431687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/byedpi: init
+Date: Mon, 11 Aug 2025 08:37:35 +0000
+Message-ID: <431963.r3104679368@nixpkgs.nixlore.dev>
+In-Reply-To: <431963@nixpkgs.nixlore.dev>
+References: <431963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431687
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431963#pullrequestreview-3104679368
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48d85cad8dbc48320ced23496c04fa4a47425f10.
+Approved.
+
+Haven't tested it, but the code looks good
+
+Reviewed-by: yunfachi <yunfachi@users.noreply.github.com>
