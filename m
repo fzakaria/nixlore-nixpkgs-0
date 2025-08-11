@@ -1,13 +1,13 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] spirv-llvm-translator: update all versions, support LLVM 20 and 21
-Date: Mon, 11 Aug 2025 23:11:20 +0000
-Message-ID: <432015.rc2268196745@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 23:30:46 +0000
+Message-ID: <432015.rc2268225360@nixpkgs.nixlore.dev>
 In-Reply-To: <432015.rc2265462536@nixpkgs.nixlore.dev>
 References: <432015@nixpkgs.nixlore.dev> <432015.rc2265462536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432015#discussion_r2268196745
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432015#discussion_r2268225360
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,11 @@ Content-Transfer-Encoding: 8bit
 > -      or (throw "Incompatible LLVM version ${llvmMajor}");
 > +  majorVersion = if isROCm then "21" else llvmMajor;
 
+Looked into where this came from, it dates back to https://github.com/NixOS/nixpkgs/commit/8be466f7444daaef4d308a46dae2671c006a9cdb, where it was
+
 ```
-$ nix eval .#rocmPackages.llvm.llvm.version --raw
-19.0.0-rocm-6.4.2
-$ nix eval github:nixos/nixpkgs/nixos-25.05#rocmPackages.llvm.llvm.version --raw
-18.0.0-4182046534deb851753f0d962146e5176f648893⏎
+nix eval .#llvmPackages_rocm.llvm.version --raw
+5.4.0
 ```
 
-Maybe special handling is unneeded :thinking:
+I agree, this is probably not needed anymore
