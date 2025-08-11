@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.asvetliakov.vscode-neovim: 1.18.22 -> 1.18.23
-Date: Mon, 11 Aug 2025 14:39:32 +0000
-Message-ID: <432774.merged.1754923172@nixpkgs.nixlore.dev>
-In-Reply-To: <432774@nixpkgs.nixlore.dev>
-References: <432774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltachat-desktop: 1.60.1 -> 2.10.0
+Date: Mon, 11 Aug 2025 14:39:43 +0000
+Message-ID: <432676.c3175167679@nixpkgs.nixlore.dev>
+In-Reply-To: <432676@nixpkgs.nixlore.dev>
+References: <432676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432774
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432676#issuecomment-3175167679
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30d4e931443bb585c8f14f624a6d27f2d232d284.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432676`
+Commit: `9a37e4e2c2faccb5e6fc8ad04c92ee719ac32460`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- deltachat-desktop
