@@ -1,25 +1,32 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
-Date: Mon, 11 Aug 2025 10:18:09 +0000
-Message-ID: <432725.c3174091805@nixpkgs.nixlore.dev>
-In-Reply-To: <432725@nixpkgs.nixlore.dev>
-References: <432725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feyngame: init at 3.0.0
+Date: Mon, 11 Aug 2025 10:20:50 +0000
+Message-ID: <432696.rc2266261380@nixpkgs.nixlore.dev>
+In-Reply-To: <432696.patch.d587dd97fef8@nixpkgs.nixlore.dev>
+References: <432696@nixpkgs.nixlore.dev> <432696.patch.d587dd97fef8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#issuecomment-3174091805
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432696#discussion_r2266261380
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> $ ./result/bin/gz
-> I cannot find any available 'gz' command:
-> 	* Did you install any Gazebo library?
-> 	* Did you set the GZ_CONFIG_PATH environment variable?
-> 	    E.g.: export GZ_CONFIG_PATH=$HOME/local/share/gz
-> ```
-> 
-> I guess `GZ_CONFIG_PATH` needs to be set?
+> diff --git a/pkgs/by-name/fe/feyngame/package.nix b/pkgs/by-name/fe/feyngame/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    homepage = "https://gitlab.com/feyngame/FeynGame";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ ulysseszhan ];
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> +    mainProgram = "feyngame";
+> +  };
+> +
+> +})
 
-gc does have a cli tool? I only build them as librarys
+```suggestion
+    mainProgram = "feyngame";
+    inherit (jre.meta) platforms;
+  };
+})
+```
