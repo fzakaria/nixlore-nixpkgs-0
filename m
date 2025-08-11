@@ -1,15 +1,36 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: skip another alpine container test on aarch64-linux
-Date: Mon, 11 Aug 2025 16:04:47 +0000
-Message-ID: <432795.c3175602662@nixpkgs.nixlore.dev>
-In-Reply-To: <432795@nixpkgs.nixlore.dev>
-References: <432795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arduino-cli: 1.2.2 -> 1.3.1, use writableTmpDirAsHomeHook
+Date: Mon, 11 Aug 2025 16:05:11 +0000
+Message-ID: <432845.c3175606197@nixpkgs.nixlore.dev>
+In-Reply-To: <432845@nixpkgs.nixlore.dev>
+References: <432845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432795#issuecomment-3175602662
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432845#issuecomment-3175606197
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! It appears to be building now.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432845`
+Commit: `9901214a68080728cd36986482320047909a3b71`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- arduino-ci
+- arduino-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- arduino-ci
+- arduino-cli
