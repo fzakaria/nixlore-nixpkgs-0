@@ -1,53 +1,65 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.mighttpd2: unbreak and adopt
-Date: Mon, 11 Aug 2025 23:19:44 +0000
-Message-ID: <432949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.wai-app-file-cgi: fix missing +x in test scripts
+Date: Mon, 11 Aug 2025 23:19:45 +0000
+Message-ID: <432949.patch.90e69649d655@nixpkgs.nixlore.dev>
+In-Reply-To: <432949@nixpkgs.nixlore.dev>
+References: <432949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432949/commits/90e69649d6559cd475b502b1da13970ad2d0e663
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../configuration-hackage2nix/broken.yaml                | 1 -
+ pkgs/development/haskell-modules/configuration-nix.nix   | 9 +++++++++
+ pkgs/development/haskell-modules/hackage-packages.nix    | 2 --
+ 3 files changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432949
-base-commit: ba1e259dc8f66354b97c5066492eac69cdc03ec6
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 3a0cd128ed51..f31f05b8d188 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -6598,7 +6598,6 @@ broken-packages:
+   - vty-ui # failure in job https://hydra.nixos.org/build/233200900 at 2023-09-02
+   - wacom-daemon # failure in job https://hydra.nixos.org/build/233213077 at 2023-09-02
+   - waddle # failure in job https://hydra.nixos.org/build/233239973 at 2023-09-02
+-  - wai-app-file-cgi # failure in job https://hydra.nixos.org/build/252733772 at 2024-03-16
+   - wai-control # failure in job https://hydra.nixos.org/build/295098171 at 2025-04-22
+   - wai-git-http # failure in job https://hydra.nixos.org/build/233191513 at 2023-09-02
+   - wai-graceful # failure in job https://hydra.nixos.org/build/233243180 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index bdc2bd9afcb0..1db8049987b9 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1746,6 +1746,15 @@ builtins.intersectAttrs super {
+ 
+   jsaddle-warp = addTestToolDepends [ pkgs.nodejs ] super.jsaddle-warp;
+ 
++  # Hackage tarball doesn't have the executable bits from git repo
++  wai-app-file-cgi = overrideCabal (drv: {
++    preCheck = ''
++      ${drv.preCheck or ""}
++      chmod +x test/cgi-bin/*
++      patchShebangs test/cgi-bin
++    '';
++  }) super.wai-app-file-cgi;
++
+   # Makes the mpi-hs package respect the choice of mpi implementation in Nixpkgs.
+   # Also adds required test dependencies for checks to pass
+   mpi-hs =
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 37dcef5f1675..a7b4f53c5afe 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -704611,8 +704611,6 @@ self: {
+       ];
+       description = "File/CGI/Rev Proxy App of WAI";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { };
+ 
