@@ -1,31 +1,30 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paretosecurity: Add support for declarative linking
-Date: Mon, 11 Aug 2025 12:09:23 +0000
-Message-ID: <432756.rc2266509262@nixpkgs.nixlore.dev>
-In-Reply-To: <432756.rc2266493523@nixpkgs.nixlore.dev>
-References: <432756@nixpkgs.nixlore.dev> <432756.rc2266493523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-openpyxl: init at 3.1.5.20250809
+Date: Mon, 11 Aug 2025 12:13:10 +0000
+Message-ID: <432766.c3174505720@nixpkgs.nixlore.dev>
+In-Reply-To: <432766@nixpkgs.nixlore.dev>
+References: <432766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432756#discussion_r2266509262
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432766#issuecomment-3174505720
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/paretosecurity.nix b/nixos/modules/services/security/paretosecurity.nix
-> @@ -6,16 +6,38 @@
-> [...]
-> +        default = true;
-> +        description = "Set to false to disable the tray icon and run as a CLI tool only.";
-> +      };
-> +    };
-> +
-> +    users.users = lib.mkOption {
-> +      type = with lib.types; attrsOf (submodule userOptions);
->      };
+## `nixpkgs-review` result
 
-Thanks for taking the time to review!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-1. Some of the settings are per-device, but there are definitely per-user settings that need to be checked for compliance. It's probably fine to focus on single-user scenario for now, but long term I imagine we'll need support for multi-user.
+Command: `nixpkgs-review pr 432766`
+Commit: `851600fe00a14ca280f2dade8b7b27684ea55a63`
 
-2. My main reason for using `users.users.alice.paretosecurity.inviteId` is to have validation that the user actually exists. I.e. if someone has `users.users.alice` and then `paretosecurity.users.bob.inviteId`, I want nix to complain. Is there a way to use `users.users.alice.paretosecurity` without polluting the `users.users` module if paretosecurity is not enabled?
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.types-openpyxl
+- python312Packages.types-openpyxl.dist
+- python313Packages.types-openpyxl
+- python313Packages.types-openpyxl.dist
