@@ -1,23 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jitsi-meet: fix infinite recursion with prosody package
-Date: Mon, 11 Aug 2025 12:41:44 +0000
-Message-ID: <432371.rc2266612369@nixpkgs.nixlore.dev>
-In-Reply-To: <432371.rc2266073159@nixpkgs.nixlore.dev>
-References: <432371@nixpkgs.nixlore.dev> <432371.rc2266073159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Contracts RFC 189
+Date: Mon, 11 Aug 2025 12:44:00 +0000
+Message-ID: <432529.rc2266617939@nixpkgs.nixlore.dev>
+In-Reply-To: <432529.rc2265451648@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev> <432529.rc2265451648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432371#discussion_r2266612369
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2266617939
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
-> @@ -235,7 +235,7 @@ in
->  
->        # required for muc_breakout_rooms
->        package = lib.mkDefault (
-> -        config.services.prosody.package.override {
-> +        pkgs.prosody.override {
+> diff --git a/nixos/tests/contracts/fileBackup/restic.nix b/nixos/tests/contracts/fileBackup/restic.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +{
+> +  name = "contracts-fileBackup-restic";
+> +  meta.maintainers = [ lib.maintainers.ibizaman ];
+> +  # I tried using the following line but it leads to infinite recursion.
+> +  # Instead, I made a hacky import. pkgs.callPackage was also giving an
+> +  # infinite recursion.
+> +  #
+> +  #     } // config.contracts.fileBackup.behaviorTest {
 
-not sure that works?
+I just assumed using import this way was more hacky or at least less favorable than relying on config.
