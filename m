@@ -1,57 +1,93 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pymochad: init at 0.3.0
-Date: Mon, 11 Aug 2025 03:41:21 +0000
-Message-ID: <432688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pymochad: init at 0.3.0
+Date: Mon, 11 Aug 2025 03:41:22 +0000
+Message-ID: <432688.patch.3d69b45f894e@nixpkgs.nixlore.dev>
+In-Reply-To: <432688@nixpkgs.nixlore.dev>
+References: <432688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432688/commits/3d69b45f894e1e1fc2e32dff36fb93d19adf6d90
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/pymochad/
-- https://github.com/mtreinish/pymochad
-- https://www.home-assistant.io/integrations/mochad/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/pymochad/default.nix       | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymochad/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432688
-base-commit: 59ca61e5a844a0c35cdc272bc671c5d9b6840741
+diff --git a/pkgs/development/python-modules/pymochad/default.nix b/pkgs/development/python-modules/pymochad/default.nix
+new file mode 100644
+index 000000000000..0ac6ba8931de
+--- /dev/null
++++ b/pkgs/development/python-modules/pymochad/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pbr,
++  setuptools,
++  six,
++  pytestCheckHook,
++  mock,
++  fixtures,
++  testtools,
++}:
++
++buildPythonPackage rec {
++  pname = "pymochad";
++  version = "0.3.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mtreinish";
++    repo = "pymochad";
++    tag = version;
++    hash = "sha256-nwh97sbYkt4F/u02zTDemWEztSco27oJCemd6kTnCMk=";
++  };
++
++  env.PBR_VERSION = version;
++
++  build-system = [
++    pbr
++    setuptools
++  ];
++
++  dependencies = [
++    six
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    mock
++    fixtures
++    testtools
++  ];
++
++  pythonImportsCheck = [
++    "pymochad"
++  ];
++
++  meta = {
++    description = "Python library for sending commands to the mochad TCP gateway daemon for the X10 CMA15A controller";
++    homepage = "https://github.com/mtreinish/pymochad";
++    license = lib.licenses.gpl3Only;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 39a62538ad78..26e1c75675ae 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13296,6 +13296,8 @@ self: super: with self; {
+ 
+   pymitv = callPackage ../development/python-modules/pymitv { };
+ 
++  pymochad = callPackage ../development/python-modules/pymochad { };
++
+   pymodbus = callPackage ../development/python-modules/pymodbus { };
+ 
+   pymodbus-repl = callPackage ../development/python-modules/pymodbus-repl { };
