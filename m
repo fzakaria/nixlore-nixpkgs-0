@@ -1,55 +1,55 @@
-From: "vinylen" <vinylen@users.noreply.github.com>
+From: "vinylen" <victor@viclab.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vague-nvim: init at 2025-08-03
-Date: Mon, 11 Aug 2025 21:40:56 +0000
-Message-ID: <432936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vague-nvim: init at 2025-08-03
+Date: Mon, 11 Aug 2025 21:40:57 +0000
+Message-ID: <432936.patch.7f735539c199@nixpkgs.nixlore.dev>
+In-Reply-To: <432936@nixpkgs.nixlore.dev>
+References: <432936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432936/commits/7f735539c199bcdd49c32b0a9a52ba847cb2d87a
 X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds Vague vim theme
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432936
-base-commit: b6d36e6de820ec25789f030218b660c49dc0a930
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index d5821263522f..0477e67527e2 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -15769,6 +15769,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  vague-nvim = buildVimPlugin {
++    pname = "vague.nvim";
++    version = "2025-08-03";
++    src = fetchFromGitHub {
++      owner = "vague2k";
++      repo = "vague.nvim";
++      rev = "676e5b4d74f32ff91c1583eba9c326d2b749672f";
++      sha256 = "1rj02zb12v3rz8z9f80s4pc5jyblql1lyjnq16195z5skfjb95xc";
++    };
++    meta.homepage = "https://github.com/vague2k/vague.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   venn-nvim = buildVimPlugin {
+     pname = "venn.nvim";
+     version = "2024-05-03";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 019bd27b819a..a721b371a17e 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1210,6 +1210,7 @@ https://github.com/vim-scripts/utl.vim/,,
+ https://github.com/benomahony/uv.nvim/,HEAD,
+ https://github.com/KabbAmine/vCoolor.vim/,,
+ https://github.com/junegunn/vader.vim/,,
++https://github.com/vague2k/vague.nvim/,HEAD,
+ https://github.com/jbyuki/venn.nvim/,,
+ https://github.com/vhda/verilog_systemverilog.vim/,,
+ https://github.com/vifm/vifm.vim/,,
