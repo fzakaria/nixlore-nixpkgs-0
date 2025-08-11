@@ -1,22 +1,15 @@
-From: "mertalev" <mertalev@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/immich: add support for VectorChord
-Date: Sun, 10 Aug 2025 22:29:41 +0000
-Message-ID: <428568.rc2265469020@nixpkgs.nixlore.dev>
-In-Reply-To: <428568.rc2265456340@nixpkgs.nixlore.dev>
-References: <428568@nixpkgs.nixlore.dev> <428568.rc2265456340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-av1: 3.0.2 -> 3.1.2
+Date: Mon, 11 Aug 2025 04:17:04 +0000
+Message-ID: <428994.c3173225337@nixpkgs.nixlore.dev>
+In-Reply-To: <428994@nixpkgs.nixlore.dev>
+References: <428994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428568#discussion_r2265469020
-X-GitHub-Login: mertalev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428994#issuecomment-3173225337
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-> @@ -178,6 +178,8 @@
->  
->  - `services.ntpd-rs` now performs configuration validation.
->  
-> +- Immich now has support for [VectorChord](https://github.com/tensorchord/VectorChord) when using the PostgreSQL configuration provided by `services.immich.database.enable`, which replaces `pgvecto-rs`. VectorChord support can be toggled with the option `services.immich.database.enableVectorChord`. Additionally, `pgvecto-rs` support is now disabled from NixOS 25.11 onwards using the option `services.immich.database.enableVectors`. This option will be removed fully in the future once Immich drops support for `pgvecto-rs` fully. See [Immich migration instructions](#module-services-immich-vectorchord-migration)
-
-The current plan is to remove pgvecto.rs support pretty soon (within the next month or so). What would be the impact of this on your side?
+I think we can drop `cpuinfo` from `buildInputs`: https://gitlab.com/AOMediaCodec/SVT-AV1/-/commit/60c308f1ace21a6d5e4fdd285a86d9d17e56c8cf
