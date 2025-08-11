@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux-pam: fix platform checks for audit/logind
-Date: Mon, 11 Aug 2025 21:15:01 +0000
-Message-ID: <432924.c3176918934@nixpkgs.nixlore.dev>
-In-Reply-To: <432924@nixpkgs.nixlore.dev>
-References: <432924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-mongodb-exporter: 0.46.0 -> 0.47.0
+Date: Mon, 11 Aug 2025 21:15:08 +0000
+Message-ID: <432558.r3107800591@nixpkgs.nixlore.dev>
+In-Reply-To: <432558@nixpkgs.nixlore.dev>
+References: <432558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432924#issuecomment-3176918934
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432558#pullrequestreview-3107800591
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, back to zero rebuild
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
