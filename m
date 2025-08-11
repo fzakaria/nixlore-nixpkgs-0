@@ -1,45 +1,68 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.types-openpyxl: init at 3.1.5.20250809
-Date: Mon, 11 Aug 2025 10:03:01 +0000
-Message-ID: <432766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.types-openpyxl: init at 3.1.5.20250809
+Date: Mon, 11 Aug 2025 10:03:02 +0000
+Message-ID: <432766.patch.cc00a7168ca7@nixpkgs.nixlore.dev>
+In-Reply-To: <432766@nixpkgs.nixlore.dev>
+References: <432766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432766/commits/cc00a7168ca7ddce5db9dccb481c36c28669ceea
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add type stubs for the openpyxl Python module, which is already available in Nixpkgs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/types-openpyxl/default.nix | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/types-openpyxl/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432766
-base-commit: 23c1cd11b48117a954dec7e131f2f1705adf4148
+diff --git a/pkgs/development/python-modules/types-openpyxl/default.nix b/pkgs/development/python-modules/types-openpyxl/default.nix
+new file mode 100644
+index 000000000000..a9f852dc39a8
+--- /dev/null
++++ b/pkgs/development/python-modules/types-openpyxl/default.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "types-openpyxl";
++  version = "3.1.5.20250809";
++
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "types_openpyxl";
++    inherit (finalAttrs) version;
++    hash = "sha256-SVNvoYo6i1Z7bSZx0zAdjCQOwvG895UQ9LrZ+skjLL0=";
++  };
++
++  build-system = [ setuptools ];
++
++  pythonImportsCheck = [ "openpyxl-stubs" ];
++
++  meta = {
++    description = "Typing stubs for openpyxl";
++    homepage = "https://github.com/python/typeshed";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.me-and ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 17d60b664927..7c3bdb4bd8df 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19929,6 +19929,8 @@ self: super: with self; {
+ 
+   types-mysqlclient = callPackage ../development/python-modules/types-mysqlclient { };
+ 
++  types-openpyxl = callPackage ../development/python-modules/types-openpyxl { };
++
+   types-pillow = callPackage ../development/python-modules/types-pillow { };
+ 
+   types-protobuf = callPackage ../development/python-modules/types-protobuf { };
