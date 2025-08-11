@@ -1,48 +1,79 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.typed-argparse: init at 0.3.1-unstable-2025-05-09
-Date: Mon, 11 Aug 2025 13:03:57 +0000
-Message-ID: <432796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.typed-argparse: init at 0.3.1-unstable-2025-05-09
+Date: Mon, 11 Aug 2025 13:03:58 +0000
+Message-ID: <432796.patch.70d2779bdb96@nixpkgs.nixlore.dev>
+In-Reply-To: <432796@nixpkgs.nixlore.dev>
+References: <432796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432796/commits/70d2779bdb9618c696a6271f064f99580a3fb4ff
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pypi.org/project/typed-argparse/
-
-Python argument parsing with type checking
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/typed-argparse/default.nix | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/typed-argparse/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432796
-base-commit: 23c1cd11b48117a954dec7e131f2f1705adf4148
+diff --git a/pkgs/development/python-modules/typed-argparse/default.nix b/pkgs/development/python-modules/typed-argparse/default.nix
+new file mode 100644
+index 000000000000..4b15c9318a77
+--- /dev/null
++++ b/pkgs/development/python-modules/typed-argparse/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  typing-extensions,
++  pytestCheckHook,
++  pytest-cov-stub,
++}:
++buildPythonPackage {
++  pname = "typed-argparse";
++  version = "0.3.1-unstable-2025-05-09";
++
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "typed-argparse";
++    repo = "typed-argparse";
++    rev = "989887701c5b4e8c835fac60d6124a9efa557e6f";
++    hash = "sha256-RgOHIjODBacZdUMCrazZxhQerHtZrNO0BBXPkWPN47o=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ typing-extensions ];
++
++  pythonImportsCheck = [ "typed_argparse" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++  ];
++
++  meta = {
++    description = "Type-safe Python argument parsing";
++    homepage = "https://typed-argparse.github.io/typed-argparse/";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.me-and ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 009c0093e8fa..b4f4d73c38e4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18534,6 +18534,8 @@ self: super: with self; {
+     inherit (pkgs) file zlib;
+   };
+ 
++  typed-argparse = callPackage ../development/python-modules/typed-argparse { };
++
+   typed-settings = callPackage ../development/python-modules/typed-settings { };
+ 
+   typedmonarchmoney = callPackage ../development/python-modules/typedmonarchmoney { };
