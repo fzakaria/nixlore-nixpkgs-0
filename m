@@ -1,33 +1,36 @@
-From: "Jonas" <1020064+jfietz@user.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/84] yaziPlugins.jump-to-char: Fix description
-Date: Mon, 11 Aug 2025 07:13:38 +0000
-Message-ID: <432727.patch.f2a62496b7d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/84] babashka-unwrapped: 1.12.206 -> 1.12.207
+Date: Mon, 11 Aug 2025 07:13:39 +0000
+Message-ID: <432727.patch.7daf4632cf84@nixpkgs.nixlore.dev>
 In-Reply-To: <432727@nixpkgs.nixlore.dev>
 References: <432727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/f2a62496b7d5e80460212b199dca2ba74c21b1f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/7daf4632cf84a1efdc0093e870f163d621ebfae8
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The description seems to have been incorrectly copy & pasted from
-another plugin. The new description stems from the plugin's homepage: https://search.nixos.org/packages?channel=unstable&show=yaziPlugins.jump-to-char&from=0&size=50&sort=relevance&type=packages&query=jump
 ---
- pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/babashka/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix b/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
-index 95fca5f6c711..8b4c7ba5e578 100644
---- a/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
-@@ -15,7 +15,7 @@ mkYaziPlugin {
+diff --git a/pkgs/development/interpreters/babashka/default.nix b/pkgs/development/interpreters/babashka/default.nix
+index 545aca3c175d..a2132508f48d 100644
+--- a/pkgs/development/interpreters/babashka/default.nix
++++ b/pkgs/development/interpreters/babashka/default.nix
+@@ -8,11 +8,11 @@
+ 
+ buildGraalvmNativeImage (finalAttrs: {
+   pname = "babashka-unwrapped";
+-  version = "1.12.206";
++  version = "1.12.207";
+ 
+   src = fetchurl {
+     url = "https://github.com/babashka/babashka/releases/download/v${finalAttrs.version}/babashka-${finalAttrs.version}-standalone.jar";
+-    sha256 = "sha256-2JrfFddG5ZSJkDXjaNnAyYfvuwR3muDgEVyG82KRFkU=";
++    sha256 = "sha256-bFZZkST5rMWyRTEsviMS2KnKfJXGUBI2UefZ3XY1V0I=";
    };
  
-   meta = {
--    description = "Switch the preview pane between hidden and shown";
-+    description = "Vim-like f<char>, jump to the next file whose name starts with <char>.";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ khaneliman ];
-   };
+   nativeBuildInputs = [ installShellFiles ];
