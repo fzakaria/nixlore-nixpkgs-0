@@ -1,13 +1,13 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "bdim404" <bdim404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gemini-cli: 0.1.14 -> 0.1.18
-Date: Mon, 11 Aug 2025 00:52:44 +0000
-Message-ID: <432020.rc2265517514@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 02:48:33 +0000
+Message-ID: <432020.rc2265579700@nixpkgs.nixlore.dev>
 In-Reply-To: <432020.rc2265429488@nixpkgs.nixlore.dev>
 References: <432020@nixpkgs.nixlore.dev> <432020.rc2265429488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#discussion_r2265517514
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#discussion_r2265579700
+X-GitHub-Login: bdim404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,5 +23,4 @@ Content-Transfer-Encoding: 8bit
 >      cp -r packages/core $out/share/gemini-cli/node_modules/@google/gemini-cli-core
 > +    cp -r packages/test-utils $out/share/gemini-cli/node_modules/@google/gemini-cli-test-utils
 
-You're right. `test-utils` is only listed in `devDependencies` in `cli` and `core`'s `package.json`, so it's not needed for the runtime. My apologies for the misleading comment earlier.
-A lot of packages that are only in `devDependencies` are being included now. Is there a good way to remove them?
+@ljxfstorm @drupol I think we should not remove it, because this update may be temporary. After the official update patch is released, this test-utils will definitely not be removed. We cannot apply patches to every version.
