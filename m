@@ -1,22 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capnproto: fix fibers on static builds
-Date: Mon, 11 Aug 2025 07:37:24 +0000
-Message-ID: <432323.rc2265913756@nixpkgs.nixlore.dev>
-In-Reply-To: <432323.patch.784852621a62@nixpkgs.nixlore.dev>
-References: <432323@nixpkgs.nixlore.dev> <432323.patch.784852621a62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ansel: fix compilation, remove libsoup_2_4 and make improvements
+Date: Mon, 11 Aug 2025 07:38:14 +0000
+Message-ID: <432089.c3173593116@nixpkgs.nixlore.dev>
+In-Reply-To: <432089@nixpkgs.nixlore.dev>
+References: <432089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432323#discussion_r2265913756
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432089#issuecomment-3173593116
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/capnproto/package.nix b/pkgs/by-name/ca/capnproto/package.nix
-> @@ -1,11 +1,15 @@
->  {
->    binutils,
->    lib,
-> +  fetchpatch,
+## `nixpkgs-review` result
 
-Can be dropped.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432089`
+Commit: `b3c542c37eebcfba791fe347c36e7100e4fcd692`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ansel
