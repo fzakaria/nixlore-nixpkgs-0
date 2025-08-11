@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python3Packages.hass-nabucasa: 0.111.1 -> 0.111.2
-Date: Mon, 11 Aug 2025 20:01:55 +0000
-Message-ID: <432915.patch.fa327fbde858@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python3Packages.knx-frontend: 2025.8.6.52906 -> 2025.8.9.63154
+Date: Mon, 11 Aug 2025 20:01:56 +0000
+Message-ID: <432915.patch.a6feaeab208f@nixpkgs.nixlore.dev>
 In-Reply-To: <432915@nixpkgs.nixlore.dev>
 References: <432915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432915/commits/fa327fbde858c3cac3e86a11094bd7ba562810b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432915/commits/a6feaeab208fe75e22f329cb32adaa8d297f7bbf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.111.2
+https://github.com/XKNX/knx-frontend/releases/tag/2025.8.9.63154
 ---
- pkgs/development/python-modules/hass-nabucasa/default.nix | 4 ++--
+ pkgs/development/python-modules/knx-frontend/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index 15bbb7d091ab..a5d976155de3 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/development/python-modules/knx-frontend/default.nix b/pkgs/development/python-modules/knx-frontend/default.nix
+index 3567af317884..fefe104532bb 100644
+--- a/pkgs/development/python-modules/knx-frontend/default.nix
++++ b/pkgs/development/python-modules/knx-frontend/default.nix
+@@ -7,14 +7,14 @@
  
  buildPythonPackage rec {
-   pname = "hass-nabucasa";
--  version = "0.111.1";
-+  version = "0.111.2";
+   pname = "knx-frontend";
+-  version = "2025.8.6.52906";
++  version = "2025.8.9.63154";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "nabucasa";
-     repo = "hass-nabucasa";
-     tag = version;
--    hash = "sha256-WmsLn/pHI3KJSmX5U20eNUEs0Q1upuwkkzcHIYPNYjY=";
-+    hash = "sha256-64DdjyzeeYI9u8hYP7CwZvLhCcCzztti2DshvtYcxNQ=";
+   # TODO: source build, uses yarn.lock
+   src = fetchPypi {
+     pname = "knx_frontend";
+     inherit version;
+-    hash = "sha256-Wmiwj5PL68VH1j5xDhZJyAHBakoG+0SKzCJCcCntT18=";
++    hash = "sha256-Sphetc0ox0Oh70vNdkHorX0jpvC8bckm1TBKk2QSGPo=";
    };
  
    build-system = [ setuptools ];
