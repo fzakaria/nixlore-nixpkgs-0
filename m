@@ -1,46 +1,46 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fractal: 11.2 -> 12
-Date: Mon, 11 Aug 2025 20:06:12 +0000
-Message-ID: <432916.patch.ff8cd39881af@nixpkgs.nixlore.dev>
-In-Reply-To: <432916@nixpkgs.nixlore.dev>
-References: <432916@nixpkgs.nixlore.dev>
+Subject: hardware.deviceTree: mention nixos-hardware for a better raspberrypi implementation
+Date: Mon, 11 Aug 2025 20:07:37 +0000
+Message-ID: <432917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432916/commits/ff8cd39881af246f593e74570865d1a5868a5896
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432917
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/World/fractal/-/tags/12
----
- pkgs/by-name/fr/fractal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Say I encounter this instruction for `config.txt` on the internet:
 
-diff --git a/pkgs/by-name/fr/fractal/package.nix b/pkgs/by-name/fr/fractal/package.nix
-index 7c9121570d42..cfa580c253c1 100644
---- a/pkgs/by-name/fr/fractal/package.nix
-+++ b/pkgs/by-name/fr/fractal/package.nix
-@@ -30,19 +30,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fractal";
--  version = "11.2";
-+  version = "12";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "fractal";
-     tag = finalAttrs.version;
--    hash = "sha256-UE0TRC9DeP+fl85fzuQ8/3ioIPdeSqsJWnW1olB1gmo=";
-+    hash = "sha256-galaFpHcWrN+jQ6uOS78EB6wjfR8KIBLZvKmH7Rb1Xs=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-I+1pGZWxn9Q/CL8D6VxsaO3H4EdBek4wyykvNgCNRZI=";
-+    hash = "sha256-DuEuCvhwulDHVCmUPXcM6PZ34nueRmKYHYffSsFCbLE=";
-   };
- 
-   patches = [
+```txt
+dtparam=spi=on
+```
+
+Is there an equivalent for `hardware.deviceTree`? Similarly, I encountered the following `config.txt` instruction:
+
+```txt
+dtoverlay=i2c-rtc,ds1307
+```
+
+And if I understand correctly it seems that `dtoverlay=i2c-rtc` can be applied on NixOS using:
+
+```nix
+  hardware.deviceTree = {
+    enable = true;
+    overlays = [
+      {
+        name = "i2c-rtc";
+        dtboFile = "${pkgs.device-tree_rpi.overlays}/i2c-rtc.dtbo";
+      }
+    ];
+  };
+```
+
+But what about that `ds1307` parameter (I hope I'm using the right terminology)?
+
+Help on the docs / implementation will be appreciated. ccing people I think are well informed with this:
+
+@qbisi @dvdjv @dramforever
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/432917
