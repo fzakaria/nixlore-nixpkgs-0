@@ -1,39 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protopedal: init at 2.5
-Date: Mon, 11 Aug 2025 15:05:33 +0000
-Message-ID: <432559.rc2267070792@nixpkgs.nixlore.dev>
-In-Reply-To: <432559.patch.c70771cc5fa6@nixpkgs.nixlore.dev>
-References: <432559@nixpkgs.nixlore.dev> <432559.patch.c70771cc5fa6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: init at 1.2.4
+Date: Mon, 11 Aug 2025 15:05:46 +0000
+Message-ID: <432838.c3175281058@nixpkgs.nixlore.dev>
+In-Reply-To: <432838@nixpkgs.nixlore.dev>
+References: <432838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432559#discussion_r2267070792
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432838#issuecomment-3175281058
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protopedal/package.nix b/pkgs/by-name/pr/protopedal/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  passthru.tests.help = testers.runCommand {
-> +    name = "${finalAttrs.pname}-help-test";
-> +    nativeBuildInputs = [ protopedal ];
-> +    script = ''
-> +      protopedal --help
-> +      touch $out
-> +    '';
-> +  };
+## `nixpkgs-review` result
 
-```suggestion
-  passthru = {
-    updateScript = nix-update-script { };
-    tests.help = testers.runCommand {
-      name = "${finalAttrs.finalPackage}-help-test";
-      nativeBuildInputs = [ finalAttrs.finalPackage ];
-      script = ''
-        protopedal --help
-        touch $out
-      '';
-    };
-  };
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432838`
+Commit: `13f0ba719f2ba92524c13084647ee9b4882d41f4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
