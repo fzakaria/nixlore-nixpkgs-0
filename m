@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-greenlet: 3.2.0.20250417 -> 3.2.0.20250809
-Date: Mon, 11 Aug 2025 21:15:31 +0000
-Message-ID: <432555.merged.1754946931@nixpkgs.nixlore.dev>
-In-Reply-To: <432555@nixpkgs.nixlore.dev>
-References: <432555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar-module-pomodoro: init at 0-unstable-2025-07-28
+Date: Mon, 11 Aug 2025 21:19:34 +0000
+Message-ID: <432523.c3176928587@nixpkgs.nixlore.dev>
+In-Reply-To: <432523@nixpkgs.nixlore.dev>
+References: <432523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432555
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432523#issuecomment-3176928587
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53b9688376a2470c90c3b06a4128e8768cdf2637.
+┃ error: hash mismatch in fixed-output derivation '/nix/store/64j507d23cknbsf1dw5dl0j68lfhczbr-source.drv':
+┃          specified: sha256-BF7JqDIVDLX66VE/yKmb758rXnfb1rv/4hwzf3i0v5g=
+┃             got:    sha256-QB/EQlFRyapaqbllun6ttxiYO7/qlAHsVjgKVsHkUTI=
