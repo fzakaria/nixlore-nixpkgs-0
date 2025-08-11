@@ -1,27 +1,34 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-addr2line: init at 0.25.0
-Date: Mon, 11 Aug 2025 16:19:02 +0000
-Message-ID: <431216.r3106668129@nixpkgs.nixlore.dev>
-In-Reply-To: <431216@nixpkgs.nixlore.dev>
-References: <431216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.bertopic: init at 0.17.3 + pyqtree, pylabeladjust, datamapplot
+Date: Mon, 11 Aug 2025 16:49:55 +0000
+Message-ID: <431406.rc2267416683@nixpkgs.nixlore.dev>
+In-Reply-To: <431406.patch.ae003a5026e6@nixpkgs.nixlore.dev>
+References: <431406@nixpkgs.nixlore.dev> <431406.patch.ae003a5026e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431216#pullrequestreview-3106668129
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431406#discussion_r2267416683
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/datamapplot/default.nix b/pkgs/development/python-modules/datamapplot/default.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +    "test_export_clobber_partial"
+> +    "test_export_no_confirm"
+> +    "test_bail_stdin_closed"
+> +  ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/TutteInstitute/datamapplot/releases/tag/release-${version}";
+> +    description = "A library for presentation and publication ready plots of data maps";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I hate to nitpick on this, it seems that @acid-bong already reviewed most things :sweat_smile:
 
-Command: `nixpkgs-review pr 431216`
-Commit: `b99706e1dc0dddd1032d2cb675c9e27520578fff`
+```suggestion
+    description = "library for presentation and publication ready plots of data maps";
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rust-addr2line
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes:
+> `meta.description` must: [...] Not start with the definite or an indefinite article.
