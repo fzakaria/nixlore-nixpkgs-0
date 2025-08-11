@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] invoiceplane: 1.6.2 -> 1.6.3
-Date: Mon, 11 Aug 2025 14:51:42 +0000
-Message-ID: <431713.r3106274426@nixpkgs.nixlore.dev>
-In-Reply-To: <431713@nixpkgs.nixlore.dev>
-References: <431713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igs-client: init at 0-unstable-2025-07-14
+Date: Mon, 11 Aug 2025 15:02:49 +0000
+Message-ID: <431563.rc2267064387@nixpkgs.nixlore.dev>
+In-Reply-To: <431563.rc2266904830@nixpkgs.nixlore.dev>
+References: <431563@nixpkgs.nixlore.dev> <431563.rc2266904830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431713#pullrequestreview-3106274426
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431563#discussion_r2267064387
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ig/igs-client/package.nix b/pkgs/by-name/ig/igs-client/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "IGS Pandanet Go Client GUI";
+> +    homepage = "https://github.com/maksimKorzh/igs-client";
+> +    license = lib.licenses.wtfpl; # See https://github.com/maksimKorzh/igs-client/issues/1#issuecomment-3166941873
 
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+or that, either way is valid
