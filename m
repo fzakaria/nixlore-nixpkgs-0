@@ -1,27 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mqtt-exporter: 1.7.0 -> 1.8.1-1
-Date: Mon, 11 Aug 2025 22:45:04 +0000
-Message-ID: <432469.rc2268168315@nixpkgs.nixlore.dev>
-In-Reply-To: <432469.rc2265259573@nixpkgs.nixlore.dev>
-References: <432469@nixpkgs.nixlore.dev> <432469.rc2265259573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fex: update to qt6, make qt optional
+Date: Mon, 11 Aug 2025 22:47:28 +0000
+Message-ID: <432411.c3177112891@nixpkgs.nixlore.dev>
+In-Reply-To: <432411@nixpkgs.nixlore.dev>
+References: <432411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432469#discussion_r2268168315
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432411#issuecomment-3177112891
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mq/mqtt-exporter/package.nix b/pkgs/by-name/mq/mqtt-exporter/package.nix
-> @@ -32,6 +32,16 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
-> +  disabledTests = [
-> +    "test_expose_metrics__default"
-> +    "test_expose_metrics__default_client_set_exposed"
-> +    "test_expose_metrics__labels_from_user_properties"
-> +    "test_parse_metrics__nested_with_dash_in_metric_name"
-> +    "test_metrics_escaping"
-> +    "test_parse_metrics__value_is_list"
-> +    "test_normalize_prometheus_metric_name"
+**nitpick**: Un-refactor by removing `with` usage.
 
-Thanks, for the hint about the patch.
+``` diff
+diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+index d3b563f89ded..0fc032d220fb 100644
+--- a/pkgs/by-name/fe/fex/package.nix
++++ b/pkgs/by-name/fe/fex/package.nix
+@@ -68,13 +68,10 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+     xxHash
+     fmt
+   ]
+-  ++ lib.optionals withQt (
+-    with qt6;
+-    [
+-      qtbase
+-      qtdeclarative
+-    ]
+-  );
++  ++ lib.optionals withQt [
++    qt6.qtbase
++    qt6.qtdeclarative
++  ];
+
+   cmakeFlags = [
+     (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
+
+```
