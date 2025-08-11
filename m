@@ -1,90 +1,33 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] draupnir: 2.5.0 -> 2.5.1
-Date: Mon, 11 Aug 2025 12:22:06 +0000
-Message-ID: <432789.patch.9f3929c1f67f@nixpkgs.nixlore.dev>
-In-Reply-To: <432789@nixpkgs.nixlore.dev>
-References: <432789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paretosecurity: Add support for declarative linking
+Date: Mon, 11 Aug 2025 12:24:49 +0000
+Message-ID: <432756.rc2266546246@nixpkgs.nixlore.dev>
+In-Reply-To: <432756.rc2266493523@nixpkgs.nixlore.dev>
+References: <432756@nixpkgs.nixlore.dev> <432756.rc2266493523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432789/commits/9f3929c1f67f061e5ad6731c850c004d3dbd2303
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432756#discussion_r2266546246
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/the-draupnir-project/Draupnir/releases/tag/v2.5.1
----
- pkgs/by-name/dr/draupnir/hashes.json  |  2 +-
- pkgs/by-name/dr/draupnir/package.json | 10 +++++-----
- pkgs/by-name/dr/draupnir/package.nix  |  4 ++--
- 3 files changed, 8 insertions(+), 8 deletions(-)
+> diff --git a/nixos/modules/services/security/paretosecurity.nix b/nixos/modules/services/security/paretosecurity.nix
+> @@ -6,16 +6,38 @@
+> [...]
+> +        default = true;
+> +        description = "Set to false to disable the tray icon and run as a CLI tool only.";
+> +      };
+> +    };
+> +
+> +    users.users = lib.mkOption {
+> +      type = with lib.types; attrsOf (submodule userOptions);
+>      };
 
-diff --git a/pkgs/by-name/dr/draupnir/hashes.json b/pkgs/by-name/dr/draupnir/hashes.json
-index e8efb8111d6b..65029021dbf3 100644
---- a/pkgs/by-name/dr/draupnir/hashes.json
-+++ b/pkgs/by-name/dr/draupnir/hashes.json
-@@ -1,3 +1,3 @@
- {
--  "yarn_offline_cache_hash": "sha256-M0K26W917xtv2KxyATI2pCsyDo8ybjiFqLHPlXY9c8g="
-+  "yarn_offline_cache_hash": "sha256-sHvkDzOoRo9Lz4ynNX5vrejOwKBVIzJeVqJzs8M39vA="
- }
-diff --git a/pkgs/by-name/dr/draupnir/package.json b/pkgs/by-name/dr/draupnir/package.json
-index cd91cacb1519..bcafd3977f54 100644
---- a/pkgs/by-name/dr/draupnir/package.json
-+++ b/pkgs/by-name/dr/draupnir/package.json
-@@ -1,6 +1,6 @@
- {
-   "name": "draupnir",
--  "version": "2.5.0",
-+  "version": "2.5.1",
-   "description": "A moderation tool for Matrix",
-   "main": "lib/index.js",
-   "repository": "https://github.com/the-draupnir-project/Draupnir.git",
-@@ -52,7 +52,7 @@
-     "@sentry/node": "^7.17.2",
-     "@sinclair/typebox": "0.34.13",
-     "@the-draupnir-project/interface-manager": "4.1.0",
--    "@the-draupnir-project/matrix-basic-types": "1.3.0",
-+    "@the-draupnir-project/matrix-basic-types": "1.4.0",
-     "@the-draupnir-project/mps-interface-adaptor": "^0.4.1",
-     "better-sqlite3": "^9.4.3",
-     "body-parser": "^1.20.2",
-@@ -63,15 +63,15 @@
-     "jsdom": "^24.0.0",
-     "matrix-appservice-bridge": "^10.3.1",
-     "matrix-bot-sdk": "npm:@vector-im/matrix-bot-sdk@^0.7.1-element.6",
--    "matrix-protection-suite": "npm:@gnuxie/matrix-protection-suite@3.7.1",
--    "matrix-protection-suite-for-matrix-bot-sdk": "npm:@gnuxie/matrix-protection-suite-for-matrix-bot-sdk@3.6.6",
-+    "matrix-protection-suite": "npm:@gnuxie/matrix-protection-suite@3.8.0",
-+    "matrix-protection-suite-for-matrix-bot-sdk": "npm:@gnuxie/matrix-protection-suite-for-matrix-bot-sdk@3.8.0",
-     "pg": "^8.8.0",
-     "yaml": "^2.3.2"
-   },
-   "overrides": {
-     "matrix-bot-sdk": "$@vector-im/matrix-bot-sdk",
-     "@vector-im/matrix-bot-sdk": "npm:@vector-im/matrix-bot-sdk@^0.7.1-element.6",
--    "@the-draupnir-project/matrix-basic-types": "@the-draupnir-project/matrix-basic-types@1.2.0",
-+    "@the-draupnir-project/matrix-basic-types": "$the-draupnir-project/matrix-basic-types",
-     "matrix-protection-suite": "$matrix-protection-suite"
-   },
-   "engines": {
-diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
-index e3abe656c1d6..53f6842a5477 100644
---- a/pkgs/by-name/dr/draupnir/package.nix
-+++ b/pkgs/by-name/dr/draupnir/package.nix
-@@ -22,13 +22,13 @@ let
- in
- mkYarnPackage rec {
-   pname = "draupnir";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "the-draupnir-project";
-     repo = "Draupnir";
-     tag = "v${version}";
--    hash = "sha256-au0qYS646MAXyfQTk6gJem3geTecgDwzZl+87/6VE5A=";
-+    hash = "sha256-fk9V5ZOnu9gHL7GnZ2eTCon/dINTTkWffRdMRj9AjPk=";
-   };
- 
-   nativeBuildInputs = [
+> I want nix to complain.
+
+You could write an assertion that checks this at build time of the system.
+
+However, you should also consider that some people manage their users outside of Nix. I.e. via mutable users or LDAP, where they won't show up in Nix. Especially for larger organizations LDAP is quite common.
+
+I think that runtime checking (i.e. in the service) would be the most flexibe and future proof, but I don't have strong opinions about this. Just some pointers.
