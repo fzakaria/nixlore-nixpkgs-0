@@ -1,35 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/84] gremlin-console: 3.7.3 -> 3.7.4
-Date: Mon, 11 Aug 2025 07:13:57 +0000
-Message-ID: <432727.patch.1d7d748384f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/84] python3Packages.axisregistry: 0.4.12 -> 0.4.16
+Date: Mon, 11 Aug 2025 07:13:58 +0000
+Message-ID: <432727.patch.228641ec19cd@nixpkgs.nixlore.dev>
 In-Reply-To: <432727@nixpkgs.nixlore.dev>
 References: <432727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/1d7d748384f0c0bacf459b80662d8355cef78683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/228641ec19cd00328bad2a811d51b26d611a8031
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gremlin-console/default.nix | 4 ++--
+ pkgs/development/python-modules/axisregistry/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/gremlin-console/default.nix b/pkgs/applications/misc/gremlin-console/default.nix
-index 2494d30d9ee2..c2c0334a6858 100644
---- a/pkgs/applications/misc/gremlin-console/default.nix
-+++ b/pkgs/applications/misc/gremlin-console/default.nix
-@@ -8,10 +8,10 @@
+diff --git a/pkgs/development/python-modules/axisregistry/default.nix b/pkgs/development/python-modules/axisregistry/default.nix
+index fe5efc40c7fe..e9cb74745b95 100644
+--- a/pkgs/development/python-modules/axisregistry/default.nix
++++ b/pkgs/development/python-modules/axisregistry/default.nix
+@@ -11,14 +11,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "gremlin-console";
--  version = "3.7.3";
-+  version = "3.7.4";
-   src = fetchzip {
-     url = "https://downloads.apache.org/tinkerpop/${version}/apache-tinkerpop-gremlin-console-${version}-bin.zip";
--    sha256 = "sha256-27S1ukq9rHncFuPBZmwIP/bKuPYm3AxdBK3PliYTGEQ=";
-+    sha256 = "sha256-Z971M4W359WKs2NjLeWej5IVHnFu5LLsffxl0jraB60=";
+ buildPythonPackage rec {
+   pname = "axisregistry";
+-  version = "0.4.12";
++  version = "0.4.16";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-d60VbzlDiAL+J8sCE0sp2RgB02WGrigqcdzqW55ex1s=";
++    hash = "sha256-eohwtlFSTuttPv0PsOy1uezGT1NNlwm8ZunVJd1a9zo=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   # Relax the dependency on protobuf 3. Other packages in the Google Fonts
