@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yt-dlp: 2025.07.21 -> 2025.08.11
-Date: Mon, 11 Aug 2025 08:22:31 +0000
-Message-ID: <432712.r3104638010@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 08:23:46 +0000
+Message-ID: <432712.c3173729355@nixpkgs.nixlore.dev>
 In-Reply-To: <432712@nixpkgs.nixlore.dev>
 References: <432712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432712#pullrequestreview-3104638010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432712#issuecomment-3173729355
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Should we patch https://github.com/yt-dlp/yt-dlp/commit/662af5bb8307ec3ff8ab0857f1159922d64792f0 to not tell people wrong things?
