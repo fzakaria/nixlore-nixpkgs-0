@@ -1,17 +1,27 @@
-From: "JasperSurmont" <JasperSurmont@users.noreply.github.com>
+From: "ZachDavies" <ZachDavies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bolt-launcher: 0.18.0 -> 0.19.0
-Date: Mon, 11 Aug 2025 16:12:12 +0000
-Message-ID: <432475.r3106636591@nixpkgs.nixlore.dev>
-In-Reply-To: <432475@nixpkgs.nixlore.dev>
-References: <432475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] LycheeSlicer: fix mainProgram, wayland and extraPkgs, add maintainer ZachDavies
+Date: Mon, 11 Aug 2025 16:27:33 +0000
+Message-ID: <432482.rc2267356994@nixpkgs.nixlore.dev>
+In-Reply-To: <432482.rc2266355632@nixpkgs.nixlore.dev>
+References: <432482@nixpkgs.nixlore.dev> <432482.rc2266355632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432475#pullrequestreview-3106636591
-X-GitHub-Login: JasperSurmont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432482#discussion_r2267356994
+X-GitHub-Login: ZachDavies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ly/LycheeSlicer/package.nix b/pkgs/by-name/ly/LycheeSlicer/package.nix
+> @@ -39,16 +41,21 @@ appimageTools.wrapType2 {
+> [...]
+>    ];
+>  
+>    meta = {
+>      description = "All-in-one 3D slicer for resin and FDM printers";
+>      homepage = "https://lychee.mango3d.io/";
+>      license = lib.licenses.unfree;
+> -    maintainers = with lib.maintainers; [ tarinaky ];
+> +    maintainers = with lib.maintainers; [
 
-Reviewed-by: JasperSurmont <JasperSurmont@users.noreply.github.com>
+should be fixed now thx for pointing it out :)
