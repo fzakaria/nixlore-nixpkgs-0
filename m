@@ -1,15 +1,30 @@
-From: "phucisstupid" <phucisstupid@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostty-bin: fix build on darwin
-Date: Mon, 11 Aug 2025 13:09:00 +0000
-Message-ID: <432677.c3174759072@nixpkgs.nixlore.dev>
-In-Reply-To: <432677@nixpkgs.nixlore.dev>
-References: <432677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typed-argparse: init at 0.3.1-unstable-2025-05-09
+Date: Mon, 11 Aug 2025 13:09:07 +0000
+Message-ID: <432796.c3174759495@nixpkgs.nixlore.dev>
+In-Reply-To: <432796@nixpkgs.nixlore.dev>
+References: <432796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432677#issuecomment-3174759072
-X-GitHub-Login: phucisstupid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432796#issuecomment-3174759495
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nice
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432796`
+Commit: `74888ced7e21cdd74af21defd8a60e617218f666`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.typed-argparse
+- python312Packages.typed-argparse.dist
+- python313Packages.typed-argparse
+- python313Packages.typed-argparse.dist
