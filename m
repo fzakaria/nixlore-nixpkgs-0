@@ -1,27 +1,49 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mprisence: init at 1.2.4
-Date: Mon, 11 Aug 2025 15:30:22 +0000
-Message-ID: <432838.c3175372895@nixpkgs.nixlore.dev>
-In-Reply-To: <432838@nixpkgs.nixlore.dev>
-References: <432838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
+Date: Mon, 11 Aug 2025 15:30:25 +0000
+Message-ID: <432725.c3175373081@nixpkgs.nixlore.dev>
+In-Reply-To: <432725@nixpkgs.nixlore.dev>
+References: <432725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432838#issuecomment-3175372895
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#issuecomment-3175373081
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 432838`
-Commit: `2d756402543b68d4e612743a1272f28b0bcf21d8`
+Command: `nixpkgs-review pr 432725`
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16884488306
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- mprisence
+- gz-tools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gz-tools
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- gz-tools
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gz-tools
