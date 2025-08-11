@@ -1,15 +1,24 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/restic: add command option
-Date: Mon, 11 Aug 2025 09:14:11 +0000
-Message-ID: <432329.c3173887042@nixpkgs.nixlore.dev>
-In-Reply-To: <432329@nixpkgs.nixlore.dev>
-References: <432329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Contracts RFC 189
+Date: Mon, 11 Aug 2025 09:21:12 +0000
+Message-ID: <432529.rc2266123724@nixpkgs.nixlore.dev>
+In-Reply-To: <432529.rc2265433429@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev> <432529.rc2265433429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432329#issuecomment-3173887042
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2266123724
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be great if some of the PR context would be in the commit message so it doesn't get lost as easily. Definitely has some useful thoughts and context.
+> diff --git a/nixos/modules/contracts/default.nix b/nixos/modules/contracts/default.nix
+> @@ -0,0 +1,154 @@
+> +{ lib, ... }:
+> +let
+> +  inherit (lib) mkOption;
+> +  inherit (lib.types) attrs attrsOf functionTo submodule listOf str deferredModule optionType;
+> +in
+> +{
+
+I was assuming adding it to `module-list.nix` is enough?
