@@ -1,36 +1,55 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-ge-bin: GE-Proton10-10 -> GE-Proton10-11
-Date: Mon, 11 Aug 2025 09:23:50 +0000
-Message-ID: <432755.patch.9afa01eff6f9@nixpkgs.nixlore.dev>
-In-Reply-To: <432755@nixpkgs.nixlore.dev>
-References: <432755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/paretosecurity: Add support for declarative linking
+Date: Mon, 11 Aug 2025 09:25:48 +0000
+Message-ID: <432756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432755/commits/9afa01eff6f93529b117c00742b09d70317e511a
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432756
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-ge-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Before this PR, users that wanted to link their Pareto Desktop to Pareto Cloud had to imperatively run `paretosecurity link ...`. This PR adds a oneshot systemd service that does the linking so the entire Pareto app can be configured declaratively with nix.
 
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index 70fe74750f22..1e62be6dfb21 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -9,11 +9,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "proton-ge-bin";
--  version = "GE-Proton10-10";
-+  version = "GE-Proton10-11";
- 
-   src = fetchzip {
-     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
--    hash = "sha256-TJbeyJA9feyaBIYt5hwVUAAdev0SnoIqvhV7groxcu4=";
-+    hash = "sha256-gTf8k0fx0KGCHVTQLkZli/CvZMkVVNpgBDpI/eiuynE=";
-   };
- 
-   dontUnpack = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432756
+base-commit: a218601fcd8824913c5a8a1c26b718aaa94f896c
