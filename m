@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/84] s7: 11.5-unstable-2025-07-31 -> 11.5-unstable-2025-08-09
-Date: Mon, 11 Aug 2025 07:14:34 +0000
-Message-ID: <432727.patch.c902be5992e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/84] nakama: 3.29.0 -> 3.30.0
+Date: Mon, 11 Aug 2025 07:14:35 +0000
+Message-ID: <432727.patch.73243ce338c0@nixpkgs.nixlore.dev>
 In-Reply-To: <432727@nixpkgs.nixlore.dev>
 References: <432727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/c902be5992e1fa6227b89e7d96537a9963cf2c4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/73243ce338c0da108ba565e60404c513e660a390
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/s7/s7/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/na/nakama/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/s7/s7/package.nix b/pkgs/by-name/s7/s7/package.nix
-index 78c5effc3fb6..aca440fc37d5 100644
---- a/pkgs/by-name/s7/s7/package.nix
-+++ b/pkgs/by-name/s7/s7/package.nix
-@@ -25,14 +25,14 @@
+diff --git a/pkgs/by-name/na/nakama/package.nix b/pkgs/by-name/na/nakama/package.nix
+index 8dd1f286076a..5f26b8548a8e 100644
+--- a/pkgs/by-name/na/nakama/package.nix
++++ b/pkgs/by-name/na/nakama/package.nix
+@@ -6,13 +6,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "s7";
--  version = "11.5-unstable-2025-07-31";
-+  version = "11.5-unstable-2025-08-09";
+ buildGoModule rec {
+   pname = "nakama";
+-  version = "3.29.0";
++  version = "3.30.0";
  
-   src = fetchFromGitLab {
-     domain = "cm-gitlab.stanford.edu";
-     owner = "bil";
-     repo = "s7";
--    rev = "71e547b1a210d1ff06daeb4dee5247cd949d0178";
--    hash = "sha256-gMZCmpGPSgM73PRbRY5BgyaTeRnojduNnZntvr75jzw=";
-+    rev = "76c6f2b28cdada1e71dfbc0932df595f763e375a";
-+    hash = "sha256-QB6aUF8538vd5IF8eQhYAbzU7jAxqw70RrUB1ewzY6s=";
+   src = fetchFromGitHub {
+     owner = "heroiclabs";
+     repo = "nakama";
+     tag = "v${version}";
+-    hash = "sha256-mgHvgq/sbwWVIKpfQuZVp9xHgVHOMYJt2YEdeKTaDqA=";
++    hash = "sha256-G+cNR4Ny8aR3ByuKvrCTp3U+GXpdYaHlrZqifoWDce0=";
    };
  
-   buildInputs =
+   vendorHash = null;
