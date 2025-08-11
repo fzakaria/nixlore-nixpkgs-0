@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentimelineio: rename from open-timeline-io
-Date: Mon, 11 Aug 2025 23:01:38 +0000
-Message-ID: <432444.merged.1754953298@nixpkgs.nixlore.dev>
-In-Reply-To: <432444@nixpkgs.nixlore.dev>
-References: <432444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gz-tools: set setup-hook for plugins; sdformat: init at 16.1.0
+Date: Mon, 11 Aug 2025 23:04:44 +0000
+Message-ID: <432526.rc2268189448@nixpkgs.nixlore.dev>
+In-Reply-To: <432526.patch.515b83755148@nixpkgs.nixlore.dev>
+References: <432526@nixpkgs.nixlore.dev> <432526.patch.515b83755148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432444
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#discussion_r2268189448
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2974b03524f0e98bda3011e324b34a468b8c5e5c.
+> diff --git a/pkgs/by-name/sd/sdformat/package.nix b/pkgs/by-name/sd/sdformat/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  doxygen,
+> +  gz-cmake,
+> +  python3Full,
+> +  gz-utils,
+> +  gz-math,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+Use `finalAttrs`
