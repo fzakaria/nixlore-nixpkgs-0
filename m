@@ -1,17 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/calibre-web: fix book cover not showing up due to cache directory defaults to cps path under /nix/store/
-Date: Mon, 11 Aug 2025 21:37:46 +0000
-Message-ID: <432604.c3176976970@nixpkgs.nixlore.dev>
-In-Reply-To: <432604@nixpkgs.nixlore.dev>
-References: <432604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sphinx-lint: init at 1.0.0
+Date: Mon, 11 Aug 2025 21:37:53 +0000
+Message-ID: <432870.merged.1754948273@nixpkgs.nixlore.dev>
+In-Reply-To: <432870@nixpkgs.nixlore.dev>
+References: <432870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432604#issuecomment-3176976970
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432870
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But state directory (by default) is also an absolute path though, maybe this was able to pass because of calibre-web itself will try to create it on its own?
-
-Do you think it'd be better to change both state and cache directories to relative path by default in this patch or just leave them as is?
+Merged into master as b156fc0b9149190761bb560d1f5c057ec0bb1533.
