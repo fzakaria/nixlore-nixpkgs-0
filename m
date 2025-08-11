@@ -1,42 +1,42 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/84] python3Packages.rosbags: 0.10.10 -> 0.10.11
-Date: Mon, 11 Aug 2025 07:14:10 +0000
-Message-ID: <432727.patch.4f06421a64ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/84] checkov: 3.2.458 -> 3.2.460
+Date: Mon, 11 Aug 2025 07:14:11 +0000
+Message-ID: <432727.patch.f0a292874cd8@nixpkgs.nixlore.dev>
 In-Reply-To: <432727@nixpkgs.nixlore.dev>
 References: <432727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/4f06421a64efabd9ac5fb944f488a0334ad608f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/f0a292874cd83e0ca848d7c536bd28fb9a6b3891
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/ternaris/rosbags/-/compare/v0.10.10...v0.10.11
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.458...refs/tags/3.2.460
 
-Changelog: https://gitlab.com/ternaris/rosbags/-/blob/v0.10.11/CHANGES.rst
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.460
 ---
- pkgs/development/python-modules/rosbags/default.nix | 4 ++--
+ pkgs/by-name/ch/checkov/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rosbags/default.nix b/pkgs/development/python-modules/rosbags/default.nix
-index b847cff2f6cf..7c2a97aeb49f 100644
---- a/pkgs/development/python-modules/rosbags/default.nix
-+++ b/pkgs/development/python-modules/rosbags/default.nix
-@@ -23,14 +23,14 @@
+diff --git a/pkgs/by-name/ch/checkov/package.nix b/pkgs/by-name/ch/checkov/package.nix
+index 5f30b9bc8b05..4eb22073b259 100644
+--- a/pkgs/by-name/ch/checkov/package.nix
++++ b/pkgs/by-name/ch/checkov/package.nix
+@@ -25,14 +25,14 @@ with py.pkgs;
  
- buildPythonPackage rec {
-   pname = "rosbags";
--  version = "0.10.10";
-+  version = "0.10.11";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "checkov";
+-  version = "3.2.458";
++  version = "3.2.460";
    pyproject = true;
  
-   src = fetchFromGitLab {
-     owner = "ternaris";
-     repo = "rosbags";
-     tag = "v${version}";
--    hash = "sha256-EOuvvC6VTnhZA9M6ZKn0TNjbCm+lXH4/TboDS0hcw1A=";
-+    hash = "sha256-uHRmeHwNswZt5q+RSlzjqZiXhH6qYAkf8AufrRNbBtY=";
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
+     repo = "checkov";
+     tag = version;
+-    hash = "sha256-0tIDwUKYK4HIdvSu0xr01avwedlEKOF+COvfUHYn00o=";
++    hash = "sha256-DThOzb6ja0kdJ9X99hFsn7FCdk86xJeDKVdqRC1KLHw=";
    };
  
-   build-system = [
+   pythonRelaxDeps = [
