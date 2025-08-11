@@ -1,21 +1,17 @@
-From: "AntonLydike" <AntonLydike@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plausible: Missing release/COOKIE crashes plausible cli
-Date: Mon, 11 Aug 2025 09:01:37 +0000
-Message-ID: <432747.c3173840587@nixpkgs.nixlore.dev>
-In-Reply-To: <432747@nixpkgs.nixlore.dev>
-References: <432747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.snes9x: 0-unstable-2025-07-03 -> 0-unstable-2025-08-10
+Date: Mon, 11 Aug 2025 09:07:56 +0000
+Message-ID: <432655.r3104784910@nixpkgs.nixlore.dev>
+In-Reply-To: <432655@nixpkgs.nixlore.dev>
+References: <432655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432747#issuecomment-3173840587
-X-GitHub-Login: AntonLydike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432655#pullrequestreview-3104784910
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to just be passed to elixir as the `--cookie` cli flag:
+Approved.
 
-```
---cookie COOKIE              Sets a cookie for this distributed node
-```
-
-Should be safe to fill with a random stable value.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
