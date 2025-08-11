@@ -1,17 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: 19 -> 21.0
-Date: Mon, 11 Aug 2025 07:31:14 +0000
-Message-ID: <432308.c3173573930@nixpkgs.nixlore.dev>
-In-Reply-To: <432308@nixpkgs.nixlore.dev>
-References: <432308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capnproto: fix fibers on static builds
+Date: Mon, 11 Aug 2025 07:37:24 +0000
+Message-ID: <432323.rc2265913756@nixpkgs.nixlore.dev>
+In-Reply-To: <432323.patch.784852621a62@nixpkgs.nixlore.dev>
+References: <432323@nixpkgs.nixlore.dev> <432323.patch.784852621a62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432308#issuecomment-3173573930
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432323#discussion_r2265913756
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ocaml-ng.ocamlPackages_5_1.ppx_python
+> diff --git a/pkgs/by-name/ca/capnproto/package.nix b/pkgs/by-name/ca/capnproto/package.nix
+> @@ -1,11 +1,15 @@
+>  {
+>    binutils,
+>    lib,
+> +  fetchpatch,
 
-The `stdcompat` update breaks a few things.
+Can be dropped.
