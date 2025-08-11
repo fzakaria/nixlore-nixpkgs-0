@@ -1,27 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gamdl: init at 3.8.4
-Date: Mon, 11 Aug 2025 21:26:48 +0000
-Message-ID: <432872.rc2268060885@nixpkgs.nixlore.dev>
-In-Reply-To: <432872.patch.9c63d3e05291@nixpkgs.nixlore.dev>
-References: <432872@nixpkgs.nixlore.dev> <432872.patch.9c63d3e05291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-08-04 -> 2025-08-11
+Date: Mon, 11 Aug 2025 21:26:59 +0000
+Message-ID: <432742.r3107843268@nixpkgs.nixlore.dev>
+In-Reply-To: <432742@nixpkgs.nixlore.dev>
+References: <432742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#discussion_r2268060885
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432742#pullrequestreview-3107843268
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/gamdl/package.nix b/pkgs/by-name/ga/gamdl/package.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +      pymp4
-> +    ];
-> +    meta = with lib; {
-> +      description = "A python implementation of Google's Widevine CDM";
-> +      homepage = "https://github.com/devine-project/pywidevine";
-> +      license = licenses.gpl3Only;
-> +    };
-> +  };
+Approved.
 
-all of the previous comment applies on `pywidevine` too
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
