@@ -1,12 +1,12 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
-Date: Mon, 11 Aug 2025 12:44:49 +0000
-Message-ID: <432725.rc2266620188@nixpkgs.nixlore.dev>
-In-Reply-To: <432725.rc2266434497@nixpkgs.nixlore.dev>
-References: <432725@nixpkgs.nixlore.dev> <432725.rc2266434497@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 12:45:06 +0000
+Message-ID: <432725.rc2266620855@nixpkgs.nixlore.dev>
+In-Reply-To: <432725.rc2266436439@nixpkgs.nixlore.dev>
+References: <432725@nixpkgs.nixlore.dev> <432725.rc2266436439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#discussion_r2266620188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#discussion_r2266620855
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/gz/gz-tools/package.nix b/pkgs/by-name/gz/gz-tools/package.nix
 > @@ -0,0 +1,40 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  cmake,
-> +  pkg-config,
-> +  gz-cmake,
-> +  makeWrapper,
+> [...]
+> +    pkg-config
+> +    makeWrapper
+> +  ];
+> +
+> +  strictDeps = true;
+> +
+> +  buildInputs = [ gz-cmake ];
+> +
 
 done
