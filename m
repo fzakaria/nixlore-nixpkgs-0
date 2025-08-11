@@ -1,40 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] home-assistant: pin python-roborock at 2.18.2
-Date: Mon, 11 Aug 2025 20:02:02 +0000
-Message-ID: <432915.patch.3caf0795e54e@nixpkgs.nixlore.dev>
-In-Reply-To: <432915@nixpkgs.nixlore.dev>
-References: <432915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/calibre-web: fix book cover not showing up due to cache directory defaults to cps path under /nix/store/
+Date: Mon, 11 Aug 2025 20:03:49 +0000
+Message-ID: <432604.c3176715005@nixpkgs.nixlore.dev>
+In-Reply-To: <432604@nixpkgs.nixlore.dev>
+References: <432604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432915/commits/3caf0795e54e283a5252eb9a9f84fa36b171f704
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432604#issuecomment-3176715005
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+@pborzenkov sorry for the ping again
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 937e2959ed77..8f73c3cb9f7a 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -269,6 +269,17 @@ let
-         doCheck = false;
-       });
- 
-+      python-roborock = super.python-roborock.overridePythonAttrs rec {
-+        version = "2.18.2";
-+
-+        src = fetchFromGitHub {
-+          owner = "Python-roborock";
-+          repo = "python-roborock";
-+          tag = "v${version}";
-+          hash = "sha256-7xcw1jNCDapHjH1YVB5NW7jxMyb8Raf8HuTnWf2vdFo=";
-+        };
-+      };
-+
-       python-telegram-bot = super.python-telegram-bot.overridePythonAttrs (oldAttrs: rec {
-         version = "21.5";
- 
+quick question, i tried this patch on my pre-existing deployment but i had to go manually create the cache directory and set the permission for it to work
+
+would systemd only create directories for fresh units? or we’ll have to add a pre start script to create the cache directory?
+
+i saw quite a few modules either creating directories in pre start script, or they just set the cache directory and permissions in service config (our approach here) and let systemd handle it for them
