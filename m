@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: fix build version and commit info
-Date: Mon, 11 Aug 2025 17:47:01 +0000
-Message-ID: <432881.r3107009581@nixpkgs.nixlore.dev>
-In-Reply-To: <432881@nixpkgs.nixlore.dev>
-References: <432881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.135.0 -> 1.135.2
+Date: Mon, 11 Aug 2025 17:49:00 +0000
+Message-ID: <432878.c3176104001@nixpkgs.nixlore.dev>
+In-Reply-To: <432878@nixpkgs.nixlore.dev>
+References: <432878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432881#pullrequestreview-3107009581
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432878#issuecomment-3176104001
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Your goal is good, but this approach won't work in Nixpkgs because it mixes eval and build time. Look at preBuild phase to set a cmake variable then.
+Test failure, reported here: https://github.com/element-hq/synapse/issues/18802
