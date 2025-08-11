@@ -1,65 +1,86 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.wai-app-file-cgi: fix missing +x in test scripts
-Date: Mon, 11 Aug 2025 23:19:45 +0000
-Message-ID: <432949.patch.90e69649d655@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.mighttpd2: unbreak and adopt
+Date: Mon, 11 Aug 2025 23:19:46 +0000
+Message-ID: <432949.patch.03892f8a9c35@nixpkgs.nixlore.dev>
 In-Reply-To: <432949@nixpkgs.nixlore.dev>
 References: <432949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432949/commits/90e69649d6559cd475b502b1da13970ad2d0e663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432949/commits/03892f8a9c35907bc4728810cb71425e68527a7e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-hackage2nix/broken.yaml                | 1 -
- pkgs/development/haskell-modules/configuration-nix.nix   | 9 +++++++++
- pkgs/development/haskell-modules/hackage-packages.nix    | 2 --
- 3 files changed, 9 insertions(+), 3 deletions(-)
+ .../configuration-hackage2nix/broken.yaml        |  1 -
+ .../configuration-hackage2nix/main.yaml          |  1 +
+ .../haskell-modules/configuration-nix.nix        | 16 ++++++++++++++++
+ .../haskell-modules/hackage-packages.nix         |  3 +--
+ 4 files changed, 18 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 3a0cd128ed51..f31f05b8d188 100644
+index f31f05b8d188..acb09f39c2dd 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -6598,7 +6598,6 @@ broken-packages:
-   - vty-ui # failure in job https://hydra.nixos.org/build/233200900 at 2023-09-02
-   - wacom-daemon # failure in job https://hydra.nixos.org/build/233213077 at 2023-09-02
-   - waddle # failure in job https://hydra.nixos.org/build/233239973 at 2023-09-02
--  - wai-app-file-cgi # failure in job https://hydra.nixos.org/build/252733772 at 2024-03-16
-   - wai-control # failure in job https://hydra.nixos.org/build/295098171 at 2025-04-22
-   - wai-git-http # failure in job https://hydra.nixos.org/build/233191513 at 2023-09-02
-   - wai-graceful # failure in job https://hydra.nixos.org/build/233243180 at 2023-09-02
+@@ -3882,7 +3882,6 @@ broken-packages:
+   - midi-utils # failure in job https://hydra.nixos.org/build/233222257 at 2023-09-02
+   - midisurface # failure in job https://hydra.nixos.org/build/233224559 at 2023-09-02
+   - mig-swagger-ui # failure in job https://hydra.nixos.org/build/295095369 at 2025-04-22
+-  - mighttpd2 # failure in job https://hydra.nixos.org/build/233213125 at 2023-09-02
+   - mikmod # failure in job https://hydra.nixos.org/build/233247364 at 2023-09-02
+   - mikrokosmos # failure in job https://hydra.nixos.org/build/233232143 at 2023-09-02
+   - miku # failure in job https://hydra.nixos.org/build/233212186 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index a8e3ac27c4fe..b97e4aad1a88 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -513,6 +513,7 @@ package-maintainers:
+     - regex-rure
+     - jacinda
+     - citeproc
++    - mighttpd2
+     # owothia
+     - irc-client
+     - chatter
 diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index bdc2bd9afcb0..1db8049987b9 100644
+index 1db8049987b9..2b633285cb34 100644
 --- a/pkgs/development/haskell-modules/configuration-nix.nix
 +++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1746,6 +1746,15 @@ builtins.intersectAttrs super {
+@@ -1755,6 +1755,22 @@ builtins.intersectAttrs super {
+     '';
+   }) super.wai-app-file-cgi;
  
-   jsaddle-warp = addTestToolDepends [ pkgs.nodejs ] super.jsaddle-warp;
- 
-+  # Hackage tarball doesn't have the executable bits from git repo
-+  wai-app-file-cgi = overrideCabal (drv: {
-+    preCheck = ''
-+      ${drv.preCheck or ""}
-+      chmod +x test/cgi-bin/*
-+      patchShebangs test/cgi-bin
-+    '';
-+  }) super.wai-app-file-cgi;
++  # All flags are off by default
++  mighttpd2 = lib.pipe super.mighttpd2 [
++    # Library shouldn't increase closure size of resulting daemon and utility executables
++    enableSeparateBinOutput
++    # Enable all possible features
++    (enableCabalFlag "dhall")
++    (addBuildDepends [ self.dhall ])
++    (enableCabalFlag "tls")
++    (addBuildDepends [
++      self.warp-tls
++      self.tls
++    ])
++    # Can't build quic with Stackage LTS at the moment (random >= 1.3, tls >= 2.1.10)
++    (disableCabalFlag "quic")
++  ];
 +
    # Makes the mpi-hs package respect the choice of mpi implementation in Nixpkgs.
    # Also adds required test dependencies for checks to pass
    mpi-hs =
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 37dcef5f1675..a7b4f53c5afe 100644
+index a7b4f53c5afe..20250310517c 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -704611,8 +704611,6 @@ self: {
-       ];
-       description = "File/CGI/Rev Proxy App of WAI";
+@@ -443515,8 +443515,7 @@ self: {
+       testToolDepends = [ hspec-discover ];
+       description = "High performance web server on WAI/warp";
        license = lib.licenses.bsd3;
 -      hydraPlatforms = lib.platforms.none;
 -      broken = true;
++      maintainers = [ lib.maintainers.sternenseemann ];
      }
    ) { };
  
