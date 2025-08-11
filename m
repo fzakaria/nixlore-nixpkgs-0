@@ -1,18 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cinny-desktop: use old libsoup2
-Date: Mon, 11 Aug 2025 03:45:28 +0000
-Message-ID: <431935.c3173189851@nixpkgs.nixlore.dev>
-In-Reply-To: <431935@nixpkgs.nixlore.dev>
-References: <431935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: init at 0-unstable-2025-08-22
+Date: Mon, 11 Aug 2025 03:55:21 +0000
+Message-ID: <432035.c3173200090@nixpkgs.nixlore.dev>
+In-Reply-To: <432035@nixpkgs.nixlore.dev>
+References: <432035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431935#issuecomment-3173189851
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432035#issuecomment-3173200090
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did [#429473](https://github.com/NixOS/nixpkgs/pull/429473) fix this?
-
-No, cinny-desktop still depends on cargo-tauri_1 which has the insecure libsoup_2_4.
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ca/cargo-tauri_1/package.nix#L44
+Please squash the commits. We don't use `fix`/`chore`/`feat` commit nomenclature in Nixpkgs.
