@@ -1,30 +1,31 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.typed-argparse: init at 0.3.1-unstable-2025-05-09
-Date: Mon, 11 Aug 2025 13:09:41 +0000
-Message-ID: <432796.c3174761442@nixpkgs.nixlore.dev>
-In-Reply-To: <432796@nixpkgs.nixlore.dev>
-References: <432796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcxr: added Maintainer, __structuredAttrs, strictDeps,functional jupyter-kernel
+Date: Mon, 11 Aug 2025 13:10:24 +0000
+Message-ID: <432632.rc2266716144@nixpkgs.nixlore.dev>
+In-Reply-To: <432632.r3105789426@nixpkgs.nixlore.dev>
+References: <432632@nixpkgs.nixlore.dev> <432632.r3105789426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432796#issuecomment-3174761442
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432632#discussion_r2266716144
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ev/evcxr-jupyter/package.nix b/pkgs/by-name/ev/evcxr-jupyter/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  installCheckPhase = ''
+> +    runHook preInstallCheck
+> +    if [ ! -x "$out/bin/evcxr_jupyter" ]; then
+> +      exit 1
+> +    fi
+> +    runHook postInstallCheck
+> +  '';
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
 
-Command: `nixpkgs-review pr 432796`
-Commit: `74888ced7e21cdd74af21defd8a60e617218f666`
+  passthru.updateScript = nix-update-script { };
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.typed-argparse
-- python312Packages.typed-argparse.dist
-- python313Packages.typed-argparse
-- python313Packages.typed-argparse.dist
+```
