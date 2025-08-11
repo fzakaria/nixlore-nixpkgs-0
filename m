@@ -1,19 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libvirtd: allow changing firewall backend
-Date: Mon, 11 Aug 2025 13:58:16 +0000
-Message-ID: <432610.r3106036237@nixpkgs.nixlore.dev>
-In-Reply-To: <432610@nixpkgs.nixlore.dev>
-References: <432610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging-next] Pile of fixes for 2025-08-11
+Date: Mon, 11 Aug 2025 13:58:43 +0000
+Message-ID: <432805.c3174975038@nixpkgs.nixlore.dev>
+In-Reply-To: <432805@nixpkgs.nixlore.dev>
+References: <432805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432610#pullrequestreview-3106036237
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432805#issuecomment-3174975038
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Mbedtls got previously fixed in https://github.com/NixOS/nixpkgs/pull/358287 then that patch got dropped in https://github.com/NixOS/nixpkgs/pull/422290 which is being backported in https://github.com/NixOS/nixpkgs/pull/431199
 
-Thank you! That was actually what I was thinking about doing when the issue was discovered.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+@emilazy @trofi insufficient aarch64 testing?
