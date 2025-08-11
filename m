@@ -1,55 +1,75 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdiskmark: 3.1.4 -> 3.2.0
-Date: Mon, 11 Aug 2025 10:38:15 +0000
-Message-ID: <432773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdiskmark: 3.1.4 -> 3.2.0
+Date: Mon, 11 Aug 2025 10:38:16 +0000
+Message-ID: <432773.patch.9652ffd5c118@nixpkgs.nixlore.dev>
+In-Reply-To: <432773@nixpkgs.nixlore.dev>
+References: <432773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432773/commits/9652ffd5c118b89a7ca7d9982f57d414718e1606
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changlog https://github.com/JonMagon/KDiskMark/releases/tag/3.2.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+changelog: https://github.com/JonMagon/KDiskMark/releases/tag/3.2.0
 ---
+ pkgs/tools/filesystems/kdiskmark/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix              |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432773
-base-commit: 689556e6db5b3993cf76c759bf57757132f9b9d9
+diff --git a/pkgs/tools/filesystems/kdiskmark/default.nix b/pkgs/tools/filesystems/kdiskmark/default.nix
+index 2f9f09fdc9d3..c401567ed9b4 100644
+--- a/pkgs/tools/filesystems/kdiskmark/default.nix
++++ b/pkgs/tools/filesystems/kdiskmark/default.nix
+@@ -6,19 +6,19 @@
+   qttools,
+   fio,
+   cmake,
+-  polkit-qt,
++  polkit-qt-1,
+   extra-cmake-modules,
+   fetchFromGitHub,
+ }:
+ stdenv.mkDerivation rec {
+   pname = "kdiskmark";
+-  version = "3.1.4";
++  version = "3.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jonmagon";
+     repo = "kdiskmark";
+     rev = version;
+-    hash = "sha256-JueY7zw9PIo9ETi7pQLpw8FGRhNXYXeXEvTzZGz9lbw=";
++    hash = "sha256-b42PNUrG10RyGct6dPtdT89oO222tEovkSPoRcROfaQ=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -31,12 +31,12 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     qtbase
+     qttools
+-    polkit-qt
++    polkit-qt-1
+   ];
+ 
+   preConfigure = ''
+     substituteInPlace CMakeLists.txt \
+-      --replace \$\{POLKITQT-1_POLICY_FILES_INSTALL_DIR\} $out/share/polkit-1/actions
++      --replace-fail \$\{POLKITQT-1_POLICY_FILES_INSTALL_DIR\} $out/share/polkit-1/actions
+   '';
+ 
+   qtWrapperArgs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 19ea2ce1706d..80b987fb55db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3400,7 +3400,7 @@ with pkgs;
+ 
+   kaffeine = libsForQt5.callPackage ../applications/video/kaffeine { };
+ 
+-  kdiskmark = libsForQt5.callPackage ../tools/filesystems/kdiskmark { };
++  kdiskmark = kdePackages.callPackage ../tools/filesystems/kdiskmark { };
+ 
+   keepkey-agent = with python3Packages; toPythonApplication keepkey-agent;
+ 
