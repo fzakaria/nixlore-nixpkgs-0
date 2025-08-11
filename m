@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tesla-fleet-api: 1.2.2 -> 1.2.3
-Date: Sun, 10 Aug 2025 21:39:25 +0000
-Message-ID: <431294.closed.1754861965@nixpkgs.nixlore.dev>
-In-Reply-To: <431294@nixpkgs.nixlore.dev>
-References: <431294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rancher: fix build on darwin
+Date: Mon, 11 Aug 2025 00:46:31 +0000
+Message-ID: <431535.merged.1754873191@nixpkgs.nixlore.dev>
+In-Reply-To: <431535@nixpkgs.nixlore.dev>
+References: <431535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431294
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431535
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 44d04664098a11b5204036a0f42ce5cf9edb524d.
