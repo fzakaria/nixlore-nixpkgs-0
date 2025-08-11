@@ -1,57 +1,73 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.starlingbank: init at 3.2
-Date: Mon, 11 Aug 2025 05:46:39 +0000
-Message-ID: <432706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.starlingbank: init at 3.2
+Date: Mon, 11 Aug 2025 05:46:40 +0000
+Message-ID: <432706.patch.ed8c0bf5bf16@nixpkgs.nixlore.dev>
+In-Reply-To: <432706@nixpkgs.nixlore.dev>
+References: <432706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432706/commits/ed8c0bf5bf169f62246764b9cd18574a3e19dcbd
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/starlingbank/
-- https://github.com/Dullage/starlingbank
-- https://www.home-assistant.io/integrations/starlingbank/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/starlingbank/default.nix   | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/starlingbank/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432706
-base-commit: 59ca61e5a844a0c35cdc272bc671c5d9b6840741
+diff --git a/pkgs/development/python-modules/starlingbank/default.nix b/pkgs/development/python-modules/starlingbank/default.nix
+new file mode 100644
+index 000000000000..57913fce043a
+--- /dev/null
++++ b/pkgs/development/python-modules/starlingbank/default.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  requests,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "starlingbank";
++  version = "3.2";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-pqWnRyCAc50KQmbqYq9Mje+PWXCFmTAjs8jA13YM0nA=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ requests ];
++
++  # Package has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "starlingbank" ];
++
++  meta = {
++    description = "An unofficial python package that provides access to parts of the Starling bank API";
++    homepage = "https://github.com/Dullage/starlingbank";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 39a62538ad78..af5757e92db4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17322,6 +17322,8 @@ self: super: with self; {
+ 
+   starline = callPackage ../development/python-modules/starline { };
+ 
++  starlingbank = callPackage ../development/python-modules/starlingbank { };
++
+   starlink-grpc-core = callPackage ../development/python-modules/starlink-grpc-core { };
+ 
+   stashy = callPackage ../development/python-modules/stashy { };
