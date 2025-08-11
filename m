@@ -1,19 +1,35 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/eval: compare eval consistency and performance between Lix / Nix versions
-Date: Mon, 11 Aug 2025 07:31:40 +0000
-Message-ID: <427724.c3173575160@nixpkgs.nixlore.dev>
-In-Reply-To: <427724@nixpkgs.nixlore.dev>
-References: <427724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orbstack: init at 1.11.3-19358
+Date: Mon, 11 Aug 2025 09:19:54 +0000
+Message-ID: <427676.c3173905797@nixpkgs.nixlore.dev>
+In-Reply-To: <427676@nixpkgs.nixlore.dev>
+References: <427676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427724#issuecomment-3173575160
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427676#issuecomment-3173905797
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `lixPackageSets.git.lix` is currently still broken. It was fixed in #424775, but that's not available in the channel / pin, yet.
+## `nixpkgs-review` result
 
-This is now fixed with the latest bump of pinned.json.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-This is ready to go from my side.
+Command: `nixpkgs-review pr 427676`
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16875862410
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- orbstack
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- orbstack
