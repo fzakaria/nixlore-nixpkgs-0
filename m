@@ -1,13 +1,13 @@
-From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] utpm: 0-unstable-2024-12-17 -> 0.2.0
-Date: Mon, 11 Aug 2025 14:58:19 +0000
-Message-ID: <431420.rc2267049643@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 15:02:57 +0000
+Message-ID: <431420.rc2267064674@nixpkgs.nixlore.dev>
 In-Reply-To: <431420.rc2267027484@nixpkgs.nixlore.dev>
 References: <431420@nixpkgs.nixlore.dev> <431420.rc2267027484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431420#discussion_r2267049643
-X-GitHub-Login: louis-thevenet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431420#discussion_r2267064674
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-aXIHeYPY11vE6ALHfccv8DLnTTCXVjlmaeeA5YRzdzc=";
 > +    postFetch = ''sed -i 's/version = "0.2.0"/version = "${finalAttrs.version}"/' $out/Cargo.toml'';
 
-Maybe the lock file gets fixed when building ?
+it doesn't, but Cargo doesn't mind that. eh, looks good enough
