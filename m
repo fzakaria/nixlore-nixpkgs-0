@@ -1,30 +1,19 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-blockchain-api: init at 0.0.2
-Date: Mon, 11 Aug 2025 06:03:45 +0000
-Message-ID: <432709.c3173366620@nixpkgs.nixlore.dev>
-In-Reply-To: <432709@nixpkgs.nixlore.dev>
-References: <432709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dyff: 1.10.1 -> 1.10.2
+Date: Mon, 11 Aug 2025 06:04:40 +0000
+Message-ID: <432662.r3104137483@nixpkgs.nixlore.dev>
+In-Reply-To: <432662@nixpkgs.nixlore.dev>
+References: <432662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432709#issuecomment-3173366620
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432662#pullrequestreview-3104137483
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looking good!
 
-Command: `nixpkgs-review pr 432709`
-Commit: `4196da127648ae078f0b4c320049bada19ad6bdb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.python-blockchain-api
-- python312Packages.python-blockchain-api.dist
-- python313Packages.python-blockchain-api
-- python313Packages.python-blockchain-api.dist
+Reviewed-by: jceb <jceb@users.noreply.github.com>
