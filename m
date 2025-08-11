@@ -1,42 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/84] checkov: 3.2.458 -> 3.2.460
-Date: Mon, 11 Aug 2025 07:14:11 +0000
-Message-ID: <432727.patch.f0a292874cd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/84] python313Packages.gwcs: 0.25.1 -> 0.25.2
+Date: Mon, 11 Aug 2025 07:14:12 +0000
+Message-ID: <432727.patch.f220acccf410@nixpkgs.nixlore.dev>
 In-Reply-To: <432727@nixpkgs.nixlore.dev>
 References: <432727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/f0a292874cd83e0ca848d7c536bd28fb9a6b3891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/f220acccf4109185a29d444642e62d926f7d4889
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.458...refs/tags/3.2.460
+Diff: https://github.com/spacetelescope/gwcs/compare/refs/tags/0.25.1...refs/tags/0.25.2
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.460
+Changelog: https://github.com/spacetelescope/gwcs/blob/0.25.2/CHANGES.rst
 ---
- pkgs/by-name/ch/checkov/package.nix | 4 ++--
+ pkgs/development/python-modules/gwcs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ch/checkov/package.nix b/pkgs/by-name/ch/checkov/package.nix
-index 5f30b9bc8b05..4eb22073b259 100644
---- a/pkgs/by-name/ch/checkov/package.nix
-+++ b/pkgs/by-name/ch/checkov/package.nix
-@@ -25,14 +25,14 @@ with py.pkgs;
+diff --git a/pkgs/development/python-modules/gwcs/default.nix b/pkgs/development/python-modules/gwcs/default.nix
+index 58359d328efb..7d73a5aa4ce5 100644
+--- a/pkgs/development/python-modules/gwcs/default.nix
++++ b/pkgs/development/python-modules/gwcs/default.nix
+@@ -17,7 +17,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.2.458";
-+  version = "3.2.460";
+ buildPythonPackage rec {
+   pname = "gwcs";
+-  version = "0.25.1";
++  version = "0.25.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
+   disabled = pythonOlder "3.10";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "spacetelescope";
+     repo = "gwcs";
      tag = version;
--    hash = "sha256-0tIDwUKYK4HIdvSu0xr01avwedlEKOF+COvfUHYn00o=";
-+    hash = "sha256-DThOzb6ja0kdJ9X99hFsn7FCdk86xJeDKVdqRC1KLHw=";
+-    hash = "sha256-jGO3/qFNL8aovlU/jXIZpk2GHmwZ+o8tSSqnPHgtFqU=";
++    hash = "sha256-Pj/Ly/qMJdhdY8C/ZPaEV+hsYEh//ARvHitvlkjI8sM=";
    };
  
-   pythonRelaxDeps = [
+   build-system = [
