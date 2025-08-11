@@ -1,15 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyrepetierng: init at 0.1.0
-Date: Mon, 11 Aug 2025 11:07:02 +0000
-Message-ID: <432705.merged.1754910422@nixpkgs.nixlore.dev>
-In-Reply-To: <432705@nixpkgs.nixlore.dev>
-References: <432705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
+Date: Mon, 11 Aug 2025 11:07:40 +0000
+Message-ID: <432725.c3174260872@nixpkgs.nixlore.dev>
+In-Reply-To: <432725@nixpkgs.nixlore.dev>
+References: <432725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432705
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#issuecomment-3174260872
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1178c952a4e82ddb3b6fbdc0f464cbf71dd62314.
+> > > ```
+> > > $ ./result/bin/gz
+> > > I cannot find any available 'gz' command:
+> > > 	* Did you install any Gazebo library?
+> > > 	* Did you set the GZ_CONFIG_PATH environment variable?
+> > > 	    E.g.: export GZ_CONFIG_PATH=$HOME/local/share/gz
+> > > ```
+> > > 
+> > > 
+> > >     
+> > >       
+> > >     
+> > > 
+> > >       
+> > >     
+> > > 
+> > >     
+> > >   
+> > > I guess `GZ_CONFIG_PATH` needs to be set?
+> > 
+> > 
+> > gc does have a cli tool? I only build them as librarys
+> 
+> Yes. That's why I used `makeWrapper` to inject `ruby` into `PATH`.
+
+Currently all gc packages are built as librarys. They aren't usable as cli tool.
