@@ -1,36 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/84] paperjam: 1.2.1 -> 1.2.2
-Date: Mon, 11 Aug 2025 07:14:37 +0000
-Message-ID: <432727.patch.89c2aeebfedb@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/84] simdutf: 7.3.4 -> 7.3.5
+Date: Mon, 11 Aug 2025 07:14:38 +0000
+Message-ID: <432727.patch.b4beb176571b@nixpkgs.nixlore.dev>
 In-Reply-To: <432727@nixpkgs.nixlore.dev>
 References: <432727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/89c2aeebfedbc517931cc0cf8cb5a9b1348806b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/b4beb176571bd31db42809c3a3ba84d31735c035
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/paperjam/package.nix | 4 ++--
+ pkgs/by-name/si/simdutf/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pa/paperjam/package.nix b/pkgs/by-name/pa/paperjam/package.nix
-index de735a8f1bc5..e6c9ea205897 100644
---- a/pkgs/by-name/pa/paperjam/package.nix
-+++ b/pkgs/by-name/pa/paperjam/package.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/by-name/si/simdutf/package.nix b/pkgs/by-name/si/simdutf/package.nix
+index ebb2d126084d..f0913c68e175 100644
+--- a/pkgs/by-name/si/simdutf/package.nix
++++ b/pkgs/by-name/si/simdutf/package.nix
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "paperjam";
--  version = "1.2.1";
-+  version = "1.2.2";
+   pname = "simdutf";
+-  version = "7.3.4";
++  version = "7.3.5";
  
-   src = fetchurl {
-     url = "https://mj.ucw.cz/download/linux/paperjam-${finalAttrs.version}.tar.gz";
--    hash = "sha256-vTjtNTkBHwfoRDshmFu1zZfGVuEtk2NXH5JdA5Ekg5s=";
-+    hash = "sha256-ooGRLQCpNfSQziCHPoe4LVIDu2GAMmvhvsYBhKyrMPw=";
+   src = fetchFromGitHub {
+     owner = "simdutf";
+     repo = "simdutf";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-vIsM/i1RrtCqcnrMSyipgrtsdO32nqSbnYGdmjTyrN8=";
++    hash = "sha256-tRdm7kps4YfEeFCqk3gxFTrySRfVM7aN6F9uFeicXwk=";
    };
  
-   buildInputs = [
+   # Fix build on darwin
