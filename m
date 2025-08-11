@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sane-backends: cherry-pick fix for scanimage locking up on exit
-Date: Mon, 11 Aug 2025 11:46:50 +0000
-Message-ID: <432780.merged.1754912810@nixpkgs.nixlore.dev>
-In-Reply-To: <432780@nixpkgs.nixlore.dev>
-References: <432780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jdenticon-cli: init at 3.3.0
+Date: Mon, 11 Aug 2025 11:47:44 +0000
+Message-ID: <432643.r3105443883@nixpkgs.nixlore.dev>
+In-Reply-To: <432643@nixpkgs.nixlore.dev>
+References: <432643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432780
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432643#pullrequestreview-3105443883
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c46649f3e03aa315cf326d12b59e6eeaea15d3e7.
+Thanks for contributing!
