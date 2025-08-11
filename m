@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioshelly: 13.7.2 -> 13.8.0
-Date: Sun, 10 Aug 2025 19:34:14 +0000
-Message-ID: <429491.closed.1754854454@nixpkgs.nixlore.dev>
-In-Reply-To: <429491@nixpkgs.nixlore.dev>
-References: <429491@nixpkgs.nixlore.dev>
+Subject: Re: darktable: depends on insecure libsoup_2_4
+Date: Mon, 11 Aug 2025 02:58:12 +0000
+Message-ID: <429268.c3173142575@nixpkgs.nixlore.dev>
+In-Reply-To: <429268@nixpkgs.nixlore.dev>
+References: <429268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429491
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429268#issuecomment-3173142575
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@BlastboomStrice follow #431935
