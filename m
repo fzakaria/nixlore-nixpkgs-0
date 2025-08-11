@@ -1,49 +1,60 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
-Date: Mon, 11 Aug 2025 12:45:18 +0000
-Message-ID: <432725.c3174624303@nixpkgs.nixlore.dev>
-In-Reply-To: <432725@nixpkgs.nixlore.dev>
-References: <432725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-roborock: 2.29.1 -> 2.35.0
+Date: Mon, 11 Aug 2025 12:47:42 +0000
+Message-ID: <432775.c3174637059@nixpkgs.nixlore.dev>
+In-Reply-To: <432775@nixpkgs.nixlore.dev>
+References: <432775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#issuecomment-3174624303
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432775#issuecomment-3174637059
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 432725`
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16880282246
+Command: `nixpkgs-review pr 432775`
+Commit: `95ec0a36b4434ad7c81b9888b06da1e5b3af2567`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
-
-- gz-tools
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gz-tools
-
----
-### `x86_64-darwin` (sandbox = true)
-
   :x: 1 package failed to build:
 
-- gz-tools
+- home-assistant-component-tests.roborock
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.python-roborock
+- python312Packages.python-roborock.dist
+- python313Packages.python-roborock
+- python313Packages.python-roborock.dist
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+Error logs: `x86_64-linux`
 
-- gz-tools
+home-assistant-component-tests.roborock
+<pre>ERROR tests/components/roborock/test_vacuum.py::test_commands[start-app_start-None-None] - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_commands[pause-app_pause-None-None] - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_commands[stop-app_stop-None-None] - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_commands[return_to_base-app_charge-None-None] - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_commands[clean_spot-app_spot-None-None] - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_commands[locate-find_me-None-None] - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_commands[set_fan_speed-set_custom_mode-service_params6-called_params6] - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_commands[send_command-get_led_status-service_params7-None] - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_cloud_command - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_resume_cleaning[0-app_start] - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_resume_cleaning[1-app_start] - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_resume_cleaning[2-resume_zoned_clean] - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_resume_cleaning[3-resume_segment_clean] - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_failed_user_command - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_get_maps - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_goto - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_get_current_position - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_get_current_position_no_map_data - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+ERROR tests/components/roborock/test_vacuum.py::test_get_current_position_no_robot_position - AttributeError: <class 'roborock.version_1_apis.roborock_local_client_v1.Ro...
+========================= 3 passed, 95 errors in 6.29s =========================</pre>
