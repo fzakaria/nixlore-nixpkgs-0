@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-desktop: 1.11.108 -> 1.11.109
-Date: Mon, 11 Aug 2025 21:52:29 +0000
-Message-ID: <432873.r3107893178@nixpkgs.nixlore.dev>
-In-Reply-To: <432873@nixpkgs.nixlore.dev>
-References: <432873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: 1.14.13 -> 1.14.14
+Date: Mon, 11 Aug 2025 21:52:59 +0000
+Message-ID: <432815.r3107894290@nixpkgs.nixlore.dev>
+In-Reply-To: <432815@nixpkgs.nixlore.dev>
+References: <432815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432873#pullrequestreview-3107893178
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432815#pullrequestreview-3107894290
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
