@@ -1,27 +1,49 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] utpm: 0-unstable-2024-12-17 -> 0.2.0
-Date: Mon, 11 Aug 2025 15:02:57 +0000
-Message-ID: <431420.rc2267064674@nixpkgs.nixlore.dev>
-In-Reply-To: <431420.rc2267027484@nixpkgs.nixlore.dev>
-References: <431420@nixpkgs.nixlore.dev> <431420.rc2267027484@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 15:14:08 +0000
+Message-ID: <431420.c3175314016@nixpkgs.nixlore.dev>
+In-Reply-To: <431420@nixpkgs.nixlore.dev>
+References: <431420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431420#discussion_r2267064674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431420#issuecomment-3175314016
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ut/utpm/package.nix b/pkgs/by-name/ut/utpm/package.nix
-> @@ -5,19 +5,20 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "Thumuss";
->      repo = "utpm";
-> -    rev = "6c2cabc8e7e696ea129f55aa7732a6be63bc2319";
-> -    hash = "sha256-uuET0BG2kBFEEWSSZ35h6+tnqTTjEHOP50GR3IkL+CE=";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-aXIHeYPY11vE6ALHfccv8DLnTTCXVjlmaeeA5YRzdzc=";
-> +    postFetch = ''sed -i 's/version = "0.2.0"/version = "${finalAttrs.version}"/' $out/Cargo.toml'';
+## `nixpkgs-review` result
 
-it doesn't, but Cargo doesn't mind that. eh, looks good enough
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431420`
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16883714208
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- utpm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- utpm
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- utpm
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- utpm
