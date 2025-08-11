@@ -1,25 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feyngame: init at 3.0.0
-Date: Mon, 11 Aug 2025 22:52:00 +0000
-Message-ID: <432696.c3177120908@nixpkgs.nixlore.dev>
-In-Reply-To: <432696@nixpkgs.nixlore.dev>
-References: <432696@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: CMake project using CUDA always rebuilds all targets
+Date: Mon, 11 Aug 2025 22:52:58 +0000
+Message-ID: <432646.c3177122473@nixpkgs.nixlore.dev>
+In-Reply-To: <432646@nixpkgs.nixlore.dev>
+References: <432646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432696#issuecomment-3177120908
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432646#issuecomment-3177122473
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm trying to enable `strictDeps = true;` for this, but it looks like some font features and theming are not working. Not sure why.
->
-> I added `strictDeps = true;`. It works on my machine. What font features and theming were you referring to?
-
-Without `strictDeps = true;`:
-
-https://github.com/user-attachments/assets/2a2539d2-01e0-44e3-b476-74f94d4e23e5
-
-With `strictDeps = true;`:
-
-https://github.com/user-attachments/assets/aa3efae9-1746-4f61-89ca-6bceb35a79ff
+That's great. Thank you very much for your responsiveness! Should we maybe leave this issue open until then, so that people who face the same problem in the meantime have a higher chance of realizing that there are already opened issues about this? Of course closing it would also be fine for me personally.
