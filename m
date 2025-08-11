@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tally: 1.0.66 -> 1.0.67
+Subject: Re: [PATCH 0/1] slurm: 25.05.1.1 -> 25.05.2.1
 Date: Mon, 11 Aug 2025 08:44:27 +0000
-Message-ID: <432719.c3173788814@nixpkgs.nixlore.dev>
-In-Reply-To: <432719@nixpkgs.nixlore.dev>
-References: <432719@nixpkgs.nixlore.dev>
+Message-ID: <432749.c3173788855@nixpkgs.nixlore.dev>
+In-Reply-To: <432749@nixpkgs.nixlore.dev>
+References: <432749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432719#issuecomment-3173788814
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432749#issuecomment-3173788855
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@ofborg test slurm
