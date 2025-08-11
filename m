@@ -1,15 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix-serve-ng: 1.0.0-unstable-2024-12-02 -> 1.0.1-unstable-2025-05-28
-Date: Mon, 11 Aug 2025 20:42:18 +0000
-Message-ID: <429867.merged.1754944938@nixpkgs.nixlore.dev>
-In-Reply-To: <429867@nixpkgs.nixlore.dev>
-References: <429867@nixpkgs.nixlore.dev>
+Subject: Re: nix-serve-ng: fails to launch with core dump
+Date: Mon, 11 Aug 2025 20:42:19 +0000
+Message-ID: <429791.closed.1754944939@nixpkgs.nixlore.dev>
+In-Reply-To: <429791@nixpkgs.nixlore.dev>
+References: <429791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429791
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c64414850a902dc14585c6b92f07ceefa240984.
+Closed.
