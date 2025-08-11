@@ -1,27 +1,15 @@
-From: "enk-it" <enk-it@users.noreply.github.com>
+From: "573" <573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cxxmatrix: init at 0-unstable-2024-06-17
-Date: Sun, 10 Aug 2025 16:45:42 +0000
-Message-ID: <425836.rc2265357984@nixpkgs.nixlore.dev>
-In-Reply-To: <425836.rc2263789106@nixpkgs.nixlore.dev>
-References: <425836@nixpkgs.nixlore.dev> <425836.rc2263789106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 293.250630.0 -> 299.250725.1
+Date: Mon, 11 Aug 2025 08:09:01 +0000
+Message-ID: <425682.c3173688551@nixpkgs.nixlore.dev>
+In-Reply-To: <425682@nixpkgs.nixlore.dev>
+References: <425682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425836#discussion_r2265357984
-X-GitHub-Login: enk-it
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425682#issuecomment-3173688551
+X-GitHub-Login: 573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cx/cxxmatrix/package.nix b/pkgs/by-name/cx/cxxmatrix/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  };
-> +
-> +  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-> +
-> +  buildInputs = [ gawk ];
-> +
-> +  meta = {
-> +    description = "C++ Matrix: The Matrix Reloaded in Terminals (Number falls, Banners, Matrix rains, Conway's Game of Life and Mandelbrot set)";
-
-I m not sure about this can some one vote for?
+@r-ryantm could you add the label  backport release-25.05 ([Tutamail-desktop needs new version](https://discourse.nixos.org/t/tutamail-desktop-needs-new-version/67850)) ?
