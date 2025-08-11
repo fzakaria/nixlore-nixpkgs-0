@@ -1,23 +1,37 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump actions/create-github-app-token from 2.0.6 to 2.1.0
-Date: Mon, 11 Aug 2025 15:31:07 +0000
-Message-ID: <432840.r3106434222@nixpkgs.nixlore.dev>
-In-Reply-To: <432840@nixpkgs.nixlore.dev>
-References: <432840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
+Date: Mon, 11 Aug 2025 15:32:42 +0000
+Message-ID: <432725.c3175380740@nixpkgs.nixlore.dev>
+In-Reply-To: <432725@nixpkgs.nixlore.dev>
+References: <432725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432840#pullrequestreview-3106434222
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#issuecomment-3175380740
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> ## `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> 
+> Command: `nixpkgs-review pr 432725`
+> 
+> Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16884488306
+> ### `x86_64-linux`
+> ✅ 1 package built:
+> 
+> 
+> ### `aarch64-linux`
+> ✅ 1 package built:
+> 
+> 
+> ### `x86_64-darwin` (sandbox = true)
+> ❌ 1 package failed to build:
+> 
+> 
+> ### `aarch64-darwin` (sandbox = true)
+> ✅ 1 package built:
 
-Update LGTM, seems to be only dependencies as well.
-
-We need to monitor a merge closely, because none of the CI jobs actually ran the new version properly.
-
-The CI failure happens in this action, but also happens in all other Dependabot PRs, so unrelated to the new version.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+What did has failed, in particular? I can't reproduce your failure and would like to solve the bug.
