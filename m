@@ -1,31 +1,39 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/84] nixos/doc/rl-2511: mention boot.kernel.sysfs addition
-Date: Mon, 11 Aug 2025 07:14:44 +0000
-Message-ID: <432727.patch.881de320a9c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/84] clickable: 8.3.1 -> 8.4.0
+Date: Mon, 11 Aug 2025 07:14:45 +0000
+Message-ID: <432727.patch.93fcad9c7c05@nixpkgs.nixlore.dev>
 In-Reply-To: <432727@nixpkgs.nixlore.dev>
 References: <432727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/881de320a9c9f9ab69ac4cb5a358e9eac3d6448f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/93fcad9c7c051f6c1d482076283c2d305d24e41c
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/cl/clickable/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index cf7fff41de48..c8ef4f0c0bcf 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -48,6 +48,8 @@
+diff --git a/pkgs/by-name/cl/clickable/package.nix b/pkgs/by-name/cl/clickable/package.nix
+index 5c47cbf6d919..afab7d22bcba 100644
+--- a/pkgs/by-name/cl/clickable/package.nix
++++ b/pkgs/by-name/cl/clickable/package.nix
+@@ -8,14 +8,14 @@
  
- - [Broadcast Box](https://github.com/Glimesh/broadcast-box), a WebRTC broadcast server. Available as [services.broadcast-box](options.html#opt-services.broadcast-box.enable).
+ python3Packages.buildPythonApplication rec {
+   pname = "clickable";
+-  version = "8.3.1";
++  version = "8.4.0";
+   format = "pyproject";
  
-+- [boot.kernel.sysfs](options.html#opt-boot.kernel.sysfs) allows setting of sysfs attributes.
-+
- - Docker now defaults to 28.x, because version 27.x stopped receiving security updates and bug fixes after [May 2, 2025](https://github.com/moby/moby/pull/49910).
+   src = fetchFromGitLab {
+     owner = "clickable";
+     repo = "clickable";
+     rev = "v${version}";
+-    hash = "sha256-Vn2PyALaRrE+jJRdZzW+jjCm3f2GfpgrQcFGB7kr4EM=";
++    hash = "sha256-mqAJBxYHOsMiSjWjtam/GvxjNBZ8mkOuBibmFORGhEg=";
+   };
  
- - [Corteza](https://cortezaproject.org/), a low-code platform. Available as [services.corteza](#opt-services.corteza.enable).
+   build-system = [ python3Packages.setuptools ];
