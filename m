@@ -1,53 +1,62 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] outline: 0.85.1 -> 0.86.1
-Date: Mon, 11 Aug 2025 16:02:51 +0000
-Message-ID: <432857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetch-yarn-deps: follow relative redirects
+Date: Mon, 11 Aug 2025 16:02:52 +0000
+Message-ID: <432857.patch.232365363376@nixpkgs.nixlore.dev>
+In-Reply-To: <432857@nixpkgs.nixlore.dev>
+References: <432857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432857/commits/23236536337670da935e23502124d6d15a65d152
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/build-support/node/fetch-yarn-deps/index.js | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432857
-base-commit: da4839720b2f7f6e1182aa468e9c819bd5b2792d
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
+index ea2f4a73ca12..1799fbc71d68 100755
+--- a/pkgs/build-support/node/fetch-yarn-deps/index.js
++++ b/pkgs/build-support/node/fetch-yarn-deps/index.js
+@@ -10,6 +10,7 @@ const path = require('path')
+ const lockfile = require('./yarnpkg-lockfile.js')
+ const { promisify } = require('util')
+ const url = require('url')
++const { URL } = url;
+ const { urlToName } = require('./common.js')
+ 
+ const execFile = promisify(child_process.execFile)
+@@ -20,7 +21,7 @@ const exec = async (...args) => {
+   return res
+ }
+ 
+-const downloadFileHttps = (fileName, url, expectedHash, hashType = 'sha1') => {
++const downloadFileHttps = (fileName, url, expectedHash, verbose, hashType = 'sha1') => {
+   return new Promise((resolve, reject) => {
+     const get = (url, redirects = 0) => https.get(url, (res) => {
+       if(redirects > 10) {
+@@ -28,7 +29,9 @@ const downloadFileHttps = (fileName, url, expectedHash, hashType = 'sha1') => {
+         return;
+       }
+       if(res.statusCode === 301 || res.statusCode === 302) {
+-        return get(res.headers.location, redirects + 1)
++        const location = new URL(res.headers.location, url);
++        if (verbose) console.log('following redirect to ' + location);
++        return get(location, redirects + 1);
+       }
+       const file = fs.createWriteStream(fileName)
+       const hash = crypto.createHash(hashType)
+@@ -119,9 +122,9 @@ const downloadPkg = (pkg, verbose) => {
+   } else if (url.startsWith('https://')) {
+     if (typeof pkg.integrity === 'string' || pkg.integrity instanceof String) {
+       const [ type, checksum ] = pkg.integrity.split('-')
+-      return downloadFileHttps(fileName, url, Buffer.from(checksum, 'base64').toString('hex'), type)
++      return downloadFileHttps(fileName, url, Buffer.from(checksum, 'base64').toString('hex'), verbose, type)
+     }
+-    return downloadFileHttps(fileName, url, hash)
++    return downloadFileHttps(fileName, url, hash, verbose)
+   } else if (url.startsWith('file:')) {
+     console.warn(`ignoring unsupported file:path url "${url}"`)
+   } else {
