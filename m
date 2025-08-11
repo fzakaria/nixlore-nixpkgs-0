@@ -1,230 +1,79 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump actions/checkout from 4.2.2 to 5.0.0
-Date: Mon, 11 Aug 2025 15:07:00 +0000
-Message-ID: <432842.patch.593aee095f36@nixpkgs.nixlore.dev>
-In-Reply-To: <432842@nixpkgs.nixlore.dev>
-References: <432842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 31.4.1 to 31.5.2
+Date: Mon, 11 Aug 2025 15:07:06 +0000
+Message-ID: <432843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432842/commits/593aee095f36384635ba5a89fd414a239d025ea3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432843
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [actions/checkout](https://github.com/actions/checkout) from 4.2.2 to 5.0.0.
-- [Release notes](https://github.com/actions/checkout/releases)
-- [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/actions/checkout/compare/11bd71901bbe5b1630ceea73d27597364c9af683...08c6903cd8c0fde910a37f88322edcfb5dd907a8)
+Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.4.1 to 31.5.2.
+
+Release notes
+*Sourced from cachix/install-nix-action's releases <https://github.com/cachix/install-nix-action/releases>.*
+<blockquote>
+<h2>v31.5.2</h2>
+<h2>What's Changed</h2>
+
+- nix: 2.30.1 -&gt; 2.30.2 by `@​github-actions` <https://github.com/github-actions>[bot] in cachix/install-nix-action#246 <https://redirect.github.com/cachix/install-nix-action/pull/246>
+
+**Full Changelog**: https://github.com/cachix/install-nix-action/compare/v31...v31.5.2 <https://github.com/cachix/install-nix-action/compare/v31...v31.5.2>
+<h2>v31.5.1</h2>
+<h2>What's Changed</h2>
+
+- nix: 2.30.0 -&gt; 2.30.1 by `@​xokdvium` <https://github.com/xokdvium> in cachix/install-nix-action#245 <https://redirect.github.com/cachix/install-nix-action/pull/245>
+**[SECURITY]** Builds with Nix 2.30.0 on macOS were executed with elevated privileges (root), instead of the build users. https://github.com/NixOS/nix/security/advisories/GHSA-qc7j-jgf3-qmhg <https://github.com/NixOS/nix/security/advisories/GHSA-qc7j-jgf3-qmhg>
+
+<h2>New Contributors</h2>
+
+- `@​xokdvium` <https://github.com/xokdvium> made their first contribution in cachix/install-nix-action#245 <https://redirect.github.com/cachix/install-nix-action/pull/245>
+
+**Full Changelog**: https://github.com/cachix/install-nix-action/compare/v31.5.0...v31.5.1 <https://github.com/cachix/install-nix-action/compare/v31.5.0...v31.5.1>
+<h2>v31.5.0</h2>
+<h2>What's Changed</h2>
+
+- nix: 2.29.1 -&gt; 2.30.0 by `@​github-actions` <https://github.com/github-actions> in cachix/install-nix-action#244 <https://redirect.github.com/cachix/install-nix-action/pull/244>
+Release notes: https://nix.dev/manual/nix/2.30/release-notes/rl-2.30.html <https://nix.dev/manual/nix/2.30/release-notes/rl-2.30.html>
+
+**Full Changelog**: https://github.com/cachix/install-nix-action/compare/v31.4.1...v31.5.0 <https://github.com/cachix/install-nix-action/compare/v31.4.1...v31.5.0>
+</blockquote>
+
+Commits
+
+- `fc6e360` <https://github.com/cachix/install-nix-action/commit/fc6e360bedc9ee72d75e701397f0bb30dce77568> Merge pull request #246 <https://redirect.github.com/cachix/install-nix-action/issues/246> from cachix/create-pull-request/patch
+- `9d51123` <https://github.com/cachix/install-nix-action/commit/9d5112343e444491387aa5a8194afb10ceec6ea2> nix: 2.30.1 -&gt; 2.30.2
+- `c134e4c` <https://github.com/cachix/install-nix-action/commit/c134e4c9e34bac6cab09cf239815f9339aaaf84e> Merge pull request #245 <https://redirect.github.com/cachix/install-nix-action/issues/245> from xokdvium/2.30.1
+- `a55d6df` <https://github.com/cachix/install-nix-action/commit/a55d6df62f402ae44e4016f398ca82a738f77de9> nix: 2.30.0 -&gt; 2.30.1
+- `cebd211` <https://github.com/cachix/install-nix-action/commit/cebd211ec2008b83bda8fb0b21c3c072f004fe04> Merge pull request #244 <https://redirect.github.com/cachix/install-nix-action/issues/244> from cachix/create-pull-request/patch
+- `358e2ef` <https://github.com/cachix/install-nix-action/commit/358e2ef1b2d645cda01a938f1231461a2d5f942d> nix: 2.29.1 -&gt; 2.30.0
+- See full diff in compare view <https://github.com/cachix/install-nix-action/compare/f0fe604f8a612776892427721526b4c7cfb23aba...fc6e360bedc9ee72d75e701397f0bb30dce77568>
+
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cachix/install-nix-action&package-manager=github_actions&previous-version=31.4.1&new-version=31.5.2)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
 
 ---
-updated-dependencies:
-- dependency-name: actions/checkout
-  dependency-version: 5.0.0
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
 
-Signed-off-by: dependabot[bot] <support@github.com>
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot merge` will merge this PR after your CI passes on it
+- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
+- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
+- `@dependabot reopen` will reopen this PR if it is closed
+- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
 ---
- .github/workflows/backport.yml       | 2 +-
- .github/workflows/build.yml          | 2 +-
- .github/workflows/check.yml          | 2 +-
- .github/workflows/codeowners-v2.yml  | 4 ++--
- .github/workflows/eval.yml           | 6 +++---
- .github/workflows/labels.yml         | 2 +-
- .github/workflows/lint.yml           | 6 +++---
- .github/workflows/periodic-merge.yml | 2 +-
- .github/workflows/pr.yml             | 2 +-
- .github/workflows/push.yml           | 2 +-
- .github/workflows/reviewers.yml      | 2 +-
- 11 files changed, 16 insertions(+), 16 deletions(-)
-
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index 57c0719ac5e2..cde41c2f59b9 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -35,7 +35,7 @@ jobs:
-           permission-contents: write
-           permission-pull-requests: write
- 
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           ref: ${{ github.event.pull_request.head.sha }}
-           token: ${{ steps.app-token.outputs.token }}
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index e9e090cb5b2a..17d2f0afaf25 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -45,7 +45,7 @@ jobs:
-     runs-on: ${{ matrix.runner }}
-     timeout-minutes: 60
-     steps:
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           sparse-checkout: .github/actions
-       - name: Check if the PR can be merged and checkout the merge commit
-diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index c04a6dc49186..c19c3b6e81ae 100644
---- a/.github/workflows/check.yml
-+++ b/.github/workflows/check.yml
-@@ -40,7 +40,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     timeout-minutes: 3
-     steps:
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           fetch-depth: 0
-           filter: tree:0
-diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
-index bcc85faed352..40f0f1e17b68 100644
---- a/.github/workflows/codeowners-v2.yml
-+++ b/.github/workflows/codeowners-v2.yml
-@@ -51,7 +51,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     timeout-minutes: 5
-     steps:
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           sparse-checkout: .github/actions
-       - name: Check if the PR can be merged and checkout the merge and target commits
-@@ -113,7 +113,7 @@ jobs:
- 
-       # Important: Because we use pull_request_target, this checks out the base branch of the PR, not the PR head.
-       # This is intentional, because we need to request the review of owners as declared in the base branch.
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           path: trusted
- 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 64f6d2ba668e..cadb3700cddd 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -45,7 +45,7 @@ jobs:
-           sudo swapon /swap
- 
-       - name: Check out the PR at the test merge commit
--        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           ref: ${{ inputs.mergedSha }}
-           path: untrusted
-@@ -166,7 +166,7 @@ jobs:
-           merge-multiple: true
- 
-       - name: Check out the PR at the target commit
--        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           ref: ${{ inputs.targetSha }}
-           path: trusted
-@@ -241,7 +241,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     timeout-minutes: 10
-     steps:
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           sparse-checkout: .github/actions
-       - name: Check if the PR can be merged and checkout the merge commit
-diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 14876ecf6294..ee72bf834cad 100644
---- a/.github/workflows/labels.yml
-+++ b/.github/workflows/labels.yml
-@@ -40,7 +40,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     if: github.event_name != 'schedule' || github.repository_owner == 'NixOS'
-     steps:
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           sparse-checkout: |
-             ci/github-script
-diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
-index ccc2846dab0f..a1c450037566 100644
---- a/.github/workflows/lint.yml
-+++ b/.github/workflows/lint.yml
-@@ -21,7 +21,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     timeout-minutes: 10
-     steps:
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           sparse-checkout: .github/actions
-       - name: Check if the PR can be merged and checkout the merge commit
-@@ -54,7 +54,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     timeout-minutes: 10
-     steps:
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           sparse-checkout: .github/actions
-       - name: Check if the PR can be merged and checkout the merge commit
-@@ -76,7 +76,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     timeout-minutes: 10
-     steps:
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           sparse-checkout: .github/actions
-       - name: Check if the PR can be merged and checkout merged and target commits
-diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
-index 6fa5e699fc5d..d01f34ebe4ed 100644
---- a/.github/workflows/periodic-merge.yml
-+++ b/.github/workflows/periodic-merge.yml
-@@ -31,7 +31,7 @@ jobs:
-           permission-contents: write
-           permission-pull-requests: write
- 
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
- 
-       - name: Find merge base between two branches
-         if: contains(inputs.from, ' ')
-diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-index 117551bb49e3..086b14268f5b 100644
---- a/.github/workflows/pr.yml
-+++ b/.github/workflows/pr.yml
-@@ -29,7 +29,7 @@ jobs:
-       targetSha: ${{ steps.get-merge-commit.outputs.targetSha }}
-       systems: ${{ steps.systems.outputs.systems }}
-     steps:
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           sparse-checkout: |
-             .github/actions
-diff --git a/.github/workflows/push.yml b/.github/workflows/push.yml
-index 407b77194f35..ae829ed0ff2b 100644
---- a/.github/workflows/push.yml
-+++ b/.github/workflows/push.yml
-@@ -23,7 +23,7 @@ jobs:
-     outputs:
-       systems: ${{ steps.systems.outputs.systems }}
-     steps:
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           sparse-checkout: |
-             ci/supportedSystems.json
-diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
-index 797fa9e91911..602f84897dd2 100644
---- a/.github/workflows/reviewers.yml
-+++ b/.github/workflows/reviewers.yml
-@@ -30,7 +30,7 @@ jobs:
-     timeout-minutes: 20
-     steps:
-       - name: Check out the PR at the base commit
--        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-           path: trusted
-           sparse-checkout: ci
+GitHub: https://github.com/NixOS/nixpkgs/pull/432843
+base-commit: 55da0d5eba01af7d7923be007fdb578451f500eb
