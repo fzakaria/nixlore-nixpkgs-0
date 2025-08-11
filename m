@@ -1,42 +1,35 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] invoiceplane: 1.6.2 -> 1.6.3
-Date: Mon, 11 Aug 2025 16:50:22 +0000
-Message-ID: <431713.rc2267418154@nixpkgs.nixlore.dev>
-In-Reply-To: <431713.patch.a55403d20fbf@nixpkgs.nixlore.dev>
-References: <431713@nixpkgs.nixlore.dev> <431713.patch.a55403d20fbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] spirv-llvm-translator: update all versions, support LLVM 20 and 21
+Date: Mon, 11 Aug 2025 16:54:50 +0000
+Message-ID: <432015.rc2267433032@nixpkgs.nixlore.dev>
+In-Reply-To: <432015.rc2265452981@nixpkgs.nixlore.dev>
+References: <432015@nixpkgs.nixlore.dev> <432015.rc2265452981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431713#discussion_r2267418154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432015#discussion_r2267433032
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/invoiceplane/package.nix b/pkgs/by-name/in/invoiceplane/package.nix
-> @@ -49,12 +48,9 @@ php.buildComposerProject2 (finalAttrs: {
+> diff --git a/pkgs/by-name/sp/spirv-llvm-translator/package.nix b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
+> @@ -60,9 +60,27 @@ let
 > [...]
->    offlineCache = fetchYarnDeps {
->      inherit (finalAttrs) src patches;
-> -    hash = "sha256-qAm4HnZwfwfjv7LqG+skmFLTHCSJKWH8iRDWFFebXEs=";
-> +    hash = "sha256-0fPdxOIeQBTulPUxHtaQylm4jevQTONSN1bChqbGbGs=";
->    };
->  
-> -  # Upstream composer.json file is missing the name, description and license fields
-> -  composerStrictValidation = false;
+> +    else
+> +      fetchFromGitHub {
+> +        owner = "KhronosGroup";
+> +        repo = "SPIRV-Headers";
+> +        # Latest commit on main branch as of 2025-08-10
+> +        rev = "a7361efd139bf65de0e86d43b01b01e0b34d387f";
+> +        hash = "sha256-Z03gXioXxtUviAmOXmPLHB/QaW3DQUGyaSXiAQj5UE4=";
+> +      };
 
-Seems to still not be quiet right 😅 
+> I'm unsure if updating spirv-headers is the right move, unless we want to point it to a nightly/unstable version. The commits required are not part of any release as of yet.
 
-```
-Generating optimized autoload files
-Finished composerVendorBuildHook
-Running phase: checkPhase
-Executing composerVendorCheckHook
-ERROR: composer files validation failed
-The validation of the composer.json failed.
-Make sure that the file composer.json is valid.
-To address the issue efficiently, follow one of these steps:
-  1. File an issue in the project's issue tracker with detailed information, and apply any available remote patches as a temporary solution (with fetchpatch).
-  2. If an immediate fix is needed or if reporting upstream isn't suitable, develop a temporary local patch.
-This check is blocking, set the attribute composerStrictValidation to false to make it not blocking.
-error: builder for '/nix/store/azbkpnwcm01a54vyarwm9nh68qv0vdz2-invoiceplane-composer-vendor-1.6.3.drv' failed with exit code 1;
-```
+Yeah, you're right. We should probably not do this as the last release is not even 2 months old.
+
+> I could try to pinpoint the commits required and apply them as patches. In that case - apply them to the global package, or just add them in here with `applyPatches`?
+
+Depending if it is a general issue or not. If it is one, we could apply it globally but that probably would trigger lots of rebuilds. Right now we are not even at 100.
+
+Or maybe we just split out the version for 21 for now and merge the rest and wait a little bit for 21?
