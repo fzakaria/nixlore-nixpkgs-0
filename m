@@ -1,55 +1,132 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flexoptix-app: 5.21.2-latest -> 5.48.0-latest
-Date: Mon, 11 Aug 2025 12:42:17 +0000
-Message-ID: <432791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flexoptix-app: 5.21.2-latest -> 5.48.0-latest
+Date: Mon, 11 Aug 2025 12:42:18 +0000
+Message-ID: <432791.patch.c7ec5706d61d@nixpkgs.nixlore.dev>
+In-Reply-To: <432791@nixpkgs.nixlore.dev>
+References: <432791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432791/commits/c7ec5706d61dc3626233d6e0357d376ff63d0eb5
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaces #414546
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../allow-no-secret-manager.patch             |  9 ++++++
+ .../fl/flexoptix-app/disable-autoupdate.patch | 28 ++++++++-----------
+ pkgs/by-name/fl/flexoptix-app/package.nix     | 26 +++++++++++++----
+ 3 files changed, 42 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/by-name/fl/flexoptix-app/allow-no-secret-manager.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432791
-base-commit: 865725e5440817280b9dd72d4a3f5548dd8629c4
+diff --git a/pkgs/by-name/fl/flexoptix-app/allow-no-secret-manager.patch b/pkgs/by-name/fl/flexoptix-app/allow-no-secret-manager.patch
+new file mode 100644
+index 000000000000..30b676d8f403
+--- /dev/null
++++ b/pkgs/by-name/fl/flexoptix-app/allow-no-secret-manager.patch
+@@ -0,0 +1,9 @@
++--- app/node_modules/rme-electron/main/fo-storage/models/fo-storage-file.js
+++++ app/node_modules/rme-electron/main/fo-storage/models/fo-storage-file.js
++@@ -25,6 +25,7 @@
++		if (!this.#isPlainObject(initialContent)) {
++			throw new Error("Content must be a plain object");
++		}
+++		safeStorage.setUsePlainTextEncryption(true);
++		this.#content = initialContent;
++	}
+diff --git a/pkgs/by-name/fl/flexoptix-app/disable-autoupdate.patch b/pkgs/by-name/fl/flexoptix-app/disable-autoupdate.patch
+index d71133951e72..c3b2bdec8185 100644
+--- a/pkgs/by-name/fl/flexoptix-app/disable-autoupdate.patch
++++ b/pkgs/by-name/fl/flexoptix-app/disable-autoupdate.patch
+@@ -1,16 +1,12 @@
+---- app/electron/jsComponents/mainWindowEvents.js	2024-02-18 12:53:41.115773007 -0500
+-+++ app/electron/jsComponents/mainWindowEvents.js2	2024-02-18 23:22:20.003280203 -0500
+-@@ -128,7 +128,12 @@
+- 
+- 	if (app.isPackaged) {
+- 		global.mainWindow.webContents.once("did-finish-load", function () {
+--			autoUpdater.checkForUpdates();
+-+			global.mainWindow.loadURL(
+-+				url.format({
+-+					...global.APPLICATION_URL_OBJECT,
+-+					slashes: true,
+-+				}),
+-+			);
+- 		});
+- 	} else {
+- 		global.mainWindow.webContents.openDevTools();
++--- app/node_modules/electron-updater/out/AppUpdater.js
+++++ app/node_modules/electron-updater/out/AppUpdater.js
++@@ -211,6 +211,9 @@
++      * Asks the server whether there is an update.
++      */
++     checkForUpdates() {
+++        this.emit("update-not-available", null);
+++        return true;
+++
++         if (!this.isUpdaterActive()) {
++             return Promise.resolve(null);
++         }
+diff --git a/pkgs/by-name/fl/flexoptix-app/package.nix b/pkgs/by-name/fl/flexoptix-app/package.nix
+index 402f7cc52d0c..d37ec9824bff 100644
+--- a/pkgs/by-name/fl/flexoptix-app/package.nix
++++ b/pkgs/by-name/fl/flexoptix-app/package.nix
+@@ -3,29 +3,42 @@
+   appimageTools,
+   fetchurl,
+   asar,
++  python3,
+ }:
+ let
+   pname = "flexoptix-app";
+-  version = "5.21.2-latest";
++  version = "5.48.0-latest";
+ 
+   src = fetchurl {
+     name = "${pname}-${version}.AppImage";
+     url = "https://flexbox.reconfigure.me/download/electron/linux/x64/FLEXOPTIX%20App.${version}.AppImage";
+-    hash = "sha256-BnNRwD09CE1EZDg3Hn3khN4FZ8Hj5LLAunk+NKU5BJo=";
++    hash = "sha256-VSGfExus+4dDef6V1ZEATMBVCIb0JS459+yolx5sg3c=";
+   };
+ 
+   udevRules = fetchurl {
+     url = "https://www.flexoptix.net/static/frontend/Flexoptix/default/en_US/files/99-tprogrammer.rules";
+-    hash = "sha256-faowRYdrk88WUpOpaEfedzybBgxVRZhvAaYP9HAuzAE=";
++    hash = "sha256-/1ZtJT+1IMyYqw3N0bVJ/T3vbmex169lzx+SlY5WsnA=";
+   };
+ 
+   appimageContents = (appimageTools.extract { inherit pname version src; }).overrideAttrs (oA: {
+     buildCommand = ''
+       ${oA.buildCommand}
+ 
+-      # Get rid of the autoupdater
++      # Remove left-over node-gyp executable symlinks
++      # https://github.com/nodejs/node-gyp/issues/2713
++      find $out/ -type l -name python3 -exec ln -sf ${python3.interpreter} {} \;
++
++      # Extract app to make it patchable
+       ${asar}/bin/asar extract $out/resources/app.asar app
++
++      # Fix app crash when none of these secret managers is available: https://www.electronjs.org/docs/latest/api/safe-storage#safestoragegetselectedstoragebackend-linux
++      patch -p0 < ${./allow-no-secret-manager.patch}
++      # Get rid of the autoupdater
+       patch -p0 < ${./disable-autoupdate.patch}
++
++      # Makes debugging easier: cp -r app $out/_app
++
++      # Repackage
+       ${asar}/bin/asar pack app $out/resources/app.asar
+     '';
+   });
+@@ -42,7 +55,10 @@ appimageTools.wrapAppImage {
+     install -Dm444 ${appimageContents}/flexoptix-app.desktop -t $out/share/applications
+     install -Dm444 ${appimageContents}/flexoptix-app.png -t $out/share/pixmaps
+     substituteInPlace $out/share/applications/flexoptix-app.desktop \
+-      --replace 'Exec=AppRun' "Exec=$out/bin/${pname} --"
++      --replace-fail 'Exec=AppRun' "Exec=$out/bin/${pname} --"
++
++    # For debugging
++    [[ -e ${appimageContents}/_app ]] && ln -s ${appimageContents}/_app $out
+ 
+     # Add udev rules
+     mkdir -p $out/lib/udev/rules.d
