@@ -1,30 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-openpyxl: init at 3.1.5.20250809
-Date: Mon, 11 Aug 2025 12:04:44 +0000
-Message-ID: <432766.c3174480871@nixpkgs.nixlore.dev>
-In-Reply-To: <432766@nixpkgs.nixlore.dev>
-References: <432766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] shellhub-agent: 0.19.2 -> 0.20.0
+Date: Mon, 11 Aug 2025 12:08:28 +0000
+Message-ID: <432631.r3105519549@nixpkgs.nixlore.dev>
+In-Reply-To: <432631@nixpkgs.nixlore.dev>
+References: <432631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432766#issuecomment-3174480871
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432631#pullrequestreview-3105519549
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `851600fe00a14ca280f2dade8b7b27684ea55a63`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.types-openpyxl
-- python312Packages.types-openpyxl.dist
-- python313Packages.types-openpyxl
-- python313Packages.types-openpyxl.dist
+Reviewed-by: otavio <otavio@users.noreply.github.com>
