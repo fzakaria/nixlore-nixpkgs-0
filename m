@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] easycrypt: 2025.03 -> 2025.08
-Date: Mon, 11 Aug 2025 18:28:58 +0000
-Message-ID: <432892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easycrypt: 2025.03 -> 2025.08
+Date: Mon, 11 Aug 2025 18:28:59 +0000
+Message-ID: <432892.patch.ff3e103eb3c4@nixpkgs.nixlore.dev>
+In-Reply-To: <432892@nixpkgs.nixlore.dev>
+References: <432892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432892/commits/ff3e103eb3c42ab2328d5e2b6fa8291d089f840a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #432048.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e1e49992a90651e041d5ea767b8536b75ec6715f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/432892
-base-commit: fab5f6e818ed1662fb73e4800498342c51ef86b7
+ pkgs/applications/science/logic/easycrypt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/easycrypt/default.nix b/pkgs/applications/science/logic/easycrypt/default.nix
+index 8f349b5dd174..629d5faea395 100644
+--- a/pkgs/applications/science/logic/easycrypt/default.nix
++++ b/pkgs/applications/science/logic/easycrypt/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "easycrypt";
+-  version = "2025.03";
++  version = "2025.08";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     tag = "r${version}";
+-    hash = "sha256-Z6JaqR0BocEhDuof929HOvzWu6C77CAqeuYYY2PXvrs=";
++    hash = "sha256-WUms6hh7T5/gxRLFvbJQiT1ErLr8KFilFNOMTT/fIyY=";
+   };
+ 
+   nativeBuildInputs =
