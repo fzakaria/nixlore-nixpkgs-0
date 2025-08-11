@@ -1,32 +1,15 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Mon, 11 Aug 2025 05:46:41 +0000
-Message-ID: <432706.patch.e3d0eee67345@nixpkgs.nixlore.dev>
-In-Reply-To: <432706@nixpkgs.nixlore.dev>
-References: <432706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ecapture: 1.3.1 -> 1.4.0
+Date: Mon, 11 Aug 2025 05:48:55 +0000
+Message-ID: <432613.c3173343733@nixpkgs.nixlore.dev>
+In-Reply-To: <432613@nixpkgs.nixlore.dev>
+References: <432613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432706/commits/e3d0eee673457f8d3d6f4496b6ec43da560c64a3
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432613#issuecomment-3173343733
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index d3dab1154da8..2e785d129e5f 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -5622,7 +5622,8 @@
-       ];
-     "starlingbank" =
-       ps: with ps; [
--      ]; # missing inputs: starlingbank
-+        starlingbank
-+      ];
-     "starlink" =
-       ps: with ps; [
-         starlink-grpc-core
+@NixOS/nixpkgs-merge-bot merge
