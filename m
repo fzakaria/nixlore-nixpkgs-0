@@ -1,25 +1,27 @@
 From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] etcd_3_6: init 3.6.4
-Date: Mon, 11 Aug 2025 16:14:00 +0000
-Message-ID: <430436.c3175672677@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 16:15:18 +0000
+Message-ID: <430436.rc2267302666@nixpkgs.nixlore.dev>
 In-Reply-To: <430436@nixpkgs.nixlore.dev>
 References: <430436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430436#issuecomment-3175672677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430436#discussion_r2267302666
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general, once we do get some common nix file for etcd builds, we can hopefully just do:
-```nix
-# in pkgs/by-name/etcd_some_non_default_version/package.nix
-{ etcd }: etcd.overrideAttrs {
-  version = "x.y.z";
-  src = ...;
-  vendorHash = "sha256-AAAAAAAAAAAAAAAAAAA=";
-}
-```
+> diff --git a/pkgs/servers/etcd/3_6/default.nix b/pkgs/servers/etcd/3_6/default.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +  };
+> +
+> +  meta = {
+> +    description = "Distributed reliable key-value store for the most critical data of a distributed system";
+> +    downloadPage = "https://github.com/etcd-io/etcd";
+> +    license = lib.licenses.asl20;
+> +    homepage = "https://etcd.io/";
+> +    maintainers = with lib.maintainers; [ dtomvan ];
 
-Though as of 3.5 we have 4 vendor hashes... sigh... But that's indeed out of scope...
+BTW, since you are working on etcd all the time, why not also add yourself as maintainer?
