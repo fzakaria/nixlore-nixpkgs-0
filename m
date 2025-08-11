@@ -1,31 +1,18 @@
-From: "Defelo" <mail@defelo.de>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages_6_16.rtl8821ce: mark as broken
-Date: Mon, 11 Aug 2025 23:03:54 +0000
-Message-ID: <432945.patch.46b6c06569c6@nixpkgs.nixlore.dev>
-In-Reply-To: <432945@nixpkgs.nixlore.dev>
-References: <432945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openai: 1.99.1 -> 1.99.9
+Date: Mon, 11 Aug 2025 23:04:37 +0000
+Message-ID: <432888.c3177140719@nixpkgs.nixlore.dev>
+In-Reply-To: <432888@nixpkgs.nixlore.dev>
+References: <432888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432945/commits/46b6c06569c667fede2d5961a2ca0c5f77859c8a
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432888#issuecomment-3177140719
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl8821ce/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/rtl8821ce/default.nix b/pkgs/os-specific/linux/rtl8821ce/default.nix
-index c4b88cefaea6..77414c1a71ce 100644
---- a/pkgs/os-specific/linux/rtl8821ce/default.nix
-+++ b/pkgs/os-specific/linux/rtl8821ce/default.nix
-@@ -47,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [ defelo ];
-     broken =
-       stdenv.hostPlatform.isAarch64
--      || ((lib.versions.majorMinor kernel.version) == "5.4" && kernel.isHardened);
-+      || ((lib.versions.majorMinor kernel.version) == "5.4" && kernel.isHardened)
-+      || kernel.kernelAtLeast "6.16";
-   };
- })
+I would say waiting is a good option.
+If we can also tag the dependents of the big apps, that would be good too, to give them a heads up. If this gets adopted fast enough by several big packages then we can consider merging.
+I admit im sometimes not so careful with small dependencies but openai has so many dependents.
+Happy to let you take the lead if you feel different though. Im just on my phone for a while so can pretty much only give my 2 cents
