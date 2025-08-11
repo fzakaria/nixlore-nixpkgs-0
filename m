@@ -1,36 +1,28 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "DominicWrege" <DominicWrege@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/redmine: Make sure network is fully configured before starting
-Date: Mon, 11 Aug 2025 19:00:19 +0000
-Message-ID: <432899.patch.42eb274e4c12@nixpkgs.nixlore.dev>
-In-Reply-To: <432899@nixpkgs.nixlore.dev>
-References: <432899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 141.0-1 -> 141.0.3-1
+Date: Mon, 11 Aug 2025 19:01:42 +0000
+Message-ID: <432894.c3176409659@nixpkgs.nixlore.dev>
+In-Reply-To: <432894@nixpkgs.nixlore.dev>
+References: <432894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432899/commits/42eb274e4c12dced0991d8c39ac92d1e4a6eb234
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432894#issuecomment-3176409659
+X-GitHub-Login: DominicWrege
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
----
- nixos/modules/services/misc/redmine.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
-index 5771c766d285..5a7b4e168470 100644
---- a/nixos/modules/services/misc/redmine.nix
-+++ b/nixos/modules/services/misc/redmine.nix
-@@ -371,10 +371,11 @@ in
- 
-     systemd.services.redmine = {
-       after = [
--        "network.target"
-+        "network-online.target"
-       ]
-       ++ lib.optional mysqlLocal "mysql.service"
-       ++ lib.optional pgsqlLocal "postgresql.target";
-+      wants = [ "network-online.target" ];
-       wantedBy = [ "multi-user.target" ];
-       environment.RAILS_ENV = "production";
-       environment.RAILS_CACHE = "${cfg.stateDir}/cache";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `21b78fb27d78fb818d7d24c00766dd069189a55a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- librewolf-bin
+- librewolf-bin-unwrapped
