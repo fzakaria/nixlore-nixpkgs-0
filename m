@@ -1,34 +1,27 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "oknyshuk" <oknyshuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alvr: don't build xtask
-Date: Mon, 11 Aug 2025 14:30:51 +0000
-Message-ID: <432830.patch.bc69e094f26d@nixpkgs.nixlore.dev>
-In-Reply-To: <432830@nixpkgs.nixlore.dev>
-References: <432830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protobuf-language-server: init at 0.1.1-unstable-2025-05-21
+Date: Mon, 11 Aug 2025 14:33:03 +0000
+Message-ID: <432820.c3175136024@nixpkgs.nixlore.dev>
+In-Reply-To: <432820@nixpkgs.nixlore.dev>
+References: <432820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432830/commits/bc69e094f26db3a3fddeb8105e3733608ee0c37e
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432820#issuecomment-3175136024
+X-GitHub-Login: oknyshuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alvr/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/alvr/package.nix b/pkgs/by-name/al/alvr/package.nix
-index b8eb338cca50..cb5406758cc8 100644
---- a/pkgs/by-name/al/alvr/package.nix
-+++ b/pkgs/by-name/al/alvr/package.nix
-@@ -77,6 +77,11 @@ rustPlatform.buildRustPackage rec {
-     "-Wl,--pop-state"
-   ];
- 
-+  cargoBuildFlags = [
-+    "--exclude alvr_xtask"
-+    "--workspace"
-+  ];
-+
-   nativeBuildInputs = [
-     rust-cbindgen
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432820 --package protobuf-language-server`
+Commit: `b28c5232da2b0c5b71cdcba1a2004c08c97a9890`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protobuf-language-server
