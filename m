@@ -1,45 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sylkserver: init at 6.5.0
-Date: Mon, 11 Aug 2025 15:35:38 +0000
-Message-ID: <431317.r3106450133@nixpkgs.nixlore.dev>
-In-Reply-To: <431317@nixpkgs.nixlore.dev>
-References: <431317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seiri: init at 0.4.3
+Date: Mon, 11 Aug 2025 16:10:48 +0000
+Message-ID: <431095.rc2267288095@nixpkgs.nixlore.dev>
+In-Reply-To: <431095.rc2255719056@nixpkgs.nixlore.dev>
+References: <431095@nixpkgs.nixlore.dev> <431095.rc2255719056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431317#pullrequestreview-3106450133
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431095#discussion_r2267288095
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/se/seiri/package.nix b/pkgs/by-name/se/seiri/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  cargoHash = "sha256-qsyrYxdGtjiJmV1KuCLq8MpdZ+KxMIzLe4HKxNxcXK8=";
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Language-agnostic project visualization tool";
+> +    homepage = "https://github.com/tarolling/seiri";
+> +    changelog = "https://github.com/tarolling/seiri/releases/tag/${finalAttrs.src.tag}";
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 431317`
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16881527302
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- sylkserver
-- sylkserver.dist
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+It's not required, the discussion about which one to use treewide is still on going. Either would be fine in the meantime but I prefer `finalAttrs.version`.
