@@ -1,15 +1,31 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: 35.0.1 -> 35.0.2
-Date: Mon, 11 Aug 2025 06:34:53 +0000
-Message-ID: <432710.merged.1754894093@nixpkgs.nixlore.dev>
-In-Reply-To: <432710@nixpkgs.nixlore.dev>
-References: <432710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pystiebeleltron: init at 0.2.3
+Date: Mon, 11 Aug 2025 06:39:00 +0000
+Message-ID: <432714.c3173438100@nixpkgs.nixlore.dev>
+In-Reply-To: <432714@nixpkgs.nixlore.dev>
+References: <432714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432710
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432714#issuecomment-3173438100
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 576fde128ae73b212c038e10b590148761d0ba82.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432714`
+Commit: `14a73b02fa52a6985279a25d754f8d5c7ed47201`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.stiebel_eltron
+- python312Packages.pystiebeleltron
+- python312Packages.pystiebeleltron.dist
+- python313Packages.pystiebeleltron
+- python313Packages.pystiebeleltron.dist
