@@ -1,34 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 0.4.1 -> 0.4.26
-Date: Mon, 11 Aug 2025 18:23:54 +0000
-Message-ID: <432884.c3176278865@nixpkgs.nixlore.dev>
-In-Reply-To: <432884@nixpkgs.nixlore.dev>
-References: <432884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.135.0 -> 1.135.2
+Date: Mon, 11 Aug 2025 18:24:55 +0000
+Message-ID: <432878.c3176281891@nixpkgs.nixlore.dev>
+In-Reply-To: <432878@nixpkgs.nixlore.dev>
+References: <432878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432884#issuecomment-3176278865
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432878#issuecomment-3176281891
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 432884`
-Commit: `19912322c6a808491c6ce1faaf6db9b37e9ebec1`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- opencode
+Bumped to 1.135.2, which fixes the test failure
