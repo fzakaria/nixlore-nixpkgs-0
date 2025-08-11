@@ -1,15 +1,16 @@
-From: "baalajimaestro" <baalajimaestro@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rio_0.2.25_=E2=86=92_0.2.27?=
-Date: Mon, 11 Aug 2025 03:07:09 +0000
-Message-ID: <431834.c3173151805@nixpkgs.nixlore.dev>
-In-Reply-To: <431834@nixpkgs.nixlore.dev>
-References: <431834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/75] home-assistant: 2025.7.4 -> 2025.8.0
+Date: Mon, 11 Aug 2025 03:17:10 +0000
+Message-ID: <431577.c3173161203@nixpkgs.nixlore.dev>
+In-Reply-To: <431577@nixpkgs.nixlore.dev>
+References: <431577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431834#issuecomment-3173151805
-X-GitHub-Login: baalajimaestro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431577#issuecomment-3173161203
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/raphamorim/rio/releases/tag/v0.2.28
+@mweinelt Why did you use a beta version in dd43ede06a5ec16246442bc3aed7bd87cfa84123?
+fixed in https://github.com/NixOS/nixpkgs/pull/432686
