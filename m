@@ -1,15 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sydbox: 3.37.2 -> 3.37.4
-Date: Mon, 11 Aug 2025 09:57:42 +0000
-Message-ID: <431508.c3174023634@nixpkgs.nixlore.dev>
-In-Reply-To: <431508@nixpkgs.nixlore.dev>
-References: <431508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blink-qt: init at 6.0.4
+Date: Mon, 11 Aug 2025 09:58:00 +0000
+Message-ID: <431321.merged.1754906280@nixpkgs.nixlore.dev>
+In-Reply-To: <431321@nixpkgs.nixlore.dev>
+References: <431321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431508#issuecomment-3174023634
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431321
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #432577.
+Merged into master as 689556e6db5b3993cf76c759bf57757132f9b9d9.
