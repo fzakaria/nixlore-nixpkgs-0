@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simdutf: 7.3.4 -> 7.3.5
-Date: Mon, 11 Aug 2025 04:50:05 +0000
-Message-ID: <432697.patch.14508b9964df@nixpkgs.nixlore.dev>
-In-Reply-To: <432697@nixpkgs.nixlore.dev>
-References: <432697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-slint: init tree-sitter-slint
+Date: Mon, 11 Aug 2025 04:54:22 +0000
+Message-ID: <432680.c3173269845@nixpkgs.nixlore.dev>
+In-Reply-To: <432680@nixpkgs.nixlore.dev>
+References: <432680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432697/commits/14508b9964dfff15f4fb52ad4094bfe5f3e9e767
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432680#issuecomment-3173269845
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simdutf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/si/simdutf/package.nix b/pkgs/by-name/si/simdutf/package.nix
-index ebb2d126084d..f0913c68e175 100644
---- a/pkgs/by-name/si/simdutf/package.nix
-+++ b/pkgs/by-name/si/simdutf/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "simdutf";
--  version = "7.3.4";
-+  version = "7.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "simdutf";
-     repo = "simdutf";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-vIsM/i1RrtCqcnrMSyipgrtsdO32nqSbnYGdmjTyrN8=";
-+    hash = "sha256-tRdm7kps4YfEeFCqk3gxFTrySRfVM7aN6F9uFeicXwk=";
-   };
- 
-   # Fix build on darwin
+cc @Profpatsch @uncenter and @fabaff
