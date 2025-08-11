@@ -1,27 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcxr: added Maintainer, __structuredAttrs, strictDeps,functional jupyter-kernel
-Date: Mon, 11 Aug 2025 11:50:14 +0000
-Message-ID: <432632.rc2266469050@nixpkgs.nixlore.dev>
-In-Reply-To: <432632@nixpkgs.nixlore.dev>
-References: <432632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli-bin: init at 0.3.4
+Date: Mon, 11 Aug 2025 11:52:51 +0000
+Message-ID: <432759.c3174446403@nixpkgs.nixlore.dev>
+In-Reply-To: <432759@nixpkgs.nixlore.dev>
+References: <432759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432632#discussion_r2266469050
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432759#issuecomment-3174446403
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ev/evcxr-jupyter/package.nix b/pkgs/by-name/ev/evcxr-jupyter/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +      [ darwin.apple_sdk.frameworks.Security ]
-> +    else if lib.hasAttr "libs" darwin then
-> +      [ darwin.libs.Security ]
-> +    else if lib.hasAttr "Security" darwin then
-> +      [ darwin.Security ]
-> +    else
-> +      [ ]
-> +  );
+## `nixpkgs-review` result
 
-I believe this is no longer needed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432759`
+Commit: `5af013a349af98dfea9fe8c8fcb687014a474e7a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
