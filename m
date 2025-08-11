@@ -1,15 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llama-swap: init at 156, nixos/llama-swap: init module
-Date: Mon, 11 Aug 2025 15:40:07 +0000
-Message-ID: <431871.c3175408106@nixpkgs.nixlore.dev>
-In-Reply-To: <431871@nixpkgs.nixlore.dev>
-References: <431871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igs-client: init at 0-unstable-2025-07-14
+Date: Mon, 11 Aug 2025 15:57:29 +0000
+Message-ID: <431563.rc2267235181@nixpkgs.nixlore.dev>
+In-Reply-To: <431563.rc2266904830@nixpkgs.nixlore.dev>
+References: <431563@nixpkgs.nixlore.dev> <431563.rc2266904830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431871#issuecomment-3175408106
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431563#discussion_r2267235181
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah. `llama-swap-149-go-modules.drv`. This is probably because I had a cached copy of the go modules beforehand.
+> diff --git a/pkgs/by-name/ig/igs-client/package.nix b/pkgs/by-name/ig/igs-client/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "IGS Pandanet Go Client GUI";
+> +    homepage = "https://github.com/maksimKorzh/igs-client";
+> +    license = lib.licenses.wtfpl; # See https://github.com/maksimKorzh/igs-client/issues/1#issuecomment-3166941873
+
+which one must we wait for? what do the docs say?
