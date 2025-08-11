@@ -1,16 +1,15 @@
-From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utpm: 0-unstable-2024-12-17 -> 0.2.0
-Date: Mon, 11 Aug 2025 09:48:21 +0000
-Message-ID: <431420.c3173992155@nixpkgs.nixlore.dev>
-In-Reply-To: <431420@nixpkgs.nixlore.dev>
-References: <431420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blink-qt: init at 6.0.4
+Date: Mon, 11 Aug 2025 09:57:13 +0000
+Message-ID: <431321.r3104989761@nixpkgs.nixlore.dev>
+In-Reply-To: <431321@nixpkgs.nixlore.dev>
+References: <431321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431420#issuecomment-3173992155
-X-GitHub-Login: louis-thevenet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431321#pullrequestreview-3104989761
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building v0.2.1, `utpm --version` returns 0.2.0
-So I kept 0.2.0 for now, the source remained the same anyway.
+I don't see any issues with this PR. Thanks.
