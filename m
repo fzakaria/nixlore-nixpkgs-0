@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darklua: 0.16.0 -> 0.17.0
-Date: Mon, 11 Aug 2025 20:55:36 +0000
-Message-ID: <432927.patch.41cfad8f4430@nixpkgs.nixlore.dev>
-In-Reply-To: <432927@nixpkgs.nixlore.dev>
-References: <432927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.135.0 -> 1.135.2
+Date: Mon, 11 Aug 2025 20:56:39 +0000
+Message-ID: <432878.c3176873636@nixpkgs.nixlore.dev>
+In-Reply-To: <432878@nixpkgs.nixlore.dev>
+References: <432878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432927/commits/41cfad8f4430e7ac3a785f98dc2f24d19e287305
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432878#issuecomment-3176873636
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/darklua/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I was also preparing an update for 1.135.1 and aborted when I noticed that the release was broken.May be good to not duplicate work in future releases :)
 
-diff --git a/pkgs/by-name/da/darklua/package.nix b/pkgs/by-name/da/darklua/package.nix
-index 2289c4330d3d..dc0f661facd2 100644
---- a/pkgs/by-name/da/darklua/package.nix
-+++ b/pkgs/by-name/da/darklua/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "darklua";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "seaofvoices";
-     repo = "darklua";
-     rev = "v${version}";
--    hash = "sha256-D83cLJ6voLvgZ51qLoCUzBG83VFB3Y7HxuaZHpaiOn4=";
-+    hash = "sha256-Ql3BHItFvfc2C3+/M7gxFJwValxNaBVVftm6+T5N4S8=";
-   };
- 
--  cargoHash = "sha256-DQkj4t+l6FJnJQ+g96CXypssbRzHbS6X9AOG0LGDclg=";
-+  cargoHash = "sha256-eJObrfhZMfgWUAqeTgOSic4u5fG5Eopqmvojiq+b54o=";
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''
+I'm not planning to do this regularly, but next time I will post a message to the matrix :+1:
