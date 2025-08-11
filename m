@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/84] python3Packages.axisregistry: 0.4.12 -> 0.4.16
-Date: Mon, 11 Aug 2025 07:13:58 +0000
-Message-ID: <432727.patch.228641ec19cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/84] coin3d: 4.0.3 -> 4.0.4
+Date: Mon, 11 Aug 2025 07:13:59 +0000
+Message-ID: <432727.patch.e0f5f0218cc9@nixpkgs.nixlore.dev>
 In-Reply-To: <432727@nixpkgs.nixlore.dev>
 References: <432727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/228641ec19cd00328bad2a811d51b26d611a8031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/e0f5f0218cc9c4e2e48e973cbde8fc10fff3e6ae
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/axisregistry/default.nix | 4 ++--
+ pkgs/by-name/co/coin3d/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/axisregistry/default.nix b/pkgs/development/python-modules/axisregistry/default.nix
-index fe5efc40c7fe..e9cb74745b95 100644
---- a/pkgs/development/python-modules/axisregistry/default.nix
-+++ b/pkgs/development/python-modules/axisregistry/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/by-name/co/coin3d/package.nix b/pkgs/by-name/co/coin3d/package.nix
+index 186a5a3102b0..1d50662a8560 100644
+--- a/pkgs/by-name/co/coin3d/package.nix
++++ b/pkgs/by-name/co/coin3d/package.nix
+@@ -11,13 +11,13 @@
  
- buildPythonPackage rec {
-   pname = "axisregistry";
--  version = "0.4.12";
-+  version = "0.4.16";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "coin";
+-  version = "4.0.3";
++  version = "4.0.4";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-d60VbzlDiAL+J8sCE0sp2RgB02WGrigqcdzqW55ex1s=";
-+    hash = "sha256-eohwtlFSTuttPv0PsOy1uezGT1NNlwm8ZunVJd1a9zo=";
+   src = fetchFromGitHub {
+     owner = "coin3d";
+     repo = "coin";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-dUFmcUOdNc3ZFtr+Hnh3Q3OY/JA/WxmiRJiU2RFSSus=";
++    hash = "sha256-Zk9tlGMbNhfHKv+Z5VFWr1g3wNuPFzof+7vsLAlOBC4=";
    };
  
-   # Relax the dependency on protobuf 3. Other packages in the Google Fonts
+   nativeBuildInputs = [ cmake ];
