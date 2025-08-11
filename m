@@ -1,27 +1,20 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: skip another alpine container test on aarch64-linux
-Date: Mon, 11 Aug 2025 16:03:46 +0000
-Message-ID: <432795.c3175593082@nixpkgs.nixlore.dev>
-In-Reply-To: <432795@nixpkgs.nixlore.dev>
-References: <432795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] workflows: checkout pinned nixpkgs explicitly
+Date: Mon, 11 Aug 2025 16:04:19 +0000
+Message-ID: <432858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432795#issuecomment-3175593082
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432858
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #432516.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 432795`
-Commit: `5c186716582fde770fa970276ea28d1e1469f5a9`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- github-runner
+GitHub: https://github.com/NixOS/nixpkgs/pull/432858
+base-commit: a9caa34a585a6a7bc68ad7f3e1cb6590aadb6b2d
