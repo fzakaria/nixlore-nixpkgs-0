@@ -1,27 +1,35 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli-bin: init at 0.3.4
-Date: Mon, 11 Aug 2025 11:52:51 +0000
-Message-ID: <432759.c3174446403@nixpkgs.nixlore.dev>
-In-Reply-To: <432759@nixpkgs.nixlore.dev>
-References: <432759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcxr: added Maintainer, __structuredAttrs, strictDeps,functional jupyter-kernel
+Date: Mon, 11 Aug 2025 11:53:58 +0000
+Message-ID: <432632.rc2266477089@nixpkgs.nixlore.dev>
+In-Reply-To: <432632@nixpkgs.nixlore.dev>
+References: <432632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432759#issuecomment-3174446403
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432632#discussion_r2266477089
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ev/evcxr-jupyter/package.nix b/pkgs/by-name/ev/evcxr-jupyter/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +      exit 1
+> +    fi
+> +
+> +    echo "evcxr_jupyter binary found at $out/bin/evcxr_jupyter"
+> +  '';
+> +
+> +  meta = {
+> +    description = "A Jupyter kernel for Rust";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+    description = "Jupyter kernel for Rust";
+```
 
-Command: `nixpkgs-review pr 432759`
-Commit: `5af013a349af98dfea9fe8c8fcb687014a474e7a`
+From [Contributing to Nixpkgs packages](https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes):
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
+> meta.description must:
+    ...
+    Not start with the definite or an indefinite article.
