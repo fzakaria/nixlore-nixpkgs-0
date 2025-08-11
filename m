@@ -1,71 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.es-client: 8.17.4 -> 8.18.2
-Date: Mon, 11 Aug 2025 21:55:29 +0000
-Message-ID: <432940.patch.a4efb2de3179@nixpkgs.nixlore.dev>
-In-Reply-To: <432940@nixpkgs.nixlore.dev>
-References: <432940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typed-argparse: init at 0.3.1-unstable-2025-05-09
+Date: Mon, 11 Aug 2025 21:55:36 +0000
+Message-ID: <432796.rc2268105786@nixpkgs.nixlore.dev>
+In-Reply-To: <432796.patch.70d2779bdb96@nixpkgs.nixlore.dev>
+References: <432796@nixpkgs.nixlore.dev> <432796.patch.70d2779bdb96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432940/commits/a4efb2de31790029043ee25846e30e5cd6152d49
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432796#discussion_r2268105786
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/untergeek/es_client/releases/tag/v8.18.2
----
- pkgs/development/python-modules/es-client/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/typed-argparse/default.nix b/pkgs/development/python-modules/typed-argparse/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    pname = name;
+> +    inherit version;
+> +    hash = "sha256-OqxhyqUCBuCA0JoAw/5VK8TmQnOb6u+J9fjBExtdWv4=";
+> +  };
 
-diff --git a/pkgs/development/python-modules/es-client/default.nix b/pkgs/development/python-modules/es-client/default.nix
-index da67670cc4ea..1f02da027f90 100644
---- a/pkgs/development/python-modules/es-client/default.nix
-+++ b/pkgs/development/python-modules/es-client/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   certifi,
-   click,
-+  cryptography,
-   dotmap,
-   ecs-logging,
-   elastic-transport,
-@@ -15,13 +16,13 @@
-   pythonOlder,
-   pyyaml,
-   requests,
--  six,
-+  tiered-debug,
-   voluptuous,
- }:
- 
- buildPythonPackage rec {
-   pname = "es-client";
--  version = "8.17.4";
-+  version = "8.18.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -30,7 +31,7 @@ buildPythonPackage rec {
-     owner = "untergeek";
-     repo = "es_client";
-     tag = "v${version}";
--    hash = "sha256-43LB0QceljuS3k+yYtJCbJsstsFr3d2h2Gnjal2HcdQ=";
-+    hash = "sha256-siB17xVRS/eeKOsJcWdh4foOHXbeV8wwRclXDHodADM=";
-   };
- 
-   pythonRelaxDeps = true;
-@@ -40,12 +41,13 @@ buildPythonPackage rec {
-   dependencies = [
-     certifi
-     click
-+    cryptography
-     dotmap
-     ecs-logging
-     elastic-transport
-     elasticsearch8
-     pyyaml
--    six
-+    tiered-debug
-     voluptuous
-   ];
- 
+Maybe fetch this from source? https://github.com/typed-argparse/typed-argparse
+Upstream has a suite test
