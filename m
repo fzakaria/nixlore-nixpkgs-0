@@ -1,124 +1,76 @@
 From: "bdim" <i@bdim.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pywidevine: init at 1.9.0
-Date: Mon, 11 Aug 2025 17:04:50 +0000
-Message-ID: <432872.patch.b8e9157fafa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] dataclass-click: init at 1.0.4
+Date: Mon, 11 Aug 2025 17:04:51 +0000
+Message-ID: <432872.patch.acf12f71c096@nixpkgs.nixlore.dev>
 In-Reply-To: <432872@nixpkgs.nixlore.dev>
 References: <432872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872/commits/b8e9157fafa48fdaa85e8728009bd01a3c1a4442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872/commits/acf12f71c096f54dea47254e8dceea964347343b
 X-GitHub-Login: bdim404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../construct-2.10-compatibility.patch        | 20 +++++++
- .../python-modules/pywidevine/default.nix     | 57 +++++++++++++++++++
+ .../dataclass-click/default.nix               | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 79 insertions(+)
- create mode 100644 pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch
- create mode 100644 pkgs/development/python-modules/pywidevine/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dataclass-click/default.nix
 
-diff --git a/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch b/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch
+diff --git a/pkgs/development/python-modules/dataclass-click/default.nix b/pkgs/development/python-modules/dataclass-click/default.nix
 new file mode 100644
-index 000000000000..dc83e11ae27c
+index 000000000000..df48444dc788
 --- /dev/null
-+++ b/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch
-@@ -0,0 +1,20 @@
-+--- a/pywidevine/device.py
-++++ b/pywidevine/device.py
-+@@ -33,7 +33,7 @@ class _Structures:
-+     # - Removed vmp and vmp_len as it should already be within the Client ID
-+     v2 = Struct(
-+         "signature" / magic,
-+-        "version" / Const(Int8ub, 2),
-++        "version" / Const(2, Int8ub),
-+         "type_" / CEnum(
-+             Int8ub,
-+             **{t.name: t.value for t in DeviceTypes}
-+@@ -50,7 +50,7 @@ class _Structures:
-+     # - Removed system_id as it can be retrieved from the Client ID's DRM Certificate
-+     v1 = Struct(
-+         "signature" / magic,
-+-        "version" / Const(Int8ub, 1),
-++        "version" / Const(1, Int8ub),
-+         "type_" / CEnum(
-+             Int8ub,
-+             **{t.name: t.value for t in DeviceTypes}
-diff --git a/pkgs/development/python-modules/pywidevine/default.nix b/pkgs/development/python-modules/pywidevine/default.nix
-new file mode 100644
-index 000000000000..3f38f2b5818a
---- /dev/null
-+++ b/pkgs/development/python-modules/pywidevine/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/dataclass-click/default.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  click,
 +  fetchPypi,
 +  poetry-core,
-+  pycryptodome,
-+  protobuf,
-+  requests,
-+  pyyaml,
-+  unidecode,
-+  click,
-+  pymp4,
-+  construct,
++  pythonOlder,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pywidevine";
-+  version = "1.9.0";
++  pname = "dataclass-click";
++  version = "1.0.4";
 +  pyproject = true;
 +
++  disabled = pythonOlder "3.10";
++
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-Z0La9f15fFpIE+sTAO+zGB/83dDIxHjuKMfFNqoOUbI=";
++    pname = "dataclass_click";
++    inherit version;
++    hash = "sha256-EOfeY43Z5orpq9UIb2HY3e5CsYc6cPX9n9IWeFavrBE=";
 +  };
-+
-+  patches = [
-+    ./construct-2.10-compatibility.patch
-+  ];
-+
-+  pythonRelaxDeps = [ "protobuf" ];
 +
 +  build-system = [ poetry-core ];
 +
-+  dependencies = [
-+    click
-+    construct
-+    protobuf
-+    pycryptodome
-+    pymp4
-+    pyyaml
-+    requests
-+    unidecode
-+  ];
++  dependencies = [ click ];
 +
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "pywidevine" ];
++  pythonImportsCheck = [ "dataclass_click" ];
 +
 +  meta = {
-+    description = "Python implementation of Google's Widevine CDM";
-+    homepage = "https://github.com/devine-dl/pywidevine";
-+    changelog = "https://github.com/devine-dl/pywidevine/blob/v${version}/CHANGELOG.md";
-+    license = lib.licenses.gpl3Only;
++    description = "Use PEP 593 annotations to define Click options and arguments";
++    homepage = "https://github.com/couling/dataclass-click";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ bdim404 ];
-+    mainProgram = "pywidevine";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4672ed8ce10e..34f5b3f1dfa9 100644
+index 34f5b3f1dfa9..e6273f1e3dac 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17121,6 +17121,8 @@ self: super: with self; {
+@@ -3976,6 +3976,8 @@ self: super: with self; {
  
-   pywfa = callPackage ../development/python-modules/pywfa { };
+   databricks-sql-connector = callPackage ../development/python-modules/databricks-sql-connector { };
  
-+  pywidevine = callPackage ../development/python-modules/pywidevine { };
++  dataclass-click = callPackage ../development/python-modules/dataclass-click { };
 +
-   pywikibot = callPackage ../development/python-modules/pywikibot { };
+   dataclass-csv = callPackage ../development/python-modules/dataclass-csv { };
  
-   pywilight = callPackage ../development/python-modules/pywilight { };
+   dataclass-factory = callPackage ../development/python-modules/dataclass-factory { };
