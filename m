@@ -1,31 +1,38 @@
-From: "techknowlogick" <git@tklk.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/84] rancher: fix build on darwin
-Date: Mon, 11 Aug 2025 07:14:31 +0000
-Message-ID: <432727.patch.aefe0c349ca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/84] openimageio: 3.0.9.0 -> 3.0.9.1
+Date: Mon, 11 Aug 2025 07:14:32 +0000
+Message-ID: <432727.patch.adae0a215518@nixpkgs.nixlore.dev>
 In-Reply-To: <432727@nixpkgs.nixlore.dev>
 References: <432727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/aefe0c349ca5284fdc7232f78b8863be466132d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/adae0a215518cb44fcd06960bd6b40ccc2fb478e
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/rancher/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/op/openimageio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ra/rancher/package.nix b/pkgs/by-name/ra/rancher/package.nix
-index e5ada61609f9..12dcd424d283 100644
---- a/pkgs/by-name/ra/rancher/package.nix
-+++ b/pkgs/by-name/ra/rancher/package.nix
-@@ -15,6 +15,8 @@ buildGoModule rec {
-     hash = "sha256-K0uMo/sRol2F02iV7b9NcmZcQGZ9iSEIdbZgT+Ea+/c=";
+diff --git a/pkgs/by-name/op/openimageio/package.nix b/pkgs/by-name/op/openimageio/package.nix
+index bda0ef11c3b4..3c380a5b5545 100644
+--- a/pkgs/by-name/op/openimageio/package.nix
++++ b/pkgs/by-name/op/openimageio/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openimageio";
+-  version = "3.0.9.0";
++  version = "3.0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "AcademySoftwareFoundation";
+     repo = "OpenImageIO";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-N90Ll3ambwh83Ng5N7ToaE0ng2/WT37uhyvecn0crP0=";
++    hash = "sha256-tvtot+TZ2dPg8XlVBKT/kcKYKUPKjEcNDU7To5SCMrs=";
    };
  
-+  env.CGO_ENABLED = 0;
-+
-   ldflags = [
-     "-w"
-     "-s"
+   outputs = [
