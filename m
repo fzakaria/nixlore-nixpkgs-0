@@ -1,57 +1,57 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: remove carpinchomug
-Date: Mon, 11 Aug 2025 14:18:17 +0000
-Message-ID: <432818.patch.05fa080d0055@nixpkgs.nixlore.dev>
-In-Reply-To: <432818@nixpkgs.nixlore.dev>
-References: <432818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-camo: 2.6.3 -> 2.6.4
+Date: Mon, 11 Aug 2025 14:18:34 +0000
+Message-ID: <432819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432818/commits/05fa080d0055d1ad15e581a912d7cb1c69ca7ac1
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432819
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer has a GitHub account.
+Diff: https://github.com/cactus/go-camo/compare/v2.6.3...v2.6.4
 
-Has not committed since initially adding themselves as a maintainer,
-which was done as part of adding libctl:
+Changelog: https://github.com/cactus/go-camo/releases/tag/v2.6.4
 
-2022-03-17 b792b179ae7e5e75d8396db51a3a2df989b444df
-2022-03-17 9cdf795143a2ca42e32f42801e09f5f738660fed
+## Things done
 
-libctl therefore has no listed maintainers.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- maintainers/maintainer-list.nix    | 6 ------
- pkgs/by-name/li/libctl/package.nix | 2 +-
- 2 files changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ad57c90e9df5..5544887f1106 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4186,12 +4186,6 @@
-     github = "carlthome";
-     githubId = 1595907;
-   };
--  carpinchomug = {
--    email = "aki.suda@protonmail.com";
--    github = "carpinchomug";
--    githubId = 101536256;
--    name = "Akiyoshi Suda";
--  };
-   cartr = {
-     email = "carter.sande@duodecima.technology";
-     github = "cartr";
-diff --git a/pkgs/by-name/li/libctl/package.nix b/pkgs/by-name/li/libctl/package.nix
-index 0ae65471c74c..8570e3d83158 100644
---- a/pkgs/by-name/li/libctl/package.nix
-+++ b/pkgs/by-name/li/libctl/package.nix
-@@ -33,6 +33,6 @@ stdenv.mkDerivation rec {
-     mainProgram = "gen-ctl-io";
-     homepage = "https://github.com/NanoComp/libctl";
-     license = licenses.gpl2Only;
--    maintainers = with maintainers; [ carpinchomug ];
-+    maintainers = [ ];
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432819
+base-commit: b93483bac3b86bdaf1005a933ec08fbb1d81ac9c
