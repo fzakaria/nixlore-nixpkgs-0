@@ -1,40 +1,38 @@
-From: "adeci" <alex.decious@gmail.com>
+From: "Diego" <diego@strebel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/84] nixos-install: add root directory ownership check
-Date: Mon, 11 Aug 2025 07:13:55 +0000
-Message-ID: <432727.patch.12247aec0c32@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/84] cdncheck: 1.1.30 -> 1.1.31
+Date: Mon, 11 Aug 2025 07:13:56 +0000
+Message-ID: <432727.patch.414476bd3b43@nixpkgs.nixlore.dev>
 In-Reply-To: <432727@nixpkgs.nixlore.dev>
 References: <432727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/12247aec0c32bee1297383b795f03f772f762021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/414476bd3b4333ce1c081d98882e1fb187980c4a
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prevents installation when mount point is not owned by root:root, which can cause systemd warnings and session failures.
-
-Fixes #432261
 ---
- pkgs/by-name/ni/nixos-install/nixos-install.sh | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/cd/cdncheck/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-install/nixos-install.sh b/pkgs/by-name/ni/nixos-install/nixos-install.sh
-index 2a592223a921..b15103c5ce14 100755
---- a/pkgs/by-name/ni/nixos-install/nixos-install.sh
-+++ b/pkgs/by-name/ni/nixos-install/nixos-install.sh
-@@ -122,6 +122,14 @@ while [[ "$checkPath" != "/" ]]; do
-     checkPath="$(dirname "$checkPath")"
- done
+diff --git a/pkgs/by-name/cd/cdncheck/package.nix b/pkgs/by-name/cd/cdncheck/package.nix
+index 55989c4848a0..224fe159079e 100644
+--- a/pkgs/by-name/cd/cdncheck/package.nix
++++ b/pkgs/by-name/cd/cdncheck/package.nix
+@@ -6,13 +6,13 @@
  
-+# Check if the mount point root directory is owned by root
-+if [[ "$(stat -c '%u:%g' "$mountPoint")" != "0:0" ]]; then
-+    echo "$0: $mountPoint is not owned by root:root (owned by $(stat -c '%U:%G' "$mountPoint"))"
-+    echo "$0: installation root directory must be owned by root to avoid system issues"
-+    echo "$0: run 'sudo chown root:root $mountPoint' to fix this"
-+    exit 1
-+fi
-+
- # Verify that user is not trying to use attribute building and flake
- # at the same time
- if [[ -z $buildingAttribute && -n $flake ]]; then
+ buildGoModule rec {
+   pname = "cdncheck";
+-  version = "1.1.30";
++  version = "1.1.31";
+ 
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
+     repo = "cdncheck";
+     tag = "v${version}";
+-    hash = "sha256-DA68sGa1CbWfNjmRjzh+/NpMPUIxe8HCj2QjzFjDXz4=";
++    hash = "sha256-1rt+vXfsM8hotCmZmel1MiP7VDqahhAMpJYn3Vyo3lY=";
+   };
+ 
+   vendorHash = "sha256-/1REkZ5+sz/H4T4lXhloz7fu5cLv1GoaD3dlttN+Qd4=";
