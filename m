@@ -1,32 +1,30 @@
-From: "Rasheeq Azad" <rasheeqhere@gmail.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/users-groups: use submodule config in hashedPasswordFile.default
-Date: Mon, 11 Aug 2025 22:38:11 +0000
-Message-ID: <432944.patch.939fa2ab2b6e@nixpkgs.nixlore.dev>
-In-Reply-To: <432944@nixpkgs.nixlore.dev>
-References: <432944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: fix build version and commit info
+Date: Mon, 11 Aug 2025 22:38:27 +0000
+Message-ID: <432881.c3177096002@nixpkgs.nixlore.dev>
+In-Reply-To: <432881@nixpkgs.nixlore.dev>
+References: <432881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432944/commits/939fa2ab2b6e58a3952e716148316076ad10b771
-X-GitHub-Login: howtonotwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432881#issuecomment-3177096002
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes nixos-option of hashedPasswordFile.
----
- nixos/modules/config/users-groups.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 59f1b44483df..8074b9ce0492 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -377,7 +377,7 @@ let
- 
-         hashedPasswordFile = mkOption {
-           type = with types; nullOr str;
--          default = cfg.users.${name}.passwordFile;
-+          default = config.passwordFile;
-           defaultText = literalExpression "null";
-           description = ''
-             The full path to a file that contains the hash of the user's
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432881`
+Commit: `a3fdabcdcf32f2c95644e387bee49caf67dcee8a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- llama-cpp
+- llama-cpp-vulkan
+- local-ai
+- tabby
