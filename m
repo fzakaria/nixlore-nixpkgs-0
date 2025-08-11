@@ -1,19 +1,45 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: add FHS support
-Date: Mon, 11 Aug 2025 08:03:46 +0000
-Message-ID: <431116.c3173671224@nixpkgs.nixlore.dev>
-In-Reply-To: <431116@nixpkgs.nixlore.dev>
-References: <431116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blink-qt: init at 6.0.4
+Date: Mon, 11 Aug 2025 08:23:47 +0000
+Message-ID: <431321.r3104641282@nixpkgs.nixlore.dev>
+In-Reply-To: <431321@nixpkgs.nixlore.dev>
+References: <431321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431116#issuecomment-3173671224
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431321#pullrequestreview-3104641282
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But this isn't a Rider or Avalonia specific issue. If you are using Nix and you want to develop anything, no matter the language, you need to use a Nix shell. This goes for C#, Rust, Python, NodeJS, etc. This is what the nix shells are for. NixOS is not designed to shares libraries globally across packages, this does 
+Approved.
 
-FHS is a hack, intended for apps that really need a common Linux filesystem layout and as I said I don't think it's a good idea to maintain this here for Jetbrains. I would suggest making a community repo and provide different nix shells for different usecases via Flake.
+## `nixpkgs-review` result
 
-If multiple people really want to go ahead with this, we can do it but please consider that you will have to maintain this.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431321`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16873711756
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- blink-qt
+- blink-qt.dist
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
