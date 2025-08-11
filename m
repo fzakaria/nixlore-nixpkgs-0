@@ -1,27 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "mhkarimi1383" <mhkarimi1383@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Factor out the NixOS `meta.maintainers` module
-Date: Mon, 11 Aug 2025 17:51:10 +0000
-Message-ID: <431450.rc2267556782@nixpkgs.nixlore.dev>
-In-Reply-To: <431450.rc2257932168@nixpkgs.nixlore.dev>
-References: <431450@nixpkgs.nixlore.dev> <431450.rc2257932168@nixpkgs.nixlore.dev>
+Subject: Re: sane-backends-1.4.0: hang on lt-scanimage: trying to stop scanner
+Date: Mon, 11 Aug 2025 18:18:01 +0000
+Message-ID: <431528.c3176261960@nixpkgs.nixlore.dev>
+In-Reply-To: <431528@nixpkgs.nixlore.dev>
+References: <431528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431450#discussion_r2267556782
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431528#issuecomment-3176261960
+X-GitHub-Login: mhkarimi1383
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/modules/generic/meta-maintainers.nix b/modules/generic/meta-maintainers.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    mkOption
-> +    mkOptionType
-> +    types
-> +    ;
-> +
-> +  maintainer = mkOptionType {
-> +    name = "maintainer";
-> +    check = email: lib.elem email (lib.attrValues lib.maintainers);
-
-Good idea. Are you thinking of a `meta.isMaintainer` (`functionTo bool`) option?
+I'm having this issue on the master branch upgrade last time yesterday
