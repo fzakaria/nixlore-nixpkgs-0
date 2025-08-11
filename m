@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] benthos: 4.54.0 -> 4.55.0
-Date: Mon, 11 Aug 2025 14:17:48 +0000
-Message-ID: <432817.patch.6b65094122e0@nixpkgs.nixlore.dev>
-In-Reply-To: <432817@nixpkgs.nixlore.dev>
-References: <432817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: fix out-of-date github accounts
+Date: Mon, 11 Aug 2025 14:18:15 +0000
+Message-ID: <432818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432817/commits/6b65094122e0fb6f4110d49f6af28b0d241bfa10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432818
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/benthos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This isn't a full check-and-fix of outdated information, but a quick fix for issues highlighted by @zowoq in https://github.com/orgs/nix-community/discussions/1908#discussioncomment-13972992. These two maintainers are used in home-manager, but have out-of-date github info:
 
-diff --git a/pkgs/by-name/be/benthos/package.nix b/pkgs/by-name/be/benthos/package.nix
-index 17de945b0754..d8fe088eff66 100644
---- a/pkgs/by-name/be/benthos/package.nix
-+++ b/pkgs/by-name/be/benthos/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "benthos";
--  version = "4.54.0";
-+  version = "4.55.0";
- 
-   src = fetchFromGitHub {
-     owner = "redpanda-data";
-     repo = "benthos";
-     tag = "v${version}";
--    hash = "sha256-+49Gb+5mPCbeNcnFHckNCyWRvdpOP+xy34bn0I97tWc=";
-+    hash = "sha256-i6PDTgiDEZJAobNvDxRwggIfBMsZ7gZsn6ruthVn37w=";
-   };
- 
-   proxyVendor = true;
+> * `carpinchomug` -> [api.github.com/user/101536256](https://api.github.com/user/101536256) -> account deleted
+> * `seylerius` -> [api.github.com/user/1145981](https://api.github.com/user/1145981) -> `sableseyler`
+
+---
+
+**maintainers: remove carpinchomug**
+
+No longer has a GitHub account: https://api.github.com/user/101536256 is 404
+
+Has not committed since initially adding themselves as a maintainer, which was done as part of adding libctl:
+
+- 2022-03-17 b792b179ae7e5e75d8396db51a3a2df989b444df
+- 2022-03-17 9cdf795143a2ca42e32f42801e09f5f738660fed
+
+libctl therefore has no listed maintainers.
+
+In home-manager, they also added one module: https://github.com/nix-community/home-manager/pull/3353 (opened 2022-10-25, merged 2024-03-10)
+
+In https://github.com/nix-community/home-manager/pull/7660 usage of `lib.maintainers.carpinchomug` was dropped by @khaneliman.
+
+---
+
+**maintainers: update seylerius's github**
+
+As per https://api.github.com/user/1145981
+
+cc @sableseyler
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432818
+base-commit: 865725e5440817280b9dd72d4a3f5548dd8629c4
