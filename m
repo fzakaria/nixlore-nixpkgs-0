@@ -1,17 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polarity: latest-unstable-2025-07-30 -> latest-unstable-2025-08-05
-Date: Mon, 11 Aug 2025 21:42:52 +0000
-Message-ID: <432715.c3176987909@nixpkgs.nixlore.dev>
-In-Reply-To: <432715@nixpkgs.nixlore.dev>
-References: <432715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyoprf: init at 0.7.1
+Date: Mon, 11 Aug 2025 21:43:20 +0000
+Message-ID: <432855.rc2268089108@nixpkgs.nixlore.dev>
+In-Reply-To: <432855.r3107877506@nixpkgs.nixlore.dev>
+References: <432855@nixpkgs.nixlore.dev> <432855.r3107877506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432715#issuecomment-3176987909
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432855#discussion_r2268089108
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It changed that on its first run iirc.
+> diff --git a/pkgs/by-name/li/liboprf/package.nix b/pkgs/by-name/li/liboprf/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  strictDeps = true;
+> +
+> +  nativeBuildInputs = [ pkgconf ];
+> +
+> +  buildInputs = [ libsodium ];
+> +
+> +  makeFlags = [ "PREFIX=$(out)" ];
 
-Bad bot!
+```suggestion
+  makeFlags = [ "PREFIX=${placeholder "$out"}" ];
+```
