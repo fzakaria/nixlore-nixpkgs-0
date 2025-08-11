@@ -1,15 +1,54 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.electrickiwi-api: init at 0.9.14
-Date: Mon, 11 Aug 2025 11:01:35 +0000
-Message-ID: <432678.merged.1754910095@nixpkgs.nixlore.dev>
-In-Reply-To: <432678@nixpkgs.nixlore.dev>
-References: <432678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feyngame: init at 3.0.0
+Date: Mon, 11 Aug 2025 11:02:02 +0000
+Message-ID: <432696.rc2266353938@nixpkgs.nixlore.dev>
+In-Reply-To: <432696.patch.d587dd97fef8@nixpkgs.nixlore.dev>
+References: <432696@nixpkgs.nixlore.dev> <432696.patch.d587dd97fef8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432678
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432696#discussion_r2266353938
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 896c2da47fa2ea5d493b53d9223693d05d0a3303.
+> diff --git a/pkgs/by-name/fe/feyngame/package.nix b/pkgs/by-name/fe/feyngame/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  '';
+> +
+> +  nativeBuildInputs = [
+> +    git
+> +    jdk
+> +    desktop-file-utils
+> +  ];
+> +  buildInputs = [ jre ];
+
+```suggestion
+  postPatch = ''
+    patchShebangs buildfile
+  '';
+
+  nativeBuildInputs = [
+    git
+    jdk
+    desktop-file-utils
+  ];
+
+  buildInputs = [ jre ];
+
+  # The build script includes both building and installing steps
+  dontBuild = true;
+
+  env.OSTYPE = "${if stdenvNoCC.hostPlatform.isDarwin then "darwin" else "linux-gnu"}";
+
+  installPhase = ''
+    runHook preInstall
+
+    ./buildfile -i "$out"
+
+    runHook postInstall
+  '';
+```
+
+Cleanup
