@@ -1,45 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Sewer56" <Sewer56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blink-qt: init at 6.0.4
-Date: Mon, 11 Aug 2025 08:23:47 +0000
-Message-ID: <431321.r3104641282@nixpkgs.nixlore.dev>
-In-Reply-To: <431321@nixpkgs.nixlore.dev>
-References: <431321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: add FHS support
+Date: Mon, 11 Aug 2025 08:58:53 +0000
+Message-ID: <431116.c3173830325@nixpkgs.nixlore.dev>
+In-Reply-To: <431116@nixpkgs.nixlore.dev>
+References: <431116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431321#pullrequestreview-3104641282
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431116#issuecomment-3173830325
+X-GitHub-Login: Sewer56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 431321`
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16873711756
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- blink-qt
-- blink-qt.dist
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+(Although I'm not the person who's being replied to here- I have no objections in maintaining this. I use Avalonia at work, week in week out; which requires some of the FHS packages introduced here. So having some FHS wrapper is required for me on a daily basis. I'd rather just have a solution upstream others can also easily use than to maintain a FHS wrapper script in my own local repo instead)
