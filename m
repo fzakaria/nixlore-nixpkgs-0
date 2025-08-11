@@ -1,61 +1,41 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.warp-lang: 1.8.0 -> 1.8.1
-Date: Mon, 11 Aug 2025 09:05:40 +0000
-Message-ID: <430837.c3173857300@nixpkgs.nixlore.dev>
-In-Reply-To: <430837@nixpkgs.nixlore.dev>
-References: <430837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.eaf-airshare: init at 0-unstable-2023-07-11
+Date: Mon, 11 Aug 2025 10:14:55 +0000
+Message-ID: <430639.rc2266246763@nixpkgs.nixlore.dev>
+In-Reply-To: <430639.rc2250021554@nixpkgs.nixlore.dev>
+References: <430639@nixpkgs.nixlore.dev> <430639.rc2250021554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430837#issuecomment-3173857300
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430639#discussion_r2266246763
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-airshare/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-airshare/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +     "*.py")
+> +  '';
+> +
+> +  passthru = {
+> +    updateScript = unstableGitUpdater { };
+> +    eafPythonDeps =
+> +      ps: with ps; [
+> +        pillow
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```nix
+    eafPythonDeps =
+      ps:
+      with ps;
+      (
+        [
+          qrcode
+        ]
+        ++ qrcode.optional-dependencies.pil
+      );
+```
 
-Command: `nixpkgs-review pr 430837`
+should work
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/16875453309
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.warp-lang
-- python312Packages.warp-lang.dist
-- python313Packages.warp-lang
-- python313Packages.warp-lang.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.warp-lang
-- python312Packages.warp-lang.dist
-- python313Packages.warp-lang
-- python313Packages.warp-lang.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.warp-lang
-- python312Packages.warp-lang.dist
-- python313Packages.warp-lang
-- python313Packages.warp-lang.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.warp-lang
-- python312Packages.warp-lang.dist
-- python313Packages.warp-lang
-- python313Packages.warp-lang.dist
+I think this is better because it explains why pil(low) is needed, not using comment, but using **nix code**.  Using nix code means it is checked at eval-time.
