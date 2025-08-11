@@ -1,29 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svt-av1: 3.0.2 -> 3.1.2
-Date: Mon, 11 Aug 2025 05:33:10 +0000
-Message-ID: <428994.c3173321754@nixpkgs.nixlore.dev>
-In-Reply-To: <428994@nixpkgs.nixlore.dev>
-References: <428994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.threadscope: use wrapGAppsHook
+Date: Mon, 11 Aug 2025 07:37:03 +0000
+Message-ID: <428641.rc2265913059@nixpkgs.nixlore.dev>
+In-Reply-To: <428641.patch.cc8e0406f1db@nixpkgs.nixlore.dev>
+References: <428641@nixpkgs.nixlore.dev> <428641.patch.cc8e0406f1db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428994#issuecomment-3173321754
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428641#discussion_r2265913059
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we can drop `cpuinfo` from `buildInputs`: https://gitlab.com/AOMediaCodec/SVT-AV1/-/commit/60c308f1ace21a6d5e4fdd285a86d9d17e56c8cf
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -155,7 +155,13 @@ builtins.intersectAttrs super {
+> [...]
+>    streamly-zip = super.streamly-zip.override { zip = pkgs.libzip; };
+>  
+> -  threadscope = enableSeparateBinOutput super.threadscope;
+> +  # Requires wrapGAppsHook otherwise we get: https://github.com/haskell/ThreadScope/issues/143
+> +  # We cannot use enableSeparateBinOutput here since it doesn't work with wrapGAppsHook
+> +  threadscope = (
+> +    overrideCabal (drv: {
+> +      executableSystemDepends = (drv.executableSystemDepends or [ ]) ++ [ pkgs.wrapGAppsHook3 ];
 
-Good catch! Pushed as:
-
-```diff
---- a/pkgs/by-name/sv/svt-av1/package.nix
-+++ b/pkgs/by-name/sv/svt-av1/package.nix
-@@ -8 +7,0 @@
--  cpuinfo,
-@@ -32,4 +30,0 @@ stdenv.mkDerivation (finalAttrs: {
--  buildInputs = lib.optionals stdenv.hostPlatform.isx86_64 [
--    cpuinfo
--  ];
--
-```
+I think this should be `executableToolDepends`, which is a `nativeBuildInputs`.
