@@ -1,46 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jsonschema-rs: 0.32.0 -> 0.32.1
-Date: Mon, 11 Aug 2025 09:26:00 +0000
-Message-ID: <432757.patch.0af9a0cfca1d@nixpkgs.nixlore.dev>
-In-Reply-To: <432757@nixpkgs.nixlore.dev>
-References: <432757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: fix build of packages maintained by me
+Date: Mon, 11 Aug 2025 09:29:25 +0000
+Message-ID: <432634.rc2266141798@nixpkgs.nixlore.dev>
+In-Reply-To: <432634.rc2265492556@nixpkgs.nixlore.dev>
+References: <432634@nixpkgs.nixlore.dev> <432634.rc2265492556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432757/commits/0af9a0cfca1d78a5f8e5d2f173631aef3bafd26c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432634#discussion_r2266141798
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jsonschema-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2887,11 +2889,41 @@ with haskellLib;
+> [...]
+> 
+> -  proto3-wire = appendPatch (fetchpatch {
+> -    # https://github.com/awakesecurity/proto3-wire/pull/109
+> -    url = "https://github.com/awakesecurity/proto3-wire/commit/b32f3db6f8d36ea0708fb2f371f62d439ea45b42.patch";
+> -    hash = "sha256-EGFyk3XawU0+zk299WGwFKB2uW9eJrCDM6NgfIKWgRY=";
+> -  }) super.proto3-wire;
+> +  # QuickCheck <2.15
+> +  # Patching requires signing custom license
 
-diff --git a/pkgs/development/python-modules/jsonschema-rs/default.nix b/pkgs/development/python-modules/jsonschema-rs/default.nix
-index 1319f33a8ad9..45e7ea158eec 100644
---- a/pkgs/development/python-modules/jsonschema-rs/default.nix
-+++ b/pkgs/development/python-modules/jsonschema-rs/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "jsonschema-rs";
--  version = "0.32.0";
-+  version = "0.32.1";
- 
-   pyproject = true;
- 
-@@ -21,12 +21,12 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "jsonschema_rs";
--    hash = "sha256-BQDPoBn6WNwaxS1gWSol021My7Oiz0DIspHujY9/7Mc=";
-+    hash = "sha256-0++0gxQG+HT/KTLKx+ieonG9tppTPn+pVGFErkilC88=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-MbIBiV0xOKvDrQPnovTLgGgvdJIHPw19faJFmMqWIMw=";
-+    hash = "sha256-zs8R7ambxifXcmYsl1IB9zNN4+4dJrO/TQWK6c5UplA=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+Hmm I think I screwed up the phrasing.
+Getting PRs merged in the repo is what requires signing a custom license. 
+See https://github.com/google/proto-lens/pull/494#issuecomment-2445052395
+It's not that applying a patch requires a custom license... I think? This is really disruptive.
