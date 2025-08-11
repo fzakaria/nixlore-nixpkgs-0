@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.typed-argparse: init at 0.3.1-unstable-2025-05-09
-Date: Mon, 11 Aug 2025 21:55:50 +0000
-Message-ID: <432796.r3107898523@nixpkgs.nixlore.dev>
-In-Reply-To: <432796@nixpkgs.nixlore.dev>
-References: <432796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docstrfmt: init at 1.10.0
+Date: Mon, 11 Aug 2025 21:57:18 +0000
+Message-ID: <432865.merged.1754949438@nixpkgs.nixlore.dev>
+In-Reply-To: <432865@nixpkgs.nixlore.dev>
+References: <432865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432796#pullrequestreview-3107898523
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432865
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 8e1ade2f60d40536e88662df292c3d6df0bb61d9.
