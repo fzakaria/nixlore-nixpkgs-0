@@ -1,15 +1,15 @@
-From: "bdim404" <bdim404@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.1.14 -> 0.1.18
-Date: Mon, 11 Aug 2025 08:17:26 +0000
-Message-ID: <432020.c3173711955@nixpkgs.nixlore.dev>
-In-Reply-To: <432020@nixpkgs.nixlore.dev>
-References: <432020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oxidized: allow for providing config by other means
+Date: Mon, 11 Aug 2025 08:37:33 +0000
+Message-ID: <431687.merged.1754901453@nixpkgs.nixlore.dev>
+In-Reply-To: <431687@nixpkgs.nixlore.dev>
+References: <431687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#issuecomment-3173711955
-X-GitHub-Login: bdim404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431687
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we merge now?
+Merged into master as 48d85cad8dbc48320ced23496c04fa4a47425f10.
