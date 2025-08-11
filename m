@@ -1,33 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AntonLydike" <AntonLydike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.svelte.svelte-vscode: 109.10.0 -> 109.10.1
+Subject: plausible: Missing release/COOKIE crashes plausible cli
 Date: Mon, 11 Aug 2025 08:36:29 +0000
-Message-ID: <432746.patch.953feffd4e6e@nixpkgs.nixlore.dev>
-In-Reply-To: <432746@nixpkgs.nixlore.dev>
-References: <432746@nixpkgs.nixlore.dev>
+Message-ID: <432747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432746/commits/953feffd4e6e2ee0e25c09aec431d128d034ca97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432747
+X-GitHub-Login: AntonLydike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 0e991bac53a1..75b7618955a5 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4580,8 +4580,8 @@ let
-         mktplcRef = {
-           name = "svelte-vscode";
-           publisher = "svelte";
--          version = "109.10.0";
--          hash = "sha256-Rpzcf0ioM7faDWG1xcEuz6GNzU1lHZsGxGgaKwC8SKk=";
-+          version = "109.10.1";
-+          hash = "sha256-nkQ+ianTCMGWKy5NfnuXSWcR7xi6+KkbMCK075nXluE=";
-         };
-         meta = {
-           changelog = "https://github.com/sveltejs/language-tools/releases";
+- Stable (25.05)
+
+### Describe the bug
+
+When running the `plausible` command (either after setting `service.plausible.enable = true` or installing the `plausible` package), the command exits with status code 1 printing:
+
+```
+cat: /nix/store/ng9n4wxd93mi5ppphnnvyxgnmjimpvvv-plausible-2.1.5/releases/COOKIE: No such file or directory
+```
+
+### Steps to reproduce
+
+`nix-shell -p plausible --run plausible`
+
+### Expected behaviour
+
+The `plausible` cli should not exit with status code 1
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.35, NixOS, 25.05 (Warbler), 25.05.808020.c5f08b62ed75`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos-25.05, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/store/i3lripzw77x80yrbmdcf22sdfn13jfn1-nixos-25.05/nixos`
+```
+
+### Notify maintainers
+
+@xanderio @blitz @snue
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/432747
