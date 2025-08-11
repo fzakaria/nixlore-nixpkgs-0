@@ -1,27 +1,34 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitbutler: 0.14.19 -> 0.15.10
-Date: Mon, 11 Aug 2025 21:51:38 +0000
-Message-ID: <431873.c3177004767@nixpkgs.nixlore.dev>
-In-Reply-To: <431873@nixpkgs.nixlore.dev>
-References: <431873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] spirv-llvm-translator: update all versions, support LLVM 20 and 21
+Date: Mon, 11 Aug 2025 23:11:20 +0000
+Message-ID: <432015.rc2268196745@nixpkgs.nixlore.dev>
+In-Reply-To: <432015.rc2265462536@nixpkgs.nixlore.dev>
+References: <432015@nixpkgs.nixlore.dev> <432015.rc2265462536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431873#issuecomment-3177004767
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432015#discussion_r2268196745
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sp/spirv-llvm-translator/package.nix b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
+> @@ -18,41 +18,69 @@ let
+> [...]
+> +      hash = "sha256-PW+5w93omLYPZXjRtU4BNY2ztZ86pcjgUQZkrktMq+4=";
+>      };
+>    };
+>  
+> -  branch =
+> -    versions."${if isROCm then "17" else llvmMajor}"
+> -      or (throw "Incompatible LLVM version ${llvmMajor}");
+> +  majorVersion = if isROCm then "21" else llvmMajor;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+$ nix eval .#rocmPackages.llvm.llvm.version --raw
+19.0.0-rocm-6.4.2
+$ nix eval github:nixos/nixpkgs/nixos-25.05#rocmPackages.llvm.llvm.version --raw
+18.0.0-4182046534deb851753f0d962146e5176f648893⏎
+```
 
-Command: `nixpkgs-review pr 431873`
-Commit: `565a5270d0e605dbfbecb2762e34b246e0538425`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gitbutler
+Maybe special handling is unneeded :thinking:
