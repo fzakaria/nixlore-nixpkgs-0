@@ -1,27 +1,49 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
-Date: Mon, 11 Aug 2025 12:45:06 +0000
-Message-ID: <432725.rc2266620855@nixpkgs.nixlore.dev>
-In-Reply-To: <432725.rc2266436439@nixpkgs.nixlore.dev>
-References: <432725@nixpkgs.nixlore.dev> <432725.rc2266436439@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 12:45:18 +0000
+Message-ID: <432725.c3174624303@nixpkgs.nixlore.dev>
+In-Reply-To: <432725@nixpkgs.nixlore.dev>
+References: <432725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#discussion_r2266620855
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#issuecomment-3174624303
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gz-tools/package.nix b/pkgs/by-name/gz/gz-tools/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    pkg-config
-> +    makeWrapper
-> +  ];
-> +
-> +  strictDeps = true;
-> +
-> +  buildInputs = [ gz-cmake ];
-> +
+## `nixpkgs-review` result
 
-done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 432725`
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16880282246
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gz-tools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gz-tools
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- gz-tools
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gz-tools
