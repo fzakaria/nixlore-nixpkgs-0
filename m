@@ -1,17 +1,24 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl: require 'sys/ioctl.ph'; doesn't work
-Date: Mon, 11 Aug 2025 03:27:34 +0000
-Message-ID: <430927.c3173171399@nixpkgs.nixlore.dev>
-In-Reply-To: <430927@nixpkgs.nixlore.dev>
-References: <430927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ycmd: unstable-2023-11-06 -> unstable-2025-06-16
+Date: Mon, 11 Aug 2025 03:30:37 +0000
+Message-ID: <430772.rc2265604806@nixpkgs.nixlore.dev>
+In-Reply-To: <430772.patch.4d48a4e93b9f@nixpkgs.nixlore.dev>
+References: <430772@nixpkgs.nixlore.dev> <430772.patch.4d48a4e93b9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430927#issuecomment-3173171399
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430772#discussion_r2265604806
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It sounds like a nice idea, but Is it possible to get `-a` to work?
+> diff --git a/pkgs/by-name/yc/ycmd/package.nix b/pkgs/by-name/yc/ycmd/package.nix
+> @@ -21,15 +21,14 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "ycmd";
+> -  version = "0-unstable-2023-11-06";
+> -  disabled = !python3.isPy3k;
+> +  version = "unstable-2025-06-16";
 
-Yes, there were some hoops to jump through because `h2ph -a` expects to be writing into `/usr/include`. I made a draft branch [rvl/nixpkgs/issue-430927-make-perl-headers](https://github.com/NixOS/nixpkgs/compare/master...rvl:nixpkgs:issue-430927-make-perl-headers) but I'm not interested in taking it any further myself because I don't know much about Perl packaging.
+ah yes, you shouldn't remove the 0, the current versioning convention says it should be there: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
