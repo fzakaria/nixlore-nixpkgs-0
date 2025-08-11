@@ -1,36 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arduino-cli: 1.2.2 -> 1.3.1, use writableTmpDirAsHomeHook
-Date: Mon, 11 Aug 2025 16:05:11 +0000
-Message-ID: <432845.c3175606197@nixpkgs.nixlore.dev>
-In-Reply-To: <432845@nixpkgs.nixlore.dev>
-References: <432845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pluto: 5.22.2 -> 5.22.3
+Date: Mon, 11 Aug 2025 16:06:37 +0000
+Message-ID: <432681.c3175617704@nixpkgs.nixlore.dev>
+In-Reply-To: <432681@nixpkgs.nixlore.dev>
+References: <432681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432845#issuecomment-3175606197
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432681#issuecomment-3175617704
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 432845`
-Commit: `9901214a68080728cd36986482320047909a3b71`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- arduino-ci
-- arduino-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- arduino-ci
-- arduino-cli
+@NixOS/nixpkgs-merge-bot merge
