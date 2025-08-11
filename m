@@ -1,27 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protopedal: init at 2.5
-Date: Mon, 11 Aug 2025 15:14:56 +0000
-Message-ID: <432559.rc2267095463@nixpkgs.nixlore.dev>
-In-Reply-To: <432559.patch.c70771cc5fa6@nixpkgs.nixlore.dev>
-References: <432559@nixpkgs.nixlore.dev> <432559.patch.c70771cc5fa6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: init at 1.2.4
+Date: Mon, 11 Aug 2025 15:15:31 +0000
+Message-ID: <432838.rc2267097480@nixpkgs.nixlore.dev>
+In-Reply-To: <432838.patch.0c08b21a7484@nixpkgs.nixlore.dev>
+References: <432838@nixpkgs.nixlore.dev> <432838.patch.0c08b21a7484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432559#discussion_r2267095463
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432838#discussion_r2267097480
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protopedal/package.nix b/pkgs/by-name/pr/protopedal/package.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +    license = lib.licenses.eupl12;
-> +    longDescription = ''
-> +      Compatibility tool for sim racing pedals and force feedback steering wheels.
-> +      Helps with wheel and pedal detection by creating virtual devices with extended capabilities.
-> +      Facilitates merging devices, range adjustments, custom curves, button to axis and axis to button mappings.
-> +    '';
-> +    homepage = "https://gitlab.com/openirseny/protopedal";
-> +    platforms = lib.platforms.linux;
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  pkg-config,
+> +  dbus,
+> +  openssl,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-Does it not build for other platforms?
+Does buildRustPackage support the `(finalAttrs: {` style?
