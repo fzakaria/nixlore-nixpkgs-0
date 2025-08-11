@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging-next] Pile of fixes for 2025-08-11
-Date: Mon, 11 Aug 2025 14:05:59 +0000
-Message-ID: <432805.c3175002894@nixpkgs.nixlore.dev>
-In-Reply-To: <432805@nixpkgs.nixlore.dev>
-References: <432805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geminicommit: 0.4.1 -> 0.5.0
+Date: Mon, 11 Aug 2025 14:07:05 +0000
+Message-ID: <432615.c3175006926@nixpkgs.nixlore.dev>
+In-Reply-To: <432615@nixpkgs.nixlore.dev>
+References: <432615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432805#issuecomment-3175002894
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432615#issuecomment-3175006926
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Mbed-TLS/mbedtls/issues/10288
+Tested build & run on aarch64-darwin, looking good.
+
+@NixOS/nixpkgs-merge-bot merge
