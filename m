@@ -1,61 +1,123 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build(deps): bump actions/create-github-app-token from 2.0.6 to 2.1.0
-Date: Mon, 11 Aug 2025 15:06:39 +0000
-Message-ID: <432840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build(deps): bump actions/create-github-app-token from 2.0.6 to 2.1.0
+Date: Mon, 11 Aug 2025 15:06:40 +0000
+Message-ID: <432840.patch.d1d2650cba13@nixpkgs.nixlore.dev>
+In-Reply-To: <432840@nixpkgs.nixlore.dev>
+References: <432840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432840/commits/d1d2650cba1394f8b4c57b3cc23ee6a7e4921a8d
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Bumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 2.0.6 to 2.1.0.
-
-Release notes
-*Sourced from actions/create-github-app-token's releases <https://github.com/actions/create-github-app-token/releases>.*
-<blockquote>
-<h2>v2.1.0</h2>
-<h1>2.1.0 <https://github.com/actions/create-github-app-token/compare/v2.0.6...v2.1.0> (2025-08-08)</h1>
-<h3>Features</h3>
-
-- use `node24` as runner (#267 <https://redirect.github.com/actions/create-github-app-token/issues/267>) (a1cbe0f <https://github.com/actions/create-github-app-token/commit/a1cbe0fa3c5aa6b13e7437f226536549d68ed0dd>)
-
-</blockquote>
-
-Commits
-
-- `0f859bf` <https://github.com/actions/create-github-app-token/commit/0f859bf9e69e887678d5bbfbee594437cb440ffe> build(release): 2.1.0 [skip ci]
-- `a1cbe0f` <https://github.com/actions/create-github-app-token/commit/a1cbe0fa3c5aa6b13e7437f226536549d68ed0dd> feat: use `node24` as runner (#267 <https://redirect.github.com/actions/create-github-app-token/issues/267>)
-- `d7ee281` <https://github.com/actions/create-github-app-token/commit/d7ee28121512479a18a428398f948ac5ce15fb4c> build(deps-dev): bump the development-dependencies group across 1 directory w...
-- `93c1f04` <https://github.com/actions/create-github-app-token/commit/93c1f04d6f14ea5b416e7a8dfd80446101c6adef> build(deps-dev): bump the development-dependencies group with 4 updates (#255 <https://redirect.github.com/actions/create-github-app-token/issues/255>)
-- `dff4b11` <https://github.com/actions/create-github-app-token/commit/dff4b11d10ecc84d937fdd0653d8343a88c5b9c4> ci(test): set `permissions` in test workflow (#247 <https://redirect.github.com/actions/create-github-app-token/issues/247>)
-- `6d44c9f` <https://github.com/actions/create-github-app-token/commit/6d44c9fd24f9217ad0759aec3a68d36b34f68aa4> docs(README): Client ID can be used as App ID (#251 <https://redirect.github.com/actions/create-github-app-token/issues/251>)
-- See full diff in compare view <https://github.com/actions/create-github-app-token/compare/df432ceedc7162793a195dd1713ff69aefc7379e...0f859bf9e69e887678d5bbfbee594437cb440ffe>
-
-[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=actions/create-github-app-token&package-manager=github_actions&previous-version=2.0.6&new-version=2.1.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-
-Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
-
-[//]: # (dependabot-automerge-start)
-[//]: # (dependabot-automerge-end)
+- [Release notes](https://github.com/actions/create-github-app-token/releases)
+- [Commits](https://github.com/actions/create-github-app-token/compare/df432ceedc7162793a195dd1713ff69aefc7379e...0f859bf9e69e887678d5bbfbee594437cb440ffe)
 
 ---
+updated-dependencies:
+- dependency-name: actions/create-github-app-token
+  dependency-version: 2.1.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-Dependabot commands and options
-You can trigger Dependabot actions by commenting on this PR:
-- `@dependabot rebase` will rebase this PR
-- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
-- `@dependabot merge` will merge this PR after your CI passes on it
-- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
-- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
-- `@dependabot reopen` will reopen this PR if it is closed
-- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
-- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
-- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
-
+Signed-off-by: dependabot[bot] <support@github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/432840
-base-commit: 55da0d5eba01af7d7923be007fdb578451f500eb
+ .github/workflows/backport.yml       | 2 +-
+ .github/workflows/codeowners-v2.yml  | 4 ++--
+ .github/workflows/edited.yml         | 2 +-
+ .github/workflows/labels.yml         | 2 +-
+ .github/workflows/periodic-merge.yml | 2 +-
+ .github/workflows/reviewers.yml      | 2 +-
+ 6 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index 57c0719ac5e2..e82839b14e44 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -27,7 +27,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+-      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
++      - uses: actions/create-github-app-token@0f859bf9e69e887678d5bbfbee594437cb440ffe # v2.1.0
+         id: app-token
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
+index bcc85faed352..845948d3ac72 100644
+--- a/.github/workflows/codeowners-v2.yml
++++ b/.github/workflows/codeowners-v2.yml
+@@ -71,7 +71,7 @@ jobs:
+       - name: Build codeowners validator
+         run: nix-build trusted/ci -A codeownersValidator
+ 
+-      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
++      - uses: actions/create-github-app-token@0f859bf9e69e887678d5bbfbee594437cb440ffe # v2.1.0
+         if: github.event_name == 'pull_request_target' && vars.OWNER_RO_APP_ID
+         id: app-token
+         with:
+@@ -120,7 +120,7 @@ jobs:
+       - name: Build review request package
+         run: nix-build trusted/ci -A requestReviews
+ 
+-      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
++      - uses: actions/create-github-app-token@0f859bf9e69e887678d5bbfbee594437cb440ffe # v2.1.0
+         if: github.event_name == 'pull_request_target' && vars.OWNER_APP_ID
+         id: app-token
+         with:
+diff --git a/.github/workflows/edited.yml b/.github/workflows/edited.yml
+index ccc55e820e3a..b1b5b6dfc077 100644
+--- a/.github/workflows/edited.yml
++++ b/.github/workflows/edited.yml
+@@ -36,7 +36,7 @@ jobs:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+       # We only need Pull Requests: write here, but the app is also used for backports.
+-      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
++      - uses: actions/create-github-app-token@0f859bf9e69e887678d5bbfbee594437cb440ffe # v2.1.0
+         id: app-token
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 14876ecf6294..3b5de66c5d32 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -49,7 +49,7 @@ jobs:
+         run: npm install @actions/artifact bottleneck
+ 
+       # Use a GitHub App, because it has much higher rate limits: 12,500 instead of 5,000 req / hour.
+-      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
++      - uses: actions/create-github-app-token@0f859bf9e69e887678d5bbfbee594437cb440ffe # v2.1.0
+         if: vars.NIXPKGS_CI_APP_ID
+         id: app-token
+         with:
+diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
+index 6fa5e699fc5d..f869c3ad2649 100644
+--- a/.github/workflows/periodic-merge.yml
++++ b/.github/workflows/periodic-merge.yml
+@@ -23,7 +23,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+-      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
++      - uses: actions/create-github-app-token@0f859bf9e69e887678d5bbfbee594437cb440ffe # v2.1.0
+         id: app-token
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
+index 797fa9e91911..d9b3df770b9c 100644
+--- a/.github/workflows/reviewers.yml
++++ b/.github/workflows/reviewers.yml
+@@ -45,7 +45,7 @@ jobs:
+ 
+       # See ./codeowners-v2.yml, reuse the same App because we need the same permissions
+       # Can't use the token received from permissions above, because it can't get enough permissions
+-      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
++      - uses: actions/create-github-app-token@0f859bf9e69e887678d5bbfbee594437cb440ffe # v2.1.0
+         if: github.event_name == 'pull_request_target' && vars.OWNER_APP_ID
+         id: app-token
+         with:
