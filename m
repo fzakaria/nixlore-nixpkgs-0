@@ -1,41 +1,53 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/slurm: remove mysql/InnoDB tuning settings, unbreak test
-Date: Mon, 11 Aug 2025 12:26:36 +0000
-Message-ID: <432790.patch.587d72880ab2@nixpkgs.nixlore.dev>
-In-Reply-To: <432790@nixpkgs.nixlore.dev>
-References: <432790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcxr: added Maintainer, __structuredAttrs, strictDeps,functional jupyter-kernel
+Date: Mon, 11 Aug 2025 12:37:06 +0000
+Message-ID: <432632.rc2266598025@nixpkgs.nixlore.dev>
+In-Reply-To: <432632@nixpkgs.nixlore.dev>
+References: <432632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432790/commits/587d72880ab28d2c5ee8b8f5c5bd52661e868626
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432632#discussion_r2266598025
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tuning settings are recommended for production setups:
-(https://slurm.schedmd.com/accounting.html#slurm-accounting-configuration-before-build)
+> diff --git a/pkgs/by-name/ev/evcxr-jupyter/package.nix b/pkgs/by-name/ev/evcxr-jupyter/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    if [ ! -x "$out/bin/evcxr_jupyter" ]; then
+> +      echo "Error: evcxr_jupyter binary not found or not executable at $out/bin/evcxr_jupyter"
+> +      ls -la $out/bin/
+> +      exit 1
+> +    fi
+> +
+> +    echo "evcxr_jupyter binary found at $out/bin/evcxr_jupyter"
+> +  '';
 
-These are not needed in the test and broke the MySQL service.
+```suggestion
+  # Create a kernel.json file manually with the exact binary path
+  postInstall = ''
+    mkdir -p $out/share/jupyter/kernels/rust
+    cat > $out/share/jupyter/kernels/rust/kernel.json << EOF
+    {
+      "argv": ["$out/bin/evcxr_jupyter", "--control_file", "{connection_file}"],
+      "display_name": "Rust",
+      "language": "rust",
+      "interrupt_mode": "message"
+    }
+    EOF
+  '';
 
-(cherry picked from commit 68d450a5b8102f104db6e9f2ea133730398256d5)
----
- nixos/tests/slurm.nix | 6 ------
- 1 file changed, 6 deletions(-)
+  # Verify the binary exists and is executable
+  doInstallCheck = true;
+  installCheckPhase = ''
+    runHook preInstallCheck
 
-diff --git a/nixos/tests/slurm.nix b/nixos/tests/slurm.nix
-index 02fe38c6ecfe..0ae9f73697e1 100644
---- a/nixos/tests/slurm.nix
-+++ b/nixos/tests/slurm.nix
-@@ -119,12 +119,6 @@ import ./make-test-python.nix (
-                   name = "slurm";
-                 }
-               ];
--              settings.mysqld = {
--                # recommendations from: https://slurm.schedmd.com/accounting.html#mysql-configuration
--                innodb_buffer_pool_size = "1024M";
--                innodb_log_file_size = "64M";
--                innodb_lock_wait_timeout = 900;
--              };
-             };
-           };
- 
+    if [ ! -x "$out/bin/evcxr_jupyter" ]; then
+      exit 1
+    fi
+
+    runHook postInstallCheck
+  '';
+```
+Move executable assertion to `installCheckPhase`.
