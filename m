@@ -1,27 +1,33 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "evilbulgarian" <evilbulgarian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seiri: init at 0.4.3
-Date: Mon, 11 Aug 2025 16:10:48 +0000
-Message-ID: <431095.rc2267288095@nixpkgs.nixlore.dev>
-In-Reply-To: <431095.rc2255719056@nixpkgs.nixlore.dev>
-References: <431095@nixpkgs.nixlore.dev> <431095.rc2255719056@nixpkgs.nixlore.dev>
+Subject: Re: sane-backends-1.4.0: hang on lt-scanimage: trying to stop scanner
+Date: Mon, 11 Aug 2025 16:10:55 +0000
+Message-ID: <431528.c3175651671@nixpkgs.nixlore.dev>
+In-Reply-To: <431528@nixpkgs.nixlore.dev>
+References: <431528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431095#discussion_r2267288095
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431528#issuecomment-3175651671
+X-GitHub-Login: evilbulgarian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seiri/package.nix b/pkgs/by-name/se/seiri/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  cargoHash = "sha256-qsyrYxdGtjiJmV1KuCLq8MpdZ+KxMIzLe4HKxNxcXK8=";
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Language-agnostic project visualization tool";
-> +    homepage = "https://github.com/tarolling/seiri";
-> +    changelog = "https://github.com/tarolling/seiri/releases/tag/${finalAttrs.src.tag}";
-
-It's not required, the discussion about which one to use treewide is still on going. Either would be fine in the meantime but I prefer `finalAttrs.version`.
+Been happening for a while now on nixos-unstable-small:
+```
+• Updated input 'nixpkgs-unstable':
+    'github:nixos/nixpkgs/c2ae88e026f9525daf89587f3cbee584b92b6134?narHash=sha256-erbiH2agUTD0Z30xcVSFcDHzkRvkRXOQ3lb887bcVrs%3D' (2025-08-06)
+  → 'github:nixos/nixpkgs/59ca61e5a844a0c35cdc272bc671c5d9b6840741?narHash=sha256-Y2nY1s%2BZS3vkVS72SsEa/zJe%2Bj9JuwLbev4grzcHTA8%3D' (2025-08-11)
+```
+> what revision of nixpkgs are you using _exactly_ ? The nix-info output in the issue suggests [18b8309](https://github.com/NixOS/nixpkgs/commit/18b83096918e5a6a4ca0a0801cb29c8d7edd9584) but on this revision sane-backends is cached:
+> 
+> ```
+> $  nix-build -A sane-backends
+> these 2 paths will be fetched (4.47 MiB download, 22.44 MiB unpacked):
+>   /nix/store/8w70x7yipnn9cclpx2vpjh8bj8886qw5-poppler-glib-25.05.0
+>   /nix/store/hc111g7k19hmwz6h8f8gq1wwial51v4i-sane-backends-1.4.0
+> copying path '/nix/store/8w70x7yipnn9cclpx2vpjh8bj8886qw5-poppler-glib-25.05.0' from 'https://cache.nixos.org'...
+> copying path '/nix/store/hc111g7k19hmwz6h8f8gq1wwial51v4i-sane-backends-1.4.0' from 'https://cache.nixos.org'...
+> /nix/store/hc111g7k19hmwz6h8f8gq1wwial51v4i-sane-backends-1.4.0
+> ```
+> 
+> (and I get a different store path than yours)
