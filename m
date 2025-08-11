@@ -1,49 +1,38 @@
-From: "Cobalt" <cobalt@cobalt.rocks>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-cinnabar: 0.7.2 -> 0.7.3
-Date: Mon, 11 Aug 2025 15:10:07 +0000
-Message-ID: <432844.patch.54ecb35d2506@nixpkgs.nixlore.dev>
-In-Reply-To: <432844@nixpkgs.nixlore.dev>
-References: <432844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protopedal: init at 2.5
+Date: Mon, 11 Aug 2025 15:11:18 +0000
+Message-ID: <432559.rc2267084908@nixpkgs.nixlore.dev>
+In-Reply-To: <432559.patch.c70771cc5fa6@nixpkgs.nixlore.dev>
+References: <432559@nixpkgs.nixlore.dev> <432559.patch.c70771cc5fa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432844/commits/54ecb35d25067983b15d5ec9fb252bcf56af8cc3
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432559#discussion_r2267084908
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/glandium/git-cinnabar/releases/tag/0.7.3 for
-upstream release notes
----
- pkgs/by-name/gi/git-cinnabar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pr/protopedal/package.nix b/pkgs/by-name/pr/protopedal/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  meta = {
+> +    description = "Compatibility tool for sim racing pedals and force feedback steering wheels.";
+> +    license = lib.licenses.eupl12;
+> +    longDescription = ''
+> +      Compatibility tool for sim racing pedals and force feedback steering wheels.
+> +      Helps with wheel and pedal detection by creating virtual devices with extended capabilities.
+> +      Facilitates merging devices, range adjustments, custom curves, button to axis and axis to button mappings.
+> +    '';
 
-diff --git a/pkgs/by-name/gi/git-cinnabar/package.nix b/pkgs/by-name/gi/git-cinnabar/package.nix
-index 16b36fb8baa9..8cb3f3b54b2e 100644
---- a/pkgs/by-name/gi/git-cinnabar/package.nix
-+++ b/pkgs/by-name/gi/git-cinnabar/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "git-cinnabar";
--  version = "0.7.2";
-+  version = "0.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "glandium";
-     repo = "git-cinnabar";
-     tag = finalAttrs.version;
--    hash = "sha256-phQ7wfSgctfbjFtg1HVNtoVlnC0yIEJy65Mu/hLPjnw=";
-+    hash = "sha256-qE9LvOX2n+ylQry79CsmRCUzUEgwYZne3tbNDCoynzk=";
-     fetchSubmodules = true;
-   };
- 
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-Vhe9sMUTs16+lQ8hpt8E4Vmu6n4kkyzir1IM9etYBno=";
-+    hash = "sha256-IVizzc2dKZ83dz3KBMDDiaFNdnS40cS++k8AywyvakQ=";
-   };
- 
-   ZSTD_SYS_USE_PKG_CONFIG = true;
+```suggestion
+    description = "Compatibility tool for sim racing pedals and force feedback steering wheels";
+    longDescription = ''
+      Helps with wheel and pedal detection by creating virtual devices
+      with extended capabilities. Facilitates merging devices, range
+      adjustments, custom curves, button to axis and axis to button
+      mappings.
+    '';
+    license = lib.licenses.eupl12;
+```
+
+Cleanup
