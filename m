@@ -1,141 +1,230 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build(deps): bump actions/checkout from 4.2.2 to 4.3.0
-Date: Mon, 11 Aug 2025 15:46:01 +0000
-Message-ID: <432853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build(deps): bump actions/checkout from 4.2.2 to 4.3.0
+Date: Mon, 11 Aug 2025 15:46:02 +0000
+Message-ID: <432853.patch.17bfb7e459e2@nixpkgs.nixlore.dev>
+In-Reply-To: <432853@nixpkgs.nixlore.dev>
+References: <432853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432853/commits/17bfb7e459e2165769daa15a06373f9e5c2b1a68
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Bumps [actions/checkout](https://github.com/actions/checkout) from 4.2.2 to 4.3.0.
-
-Release notes
-*Sourced from actions/checkout's releases <https://github.com/actions/checkout/releases>.*
-<blockquote>
-<h2>v4.3.0</h2>
-<h2>What's Changed</h2>
-
-- docs: update README.md by `@​motss` <https://github.com/motss> in actions/checkout#1971 <https://redirect.github.com/actions/checkout/pull/1971>
-- Add internal repos for checking out multiple repositories by `@​mouismail` <https://github.com/mouismail> in actions/checkout#1977 <https://redirect.github.com/actions/checkout/pull/1977>
-- Documentation update - add recommended permissions to Readme by `@​benwells` <https://github.com/benwells> in actions/checkout#2043 <https://redirect.github.com/actions/checkout/pull/2043>
-- Adjust positioning of user email note and permissions heading by `@​joshmgross` <https://github.com/joshmgross> in actions/checkout#2044 <https://redirect.github.com/actions/checkout/pull/2044>
-- Update README.md by `@​nebuk89` <https://github.com/nebuk89> in actions/checkout#2194 <https://redirect.github.com/actions/checkout/pull/2194>
-- Update CODEOWNERS for actions by `@​TingluoHuang` <https://github.com/TingluoHuang> in actions/checkout#2224 <https://redirect.github.com/actions/checkout/pull/2224>
-- Update package dependencies by `@​salmanmkc` <https://github.com/salmanmkc> in actions/checkout#2236 <https://redirect.github.com/actions/checkout/pull/2236>
-- Prepare release v4.3.0 by `@​salmanmkc` <https://github.com/salmanmkc> in actions/checkout#2237 <https://redirect.github.com/actions/checkout/pull/2237>
-
-<h2>New Contributors</h2>
-
-- `@​motss` <https://github.com/motss> made their first contribution in actions/checkout#1971 <https://redirect.github.com/actions/checkout/pull/1971>
-- `@​mouismail` <https://github.com/mouismail> made their first contribution in actions/checkout#1977 <https://redirect.github.com/actions/checkout/pull/1977>
-- `@​benwells` <https://github.com/benwells> made their first contribution in actions/checkout#2043 <https://redirect.github.com/actions/checkout/pull/2043>
-- `@​nebuk89` <https://github.com/nebuk89> made their first contribution in actions/checkout#2194 <https://redirect.github.com/actions/checkout/pull/2194>
-- `@​salmanmkc` <https://github.com/salmanmkc> made their first contribution in actions/checkout#2236 <https://redirect.github.com/actions/checkout/pull/2236>
-
-**Full Changelog**: https://github.com/actions/checkout/compare/v4...v4.3.0 <https://github.com/actions/checkout/compare/v4...v4.3.0>
-</blockquote>
-
-Changelog
-*Sourced from actions/checkout's changelog <https://github.com/actions/checkout/blob/main/CHANGELOG.md>.*
-<blockquote>
-<h1>Changelog</h1>
-<h2>V4.3.0</h2>
-
-- docs: update README.md by `@​motss` <https://github.com/motss> in actions/checkout#1971 <https://redirect.github.com/actions/checkout/pull/1971>
-- Add internal repos for checking out multiple repositories by `@​mouismail` <https://github.com/mouismail> in actions/checkout#1977 <https://redirect.github.com/actions/checkout/pull/1977>
-- Documentation update - add recommended permissions to Readme by `@​benwells` <https://github.com/benwells> in actions/checkout#2043 <https://redirect.github.com/actions/checkout/pull/2043>
-- Adjust positioning of user email note and permissions heading by `@​joshmgross` <https://github.com/joshmgross> in actions/checkout#2044 <https://redirect.github.com/actions/checkout/pull/2044>
-- Update README.md by `@​nebuk89` <https://github.com/nebuk89> in actions/checkout#2194 <https://redirect.github.com/actions/checkout/pull/2194>
-- Update CODEOWNERS for actions by `@​TingluoHuang` <https://github.com/TingluoHuang> in actions/checkout#2224 <https://redirect.github.com/actions/checkout/pull/2224>
-- Update package dependencies by `@​salmanmkc` <https://github.com/salmanmkc> in actions/checkout#2236 <https://redirect.github.com/actions/checkout/pull/2236>
-
-<h2>v4.2.2</h2>
-
-- `url-helper.ts` now leverages well-known environment variables by `@​jww3` <https://github.com/jww3> in actions/checkout#1941 <https://redirect.github.com/actions/checkout/pull/1941>
-- Expand unit test coverage for `isGhes` by `@​jww3` <https://github.com/jww3> in actions/checkout#1946 <https://redirect.github.com/actions/checkout/pull/1946>
-
-<h2>v4.2.1</h2>
-
-- Check out other refs/* by commit if provided, fall back to ref by `@​orhantoy` <https://github.com/orhantoy> in actions/checkout#1924 <https://redirect.github.com/actions/checkout/pull/1924>
-
-<h2>v4.2.0</h2>
-
-- Add Ref and Commit outputs by `@​lucacome` <https://github.com/lucacome> in actions/checkout#1180 <https://redirect.github.com/actions/checkout/pull/1180>
-- Dependency updates by `@​dependabot` <https://github.com/dependabot>- actions/checkout#1777 <https://redirect.github.com/actions/checkout/pull/1777>, actions/checkout#1872 <https://redirect.github.com/actions/checkout/pull/1872>
-
-<h2>v4.1.7</h2>
-
-- Bump the minor-npm-dependencies group across 1 directory with 4 updates by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1739 <https://redirect.github.com/actions/checkout/pull/1739>
-- Bump actions/checkout from 3 to 4 by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1697 <https://redirect.github.com/actions/checkout/pull/1697>
-- Check out other refs/* by commit by `@​orhantoy` <https://github.com/orhantoy> in actions/checkout#1774 <https://redirect.github.com/actions/checkout/pull/1774>
-- Pin actions/checkout's own workflows to a known, good, stable version. by `@​jww3` <https://github.com/jww3> in actions/checkout#1776 <https://redirect.github.com/actions/checkout/pull/1776>
-
-<h2>v4.1.6</h2>
-
-- Check platform to set archive extension appropriately by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1732 <https://redirect.github.com/actions/checkout/pull/1732>
-
-<h2>v4.1.5</h2>
-
-- Update NPM dependencies by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1703 <https://redirect.github.com/actions/checkout/pull/1703>
-- Bump github/codeql-action from 2 to 3 by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1694 <https://redirect.github.com/actions/checkout/pull/1694>
-- Bump actions/setup-node from 1 to 4 by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1696 <https://redirect.github.com/actions/checkout/pull/1696>
-- Bump actions/upload-artifact from 2 to 4 by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1695 <https://redirect.github.com/actions/checkout/pull/1695>
-- README: Suggest `user.email` to be `41898282+github-actions[bot]@users.noreply.github.com` by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1707 <https://redirect.github.com/actions/checkout/pull/1707>
-
-<h2>v4.1.4</h2>
-
-- Disable `extensions.worktreeConfig` when disabling `sparse-checkout` by `@​jww3` <https://github.com/jww3> in actions/checkout#1692 <https://redirect.github.com/actions/checkout/pull/1692>
-- Add dependabot config by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1688 <https://redirect.github.com/actions/checkout/pull/1688>
-- Bump the minor-actions-dependencies group with 2 updates by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1693 <https://redirect.github.com/actions/checkout/pull/1693>
-- Bump word-wrap from 1.2.3 to 1.2.5 by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1643 <https://redirect.github.com/actions/checkout/pull/1643>
-
-<h2>v4.1.3</h2>
-
-- Check git version before attempting to disable `sparse-checkout` by `@​jww3` <https://github.com/jww3> in actions/checkout#1656 <https://redirect.github.com/actions/checkout/pull/1656>
-- Add SSH user parameter by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1685 <https://redirect.github.com/actions/checkout/pull/1685>
-- Update `actions/checkout` version in `update-main-version.yml` by `@​jww3` <https://github.com/jww3> in actions/checkout#1650 <https://redirect.github.com/actions/checkout/pull/1650>
-
-</blockquote>
-... (truncated)
-
-Commits
-
-- `08eba0b` <https://github.com/actions/checkout/commit/08eba0b27e820071cde6df949e0beb9ba4906955> Prepare release v4.3.0 (#2237 <https://redirect.github.com/actions/checkout/issues/2237>)
-- `631c7dc` <https://github.com/actions/checkout/commit/631c7dc4f80f88219c5ee78fee08c6b62fac8da1> Update package dependencies (#2236 <https://redirect.github.com/actions/checkout/issues/2236>)
-- `8edcb1b` <https://github.com/actions/checkout/commit/8edcb1bdb4e267140fa742c62e395cd74f332709> Update CODEOWNERS for actions (#2224 <https://redirect.github.com/actions/checkout/issues/2224>)
-- `09d2aca` <https://github.com/actions/checkout/commit/09d2acae674a48949e3602304ab46fd20ae0c42f> Update README.md (#2194 <https://redirect.github.com/actions/checkout/issues/2194>)
-- `85e6279` <https://github.com/actions/checkout/commit/85e6279cec87321a52edac9c87bce653a07cf6c2> Adjust positioning of user email note and permissions heading (#2044 <https://redirect.github.com/actions/checkout/issues/2044>)
-- `009b9ae` <https://github.com/actions/checkout/commit/009b9ae9e446ad8d9b8c809870b0fbcc5e03573e> Documentation update - add recommended permissions to Readme (#2043 <https://redirect.github.com/actions/checkout/issues/2043>)
-- `cbb7224` <https://github.com/actions/checkout/commit/cbb722410c2e876e24abbe8de2cc27693e501dcb> Update README.md (#1977 <https://redirect.github.com/actions/checkout/issues/1977>)
-- `3b9b8c8` <https://github.com/actions/checkout/commit/3b9b8c884f6b4bb4d5be2779c26374abadae0871> docs: update README.md (#1971 <https://redirect.github.com/actions/checkout/issues/1971>)
-- See full diff in compare view <https://github.com/actions/checkout/compare/11bd71901bbe5b1630ceea73d27597364c9af683...08eba0b27e820071cde6df949e0beb9ba4906955>
-
-[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=actions/checkout&package-manager=github_actions&previous-version=4.2.2&new-version=4.3.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-
-Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
-
-[//]: # (dependabot-automerge-start)
-[//]: # (dependabot-automerge-end)
+- [Release notes](https://github.com/actions/checkout/releases)
+- [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/actions/checkout/compare/11bd71901bbe5b1630ceea73d27597364c9af683...08eba0b27e820071cde6df949e0beb9ba4906955)
 
 ---
+updated-dependencies:
+- dependency-name: actions/checkout
+  dependency-version: 4.3.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-Dependabot commands and options
-You can trigger Dependabot actions by commenting on this PR:
-- `@dependabot rebase` will rebase this PR
-- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
-- `@dependabot merge` will merge this PR after your CI passes on it
-- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
-- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
-- `@dependabot reopen` will reopen this PR if it is closed
-- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
-- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
-- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
-
+Signed-off-by: dependabot[bot] <support@github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/432853
-base-commit: da4839720b2f7f6e1182aa468e9c819bd5b2792d
+ .github/workflows/backport.yml       | 2 +-
+ .github/workflows/build.yml          | 2 +-
+ .github/workflows/check.yml          | 2 +-
+ .github/workflows/codeowners-v2.yml  | 4 ++--
+ .github/workflows/eval.yml           | 6 +++---
+ .github/workflows/labels.yml         | 2 +-
+ .github/workflows/lint.yml           | 6 +++---
+ .github/workflows/periodic-merge.yml | 2 +-
+ .github/workflows/pr.yml             | 2 +-
+ .github/workflows/push.yml           | 2 +-
+ .github/workflows/reviewers.yml      | 2 +-
+ 11 files changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index 57c0719ac5e2..215af9744ee9 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -35,7 +35,7 @@ jobs:
+           permission-contents: write
+           permission-pull-requests: write
+ 
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           ref: ${{ github.event.pull_request.head.sha }}
+           token: ${{ steps.app-token.outputs.token }}
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index e9e090cb5b2a..f4f6d05d3dc9 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -45,7 +45,7 @@ jobs:
+     runs-on: ${{ matrix.runner }}
+     timeout-minutes: 60
+     steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           sparse-checkout: .github/actions
+       - name: Check if the PR can be merged and checkout the merge commit
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index c04a6dc49186..26830a2ad569 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -40,7 +40,7 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     timeout-minutes: 3
+     steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           fetch-depth: 0
+           filter: tree:0
+diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
+index bcc85faed352..3f4e3151637f 100644
+--- a/.github/workflows/codeowners-v2.yml
++++ b/.github/workflows/codeowners-v2.yml
+@@ -51,7 +51,7 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     timeout-minutes: 5
+     steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           sparse-checkout: .github/actions
+       - name: Check if the PR can be merged and checkout the merge and target commits
+@@ -113,7 +113,7 @@ jobs:
+ 
+       # Important: Because we use pull_request_target, this checks out the base branch of the PR, not the PR head.
+       # This is intentional, because we need to request the review of owners as declared in the base branch.
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           path: trusted
+ 
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 64f6d2ba668e..c2eaa21ca756 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -45,7 +45,7 @@ jobs:
+           sudo swapon /swap
+ 
+       - name: Check out the PR at the test merge commit
+-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           ref: ${{ inputs.mergedSha }}
+           path: untrusted
+@@ -166,7 +166,7 @@ jobs:
+           merge-multiple: true
+ 
+       - name: Check out the PR at the target commit
+-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           ref: ${{ inputs.targetSha }}
+           path: trusted
+@@ -241,7 +241,7 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     timeout-minutes: 10
+     steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           sparse-checkout: .github/actions
+       - name: Check if the PR can be merged and checkout the merge commit
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 14876ecf6294..4e651563a529 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -40,7 +40,7 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     if: github.event_name != 'schedule' || github.repository_owner == 'NixOS'
+     steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           sparse-checkout: |
+             ci/github-script
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index ccc2846dab0f..b801bdf0b1db 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -21,7 +21,7 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     timeout-minutes: 10
+     steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           sparse-checkout: .github/actions
+       - name: Check if the PR can be merged and checkout the merge commit
+@@ -54,7 +54,7 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     timeout-minutes: 10
+     steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           sparse-checkout: .github/actions
+       - name: Check if the PR can be merged and checkout the merge commit
+@@ -76,7 +76,7 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     timeout-minutes: 10
+     steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           sparse-checkout: .github/actions
+       - name: Check if the PR can be merged and checkout merged and target commits
+diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
+index 6fa5e699fc5d..cab885051c32 100644
+--- a/.github/workflows/periodic-merge.yml
++++ b/.github/workflows/periodic-merge.yml
+@@ -31,7 +31,7 @@ jobs:
+           permission-contents: write
+           permission-pull-requests: write
+ 
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+ 
+       - name: Find merge base between two branches
+         if: contains(inputs.from, ' ')
+diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
+index 117551bb49e3..54b5fab26268 100644
+--- a/.github/workflows/pr.yml
++++ b/.github/workflows/pr.yml
+@@ -29,7 +29,7 @@ jobs:
+       targetSha: ${{ steps.get-merge-commit.outputs.targetSha }}
+       systems: ${{ steps.systems.outputs.systems }}
+     steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           sparse-checkout: |
+             .github/actions
+diff --git a/.github/workflows/push.yml b/.github/workflows/push.yml
+index 407b77194f35..d8cddcd5cfa8 100644
+--- a/.github/workflows/push.yml
++++ b/.github/workflows/push.yml
+@@ -23,7 +23,7 @@ jobs:
+     outputs:
+       systems: ${{ steps.systems.outputs.systems }}
+     steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           sparse-checkout: |
+             ci/supportedSystems.json
+diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
+index 797fa9e91911..b20f90dccc3a 100644
+--- a/.github/workflows/reviewers.yml
++++ b/.github/workflows/reviewers.yml
+@@ -30,7 +30,7 @@ jobs:
+     timeout-minutes: 20
+     steps:
+       - name: Check out the PR at the base commit
+-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+         with:
+           path: trusted
+           sparse-checkout: ci
