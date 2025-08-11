@@ -1,58 +1,58 @@
-From: =?utf-8?q?Pablo_G=C3=B3mez?= <pablogomez@pablogomez.com>
+From: "Austin Butler" <austin@butler.lol>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/84] fix(opencode): ensure libstdc++.so.6 is available to subprocesses
-Date: Mon, 11 Aug 2025 07:13:30 +0000
-Message-ID: <432727.patch.f2dd0a1153db@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/84] python3Packages.identify: remove editdistance-s dependency
+Date: Mon, 11 Aug 2025 07:13:31 +0000
+Message-ID: <432727.patch.374cf6dedf87@nixpkgs.nixlore.dev>
 In-Reply-To: <432727@nixpkgs.nixlore.dev>
 References: <432727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/f2dd0a1153dbc8c347f59b7253303677943b8d31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/374cf6dedf871d628583238abc200e687a725bb1
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrap the opencode binary with makeWrapper to set LD_LIBRARY_PATH to include the C++ standard library.
-This ensures that subprocesses invoked by opencode can find libstdc++.so.6 at runtime.
 ---
- pkgs/by-name/op/opencode/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/identify/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 90868aea81f1..9581d742d8a2 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -1,9 +1,11 @@
+diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
+index f59607f9981e..114d232e0af7 100644
+--- a/pkgs/development/python-modules/identify/default.nix
++++ b/pkgs/development/python-modules/identify/default.nix
+@@ -1,10 +1,10 @@
  {
    lib,
-+  stdenv,
-   stdenvNoCC,
-   buildGoModule,
-   bun,
+   buildPythonPackage,
+-  editdistance-s,
    fetchFromGitHub,
-+  makeWrapper,
-   models-dev,
-   nix-update-script,
-   testers,
-@@ -109,6 +111,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   pytestCheckHook,
+   pythonOlder,
++  cffi,
+   setuptools,
+   ukkonen,
+ }:
+@@ -26,18 +26,18 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
  
-   nativeBuildInputs = [
-     bun
-+    makeWrapper
-     models-dev
+   dependencies = [
+-    editdistance-s
++    cffi
+     pytestCheckHook
+     ukkonen
    ];
  
-@@ -152,6 +155,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
+   pythonImportsCheck = [ "identify" ];
  
-+  # Add runtime dependencies for libstdc++.so.6
-+  postFixup = ''
-+    mv $out/bin/opencode $out/bin/.opencode-unwrapped
-+    makeWrapper $out/bin/.opencode-unwrapped $out/bin/opencode \
-+      --set LD_LIBRARY_PATH "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}"
-+  '';
-+
-   passthru = {
-     tests.version = testers.testVersion {
-       package = finalAttrs.finalPackage;
+-  meta = with lib; {
++  meta = {
+     description = "File identification library for Python";
+-    homepage = "https://github.com/chriskuehl/identify";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
++    homepage = "https://github.com/pre-commit/identify";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "identify-cli";
+   };
+ }
