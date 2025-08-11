@@ -1,28 +1,31 @@
 From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Contracts RFC 189
-Date: Mon, 11 Aug 2025 09:32:54 +0000
-Message-ID: <432529.rc2266149842@nixpkgs.nixlore.dev>
-In-Reply-To: <432529.rc2265440067@nixpkgs.nixlore.dev>
-References: <432529@nixpkgs.nixlore.dev> <432529.rc2265440067@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 09:44:48 +0000
+Message-ID: <432529.rc2266176736@nixpkgs.nixlore.dev>
+In-Reply-To: <432529.rc2265448238@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev> <432529.rc2265448238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2266149842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2266176736
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/contracts/secret.nix b/nixos/modules/contracts/secret.nix
-> @@ -0,0 +1,123 @@
+> diff --git a/nixos/modules/contracts/streamingBackup.nix b/nixos/modules/contracts/streamingBackup.nix
+> @@ -0,0 +1,184 @@
 > [...]
-> +in
-> +{
-> +  contracts.secret = {
-> +    meta = {
-> +      maitainers = [ lib.maintainers.ibizaman ];
-> +      description = ''
-> +        Secret contract where a consumer requests a secret
-> +        and a provider provides it at runtime at a given file path.
+> +            res = query("SELECT * FROM test")
+> +            cmp_tables(res, table)
+> +      '';
+> +    };
+> +  };
+> +
+> +  meta.buildDocsInSandbox = false;
+> +}
 
-`s/statically/at evaluation time` ?
-Also would "at activation time" instead of at "runtime" be more accurate?
+Contracts are for communication between the consumer and provider, without the end user intervention. I see the file backup contract here only useful for the consumer to tell what files should be backed up or not. 
+
+On the other hand, I see scheduling as the end user communicating with the provider directly. I could see a need for a common interface for scheduling though. So maybe a separate contract for that?
+
+Now I could be wrong and there is a valid use case for the consumer having a say in the scheduling, I just did not cross it yet.
