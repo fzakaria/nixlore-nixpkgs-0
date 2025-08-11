@@ -1,17 +1,171 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump actions/checkout from 4.2.2 to 4.3.0
-Date: Mon, 11 Aug 2025 15:49:32 +0000
-Message-ID: <432853.c3175478625@nixpkgs.nixlore.dev>
-In-Reply-To: <432853@nixpkgs.nixlore.dev>
-References: <432853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-hook.sh: fix library path in wrapper
+Date: Mon, 11 Aug 2025 15:49:57 +0000
+Message-ID: <432846.c3175481551@nixpkgs.nixlore.dev>
+In-Reply-To: <432846@nixpkgs.nixlore.dev>
+References: <432846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432853#issuecomment-3175478625
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432846#issuecomment-3175481551
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I won't notify you again about this release, but will get in touch when a new version is available. If you'd rather skip all updates until the next major or minor version, let me know by commenting `@dependabot ignore this major version` or `@dependabot ignore this minor version`. You can also ignore all major, minor, or patch releases for a dependency by adding an [`ignore` condition](https://docs.github.com/en/code-security/supply-chain-security/configuration-options-for-dependency-updates#ignore) with the desired `update_types` to your config file.
+## `nixpkgs-review` result
 
-If you change your mind, just re-open this PR and I'll resolve any conflicts on it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432846`
+Commit: `a298a4dd79a47d46230a3d8a54a1958db445db17`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- am2rlauncher
+- eddie
+- eventstore
+- msbuild
+- networkminer
+- openra
+- roslyn
+- spotlight-downloader
+- tshock
+- wasabibackend
+
+  :white_check_mark: 132 packages built:
+
+- ArchiSteamFarm
+- alttpr-opentracker
+- audiothekar
+- autoPatchcilHook (dotnetCorePackages.autoPatchcilHook)
+- avalonia-ilspy
+- azure-artifacts-credprovider
+- azure-functions-core-tools
+- bicep
+- bicep-lsp
+- blendfarm
+- bms-to-osu
+- boogie (dotnetPackages.Boogie)
+- bs-manager
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- clps2c-compiler
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- dependency-track
+- depotdownloader
+- discordchatexporter-cli
+- discordchatexporter-desktop
+- docfx
+- dotnet-ef
+- dotnet-outdated
+- dotnet-repl
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- gitversion
+- grayjay
+- hedgemodmanager
+- ilspycmd
+- imewlconverter
+- inklecate
+- jackett
+- jellyfin
+- juniper
+- kavita
+- knossosnet
+- kryptor
+- libation
+- liborbispkg-pkgtool
+- lubelogger
+- lumafly
+- marksman
+- mesen
+- min-ed-launcher
+- mqttmultimeter
+- msbuild-structured-log-viewer
+- msgraph-cli
+- n-m3u8dl-re
+- naps2
+- nbxplorer
+- netcoredbg
+- nexusmods-app
+- nexusmods-app-unfree
+- obj2tiles
+- olympus
+- olympus-unwrapped
+- omnisharp-roslyn
+- opentabletdriver
+- openutau
+- osu-lazer
+- pablodraw
+- patchcil
+- pbm
+- pinta
+- prowlarr
+- ps2patchelf
+- ps3-disc-dumper
+- pupdate
+- qbittorrent-cli
+- radarr
+- recyclarr
+- retrospy
+- rockstarlang
+- roslyn-ls
+- ryubing
+- rzls
+- scarab
+- seq-cli
+- skeditor
+- slskd
+- smtp4dev
+- sonarr
+- sourcegit
+- space-station-14-launcher
+- tagger
+- technitium-dns-server
+- technitium-dns-server-library
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.nuget-deps.derivation
+- tests.dotnet.nuget-deps.json-file
+- tests.dotnet.nuget-deps.list
+- tests.dotnet.nuget-deps.nix-file
+- tests.dotnet.nuget-deps.null
+- tests.dotnet.project-references
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.structured-attrs.no-structured-attrs
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.dotnet.use-dotnet-from-env.without-fallback
+- tkmm
+- tone
+- torrentstream
+- upgrade-assistant
+- v2rayn
+- vrcadvert
+- vrcx
+- vscode-extensions.ms-azuretools.vscode-bicep
+- wiseunpacker
+- xivlauncher
+- yafc-ce
