@@ -1,76 +1,91 @@
 From: "bdim" <i@bdim.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] dataclass-click: init at 1.0.4
-Date: Mon, 11 Aug 2025 17:04:51 +0000
-Message-ID: <432872.patch.acf12f71c096@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gamdl: init at 3.8.4
+Date: Mon, 11 Aug 2025 17:04:52 +0000
+Message-ID: <432872.patch.9c63d3e05291@nixpkgs.nixlore.dev>
 In-Reply-To: <432872@nixpkgs.nixlore.dev>
 References: <432872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872/commits/acf12f71c096f54dea47254e8dceea964347343b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872/commits/9c63d3e05291f2b0a74319e9e66f1b99f316b3db
 X-GitHub-Login: bdim404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dataclass-click/default.nix               | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/dataclass-click/default.nix
+ pkgs/by-name/ga/gamdl/package.nix | 66 +++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/ga/gamdl/package.nix
 
-diff --git a/pkgs/development/python-modules/dataclass-click/default.nix b/pkgs/development/python-modules/dataclass-click/default.nix
+diff --git a/pkgs/by-name/ga/gamdl/package.nix b/pkgs/by-name/ga/gamdl/package.nix
 new file mode 100644
-index 000000000000..df48444dc788
+index 000000000000..a2bddb0faf6b
 --- /dev/null
-+++ b/pkgs/development/python-modules/dataclass-click/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/by-name/ga/gamdl/package.nix
+@@ -0,0 +1,66 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  click,
-+  fetchPypi,
-+  poetry-core,
-+  pythonOlder,
++  fetchFromGitHub,
++  python3Packages,
++  rustPlatform,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "dataclass-click";
-+  version = "1.0.4";
++python3Packages.buildPythonApplication rec {
++  pname = "gamdl";
++  version = "3.8.4";
 +  pyproject = true;
++  __structuredAttrs = true;
 +
-+  disabled = pythonOlder "3.10";
-+
-+  src = fetchPypi {
-+    pname = "dataclass_click";
-+    inherit version;
-+    hash = "sha256-EOfeY43Z5orpq9UIb2HY3e5CsYc6cPX9n9IWeFavrBE=";
++  src = fetchFromGitHub {
++    owner = "glomatico";
++    repo = "gamdl";
++    tag = version;
++    hash = "sha256-wmshPsxJoV+gXzlY6Fz0oiPl8+QZ6P0K/h4IebxZz7w=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  cargoRoot = "gamdl/downloader/ammuxer";
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit
++      pname
++      version
++      src
++      cargoRoot
++      ;
++    hash = "sha256-qUpS+FxPxGt+692epTQLXjN1BsD2Wi0XK6lHnwArpu8=";
++  };
 +
-+  dependencies = [ click ];
++  build-system = with rustPlatform; [
++    cargoSetupHook
++    maturinBuildHook
++  ];
++
++  dependencies = with python3Packages; [
++    async-lru
++    click
++    colorama
++    dataclass-click
++    httpx
++    httpx-retries
++    inquirerpy
++    m3u8
++    mutagen
++    pillow
++    pywidevine
++    structlog
++    yt-dlp
++  ];
 +
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "dataclass_click" ];
++  pythonImportsCheck = [ "gamdl" ];
 +
 +  meta = {
-+    description = "Use PEP 593 annotations to define Click options and arguments";
-+    homepage = "https://github.com/couling/dataclass-click";
-+    license = lib.licenses.bsd3;
++    description = "Command-line app for downloading Apple Music songs, music videos and post videos";
++    homepage = "https://github.com/glomatico/gamdl";
++    changelog = "https://github.com/glomatico/gamdl/releases/tag/${version}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ bdim404 ];
++    mainProgram = "gamdl";
++    platforms = lib.platforms.all;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 34f5b3f1dfa9..e6273f1e3dac 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3976,6 +3976,8 @@ self: super: with self; {
- 
-   databricks-sql-connector = callPackage ../development/python-modules/databricks-sql-connector { };
- 
-+  dataclass-click = callPackage ../development/python-modules/dataclass-click { };
-+
-   dataclass-csv = callPackage ../development/python-modules/dataclass-csv { };
- 
-   dataclass-factory = callPackage ../development/python-modules/dataclass-factory { };
