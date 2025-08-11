@@ -1,33 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar-module-pomodoro: init at 0-unstable-2025-07-28
-Date: Mon, 11 Aug 2025 11:55:20 +0000
-Message-ID: <432523.rc2266480291@nixpkgs.nixlore.dev>
-In-Reply-To: <432523.patch.21c82ffac233@nixpkgs.nixlore.dev>
-References: <432523@nixpkgs.nixlore.dev> <432523.patch.21c82ffac233@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3*Packages.cfn-lint
+Date: Mon, 11 Aug 2025 12:12:29 +0000
+Message-ID: <432354.c3174503701@nixpkgs.nixlore.dev>
+In-Reply-To: <432354@nixpkgs.nixlore.dev>
+References: <432354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432523#discussion_r2266480291
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432354#issuecomment-3174503701
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waybar-module-pomodoro/package.nix b/pkgs/by-name/wa/waybar-module-pomodoro/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  cargoHash = "sha256-N1xuKml9cRDix0SOVBKJydTN35EKk+ohnXhInsMG3HY=";
-> +
-> +  checkFlags = [
-> +    # Permission denied on /homeless-shelter/.cache/ directory
-> +    "--skip test_cache_dir_creation"
-> +    "--skip test_store_and_restore"
-> +    "--skip test_store_and_restore_mismatched_config"
-> +  ];
+I think the way forward is to add these to `disabledTests` and move on. If the rebuilds are 1000 or less target release-25.05, else staging-25.05.
 
-If that's the reason, better set a writable HOME
-```suggestion
-  nativeCheckInputs = [
-    writableTmpDirAsHomeHook
-  ];
-```
-(yes, it's that bulky, but serves its purpose)
+Edit: I just noticed that the link to hydra shows a successful build.
