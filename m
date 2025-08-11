@@ -1,42 +1,48 @@
-From: "TornaxO7" <tornax@proton.me>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rio: 0.2.25 -> 0.2.28
-Date: Mon, 11 Aug 2025 05:07:32 +0000
-Message-ID: <432701.patch.1ef329349a0d@nixpkgs.nixlore.dev>
-In-Reply-To: <432701@nixpkgs.nixlore.dev>
-References: <432701@nixpkgs.nixlore.dev>
+Subject: Module Request: services.desktopManager.plasma6.mobile
+Date: Mon, 11 Aug 2025 05:11:41 +0000
+Message-ID: <432702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432701/commits/1ef329349a0d9ed6851cbb522b47be28847c92a6
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432702
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
-index 089196927553..296f2b7ec585 100644
---- a/pkgs/by-name/ri/rio/package.nix
-+++ b/pkgs/by-name/ri/rio/package.nix
-@@ -48,16 +48,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rio";
--  version = "0.2.25";
-+  version = "0.2.28";
- 
-   src = fetchFromGitHub {
-     owner = "raphamorim";
-     repo = "rio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HjM4cbOvy79hQEg8C/PK7D0jjiMRw5zP4jPFPctNX9o=";
-+    hash = "sha256-bQ6Kj8kKDdcvRX5084KRjsuctp22Zi7375GWjOBznhw=";
-   };
- 
--  cargoHash = "sha256-I0LSUzMH6tyn6/Y74FApEdo0/m+6fa8UK0hzVBxA7F8=";
-+  cargoHash = "sha256-LJLexxczsqtIZuLil7sB3aAt1S2RBOmuvOQTBeuSUP4";
- 
-   nativeBuildInputs = [
-     ncurses
+- Unstable (25.11)
+
+### Describe the proposed module
+
+have a services.desktopManager.plasma6.mobile just like exisiting services.desktopManager.plasma5.mobile
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/432702
