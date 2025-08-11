@@ -1,13 +1,13 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Contracts RFC 189
-Date: Mon, 11 Aug 2025 16:40:58 +0000
-Message-ID: <432529.rc2267396393@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 16:52:29 +0000
+Message-ID: <432529.rc2267424222@nixpkgs.nixlore.dev>
 In-Reply-To: <432529.rc2267102929@nixpkgs.nixlore.dev>
 References: <432529@nixpkgs.nixlore.dev> <432529.rc2267102929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2267396393
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2267424222
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    ./config/zram.nix
 > +  ./contracts/default.nix
 
-hm, `config` seems introspected at plenty other tests tho?
+Not in the type field as far as I grepped.
