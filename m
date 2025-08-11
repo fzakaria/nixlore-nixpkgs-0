@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gamdl: init at 3.8.4
-Date: Mon, 11 Aug 2025 21:25:46 +0000
-Message-ID: <432872.rc2268059235@nixpkgs.nixlore.dev>
-In-Reply-To: <432872.patch.9c63d3e05291@nixpkgs.nixlore.dev>
-References: <432872@nixpkgs.nixlore.dev> <432872.patch.9c63d3e05291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonschema-rs: 0.32.0 -> 0.32.1
+Date: Mon, 11 Aug 2025 21:25:55 +0000
+Message-ID: <432757.merged.1754947555@nixpkgs.nixlore.dev>
+In-Reply-To: <432757@nixpkgs.nixlore.dev>
+References: <432757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#discussion_r2268059235
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432757
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/gamdl/package.nix b/pkgs/by-name/ga/gamdl/package.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +      license = licenses.bsd3;
-> +    };
-> +  };
-> +
-> +  pymp4 = buildPypiPkg {
-> +    pname = "pymp4";
-> +    version = "1.4.0";
-> +    src = fetchPypi {
-
-I think it is preferable to fetch this from source and enable tests: https://github.com/beardypig/pymp4
+Merged into master as ec3fa65cde17b08312cef3c345998eb84f48d48e.
