@@ -1,55 +1,118 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-tools: 35.0.1 -> 35.0.2
-Date: Mon, 11 Aug 2025 06:02:13 +0000
-Message-ID: <432710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-tools: 35.0.1 -> 35.0.2
+Date: Mon, 11 Aug 2025 06:02:14 +0000
+Message-ID: <432710.patch.eea2e1d80b7f@nixpkgs.nixlore.dev>
+In-Reply-To: <432710@nixpkgs.nixlore.dev>
+References: <432710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432710/commits/eea2e1d80b7f403750caebb571d2dc7b861916b4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/nmeum/android-tools/compare/35.0.1...35.0.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/misc/android-tools/default.nix | 41 +++++++++++++++++------
+ 1 file changed, 30 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432710
-base-commit: 08b92281cc32cfba994c199f466d0fa958ccac6f
+diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
+index c1acd5e5320d..2fae172c1649 100644
+--- a/pkgs/tools/misc/android-tools/default.nix
++++ b/pkgs/tools/misc/android-tools/default.nix
+@@ -8,14 +8,16 @@
+   perl,
+   go,
+   python3,
+-  protobuf_29, # does not build with 30+
++  protobuf,
+   zlib,
+   gtest,
+   brotli,
+   lz4,
+   zstd,
+-  libusb1,
+   pcre2,
++  fetchpatch2,
++  fmt,
++  udev,
+ }:
+ 
+ let
+@@ -24,13 +26,22 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "android-tools";
+-  version = "35.0.1";
++  version = "35.0.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/nmeum/android-tools/releases/download/${version}/android-tools-${version}.tar.xz";
+-    hash = "sha256-ZUAwx/ltJdciTNaGH6wUoEPPHTmA9AKIzfviGflP+vk=";
++    hash = "sha256-0sMiIoAxXzbYv6XALXYytH42W/4ud+maNWT7ZXbwQJc=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/android-tools/-/raw/dd0234790b42b48567b64a3024fc2ec6c7ab6c21/android-tools-35.0.2-fix-protobuf-30.0-compilation.patch";
++      stripLen = 1;
++      extraPrefix = "vendor/extras/";
++      hash = "sha256-WSfU+0XIrxxlCjAIR49l9JvX9C6xCXirhLFHMMvNmJk=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     ninja
+@@ -39,14 +50,15 @@ stdenv.mkDerivation rec {
+     go
+   ];
+   buildInputs = [
+-    protobuf_29
++    protobuf
+     zlib
+     gtest
+     brotli
+     lz4
+     zstd
+-    libusb1
+     pcre2
++    fmt
++    udev
+   ];
+   propagatedBuildInputs = [ pythonEnv ];
+ 
+@@ -54,7 +66,14 @@ stdenv.mkDerivation rec {
+     export GOCACHE=$TMPDIR/go-cache
+   '';
+ 
+-  meta = with lib; {
++  cmakeFlags = [
++    (lib.cmakeBool "CMAKE_FIND_PACKAGE_PREFER_CONFIG" true)
++    (lib.cmakeBool "protobuf_MODULE_COMPATIBLE" true)
++    (lib.cmakeBool "ANDROID_TOOLS_LIBUSB_ENABLE_UDEV" true)
++    (lib.cmakeBool "ANDROID_TOOLS_USE_BUNDLED_LIBUSB" true)
++  ];
++
++  meta = {
+     description = "Android SDK platform tools";
+     longDescription = ''
+       Android SDK Platform-Tools is a component for the Android SDK. It
+@@ -74,12 +93,12 @@ stdenv.mkDerivation rec {
+     # https://developer.android.com/studio/command-line#tools-platform
+     # https://developer.android.com/studio/releases/platform-tools
+     homepage = "https://github.com/nmeum/android-tools";
+-    license = with licenses; [
++    license = with lib.licenses; [
+       asl20
+       unicode-dfs-2015
++      mit
+     ];
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ ];
+-    teams = [ teams.android ];
++    platforms = lib.platforms.unix;
++    teams = [ lib.teams.android ];
+   };
+ }
