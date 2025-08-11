@@ -1,154 +1,273 @@
-From: "qzylinra" <qzylinra@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sparkle: 1.6.9 -> 1.6.10
-Date: Mon, 11 Aug 2025 04:12:16 +0000
-Message-ID: <432694.patch.9186fc5cb21d@nixpkgs.nixlore.dev>
-In-Reply-To: <432694@nixpkgs.nixlore.dev>
-References: <432694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-slint: init tree-sitter-slint
+Date: Mon, 11 Aug 2025 04:13:45 +0000
+Message-ID: <432680.c3173220904@nixpkgs.nixlore.dev>
+In-Reply-To: <432680@nixpkgs.nixlore.dev>
+References: <432680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432694/commits/9186fc5cb21d497fce95f141f82932f4adb85ef6
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432680#issuecomment-3173220904
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/sparkle/package.nix | 75 ++++++++++++++++++-----------
- 1 file changed, 48 insertions(+), 27 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/sparkle/package.nix b/pkgs/by-name/sp/sparkle/package.nix
-index ffca8e9a40d3..6476c9022b39 100644
---- a/pkgs/by-name/sp/sparkle/package.nix
-+++ b/pkgs/by-name/sp/sparkle/package.nix
-@@ -2,21 +2,30 @@
-   lib,
-   stdenv,
-   fetchurl,
--  dpkg,
-   autoPatchelfHook,
--  nss,
--  nspr,
-+  dpkg,
-   alsa-lib,
--  openssl,
--  webkitgtk_4_0,
--  udev,
--  libayatana-appindicator,
-+  at-spi2-atk,
-+  cairo,
-+  cups,
-+  dbus,
-+  expat,
-+  glib,
-+  gtk3,
-   libGL,
-+  libgbm,
-+  libxkbcommon,
-+  musl,
-+  nspr,
-+  nss,
-+  pango,
-+  udev,
-+  xorg,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sparkle";
--  version = "1.6.9";
-+  version = "1.6.10";
- 
-   src =
-     let
-@@ -31,22 +40,40 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchurl {
-       url = "https://github.com/xishang0128/sparkle/releases/download/${finalAttrs.version}/sparkle-linux-${finalAttrs.version}-${arch}.deb";
-       hash = selectSystem {
--        x86_64-linux = "sha256-db9YDfh8EA+EDtD/XO9pBaHkKcbqsDAkQF7lXxAo18I=";
--        aarch64-linux = "sha256-CfgcFhsu6G6Mm82paz/9yWwO4OltJZRBV6QffseHcrg=";
-+        x86_64-linux = "sha256-07hgkZi3WVBz0pLo871tfzV5uUlAx8hizaDshpo5eOg=";
-+        aarch64-linux = "sha256-N/oEer06zhn23/p6jQaZ8pCkE9F8dzIHL5n7kvHP8X0=";
-       };
-     };
- 
-   nativeBuildInputs = [
--    dpkg
-     autoPatchelfHook
-+    dpkg
-   ];
- 
-   buildInputs = [
--    nss
--    nspr
-     alsa-lib
--    openssl
--    webkitgtk_4_0
-+    at-spi2-atk
-+    cairo
-+    cups
-+    dbus
-+    expat
-+    glib
-+    gtk3
-+    libGL
-+    libgbm
-+    libxkbcommon
-+    musl
-+    nspr
-+    nss
-+    pango
-+    udev
-+    xorg.libX11
-+    xorg.libXcomposite
-+    xorg.libXdamage
-+    xorg.libXext
-+    xorg.libXfixes
-+    xorg.libXrandr
-+    xorg.libxcb
-     (lib.getLib stdenv.cc.cc)
-   ];
- 
-@@ -54,24 +81,18 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook preInstall
- 
-     mkdir -p $out/bin
-+    chmod 0755 opt/sparkle/resources/files/sysproxy
-     cp -r opt $out/opt
--    cp -r usr/share $out/share
--    substituteInPlace $out/share/applications/sparkle.desktop \
-+    substituteInPlace usr/share/applications/sparkle.desktop \
-       --replace-fail "/opt/sparkle/sparkle" "sparkle"
-+    cp -r usr/share $out/share
-     ln -s $out/opt/sparkle/sparkle $out/bin/sparkle
- 
-     runHook postInstall
-   '';
- 
-   preFixup = ''
--    patchelf --add-needed libGL.so.1 \
--      --add-rpath ${
--        lib.makeLibraryPath [
--          libGL
--          udev
--          libayatana-appindicator
--        ]
--      } $out/opt/sparkle/sparkle
-+    patchelf --add-needed libGL.so.1 $out/opt/sparkle/sparkle
-   '';
- 
-   passthru.updateScript = ./update.sh;
-@@ -79,13 +100,13 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Another Mihomo GUI";
-     homepage = "https://github.com/xishang0128/sparkle";
-+    license = lib.licenses.gpl3Plus;
-     mainProgram = "sparkle";
-+    maintainers = with lib.maintainers; [ ];
-     platforms = [
-       "aarch64-linux"
-       "x86_64-linux"
-     ];
--    license = lib.licenses.gpl3Plus;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = with lib.maintainers; [ ];
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 432680`
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16870654877
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.tree-sitter-grammars.tree-sitter-slint
+- python312Packages.tree-sitter-grammars.tree-sitter-slint.dist
+- python313Packages.tree-sitter-grammars.tree-sitter-slint
+- python313Packages.tree-sitter-grammars.tree-sitter-slint.dist
+
+  :white_check_mark: 2 packages built:
+
+- diffsitter
+- tree-sitter-grammars.tree-sitter-slint
+
+---
+
+Error logs: `x86_64-linux`
+
+python312Packages.tree-sitter-grammars.tree-sitter-slint
+<pre>
+=================================== FAILURES ===================================
+________________________________ test_language _________________________________
+
+    def test_language():
+      lang = Language(language())
+      assert lang is not None
+>     parser = Parser(lang)
+E     ValueError: Incompatible Language version 15. Must be between 13 and 14
+
+tests/test_language.py:13: ValueError
+=============================== warnings summary ===============================
+tests/test_language.py::test_language
+  /build/python-tree-sitter-slint-source/tests/test_language.py:11: DeprecationWarning: int argument support is deprecated
+    lang = Language(language())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_language.py::test_language - ValueError: Incompatible Language version 15. Must be between 13 and 14
+========================= 1 failed, 1 warning in 0.04s =========================</pre>
+
+python313Packages.tree-sitter-grammars.tree-sitter-slint
+<pre>
+=================================== FAILURES ===================================
+________________________________ test_language _________________________________
+
+    def test_language():
+      lang = Language(language())
+      assert lang is not None
+>     parser = Parser(lang)
+E     ValueError: Incompatible Language version 15. Must be between 13 and 14
+
+tests/test_language.py:13: ValueError
+=============================== warnings summary ===============================
+tests/test_language.py::test_language
+  /build/python-tree-sitter-slint-source/tests/test_language.py:11: DeprecationWarning: int argument support is deprecated
+    lang = Language(language())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_language.py::test_language - ValueError: Incompatible Language version 15. Must be between 13 and 14
+========================= 1 failed, 1 warning in 0.03s =========================</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.tree-sitter-grammars.tree-sitter-slint
+- python312Packages.tree-sitter-grammars.tree-sitter-slint.dist
+- python313Packages.tree-sitter-grammars.tree-sitter-slint
+- python313Packages.tree-sitter-grammars.tree-sitter-slint.dist
+
+  :white_check_mark: 2 packages built:
+
+- diffsitter
+- tree-sitter-grammars.tree-sitter-slint
+
+---
+
+Error logs: `aarch64-linux`
+
+python312Packages.tree-sitter-grammars.tree-sitter-slint
+<pre>
+=================================== FAILURES ===================================
+________________________________ test_language _________________________________
+
+    def test_language():
+      lang = Language(language())
+      assert lang is not None
+>     parser = Parser(lang)
+E     ValueError: Incompatible Language version 15. Must be between 13 and 14
+
+tests/test_language.py:13: ValueError
+=============================== warnings summary ===============================
+tests/test_language.py::test_language
+  /build/python-tree-sitter-slint-source/tests/test_language.py:11: DeprecationWarning: int argument support is deprecated
+    lang = Language(language())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_language.py::test_language - ValueError: Incompatible Language version 15. Must be between 13 and 14
+========================= 1 failed, 1 warning in 0.03s =========================</pre>
+
+python313Packages.tree-sitter-grammars.tree-sitter-slint
+<pre>
+=================================== FAILURES ===================================
+________________________________ test_language _________________________________
+
+    def test_language():
+      lang = Language(language())
+      assert lang is not None
+>     parser = Parser(lang)
+E     ValueError: Incompatible Language version 15. Must be between 13 and 14
+
+tests/test_language.py:13: ValueError
+=============================== warnings summary ===============================
+tests/test_language.py::test_language
+  /build/python-tree-sitter-slint-source/tests/test_language.py:11: DeprecationWarning: int argument support is deprecated
+    lang = Language(language())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_language.py::test_language - ValueError: Incompatible Language version 15. Must be between 13 and 14
+========================= 1 failed, 1 warning in 0.02s =========================</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 4 packages failed to build:
+
+- python312Packages.tree-sitter-grammars.tree-sitter-slint
+- python312Packages.tree-sitter-grammars.tree-sitter-slint.dist
+- python313Packages.tree-sitter-grammars.tree-sitter-slint
+- python313Packages.tree-sitter-grammars.tree-sitter-slint.dist
+
+  :white_check_mark: 2 packages built:
+
+- diffsitter
+- tree-sitter-grammars.tree-sitter-slint
+
+---
+
+Error logs: `x86_64-darwin`
+
+python312Packages.tree-sitter-grammars.tree-sitter-slint
+<pre>
+=================================== FAILURES ===================================
+________________________________ test_language _________________________________
+
+    def test_language():
+      lang = Language(language())
+      assert lang is not None
+>     parser = Parser(lang)
+E     ValueError: Incompatible Language version 15. Must be between 13 and 14
+
+tests/test_language.py:13: ValueError
+=============================== warnings summary ===============================
+tests/test_language.py::test_language
+  /nix/build/nix-build-python3.12-python-tree-sitter-slint-0.25.6.drv-4023-2207621930/python-tree-sitter-slint-source/tests/test_language.py:11: DeprecationWarning: int argument support is deprecated
+    lang = Language(language())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_language.py::test_language - ValueError: Incompatible Language version 15. Must be between 13 and 14
+========================= 1 failed, 1 warning in 0.23s =========================</pre>
+
+python313Packages.tree-sitter-grammars.tree-sitter-slint
+<pre>
+=================================== FAILURES ===================================
+________________________________ test_language _________________________________
+
+    def test_language():
+      lang = Language(language())
+      assert lang is not None
+>     parser = Parser(lang)
+E     ValueError: Incompatible Language version 15. Must be between 13 and 14
+
+tests/test_language.py:13: ValueError
+=============================== warnings summary ===============================
+tests/test_language.py::test_language
+  /nix/build/nix-build-python3.13-python-tree-sitter-slint-0.25.6.drv-4023-2207621931/python-tree-sitter-slint-source/tests/test_language.py:11: DeprecationWarning: int argument support is deprecated
+    lang = Language(language())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_language.py::test_language - ValueError: Incompatible Language version 15. Must be between 13 and 14
+========================= 1 failed, 1 warning in 0.27s =========================</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 4 packages failed to build:
+
+- python312Packages.tree-sitter-grammars.tree-sitter-slint
+- python312Packages.tree-sitter-grammars.tree-sitter-slint.dist
+- python313Packages.tree-sitter-grammars.tree-sitter-slint
+- python313Packages.tree-sitter-grammars.tree-sitter-slint.dist
+
+  :white_check_mark: 2 packages built:
+
+- diffsitter
+- tree-sitter-grammars.tree-sitter-slint
+
+---
+
+Error logs: `aarch64-darwin`
+
+python312Packages.tree-sitter-grammars.tree-sitter-slint
+<pre>
+=================================== FAILURES ===================================
+________________________________ test_language _________________________________
+
+    def test_language():
+      lang = Language(language())
+      assert lang is not None
+>     parser = Parser(lang)
+E     ValueError: Incompatible Language version 15. Must be between 13 and 14
+
+tests/test_language.py:13: ValueError
+=============================== warnings summary ===============================
+tests/test_language.py::test_language
+  /nix/build/nix-build-python3.12-python-tree-sitter-slint-0.25.6.drv-5577-1082475784/python-tree-sitter-slint-source/tests/test_language.py:11: DeprecationWarning: int argument support is deprecated
+    lang = Language(language())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_language.py::test_language - ValueError: Incompatible Language version 15. Must be between 13 and 14
+========================= 1 failed, 1 warning in 0.04s =========================</pre>
+
+python313Packages.tree-sitter-grammars.tree-sitter-slint
+<pre>
+=================================== FAILURES ===================================
+________________________________ test_language _________________________________
+
+    def test_language():
+      lang = Language(language())
+      assert lang is not None
+>     parser = Parser(lang)
+E     ValueError: Incompatible Language version 15. Must be between 13 and 14
+
+tests/test_language.py:13: ValueError
+=============================== warnings summary ===============================
+tests/test_language.py::test_language
+  /nix/build/nix-build-python3.13-python-tree-sitter-slint-0.25.6.drv-5577-1082475785/python-tree-sitter-slint-source/tests/test_language.py:11: DeprecationWarning: int argument support is deprecated
+    lang = Language(language())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_language.py::test_language - ValueError: Incompatible Language version 15. Must be between 13 and 14
+========================= 1 failed, 1 warning in 0.04s =========================</pre>
