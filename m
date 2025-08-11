@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.logs:_0.8.0_=E2=86=92_0.9.0;_refa?= =?utf-8?q?ctor_to_buildTokpkg?=
-Date: Mon, 11 Aug 2025 08:51:00 +0000
-Message-ID: <430848.rc2266055912@nixpkgs.nixlore.dev>
-In-Reply-To: <430848.rc2262360976@nixpkgs.nixlore.dev>
-References: <430848@nixpkgs.nixlore.dev> <430848.rc2262360976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.warp-lang: 1.8.0 -> 1.8.1
+Date: Mon, 11 Aug 2025 09:02:03 +0000
+Message-ID: <430837.merged.1754902923@nixpkgs.nixlore.dev>
+In-Reply-To: <430837@nixpkgs.nixlore.dev>
+References: <430837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430848#discussion_r2266055912
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430837
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/logs/default.nix b/pkgs/development/ocaml-modules/logs/default.nix
-> @@ -3,85 +3,77 @@
-> [...]
-> -    nativeBuildInputs = [
-> -      ocaml
-> -      findlib
-> -      ocamlbuild
-> -      topkg
-> -    ];
-> -    buildInputs = [ topkg ] ++ optional_buildInputs;
-> -    propagatedBuildInputs = [ result ];
-
-My bad. Removing this spurious dependency is the correct thing to do. See: #432752.
+Merged into master as d758133a5e794fddcffa0d5838bfd48cdda7da90.
