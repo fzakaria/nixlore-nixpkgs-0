@@ -1,11 +1,11 @@
-From: "ArcticNimbat" <ArcticNimbat@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] odamex: 0.9.5 -> 11.0.0
-Date: Mon, 11 Aug 2025 07:32:51 +0000
-Message-ID: <432736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyghmi: 1.6.2 -> 1.6.3
+Date: Mon, 11 Aug 2025 07:37:37 +0000
+Message-ID: <432737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432736
-X-GitHub-Login: ArcticNimbat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432737
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,12 +22,12 @@ Content-Transfer-Encoding: 8bit
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
+  - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
+  - [ ] Module update: when the change is significant.
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -49,5 +49,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/432736
+GitHub: https://github.com/NixOS/nixpkgs/pull/432737
 base-commit: 7a3a980a063c03945b3b3736468d074f68731718
