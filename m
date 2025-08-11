@@ -1,15 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.9.5 -> 0.10.3
-Date: Mon, 11 Aug 2025 00:46:42 +0000
-Message-ID: <427061.c3173019982@nixpkgs.nixlore.dev>
-In-Reply-To: <427061@nixpkgs.nixlore.dev>
-References: <427061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyairtable: init at 3.1.1
+Date: Mon, 11 Aug 2025 03:15:05 +0000
+Message-ID: <427230.r3103906687@nixpkgs.nixlore.dev>
+In-Reply-To: <427230@nixpkgs.nixlore.dev>
+References: <427230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427061#issuecomment-3173019982
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427230#pullrequestreview-3103906687
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your work here :) I think I got it all cleaned up in https://github.com/NixOS/nixpkgs/pull/432663
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
