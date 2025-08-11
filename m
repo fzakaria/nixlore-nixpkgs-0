@@ -1,19 +1,25 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbstack: init at 1.11.3-19358
-Date: Mon, 11 Aug 2025 09:19:55 +0000
-Message-ID: <427676.r3104819607@nixpkgs.nixlore.dev>
-In-Reply-To: <427676@nixpkgs.nixlore.dev>
-References: <427676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/eval: compare eval consistency and performance between Lix / Nix versions
+Date: Mon, 11 Aug 2025 14:33:03 +0000
+Message-ID: <427724.rc2266974043@nixpkgs.nixlore.dev>
+In-Reply-To: <427724.patch.b523f257ac01@nixpkgs.nixlore.dev>
+References: <427724@nixpkgs.nixlore.dev> <427724.patch.b523f257ac01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427676#pullrequestreview-3104819607
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427724#discussion_r2266974043
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -22,13 +26,49 @@ defaults:
+>      shell: bash
+>  
+>  jobs:
+> +  versions:
+> +    if: inputs.testVersions
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Do we need `if: inputs.testVersions == 'true'`?
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+In a lot of scenarios, GHA treats non-empty strings as truthy and booleans as strings. Maybe `type: boolean` fixes that though, for `workflow_call` inputs?
