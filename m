@@ -1,27 +1,28 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mprisence: init at 1.2.4
-Date: Mon, 11 Aug 2025 15:05:46 +0000
-Message-ID: <432838.c3175281058@nixpkgs.nixlore.dev>
-In-Reply-To: <432838@nixpkgs.nixlore.dev>
-References: <432838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protopedal: init at 2.5
+Date: Mon, 11 Aug 2025 15:05:47 +0000
+Message-ID: <432559.rc2267071273@nixpkgs.nixlore.dev>
+In-Reply-To: <432559.patch.c70771cc5fa6@nixpkgs.nixlore.dev>
+References: <432559@nixpkgs.nixlore.dev> <432559.patch.c70771cc5fa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432838#issuecomment-3175281058
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432559#discussion_r2267071273
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pr/protopedal/package.nix b/pkgs/by-name/pr/protopedal/package.nix
+> @@ -0,0 +1,48 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitLab,
+> +  testers,
+> +  protopedal,
+> +}:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 432838`
-Commit: `13f0ba719f2ba92524c13084647ee9b4882d41f4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mprisence
+```suggestion
+  nix-update-script,
+}:
+```
