@@ -1,27 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.bertopic: init at 0.17.3 + pyqtree, pylabeladjust, datamapplot
-Date: Mon, 11 Aug 2025 16:57:48 +0000
-Message-ID: <431406.rc2267444485@nixpkgs.nixlore.dev>
-In-Reply-To: <431406.patch.ae003a5026e6@nixpkgs.nixlore.dev>
-References: <431406@nixpkgs.nixlore.dev> <431406.patch.ae003a5026e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Factor out the NixOS `meta.maintainers` module
+Date: Mon, 11 Aug 2025 17:51:10 +0000
+Message-ID: <431450.rc2267556782@nixpkgs.nixlore.dev>
+In-Reply-To: <431450.rc2257932168@nixpkgs.nixlore.dev>
+References: <431450@nixpkgs.nixlore.dev> <431450.rc2257932168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431406#discussion_r2267444485
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431450#discussion_r2267556782
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/datamapplot/default.nix b/pkgs/development/python-modules/datamapplot/default.nix
-> @@ -0,0 +1,97 @@
+> diff --git a/modules/generic/meta-maintainers.nix b/modules/generic/meta-maintainers.nix
+> @@ -0,0 +1,61 @@
 > [...]
+> +    mkOption
+> +    mkOptionType
+> +    types
+> +    ;
 > +
-> +  meta = {
-> +    changelog = "https://github.com/TutteInstitute/datamapplot/releases/tag/release-${version}";
-> +    description = "A library for presentation and publication ready plots of data maps";
-> +    homepage = "https://github.com/TutteInstitute/datamapplot";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ hendrikheil ];
-> +  };
+> +  maintainer = mkOptionType {
+> +    name = "maintainer";
+> +    check = email: lib.elem email (lib.attrValues lib.maintainers);
 
-Maybe worth adding a `mainProgram = "dmp_offline_cache";`
+Good idea. Are you thinking of a `meta.isMaintainer` (`functionTo bool`) option?
