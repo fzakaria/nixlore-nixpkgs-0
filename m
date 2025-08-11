@@ -1,31 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "fndov" <fndov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pcscd: fix eval
-Date: Mon, 11 Aug 2025 18:57:13 +0000
-Message-ID: <432898.patch.d56d26bf3035@nixpkgs.nixlore.dev>
-In-Reply-To: <432898@nixpkgs.nixlore.dev>
-References: <432898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulse-visualizer: init at 1.2.2
+Date: Mon, 11 Aug 2025 18:58:34 +0000
+Message-ID: <432723.c3176395740@nixpkgs.nixlore.dev>
+In-Reply-To: <432723@nixpkgs.nixlore.dev>
+References: <432723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432898/commits/d56d26bf30359f889d974aee3da463094e8c04f6
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432723#issuecomment-3176395740
+X-GitHub-Login: fndov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/pcscd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> > @NixOS Can I have help with the formatting error?
+> 
+> Did you try formatting with `nixfmt`?
 
-diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
-index 451952070b72..10229c468740 100644
---- a/nixos/modules/services/hardware/pcscd.nix
-+++ b/nixos/modules/services/hardware/pcscd.nix
-@@ -112,7 +112,7 @@ in
-       environment = {
-         PCSCLITE_HP_DROPDIR = pluginEnv;
- 
--        PCSCLITE_FILTER_IGNORE_READER_NAMES = lib.mkIf (cfg.ignoreReaderNames) (
-+        PCSCLITE_FILTER_IGNORE_READER_NAMES = lib.mkIf (cfg.ignoreReaderNames != [ ]) (
-           lib.concatStringsSep ":" cfg.ignoreReaderNames
-         );
- 
+I believe I've formatted my files before every push, but it doesn't seem to make any changes
