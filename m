@@ -1,55 +1,73 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib/systems: Add IEEE longdouble format
-Date: Mon, 11 Aug 2025 13:43:42 +0000
-Message-ID: <432809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/systems: Add IEEE longdouble format
+Date: Mon, 11 Aug 2025 13:43:43 +0000
+Message-ID: <432809.patch.7425ef5eef9a@nixpkgs.nixlore.dev>
+In-Reply-To: <432809@nixpkgs.nixlore.dev>
+References: <432809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432809/commits/7425ef5eef9a013e5d062c01cc2dceb137b10003
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **lib/systems: Add IEEE longdouble format**
-- **python3Packages.numpy: fix cross compilation**
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ lib/systems/default.nix |  2 ++
+ lib/systems/parse.nix   | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 32 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432809
-base-commit: 30d4e931443bb585c8f14f624a6d27f2d232d284
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 60fa5832efa9..3312bbb95bc1 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -348,6 +348,8 @@ let
+ 
+         darwinArch = parse.darwinArch final.parsed.cpu;
+ 
++        IEEE_format = parse.IEEE_format final.parsed.cpu;
++
+         darwinPlatform =
+           if final.isMacOS then
+             "macos"
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index 0dfd91b7bb76..bbd01639fcc3 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -926,6 +926,36 @@ rec {
+ 
+   darwinArch = cpu: if cpu.name == "aarch64" then "arm64" else cpu.name;
+ 
++  IEEE_format =
++    cpu:
++    builtins.getAttr cpu.name {
++      "aarch64" = "binary64";
++      "armv5tel" = "binary64";
++      "armv6l" = "binary64";
++      "armv7a" = "binary64";
++      "armv7l" = "binary64";
++      "arm" = "binary64";
++      "arm64" = "binary128";
++      "avr" = "binary32";
++      "i686" = "x87_extended";
++      "loongarch64" = "binary64"; # not well documented; usually binary64
++      "m68k" = "binary64"; # classic m68k is big-endian
++      "microblaze" = "binary64";
++      "microblazeel" = "binary64";
++      "wasm32" = "binary64";
++      "mips" = "binary64";
++      "mips64" = "binary64";
++      "mips64el" = "binary64";
++      "mipsel" = "binary64";
++      "powerpc64" = "binary64"; # on modern Linux (POWER9+)
++      "powerpc64le" = "binary64"; # recent distros switched to IEEE quad
++      "riscv32" = "binary64";
++      "riscv64" = "binary64"; # if quad ext enabled; otherwise double
++      "s390" = "binary64";
++      "s390x" = "binary64";
++      "x86_64" = "x87_extended";
++    };
++
+   doubleFromSystem =
+     {
+       cpu,
