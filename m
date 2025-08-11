@@ -1,13 +1,13 @@
-From: "bdim404" <bdim404@users.noreply.github.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gemini-cli: 0.1.14 -> 0.1.18
-Date: Mon, 11 Aug 2025 02:48:33 +0000
-Message-ID: <432020.rc2265579700@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 03:05:53 +0000
+Message-ID: <432020.rc2265589960@nixpkgs.nixlore.dev>
 In-Reply-To: <432020.rc2265429488@nixpkgs.nixlore.dev>
 References: <432020@nixpkgs.nixlore.dev> <432020.rc2265429488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#discussion_r2265579700
-X-GitHub-Login: bdim404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#discussion_r2265589960
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,5 @@ Content-Transfer-Encoding: 8bit
 >      cp -r packages/core $out/share/gemini-cli/node_modules/@google/gemini-cli-core
 > +    cp -r packages/test-utils $out/share/gemini-cli/node_modules/@google/gemini-cli-test-utils
 
-@ljxfstorm @drupol I think we should not remove it, because this update may be temporary. After the official update patch is released, this test-utils will definitely not be removed. We cannot apply patches to every version.
+Yes, for this PR, we can remove the `cp` line for `test-utils`.
+My point is that many `devDependencies`-only packages are now being included, which bloats the final package size. Is there a good way to remove them all, or should we align with the current behavior of keeping them?
