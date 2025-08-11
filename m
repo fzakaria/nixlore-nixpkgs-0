@@ -1,30 +1,73 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v-analyzer: init at 0.0.6-unstable-2025-12-26
-Date: Fri, 08 Aug 2025 18:48:09 +0000
-Message-ID: <425973.rc2263777359@nixpkgs.nixlore.dev>
-In-Reply-To: <425973.patch.f159519e8362@nixpkgs.nixlore.dev>
-References: <425973@nixpkgs.nixlore.dev> <425973.patch.f159519e8362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] analyze-build, intercept-build, scan-build: init at 19.1.7
+Date: Mon, 11 Aug 2025 16:33:00 +0000
+Message-ID: <425936.c3175807497@nixpkgs.nixlore.dev>
+In-Reply-To: <425936@nixpkgs.nixlore.dev>
+References: <425936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425973#discussion_r2263777359
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425936#issuecomment-3175807497
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/v-/v-analyzer/package.nix b/pkgs/by-name/v-/v-analyzer/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    mkdir -p $out/bin
-> +    cp bin/v-analyzer $out/bin/
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "The @vlang language server, for all your editing needs like go-to-definition, code completion, type hints, and more";
+## `nixpkgs-review` result
 
-```suggestion
-    description = "@vlang language server, for all your editing needs like go-to-definition, code completion, type hints, and more";
-```
-Not start with the definite or an indefinite article.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 425936`
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/16886038355
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- analyze-build
+- intercept-build
+- python312Packages.libear
+- python312Packages.libscanbuild
+- python313Packages.libear
+- python313Packages.libscanbuild
+- scan-build-py
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- analyze-build
+- intercept-build
+- python312Packages.libear
+- python312Packages.libscanbuild
+- python313Packages.libear
+- python313Packages.libscanbuild
+- scan-build-py
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 7 packages built:
+
+- analyze-build
+- intercept-build
+- python312Packages.libear
+- python312Packages.libscanbuild
+- python313Packages.libear
+- python313Packages.libscanbuild
+- scan-build-py
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 7 packages built:
+
+- analyze-build
+- intercept-build
+- python312Packages.libear
+- python312Packages.libscanbuild
+- python313Packages.libear
+- python313Packages.libscanbuild
+- scan-build-py
