@@ -1,15 +1,27 @@
-From: "Sewer56" <Sewer56@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: add FHS support
-Date: Mon, 11 Aug 2025 08:58:53 +0000
-Message-ID: <431116.c3173830325@nixpkgs.nixlore.dev>
-In-Reply-To: <431116@nixpkgs.nixlore.dev>
-References: <431116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utpm: 0-unstable-2024-12-17 -> 0.2.0
+Date: Mon, 11 Aug 2025 09:23:08 +0000
+Message-ID: <431420.rc2266127745@nixpkgs.nixlore.dev>
+In-Reply-To: <431420.patch.bdb07037deb8@nixpkgs.nixlore.dev>
+References: <431420@nixpkgs.nixlore.dev> <431420.patch.bdb07037deb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431116#issuecomment-3173830325
-X-GitHub-Login: Sewer56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431420#discussion_r2266127745
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Although I'm not the person who's being replied to here- I have no objections in maintaining this. I use Avalonia at work, week in week out; which requires some of the FHS packages introduced here. So having some FHS wrapper is required for me on a daily basis. I'd rather just have a solution upstream others can also easily use than to maintain a FHS wrapper script in my own local repo instead)
+> diff --git a/pkgs/by-name/ut/utpm/package.nix b/pkgs/by-name/ut/utpm/package.nix
+> @@ -5,19 +5,19 @@
+> [...]
+> +  version = "0.2.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Thumuss";
+>      repo = "utpm";
+> -    rev = "6c2cabc8e7e696ea129f55aa7732a6be63bc2319";
+> -    hash = "sha256-uuET0BG2kBFEEWSSZ35h6+tnqTTjEHOP50GR3IkL+CE=";
+> +    tag = finalAttrs.version;
+
+Not sure if they retagged but it seems to be v0.2.0 now.
