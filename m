@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "mushrowan" <mushrowan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] structorizer: added gappsWrapperArgs
-Date: Mon, 11 Aug 2025 13:09:08 +0000
-Message-ID: <432244.merged.1754917748@nixpkgs.nixlore.dev>
-In-Reply-To: <432244@nixpkgs.nixlore.dev>
-References: <432244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/restic: add command option
+Date: Mon, 11 Aug 2025 13:24:02 +0000
+Message-ID: <432329.rc2266765594@nixpkgs.nixlore.dev>
+In-Reply-To: <432329.rc2266093737@nixpkgs.nixlore.dev>
+References: <432329@nixpkgs.nixlore.dev> <432329.rc2266093737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432244
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432329#discussion_r2266765594
+X-GitHub-Login: mushrowan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 824569659bb34f308d52f3beea32a88b8c9a5dd5.
+> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+> @@ -146,6 +146,19 @@ in
+> [...]
+> +              default = [ ];
+> +              description = ''
+> +                Command to pass to --stdin-from-command. If null or an empty array, and `paths`/`dynamicFilesFrom`
+> +                are also null, no backup command will be run.
+> +              '';
+> +              example = [
+> +                "sudo -u postgres pg_dumpall"
+> +                "/home/user/backup"
+
+actually i messed the example up, because i though the example section was for showcasing multiple examples haha - i'll fix this bit shortly, it should really be ["sudo" "-u" "postgres" "pg_dumpall"]
