@@ -1,30 +1,56 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: fix build of packages maintained by me
-Date: Mon, 11 Aug 2025 09:29:25 +0000
-Message-ID: <432634.rc2266141798@nixpkgs.nixlore.dev>
-In-Reply-To: <432634.rc2265492556@nixpkgs.nixlore.dev>
-References: <432634@nixpkgs.nixlore.dev> <432634.rc2265492556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddns-updater: Fix stuck-in-dns-resolver error
+Date: Mon, 11 Aug 2025 09:33:33 +0000
+Message-ID: <432758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432634#discussion_r2266141798
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432758
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2887,11 +2889,41 @@ with haskellLib;
-> [...]
-> 
-> -  proto3-wire = appendPatch (fetchpatch {
-> -    # https://github.com/awakesecurity/proto3-wire/pull/109
-> -    url = "https://github.com/awakesecurity/proto3-wire/commit/b32f3db6f8d36ea0708fb2f371f62d439ea45b42.patch";
-> -    hash = "sha256-EGFyk3XawU0+zk299WGwFKB2uW9eJrCDM6NgfIKWgRY=";
-> -  }) super.proto3-wire;
-> +  # QuickCheck <2.15
-> +  # Patching requires signing custom license
+The ddns-updater package is broken right now as it get's stuck in resolving the domain name. The root cause seems to be that this package is being tested with static compilation, which uses the go resolver. However in NixOS we do dynamic compilation which uses the glibc resolver. We can force go to use the go internal resolver by setting `GODEBUG = "netdns=go"` with a makeWrapper.
 
-Hmm I think I screwed up the phrasing.
-Getting PRs merged in the repo is what requires signing a custom license. 
-See https://github.com/google/proto-lens/pull/494#issuecomment-2445052395
-It's not that applying a patch requires a custom license... I think? This is really disruptive.
+## Things done
+
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432758
+base-commit: 511f6efea22457e60c162433865597890880de34
