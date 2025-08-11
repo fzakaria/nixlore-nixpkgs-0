@@ -1,87 +1,67 @@
-From: "Austin Butler" <austin@butler.lol>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/84] python3Packages.editdistance-s: remove
-Date: Mon, 11 Aug 2025 07:13:32 +0000
-Message-ID: <432727.patch.c90bf12fe4cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/84] trilium-next-desktop: 0.97.1 -> 0.97.2
+Date: Mon, 11 Aug 2025 07:13:33 +0000
+Message-ID: <432727.patch.416f2fa5c895@nixpkgs.nixlore.dev>
 In-Reply-To: <432727@nixpkgs.nixlore.dev>
 References: <432727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/c90bf12fe4cfd397f0204caa7e5dbe2610eff27b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432727/commits/416f2fa5c8958b91d208d05c862e15a181ebec62
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/editdistance-s/default.nix | 35 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 37 deletions(-)
- delete mode 100644 pkgs/development/python-modules/editdistance-s/default.nix
+ pkgs/by-name/tr/trilium-next-desktop/package.nix | 10 +++++-----
+ pkgs/by-name/tr/trilium-next-server/package.nix  |  6 +++---
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/editdistance-s/default.nix b/pkgs/development/python-modules/editdistance-s/default.nix
-deleted file mode 100644
-index a50fe7321dfc..000000000000
---- a/pkgs/development/python-modules/editdistance-s/default.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  pytestCheckHook,
--  cffi,
--}:
--
--buildPythonPackage rec {
--  pname = "editdistance-s";
--  version = "1.0.0";
--  format = "setuptools";
--
--  src = fetchFromGitHub {
--    owner = "asottile";
--    repo = "editdistance-s";
--    rev = "v${version}";
--    sha256 = "0w2qd5b6a3c3ahd0xy9ykq4wzqk0byqwdqrr26dyn8j2425j46lg";
--  };
--
--  propagatedNativeBuildInputs = [ cffi ];
--
--  propagatedBuildInputs = [ cffi ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  pythonImportsCheck = [ "editdistance_s" ];
--
--  meta = with lib; {
--    description = "Fast implementation of the edit distance (Levenshtein distance)";
--    homepage = "https://github.com/asottile/editdistance-s";
--    license = with licenses; [ mit ];
--    maintainers = with maintainers; [ austinbutler ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 63fc54d115f8..c545be2e4b11 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -230,6 +230,7 @@ mapAliases ({
-   dogpile_cache = dogpile-cache; # added 2021-10-28
-   dogpile-core = throw "dogpile-core is no longer maintained, use dogpile-cache instead"; # added 2021-11-20
-   dugong = throw "dugong is unmaintained since 2022 and has therefore been removed"; # added 2024-12-12
-+  editdistance-s = throw "editdistance-s has been removed since it was added solely for the identity package, which has moved on to ukkonen"; # added 2025-08-04
-   eebrightbox = throw "eebrightbox is unmaintained upstream and has therefore been removed"; # added 2022-02-03
-   EasyProcess = easyprocess; # added 2023-02-19
-   email_validator = email-validator; # added 2022-06-22
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c457a7041d67..4fbd9256b879 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4535,8 +4535,6 @@ self: super: with self; {
+diff --git a/pkgs/by-name/tr/trilium-next-desktop/package.nix b/pkgs/by-name/tr/trilium-next-desktop/package.nix
+index 292383aae9c7..08ecf72c2075 100644
+--- a/pkgs/by-name/tr/trilium-next-desktop/package.nix
++++ b/pkgs/by-name/tr/trilium-next-desktop/package.nix
+@@ -15,7 +15,7 @@
  
-   editdistance = callPackage ../development/python-modules/editdistance { };
+ let
+   pname = "trilium-next-desktop";
+-  version = "0.97.1";
++  version = "0.97.2";
  
--  editdistance-s = callPackage ../development/python-modules/editdistance-s { };
--
-   editdistpy = callPackage ../development/python-modules/editdistpy { };
+   triliumSource = os: arch: sha256: {
+     url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-v${version}-${os}-${arch}.zip";
+@@ -26,10 +26,10 @@ let
+   darwinSource = triliumSource "macos";
  
-   editor = callPackage ../development/python-modules/editor { };
+   # exposed like this for update.sh
+-  x86_64-linux.sha256 = "1lb1mp031pa4wg6wrp8l84vw1glmqc27l4gf85a47bi4b63das2l";
+-  aarch64-linux.sha256 = "1yrxk8q2aafgcvipwhkwmjidymwia0dgqnhchhngmris6zrbb3wj";
+-  x86_64-darwin.sha256 = "0d8li5h2rn3iyzxsbs4g7a98zzdn58x4iwhzvxcjxy7b6h4hldvg";
+-  aarch64-darwin.sha256 = "07r1rw84mlszr2bzjwz62lsy14j9xm22li2ksdc4ra93q58kmip1";
++  x86_64-linux.sha256 = "12ms6knzaawryf7qisfnj5fj7v1icvkq7r0fpw55aajm7y0mpmf0";
++  aarch64-linux.sha256 = "0qgvasic531crlckwqn8mm9aimm7kliab2y7i264k60pb8h5spmp";
++  x86_64-darwin.sha256 = "1dam3ig7z21vi6icd4ww46smgn4d7kis3r51h0r5cvi8mc9ahq1i";
++  aarch64-darwin.sha256 = "0wysa3kacxryv1g1rmqm4ikjv9hfp1bqjcv1yn8drsi80zscm4lj";
+ 
+   sources = {
+     x86_64-linux = linuxSource "x64" x86_64-linux.sha256;
+diff --git a/pkgs/by-name/tr/trilium-next-server/package.nix b/pkgs/by-name/tr/trilium-next-server/package.nix
+index 6ea019bf45f3..a8f92ae6f744 100644
+--- a/pkgs/by-name/tr/trilium-next-server/package.nix
++++ b/pkgs/by-name/tr/trilium-next-server/package.nix
+@@ -7,12 +7,12 @@
+ }:
+ 
+ let
+-  version = "0.97.1";
++  version = "0.97.2";
+ 
+   serverSource_x64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-x64.tar.xz";
+-  serverSource_x64.sha256 = "1y0ass5b3c8qx28b31x2h7i1rlvdyjimsklgjpv8d47micsg6m7z";
++  serverSource_x64.sha256 = "1zbi1jh2iib6wcaab0wdhb2rhslmn06dn22h28h8jjj5qjpbqqz0";
+   serverSource_arm64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-arm64.tar.xz";
+-  serverSource_arm64.sha256 = "12bnmbm1p98633xsyxq6rr05jl79bn820915a0gmq14np7vskhmp";
++  serverSource_arm64.sha256 = "1a6gnfprskq0cqvg625dazqq39h89d3g9rssdcyw7w0a7kw8nfrv";
+ 
+   serverSource =
+     if stdenv.hostPlatform.isx86_64 then
