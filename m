@@ -1,60 +1,53 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.20.0 -> 0.21.0
-Date: Tue, 12 Aug 2025 13:31:23 +0000
-Message-ID: <433093.c3179357889@nixpkgs.nixlore.dev>
-In-Reply-To: <433093@nixpkgs.nixlore.dev>
-References: <433093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fdroidserver: 2.4.0 -> 2.4.2
+Date: Tue, 12 Aug 2025 13:31:51 +0000
+Message-ID: <433095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433093#issuecomment-3179357889
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433095
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 433093`
-Commit: `f7b112347a372085decacd664d103c5372324320`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :x: 1 package failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- codex
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- codex
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `aarch64-linux`
-
-codex
-<pre>
-Caused by:
-  process didn't exit successfully: `rustc --crate-name starlark --edition=2021 /build/codex-0.21.0-vendor/starlark-0.13.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C linker-plugin-lto -C codegen-units=1 --warn=unexpected_cfgs --check-cfg 'cfg(rust_nightly)' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=4d6f911aa74c0210 -C extra-filename=-47abed023a6ccc12 --out-dir /build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps --target aarch64-unknown-linux-gnu -C linker=/nix/store/0r34311s7lka3iisjvhdaqpblqyk6g9f-gcc-wrapper-14.3.0/bin/cc -L dependency=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps -L dependency=/build/source/codex-rs/target/release/deps --extern allocative=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/liballocative-629b0a737ca61867.rmeta --extern anyhow=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libanyhow-02df3aa3f3a28a45.rmeta --extern bumpalo=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libbumpalo-b93fe6810735b157.rmeta --extern cmp_any=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcmp_any-33ea86f2b88eb641.rmeta --extern debugserver_types=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libdebugserver_types-ba52de53ee431d44.rmeta --extern derivative=/build/source/codex-rs/target/release/deps/libderivative-0eedb0a2f48bb4b9.so --extern derive_more=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libderive_more-e9f0a0835256d8f1.rmeta --extern display_container=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libdisplay_container-6a5a01523c4234b2.rmeta --extern dupe=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libdupe-d970bd4bded5bbb6.rmeta --extern either=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libeither-b3e0523d4453345b.rmeta --extern erased_serde=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/liberased_serde-b3b8ac98c0e247ed.rmeta --extern hashbrown=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libhashbrown-be0c5248529bc73e.rmeta --extern inventory=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libinventory-cdfbf74b48e85d8c.rmeta --extern itertools=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libitertools-6b05bc49e70b5b4b.rmeta --extern maplit=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libmaplit-87c5d424b5dcff26.rmeta --extern memoffset=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libmemoffset-19af23ddbe1dfe50.rmeta --extern num_bigint=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libnum_bigint-9c799e3d8bb1cc90.rmeta --extern num_traits=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libnum_traits-5f7a52145bb955f3.rmeta --extern once_cell=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libonce_cell-6b8c4d48ffb8e6f9.rmeta --extern paste=/build/source/codex-rs/target/release/deps/libpaste-23dbba869ea702cf.so --extern ref_cast=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libref_cast-e832c89f40705558.rmeta --extern regex=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libregex-ec4e50fc3f98e908.rmeta --extern rustyline=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/librustyline-5d681eb11c68e97e.rmeta --extern serde=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libserde-daec5ad1274f7da7.rmeta --extern serde_json=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libserde_json-34a4c5a40b8e3363.rmeta --extern starlark_derive=/build/source/codex-rs/target/release/deps/libstarlark_derive-32df5fda65158898.so --extern starlark_map=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libstarlark_map-19bcdc09a8905350.rmeta --extern starlark_syntax=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libstarlark_syntax-d46921c6f29f8ad4.rmeta --extern static_assertions=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libstatic_assertions-5232a725352209c0.rmeta --extern strsim=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libstrsim-0b85edc43f17674c.rmeta --extern textwrap=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libtextwrap-f35da3669c81f53e.rmeta --extern thiserror=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libthiserror-100e77bdd8143c25.rmeta --cap-lints allow -Cforce-frame-pointers=yes` (signal: 9, SIGKILL: kill)
-warning: build failed, waiting for other jobs to finish...
-
-thread 'main' panicked at cargo-auditable/src/rustc_wrapper.rs:109:39:
-called `Option::unwrap()` on a `None` value
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-error: could not compile `codex-tui` (bin "codex-tui")
-
-Caused by:
-  process didn't exit successfully: `/nix/store/h4qkq9lcfb696mxq2j6dqi7kvbaf5lbk-cargo-auditable-0.6.5/bin/cargo-auditable rustc --crate-name codex_tui --edition=2024 tui/src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=3 -C lto=fat -C codegen-units=1 '--deny=clippy::unwrap_used' '--deny=clippy::expect_used' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("vt100-tests"))' -C metadata=3ab0e61333c6a98d -C extra-filename=-e14989f90e84a6be --out-dir /build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps --target aarch64-unknown-linux-gnu -C linker=/nix/store/0r34311s7lka3iisjvhdaqpblqyk6g9f-gcc-wrapper-14.3.0/bin/cc -L dependency=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps -L dependency=/build/source/codex-rs/target/release/deps --extern anyhow=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libanyhow-02df3aa3f3a28a45.rlib --extern base64=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libbase64-1c278e15cf6aca3c.rlib --extern chrono=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libchrono-3cfdc0a934e79d3f.rlib --extern clap=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libclap-a308138bdba9a109.rlib --extern codex_ansi_escape=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcodex_ansi_escape-372783052c1b4a3d.rlib --extern codex_arg0=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcodex_arg0-ad5774d9aebb1635.rlib --extern codex_common=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcodex_common-ce5e8c4fa16f6dbc.rlib --extern codex_core=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcodex_core-83bb42191b481009.rlib --extern codex_file_search=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcodex_file_search-2725ba4e98e23146.rlib --extern codex_login=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcodex_login-94e1f3f6915f200a.rlib --extern codex_ollama=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcodex_ollama-a6e047ee5195a681.rlib --extern codex_tui=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcodex_tui-5a56f088ae9f0b13.rlib --extern color_eyre=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcolor_eyre-075c027a0af9d018.rlib --extern crossterm=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcrossterm-5ffd8779a114cfa3.rlib --extern diffy=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libdiffy-60f97b4729b29905.rlib --extern image=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libimage-bd38a52e6d2775ea.rlib --extern lazy_static=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/liblazy_static-0c4f20bfa51e4293.rlib --extern mcp_types=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libmcp_types-28f63606a2a25f1e.rlib --extern path_clean=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libpath_clean-13879607ad45289a.rlib --extern ratatui=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libratatui-8c9aaa84fe03473e.rlib --extern ratatui_image=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libratatui_image-b80c4235360238ad.rlib --extern regex_lite=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libregex_lite-1ecee72a2006c313.rlib --extern reqwest=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libreqwest-8d6dd47fd7b4c0c8.rlib --extern serde=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libserde-daec5ad1274f7da7.rlib --extern serde_json=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libserde_json-34a4c5a40b8e3363.rlib --extern shlex=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libshlex-33cd2b4affe0c290.rlib --extern strum=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libstrum-373e1b8ee126ba3f.rlib --extern strum_macros=/build/source/codex-rs/target/release/deps/libstrum_macros-91634f304ce3b9be.so --extern supports_color=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libsupports_color-14aacf4532f9d82c.rlib --extern textwrap=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libtextwrap-9485f109b6fb1d96.rlib --extern tokio=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libtokio-a65a0ea91c304aa3.rlib --extern tracing=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libtracing-02aad9aaaa2948d9.rlib --extern tracing_appender=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libtracing_appender-91a90234e67d7802.rlib --extern tracing_subscriber=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libtracing_subscriber-3b3ba6f39bf7f857.rlib --extern tui_input=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libtui_input-2712b183da4dbb53.rlib --extern tui_markdown=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libtui_markdown-9e8270cf44bbdbda.rlib --extern unicode_segmentation=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libunicode_segmentation-b4d8a0a8a2fa4798.rlib --extern unicode_width=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libunicode_width-063dde0da90afa46.rlib --extern uuid=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libuuid-c2e391a6dad9adff.rlib -Cforce-frame-pointers=yes -L native=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/build/tree-sitter-45994af0aa6d417c/out -L native=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/build/tree-sitter-bash-ea3a7f2e47778641/out -L native=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/build/onig_sys-40d954edb22c6ea1/out -L native=/nix/store/mcjp51nvbchqx54r6vhm718vjrdjb2a2-openssl-3.5.1/lib` (exit status: 101)
-
-thread 'main' panicked at cargo-auditable/src/rustc_wrapper.rs:109:39:
-called `Option::unwrap()` on a `None` value
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-error: could not compile `codex-exec` (bin "codex-exec")
-
-Caused by:
-  process didn't exit successfully: `/nix/store/h4qkq9lcfb696mxq2j6dqi7kvbaf5lbk-cargo-auditable-0.6.5/bin/cargo-auditable rustc --crate-name codex_exec --edition=2024 exec/src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=3 -C lto=fat -C codegen-units=1 '--deny=clippy::unwrap_used' '--deny=clippy::expect_used' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=00caff91e703842c -C extra-filename=-f77875041cc135ad --out-dir /build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps --target aarch64-unknown-linux-gnu -C linker=/nix/store/0r34311s7lka3iisjvhdaqpblqyk6g9f-gcc-wrapper-14.3.0/bin/cc -L dependency=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps -L dependency=/build/source/codex-rs/target/release/deps --extern anyhow=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libanyhow-02df3aa3f3a28a45.rlib --extern chrono=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libchrono-3cfdc0a934e79d3f.rlib --extern clap=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libclap-a308138bdba9a109.rlib --extern codex_arg0=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcodex_arg0-ad5774d9aebb1635.rlib --extern codex_common=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcodex_common-ce5e8c4fa16f6dbc.rlib --extern codex_core=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcodex_core-83bb42191b481009.rlib --extern codex_exec=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcodex_exec-a55b1df33d41d033.rlib --extern codex_ollama=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libcodex_ollama-a6e047ee5195a681.rlib --extern owo_colors=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libowo_colors-a2d9db8c26b6e0cf.rlib --extern serde_json=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libserde_json-34a4c5a40b8e3363.rlib --extern shlex=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libshlex-33cd2b4affe0c290.rlib --extern tokio=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libtokio-a65a0ea91c304aa3.rlib --extern tracing=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libtracing-02aad9aaaa2948d9.rlib --extern tracing_subscriber=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/deps/libtracing_subscriber-3b3ba6f39bf7f857.rlib -Cforce-frame-pointers=yes -L native=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/build/tree-sitter-45994af0aa6d417c/out -L native=/build/source/codex-rs/target/aarch64-unknown-linux-gnu/release/build/tree-sitter-bash-ea3a7f2e47778641/out -L native=/nix/store/mcjp51nvbchqx54r6vhm718vjrdjb2a2-openssl-3.5.1/lib` (exit status: 101)</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/433095
+base-commit: 6f2facfedf73cc46317586459e3b0e4d29e3468a
