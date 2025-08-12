@@ -1,32 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: fix source hash
-Date: Tue, 12 Aug 2025 20:49:31 +0000
-Message-ID: <433196.c3180981967@nixpkgs.nixlore.dev>
-In-Reply-To: <433196@nixpkgs.nixlore.dev>
-References: <433196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.6.18 -> 0.6.22
+Date: Tue, 12 Aug 2025 20:52:49 +0000
+Message-ID: <433087.merged.1755031969@nixpkgs.nixlore.dev>
+In-Reply-To: <433087@nixpkgs.nixlore.dev>
+References: <433087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433196#issuecomment-3180981967
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433087
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433196`
-Commit: `44aa23d6776af312676c1df4cc7b02224280f04d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ra-multiplex
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vimPlugins.YouCompleteMe
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
+Merged into master as e7a02c9b38772930c15fb3587af6329afbf569a8.
