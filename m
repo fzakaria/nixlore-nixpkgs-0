@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghcHEAD: 9.13.20250428 -> 9.15.20250805
-Date: Tue, 12 Aug 2025 12:33:02 +0000
-Message-ID: <431475.merged.1755001982@nixpkgs.nixlore.dev>
-In-Reply-To: <431475@nixpkgs.nixlore.dev>
-References: <431475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.96.2 -> 1.97
+Date: Tue, 12 Aug 2025 12:55:25 +0000
+Message-ID: <431466.c3179220124@nixpkgs.nixlore.dev>
+In-Reply-To: <431466@nixpkgs.nixlore.dev>
+References: <431466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431475
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431466#issuecomment-3179220124
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 09d584eab58d2baf2aa6bcfc23dd0421c7e28e3d.
+Closed in favor of https://github.com/NixOS/nixpkgs/pull/432970
