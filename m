@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syncthing-relay: 2.0.6 -> 2.0.8
-Date: Tue, 12 Aug 2025 09:09:48 +0000
-Message-ID: <433038.closed.1754989788@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 09:09:51 +0000
+Message-ID: <433038.reopened.1754989791@nixpkgs.nixlore.dev>
 In-Reply-To: <433038@nixpkgs.nixlore.dev>
 References: <433038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
