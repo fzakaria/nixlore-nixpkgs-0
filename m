@@ -1,27 +1,15 @@
-From: "sebimarkgraf" <sebimarkgraf@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grpc-health-probe: Init grpc-health-probe at 0.4.39
-Date: Tue, 12 Aug 2025 08:15:38 +0000
-Message-ID: <433020.rc2269068055@nixpkgs.nixlore.dev>
-In-Reply-To: <433020.rc2269030100@nixpkgs.nixlore.dev>
-References: <433020@nixpkgs.nixlore.dev> <433020.rc2269030100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.39.2 -> 0.39.3
+Date: Tue, 12 Aug 2025 08:17:11 +0000
+Message-ID: <432975.c3178231246@nixpkgs.nixlore.dev>
+In-Reply-To: <432975@nixpkgs.nixlore.dev>
+References: <432975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433020#discussion_r2269068055
-X-GitHub-Login: sebimarkgraf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432975#issuecomment-3178231246
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grpc-health-probe/package.nix b/pkgs/by-name/gr/grpc-health-probe/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +buildGoModule (finalAttrs: {
-> +  pname = "grpc-health-probe";
-> +  version = "0.4.39";
-> +  src = fetchFromGitHub {
-> +    owner = "grpc-ecosystem";
-> +    repo = "grpc-health-probe";
-> +    rev = "v${finalAttrs.version}";
-
-Now uses the tag
+@NixOS/nixpkgs-merge-bot merge
