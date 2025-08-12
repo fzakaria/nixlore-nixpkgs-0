@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "jankrynauw" <jankrynauw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua-unstable: 0.17.0-dev.1 -> 0.17.0-dev.2
-Date: Tue, 12 Aug 2025 15:20:41 +0000
-Message-ID: <431634.merged.1755012041@nixpkgs.nixlore.dev>
-In-Reply-To: <431634@nixpkgs.nixlore.dev>
-References: <431634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.1.14 -> 0.1.18
+Date: Tue, 12 Aug 2025 15:30:08 +0000
+Message-ID: <432020.c3179855941@nixpkgs.nixlore.dev>
+In-Reply-To: <432020@nixpkgs.nixlore.dev>
+References: <432020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431634
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432020#issuecomment-3179855941
+X-GitHub-Login: jankrynauw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17f89d34001c91d37ad29950b1f55b90d950da73.
+Just to understand, how long would it normally take for this (i.e. version 0.1.18) to reflect in the [package repository](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=gemini)?
