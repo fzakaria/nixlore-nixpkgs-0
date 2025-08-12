@@ -1,15 +1,19 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] dependency-track: 4.13.2 -> 4.13.3
-Date: Tue, 12 Aug 2025 07:18:13 +0000
-Message-ID: <432813.merged.1754983093@nixpkgs.nixlore.dev>
-In-Reply-To: <432813@nixpkgs.nixlore.dev>
-References: <432813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.mighttpd2: unbreak and adopt
+Date: Tue, 12 Aug 2025 07:19:46 +0000
+Message-ID: <432949.r3108915271@nixpkgs.nixlore.dev>
+In-Reply-To: <432949@nixpkgs.nixlore.dev>
+References: <432949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432813
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432949#pullrequestreview-3108915271
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as aa68d16c20fa0bc9f43fad423af5c40b990fdf6d.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
