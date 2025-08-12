@@ -1,32 +1,32 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: fix source hash
-Date: Tue, 12 Aug 2025 21:10:09 +0000
-Message-ID: <433196.c3181036680@nixpkgs.nixlore.dev>
-In-Reply-To: <433196@nixpkgs.nixlore.dev>
-References: <433196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antora-ui-default: deprecate phases
+Date: Tue, 12 Aug 2025 21:11:56 +0000
+Message-ID: <433193.r3112858751@nixpkgs.nixlore.dev>
+In-Reply-To: <433193@nixpkgs.nixlore.dev>
+References: <433193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433196#issuecomment-3181036680
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433193#pullrequestreview-3112858751
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM. I have also quickly tested that this package still works with this patch. The derivation output also seems to be the same.
 
-Command: `nixpkgs-review pr 433196`
-Commit: `44aa23d6776af312676c1df4cc7b02224280f04d`
+> ```diff
+> -  installPhase = ''
+> +  buildCommand = ''
+> ```
+I usually just override `buildPhase` and occasionally declare `runHook preBuild` and `runHook postBuild` instead of using `buildCommand`. Do you know what the idiomatic pattern is for overriding `buildPhase` and what should be done for other phases, like `installPhase`? Nixpkgs seems to overwhelmingly use `buildPhase` instead of `buildCommand`:
+```console
+$ git checkout --quiet e7a02c9b38772930c15fb3587af6329afbf569a8 # 2025-08-12
+$ rg '\<buildPhase =' | wc --lines
+1272
+$ rg '\<buildCommand =' | wc --lines
+258
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ra-multiplex
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vimPlugins.YouCompleteMe
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
+Reviewed-by: trueNAHO <trueNAHO@users.noreply.github.com>
