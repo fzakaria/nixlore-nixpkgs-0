@@ -1,15 +1,53 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] conman: init at 0.3.1
-Date: Tue, 12 Aug 2025 16:07:12 +0000
-Message-ID: <430136.c3180056053@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 16:09:12 +0000
+Message-ID: <430136.c3180069096@nixpkgs.nixlore.dev>
 In-Reply-To: <430136@nixpkgs.nixlore.dev>
 References: <430136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430136#issuecomment-3180056053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430136#issuecomment-3180069096
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, forgot one thing: new modules have to be mentioned in release notes (25.11 for now). Squash that change to the `init module` commit (given it's last, `git commit --amend --no-edit` would fit the best), so that the docs are populated simultaneously with the module init.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430136`
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16914308963
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- conman
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- conman
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
