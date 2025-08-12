@@ -1,27 +1,15 @@
-From: "frantathefranta" <frantathefranta@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] conman: init at 0.3.1
-Date: Tue, 12 Aug 2025 20:29:30 +0000
-Message-ID: <430136.rc2271144517@nixpkgs.nixlore.dev>
-In-Reply-To: <430136.rc2270466459@nixpkgs.nixlore.dev>
-References: <430136@nixpkgs.nixlore.dev> <430136.rc2270466459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons.anki-code-highlighter: init at 25.07.0
+Date: Tue, 12 Aug 2025 22:10:08 +0000
+Message-ID: <430278.c3181183423@nixpkgs.nixlore.dev>
+In-Reply-To: <430278@nixpkgs.nixlore.dev>
+References: <430278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430136#discussion_r2271144517
-X-GitHub-Login: frantathefranta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430278#issuecomment-3181183423
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/conman/package.nix b/pkgs/by-name/co/conman/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    freeipmi # For libipmiconsole.so.2
-> +    tcp_wrappers # For libwrap.so.0
-> +    expect # For conman/*.exp scripts
-> +  ];
-> +
-
-Added
+Please, when opening a PR to add a new package, provide a link and a short description of the said package in the PR's description.
