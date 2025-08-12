@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "tropf" <tropf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxmlxx3: run nix fmt
-Date: Tue, 12 Aug 2025 00:24:55 +0000
-Message-ID: <432956.c3177282147@nixpkgs.nixlore.dev>
-In-Reply-To: <432956@nixpkgs.nixlore.dev>
-References: <432956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inkscape-extensions.inkstitch: 3.1.0 -> 3.2.2
+Date: Tue, 12 Aug 2025 00:26:26 +0000
+Message-ID: <432955.c3177284142@nixpkgs.nixlore.dev>
+In-Reply-To: <432955@nixpkgs.nixlore.dev>
+References: <432955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432956#issuecomment-3177282147
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432955#issuecomment-3177284142
+X-GitHub-Login: tropf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well I was in the progress of opening a pr for it, but you were faster :sweat_smile:
+@ofborg eval
+
+I messed up the PR name >_< & the bot seems unhappy. Could anybody with more permissions than me poke it pls?
