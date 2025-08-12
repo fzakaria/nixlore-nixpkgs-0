@@ -1,60 +1,71 @@
-From: "Qusic" <Qusic@users.noreply.github.com>
+From: "Bang Lee" <qusicx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] slock, slstatus: migrate to by-name and minor improvements
-Date: Tue, 12 Aug 2025 02:49:08 +0000
-Message-ID: <432977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] slock: move config logic inside and allow more options
+Date: Tue, 12 Aug 2025 02:49:09 +0000
+Message-ID: <432977.patch.3d98b57f6576@nixpkgs.nixlore.dev>
+In-Reply-To: <432977@nixpkgs.nixlore.dev>
+References: <432977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432977/commits/3d98b57f6576953db686071c54d7213545bc8bb8
 X-GitHub-Login: Qusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-these changes are consistent with `dwm/package.nix`
-
-* migrate to `pkgs/by-name`
-* use `finalAttrs` instead of `rec`
-* remove `with lib`
-* ensure `conf`, `patches` and `extraLibs` configurable in `nixpkgs.config`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/misc/screensavers/slock/default.nix | 12 ++++++++----
+ pkgs/top-level/all-packages.nix          |  4 +---
+ 2 files changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432977
-base-commit: 7d6205385266d66267949756c6d59ec55031d09d
+diff --git a/pkgs/misc/screensavers/slock/default.nix b/pkgs/misc/screensavers/slock/default.nix
+index 235b9fac71a6..a8fbfe8f7b90 100644
+--- a/pkgs/misc/screensavers/slock/default.nix
++++ b/pkgs/misc/screensavers/slock/default.nix
+@@ -8,9 +8,10 @@
+   libXext,
+   libXrandr,
+   libxcrypt,
+-  # default header can be obtained from
+-  # https://git.suckless.org/slock/tree/config.def.h
+-  conf ? null,
++  config,
++  conf ? config.slock.conf or null,
++  patches ? config.slock.patches or [ ],
++  extraLibs ? config.slock.extraLibs or [ ],
+   # update script dependencies
+   gitUpdater,
+ }:
+@@ -30,7 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
+     libXext
+     libXrandr
+     libxcrypt
+-  ];
++  ]
++  ++ extraLibs;
+ 
+   installFlags = [ "PREFIX=$(out)" ];
+ 
+@@ -40,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
+     cp ${writeText "config.def.h" conf} config.def.h
+   '';
+ 
++  inherit patches;
++
+   makeFlags = [ "CC:=$(CC)" ];
+ 
+   passthru.updateScript = gitUpdater {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a7a5c9e0ecf..728233ea334d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15900,9 +15900,7 @@ with pkgs;
+ 
+   sane-frontends = callPackage ../applications/graphics/sane/frontends.nix { };
+ 
+-  slock = callPackage ../misc/screensavers/slock {
+-    conf = config.slock.conf or null;
+-  };
++  slock = callPackage ../misc/screensavers/slock { };
+ 
+   snscrape = with python3Packages; toPythonApplication snscrape;
+ 
