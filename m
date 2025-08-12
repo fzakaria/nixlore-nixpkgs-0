@@ -1,27 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"haskell.compiler.ghc981:_build_stage_2_?= =?utf-8?q?compiler_for_=E2=80=9Cnative_c=E2=80=A6?=
-Date: Tue, 12 Aug 2025 12:47:22 +0000
-Message-ID: <430983.rc2269732834@nixpkgs.nixlore.dev>
-In-Reply-To: <430983.rc2252110901@nixpkgs.nixlore.dev>
-References: <430983@nixpkgs.nixlore.dev> <430983.rc2252110901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] icestorm: 2020.12.04 -> 0-unstable-2025-06-03
+Date: Tue, 12 Aug 2025 13:19:11 +0000
+Message-ID: <430846.rc2269822184@nixpkgs.nixlore.dev>
+In-Reply-To: <430846.patch.bffa59d5bc77@nixpkgs.nixlore.dev>
+References: <430846@nixpkgs.nixlore.dev> <430846.patch.bffa59d5bc77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430983#discussion_r2269732834
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430846#discussion_r2269822184
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -132,10 +132,12 @@
-> [...]
-> +      # N. B. hadrian ignores this setting if it doesn't agree it's possible,
-> +      # i.e. when its cross-compiling setting is true. So while we could, in theory,
-> +      # build Stage2 if hostPlatform.canExecute targetPlatform, hadrian won't play
-> +      # ball (with make, Stage2 was built if hostPlatform.system == targetPlatform.system).
-> +      if stdenv.hostPlatform == stdenv.targetPlatform then
-> +        "Stage2" # native compiler
->        else
->          "Stage1" # cross compiler
+> diff --git a/pkgs/by-name/ic/icestorm/package.nix b/pkgs/by-name/ic/icestorm/package.nix
+> @@ -18,48 +19,50 @@
+>    usePyPy ? stdenv.hostPlatform.system == "x86_64-linux",
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "icestorm";
+> -  version = "2020.12.04";
+> +  version = "0-unstable-2025-06-03";
 
-I've drafted that up and will submit once we merge this PR. One thing to keep in mind is that we currently would set Stage1 when hadrian wouldn't e.g. in `pkgsLLVM` or `pkgsMusl.pkgsStatic` which brings us back to the trouble™.
+We should keep the last release name instead of 0
