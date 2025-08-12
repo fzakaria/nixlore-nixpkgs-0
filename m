@@ -1,35 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Move all stdenv lookups out of mkDerivation
-Date: Tue, 12 Aug 2025 15:42:52 +0000
-Message-ID: <431756.rc2270335309@nixpkgs.nixlore.dev>
-In-Reply-To: <431756.patch.7151ae1bcdc0@nixpkgs.nixlore.dev>
-References: <431756@nixpkgs.nixlore.dev> <431756.patch.7151ae1bcdc0@nixpkgs.nixlore.dev>
+Subject: Re: Where should DLLs be installed?
+Date: Tue, 12 Aug 2025 15:42:54 +0000
+Message-ID: <431820.c3179919325@nixpkgs.nixlore.dev>
+In-Reply-To: <431820@nixpkgs.nixlore.dev>
+References: <431820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431756#discussion_r2270335309
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431820#issuecomment-3179919325
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -173,6 +173,83 @@ let
-> [...]
-> +      ];
-> +  buildPlatformConfigureFlag = "--build=${buildPlatform.config}";
-> +  hostPlatformConfigureFlag = "--host=${hostPlatform.config}";
-> +  targetPlatformConfigureFlag = "--target=${targetPlatform.config}";
-> +  defaultConfigurePlatformsFlags =
-> +    optional (elem "build" defaultConfigurePlatforms) buildPlatformConfigureFlag
-> +    ++ optional (elem "host" defaultConfigurePlatforms) hostPlatformConfigureFlag
-> +    ++ optional (elem "target" defaultConfigurePlatforms) targetPlatformConfigureFlag;
+> I thought stub libraries, like .lib or .dll.a, were optional?
 
-I don't see a way for the `target` condition to be true, since (as I read it) `defaultConfigurePlatforms` will only contain `"host"` or `"build"` but never `"target"`.
+They are not required in reality, but it is "tradition" I guess you could say that they are required.
 
-I think this simplifies to:
-
-```suggestion
-  defaultConfigurePlatformsFlags = if useDefaultConfigurePlatforms then [ buildPlatformConfigureFlag hostPlatformConfigureFlag ] else [ ];
-```
-
-The code is copied and modified from a context where `configurePlatforms` might include "target" but in this context it's quite a bit simpler.
+They are not required with MinGW, and for LLVM-based toolchains it requires the frontend to put in some effort. In rustc this is called "raw-dylib". I'm unsure if Clang has this feature.
