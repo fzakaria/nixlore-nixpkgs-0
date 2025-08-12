@@ -1,47 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ast-grep: 0.39.2 -> 0.39.3
-Date: Tue, 12 Aug 2025 02:39:36 +0000
-Message-ID: <432975.patch.fd99ca3d1007@nixpkgs.nixlore.dev>
-In-Reply-To: <432975@nixpkgs.nixlore.dev>
-References: <432975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: 25.6.1 -> 25.8
+Date: Tue, 12 Aug 2025 02:41:13 +0000
+Message-ID: <432804.rc2268435444@nixpkgs.nixlore.dev>
+In-Reply-To: <432804.rc2268328091@nixpkgs.nixlore.dev>
+References: <432804@nixpkgs.nixlore.dev> <432804.rc2268328091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432975/commits/fd99ca3d10078f468274b7044bbc4332538132c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432804#discussion_r2268435444
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/ast-grep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/video/wivrn.nix b/nixos/modules/services/video/wivrn.nix
+> @@ -177,51 +159,59 @@ in
+> [...]
+> -            ProtectKernelTunables = true;
+> -            ProtectProc = "invisible";
+> -            ProtectSystem = "strict";
+> -            RemoveIPC = true;
+> -            RestrictNamespaces = true;
+> -            RestrictSUIDSGID = true;
+> -          };
+> +            PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = mkIf cfg.steam.importOXRRuntimes "1";
 
-diff --git a/pkgs/by-name/as/ast-grep/package.nix b/pkgs/by-name/as/ast-grep/package.nix
-index 9b970ad74afb..e513a7efa42b 100644
---- a/pkgs/by-name/as/ast-grep/package.nix
-+++ b/pkgs/by-name/as/ast-grep/package.nix
-@@ -11,13 +11,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ast-grep";
--  version = "0.39.2";
-+  version = "0.39.3";
- 
-   src = fetchFromGitHub {
-     owner = "ast-grep";
-     repo = "ast-grep";
-     tag = finalAttrs.version;
--    hash = "sha256-RfsBgxxb9Kd28hzDXNBNFEwpRchxt+VmSMwc2wRDuig=";
-+    hash = "sha256-oUVsfR5azu4i6irCQL1CXCWA8ygIHK+dpWC/grbkSyk=";
-   };
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm .cargo/config.toml
-   '';
- 
--  cargoHash = "sha256-5SDGkOeByG8SUQJH/89TLuEJeKcu9lu/ZKbudwCAM0o=";
-+  cargoHash = "sha256-BX5OAwIZzl9dm7ebw/zyJ2ICVpzCcHUVRTyUDMY4fH0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+That variable allows Steam to automatically discover OpenXR runtimes (WiVRn). We add it to the WiVRn service so it knows it's set and won't tell the user to add game launch arguments
