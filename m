@@ -1,38 +1,30 @@
-From: "clarkadamp" <clarkadamp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/oci-containers: deduplicate network list
-Date: Tue, 12 Aug 2025 12:23:28 +0000
-Message-ID: <427978.c3179101879@nixpkgs.nixlore.dev>
-In-Reply-To: <427978@nixpkgs.nixlore.dev>
-References: <427978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tev: 1.29 -> 2.5.2
+Date: Tue, 12 Aug 2025 13:20:32 +0000
+Message-ID: <428032.rc2269826065@nixpkgs.nixlore.dev>
+In-Reply-To: <428032.patch.f0fb6a65cf3b@nixpkgs.nixlore.dev>
+References: <428032@nixpkgs.nixlore.dev> <428032.patch.f0fb6a65cf3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427978#issuecomment-3179101879
-X-GitHub-Login: clarkadamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428032#discussion_r2269826065
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/by-name/te/tev/package.nix b/pkgs/by-name/te/tev/package.nix
+> @@ -1,55 +1,78 @@
+> [...]
+>      fetchSubmodules = true;
+> -    hash = "sha256-ke1T5nOrDoJilpfshAIAFWw/640Gm5OaxZ+ZakCevTs=";
+> +    hash = "sha256-RRGE/gEWaSwvbytmtR5fLAke8QqIeuYJQzwC++Z1bgc=";
+>    };
+>  
+> +  postPatch = lib.optionalString stdenv.hostPlatform.isLinux (
+> +    let
+> +      waylandLibPath = lib.makeLibraryPath [ wayland ];
 
-Wasn't sure if squashing was the right thing to do.
-
-Adam
-
-On Tue, Aug 12, 2025, 22:02 Sandro ***@***.***> wrote:
-
-> *SuperSandro2000* left a comment (NixOS/nixpkgs#427978)
-> <https://github.com/NixOS/nixpkgs/pull/427978#issuecomment-3179029692>
->
-> That is just named merge because of the last commit message. 😅 Next time
-> please squash and combine all the commits into one and rebase instead of
-> merging but I am just going to squash merge it.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/427978#issuecomment-3179029692>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/ABTIY3MIV3MCVYLAXFC73L33NHJVPAVCNFSM6AAAAACCH3YH2WVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZTCNZZGAZDSNRZGI>
-> .
-> You are receiving this because you authored the thread.Message ID:
-> ***@***.***>
->
+```suggestion
+      waylandLibPath = "${lib.getLib wayland}/lib";
+```
+otherwise we mangle a list to a string and adding something here would very likely break things
