@@ -1,95 +1,81 @@
 From: "Matt Rixman" <MatrixManAtYrService@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.merge-args: init at 0.1.5
-Date: Tue, 12 Aug 2025 17:23:14 +0000
-Message-ID: <433145.patch.e90b089065eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.britive: init at 2.25.0
+Date: Tue, 12 Aug 2025 17:23:15 +0000
+Message-ID: <433145.patch.46f15e98eb9e@nixpkgs.nixlore.dev>
 In-Reply-To: <433145@nixpkgs.nixlore.dev>
 References: <433145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433145/commits/e90b089065ebe9e6cfe58f8948e5132cff3c1533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433145/commits/46f15e98eb9eb4a421a6ac9aecce9c76d948489b
 X-GitHub-Login: MatrixManAtYrService
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |  6 +++
- .../python-modules/merge-args/default.nix     | 37 +++++++++++++++++++
+ .../python-modules/britive/default.nix        | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/merge-args/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/britive/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b14e97dbcd0c..9e7be31ce771 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15146,6 +15146,12 @@
-     github = "m1dugh";
-     githubId = 42266017;
-   };
-+  matrixman = {
-+    name = "Matt Rixman";
-+    email = "nixpkgs@matt.rixman.org";
-+    github = "MatrixManAtYrService";
-+    githubId = 5834582;
-+  };
-   ma27 = {
-     email = "maximilian@mbosch.me";
-     matrix = "@ma27:nicht-so.sexy";
-diff --git a/pkgs/development/python-modules/merge-args/default.nix b/pkgs/development/python-modules/merge-args/default.nix
+diff --git a/pkgs/development/python-modules/britive/default.nix b/pkgs/development/python-modules/britive/default.nix
 new file mode 100644
-index 000000000000..ee954489438c
+index 000000000000..683a95b48919
 --- /dev/null
-+++ b/pkgs/development/python-modules/merge-args/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/britive/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  pytestCheckHook,
-+  pytest-cov-stub,
++  requests,
++  jmespath,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "merge-args";
-+  version = "0.1.5";
++  pname = "britive";
++  version = "4.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Kwpolska";
-+    repo = "merge_args";
++    owner = "britive";
++    repo = "python-sdk";
 +    tag = "v${version}";
-+    hash = "sha256-e98nmg3OsSgUiLgqs4Z4O1vx/NdegX50BadFCzw9qtY=";
++    hash = "sha256-FHKcYcvaO0KTGmTVMcJNzG1Yw8O0a0OBhYZmiYFbo14=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov-stub
++  dependencies = [
++    requests
++    jmespath
 +  ];
 +
-+  pythonImportsCheck = [ "merge_args" ];
++  # Tests exist but require authentication/credentials to run
++  doCheck = false;
++
++  pythonImportsCheck = [ "britive" ];
 +
 +  meta = {
-+    description = "Merge signatures of two functions with Advanced Python Hackery";
-+    homepage = "https://github.com/Kwpolska/merge_args";
-+    license = lib.licenses.bsd3;
++    description = "A pure Python SDK for the Britive API";
++    homepage = "https://github.com/britive/python-sdk";
++    changelog = "https://github.com/britive/python-sdk/blob/main/CHANGELOG.md";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ matrixman ];
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 075037751fe6..8c7ad84e3e90 100644
+index 8c7ad84e3e90..d8259bb54560 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9104,6 +9104,8 @@ self: super: with self; {
+@@ -2114,6 +2114,8 @@ self: super: with self; {
  
-   merge3 = callPackage ../development/python-modules/merge3 { };
+   brian2 = callPackage ../development/python-modules/brian2 { };
  
-+  merge-args = callPackage ../development/python-modules/merge-args { };
++  britive = callPackage ../development/python-modules/britive { };
 +
-   mergecal = callPackage ../development/python-modules/mergecal { };
+   bring-api = callPackage ../development/python-modules/bring-api { };
  
-   mergedb = callPackage ../development/python-modules/mergedb { };
+   broadbean = callPackage ../development/python-modules/broadbean { };
