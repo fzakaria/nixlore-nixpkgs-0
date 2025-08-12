@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omnictl: 1.0.0 -> 1.0.1
-Date: Tue, 12 Aug 2025 13:33:51 +0000
-Message-ID: <433096.patch.082506362584@nixpkgs.nixlore.dev>
-In-Reply-To: <433096@nixpkgs.nixlore.dev>
-References: <433096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/minfeatures: init from minver.nix
+Date: Tue, 12 Aug 2025 13:36:10 +0000
+Message-ID: <433057.c3179374842@nixpkgs.nixlore.dev>
+In-Reply-To: <433057@nixpkgs.nixlore.dev>
+References: <433057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433096/commits/08250636258439fee907428861401f7ba03d999f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433057#issuecomment-3179374842
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/om/omnictl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Yes, Zstandard was backported late. I believe there are other backported things in 2.3 that aren’t in 2.4, though, like structured attributes stuff.
 
-diff --git a/pkgs/by-name/om/omnictl/package.nix b/pkgs/by-name/om/omnictl/package.nix
-index 3cc17fe2e573..50b205d414dc 100644
---- a/pkgs/by-name/om/omnictl/package.nix
-+++ b/pkgs/by-name/om/omnictl/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "omnictl";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "omni";
-     rev = "v${version}";
--    hash = "sha256-3RQEj8fJ5SvGw0IsmS1OVD3+5AVqiWdoRc8SnpaErTQ=";
-+    hash = "sha256-T7sX3mIZl361tyG0q/diMakRFAMi7wtiJLfv5VeVHSg=";
-   };
- 
--  vendorHash = "sha256-lo8rxIATJaKlocY6fv98bLGSJzYeQboZZRA4Wucz6PI=";
-+  vendorHash = "sha256-MdWEMUAAUH4cEyKnANLax05h6ZuhBIXEvOnJ1qOxvWE=";
- 
-   ldflags = [
-     "-s"
+(The cache doesn’t actually use Zstandard yet, so I think no practical compat break even though a declared one. It’s worth noting that the versions of NixOS old enough to ship with 2.3 don’t support it, though, so in terms of “long eval‐compatibility timeline” it’s effectively a 2.4 requirement.)
