@@ -1,60 +1,32 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] tests.buildenv: test name/pname/version handling
-Date: Tue, 12 Aug 2025 00:20:37 +0000
-Message-ID: <432957.patch.cf7ebfa6ae07@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] buildEnv: specify extraPathsFrom a string as expected by the builder
+Date: Tue, 12 Aug 2025 00:20:38 +0000
+Message-ID: <432957.patch.c42757764ca0@nixpkgs.nixlore.dev>
 In-Reply-To: <432957@nixpkgs.nixlore.dev>
 References: <432957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/cf7ebfa6ae07f9f85476db53522679c16b904750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/c42757764ca0fcfb190a535a92fd04111f331a4a
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verify that:
-- `name` argument is used directly as the derivation name
-- `pname` + `version` composes into the derivation name
-- Omitting all three triggers the buildEnv-specific assertion
-
-The assertion test uses `builtins.tryEval` + `builtins.seq` to force evaluation of .drvPath and confirm it throws.
+Specify `extraPathsFrom` as a string using `lib.optionalString` instead of a singleton list using `lib.optional` to align with the current behavior of the Perl build script.
 ---
- pkgs/test/buildenv.nix | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+ pkgs/build-support/buildenv/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/test/buildenv.nix b/pkgs/test/buildenv.nix
-index 855578e2ae7d..ff025d0370df 100644
---- a/pkgs/test/buildenv.nix
-+++ b/pkgs/test/buildenv.nix
-@@ -15,7 +15,30 @@ let
-     };
-   };
- 
--  tests = { };
-+  tests-name = {
-+    testNameFromNameArg = {
-+      expr =
-+        (buildEnv {
-+          name = "test-env";
-+          paths = [ ];
-+        }).name;
-+      expected = "test-env";
-+    };
-+
-+    testNameFromPnameVersion = {
-+      expr =
-+        (buildEnv {
-+          pname = "test-env";
-+          version = "1.0";
-+          paths = [ ];
-+        }).name;
-+      expected = "test-env-1.0";
-+    };
-+
-+    testMissingNameThrows = testingThrow (buildEnv { paths = [ ]; }).drvPath;
-+  };
-+
-+  tests = tests-name;
- in
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
+diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
+index e694a9b838e1..0f95f118d4bf 100644
+--- a/pkgs/build-support/buildenv/default.nix
++++ b/pkgs/build-support/buildenv/default.nix
+@@ -109,7 +109,7 @@ lib.makeOverridable (
+           ;
+         pathsToLinkJSON = builtins.toJSON pathsToLink;
+         pkgs = builtins.toJSON chosenOutputs;
+-        extraPathsFrom = lib.optional includeClosures (writeClosure pathsForClosure);
++        extraPathsFrom = lib.optionalString includeClosures (writeClosure pathsForClosure);
+         preferLocalBuild = true;
+         allowSubstitutes = false;
+         # XXX: The size is somewhat arbitrary
