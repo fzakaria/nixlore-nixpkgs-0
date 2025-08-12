@@ -1,95 +1,60 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/20] tests.buildenv: init test harness
-Date: Tue, 12 Aug 2025 00:20:36 +0000
-Message-ID: <432957.patch.d63fab02b08c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/20] tests.buildenv: test name/pname/version handling
+Date: Tue, 12 Aug 2025 00:20:37 +0000
+Message-ID: <432957.patch.cf7ebfa6ae07@nixpkgs.nixlore.dev>
 In-Reply-To: <432957@nixpkgs.nixlore.dev>
 References: <432957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/d63fab02b08c35eeb35ba21d2123a21df35daa06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/cf7ebfa6ae07f9f85476db53522679c16b904750
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an eval-time test harness for buildEnv following the pattern established by `tests.overriding`.
-Uses `lib.runTests` to compare expr/expected pairs, and the buildCommand reports pass/fail.
+Verify that:
+- `name` argument is used directly as the derivation name
+- `pname` + `version` composes into the derivation name
+- Omitting all three triggers the buildEnv-specific assertion
 
-No tests yet; subsequent commits add them individually.
+The assertion test uses `builtins.tryEval` + `builtins.seq` to force evaluation of .drvPath and confirm it throws.
 ---
- pkgs/test/buildenv.nix | 52 ++++++++++++++++++++++++++++++++++++++++++
- pkgs/test/default.nix  |  2 ++
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/test/buildenv.nix
+ pkgs/test/buildenv.nix | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/test/buildenv.nix b/pkgs/test/buildenv.nix
-new file mode 100644
-index 000000000000..855578e2ae7d
---- /dev/null
+index 855578e2ae7d..ff025d0370df 100644
+--- a/pkgs/test/buildenv.nix
 +++ b/pkgs/test/buildenv.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  pkgs,
-+  stdenvNoCC,
-+}:
-+
-+let
-+  inherit (pkgs) buildEnv;
-+
-+  testingThrow = expr: {
-+    expr = (builtins.tryEval (builtins.seq expr "didn't throw"));
-+    expected = {
-+      success = false;
-+      value = false;
+@@ -15,7 +15,30 @@ let
+     };
+   };
+ 
+-  tests = { };
++  tests-name = {
++    testNameFromNameArg = {
++      expr =
++        (buildEnv {
++          name = "test-env";
++          paths = [ ];
++        }).name;
++      expected = "test-env";
 +    };
++
++    testNameFromPnameVersion = {
++      expr =
++        (buildEnv {
++          pname = "test-env";
++          version = "1.0";
++          paths = [ ];
++        }).name;
++      expected = "test-env-1.0";
++    };
++
++    testMissingNameThrows = testingThrow (buildEnv { paths = [ ]; }).drvPath;
 +  };
 +
-+  tests = { };
-+in
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  __structuredAttrs = true;
-+  name = "test-buildenv";
-+  passthru = {
-+    inherit tests;
-+    failures = lib.runTests finalAttrs.passthru.tests;
-+  };
-+  testResults = lib.mapAttrs (_: test: test.expr == test.expected) finalAttrs.passthru.tests;
-+  buildCommand = ''
-+    touch $out
-+    for testName in "''${!testResults[@]}"; do
-+      if [[ -n "''${testResults[$testName]}" ]]; then
-+        echo "$testName success"
-+      else
-+        echo "$testName fail"
-+      fi
-+    done
-+  ''
-+  + lib.optionalString (lib.any (v: !v) (lib.attrValues finalAttrs.testResults)) ''
-+    {
-+      echo "ERROR: tests.buildenv: Encountering failed tests."
-+      for testName in "''${!testResults[@]}"; do
-+        if [[ -z "''${testResults[$testName]}" ]]; then
-+          echo "- $testName"
-+        fi
-+      done
-+      echo "To inspect the expected and actual result, "
-+      echo '  evaluate `tests.buildenv.tests.''${testName}`.'
-+    } >&2
-+    exit 1
-+  '';
-+})
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index acd0982ed5f8..64f38efb5c2b 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -183,6 +183,8 @@ in
++  tests = tests-name;
+ in
  
-   nixosOptionsDoc = recurseIntoAttrs (callPackage ../../nixos/lib/make-options-doc/tests.nix { });
- 
-+  buildenv = callPackage ./buildenv.nix { };
-+
-   overriding = callPackage ./overriding.nix { };
- 
-   texlive = recurseIntoAttrs (callPackage ./texlive { });
+ stdenvNoCC.mkDerivation (finalAttrs: {
