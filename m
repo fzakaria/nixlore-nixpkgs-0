@@ -1,53 +1,42 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncthing: 1.30.0 -> 2.0.0
-Date: Tue, 12 Aug 2025 21:40:06 +0000
-Message-ID: <433212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncthing: 1.30.0 -> 2.0.0
+Date: Tue, 12 Aug 2025 21:40:07 +0000
+Message-ID: <433212.patch.e0efa34cbaa3@nixpkgs.nixlore.dev>
+In-Reply-To: <433212@nixpkgs.nixlore.dev>
+References: <433212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433212/commits/e0efa34cbaa30e03759c0d0aaa80d5b4543f1f86
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/networking/syncthing/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433212
-base-commit: 233940265bed33ea738f337ff8d4b1fe93347307
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index 09827ae5c663..6f5b2d764847 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -19,16 +19,16 @@ let
+     }:
+     buildGoModule rec {
+       pname = stname;
+-      version = "1.30.0";
++      version = "2.0.0";
+ 
+       src = fetchFromGitHub {
+         owner = "syncthing";
+         repo = "syncthing";
+         tag = "v${version}";
+-        hash = "sha256-GKyzJ2kzs2h/tfb3StSleGBofiKk6FwVcSkCjsJRvRY=";
++        hash = "sha256-2gcD3p1os2zr5mMU+NLHrXUI6sIKGf7bhFFYwr4HlMk=";
+       };
+ 
+-      vendorHash = "sha256-Soky/3wEmP1QRy8xfL68sTHi3CSl4nbCINmG0DY2Qys=";
++      vendorHash = "sha256-lNdha5qg9vzkjlzXQq7ULW68nMwFRfL1DH1TrLoPw6c=";
+ 
+       nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+         # Recent versions of macOS seem to require binaries to be signed when
