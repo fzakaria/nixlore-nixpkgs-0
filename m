@@ -1,15 +1,15 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sebaubuntu-libs: init at 1.5.0-unstable-2025-07-25
-Date: Tue, 12 Aug 2025 08:20:00 +0000
-Message-ID: <433029.c3178242405@nixpkgs.nixlore.dev>
-In-Reply-To: <433029@nixpkgs.nixlore.dev>
-References: <433029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.canary: 2025.1.3.3 -> 2025.1.3.4
+Date: Tue, 12 Aug 2025 08:20:18 +0000
+Message-ID: <433019.merged.1754986818@nixpkgs.nixlore.dev>
+In-Reply-To: <433019@nixpkgs.nixlore.dev>
+References: <433019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433029#issuecomment-3178242405
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433019
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related PR: https://github.com/NixOS/nixpkgs/pull/433030
+Merged into master as 85e76ee5f834d2147d18d8797cad080627f02958.
