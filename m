@@ -1,42 +1,31 @@
 From: "Michaili K" <git@michaili.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libtas: Fix "Could not import symbol XIGetSelectedEvents" error on X11
-Date: Tue, 12 Aug 2025 15:36:41 +0000
-Message-ID: <433123.patch.6664ef393b5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] libtas: Fix movie encode failing to capture audio
+Date: Tue, 12 Aug 2025 15:36:42 +0000
+Message-ID: <433123.patch.4c90a4483206@nixpkgs.nixlore.dev>
 In-Reply-To: <433123@nixpkgs.nixlore.dev>
 References: <433123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433123/commits/6664ef393b5b513d03a157179127df06784e4f2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433123/commits/4c90a4483206cc09d5ea11eb44448689e9c9ab0f
 X-GitHub-Login: MichailiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+libTAS requires libswresample to capture & encode audio of an application. Otherwise, the end result would be a silent recording.
 ---
- pkgs/by-name/li/libtas/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/li/libtas/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/li/libtas/package.nix b/pkgs/by-name/li/libtas/package.nix
-index 4cf7e7943462..bf2ec36e9cf9 100644
+index bf2ec36e9cf9..2394665fef29 100644
 --- a/pkgs/by-name/li/libtas/package.nix
 +++ b/pkgs/by-name/li/libtas/package.nix
-@@ -10,6 +10,7 @@
-   ffmpeg,
-   lua5_4,
-   qt5,
-+  xorg,
-   file,
-   binutils,
-   makeDesktopItem,
-@@ -66,6 +67,11 @@ stdenv.mkDerivation (finalAttrs: {
-           ffmpeg
+@@ -70,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --suffix LD_LIBRARY_PATH : ${
+         lib.makeLibraryPath [
+           xorg.libXi
++          ffmpeg.lib
          ]
        } \
-+      --suffix LD_LIBRARY_PATH : ${
-+        lib.makeLibraryPath [
-+          xorg.libXi
-+        ]
-+      } \
        --set-default LIBTAS_SO_PATH $out/lib/libtas.so
-   '';
- 
