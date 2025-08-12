@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: radicale: Should be packaged as Python library, rather than application, to allow adding plugins
-Date: Tue, 12 Aug 2025 15:43:33 +0000
-Message-ID: <433040.c3179922071@nixpkgs.nixlore.dev>
-In-Reply-To: <433040@nixpkgs.nixlore.dev>
-References: <433040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starpls: 0.1.21 -> 0.1.22-unstable-2025-12-30
+Date: Tue, 12 Aug 2025 15:44:38 +0000
+Message-ID: <432618.rc2270343316@nixpkgs.nixlore.dev>
+In-Reply-To: <432618.rc2269800802@nixpkgs.nixlore.dev>
+References: <432618@nixpkgs.nixlore.dev> <432618.rc2269800802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433040#issuecomment-3179922071
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432618#discussion_r2270343316
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It should be a Python package
+> diff --git a/pkgs/by-name/st/starpls/package.nix b/pkgs/by-name/st/starpls/package.nix
+> @@ -5,19 +5,22 @@
+> [...]
+>  }:
+> +let
+> +  commit = "db21acd3cb24893315dd601484c7d40689589e9a";
+> +in
+>  rustPlatform.buildRustPackage (finalAttrs: {
+>    pname = "starpls";
+> -  version = "0.1.21";
+> +  version = "0.1.22+${lib.strings.substring 0 5 commit}";
 
-No need for that. It only needs to provide `passthru.withPlugins`, see e.g. the poetry package.
+https://semver.org/ says you can also do + for the build commit too but okay.
