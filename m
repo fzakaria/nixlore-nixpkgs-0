@@ -1,15 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] the-legend-of-edgar: fix cross
-Date: Tue, 12 Aug 2025 16:28:41 +0000
-Message-ID: <428875.reopened.1755016121@nixpkgs.nixlore.dev>
-In-Reply-To: <428875@nixpkgs.nixlore.dev>
-References: <428875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.4.4 -> 3.5.0
+Date: Tue, 12 Aug 2025 16:33:26 +0000
+Message-ID: <428667.c3180150724@nixpkgs.nixlore.dev>
+In-Reply-To: <428667@nixpkgs.nixlore.dev>
+References: <428667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428875
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428667#issuecomment-3180150724
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428667`
+Commit: `7b787be4ec86ec6e0a75e0f10ec19e218bf5d8e4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- traefik
