@@ -1,49 +1,20 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] process-compose: 1.64.1 -> 1.73.0
-Date: Tue, 12 Aug 2025 00:14:50 +0000
-Message-ID: <432850.c3177267684@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 00:16:49 +0000
+Message-ID: <432850.c3177270489@nixpkgs.nixlore.dev>
 In-Reply-To: <432850@nixpkgs.nixlore.dev>
 References: <432850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432850#issuecomment-3177267684
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432850#issuecomment-3177270489
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 432850`
-
-Logs: https://github.com/MisileLab/nixpkgs-review-gha/actions/runs/16895309570
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- process-compose
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- process-compose
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- process-compose
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- process-compose
+```
+ error: hash mismatch in fixed-output derivation '/nix/store/apz095cscbdmdznargqr05l0q2g7pibs-source.drv':
+         specified: sha256-fV0yuANSZyJlPGZ/nt5q9Bz6ps5bKM8gtLmNmfPMMoU=
+            got:    sha256-oqScez+Ms01/TyGo3HmhtEgofIbpLqQtEyQH6kxVGrw=
+```
+Unreproducible package?
