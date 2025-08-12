@@ -1,55 +1,55 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-tools: fix darwin build
-Date: Tue, 12 Aug 2025 04:23:00 +0000
-Message-ID: <432989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-tools: fix darwin build
+Date: Tue, 12 Aug 2025 04:23:01 +0000
+Message-ID: <432989.patch.dcccb48965b2@nixpkgs.nixlore.dev>
+In-Reply-To: <432989@nixpkgs.nixlore.dev>
+References: <432989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432989/commits/dcccb48965b284b36e7fd03c529ce181abf2d51c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #432988
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/misc/android-tools/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432989
-base-commit: 19a49185a25905a0e19565ec9ad7ce13988619d2
+diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
+index 2fae172c1649..80fff7f02859 100644
+--- a/pkgs/tools/misc/android-tools/default.nix
++++ b/pkgs/tools/misc/android-tools/default.nix
+@@ -35,10 +35,10 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     (fetchpatch2 {
+-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/android-tools/-/raw/dd0234790b42b48567b64a3024fc2ec6c7ab6c21/android-tools-35.0.2-fix-protobuf-30.0-compilation.patch";
++      url = "https://raw.githubusercontent.com/nmeum/android-tools/0c4d79943e23785589ce1881cbb5a9bc76d64d9b/patches/extras/0003-extras-libjsonpb-Fix-incompatibility-with-protobuf-v.patch";
+       stripLen = 1;
+       extraPrefix = "vendor/extras/";
+-      hash = "sha256-WSfU+0XIrxxlCjAIR49l9JvX9C6xCXirhLFHMMvNmJk=";
++      hash = "sha256-PO6ZKP54ri2ujVa/uFXgMy/zMQjjIo4e/EPW2Cu6a1Q=";
+     })
+   ];
+ 
+@@ -58,8 +58,8 @@ stdenv.mkDerivation rec {
+     zstd
+     pcre2
+     fmt
+-    udev
+-  ];
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ udev ];
+   propagatedBuildInputs = [ pythonEnv ];
+ 
+   preConfigure = ''
+@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     (lib.cmakeBool "CMAKE_FIND_PACKAGE_PREFER_CONFIG" true)
+     (lib.cmakeBool "protobuf_MODULE_COMPATIBLE" true)
+-    (lib.cmakeBool "ANDROID_TOOLS_LIBUSB_ENABLE_UDEV" true)
++    (lib.cmakeBool "ANDROID_TOOLS_LIBUSB_ENABLE_UDEV" stdenv.hostPlatform.isLinux)
+     (lib.cmakeBool "ANDROID_TOOLS_USE_BUNDLED_LIBUSB" true)
+   ];
+ 
