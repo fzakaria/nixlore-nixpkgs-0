@@ -1,12 +1,12 @@
 From: "jaschutte" <jaschutte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mphidflash: init at version 1.8
-Date: Tue, 12 Aug 2025 09:35:42 +0000
-Message-ID: <426213.rc2269279262@nixpkgs.nixlore.dev>
-In-Reply-To: <426213.rc2263773786@nixpkgs.nixlore.dev>
-References: <426213@nixpkgs.nixlore.dev> <426213.rc2263773786@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 09:35:52 +0000
+Message-ID: <426213.rc2269279690@nixpkgs.nixlore.dev>
+In-Reply-To: <426213.rc2263774340@nixpkgs.nixlore.dev>
+References: <426213@nixpkgs.nixlore.dev> <426213.rc2263774340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426213#discussion_r2269279262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426213#discussion_r2269279690
 X-GitHub-Login: jaschutte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/mp/mphidflash/package.nix b/pkgs/by-name/mp/mphidflash/package.nix
 > @@ -0,0 +1,40 @@
 > [...]
-> +    mkdir -p $out/bin
-> +    cp binaries/mphidflash-1.8-linux-64 $out/bin/mphidflash
+> +  pname = "mphidflash";
+> +  version = "1.8-unstable-2020-05-05";
 > +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "'mphidflash' is a simple command-line tool for communicating with Microchips USB HID-Bootloader and downloading new firmware.";
+> +  src = fetchFromGitHub {
+> +    owner = "AdamLaurie";
+> +    repo = "mphidflash";
+> +    rev = "d65bedd3f564a5d91b29e06b4a5885c32780acc5";
+> +    sha256 = "sha256-akQjkkbGxkurBifTZuI+iVs8O2i8MM0LgMUYztg5hzE=";
 
-Thanks for the feedback! I implemented the change.
+Done!
