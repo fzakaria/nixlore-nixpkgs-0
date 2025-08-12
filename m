@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draupnir: 2.5.1 -> 2.6.0
-Date: Tue, 12 Aug 2025 19:20:47 +0000
-Message-ID: <433167.c3180690220@nixpkgs.nixlore.dev>
-In-Reply-To: <433167@nixpkgs.nixlore.dev>
-References: <433167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos-install: add root directory ownership check"
+Date: Tue, 12 Aug 2025 19:25:29 +0000
+Message-ID: <433174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433167#issuecomment-3180690220
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433174
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you running the nixos test?
+Reverts NixOS/nixpkgs#432399
 
-Did just now, they're green.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433174
+base-commit: 44337b80af8a217d2ef77a5a89b68877ec7758d4
