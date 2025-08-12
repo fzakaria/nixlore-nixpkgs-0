@@ -1,15 +1,17 @@
-From: "GiyoMoon" <GiyoMoon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-08-04 -> 2025-08-11
-Date: Tue, 12 Aug 2025 09:26:46 +0000
-Message-ID: <432742.c3178513515@nixpkgs.nixlore.dev>
-In-Reply-To: <432742@nixpkgs.nixlore.dev>
-References: <432742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/eval: fix compare job not running
+Date: Tue, 12 Aug 2025 09:27:45 +0000
+Message-ID: <433043.c3178516595@nixpkgs.nixlore.dev>
+In-Reply-To: <433043@nixpkgs.nixlore.dev>
+References: <433043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432742#issuecomment-3178513515
-X-GitHub-Login: GiyoMoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433043#issuecomment-3178516595
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm facing the same issue. When I try to build my flake it throws a hash mismatch for rust-analyzer-unwrapped. I'm on 5a983011e0f4b3b286aaa73e011ce32b1449a528 (latest `nixpkgs-unstable`)
+> I didn't test the case with `versions` running, will do so later. For now, this fixes all regular PRs.
+
+Tested this as well, worked in my test case. So should be good now.
