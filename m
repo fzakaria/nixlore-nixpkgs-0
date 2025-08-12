@@ -1,88 +1,55 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "0xeae3f7c0" <0xeae3f7c0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] draupnir: 2.5.1 -> 2.6.0
-Date: Tue, 12 Aug 2025 18:52:54 +0000
-Message-ID: <433167.patch.902dad9e4ae3@nixpkgs.nixlore.dev>
-In-Reply-To: <433167@nixpkgs.nixlore.dev>
-References: <433167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pass2csv: fix meta.homepage url
+Date: Tue, 12 Aug 2025 18:53:13 +0000
+Message-ID: <433168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433167/commits/902dad9e4ae3514292aa2e46602743c00ce42ec2
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433168
+X-GitHub-Login: 0xeae3f7c0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/the-draupnir-project/Draupnir/releases/tag/v2.6.0
----
- pkgs/by-name/dr/draupnir/hashes.json  | 2 +-
- pkgs/by-name/dr/draupnir/package.json | 7 ++++---
- pkgs/by-name/dr/draupnir/package.nix  | 4 ++--
- 3 files changed, 7 insertions(+), 6 deletions(-)
+The previous homepage URL pointed to a deprecated GitHub repo.
 
-diff --git a/pkgs/by-name/dr/draupnir/hashes.json b/pkgs/by-name/dr/draupnir/hashes.json
-index 65029021dbf3..25bf893bf38c 100644
---- a/pkgs/by-name/dr/draupnir/hashes.json
-+++ b/pkgs/by-name/dr/draupnir/hashes.json
-@@ -1,3 +1,3 @@
- {
--  "yarn_offline_cache_hash": "sha256-sHvkDzOoRo9Lz4ynNX5vrejOwKBVIzJeVqJzs8M39vA="
-+  "yarn_offline_cache_hash": "sha256-xB9SKCM9m2LotwxIzGgT72mLgrDW2spqvR5VoyexIAA="
- }
-diff --git a/pkgs/by-name/dr/draupnir/package.json b/pkgs/by-name/dr/draupnir/package.json
-index bcafd3977f54..5cbbdbf553c8 100644
---- a/pkgs/by-name/dr/draupnir/package.json
-+++ b/pkgs/by-name/dr/draupnir/package.json
-@@ -1,6 +1,6 @@
- {
-   "name": "draupnir",
--  "version": "2.5.1",
-+  "version": "2.6.0",
-   "description": "A moderation tool for Matrix",
-   "main": "lib/index.js",
-   "repository": "https://github.com/the-draupnir-project/Draupnir.git",
-@@ -51,7 +51,7 @@
-     "@gnuxie/typescript-result": "^1.0.0",
-     "@sentry/node": "^7.17.2",
-     "@sinclair/typebox": "0.34.13",
--    "@the-draupnir-project/interface-manager": "4.1.0",
-+    "@the-draupnir-project/interface-manager": "4.2.5",
-     "@the-draupnir-project/matrix-basic-types": "1.4.0",
-     "@the-draupnir-project/mps-interface-adaptor": "^0.4.1",
-     "better-sqlite3": "^9.4.3",
-@@ -63,7 +63,7 @@
-     "jsdom": "^24.0.0",
-     "matrix-appservice-bridge": "^10.3.1",
-     "matrix-bot-sdk": "npm:@vector-im/matrix-bot-sdk@^0.7.1-element.6",
--    "matrix-protection-suite": "npm:@gnuxie/matrix-protection-suite@3.8.0",
-+    "matrix-protection-suite": "npm:@gnuxie/matrix-protection-suite@3.10.0",
-     "matrix-protection-suite-for-matrix-bot-sdk": "npm:@gnuxie/matrix-protection-suite-for-matrix-bot-sdk@3.8.0",
-     "pg": "^8.8.0",
-     "yaml": "^2.3.2"
-@@ -72,6 +72,7 @@
-     "matrix-bot-sdk": "$@vector-im/matrix-bot-sdk",
-     "@vector-im/matrix-bot-sdk": "npm:@vector-im/matrix-bot-sdk@^0.7.1-element.6",
-     "@the-draupnir-project/matrix-basic-types": "$the-draupnir-project/matrix-basic-types",
-+    "@the-draupnir-project/interface-manager": "$the-draupnir-project/interface-manager",
-     "matrix-protection-suite": "$matrix-protection-suite"
-   },
-   "engines": {
-diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
-index 53f6842a5477..ef61dcf66e02 100644
---- a/pkgs/by-name/dr/draupnir/package.nix
-+++ b/pkgs/by-name/dr/draupnir/package.nix
-@@ -22,13 +22,13 @@ let
- in
- mkYarnPackage rec {
-   pname = "draupnir";
--  version = "2.5.1";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "the-draupnir-project";
-     repo = "Draupnir";
-     tag = "v${version}";
--    hash = "sha256-fk9V5ZOnu9gHL7GnZ2eTCon/dINTTkWffRdMRj9AjPk=";
-+    hash = "sha256-v6dHexu9x60onBoHbdI+15p6r5m6mi7bRLgZ9jqF19s=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433168
+base-commit: cb0a1be6a97cb47924e5c0f9220636b0fa940474
