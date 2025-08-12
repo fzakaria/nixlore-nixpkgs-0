@@ -1,47 +1,57 @@
-From: "Michael Rodler" <m@mrodler.eu>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-doi: 0.1.1 -> 0.2
-Date: Tue, 12 Aug 2025 18:43:06 +0000
-Message-ID: <433163.patch.d6f5a4b54ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <433163@nixpkgs.nixlore.dev>
-References: <433163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.135.2 -> 1.136.0
+Date: Tue, 12 Aug 2025 18:45:14 +0000
+Message-ID: <433164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433163/commits/d6f5a4b54ca360a5b6cf599f537000e7fc22a6ef
-X-GitHub-Login: f0rki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433164
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-doi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/element-hq/synapse/compare/v1.135.2...v1.136.0
 
-diff --git a/pkgs/development/python-modules/python-doi/default.nix b/pkgs/development/python-modules/python-doi/default.nix
-index c624d1284532..37494e57e1e4 100644
---- a/pkgs/development/python-modules/python-doi/default.nix
-+++ b/pkgs/development/python-modules/python-doi/default.nix
-@@ -7,21 +7,21 @@
- 
- buildPythonPackage rec {
-   pname = "python-doi";
--  version = "0.1.1";
-+  version = "0.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "papis";
-     repo = "python-doi";
-     rev = "v${version}";
--    sha256 = "1wa5inh2a0drjswrnhjv6m23mvbfdgqj2jb8fya7q0armzp7l6fr";
-+    sha256 = "sha256-c5Wo/bJuHwAG7XOy4Re9joYw14jWZ6QaRB4Wsk8StL0=";
-   };
- 
-   disabled = !isPy3k;
- 
-   meta = with lib; {
-     description = "Python library to work with Document Object Identifiers (doi)";
--    homepage = "https://github.com/alejandrogallo/python-doi";
-+    homepage = "https://github.com/papis/python-doi";
-     maintainers = with maintainers; [ teto ];
-   };
- }
+Changelog: https://github.com/element-hq/synapse/releases/tag/v1.136.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433164
+base-commit: cd2fe0d0a267b1f2ea23de72837c0c77fc63e6d8
