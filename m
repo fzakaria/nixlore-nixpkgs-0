@@ -1,88 +1,62 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxmlxx3: run nix fmt
-Date: Tue, 12 Aug 2025 00:20:25 +0000
-Message-ID: <432956.patch.35556ae41ce8@nixpkgs.nixlore.dev>
-In-Reply-To: <432956@nixpkgs.nixlore.dev>
-References: <432956@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] buildEnv: support fixed-point arguments
+Date: Tue, 12 Aug 2025 00:20:35 +0000
+Message-ID: <432957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432956/commits/35556ae41ce8a3ce5a07eaf062644761df4e4069
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An old PR was merged which introduced formatting that fails lints
-https://github.com/NixOS/nixpkgs/pull/354190
----
- pkgs/development/libraries/libxmlxx/v3.nix | 56 +++++++++++-----------
- 1 file changed, 27 insertions(+), 29 deletions(-)
+1. This PR restructure `buildEnv` with `lib.extendMkDerivation`, `stdenvNoCC.mkDerivation`, and `buildCommand`. `buildEnv` can now take fixed-point arguments (`finalAttrs: { }`).
+2. ~We still rely on the custom overrider `<env-pkg>.override`, as fixing the `__structuredAttrs =  true` support might change the  `<pkg>.overrideAttrs` interface.~
+   PR #434815 proves that the argument overriding is mostly the same after adopting structured attributes. Let's deprecate the custom overrider `<env-pkg>.override` right away, but keep it until tree-wide transition to `<pkg>.overrideAttrs`.
+4. This PR introduces the `derivationArgs` argument for `buildEnv` so that we won't have to exhaustively list all the `stdenv.mkDerivation` arguments users might wish to pass.
+5. If tested, this PR minus the release note can be backported.
 
-diff --git a/pkgs/development/libraries/libxmlxx/v3.nix b/pkgs/development/libraries/libxmlxx/v3.nix
-index 5dabe98bd711..9e6398228bcf 100644
---- a/pkgs/development/libraries/libxmlxx/v3.nix
-+++ b/pkgs/development/libraries/libxmlxx/v3.nix
-@@ -32,36 +32,34 @@ stdenv.mkDerivation rec {
-     hash = "sha256-DJs4G1qD1rOrSwuGXXJW2rJ9V1mBtjvi+Fnty5TaWcc=";
-   };
- 
--  outputs =
--    [
--      "out"
--      "dev"
--    ]
--    ++ lib.lists.optionals withDocumentation [
--      "doc"
--      "devdoc"
--    ];
-+  outputs = [
-+    "out"
-+    "dev"
-+  ]
-+  ++ lib.lists.optionals withDocumentation [
-+    "doc"
-+    "devdoc"
-+  ];
- 
--  nativeBuildInputs =
--    [
--      ninja
--      meson
--      pkg-config
--    ]
--    ++ lib.lists.optionals withDocumentation [
--      perl
--      doxygen
--      libxslt
--      graphviz
--    ]
--    ++ lib.lists.optionals withManual [
--      docbook5
--      docbook-xsl-ns
--    ]
--    ++ lib.lists.optional withPDF [
--      fop
--      dblatex
--    ];
-+  nativeBuildInputs = [
-+    ninja
-+    meson
-+    pkg-config
-+  ]
-+  ++ lib.lists.optionals withDocumentation [
-+    perl
-+    doxygen
-+    libxslt
-+    graphviz
-+  ]
-+  ++ lib.lists.optionals withManual [
-+    docbook5
-+    docbook-xsl-ns
-+  ]
-+  ++ lib.lists.optional withPDF [
-+    fop
-+    dblatex
-+  ];
- 
-   buildInputs = [ glibmm ];
- 
+This PR depends on:
+- #458529
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432957
+base-commit: fa78dd91412ba90bad337f3f8fc0a7727c082b3f
