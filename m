@@ -1,15 +1,20 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uv: 0.8.6 -> 0.8.11
-Date: Tue, 12 Aug 2025 06:59:16 +0000
-Message-ID: <432133.c3177961253@nixpkgs.nixlore.dev>
-In-Reply-To: <432133@nixpkgs.nixlore.dev>
-References: <432133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mqtt-exporter: 1.7.0 -> 1.8.1-1
+Date: Tue, 12 Aug 2025 07:04:02 +0000
+Message-ID: <432469.c3177974125@nixpkgs.nixlore.dev>
+In-Reply-To: <432469@nixpkgs.nixlore.dev>
+References: <432469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432133#issuecomment-3177961253
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432469#issuecomment-3177974125
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.8.9 is now available.
+I built (at least root of) failing ones individually because I suspect some of test failures are just my machine no having enough memory or too parallel jobs or someting.
+
+- glances -- built
+- flask-dramatiq -- failed to build on 3.12 and 3.13
+- jupyter-server -- built on 3.12 and 3.13
+- prometheus-flask-exporter -- failed to build on 3.12 and 3.13
