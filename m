@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.logs:_0.8.0_=E2=86=92_0.9.0;_refa?= =?utf-8?q?ctor_to_buildTokpkg?=
-Date: Tue, 12 Aug 2025 07:20:55 +0000
-Message-ID: <430848.merged.1754983255@nixpkgs.nixlore.dev>
-In-Reply-To: <430848@nixpkgs.nixlore.dev>
-References: <430848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beszel: 0.11.1 -> 0.12.3
+Date: Tue, 12 Aug 2025 08:53:17 +0000
+Message-ID: <430887.r3109347839@nixpkgs.nixlore.dev>
+In-Reply-To: <430887@nixpkgs.nixlore.dev>
+References: <430887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430848
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430887#pullrequestreview-3109347839
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77664c146ca7b4d9ab77697a8a0c39d42a499df2.
+Approved.
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
