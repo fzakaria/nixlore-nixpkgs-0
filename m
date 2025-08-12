@@ -1,58 +1,50 @@
-From: "sebimarkgraf" <sebimarkgraf@users.noreply.github.com>
+From: "Sebastian Mossburger" <sebastian-markgraf@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grpc-health-probe: Init grpc-health-probe at 0.4.39
-Date: Tue, 12 Aug 2025 07:49:50 +0000
-Message-ID: <433020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grpc-health-probe: init grpc-health-probe at 0.4.39
+Date: Tue, 12 Aug 2025 07:49:51 +0000
+Message-ID: <433020.patch.1fb6c9a27802@nixpkgs.nixlore.dev>
+In-Reply-To: <433020@nixpkgs.nixlore.dev>
+References: <433020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433020/commits/1fb6c9a2780223c7e6f688849172fbc513938227
 X-GitHub-Login: sebimarkgraf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## New package addition: grpc-health-probe
-This adds [grpc-health-probe](https://github.com/grpc-ecosystem/grpc-health-probe) a simple Go cli with a considerable number of stars to check GRPC compliant health checks in non-k8s setups, e.g. in docker or bare-metal.
-
-Adds `sebimarkgraf` as maintainer with `github` and `githubId` fields as this is my first contributed package.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gr/grpc-health-probe/package.nix | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/gr/grpc-health-probe/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433020
-base-commit: 18ee56ea9763ff1442fb9e3833a0a9cbdc47bcbd
+diff --git a/pkgs/by-name/gr/grpc-health-probe/package.nix b/pkgs/by-name/gr/grpc-health-probe/package.nix
+new file mode 100644
+index 000000000000..85031450722c
+--- /dev/null
++++ b/pkgs/by-name/gr/grpc-health-probe/package.nix
+@@ -0,0 +1,25 @@
++{
++  fetchFromGitHub,
++  buildGoModule,
++  lib,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "grpc-health-probe";
++  version = "0.4.39";
++  src = fetchFromGitHub {
++    owner = "grpc-ecosystem";
++    repo = "grpc-health-probe";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ZMU3ajBm9b/SzwQZlDKqyU4pGjnoPSD9zdk5gvxuWw8=";
++  };
++  vendorHash = "sha256-c2RZ7ov/hMBI7QD1HnTLAmPWUdqOKt0Zo74QU9OdXBU=";
++
++  meta = {
++    description = "Command-line tool to perform health-checks for gRPC applications";
++    homepage = "https://github.com/grpc-ecosystem/grpc-health-probe";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ sebimarkgraf ];
++  };
++})
