@@ -1,23 +1,45 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] process-compose: 1.64.1 -> 1.73.0
+Subject: [PATCH 17/20] tests.buildenv: assert that structuredAttrs is broken
 Date: Tue, 12 Aug 2025 00:20:52 +0000
-Message-ID: <432850.c3177276309@nixpkgs.nixlore.dev>
-In-Reply-To: <432850@nixpkgs.nixlore.dev>
-References: <432850@nixpkgs.nixlore.dev>
+Message-ID: <432957.patch.61eaaf618422@nixpkgs.nixlore.dev>
+In-Reply-To: <432957@nixpkgs.nixlore.dev>
+References: <432957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432850#issuecomment-3177276309
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/61eaaf618422f26f7d3772285eccb595ba2ea48d
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
->  error: hash mismatch in fixed-output derivation '/nix/store/apz095cscbdmdznargqr05l0q2g7pibs-source.drv':
->          specified: sha256-fV0yuANSZyJlPGZ/nt5q9Bz6ps5bKM8gtLmNmfPMMoU=
->             got:    sha256-oqScez+Ms01/TyGo3HmhtEgofIbpLqQtEyQH6kxVGrw=
-> ```
-> 
-> Unreproducible package?
+buildEnv's builder.pl reads all inputs from environment variables,
+which is incompatible with structuredAttrs (values go into a JSON file
+instead). Document this known failure as a test.
+---
+ pkgs/test/buildenv.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Maybe this? https://github.com/NixOS/nixpkgs/issues/8567
+diff --git a/pkgs/test/buildenv.nix b/pkgs/test/buildenv.nix
+index 952177546579..433be3c7b103 100644
+--- a/pkgs/test/buildenv.nix
++++ b/pkgs/test/buildenv.nix
+@@ -277,6 +277,19 @@ let
+           touch $out
+         '';
+ 
++    # buildEnv's builder.pl reads all inputs from environment variables,
++    # which is incompatible with structuredAttrs (values go into a JSON file instead).
++    # This test documents the known failure so it can be tracked.
++    structuredAttrs-is-broken = pkgs.testers.testBuildFailure' {
++      drv = buildEnv {
++        name = "test-env-structuredAttrs";
++        paths = [ pkgs.hello ];
++        derivationArgs.__structuredAttrs = true;
++      };
++      expectedBuilderExitCode = 255; # Perl's `die` exits with code 255
++      expectedBuilderLogEntries = [ "malformed JSON string" ];
++    };
++
+     ignoreCollisions =
+       pkgs.runCommand "test-buildenv-ignoreCollisions"
+         {
