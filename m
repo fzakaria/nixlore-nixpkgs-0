@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 0.4.1 -> 0.4.26
-Date: Tue, 12 Aug 2025 10:26:23 +0000
-Message-ID: <432884.merged.1754994383@nixpkgs.nixlore.dev>
-In-Reply-To: <432884@nixpkgs.nixlore.dev>
-References: <432884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich.geodata: fix hash
+Date: Tue, 12 Aug 2025 10:27:51 +0000
+Message-ID: <433026.r3109808353@nixpkgs.nixlore.dev>
+In-Reply-To: <433026@nixpkgs.nixlore.dev>
+References: <433026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432884
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433026#pullrequestreview-3109808353
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73ed1a322177af5884f471a60edada0ef98e2222.
+Approved.
+
+Reviewed-by: xanderio <xanderio@users.noreply.github.com>
