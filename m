@@ -1,15 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "JBassett" <JBassett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboldcpp: 1.96.2 -> 1.97
-Date: Tue, 12 Aug 2025 12:55:25 +0000
-Message-ID: <431466.closed.1755003325@nixpkgs.nixlore.dev>
-In-Reply-To: <431466@nixpkgs.nixlore.dev>
-References: <431466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: Add libGL as shared library for Idea IDEs
+Date: Tue, 12 Aug 2025 12:56:03 +0000
+Message-ID: <431467.c3179222494@nixpkgs.nixlore.dev>
+In-Reply-To: <431467@nixpkgs.nixlore.dev>
+References: <431467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431466
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431467#issuecomment-3179222494
+X-GitHub-Login: JBassett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@edwtjo @leona-ya @theCapypara @tymscar @thiagokokada @jamesward Anything I can do to help move this forward?
