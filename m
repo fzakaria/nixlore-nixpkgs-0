@@ -1,32 +1,30 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.liblp: init at 1.0.2
-Date: Tue, 12 Aug 2025 22:31:21 +0000
-Message-ID: <433030.rc2271444708@nixpkgs.nixlore.dev>
-In-Reply-To: <433030.patch.0b7c1f63cfde@nixpkgs.nixlore.dev>
-References: <433030@nixpkgs.nixlore.dev> <433030.patch.0b7c1f63cfde@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-etherscan-api: init at 2.1.0
+Date: Tue, 12 Aug 2025 22:33:22 +0000
+Message-ID: <432996.rc2271450327@nixpkgs.nixlore.dev>
+In-Reply-To: <432996.patch.6cb7f918fcd1@nixpkgs.nixlore.dev>
+References: <432996@nixpkgs.nixlore.dev> <432996.patch.6cb7f918fcd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433030#discussion_r2271444708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432996#discussion_r2271450327
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/liblp/default.nix b/pkgs/development/python-modules/liblp/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/development/python-modules/python-etherscan-api/default.nix b/pkgs/development/python-modules/python-etherscan-api/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +  };
+> +  # Tests require an API key
+> +  doCheck = false;
 > +
-> +  build-system = [
-> +    poetry-core
-> +  ];
+> +  pythonImportsCheck = [ "etherscan" ];
 > +
-> +  passthru.updateScript = nix-update-script { };
-> +
+> +  meta = {
+> +    description = "A minimal, yet complete, python API for etherscan.io";
+> +    homepage = "https://github.com/pcko1/etherscan-python";
 
 ```suggestion
-  # Module has no tests
-  doCheck = false;
+    homepage = "https://github.com/pcko1/etherscan-python";
+    changelog = "https://github.com/pcko1/etherscan-python/releases/tag/${src.tag}";
 ```
-
-and add `pythonImportsCheck` please.
