@@ -1,15 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] matrix-synapse: 1.135.0 -> 1.135.2
-Date: Tue, 12 Aug 2025 11:06:10 +0000
-Message-ID: <432920.merged.1754996770@nixpkgs.nixlore.dev>
-In-Reply-To: <432920@nixpkgs.nixlore.dev>
-References: <432920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.96.2 -> 1.97.4
+Date: Tue, 12 Aug 2025 11:07:43 +0000
+Message-ID: <432970.c3178858361@nixpkgs.nixlore.dev>
+In-Reply-To: <432970@nixpkgs.nixlore.dev>
+References: <432970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432920
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432970#issuecomment-3178858361
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b577b42212d6b1e1a188bb3cf06754742f9a0935.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432970`
+Commit: `897d92d112a22dd7a29f174fc0ccfe90673632f8`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp
