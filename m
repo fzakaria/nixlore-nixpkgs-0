@@ -1,72 +1,85 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] tests.buildenv: test overrideAttrs
-Date: Tue, 12 Aug 2025 00:20:48 +0000
-Message-ID: <432957.patch.fc93a9056340@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] tests.buildenv: test passthru merging
+Date: Tue, 12 Aug 2025 00:20:49 +0000
+Message-ID: <432957.patch.dbf1fa96d84f@nixpkgs.nixlore.dev>
 In-Reply-To: <432957@nixpkgs.nixlore.dev>
 References: <432957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/fc93a905634029d1c8cf87b6ee0f3f3b2beb377d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/dbf1fa96d84f0f0414eac45228b3cb9eb07dfc48
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verify that overrideAttrs on a buildEnv result:
+buildEnv merges passthru from three sources:
+  `{ inherit paths; } // derivationArgs.passthru // passthru`
 
-- Can modify passthru attributes
-- Preserves the derivation name
-- Produces a different derivation when a build-affecting attribute (postBuild) is changed
+Verify that:
+- Auto-injected paths are present in passthru
+- derivationArgs.passthru attributes are preserved
+- Direct passthru attributes are preserved
+- Direct passthru takes precedence over derivationArgs.passthru
 ---
- pkgs/test/buildenv.nix | 38 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 37 insertions(+), 1 deletion(-)
+ pkgs/test/buildenv.nix | 48 +++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 47 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/test/buildenv.nix b/pkgs/test/buildenv.nix
-index cbbe605748d9..af7a64ca2ca8 100644
+index af7a64ca2ca8..35b9d18162f0 100644
 --- a/pkgs/test/buildenv.nix
 +++ b/pkgs/test/buildenv.nix
-@@ -82,7 +82,43 @@ let
+@@ -118,7 +118,53 @@ let
+       };
      };
-   };
  
--  tests = tests-name // tests-passthru-paths // tests-finalAttrs;
-+  tests-overrideAttrs =
+-  tests = tests-name // tests-passthru-paths // tests-finalAttrs // tests-overrideAttrs;
++  tests-passthru-merging =
 +    let
-+      base = buildEnv {
++      env = buildEnv {
 +        name = "test-env";
 +        paths = [ pkgs.hello ];
-+        passthru.custom = "original";
++        derivationArgs.passthru.fromDerivationArgs = "a";
++        passthru.fromPassthru = "b";
 +      };
-+      overridden = base.overrideAttrs (
-+        finalAttrs: prev: {
-+          passthru = prev.passthru // {
-+            custom = "modified";
-+          };
-+        }
-+      );
 +    in
 +    {
-+      testOverrideAttrsChangesPassthru = {
-+        expr = overridden.custom;
-+        expected = "modified";
++      testPassthruMergingAutoPathsPresent = {
++        expr = env ? paths;
++        expected = true;
 +      };
 +
-+      testOverrideAttrsPreservesName = {
-+        expr = overridden.name;
-+        expected = "test-env";
++      testPassthruMergingDerivationArgs = {
++        expr = env.fromDerivationArgs;
++        expected = "a";
 +      };
 +
-+      testOverrideAttrsAffectsDrv = {
++      testPassthruMergingDirectPassthru = {
++        expr = env.fromPassthru;
++        expected = "b";
++      };
++
++      # Direct passthru takes precedence over derivationArgs.passthru
++      testPassthruMergingPrecedence = {
 +        expr =
 +          let
-+            withPostBuild = base.overrideAttrs { postBuild = "echo overridden"; };
++            env' = buildEnv {
++              name = "test-env";
++              paths = [ ];
++              derivationArgs.passthru.key = "from-derivationArgs";
++              passthru.key = "from-passthru";
++            };
 +          in
-+          base.drvPath != withPostBuild.drvPath;
-+        expected = true;
++          env'.key;
++        expected = "from-passthru";
 +      };
 +    };
 +
-+  tests = tests-name // tests-passthru-paths // tests-finalAttrs // tests-overrideAttrs;
++  tests =
++    tests-name
++    // tests-passthru-paths
++    // tests-finalAttrs
++    // tests-overrideAttrs
++    // tests-passthru-merging;
  in
  
  stdenvNoCC.mkDerivation (finalAttrs: {
