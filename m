@@ -1,15 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] empire-compiler: init at 0.3.3
-Date: Tue, 12 Aug 2025 07:21:42 +0000
-Message-ID: <432397.c3178029393@nixpkgs.nixlore.dev>
-In-Reply-To: <432397@nixpkgs.nixlore.dev>
-References: <432397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gz-tools: set setup-hook for plugins; sdformat: init at 16.1.0
+Date: Tue, 12 Aug 2025 08:10:12 +0000
+Message-ID: <432526.rc2269054064@nixpkgs.nixlore.dev>
+In-Reply-To: <432526.rc2268189448@nixpkgs.nixlore.dev>
+References: <432526@nixpkgs.nixlore.dev> <432526.rc2268189448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432397#issuecomment-3178029393
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#discussion_r2269054064
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please provide a description in the meta field.
+> diff --git a/pkgs/by-name/sd/sdformat/package.nix b/pkgs/by-name/sd/sdformat/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  doxygen,
+> +  gz-cmake,
+> +  python3Full,
+> +  gz-utils,
+> +  gz-math,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+done
