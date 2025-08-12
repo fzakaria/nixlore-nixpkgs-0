@@ -1,15 +1,40 @@
-From: "IQubic" <IQubic@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archipelago: 0.6.2 -> 0.6.3
-Date: Tue, 12 Aug 2025 01:47:43 +0000
-Message-ID: <432968.c3177421196@nixpkgs.nixlore.dev>
-In-Reply-To: <432968@nixpkgs.nixlore.dev>
-References: <432968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulse-visualizer: init at 1.2.2
+Date: Tue, 12 Aug 2025 01:53:44 +0000
+Message-ID: <432723.c3177429467@nixpkgs.nixlore.dev>
+In-Reply-To: <432723@nixpkgs.nixlore.dev>
+References: <432723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432968#issuecomment-3177421196
-X-GitHub-Login: IQubic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432723#issuecomment-3177429467
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I run `nixpkg-review` on this PR myself, or is that usually something that someone else does? I'm still very new to contributing to nixpkgs. This is only the second time I've commited something to nixpkgs. The first time was updating this package to 0.6.2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 432723`
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16896773056
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pulse-visualizer
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
