@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppxlib:_0.33.0_=E2=86=92_0.36.1?=
-Date: Tue, 12 Aug 2025 07:39:16 +0000
-Message-ID: <428420.c3178106021@nixpkgs.nixlore.dev>
-In-Reply-To: <428420@nixpkgs.nixlore.dev>
-References: <428420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
+Date: Tue, 12 Aug 2025 08:37:14 +0000
+Message-ID: <428076.c3178317523@nixpkgs.nixlore.dev>
+In-Reply-To: <428076@nixpkgs.nixlore.dev>
+References: <428076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428420#issuecomment-3178106021
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#issuecomment-3178317523
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: #433017
+Also extracted pythonix commits into its own PR: https://github.com/NixOS/nixpkgs/pull/433036
