@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] slock, slstatus: migrate to by-name and minor improvements
-Date: Tue, 12 Aug 2025 12:16:57 +0000
-Message-ID: <432977.merged.1755001017@nixpkgs.nixlore.dev>
-In-Reply-To: <432977@nixpkgs.nixlore.dev>
-References: <432977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-cmake: 4.2.0 -> 5.0.0
+Date: Tue, 12 Aug 2025 12:19:12 +0000
+Message-ID: <432783.rc2269657955@nixpkgs.nixlore.dev>
+In-Reply-To: <432783.patch.1ae91b3155da@nixpkgs.nixlore.dev>
+References: <432783@nixpkgs.nixlore.dev> <432783.patch.1ae91b3155da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432977
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432783#discussion_r2269657955
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5e33f723a87064fdc63e7001c4e27978bf7b7c9.
+> diff --git a/pkgs/by-name/gz/gz-cmake/package.nix b/pkgs/by-name/gz/gz-cmake/package.nix
+> @@ -41,13 +44,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.cmakeBool "BUILDSYSTEM_TESTING" finalAttrs.doCheck)
+>    ];
+>  
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +
+
+```suggestion
+doInstallCheck = true;
+```
