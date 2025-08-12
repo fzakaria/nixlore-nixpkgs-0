@@ -1,19 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] calamares: 3.3.13 -> 3.4.0, qt6-ize, clean up
-Date: Tue, 12 Aug 2025 07:17:47 +0000
-Message-ID: <430636.r3108902252@nixpkgs.nixlore.dev>
-In-Reply-To: <430636@nixpkgs.nixlore.dev>
-References: <430636@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.logs:_0.8.0_=E2=86=92_0.9.0;_refa?= =?utf-8?q?ctor_to_buildTokpkg?=
+Date: Tue, 12 Aug 2025 07:20:55 +0000
+Message-ID: <430848.merged.1754983255@nixpkgs.nixlore.dev>
+In-Reply-To: <430848@nixpkgs.nixlore.dev>
+References: <430848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430636#pullrequestreview-3108902252
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430848
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-As long as we don't think those icons are a problem, LGTM
-
-Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
+Merged into master as 77664c146ca7b4d9ab77697a8a0c39d42a499df2.
