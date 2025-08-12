@@ -1,19 +1,27 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] plausible: 2.1.5 -> 3.0.1
-Date: Tue, 12 Aug 2025 10:04:22 +0000
-Message-ID: <425757.r3109718004@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 10:56:48 +0000
+Message-ID: <425757.c3178824184@nixpkgs.nixlore.dev>
 In-Reply-To: <425757@nixpkgs.nixlore.dev>
 References: <425757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425757#pullrequestreview-3109718004
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425757#issuecomment-3178824184
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Changes LGTM. Thanks for moving the package and fixing the `with lib;` usage as well.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: snue <snue@users.noreply.github.com>
+Command: `nixpkgs-review pr 425757`
+Commit: `23a50c47d3606aa7931f868a3f456c82c0bb4e0e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plausible
