@@ -1,28 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.460 -> 3.2.461
-Date: Tue, 12 Aug 2025 11:47:34 +0000
-Message-ID: <433064.c3178978673@nixpkgs.nixlore.dev>
-In-Reply-To: <433064@nixpkgs.nixlore.dev>
-References: <433064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] element-desktop: fix sandbox build on darwin
+Date: Tue, 12 Aug 2025 11:48:15 +0000
+Message-ID: <433069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433064#issuecomment-3178978673
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433069
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #431411.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433064`
-Commit: `8681148c29f4b54b57027fc89527422161a06cae`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- checkov
-- checkov.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/433069
+base-commit: 245a66d1cc7f76896e8f5db61794e7ef083bd63b
