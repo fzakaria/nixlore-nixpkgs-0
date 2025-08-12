@@ -1,59 +1,39 @@
-From: "MatrixManAtYrService" <MatrixManAtYrService@users.noreply.github.com>
+From: "Matt Rixman" <MatrixManAtYrService@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Britive CLI (`pybritive`)
-Date: Tue, 12 Aug 2025 17:23:12 +0000
-Message-ID: <433145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] colored: 2.2.3 -> 2.3.1
+Date: Tue, 12 Aug 2025 17:23:13 +0000
+Message-ID: <433145.patch.f182dbcd7845@nixpkgs.nixlore.dev>
+In-Reply-To: <433145@nixpkgs.nixlore.dev>
+References: <433145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433145/commits/f182dbcd784535e8ec40accab1b8388584d64b87
 X-GitHub-Login: MatrixManAtYrService
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaged the Britive CLI.  Depends on the following:
-
-- https://github.com/NixOS/nixpkgs/pull/433136
-- https://github.com/NixOS/nixpkgs/pull/433142
-- https://github.com/NixOS/nixpkgs/pull/433144
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/colored/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433145
-base-commit: dea967a9119aa8e33feb13d64c0ab7c305561058
+diff --git a/pkgs/development/python-modules/colored/default.nix b/pkgs/development/python-modules/colored/default.nix
+index 18306a65bb98..67d966989f13 100644
+--- a/pkgs/development/python-modules/colored/default.nix
++++ b/pkgs/development/python-modules/colored/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "colored";
+-  version = "2.2.3";
++  version = "2.3.1";
+   format = "pyproject";
+ 
+   src = fetchFromGitLab {
+     owner = "dslackw";
+     repo = "colored";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-4APFAIN+cmPPd6qbqVC9iU4YntNEjoPbJXZywG1hsBY=";
++    hash = "sha256-PPaPw7pCZJeBz6h5omZ+kcRXsqi6ncLYGM7FNfZ0r4w=";
+   };
+ 
+   nativeBuildInputs = [ flit-core ];
