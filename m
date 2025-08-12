@@ -1,15 +1,53 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remmina: move wayland to linux to fix darwin build
-Date: Tue, 12 Aug 2025 09:30:48 +0000
-Message-ID: <432484.merged.1754991048@nixpkgs.nixlore.dev>
-In-Reply-To: <432484@nixpkgs.nixlore.dev>
-References: <432484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 1.6.0 -> 1.7.1
+Date: Tue, 12 Aug 2025 09:36:35 +0000
+Message-ID: <432400.c3178555698@nixpkgs.nixlore.dev>
+In-Reply-To: <432400@nixpkgs.nixlore.dev>
+References: <432400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432484
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432400#issuecomment-3178555698
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c4c96ff4bf4108be9bbf53a95f797c4212a44d6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 432400`
+
+Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/16903118467
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- matrix-authentication-service
+- open-policy-agent
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- matrix-authentication-service
+- open-policy-agent
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- matrix-authentication-service
+- open-policy-agent
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- matrix-authentication-service
+- open-policy-agent
