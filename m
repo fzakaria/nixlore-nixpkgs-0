@@ -1,40 +1,15 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 9.1.1566 -> 9.1.1623
-Date: Tue, 12 Aug 2025 17:42:17 +0000
-Message-ID: <433147.patch.a30cf3105130@nixpkgs.nixlore.dev>
-In-Reply-To: <433147@nixpkgs.nixlore.dev>
-References: <433147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypillowfight: 0.3.0-unstable-2024-07-07 -> 0.3.1
+Date: Tue, 12 Aug 2025 17:43:31 +0000
+Message-ID: <433141.c3180372402@nixpkgs.nixlore.dev>
+In-Reply-To: <433141@nixpkgs.nixlore.dev>
+References: <433141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433147/commits/a30cf31051307a852a4cb5ec2546d400e718e998
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433141#issuecomment-3180372402
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/vim/vim/compare/v9.1.1566...v9.1.1623
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 61ff8b7d877f..fdec78c8acd4 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.1.1566";
-+  version = "9.1.1623";
- 
-   outputs = [
-     "out"
-@@ -11,7 +11,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-/hzyjFGjl8Wu9tHtFgnnHtGbcJ5AIjCMUNCScrdIgwU=";
-+    hash = "sha256-T7epi6ex9AU4iV/ClSeKlK3T0V0WajiVxnDVevkqaw8=";
-   };
- 
-   enableParallelBuilding = true;
+Just for the troubleshooting purposes, i launched also Darwin-only builds with [relaxed](https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16916494973) and [disabled](https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/16916499181) sandbox, they should land in 3 minutes or so
