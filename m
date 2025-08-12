@@ -1,20 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] fractal: 11.2 -> 12
-Date: Tue, 12 Aug 2025 13:23:03 +0000
-Message-ID: <433094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fractal: 11.2 -> 12
+Date: Tue, 12 Aug 2025 13:23:04 +0000
+Message-ID: <433094.patch.10a2a47c85b7@nixpkgs.nixlore.dev>
+In-Reply-To: <433094@nixpkgs.nixlore.dev>
+References: <433094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433094/commits/10a2a47c85b754b29fb454bbfda40d01137fee09
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #432916.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+https://gitlab.gnome.org/World/fractal/-/tags/12
+(cherry picked from commit ff8cd39881af246f593e74570865d1a5868a5896)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/433094
-base-commit: c1f49d44d403635138a73606f1aeaaf0c300c62a
+ pkgs/by-name/fr/fractal/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fr/fractal/package.nix b/pkgs/by-name/fr/fractal/package.nix
+index ad17e371e0c4..15e8a8e060a8 100644
+--- a/pkgs/by-name/fr/fractal/package.nix
++++ b/pkgs/by-name/fr/fractal/package.nix
+@@ -30,19 +30,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fractal";
+-  version = "11.2";
++  version = "12";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "fractal";
+     tag = finalAttrs.version;
+-    hash = "sha256-UE0TRC9DeP+fl85fzuQ8/3ioIPdeSqsJWnW1olB1gmo=";
++    hash = "sha256-galaFpHcWrN+jQ6uOS78EB6wjfR8KIBLZvKmH7Rb1Xs=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+-    hash = "sha256-I+1pGZWxn9Q/CL8D6VxsaO3H4EdBek4wyykvNgCNRZI=";
++    hash = "sha256-DuEuCvhwulDHVCmUPXcM6PZ34nueRmKYHYffSsFCbLE=";
+   };
+ 
+   patches = [
