@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.dramatiq: disable failing test, python313Packages.prometheus-flask-exporter: 0.22.4 -> 0.23.2
-Date: Tue, 12 Aug 2025 12:24:55 +0000
-Message-ID: <433010.merged.1755001495@nixpkgs.nixlore.dev>
-In-Reply-To: <433010@nixpkgs.nixlore.dev>
-References: <433010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.26.3 -> 1.27.0
+Date: Tue, 12 Aug 2025 12:33:27 +0000
+Message-ID: <432969.r3110389919@nixpkgs.nixlore.dev>
+In-Reply-To: <432969@nixpkgs.nixlore.dev>
+References: <432969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433010
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432969#pullrequestreview-3110389919
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc1e524314c5915785d25dde0d79b6b1b82ebc33.
+Approved.
+
+Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>
