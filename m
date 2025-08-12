@@ -1,15 +1,16 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildGoModule: add buildTestBinaries option, add tests
-Date: Tue, 12 Aug 2025 08:14:14 +0000
-Message-ID: <427334.merged.1754986454@nixpkgs.nixlore.dev>
-In-Reply-To: <427334@nixpkgs.nixlore.dev>
-References: <427334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailspring: 1.15.1 -> 1.16.0
+Date: Tue, 12 Aug 2025 19:55:25 +0000
+Message-ID: <427233.c3180817588@nixpkgs.nixlore.dev>
+In-Reply-To: <427233@nixpkgs.nixlore.dev>
+References: <427233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427334
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427233#issuecomment-3180817588
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cf4e81e3bccf9aaf8bb5baee020e77c4ab622559.
+@NickCao Would you mind taking a look at this?
+I am using the program and could benefit from an update.
