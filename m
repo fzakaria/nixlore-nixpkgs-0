@@ -1,31 +1,19 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcode-intel: 20250512 -> 20250812
-Date: Tue, 12 Aug 2025 20:29:43 +0000
-Message-ID: <433151.r3112712339@nixpkgs.nixlore.dev>
-In-Reply-To: <433151@nixpkgs.nixlore.dev>
-References: <433151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] [25.05] telegram-desktop: 5.13.1 -> 6.0.2, tdlib: 1.8.47 -> 1.8.52, update forks
+Date: Tue, 12 Aug 2025 20:32:31 +0000
+Message-ID: <433177.c3180935717@nixpkgs.nixlore.dev>
+In-Reply-To: <433177@nixpkgs.nixlore.dev>
+References: <433177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433151#pullrequestreview-3112712339
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433177#issuecomment-3180935717
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Some of them even adopted the naming scheme.
+> 
+> I would be really surprised if any of them weren't, there's no way to know whether the build is being done by a distro or not anymore so they can't use different binary names for their and distro builds.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433151`
-Commit: `4684b484d5350655b5998ef508fffed363026120`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- microcode-intel
-
-Reviewed-by: dstremur <dstremur@users.noreply.github.com>
+They could've just stuck with `ayugram-desktop` for linux right? Then it doesn't matter whether it's the distro or the official package...
