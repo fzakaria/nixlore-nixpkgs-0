@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cue: 0.14.0 -> 0.14.1
-Date: Tue, 12 Aug 2025 13:37:53 +0000
-Message-ID: <432931.c3179380929@nixpkgs.nixlore.dev>
-In-Reply-To: <432931@nixpkgs.nixlore.dev>
-References: <432931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: 0.7.7 -> 0.8.2
+Date: Tue, 12 Aug 2025 13:41:15 +0000
+Message-ID: <432666.r3110688359@nixpkgs.nixlore.dev>
+In-Reply-To: <432666@nixpkgs.nixlore.dev>
+References: <432666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432931#issuecomment-3179380929
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432666#pullrequestreview-3110688359
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: aaronjheng <aaronjheng@users.noreply.github.com>
