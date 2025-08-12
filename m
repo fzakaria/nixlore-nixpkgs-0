@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: cleanup after bump of minver
-Date: Tue, 12 Aug 2025 17:00:27 +0000
-Message-ID: <433055.merged.1755018027@nixpkgs.nixlore.dev>
-In-Reply-To: <433055@nixpkgs.nixlore.dev>
-References: <433055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diylc: 5.5.0 -> 5.6.0
+Date: Tue, 12 Aug 2025 17:01:13 +0000
+Message-ID: <432929.r3111897660@nixpkgs.nixlore.dev>
+In-Reply-To: <432929@nixpkgs.nixlore.dev>
+References: <432929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433055
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432929#pullrequestreview-3111897660
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6ed3b21f759e1b135ca96344f91a13d2cf753ff8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
