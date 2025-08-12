@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pocket-id: 1.6.4 -> 1.7.0
-Date: Tue, 12 Aug 2025 13:31:12 +0000
-Message-ID: <432938.c3179357205@nixpkgs.nixlore.dev>
-In-Reply-To: <432938@nixpkgs.nixlore.dev>
-References: <432938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.14.0 -> 0.14.1
+Date: Tue, 12 Aug 2025 13:37:41 +0000
+Message-ID: <432931.c3179380240@nixpkgs.nixlore.dev>
+In-Reply-To: <432931@nixpkgs.nixlore.dev>
+References: <432931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432938#issuecomment-3179357205
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432931#issuecomment-3179380240
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built for me on aarch64-linux 🤔 Did you cross compile? Will address the build phase comment.
+@NixOS/nixpkgs-merge-bot merge
