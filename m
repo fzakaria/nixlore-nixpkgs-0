@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] immich: 1.136.0 -> 1.137.3
-Date: Tue, 12 Aug 2025 17:40:16 +0000
-Message-ID: <432932.c3180363113@nixpkgs.nixlore.dev>
-In-Reply-To: <432932@nixpkgs.nixlore.dev>
-References: <432932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pocket-id: 1.6.4 -> 1.7.0
+Date: Tue, 12 Aug 2025 18:00:54 +0000
+Message-ID: <432938.c3180424306@nixpkgs.nixlore.dev>
+In-Reply-To: <432938@nixpkgs.nixlore.dev>
+References: <432938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432932#issuecomment-3180363113
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432938#issuecomment-3180424306
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That being said, I don't know how reasonable it is to not backport any immich updates for the remainder of the cycle.
+Since the build failure only occurs on my machine (and most likely won't happen on Hydra), I'd say it's not a blocker for merging this PR.
+
+Let's continue that discussion in https://github.com/NixOS/nixpkgs/issues/433152
