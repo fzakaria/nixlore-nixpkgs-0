@@ -1,17 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: maestral-gui: v1.9.4 thinks it is v1.9.3 and wants to update
-Date: Tue, 12 Aug 2025 09:42:29 +0000
-Message-ID: <433048.c3178584175@nixpkgs.nixlore.dev>
-In-Reply-To: <433048@nixpkgs.nixlore.dev>
-References: <433048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.james-yu.latex-workshop: 10.10.0 -> 10.10.1
+Date: Tue, 12 Aug 2025 09:48:45 +0000
+Message-ID: <433050.r3109655967@nixpkgs.nixlore.dev>
+In-Reply-To: <433050@nixpkgs.nixlore.dev>
+References: <433050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433048#issuecomment-3178584175
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433050#pullrequestreview-3109655967
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, weird. I've never had that issue before, but then again, I have "Check for updates" set to "Never" anyway and I start maestral via another script.
+Approved.
 
-My guess is that there's an outdated autostart `.desktop` file that points to an old maestral in the nix store. Could you try toggling the "Start Maestral on login" checkbox off and on again?
+Reviewed-by: TheRobot2105 <TheRobot2105@users.noreply.github.com>
