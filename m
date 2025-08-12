@@ -1,13 +1,13 @@
-From: "starius" <starius@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sideswap: 1.8.0 -> 1.8.2
-Date: Tue, 12 Aug 2025 14:20:18 +0000
-Message-ID: <428783.closed.1755008418@nixpkgs.nixlore.dev>
-In-Reply-To: <428783@nixpkgs.nixlore.dev>
-References: <428783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] the-legend-of-edgar: fix cross
+Date: Tue, 12 Aug 2025 16:28:39 +0000
+Message-ID: <428875.closed.1755016119@nixpkgs.nixlore.dev>
+In-Reply-To: <428875@nixpkgs.nixlore.dev>
+References: <428875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428783
-X-GitHub-Login: starius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428875
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
