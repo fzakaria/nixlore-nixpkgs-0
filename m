@@ -1,19 +1,27 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plausible: 2.1.5 -> 3.0.1
-Date: Mon, 11 Aug 2025 14:18:45 +0000
-Message-ID: <425757.c3175059513@nixpkgs.nixlore.dev>
-In-Reply-To: <425757@nixpkgs.nixlore.dev>
-References: <425757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu24: 24.0.1 -> 24.0.2
+Date: Tue, 12 Aug 2025 03:36:43 +0000
+Message-ID: <425621.c3177582193@nixpkgs.nixlore.dev>
+In-Reply-To: <425621@nixpkgs.nixlore.dev>
+References: <425621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425757#issuecomment-3175059513
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425621#issuecomment-3177582193
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just curious if anything needs to change in the module?
-> 
-> Release note indicated CLICKHOUSE_SKIP_USER_SETUP needs to be set
+## `nixpkgs-review` result
 
-That seems to be specific for the clickhouse container in their docker compose setup. I don't think this is relevant to us in this case.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425621`
+Commit: `78c5476c267da288fed44103f34a98e9a4939632`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jdk24 (jdk24_headless, openjdk24, openjdk24_headless, zulu24)
