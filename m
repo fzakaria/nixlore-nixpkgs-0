@@ -1,23 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-cmake: 4.2.0 -> 5.0.0
-Date: Tue, 12 Aug 2025 12:21:16 +0000
-Message-ID: <432783.rc2269662776@nixpkgs.nixlore.dev>
-In-Reply-To: <432783.rc2269657955@nixpkgs.nixlore.dev>
-References: <432783@nixpkgs.nixlore.dev> <432783.rc2269657955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.dramatiq: disable failing test, python313Packages.prometheus-flask-exporter: 0.22.4 -> 0.23.2
+Date: Tue, 12 Aug 2025 12:24:55 +0000
+Message-ID: <433010.merged.1755001495@nixpkgs.nixlore.dev>
+In-Reply-To: <433010@nixpkgs.nixlore.dev>
+References: <433010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432783#discussion_r2269662776
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433010
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gz-cmake/package.nix b/pkgs/by-name/gz/gz-cmake/package.nix
-> @@ -41,13 +44,14 @@ stdenv.mkDerivation (finalAttrs: {
->      (lib.cmakeBool "BUILDSYSTEM_TESTING" finalAttrs.doCheck)
->    ];
->  
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +
-
-done
+Merged into master as bc1e524314c5915785d25dde0d79b6b1b82ebc33.
