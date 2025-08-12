@@ -1,17 +1,17 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hiera-eyaml: 3.0.0 -> 4.3.0
-Date: Tue, 12 Aug 2025 15:37:12 +0000
-Message-ID: <432907.r3111474402@nixpkgs.nixlore.dev>
-In-Reply-To: <432907@nixpkgs.nixlore.dev>
-References: <432907@nixpkgs.nixlore.dev>
+Subject: Re: radicale: Should be packaged as Python library, rather than application, to allow adding plugins
+Date: Tue, 12 Aug 2025 15:43:33 +0000
+Message-ID: <433040.c3179922071@nixpkgs.nixlore.dev>
+In-Reply-To: <433040@nixpkgs.nixlore.dev>
+References: <433040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432907#pullrequestreview-3111474402
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433040#issuecomment-3179922071
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It should be a Python package
 
-Reviewed-by: benley <benley@users.noreply.github.com>
+No need for that. It only needs to provide `passthru.withPlugins`, see e.g. the poetry package.
