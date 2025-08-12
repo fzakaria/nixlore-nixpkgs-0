@@ -1,34 +1,23 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 10.0.2 -> 10.1.0
-Date: Tue, 12 Aug 2025 09:55:50 +0000
-Message-ID: <428258.c3178639927@nixpkgs.nixlore.dev>
-In-Reply-To: <428258@nixpkgs.nixlore.dev>
-References: <428258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
+Date: Tue, 12 Aug 2025 10:29:47 +0000
+Message-ID: <428076.c3178746435@nixpkgs.nixlore.dev>
+In-Reply-To: <428076@nixpkgs.nixlore.dev>
+References: <428076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428258#issuecomment-3178639927
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#issuecomment-3178746435
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index f0cb82b8d124..0adbddeb6983 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -144,11 +144,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString nixosTestRunner "-for-vm-tests"
-     + lib.optionalString toolsOnly "-utils"
-     + lib.optionalString userOnly "-user";
--  version = "10.1.0-rc1";
-+  version = "10.1.0-rc2";
- 
-   src = fetchurl {
-     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
--    hash = "sha256-iSaA8bcis50Pr9fgLtRId1piOS0E1CHzCoxp3SZwcbI=";
-+    hash = "sha256-/UaK4rnroO9XUfI5OCpOhOmi6Oe3I/Ps05jIwZ+HmyM=";
-   };
-```
+> We can then still discuss in a follow up:
+> 
+> * Do we want to keep or replace the concept of "minver"?
+> 
+> * If we keep "minver": Do we need to Eval _with the exact minimum version_, at least sometimes?
 
-@alyssais  this builds and runs on x86 and aarch64 nvidia orin targets.
+The follow up with my proposal on how to evolve "minver" towards a feature-based approach is in #433057.
+
+Also two more PRs with cleanups possible after bumping minver: #433055 and #433056.
