@@ -1,15 +1,29 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvs: init at 1.10.6
-Date: Tue, 12 Aug 2025 00:49:11 +0000
-Message-ID: <432062.c3177328411@nixpkgs.nixlore.dev>
-In-Reply-To: <432062@nixpkgs.nixlore.dev>
-References: <432062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] empire-compiler: init at 0.3.3
+Date: Tue, 12 Aug 2025 01:07:55 +0000
+Message-ID: <432397.rc2268335872@nixpkgs.nixlore.dev>
+In-Reply-To: <432397.patch.5978a51e11d1@nixpkgs.nixlore.dev>
+References: <432397@nixpkgs.nixlore.dev> <432397.patch.5978a51e11d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432062#issuecomment-3177328411
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432397#discussion_r2268335872
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My instincts tell me it is __darwinAllowLocalNetworking
+> diff --git a/pkgs/by-name/em/empire-compiler/package.nix b/pkgs/by-name/em/empire-compiler/package.nix
+> @@ -0,0 +1,47 @@
+> +{
+> +  fetchFromGitHub,
+> +  buildDotnetModule,
+> +  dotnetCorePackages,
+> +  lib,
+> +  testers,
+> +}:
+> +buildDotnetModule (finalAttrs: rec {
+
+```suggestion
+
+buildDotnetModule (finalAttrs: {
+```
