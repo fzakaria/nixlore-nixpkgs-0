@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.python-snoo: 0.6.7 -> 0.7.0
-Date: Tue, 12 Aug 2025 09:09:21 +0000
-Message-ID: <433041.reopened.1754989761@nixpkgs.nixlore.dev>
-In-Reply-To: <433041@nixpkgs.nixlore.dev>
-References: <433041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.dramatiq: disable failing test, python313Packages.prometheus-flask-exporter: 0.22.4 -> 0.23.2
+Date: Tue, 12 Aug 2025 09:09:31 +0000
+Message-ID: <433010.c3178441640@nixpkgs.nixlore.dev>
+In-Reply-To: <433010@nixpkgs.nixlore.dev>
+References: <433010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433010#issuecomment-3178441640
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Triggering CI again to fix https://github.com/NixOS/nixpkgs/pull/427724#issuecomment-3178350124.
