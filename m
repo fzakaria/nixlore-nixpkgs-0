@@ -1,57 +1,44 @@
 From: "Michaili K" <git@michaili.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libtas: 1.4.5 -> 1.4.6
-Date: Tue, 12 Aug 2025 15:36:39 +0000
-Message-ID: <433123.patch.83efe7948832@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] libtas: Fix "undefined symbol: SDL_Log" errors
+Date: Tue, 12 Aug 2025 15:36:40 +0000
+Message-ID: <433123.patch.f76a7e7ed528@nixpkgs.nixlore.dev>
 In-Reply-To: <433123@nixpkgs.nixlore.dev>
 References: <433123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433123/commits/83efe794883232b43c13a25f5383022456062cc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433123/commits/f76a7e7ed5287b152e6ee77bc4ab020c7cbfb28d
 X-GitHub-Login: MichailiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps libtas to 1.4.6. The new version depends now on Lua 5.4.
 ---
- pkgs/by-name/li/libtas/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/li/libtas/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/li/libtas/package.nix b/pkgs/by-name/li/libtas/package.nix
-index f4ca0fb87aa3..de6040ba8a93 100644
+index de6040ba8a93..4cf7e7943462 100644
 --- a/pkgs/by-name/li/libtas/package.nix
 +++ b/pkgs/by-name/li/libtas/package.nix
-@@ -7,7 +7,7 @@
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchurl,
+   autoreconfHook,
+   pkg-config,
    SDL2,
-   alsa-lib,
-   ffmpeg,
--  lua5_3,
-+  lua5_4,
-   qt5,
-   file,
-   binutils,
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libtas";
--  version = "1.4.5";
-+  version = "1.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "clementgallet";
-     repo = "libTAS";
+@@ -24,6 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
      rev = "v${finalAttrs.version}";
--    hash = "sha256-n4iaJG9k+/TFfGMDCYL83Z6paxpm/gY3thP9T84GeQU=";
-+    hash = "sha256-/hyKJ8HGLN7hT+9If/lcp0C7GnhJMRpc7EKDgA1kQcI=";
+     hash = "sha256-/hyKJ8HGLN7hT+9If/lcp0C7GnhJMRpc7EKDgA1kQcI=";
    };
++  patches = [
++    # Fixes `undefined symbol: SDL_Log` errors
++    (fetchurl {
++      url = "https://github.com/clementgallet/libTAS/commit/779ff0fb0f3accfc62949680d85ecf96b28d18ef.patch";
++      hash = "sha256-xAaTWIXt8FkMu6GE5mBWtLypROFZ1aEqmBTtG+6rTWk=";
++    })
++  ];
  
    nativeBuildInputs = [
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     SDL2
-     alsa-lib
-     ffmpeg
--    lua5_3
-+    lua5_4
-     qt5.qtbase
-   ];
- 
+     autoreconfHook
