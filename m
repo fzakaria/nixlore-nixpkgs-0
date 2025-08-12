@@ -1,68 +1,72 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] telegram-desktop: 5.15.2 -> 5.15.3
-Date: Tue, 12 Aug 2025 19:38:12 +0000
-Message-ID: <433177.patch.ee80ff6b859b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] telegram-desktop: move {qt,k}imageformats to wrapper
+Date: Tue, 12 Aug 2025 19:38:13 +0000
+Message-ID: <433177.patch.f0943e30806e@nixpkgs.nixlore.dev>
 In-Reply-To: <433177@nixpkgs.nixlore.dev>
 References: <433177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433177/commits/ee80ff6b859b6831b3a83f37c3f4bd1db477d6d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433177/commits/f0943e30806e6ba69d6815def8d40cae83a8eb0f
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bf18879f058541050c1325f6a7925df5645054bb)
----
- .../telegram/telegram-desktop/unwrapped.nix     | 17 ++---------------
- 1 file changed, 2 insertions(+), 15 deletions(-)
+they aren't needed on build-time
 
+(cherry picked from commit f824d91fdff6842bf2883e8975643be26ccac5d6)
+---
+ .../instant-messengers/telegram/telegram-desktop/default.nix  | 2 ++
+ .../telegram/telegram-desktop/unwrapped.nix                   | 4 ----
+ 2 files changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+index cbd103689659..0b5f1d3a96d7 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+@@ -8,6 +8,7 @@
+   qtimageformats,
+   qtsvg,
+   qtwayland,
++  kimageformats,
+   wrapGAppsHook3,
+   wrapQtAppsHook,
+   glib-networking,
+@@ -31,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+     qtbase
+     qtimageformats
+     qtsvg
++    kimageformats
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     qtwayland
 diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index a48e664894fe..584938ec185e 100644
+index 584938ec185e..dfc9e6455a1d 100644
 --- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
 +++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -10,9 +10,6 @@
+@@ -10,9 +10,7 @@
    python3,
    tdlib,
    tg_owt ? callPackage ./tg_owt.nix { inherit stdenv; },
--  libavif,
--  libheif,
--  libjxl,
-   kimageformats,
+-  kimageformats,
    qtbase,
-   qtimageformats,
-@@ -51,14 +48,14 @@
+-  qtimageformats,
+   qtsvg,
+   qtwayland,
+   kcoreaddons,
+@@ -81,7 +79,6 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "5.15.2";
-+  version = "5.15.3";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-T+gzNY3jPfCWjV9yFEGlz8kNGeAioyDUD2qazM/j05I=";
-+    hash = "sha256-ATGzh9zJezIOZ3uSm3rIV+KQ4XFWJvf5NaJ0ptjzYGc=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-@@ -100,17 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     qtbase
+-    qtimageformats
+     qtsvg
+     lz4
+     xxHash
+@@ -97,7 +94,6 @@ stdenv.mkDerivation (finalAttrs: {
      boost
      ada
      (tdlib.override { tde2eOnly = true; })
--    # even though the last 3 dependencies are already in `kimageformats`,
--    # because of a logic error in the cmake files, in td 5.15.{1,2} it
--    # doesn't link when you don't add them explicitly
--    #
--    # this has been fixed
--    # (https://github.com/desktop-app/cmake_helpers/pull/413), remove next
--    # release
-     kimageformats
--    libavif
--    libheif
--    libjxl
+-    kimageformats
    ]
    ++ lib.optionals stdenv.hostPlatform.isLinux [
      protobuf
