@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python313Packages.dramatiq: disable failing test, python313Packages.prometheus-flask-exporter: 0.22.4 -> 0.23.2
-Date: Tue, 12 Aug 2025 09:09:31 +0000
-Message-ID: <433010.closed.1754989771@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 09:09:34 +0000
+Message-ID: <433010.reopened.1754989774@nixpkgs.nixlore.dev>
 In-Reply-To: <433010@nixpkgs.nixlore.dev>
 References: <433010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
