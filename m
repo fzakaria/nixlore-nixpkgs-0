@@ -1,61 +1,33 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.accelerate: disable test that fails due to env configuration
-Date: Tue, 12 Aug 2025 18:17:08 +0000
-Message-ID: <433157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.accelerate: disable test that fails to detect FSDP version
+Date: Tue, 12 Aug 2025 18:17:09 +0000
+Message-ID: <433157.patch.2eecbc22da6b@nixpkgs.nixlore.dev>
+In-Reply-To: <433157@nixpkgs.nixlore.dev>
+References: <433157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433157/commits/2eecbc22da6b0182ea89722d0073128be360d943
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/304943637
-
-On Darwin, `test_ignored_modules_regex` fails with `sandbox=false` (!): `AttributeError: 'DistributedDataParallel' object has no attribute '_ignored_modules'. Did you mean: 'named_modules'?`
-
-Why fail in the sandbox? The test configures a model with the result of `env = self.fsdp_envs[1].copy()` and something in the un-sandboxed version is causing this to break.
-
-Disabled the test for Darwin only.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/accelerate/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433157
-base-commit: cd2fe0d0a267b1f2ea23de72837c0c77fc63e6d8
+diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
+index 98059e764114..3ff0db1c2071 100644
+--- a/pkgs/development/python-modules/accelerate/default.nix
++++ b/pkgs/development/python-modules/accelerate/default.nix
+@@ -151,6 +151,10 @@ buildPythonPackage rec {
+ 
+     # Fails in nixpkgs-review due to a port conflict with simultaneous python builds
+     "test_config_compatibility"
++
++    # Fails with `sandbox=false` by mis-configuring the model it's using.
++    # AttributeError: 'DistributedDataParallel' object has no attribute '_ignored_modules'. Did you mean: 'named_modules'?
++    "test_ignored_modules_regex"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+     # RuntimeError: torch_shm_manager: execl failed: Permission denied
