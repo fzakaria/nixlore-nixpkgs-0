@@ -1,164 +1,30 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] chroot-realpath: drop in favour of nixos-init
-Date: Tue, 12 Aug 2025 18:04:58 +0000
-Message-ID: <433154.patch.3c24952c6dba@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] doc/rl-2511: add section on nixos-init
+Date: Tue, 12 Aug 2025 18:04:59 +0000
+Message-ID: <433154.patch.904a96c6540c@nixpkgs.nixlore.dev>
 In-Reply-To: <433154@nixpkgs.nixlore.dev>
 References: <433154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433154/commits/3c24952c6dbabdc26ad1dc6c788a6126a9c8871b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433154/commits/904a96c6540c0de7e83d65ad7a69a84a8ca3910e
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/systemd/initrd.nix  |  9 +++++--
- nixos/tests/installer.nix                     |  2 +-
- pkgs/by-name/ch/chroot-realpath/package.nix   | 21 ---------------
- .../by-name/ch/chroot-realpath/src/Cargo.lock | 16 ------------
- .../by-name/ch/chroot-realpath/src/Cargo.toml | 10 -------
- .../ch/chroot-realpath/src/src/main.rs        | 26 -------------------
- 6 files changed, 8 insertions(+), 76 deletions(-)
- delete mode 100644 pkgs/by-name/ch/chroot-realpath/package.nix
- delete mode 100644 pkgs/by-name/ch/chroot-realpath/src/Cargo.lock
- delete mode 100644 pkgs/by-name/ch/chroot-realpath/src/Cargo.toml
- delete mode 100644 pkgs/by-name/ch/chroot-realpath/src/src/main.rs
+ doc/release-notes/rl-2511.section.md | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index b1efa96e8672..e378dcf830bb 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -562,7 +562,7 @@ in
-         "${pkgs.glibc}/lib/libnss_files.so.2"
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index 2ae1b246f392..9d29dfde982c 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -9,6 +9,7 @@
+   and newer series. However, embedded chips without LSX (Loongson SIMD eXtension), such as 2K0300 SoC, are not
+   supported. `pkgsCross.loongarch64-linux-embedded` can be used to build software and systems for these platforms.
+ - The official Nix formatter `nixfmt` is now stable and available as `pkgs.nixfmt`, deprecating the temporary `pkgs.nixfmt-rfc-style` attribute. The classic `nixfmt` will stay available for some more time as `pkgs.nixfmt-classic`.
++- Added `nixos-init`, a Rust-based bashless initialization system for systemd initrd. This allows to build NixOS systems without any interpreter. Enable via `system.nixos-init.enable = true;`.
  
-         # Resolving sysroot symlinks without code exec
--        "${pkgs.chroot-realpath}/bin/chroot-realpath"
-+        "${config.system.nixos-init.package}/bin/chroot-realpath"
-         # Find the etc paths
-         "${config.system.nixos-init.package}/bin/find-etc"
-       ]
-@@ -620,7 +620,12 @@ in
-         script = # bash
-           ''
-             set -uo pipefail
--            export PATH="/bin:${cfg.package.util-linux}/bin:${pkgs.chroot-realpath}/bin"
-+            export PATH="/bin:${
-+              lib.makeBinPath [
-+                cfg.package.util-linux
-+                config.system.nixos-init.package
-+              ]
-+            }"
+ ## Backward Incompatibilities {#sec-nixpkgs-release-25.11-incompatibilities}
  
-             # Figure out what closure to boot
-             closure=
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index efc63412d5f7..7a29d8e0ebae 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -774,7 +774,7 @@ let
-                   config.boot.bootspec.package
-                 ]
-                 ++ optionals clevisTest [ pkgs.klibc ]
--                ++ optional systemdStage1 pkgs.chroot-realpath;
-+                ++ optional systemdStage1 config.system.nixos-init.package;
- 
-               nix.settings = {
-                 substituters = mkForce [ ];
-diff --git a/pkgs/by-name/ch/chroot-realpath/package.nix b/pkgs/by-name/ch/chroot-realpath/package.nix
-deleted file mode 100644
-index c75262cd3344..000000000000
---- a/pkgs/by-name/ch/chroot-realpath/package.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{
--  lib,
--  rustPlatform,
--}:
--
--let
--  cargo = lib.importTOML ./src/Cargo.toml;
--in
--rustPlatform.buildRustPackage {
--  pname = cargo.package.name;
--  version = cargo.package.version;
--
--  src = ./src;
--
--  cargoLock.lockFile = ./src/Cargo.lock;
--
--  meta = {
--    description = "Output a path's realpath within a chroot";
--    maintainers = [ lib.maintainers.elvishjerricco ];
--  };
--}
-diff --git a/pkgs/by-name/ch/chroot-realpath/src/Cargo.lock b/pkgs/by-name/ch/chroot-realpath/src/Cargo.lock
-deleted file mode 100644
-index 81f594ba3082..000000000000
---- a/pkgs/by-name/ch/chroot-realpath/src/Cargo.lock
-+++ /dev/null
-@@ -1,16 +0,0 @@
--# This file is automatically @generated by Cargo.
--# It is not intended for manual editing.
--version = 4
--
--[[package]]
--name = "anyhow"
--version = "1.0.98"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e16d2d3311acee920a9eb8d33b8cbc1787ce4a264e85f964c2404b969bdcd487"
--
--[[package]]
--name = "chroot-realpath"
--version = "0.1.0"
--dependencies = [
-- "anyhow",
--]
-diff --git a/pkgs/by-name/ch/chroot-realpath/src/Cargo.toml b/pkgs/by-name/ch/chroot-realpath/src/Cargo.toml
-deleted file mode 100644
-index aeefcfa4b449..000000000000
---- a/pkgs/by-name/ch/chroot-realpath/src/Cargo.toml
-+++ /dev/null
-@@ -1,10 +0,0 @@
--[package]
--name = "chroot-realpath"
--version = "0.1.0"
--edition = "2021"
--
--[dependencies]
--anyhow = "1.0.98"
--
--[profile.release]
--opt-level = "z"
-diff --git a/pkgs/by-name/ch/chroot-realpath/src/src/main.rs b/pkgs/by-name/ch/chroot-realpath/src/src/main.rs
-deleted file mode 100644
-index 140ad4aaf689..000000000000
---- a/pkgs/by-name/ch/chroot-realpath/src/src/main.rs
-+++ /dev/null
-@@ -1,26 +0,0 @@
--use std::env;
--use std::io::{stdout, Write};
--use std::os::unix::ffi::OsStrExt;
--use std::os::unix::fs;
--
--use anyhow::{bail, Context, Result};
--
--fn main() -> Result<()> {
--    let args: Vec<String> = env::args().collect();
--
--    if args.len() != 3 {
--        bail!("Usage: {} <chroot> <path>", args[0]);
--    }
--
--    fs::chroot(&args[1]).context("Failed to chroot")?;
--    std::env::set_current_dir("/").context("Failed to change directory")?;
--
--    let path = std::fs::canonicalize(&args[2])
--        .with_context(|| format!("Failed to canonicalize {}", args[2]))?;
--
--    stdout()
--        .write_all(path.into_os_string().as_bytes())
--        .context("Failed to write output")?;
--
--    Ok(())
--}
