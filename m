@@ -1,128 +1,57 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caddy: clean up withPlugins logic and support replacement
-Date: Tue, 12 Aug 2025 11:59:53 +0000
-Message-ID: <433072.patch.63b06645110e@nixpkgs.nixlore.dev>
-In-Reply-To: <433072@nixpkgs.nixlore.dev>
-References: <433072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proxmox-backup-client: 3.4.2 -> 4.0.13
+Date: Tue, 12 Aug 2025 12:00:42 +0000
+Message-ID: <433073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433072/commits/63b06645110ef2949968b9b76e05d4c3180ecab8
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433073
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/caddy/plugins.nix | 82 +++++++++++++++++++++----------
- 1 file changed, 55 insertions(+), 27 deletions(-)
+Changelog: https://git.proxmox.com/?p=proxmox-backup.git;a=blob;f=debian/changelog;h=c664d7146fa50af5ee3fb96aed6eac7fcb079dbe
 
-diff --git a/pkgs/by-name/ca/caddy/plugins.nix b/pkgs/by-name/ca/caddy/plugins.nix
-index e46a98167eae..2b0910f848ba 100644
---- a/pkgs/by-name/ca/caddy/plugins.nix
-+++ b/pkgs/by-name/ca/caddy/plugins.nix
-@@ -29,6 +29,7 @@ in
- {
-   plugins,
-   hash ? fakeHash,
-+  doInstallCheck ? true,
- }:
- 
- let
-@@ -83,43 +84,70 @@ caddy.overrideAttrs (
- 
-     # xcaddy built output always uses pseudo-version number
-     # we enforce user provided plugins are present and have matching tags here
--    doInstallCheck = true;
-+    inherit doInstallCheck;
-     installCheckPhase = ''
-       runHook preInstallCheck
- 
-+      declare -A modules errors
-       ${toShellVar "notfound" pluginsSorted}
- 
--      while read kind module version; do
--        [[ "$kind" = "dep" ]] || continue
--        module="''${module}@''${version}"
--        for i in "''${!notfound[@]}"; do
--          if [[ ''${notfound[i]} = ''${module} ]]; then
--            unset 'notfound[i]'
--          fi
--        done
-+      # put build info that we care about into `modules` list
-+      while read -r kind module version _; do
-+        case "$kind" in
-+          'dep'|'=>')
-+            modules[$module]=$version
-+            ;;
-+          *)
-+            # we only care about 'dep' and '=>' directives for now
-+            ;;
-+        esac
-       done < <($out/bin/caddy build-info)
- 
--      if (( ''${#notfound[@]} )); then
--        for plugin in "''${notfound[@]}"; do
--          base=''${plugin%@*}
--          specified=''${plugin#*@}
--          found=0
--
--          while read kind module expected; do
--            [[ "$kind" = "dep" && "$module" = "$base" ]] || continue
--            echo "Plugin \"$base\" have incorrect tag:"
--            echo "  specified: \"$base@$specified\""
--            echo "  got: \"$base@$expected\""
--            found=1
--          done < <($out/bin/caddy build-info)
--
--          if (( found == 0 )); then
--            echo "Plugin \"$base\" not found in build:"
--            echo "  specified: \"$base@$specified\""
--            echo "  plugin does not exist in the xcaddy build output, open an issue in nixpkgs or upstream"
-+      # compare build-time (Nix side) against runtime (Caddy side)
-+      for spec in "''${notfound[@]}"; do
-+        if [[ $spec == *=* ]]; then
-+            # orig=repl_mod@repl_ver
-+            orig=''${spec%%=*}
-+            repl=''${spec#*=}
-+            repl_mod=''${repl%@*}
-+            repl_ver=''${repl#*@}
-+
-+            if [[ -z ''${modules[$orig]} ]]; then
-+                errors[$spec]="plugin \"$spec\" with replacement not found in build info:\n  reason: \"$orig\" missing"
-+            elif [[ -z ''${modules[$repl_mod]} ]]; then
-+                errors[$spec]="plugin \"$spec\" with replacement not found in build info:\n  reason: \"$repl_mod\" missing"
-+            elif [[ "''${modules[$repl_mod]}" != "$repl_ver" ]]; then
-+                errors[$spec]="plugin \"$spec\" have incorrect tag:\n  specified: \"$spec\"\n  got: \"$orig=$repl_mod@''${modules[$repl_mod]}\""
-+            fi
-+        else
-+          # mod@ver
-+          mod=''${spec%@*}
-+          ver=''${spec#*@}
-+
-+          if [[ -z ''${modules[$mod]} ]]; then
-+              errors[$spec]="plugin \"$spec\" not found in build info"
-+          elif [[ "''${modules[$mod]}" != "$ver" ]]; then
-+              errors[$spec]="plugin \"$spec\" have incorrect tag:\n  specified: \"$spec\"\n  got: \"$mod@''${modules[$mod]}\""
-           fi
-+        fi
-+      done
-+
-+      # print errors if any
-+      if [[ ''${#errors[@]} -gt 0 ]]; then
-+        for spec in "''${!errors[@]}"; do
-+          printf "Error: ''${errors[$spec]}\n" >&2
-         done
- 
-+        echo "Tips:"
-+        echo "If:"
-+        echo "  - you are using module replacement (e.g. \`plugin1=plugin2@version\`)"
-+        echo "  - the provided Caddy plugin is under a repository's subdirectory, and \`go.{mod,sum}\` files are not in that subdirectory"
-+        echo "  - you have custom build logic or other advanced use cases"
-+        echo "Please consider:"
-+        echo "  - set \`doInstallCheck = false\`"
-+        echo "  - write your own \`installCheckPhase\` and override the default script"
-+        echo "If you are sure this error is caused by packaging, or by caddy/xcaddy, raise an issue with upstream or nixpkgs"
-+
-         exit 1
-       fi
- 
+Our downstream patches are now cut down significantly, from five down to two.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433073
+base-commit: f735828be4716f3fd187e15341d188c76a43509c
