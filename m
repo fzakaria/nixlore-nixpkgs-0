@@ -1,28 +1,30 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] github-to-sops: init at 2.0.0
-Date: Tue, 12 Aug 2025 19:52:38 +0000
-Message-ID: <433178.c3180805958@nixpkgs.nixlore.dev>
-In-Reply-To: <433178@nixpkgs.nixlore.dev>
-References: <433178@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 19:53:18 +0000
+Message-ID: <433178.rc2271029341@nixpkgs.nixlore.dev>
+In-Reply-To: <433178.patch.12312b94c439@nixpkgs.nixlore.dev>
+References: <433178@nixpkgs.nixlore.dev> <433178.patch.12312b94c439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433178#issuecomment-3180805958
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433178#discussion_r2271029341
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/gi/github-to-sops/package.nix b/pkgs/by-name/gi/github-to-sops/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Tool for managing infrastructure secrets in git repositories using SOPS and GitHub SSH keys";
+> +    homepage = "https://github.com/tarasglek/github-to-sops";
+> +    license = licenses.mit;
+> +    mainProgram = "github-to-sops";
+> +    maintainers = with maintainers; [ typedrat ];
+> +    platforms = platforms.all;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+```
 
-Command: `nixpkgs-review pr 433178`
-Commit: `47843845deac6e7f4147d445dbd353949056df52`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- github-to-sops
-- github-to-sops.dist
+You don't need this, buildPythonApplication adds a default for you (equal to the Python interpreter's platforms).
