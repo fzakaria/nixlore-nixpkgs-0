@@ -1,29 +1,17 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvm-oracle_25-ea: init at 25-ea-32
-Date: Mon, 11 Aug 2025 23:47:18 +0000
-Message-ID: <430508.c3177221344@nixpkgs.nixlore.dev>
-In-Reply-To: <430508@nixpkgs.nixlore.dev>
-References: <430508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.vmware: workstation-17.6.3-20250608 -> workstation-17.6.3-20250728
+Date: Tue, 12 Aug 2025 00:14:34 +0000
+Message-ID: <430415.c3177267266@nixpkgs.nixlore.dev>
+In-Reply-To: <430415@nixpkgs.nixlore.dev>
+References: <430415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430508#issuecomment-3177221344
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430415#issuecomment-3177267266
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to change:
+Linux libre does not build for now, so i think it is fine to merge
 
-```
-autoPatchelfIgnoreMissingDeps = [ "libonnxruntime.so.1.18.0" ];
-```
-
-to
-
-```
-autoPatchelfIgnoreMissingDeps = [ "libonnxruntime.so.1" ];
-```
-
-and now I have removed the wildcard, I had there temporarily.
-
-I've also rebased and squashed.
+- https://github.com/nixos/nixpkgs/issues/429993
