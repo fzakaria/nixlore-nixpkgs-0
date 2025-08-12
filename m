@@ -1,47 +1,63 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/20] doc: buildenv.section.md: fix argument name, default, and grammar
-Date: Tue, 12 Aug 2025 00:20:45 +0000
-Message-ID: <432957.patch.179ca9859eb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/20] tests.buildenv: test passthru.paths injection
+Date: Tue, 12 Aug 2025 00:20:46 +0000
+Message-ID: <432957.patch.150cd2ae3299@nixpkgs.nixlore.dev>
 In-Reply-To: <432957@nixpkgs.nixlore.dev>
 References: <432957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/179ca9859eb30e351bb86bb43e3eab1876b55f96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/150cd2ae3299c370b83583977059fb5e33212a6d
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- includeClosure -> includeClosures (matching the actual argument name)
-- extraPrefix default: [ ] -> "" (matching the actual default)
-- Fix broken sentence about ignoreSingleFileOutputs
+buildEnv stashes `paths` into `passthru.paths` (rather than passing it directly as a derivation attribute) to prevent unexpected string context pollution. Verify that:
+- paths are accessible via passthru.paths
+- passthru.paths can be overridden with overrideAttrs
 ---
- doc/build-helpers/special/buildenv.section.md | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/test/buildenv.nix | 31 ++++++++++++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
 
-diff --git a/doc/build-helpers/special/buildenv.section.md b/doc/build-helpers/special/buildenv.section.md
-index 8d584caf306e..7ae1dbb94e36 100644
---- a/doc/build-helpers/special/buildenv.section.md
-+++ b/doc/build-helpers/special/buildenv.section.md
-@@ -27,12 +27,12 @@ Unless otherwise noted, arguments can be overridden directly using [`<pkg>.overr
- -   `extraOutputsToInstall` (default to `[ ]`):
-     Package outputs to include in addition to what `meta.outputsToInstall` specifies.
+diff --git a/pkgs/test/buildenv.nix b/pkgs/test/buildenv.nix
+index ff025d0370df..9629e3a2ab37 100644
+--- a/pkgs/test/buildenv.nix
++++ b/pkgs/test/buildenv.nix
+@@ -38,7 +38,36 @@ let
+     testMissingNameThrows = testingThrow (buildEnv { paths = [ ]; }).drvPath;
+   };
  
---   `includeClosure` (default to `false`):
-+-   `includeClosures` (default to `false`):
-     Whether to include closures of all input paths.
-     The list of the closure paths are constructed with `writeClosure`.
-     They are installed with lower priority and with build-time exceptions silenced.
+-  tests = tests-name;
++  tests-passthru-paths = {
++    testPathsInPassthru = {
++      expr =
++        let
++          env = buildEnv {
++            name = "test-env";
++            paths = [ pkgs.hello ];
++          };
++        in
++        builtins.length env.paths > 0;
++      expected = true;
++    };
++
++    testPassthruPathsOverridable = {
++      expr =
++        let
++          env = buildEnv {
++            name = "test-env";
++            paths = [ pkgs.hello ];
++          };
++          overridden = env.overrideAttrs {
++            passthru.paths = [ pkgs.figlet ];
++          };
++        in
++        builtins.length overridden.paths == 1;
++      expected = true;
++    };
++  };
++
++  tests = tests-name // tests-passthru-paths;
+ in
  
---   `extraPrefix` (default to `[ ]`):
-+-   `extraPrefix` (default to `""`):
-     Root the result in directory `"$out${extraPrefix}"`, e.g. `"/share"`.
- 
- -   `ignoreCollisions` (default: `false`):
-@@ -95,5 +95,5 @@ And [`lib.meta.setPrio`](#function-library-lib.meta.setPrio)-related Nixpkgs Lib
- When an output path provides a single file instead of a directory, it inherently cannot merge into the result layout.
- All discoverable packages should configure their `meta.outputsToInstall` correctly, so that single-file outputs won't be installed into a profile.
- 
--The `ignoreSingleFileOutputs` To drop all single-file output paths silently.
-+Set `ignoreSingleFileOutputs` to `true` to drop all single-file output paths silently.
- This option is useful when the specified paths contain the output paths of package tests.
+ stdenvNoCC.mkDerivation (finalAttrs: {
