@@ -1,33 +1,21 @@
-From: "rina" <k@rina.fyi>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages: export `versions` from llvm/default.nix
-Date: Tue, 12 Aug 2025 14:43:34 +0000
-Message-ID: <433113.patch.a8f2a9740c33@nixpkgs.nixlore.dev>
-In-Reply-To: <433113@nixpkgs.nixlore.dev>
-References: <433113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/minfeatures: init from minver.nix
+Date: Tue, 12 Aug 2025 14:49:28 +0000
+Message-ID: <433057.c3179682513@nixpkgs.nixlore.dev>
+In-Reply-To: <433057@nixpkgs.nixlore.dev>
+References: <433057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433113/commits/a8f2a9740c338d43a9192761be04cf99e1fa4177
-X-GitHub-Login: katrinafyi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433057#issuecomment-3179682513
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this will allow users of `/pkgs/development/compilers/llvm/default.nix`
-to introspect the current version of each llvm version. note that this
-is only exported from this default.nix, and will only be accessible to
-users who callPackage this directly. this new field will not be
-reachable from any llvmPackages in nixpkgs's exported packages.
----
- pkgs/development/compilers/llvm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> I think that what we’re currently saying is that we do _want_ to fully support everything that is compatible with Nix 2.18 or later versions, which I believe is the correct stance for us to have at this point
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index 41c1db1c66eb..1a8e1644e200 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -94,4 +94,4 @@ let
- 
-   llvmPackages = lib.mapAttrs' (version: args: mkPackage (args // { inherit version; })) versions;
- in
--llvmPackages // { inherit mkPackage; }
-+llvmPackages // { inherit mkPackage versions; }
+I think that's what I intend to change. My intent is to explicitly say "we do *not even want* to fully support Nix 2.18".
+
+I see no value in it. Updating an older install in one step instead of multiple.. seems not convincing enough for me. Not convincing enough for me to have to *guarantee* it. Chances that it will work are extremely high anyway, because we are testing both Lix and Nix now. The combination of both gives us a reasonable verification for the fork point as well - mistakes, unintended or intended changes would have to happen across two different codebases.
+
+Saying "we *want* this to be supported", but not doing anything for it seems pointless to me. I think it's enough to test all Lix / Nix versions for Eval like we currently do. And once we commit to **not** testing Nix 2.18 explicitly, we are also saying, that we don't want to *fully* support it.
