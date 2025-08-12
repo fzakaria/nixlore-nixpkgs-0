@@ -1,21 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sccache: add distributed features (dist-client, dist-server)
-Date: Tue, 12 Aug 2025 20:58:45 +0000
-Message-ID: <433155.r3112812492@nixpkgs.nixlore.dev>
-In-Reply-To: <433155@nixpkgs.nixlore.dev>
-References: <433155@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bolt-launcher
+Date: Tue, 12 Aug 2025 21:00:08 +0000
+Message-ID: <433201.c3181010379@nixpkgs.nixlore.dev>
+In-Reply-To: <433201@nixpkgs.nixlore.dev>
+References: <433201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433155#pullrequestreview-3112812492
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433201#issuecomment-3181010379
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-going to leave open a bit longer incase anyone else has some input
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Working on a fix rn
