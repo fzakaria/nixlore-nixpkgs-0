@@ -1,15 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.python-telegram-bot: 22.1 -> 22.3
-Date: Tue, 12 Aug 2025 23:48:58 +0000
-Message-ID: <430952.merged.1755042538@nixpkgs.nixlore.dev>
-In-Reply-To: <430952@nixpkgs.nixlore.dev>
-References: <430952@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_parabolic:_2025.6.0_=E2=86=92_2025.8.1?=
+Date: Tue, 12 Aug 2025 23:51:10 +0000
+Message-ID: <430728.c3181555073@nixpkgs.nixlore.dev>
+In-Reply-To: <430728@nixpkgs.nixlore.dev>
+References: <430728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430952
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430728#issuecomment-3181555073
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55ce33115df60aca00294905acb136ac63848575.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 430728`
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/16923600301
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- libmaddy-markdown
+- libnick
+- parabolic
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- libmaddy-markdown
+- libnick
+- parabolic
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- libmaddy-markdown
+- libnick
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- libmaddy-markdown
+- libnick
