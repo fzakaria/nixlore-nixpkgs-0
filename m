@@ -1,47 +1,68 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] workflows/eval: fix compare job not running
-Date: Tue, 12 Aug 2025 08:23:01 +0000
-Message-ID: <433033.patch.56022d779d95@nixpkgs.nixlore.dev>
-In-Reply-To: <433033@nixpkgs.nixlore.dev>
-References: <433033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-eval-jobs: switch to nixComponents
+Date: Tue, 12 Aug 2025 08:26:13 +0000
+Message-ID: <433025.c3178278690@nixpkgs.nixlore.dev>
+In-Reply-To: <433025@nixpkgs.nixlore.dev>
+References: <433025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433033/commits/56022d779d95bf7726b6602ef116fea823baca18
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433025#issuecomment-3178278690
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The conclusion of the `versions` job propagates from through `eval` to
-`compare`, which meant the `compare` job was skipped. No rebuild labels,
-no reviewer requests.
+## `nixpkgs-review` result
 
-Also, we don't want to run eval when `versions` runs, but fails.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(cherry picked from commit 267d5cdf64d05e22e8357a8971c44c94cc872aed)
+Command: `nixpkgs-review pr 433025`
+Commit: `f658d8ee94b2d40ec0fe398105af9a62e104f8c4`
+
 ---
- .github/workflows/eval.yml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 1ac9c846e6f0..53ad022a559f 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -57,7 +57,7 @@ jobs:
-   eval:
-     runs-on: ubuntu-24.04-arm
-     needs: versions
--    if: ${{ !cancelled() }}
-+    if: ${{ !cancelled() && !failure() }}
-     strategy:
-       fail-fast: false
-       matrix:
-@@ -197,7 +197,7 @@ jobs:
-   compare:
-     runs-on: ubuntu-24.04-arm
-     needs: [eval]
--    if: needs.eval.outputs.targetRunId
-+    if: needs.eval.outputs.targetRunId && !cancelled() && !failure()
-     permissions:
-       statuses: write
-     timeout-minutes: 5
+  :white_check_mark: 7 packages built:
+
+- colmena
+- hydra
+- hydra.doc
+- nix-eval-jobs
+- nix-eval-jobs.dev
+- nix-fast-build
+- nix-fast-build.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- colmena
+- hydra
+- hydra.doc
+- nix-eval-jobs
+- nix-eval-jobs.dev
+- nix-fast-build
+- nix-fast-build.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- colmena
+- nix-eval-jobs
+- nix-eval-jobs.dev
+- nix-fast-build
+- nix-fast-build.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- colmena
+- nix-eval-jobs
+- nix-eval-jobs.dev
+- nix-fast-build
+- nix-fast-build.dist
