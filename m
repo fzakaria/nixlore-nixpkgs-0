@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] ocamlPackages.mdx: add missing dependency to result
-Date: Tue, 12 Aug 2025 05:11:49 +0000
-Message-ID: <432993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mdx: add missing dependency to result
+Date: Tue, 12 Aug 2025 05:11:50 +0000
+Message-ID: <432752.c3177729472@nixpkgs.nixlore.dev>
+In-Reply-To: <432752@nixpkgs.nixlore.dev>
+References: <432752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432752#issuecomment-3177729472
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #432752.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432993
-base-commit: 216c1318892aa8236e38dcbc6dfd976f5eff4e48
+Successfully created backport PR for `release-25.05`:
+- #432993
