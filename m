@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MaxWipfli" <MaxWipfli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] icestorm: 2020.12.04 -> 0-unstable-2025-06-03
-Date: Tue, 12 Aug 2025 13:19:11 +0000
-Message-ID: <430846.rc2269822184@nixpkgs.nixlore.dev>
-In-Reply-To: <430846.patch.bffa59d5bc77@nixpkgs.nixlore.dev>
-References: <430846@nixpkgs.nixlore.dev> <430846.patch.bffa59d5bc77@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 13:21:57 +0000
+Message-ID: <430846.rc2269830008@nixpkgs.nixlore.dev>
+In-Reply-To: <430846.rc2269822184@nixpkgs.nixlore.dev>
+References: <430846@nixpkgs.nixlore.dev> <430846.rc2269822184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430846#discussion_r2269822184
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430846#discussion_r2269830008
+X-GitHub-Login: MaxWipfli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > -  version = "2020.12.04";
 > +  version = "0-unstable-2025-06-03";
 
-We should keep the last release name instead of 0
+As far as I can see, this wasn't a release but rather just an incorrect (or outdated?) way to write an unstable version.
+
+The [upstream repository](https://github.com/YosysHQ/icestorm) has no tags or releases at all, and there is an open issue about creating releases (https://github.com/YosysHQ/icestorm/issues/217).
