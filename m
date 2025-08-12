@@ -1,27 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freecad: 1.0.1 -> 1.0.2
-Date: Tue, 12 Aug 2025 19:32:01 +0000
-Message-ID: <431206.rc2270971756@nixpkgs.nixlore.dev>
-In-Reply-To: <431206.rc2270855010@nixpkgs.nixlore.dev>
-References: <431206@nixpkgs.nixlore.dev> <431206.rc2270855010@nixpkgs.nixlore.dev>
+Subject: Re: open-timeline-io: please rename to opentimelineio like the rest of the package repos
+Date: Tue, 12 Aug 2025 20:30:01 +0000
+Message-ID: <431288.c3180928803@nixpkgs.nixlore.dev>
+In-Reply-To: <431288@nixpkgs.nixlore.dev>
+References: <431288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431206#discussion_r2270971756
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431288#issuecomment-3180928803
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-> @@ -139,12 +146,19 @@ freecad-utils.makeCustomizable (
-> [...]
-> -      "\${gappsWrapperArgs[@]}"
-> -    ];
-> +    qtWrapperArgs =
-> +      let
-> +        binPath = lib.makeBinPath [
-> +          libredwg
-> +          which # for locating tools
-> +        ];
-
-i tried, not quite - it will make the "get gmsh version" popup dialog fail with a nasty error message, despite gmsh actually being present. Because that checks whether it has an absolute path.
+Fixed in #432444
