@@ -1,53 +1,202 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghcHEAD: 9.15.20250805 -> 9.15.20250811
-Date: Tue, 12 Aug 2025 16:56:16 +0000
-Message-ID: <433134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghcHEAD: 9.15.20250805 -> 9.15.20250811
+Date: Tue, 12 Aug 2025 16:56:17 +0000
+Message-ID: <433134.patch.6ccaab5f4214@nixpkgs.nixlore.dev>
+In-Reply-To: <433134@nixpkgs.nixlore.dev>
+References: <433134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433134/commits/6ccaab5f42146ccf9ea057ce2d2314f793cf35a3
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+We can now force terminfo to be built, making the
+configuration-ghc-*.nix file for ghcHEAD free of conditionals. Of
+course, certain packages won't exist on every platform, e.g. terminfo
+won't be available when cross-compiling to Windows. In such situations,
+however, depending on the package doesn't make sense anyways so having
+it set to `null` should be fine.
 
-- Built on platform:
-  - [x] x86_64-linux (native and cross to aarch64-linux)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fix version number for the ghc specific configuration. We'll have to
+create a new one upon release of GHC 9.14, but there aren't any
+overrides beyond core packages in there anyways.
 ---
+ .../compilers/ghc/common-hadrian.nix          | 12 ++--
+ pkgs/development/compilers/ghc/head.nix       |  6 +-
+ .../configuration-ghc-9.14.x.nix              | 61 -------------------
+ .../configuration-ghc-9.16.x.nix              | 56 +++++++++++++++++
+ 4 files changed, 65 insertions(+), 70 deletions(-)
+ delete mode 100644 pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+ create mode 100644 pkgs/development/haskell-modules/configuration-ghc-9.16.x.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433134
-base-commit: 09d584eab58d2baf2aa6bcfc23dd0421c7e28e3d
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 7d652f4f8111..a569c6e39dba 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -67,16 +67,16 @@
+   enableShared ? with stdenv.targetPlatform; !isWindows && !useiOSPrebuilt && !isStatic && !isGhcjs,
+ 
+   # Whether to build terminfo.
+-  # FIXME(@sternenseemann): This actually doesn't influence what hadrian does,
+-  # just what buildInputs etc. looks like. It would be best if we could actually
+-  # tell it what to do like it was possible with make.
+   enableTerminfo ?
+     !(
+       stdenv.targetPlatform.isWindows
+       || stdenv.targetPlatform.isGhcjs
+-      # terminfo can't be built for cross
+-      || (stdenv.buildPlatform != stdenv.hostPlatform)
+-      || (stdenv.hostPlatform != stdenv.targetPlatform)
++      # Before <https://gitlab.haskell.org/ghc/ghc/-/merge_requests/13932>,
++      # we couldn't force hadrian to build terminfo for cross.
++      || (
++        lib.versionOlder version "9.15.20250808"
++        && (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.hostPlatform != stdenv.targetPlatform)
++      )
+     ),
+ 
+   # Libdw.c only supports x86_64, i686 and s390x as of 2022-08-04
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 0152f0c38c7d..2ea294a8b129 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -1,5 +1,5 @@
+ import ./common-hadrian.nix {
+-  version = "9.15.20250805";
+-  rev = "c2a78cea95d2d6cdd26a1c42556aad1f368ee4bd";
+-  sha256 = "1pan87xyi9572rbispsvsxvajsxxzg36i35m09mk6spc5qr7a3dy";
++  version = "9.15.20250811";
++  rev = "c8d76a2994b8620c54adc2069f4728135d6b5059";
++  sha256 = "001rf9z5a1v2xpm9qjzz2p966m5bxmqcnykq0xgb3qf40vi9rnh4";
+ }
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+deleted file mode 100644
+index 2e743b996f6c..000000000000
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{ pkgs, haskellLib }:
+-
+-let
+-  inherit (pkgs) lib;
+-
+-in
+-
+-self: super: {
+-  llvmPackages = lib.dontRecurseIntoAttrs self.ghc.llvmPackages;
+-
+-  # Disable GHC core libraries
+-  array = null;
+-  base = null;
+-  binary = null;
+-  bytestring = null;
+-  Cabal = null;
+-  Cabal-syntax = null;
+-  containers = null;
+-  deepseq = null;
+-  directory = null;
+-  exceptions = null;
+-  file-io = null;
+-  filepath = null;
+-  ghc-bignum = null;
+-  ghc-boot = null;
+-  ghc-boot-th = null;
+-  ghc-compact = null;
+-  ghc-experimental = null;
+-  ghc-heap = null;
+-  ghc-internal = null;
+-  ghc-platform = null;
+-  ghc-prim = null;
+-  ghc-toolchain = null;
+-  ghci = null;
+-  haddock-api = null;
+-  haddock-library = null;
+-  haskeline = null;
+-  hpc = null;
+-  integer-gmp = null;
+-  mtl = null;
+-  os-string = null;
+-  parsec = null;
+-  pretty = null;
+-  process = null;
+-  rts = null;
+-  semaphore-compat = null;
+-  stm = null;
+-  system-cxx-std-lib = null;
+-  template-haskell = null;
+-  # GHC only builds terminfo if it is a native compiler
+-  terminfo =
+-    if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then
+-      null
+-    else
+-      haskellLib.doDistribute self.terminfo_0_4_1_7;
+-  text = null;
+-  time = null;
+-  transformers = null;
+-  unix = null;
+-  xhtml = null;
+-}
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.16.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.16.x.nix
+new file mode 100644
+index 000000000000..4ecd36be765d
+--- /dev/null
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.16.x.nix
+@@ -0,0 +1,56 @@
++{ pkgs, haskellLib }:
++
++let
++  inherit (pkgs) lib;
++
++in
++
++self: super: {
++  llvmPackages = lib.dontRecurseIntoAttrs self.ghc.llvmPackages;
++
++  # Disable GHC core libraries
++  array = null;
++  base = null;
++  binary = null;
++  bytestring = null;
++  Cabal = null;
++  Cabal-syntax = null;
++  containers = null;
++  deepseq = null;
++  directory = null;
++  exceptions = null;
++  file-io = null;
++  filepath = null;
++  ghc-bignum = null;
++  ghc-boot = null;
++  ghc-boot-th = null;
++  ghc-compact = null;
++  ghc-experimental = null;
++  ghc-heap = null;
++  ghc-internal = null;
++  ghc-platform = null;
++  ghc-prim = null;
++  ghc-toolchain = null;
++  ghci = null;
++  haddock-api = null;
++  haddock-library = null;
++  haskeline = null;
++  hpc = null;
++  integer-gmp = null;
++  mtl = null;
++  os-string = null;
++  parsec = null;
++  pretty = null;
++  process = null;
++  rts = null;
++  semaphore-compat = null;
++  stm = null;
++  system-cxx-std-lib = null;
++  template-haskell = null;
++  terminfo = null;
++  text = null;
++  time = null;
++  transformers = null;
++  unix = null;
++  xhtml = null;
++}
