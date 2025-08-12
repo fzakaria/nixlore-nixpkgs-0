@@ -1,42 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/eval: compare eval consistency and performance between Lix / Nix versions
-Date: Tue, 12 Aug 2025 08:54:53 +0000
-Message-ID: <427724.rc2269172351@nixpkgs.nixlore.dev>
-In-Reply-To: <427724.patch.b523f257ac01@nixpkgs.nixlore.dev>
-References: <427724@nixpkgs.nixlore.dev> <427724.patch.b523f257ac01@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.05] rustfmt: fix on x86_64-darwin
+Date: Tue, 12 Aug 2025 21:56:48 +0000
+Message-ID: <427702.c3181155982@nixpkgs.nixlore.dev>
+In-Reply-To: <427702@nixpkgs.nixlore.dev>
+References: <427702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427724#discussion_r2269172351
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427702#issuecomment-3181155982
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -22,13 +26,49 @@ defaults:
-> [...]
-> +        id: versions
-> +        run: |
-> +          echo "versions=$(trusted/ci/supportedVersions.nix --arg pinnedJson untrusted/ci/pinned.json)" >> "$GITHUB_OUTPUT"
-> +
->    eval:
->      runs-on: ubuntu-24.04-arm
-> +    needs: versions
-> +    if: ${{ !cancelled() }}
+> @GaetanLepage Are you saying it's not an issue on unstable, but you don't know why, or are you saying it's unknown what the situation on unstable is?
+> 
+> If the latter, we should probably check first and then backport as usual if both branches are affected.
 
-Not sure what I did here. It seems to actually work, though, which is confusing.
+Sorry, my previous comment was unclear. I was able to rebuild the package fine on `master`.
+As I tried once again to build `rustfmt` from `release-25.05`, it compiled just fine.
+I have no idea why it was not working a few days ago.
 
-I want the `eval` job to run when:
-- The `versions` job succeeds
-- The `versions` job is not run at all
-
-I don't want `eval` to run when:
-- The `versions` job runs, but fails
-
-`!cancelled()` seems like the wrong condition. I think I need `!cancelled() && !failure()`?
-
-That's assuming "cancelled" is something different from "skipped" (was that the right term, if the `if` condition does not apply, @MattSturgeon?)
-
----
-
-As for the currently broken `compare` job - I think these conditions propagate, thus I need the same on `compare`.
+I will close this PR as the failure cannot be reproduced anymore.
