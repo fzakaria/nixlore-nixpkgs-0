@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] filius: init at 2.9.4
-Date: Tue, 12 Aug 2025 23:30:47 +0000
-Message-ID: <429463.rc2271582639@nixpkgs.nixlore.dev>
-In-Reply-To: <429463.rc2266840719@nixpkgs.nixlore.dev>
-References: <429463@nixpkgs.nixlore.dev> <429463.rc2266840719@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 23:31:47 +0000
+Message-ID: <429463.rc2271584772@nixpkgs.nixlore.dev>
+In-Reply-To: <429463.rc2266852614@nixpkgs.nixlore.dev>
+References: <429463@nixpkgs.nixlore.dev> <429463.rc2266852614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429463#discussion_r2271582639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429463#discussion_r2271584772
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/fi/filius/package.nix b/pkgs/by-name/fi/filius/package.nix
 > @@ -0,0 +1,92 @@
 > [...]
-> +    wrapGAppsHook3
-> +  ];
+> +  mvnParameters = "-Plinux";
 > +
-> +  installPhase = ''
-> +    runHook preInstall
+> +  # tests want to create an X11 window which isn't often feasible
+> +  doCheck = false;
 > +
-> +    mkdir -p $out/bin $out/share/${pname}
-> +    cp -r target/* $out/share/${pname}
+> +  postPatch = ''
+> +    substituteInPlace src/deb/filius.desktop \
+> +      --replace 'Exec=/usr/share/filius/filius.sh' 'Exec=filius'
 
-No, the POSIX `cp` supports renaming while copying.
+Usually it warns you when the derivation uses `--replace`, I'm not sure why it didn't work here.
