@@ -1,62 +1,95 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Tue, 12 Aug 2025 00:20:35 +0000
-Message-ID: <432957@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] tests.buildenv: init test harness
+Date: Tue, 12 Aug 2025 00:20:36 +0000
+Message-ID: <432957.patch.d63fab02b08c@nixpkgs.nixlore.dev>
+In-Reply-To: <432957@nixpkgs.nixlore.dev>
+References: <432957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/d63fab02b08c35eeb35ba21d2123a21df35daa06
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. This PR restructure `buildEnv` with `lib.extendMkDerivation`, `stdenvNoCC.mkDerivation`, and `buildCommand`. `buildEnv` can now take fixed-point arguments (`finalAttrs: { }`).
-2. ~We still rely on the custom overrider `<env-pkg>.override`, as fixing the `__structuredAttrs =  true` support might change the  `<pkg>.overrideAttrs` interface.~
-   PR #434815 proves that the argument overriding is mostly the same after adopting structured attributes. Let's deprecate the custom overrider `<env-pkg>.override` right away, but keep it until tree-wide transition to `<pkg>.overrideAttrs`.
-4. This PR introduces the `derivationArgs` argument for `buildEnv` so that we won't have to exhaustively list all the `stdenv.mkDerivation` arguments users might wish to pass.
-5. If tested, this PR minus the release note can be backported.
+Add an eval-time test harness for buildEnv following the pattern established by `tests.overriding`.
+Uses `lib.runTests` to compare expr/expected pairs, and the buildCommand reports pass/fail.
 
-This PR depends on:
-- #458529
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+No tests yet; subsequent commits add them individually.
 ---
+ pkgs/test/buildenv.nix | 52 ++++++++++++++++++++++++++++++++++++++++++
+ pkgs/test/default.nix  |  2 ++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/test/buildenv.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/432957
-base-commit: fa78dd91412ba90bad337f3f8fc0a7727c082b3f
+diff --git a/pkgs/test/buildenv.nix b/pkgs/test/buildenv.nix
+new file mode 100644
+index 000000000000..855578e2ae7d
+--- /dev/null
++++ b/pkgs/test/buildenv.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  pkgs,
++  stdenvNoCC,
++}:
++
++let
++  inherit (pkgs) buildEnv;
++
++  testingThrow = expr: {
++    expr = (builtins.tryEval (builtins.seq expr "didn't throw"));
++    expected = {
++      success = false;
++      value = false;
++    };
++  };
++
++  tests = { };
++in
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
++  name = "test-buildenv";
++  passthru = {
++    inherit tests;
++    failures = lib.runTests finalAttrs.passthru.tests;
++  };
++  testResults = lib.mapAttrs (_: test: test.expr == test.expected) finalAttrs.passthru.tests;
++  buildCommand = ''
++    touch $out
++    for testName in "''${!testResults[@]}"; do
++      if [[ -n "''${testResults[$testName]}" ]]; then
++        echo "$testName success"
++      else
++        echo "$testName fail"
++      fi
++    done
++  ''
++  + lib.optionalString (lib.any (v: !v) (lib.attrValues finalAttrs.testResults)) ''
++    {
++      echo "ERROR: tests.buildenv: Encountering failed tests."
++      for testName in "''${!testResults[@]}"; do
++        if [[ -z "''${testResults[$testName]}" ]]; then
++          echo "- $testName"
++        fi
++      done
++      echo "To inspect the expected and actual result, "
++      echo '  evaluate `tests.buildenv.tests.''${testName}`.'
++    } >&2
++    exit 1
++  '';
++})
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index acd0982ed5f8..64f38efb5c2b 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -183,6 +183,8 @@ in
+ 
+   nixosOptionsDoc = recurseIntoAttrs (callPackage ../../nixos/lib/make-options-doc/tests.nix { });
+ 
++  buildenv = callPackage ./buildenv.nix { };
++
+   overriding = callPackage ./overriding.nix { };
+ 
+   texlive = recurseIntoAttrs (callPackage ./texlive { });
