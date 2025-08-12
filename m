@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asahi-plymouth-theme: init at 0.2
-Date: Tue, 12 Aug 2025 03:54:21 +0000
-Message-ID: <432344.c3177606420@nixpkgs.nixlore.dev>
-In-Reply-To: <432344@nixpkgs.nixlore.dev>
-References: <432344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.openeo: init at 0.43.0
+Date: Tue, 12 Aug 2025 04:04:06 +0000
+Message-ID: <432186.c3177619636@nixpkgs.nixlore.dev>
+In-Reply-To: <432186@nixpkgs.nixlore.dev>
+References: <432186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432344#issuecomment-3177606420
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432186#issuecomment-3177619636
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's okay, just wanted full context for your approval which seems to just be for derivation code quality. Thank you for reviewing.
+> > Please follow https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions.
+> 
+> I thought having python3Packages.openeo was following it.
+
+It's about the "version" in the commit message.
