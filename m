@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcode-intel: 20250512 -> 20250812
-Date: Tue, 12 Aug 2025 22:21:07 +0000
-Message-ID: <433151.c3181203040@nixpkgs.nixlore.dev>
-In-Reply-To: <433151@nixpkgs.nixlore.dev>
-References: <433151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.tencentcloud-sdk-python: 3.0.1442 -> 3.0.1443
+Date: Tue, 12 Aug 2025 22:22:31 +0000
+Message-ID: <433215.c3181205628@nixpkgs.nixlore.dev>
+In-Reply-To: <433215@nixpkgs.nixlore.dev>
+References: <433215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433151#issuecomment-3181203040
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433215#issuecomment-3181205628
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-433151-to-release-25.05 origin/release-25.05
-cd .worktree/backport-433151-to-release-25.05
-git switch --create backport-433151-to-release-25.05
-git cherry-pick -x 4684b484d5350655b5998ef508fffed363026120
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433215`
+Commit: `820ffd54339d74196f3de343236802e04a92c608`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- open-webui
+- open-webui.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
