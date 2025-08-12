@@ -1,17 +1,35 @@
-From: "skyrina" <skyrina@users.noreply.github.com>
+From: "dflores1" <dflores1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libtas: 1.4.5 -> 1.4.6 + several fixes
-Date: Tue, 12 Aug 2025 16:14:27 +0000
-Message-ID: <433123.r3111755659@nixpkgs.nixlore.dev>
-In-Reply-To: <433123@nixpkgs.nixlore.dev>
-References: <433123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] multiqc: 1.29 -> 1.30
+Date: Tue, 12 Aug 2025 16:14:44 +0000
+Message-ID: <433130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433123#pullrequestreview-3111755659
-X-GitHub-Login: skyrina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433130
+X-GitHub-Login: dflores1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-Reviewed-by: skyrina <skyrina@users.noreply.github.com>
+- Built on platform:
+  - [*] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [*] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [*] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433130
+base-commit: 0987f8f26d7b889e23a7c533ae6d998b27924899
