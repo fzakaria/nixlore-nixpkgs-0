@@ -1,32 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.tencentcloud-sdk-python: 3.0.1442 -> 3.0.1443
-Date: Tue, 12 Aug 2025 22:22:31 +0000
-Message-ID: <433215.c3181205628@nixpkgs.nixlore.dev>
-In-Reply-To: <433215@nixpkgs.nixlore.dev>
-References: <433215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-os-config: 1.20.2 -> 1.21.0
+Date: Tue, 12 Aug 2025 22:22:32 +0000
+Message-ID: <433125.closed.1755037352@nixpkgs.nixlore.dev>
+In-Reply-To: <433125@nixpkgs.nixlore.dev>
+References: <433125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433215#issuecomment-3181205628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433125
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433215`
-Commit: `820ffd54339d74196f3de343236802e04a92c608`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- open-webui
-- open-webui.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+Closed without merging.
