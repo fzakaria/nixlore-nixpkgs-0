@@ -1,15 +1,17 @@
-From: "Ben-Miller0" <Ben-Miller0@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Merge branch 'NixOS:master' into kicad
-Date: Tue, 12 Aug 2025 14:26:27 +0000
-Message-ID: <433111.patch.0fda3824d06b@nixpkgs.nixlore.dev>
-In-Reply-To: <433111@nixpkgs.nixlore.dev>
-References: <433111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmox-backup-client: 3.4.2 -> 4.0.13
+Date: Tue, 12 Aug 2025 14:28:42 +0000
+Message-ID: <433073.r3110966087@nixpkgs.nixlore.dev>
+In-Reply-To: <433073@nixpkgs.nixlore.dev>
+References: <433073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433111/commits/0fda3824d06b7739717405d5d9020ebe3e5a4f45
-X-GitHub-Login: Ben-Miller0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433073#pullrequestreview-3110966087
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0fda3824d06b7739717405d5d9020ebe3e5a4f45 is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
