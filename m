@@ -1,27 +1,27 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filius: init at 2.9.4
-Date: Tue, 12 Aug 2025 20:11:19 +0000
-Message-ID: <429463.rc2271081843@nixpkgs.nixlore.dev>
-In-Reply-To: <429463.rc2266852614@nixpkgs.nixlore.dev>
-References: <429463@nixpkgs.nixlore.dev> <429463.rc2266852614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.16.1 -> 8.17.1
+Date: Tue, 12 Aug 2025 21:56:04 +0000
+Message-ID: <429195.rc2271384468@nixpkgs.nixlore.dev>
+In-Reply-To: <429195.patch.66c345cf6f0c@nixpkgs.nixlore.dev>
+References: <429195@nixpkgs.nixlore.dev> <429195.patch.66c345cf6f0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429463#discussion_r2271081843
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429195#discussion_r2271384468
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/filius/package.nix b/pkgs/by-name/fi/filius/package.nix
-> @@ -0,0 +1,92 @@
+> diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
+> @@ -66,14 +66,19 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  mvnParameters = "-Plinux";
-> +
-> +  # tests want to create an X11 window which isn't often feasible
-> +  doCheck = false;
-> +
+>      postFetch = ''
+>        rm -r $out/test/test-suite/images/
+>      '';
+>    };
+>  
 > +  postPatch = ''
-> +    substituteInPlace src/deb/filius.desktop \
-> +      --replace 'Exec=/usr/share/filius/filius.sh' 'Exec=filius'
+> +    substituteInPlace doc/fixup-gir-for-doc.py  \
+> +      --replace-fail '#!/usr/bin/env python3' '#!${python3}/bin/python3'
 
-yip, this was in the original PR too
+Use `patchShebangs`.
