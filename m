@@ -1,17 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-eval-jobs: switch to nixComponents
-Date: Tue, 12 Aug 2025 12:42:01 +0000
-Message-ID: <433025.r3110425567@nixpkgs.nixlore.dev>
-In-Reply-To: <433025@nixpkgs.nixlore.dev>
-References: <433025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: 11.2 -> 12
+Date: Tue, 12 Aug 2025 12:43:18 +0000
+Message-ID: <432916.c3179177064@nixpkgs.nixlore.dev>
+In-Reply-To: <432916@nixpkgs.nixlore.dev>
+References: <432916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433025#pullrequestreview-3110425567
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432916#issuecomment-3179177064
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Because of the security issue, it is important to allow everybody to update.
+Is it possible to backport it to stable, v 25.05 ?
