@@ -1,31 +1,15 @@
-From: "0xeae3f7c0" <0xeae3f7c0@proton.me>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pass2csv: fix meta.homepage url
-Date: Tue, 12 Aug 2025 18:53:14 +0000
-Message-ID: <433168.patch.e769808f8921@nixpkgs.nixlore.dev>
-In-Reply-To: <433168@nixpkgs.nixlore.dev>
-References: <433168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.accelerate: disable test that fails due to env configuration
+Date: Tue, 12 Aug 2025 18:54:41 +0000
+Message-ID: <433157.c3180591221@nixpkgs.nixlore.dev>
+In-Reply-To: <433157@nixpkgs.nixlore.dev>
+References: <433157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433168/commits/e769808f892128d5fa96f66fedcaec390175eab5
-X-GitHub-Login: 0xeae3f7c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433157#issuecomment-3180591221
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pass2csv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/security/pass2csv/default.nix b/pkgs/tools/security/pass2csv/default.nix
-index 243b92a0a766..854ddf13901d 100644
---- a/pkgs/tools/security/pass2csv/default.nix
-+++ b/pkgs/tools/security/pass2csv/default.nix
-@@ -30,7 +30,7 @@ buildPythonApplication rec {
-   meta = with lib; {
-     description = "Export pass(1), \"Standard unix password manager\", to CSV";
-     mainProgram = "pass2csv";
--    homepage = "https://github.com/reinefjord/pass2csv";
-+    homepage = "https://codeberg.org/svartstare/pass2csv";
-     license = licenses.mit;
-     maintainers = [ ];
-   };
+@bcdarwin I've completed fault isolation and testing. This is ready for you.
