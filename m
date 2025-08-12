@@ -1,78 +1,92 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] virglrenderer: bump from XXX to YYY
-Date: Tue, 12 Aug 2025 04:52:57 +0000
-Message-ID: <432992.patch.67a2c98013dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libkrun: fix darwin build
+Date: Tue, 12 Aug 2025 04:52:58 +0000
+Message-ID: <432992.patch.34b7d62dd905@nixpkgs.nixlore.dev>
 In-Reply-To: <432992@nixpkgs.nixlore.dev>
 References: <432992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432992/commits/67a2c98013dd57a058451787bec04e0031723b22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432992/commits/34b7d62dd905691ec8ccf2a46d8a7b21a2968d75
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/virglrenderer/package.nix | 25 ++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ pkgs/by-name/li/libkrun/package.nix | 26 ++++++++++++++++++--------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/vi/virglrenderer/package.nix b/pkgs/by-name/vi/virglrenderer/package.nix
-index b7f7f9fd69c4..5c8bee71d52b 100644
---- a/pkgs/by-name/vi/virglrenderer/package.nix
-+++ b/pkgs/by-name/vi/virglrenderer/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchgit,
-   meson,
-   ninja,
-   pkg-config,
-@@ -14,21 +14,31 @@
-   nativeContextSupport ? stdenv.hostPlatform.isLinux,
-   vaapiSupport ? !stdenv.hostPlatform.isDarwin,
-   libva,
--  vulkanSupport ? stdenv.hostPlatform.isLinux,
-+  vulkanSupport ? stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isDarwin,
-   vulkan-headers,
-   vulkan-loader,
-   gitUpdater,
-+  moltenvk,
+diff --git a/pkgs/by-name/li/libkrun/package.nix b/pkgs/by-name/li/libkrun/package.nix
+index 4659c00b715a..51759e80ecfc 100644
+--- a/pkgs/by-name/li/libkrun/package.nix
++++ b/pkgs/by-name/li/libkrun/package.nix
+@@ -18,6 +18,8 @@
+   withSound ? false,
+   withNet ? false,
+   sevVariant ? false,
++  efiVariant ? stdenv.hostPlatform.isDarwin,
++  fixDarwinDylibNames,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "virglrenderer";
-   version = "1.1.1";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -43,13 +45,13 @@ stdenv.mkDerivation (finalAttrs: {
  
--  src = fetchurl {
--    url = "https://gitlab.freedesktop.org/virgl/virglrenderer/-/archive/${version}/virglrenderer-${version}.tar.bz2";
--    hash = "sha256-D+SJqBL76z1nGBmcJ7Dzb41RvFxU2Ak6rVOwDRB94rM=";
-+  src = fetchgit {
-+    url = "https://gitlab.freedesktop.org/slp/virglrenderer.git";
-+    rev = "d9752dd5fd4172e8a5694bbfb72be0e0a51f9ef3";
-+    hash = "sha256-ANGduHj+QYf8fVTLiT82qlPpFBA6fhukYtWa2gvZg6E=";
-   };
- 
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace meson.build \
-+      --replace-fail "libdrm_dep = dependency('libdrm', version : '>=2.4.50', required: get_option('drm').enabled())" "" \
-+      --replace-fail "libdrm_dep.found()" "0"
-+    substituteInPlace src/meson.build \
-+      --replace-fail "libdrm_dep," ""
-+  '';
-+
-   separateDebugInfo = true;
- 
-   buildInputs = [
-@@ -44,7 +54,8 @@ stdenv.mkDerivation rec {
-     libX11
-     libdrm
-     libgbm
--  ];
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isDarwin && vulkanSupport) [ moltenvk ];
+   # Make sure libkrunfw can be found by dlopen()
+   # FIXME: This wasn't needed previously. What changed?
+-  env.RUSTFLAGS = toString (
++  env.RUSTFLAGS = lib.optionalString stdenv.hostPlatform.isLinux (toString (
+     map (flag: "-C link-arg=" + flag) [
+       "-Wl,--push-state,--no-as-needed"
+       (if sevVariant then "-lkrunfw-sev" else "-lkrunfw")
+       "-Wl,--pop-state"
+     ]
+-  );
++  ));
  
    nativeBuildInputs = [
-     meson
+     rustPlatform.cargoSetupHook
+@@ -57,18 +59,25 @@ stdenv.mkDerivation (finalAttrs: {
+     cargo
+     rustc
+   ]
+-  ++ lib.optional (sevVariant || withGpu) pkg-config;
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    fixDarwinDylibNames
++  ]
++  ++ lib.optional (sevVariant || efiVariant || withGpu) pkg-config;
+ 
+   buildInputs = [
+-    (libkrunfw.override { inherit sevVariant; })
++    (libkrunfw.override { inherit sevVariant efiVariant; })
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     glibc
+     glibc.static
+   ]
+-  ++ lib.optionals withGpu [
++  ++ lib.optionals (withGpu || efiVariant) [
+     libepoxy
+-    libdrm
+     virglrenderer
+   ]
++  ++ lib.optionals withGpu [
++    libdrm
++  ]
+   ++ lib.optional withSound pipewire
+   ++ lib.optional sevVariant openssl;
+ 
+@@ -79,11 +88,12 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional withGpu "GPU=1"
+   ++ lib.optional withSound "SND=1"
+   ++ lib.optional withNet "NET=1"
+-  ++ lib.optional sevVariant "SEV=1";
++  ++ lib.optional sevVariant "SEV=1"
++  ++ lib.optional efiVariant "EFI=1";
+ 
+   postInstall = ''
+     mkdir -p $dev/lib/pkgconfig
+-    mv $out/lib64/pkgconfig $dev/lib/
++    mv $out/lib*/pkgconfig $dev/lib/
+     mv $out/include $dev/
+   '';
+ 
