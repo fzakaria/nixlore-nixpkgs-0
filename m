@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qrcodegen: init at 1.8.0
-Date: Tue, 12 Aug 2025 16:16:14 +0000
-Message-ID: <432987.rc2270474961@nixpkgs.nixlore.dev>
-In-Reply-To: <432987.rc2268536706@nixpkgs.nixlore.dev>
-References: <432987@nixpkgs.nixlore.dev> <432987.rc2268536706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bilibili: enable hardware video decode & improve wayland experience.
+Date: Tue, 12 Aug 2025 16:26:27 +0000
+Message-ID: <432832.r3111799195@nixpkgs.nixlore.dev>
+In-Reply-To: <432832@nixpkgs.nixlore.dev>
+References: <432832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432987#discussion_r2270474961
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432832#pullrequestreview-3111799195
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qrcodegen/default.nix b/pkgs/development/python-modules/qrcodegen/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "qrcodegen";
-> +  pyproject = true;
-> +
-> +  inherit (qrcodegen)
-> +    version
-> +    src
-> +    meta
+Approved.
 
-Ah okay. Thanks.
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
