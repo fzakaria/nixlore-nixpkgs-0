@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.valkey: 6.1.0 -> 6.1.1
-Date: Tue, 12 Aug 2025 23:07:17 +0000
-Message-ID: <433224.merged.1755040037@nixpkgs.nixlore.dev>
-In-Reply-To: <433224@nixpkgs.nixlore.dev>
-References: <433224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyomo: 6.9.2 -> 6.9.3
+Date: Tue, 12 Aug 2025 23:07:31 +0000
+Message-ID: <433226.c3181344248@nixpkgs.nixlore.dev>
+In-Reply-To: <433226@nixpkgs.nixlore.dev>
+References: <433226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433224
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433226#issuecomment-3181344248
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54ae3a1b22b064de480da4f34499fe6748905cee.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433226`
+Commit: `df9b16ee77139d680145b969a79eaa8982e341ee`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyomo
+- python312Packages.pyomo.dist
+- python313Packages.pyomo
+- python313Packages.pyomo.dist
