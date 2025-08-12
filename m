@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-signal: 0.54.0 -> 0.55.1
-Date: Tue, 12 Aug 2025 19:58:27 +0000
-Message-ID: <433185.patch.d01982a0c7df@nixpkgs.nixlore.dev>
-In-Reply-To: <433185@nixpkgs.nixlore.dev>
-References: <433185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypillowfight: 0.3.0-unstable-2024-07-07 -> 0.3.1
+Date: Tue, 12 Aug 2025 19:59:36 +0000
+Message-ID: <433141.c3180837569@nixpkgs.nixlore.dev>
+In-Reply-To: <433141@nixpkgs.nixlore.dev>
+References: <433141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433185/commits/d01982a0c7df9cfbce578177565d15f4e250594c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433141#issuecomment-3180837569
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbird/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add these to get a clean build on Darwin:
+```sh
+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+    # Rendering mismatch due to platform differences
+    "test_ace"
+    "test_all_1"
+    "test_all_2"
+  ];
 
-diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-index 30978285cb91..5a2c90693b41 100644
---- a/pkgs/by-name/ne/netbird/package.nix
-+++ b/pkgs/by-name/ne/netbird/package.nix
-@@ -68,16 +68,16 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "netbird-${componentName}";
--  version = "0.54.0";
-+  version = "0.55.1";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qKYJa7q7scEbbxLHaosaurrjXR5ABxCAnuUcy80yKEc=";
-+    hash = "sha256-Bi5vHxKdl9eWWdTB7td+rHuvjt6Ic4kjytWzHJTpCtQ=";
-   };
- 
--  vendorHash = "sha256-uVVm+iDGP2eZ5GVXWJrWZQ7LpHdZccRIiHPIFs6oAPo=";
-+  vendorHash = "sha256-C9qw6VDh+q1UD+Bc+cFAUjIzIXpQAy46cPdyfXwgBSA=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional (componentName == "ui") pkg-config;
- 
+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
+    # Segfault when calling `swt`
+    "tests/test_swt.py"
+  ];
+```
