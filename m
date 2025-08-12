@@ -1,28 +1,20 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] github-to-sops: init at 2.0.0
-Date: Tue, 12 Aug 2025 21:16:40 +0000
-Message-ID: <433178.c3181055689@nixpkgs.nixlore.dev>
-In-Reply-To: <433178@nixpkgs.nixlore.dev>
-References: <433178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lockbook: 0.9.25 -> 0.9.26
+Date: Tue, 12 Aug 2025 21:16:47 +0000
+Message-ID: <433207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433178#issuecomment-3181055689
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433207
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #433187.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433178`
-Commit: `47843845deac6e7f4147d445dbd353949056df52`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- github-to-sops
-- github-to-sops.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/433207
+base-commit: 5f062e9ee7c23840f499046b55b7512d9c202a70
