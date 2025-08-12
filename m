@@ -1,24 +1,42 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: enable hardware video decode & improve wayland experience.
-Date: Tue, 12 Aug 2025 03:42:16 +0000
-Message-ID: <432832.rc2268502566@nixpkgs.nixlore.dev>
-In-Reply-To: <432832.rc2268388739@nixpkgs.nixlore.dev>
-References: <432832@nixpkgs.nixlore.dev> <432832.rc2268388739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gamdl: init at 3.8.4
+Date: Tue, 12 Aug 2025 03:42:22 +0000
+Message-ID: <432872.rc2268502735@nixpkgs.nixlore.dev>
+In-Reply-To: <432872.patch.9c63d3e05291@nixpkgs.nixlore.dev>
+References: <432872@nixpkgs.nixlore.dev> <432872.patch.9c63d3e05291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432832#discussion_r2268502566
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#discussion_r2268502735
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bilibili/package.nix b/pkgs/by-name/bi/bilibili/package.nix
-> @@ -32,6 +33,10 @@ stdenv.mkDerivation {
->      dpkg
->    ];
->  
-> +  buildInputs = [
-> +    libva
+> diff --git a/pkgs/by-name/ga/gamdl/package.nix b/pkgs/by-name/ga/gamdl/package.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +    m3u8
+> +    mutagen
+> +    pillow
+> +    pywidevine
+> +    yt-dlp
+> +    requests
+> +    pyyaml
 > +  ];
 
-@dingdang66686 You should set LD_LIBRARY_PATH when wrapping. buildInputs won't be added to PATH automatically.
+```suggestion
+  build-system = with python3Packages; [ flit-core ];
+
+  dependencies = with python3Packages; [
+    click
+    colorama
+    inquirerpy
+    m3u8
+    mutagen
+    pillow
+    pywidevine
+    yt-dlp
+    requests
+    pyyaml
+  ];
+```
