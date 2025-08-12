@@ -1,35 +1,149 @@
-From: "dflores1" <dflores1@users.noreply.github.com>
+From: "dflores1" <david.flores@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multiqc: 1.29 -> 1.30
-Date: Tue, 12 Aug 2025 16:14:44 +0000
-Message-ID: <433130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multiqc: 1.29 -> 1.30
+Date: Tue, 12 Aug 2025 16:14:45 +0000
+Message-ID: <433130.patch.cea6a8bfa5db@nixpkgs.nixlore.dev>
+In-Reply-To: <433130@nixpkgs.nixlore.dev>
+References: <433130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433130/commits/cea6a8bfa5dbd67d6a04c6b3ad83ae58c34c9ab5
 X-GitHub-Login: dflores1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [*] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [*] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [*] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/433130
-base-commit: 0987f8f26d7b889e23a7c533ae6d998b27924899
+ pkgs/by-name/mu/multiqc/package.nix | 71 +++++++++++++++++------------
+ 1 file changed, 43 insertions(+), 28 deletions(-)
+
+diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
+index 54e6dd7c8301..3e119e11187a 100644
+--- a/pkgs/by-name/mu/multiqc/package.nix
++++ b/pkgs/by-name/mu/multiqc/package.nix
+@@ -8,27 +8,28 @@
+   addBinToPathHook,
+ }:
+ 
+-let
+-  test-data = fetchFromGitHub {
+-    name = "test-data";
+-    owner = "MultiQC";
+-    repo = "test-data";
+-    rev = "d775b73c106d48726653f2fd02e473b7acbd93d8";
+-    hash = "sha256-uxBpMx22gWJmnbF9tVuVIdYdiqUh7n51swzu5hnfZQ0=";
+-  };
+-in
+ python3Packages.buildPythonApplication rec {
+   pname = "multiqc";
+-  version = "1.29";
++  version = "1.30";
+   pyproject = true;
+ 
+-  src = fetchFromGitHub {
+-    name = "multiqc";
+-    owner = "MultiQC";
+-    repo = "MultiQC";
+-    tag = "v${version}";
+-    hash = "sha256-KKLdDNf889lEbCyNpJFZoE8rNO50CRzNP4hKpKHRAcE=";
+-  };
++  # Two data sources. One for the code, another for the test data
++  srcs = [
++    (fetchFromGitHub {
++      name = "multiqc";
++      owner = "MultiQC";
++      repo = "MultiQC";
++      tag = "v${version}";
++      hash = "sha256-TR5YFoWj97gpsykIzc1lqtYVePsVLRIT0HXw+VPJ7o4=";
++    })
++    (fetchFromGitHub {
++      owner = "MultiQC";
++      repo = "test-data";
++      rev = "cc9f853e7892eb537e91505e0e847ff63669138d";
++      hash = "sha256-/MiNnPayG6wpF2S09ENYTlEBF7Km4aH1RjdGOfMgZcA=";
++      name = "test-data";
++    })
++  ];
+ 
+   # Multiqc cannot remove temporary directories in some case.
+   # Default is 10 retries, lower it to 2
+@@ -37,9 +38,16 @@ python3Packages.buildPythonApplication rec {
+       --replace-fail \
+         "max_retries: int = 10," \
+         "max_retries: int = 2,"
++    substituteInPlace pyproject.toml \
++      --replace 'polars-lts-cpu' 'polars'
+   '';
+ 
+-  build-system = with python3Packages; [ setuptools ];
++  sourceRoot = "multiqc";
++
++  nativeBuildInputs = with python3Packages; [
++    setuptools
++    wheel
++  ];
+ 
+   dependencies = with python3Packages; [
+     boto3
+@@ -49,25 +57,25 @@ python3Packages.buildPythonApplication rec {
+     jinja2
+     kaleido
+     markdown
++    natsort
+     numpy
+     packaging
+     requests
++    polars
+     pillow
+     plotly
++    pyarrow
+     pyyaml
+     rich
+     rich-click
+     coloredlogs
+     spectra
+     pydantic
++    tiktoken
+     typeguard
+     tqdm
+     python-dotenv
+-    natsort
+-    tiktoken
+     jsonschema
+-    polars
+-    pyarrow
+   ];
+ 
+   optional-dependencies = {
+@@ -89,19 +97,26 @@ python3Packages.buildPythonApplication rec {
+     ];
+   };
+ 
++  # Some tests run subprocess.run() with "multiqc"
+   preCheck = ''
+-    ln -s ${test-data} ./test-data
++    chmod -R u+w ../test-data
++    ln -s ../test-data .
+   '';
+ 
++  # Some tests run subprocess.run() with "ps"
+   nativeCheckInputs =
+-    (with python3Packages; [
++    with python3Packages;
++    [
++      pytest-cov-stub
+       pytest-xdist
+       pytestCheckHook
+-    ])
+-    ++ [
+-      addBinToPathHook # Some tests run subprocess.run() with "multiqc"
+-      procps # Some tests run subprocess.run() with "ps"
++      syrupy
++      pygithub
+       versionCheckHook
++    ]
++    ++ [
++      procps
++      addBinToPathHook
+     ];
+ 
+   versionCheckProgramArg = "--version";
