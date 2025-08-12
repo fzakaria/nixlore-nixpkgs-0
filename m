@@ -1,46 +1,42 @@
-From: "sh4k0" <carlofedep@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] added dependencies as requested in revision
+Subject: [PATCH 1/1] netbird-signal: 0.54.0 -> 0.55.1
 Date: Tue, 12 Aug 2025 19:58:27 +0000
-Message-ID: <433184.patch.0413834243a2@nixpkgs.nixlore.dev>
-In-Reply-To: <433184@nixpkgs.nixlore.dev>
-References: <433184@nixpkgs.nixlore.dev>
+Message-ID: <433185.patch.d01982a0c7df@nixpkgs.nixlore.dev>
+In-Reply-To: <433185@nixpkgs.nixlore.dev>
+References: <433185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433184/commits/0413834243a2131f10b4217064349e6713005fc6
-X-GitHub-Login: sh4k095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433185/commits/d01982a0c7df9cfbce578177565d15f4e250594c
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/matscipy/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/ne/netbird/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matscipy/default.nix b/pkgs/development/python-modules/matscipy/default.nix
-index 2b94b365aaab..62de109af392 100644
---- a/pkgs/development/python-modules/matscipy/default.nix
-+++ b/pkgs/development/python-modules/matscipy/default.nix
-@@ -4,6 +4,14 @@
-   buildPythonPackage,
-   pythonOlder,
-   setuptools,
-+  meson,
-+  meson-python,
-+  ninja,
-+  cython,
-+  numpy,
-+  scipy,
-+  ase,
-+  packaging,
- }:
+diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
+index 30978285cb91..5a2c90693b41 100644
+--- a/pkgs/by-name/ne/netbird/package.nix
++++ b/pkgs/by-name/ne/netbird/package.nix
+@@ -68,16 +68,16 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "netbird-${componentName}";
+-  version = "0.54.0";
++  version = "0.55.1";
  
- buildPythonPackage rec {
-@@ -26,7 +34,7 @@ buildPythonPackage rec {
-     hash = "sha256-mVN+9PTwEMD24KV3Eyp0Jq4vgA1Zs+jThdEbVcfs6pw=";
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = "netbird";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qKYJa7q7scEbbxLHaosaurrjXR5ABxCAnuUcy80yKEc=";
++    hash = "sha256-Bi5vHxKdl9eWWdTB7td+rHuvjt6Ic4kjytWzHJTpCtQ=";
    };
  
--  dependencies = with pkgs.python312Packages; [
-+  dependencies = [
-     numpy #>=1.16.0, <2.0.0
-     scipy #>+1.2.3
-     ase #>=3.23.0
+-  vendorHash = "sha256-uVVm+iDGP2eZ5GVXWJrWZQ7LpHdZccRIiHPIFs6oAPo=";
++  vendorHash = "sha256-C9qw6VDh+q1UD+Bc+cFAUjIzIXpQAy46cPdyfXwgBSA=";
+ 
+   nativeBuildInputs = [ installShellFiles ] ++ lib.optional (componentName == "ui") pkg-config;
+ 
