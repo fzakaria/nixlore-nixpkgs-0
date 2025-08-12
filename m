@@ -1,47 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 11.66.1 -> 11.67.1
-Date: Tue, 12 Aug 2025 21:55:44 +0000
-Message-ID: <433214.patch.e541c38ca2fc@nixpkgs.nixlore.dev>
-In-Reply-To: <433214@nixpkgs.nixlore.dev>
-References: <433214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-init: init at 0.1.0
+Date: Tue, 12 Aug 2025 21:56:51 +0000
+Message-ID: <433154.rc2271385451@nixpkgs.nixlore.dev>
+In-Reply-To: <433154.patch.d0c03e4c5abf@nixpkgs.nixlore.dev>
+References: <433154@nixpkgs.nixlore.dev> <433154.patch.d0c03e4c5abf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433214/commits/e541c38ca2fc1f94fc2fd6d1f84e70af0d4a676d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433154#discussion_r2271385451
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v11.66.1...refs/tags/v11.67.1
+> diff --git a/pkgs/by-name/ni/nixos-init/README.md b/pkgs/by-name/ni/nixos-init/README.md
+> @@ -0,0 +1,66 @@
+> [...]
+> +## Invariants
+> +
+> +For now, this does not try to replace all uses of activationScripts. For the
+> +first iteration it only tries to offer an alternative to the prepare-root in
+> +the systemd initrd.
+> +
+> +Never intends to improve or replace scripted initrd. The future of NixOS is
+> +systemd in the initrd.
 
-Changelog: https://github.com/mondoohq/cnspec/releases/tag/v11.67.1
----
- pkgs/by-name/cn/cnspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
-index 269fa3f42f11..55f620547b71 100644
---- a/pkgs/by-name/cn/cnspec/package.nix
-+++ b/pkgs/by-name/cn/cnspec/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "cnspec";
--  version = "11.66.1";
-+  version = "11.67.1";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     tag = "v${version}";
--    hash = "sha256-9//tWDqblU8Ifq3Yx2x1sR0Ck46v/MIpW8I34msmx6A=";
-+    hash = "sha256-COVhnyZYJSUN3AUcZoHD97wrAkWvHlIbZmoMvaZ46Gw=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-J6f9EUPVncOVdkMOi0TVfh4FMoSVfBmcGTAvCRm4BrM=";
-+  vendorHash = "sha256-wVltxYhh+VepkpvJrORCG3TxDBnpgV6weJH90RJwA1U=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+```suggestion
+It never intends to improve or replace scripted initrd.
+Scripted initrd is being phased out, supporting it is out of scope.
+```
