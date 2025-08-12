@@ -1,61 +1,52 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] workflows: fix actions/download-artifact hashes
-Date: Tue, 12 Aug 2025 08:22:57 +0000
-Message-ID: <433033.patch.7693833eeb94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ci/eval/compare: reorder step summary
+Date: Tue, 12 Aug 2025 08:22:58 +0000
+Message-ID: <433033.patch.446ff34e113e@nixpkgs.nixlore.dev>
 In-Reply-To: <433033@nixpkgs.nixlore.dev>
 References: <433033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433033/commits/7693833eeb943fca766f6a27f6d6979ebccd7003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433033/commits/446ff34e113ed0ecbd5286577367c375206b694b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Dependabot update change the hashes to the latest main branch commit
-instead of the v5.0.0 tag - also it didn't adjust the tags in the
-comments accordingly. Last but not least, one of the references used a
-`@v5` reference instead of the commit hash. The latter is probably what
-Dependabot tripped on.
+Move "Packages" up, because it's much shorter and easier to scroll past.
+This way both Packages and Performance are visible immediately.
 
-(cherry picked from commit 51e6b0e40bd10815ef3c64ea90e672eaa43d4706)
+(cherry picked from commit f05895fb3cf7949b2412a1b2f3a99e7c5b962366)
 ---
- .github/workflows/eval.yml      | 4 ++--
- .github/workflows/reviewers.yml | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ ci/eval/compare/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index dc9889545857..835fa4c43d99 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -125,7 +125,7 @@ jobs:
-           GH_TOKEN: ${{ github.token }}
-         run: gh api /rate_limit | jq
+diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+index 81eebcc9adb1..9060d357d662 100644
+--- a/ci/eval/compare/default.nix
++++ b/ci/eval/compare/default.nix
+@@ -146,6 +146,12 @@ runCommand "compare"
  
--      - uses: actions/download-artifact@v5
-+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
-         if: steps.targetRunId.outputs.targetRunId
-         with:
-           run-id: ${{ steps.targetRunId.outputs.targetRunId }}
-@@ -171,7 +171,7 @@ jobs:
-           pinnedFrom: trusted
+     cp ${changed-paths} $out/changed-paths.json
  
-       - name: Download output paths and eval stats for all systems
--        uses: actions/download-artifact@de96f4613b77ec03b5cf633e7c350c32bd3c5660 # v4.1.8
-+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
-         with:
-           pattern: diff-*
-           path: diff
-diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
-index 2cddb17a1018..58c201724273 100644
---- a/.github/workflows/reviewers.yml
-+++ b/.github/workflows/reviewers.yml
-@@ -96,7 +96,7 @@ jobs:
-         run: gh api /rate_limit | jq
++    {
++      echo
++      echo "# Packages"
++      echo
++      jq -r -f ${./generate-step-summary.jq} < ${changed-paths}
++    } >> $out/step-summary.md
  
-       - name: Download the comparison results
--        uses: actions/download-artifact@de96f4613b77ec03b5cf633e7c350c32bd3c5660 # v4.1.8
-+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
-         with:
-           run-id: ${{ steps.eval.outputs.run-id }}
-           github-token: ${{ github.token }}
+     if jq -e '(.attrdiff.added | length == 0) and (.attrdiff.removed | length == 0)' "${changed-paths}" > /dev/null; then
+       # Chunks have changed between revisions
+@@ -175,12 +181,5 @@ runCommand "compare"
+       } >> $out/step-summary.md
+     fi
+ 
+-    {
+-      echo
+-      echo "# Packages"
+-      echo
+-      jq -r -f ${./generate-step-summary.jq} < ${changed-paths}
+-    } >> $out/step-summary.md
+-
+     cp "$maintainersPath" "$out/maintainers.json"
+   ''
