@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lint-staged: 16.1.3 -> 16.1.5
-Date: Tue, 12 Aug 2025 15:28:56 +0000
-Message-ID: <433121.patch.5dcc292fd8ca@nixpkgs.nixlore.dev>
-In-Reply-To: <433121@nixpkgs.nixlore.dev>
-References: <433121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: respect separateDebugInfo setting
+Date: Tue, 12 Aug 2025 15:35:06 +0000
+Message-ID: <433122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433121/commits/5dcc292fd8ca3da9cbae28f35415e37ca353bbde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433122
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lint-staged/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes the build type to `RelWithDebInfo` when `separateDebugInfo` is set; otherwise defaults to `Release` (the current default).
 
-diff --git a/pkgs/by-name/li/lint-staged/package.nix b/pkgs/by-name/li/lint-staged/package.nix
-index ab97d87014d8..42882508d8b7 100644
---- a/pkgs/by-name/li/lint-staged/package.nix
-+++ b/pkgs/by-name/li/lint-staged/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "lint-staged";
--  version = "16.1.3";
-+  version = "16.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "okonet";
-     repo = "lint-staged";
-     rev = "v${version}";
--    hash = "sha256-Aviq2FJBA2R2w8WkvafD7uwM6RxBNCbiawqrvy/VyEw=";
-+    hash = "sha256-XXNBKxlHfyQXHyaWFrgFmEHmcxhodco1p44i9SjXgo4=";
-   };
- 
--  npmDepsHash = "sha256-l/t/TS7Yj2ti35mL0Ol3mug0I87Xtcx+RCv8Z6hK7AY=";
-+  npmDepsHash = "sha256-edBeGkkkcHR4FC+zF3W+NbguEGfU2qCJ1hYwdTMTLA0=";
- 
-   dontNpmBuild = true;
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433122
+base-commit: eb0e9de852f021ea99538f52595adb5418f69de3
