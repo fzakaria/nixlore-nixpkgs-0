@@ -1,15 +1,33 @@
-From: "bdim404" <bdim404@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] gamdl: init at 3.8.4
-Date: Tue, 12 Aug 2025 03:39:16 +0000
-Message-ID: <432872.c3177585698@nixpkgs.nixlore.dev>
-In-Reply-To: <432872@nixpkgs.nixlore.dev>
-References: <432872@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 03:41:54 +0000
+Message-ID: <432872.rc2268502225@nixpkgs.nixlore.dev>
+In-Reply-To: <432872.patch.9c63d3e05291@nixpkgs.nixlore.dev>
+References: <432872@nixpkgs.nixlore.dev> <432872.patch.9c63d3e05291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#issuecomment-3177585698
-X-GitHub-Login: bdim404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#discussion_r2268502225
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe I have made all the changes you requested. Are there any other issues?
+> diff --git a/pkgs/by-name/ga/gamdl/package.nix b/pkgs/by-name/ga/gamdl/package.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +    meta = with lib; {
+> +      description = "A python implementation of Google's Widevine CDM";
+> +      homepage = "https://github.com/devine-project/pywidevine";
+> +      license = licenses.gpl3Only;
+> +    };
+> +  };
+> +
+> +in
+
+```suggestion
+  construct,
+  protobuf,
+  pymp4,
+  pywidevine,
+}:
+```
