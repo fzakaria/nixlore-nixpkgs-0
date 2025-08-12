@@ -1,81 +1,89 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qrcodegen: init at 1.8.0
-Date: Tue, 12 Aug 2025 03:50:24 +0000
-Message-ID: <432987.patch.38e97881b023@nixpkgs.nixlore.dev>
-In-Reply-To: <432987@nixpkgs.nixlore.dev>
-References: <432987@nixpkgs.nixlore.dev>
+Subject: android-tools: doesn't build anymore on darwin
+Date: Tue, 12 Aug 2025 03:58:32 +0000
+Message-ID: <432988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432987/commits/38e97881b0232ca72ae8386139668718d1537570
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432988
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- .../python-modules/qrcodegen/default.nix      | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/qrcodegen/default.nix
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/qrcodegen/default.nix b/pkgs/development/python-modules/qrcodegen/default.nix
-new file mode 100644
-index 000000000000..d7059a568dec
---- /dev/null
-+++ b/pkgs/development/python-modules/qrcodegen/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  qrcodegen,
-+  setuptools,
-+  python,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "qrcodegen";
-+  pyproject = true;
-+
-+  inherit (qrcodegen)
-+    version
-+    src
-+    ;
-+
-+  sourceRoot = "${src.name}/python";
-+
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [ "qrcodegen" ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    ${python.interpreter} qrcodegen-demo.py
-+
-+    runHook postCheck
-+  '';
-+
-+  meta = {
-+    inherit (qrcodegen.meta)
-+      description
-+      homepage
-+      license
-+      maintainers
-+      platforms
-+      ;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 19828a5367b9..997fa31e2c23 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15296,6 +15296,8 @@ self: super: with self; {
- 
-   qrcode-terminal = callPackage ../development/python-modules/qrcode-terminal { };
- 
-+  qrcodegen = callPackage ../development/python-modules/qrcodegen { qrcodegen = pkgs.qrcodegen; };
-+
-   qreactor = callPackage ../development/python-modules/qreactor { };
- 
-   qscintilla = self.qscintilla-qt5;
+- Unstable (25.11)
+
+### Describe the bug
+
+the package doesn't build anymore after 
+• Updated input 'nixpkgs':
+    'github:NixOS/nixpkgs/641d909c4a7538f1539da9240dedb1755c907e40?narHash=sha256-HfVZCXic9XLBgybP0318ym3cDnGwBs/%2BH5MgxFVYF4I%3D' (2025-08-10)
+  → 'github:NixOS/nixpkgs/4e942f9ef5b35526597c354d1ded817d1c285ef1?narHash=sha256-jFD5roY5buFRmtcFwUnkYHvCtMlINd0OceFxTaKBGbw%3D' (2025-08-11)
+It now asks for libudev-zero-1.0.3
+```
+       error: Package ‘libudev-zero-1.0.3’ in /nix/store/r1dbm90jmnd921yhcic1ypdgxi7w7znm-source/pkgs/by-name/li/libudev-zero/package.nix:36 is not available on the requested hostPlatform:
+         hostPlatform.config = "arm64-apple-darwin"
+         package.meta.platforms = [
+
+```
+
+### Steps to reproduce
+
+Install the package
+
+### Expected behaviour
+
+build
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.6.0, macOS 15.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/qdpngwc9f0rr4ph265nwwz4hmfq8xjz9-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/432988
