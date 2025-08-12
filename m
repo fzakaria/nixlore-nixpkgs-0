@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] make-{iso9660-image,squashfs,system-tarball}: drop references to build closure
-Date: Tue, 12 Aug 2025 14:32:45 +0000
-Message-ID: <425700.c3179614504@nixpkgs.nixlore.dev>
-In-Reply-To: <425700@nixpkgs.nixlore.dev>
-References: <425700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu24: 24.0.1 -> 24.0.2
+Date: Tue, 12 Aug 2025 20:34:44 +0000
+Message-ID: <425621.c3180942441@nixpkgs.nixlore.dev>
+In-Reply-To: <425621@nixpkgs.nixlore.dev>
+References: <425621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425700#issuecomment-3179614504
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425621#issuecomment-3180942441
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe this would require bumping the [minimum supported Nix version](https://github.com/NixOS/nixpkgs/blob/master/lib/minver.nix) to 2.18, when [unsafeDiscardReferences was stabilised](https://github.com/NixOS/nix/commit/4999f42a70468b62f51afef98f8c4070c02659d8).
+## `nixpkgs-review` result
 
-We have bumped minver to 2.18, so this should not be blocking anymore.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425621`
+Commit: `78c5476c267da288fed44103f34a98e9a4939632`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zulu24
