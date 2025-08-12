@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hgl" <hgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpu-screen-recorder: 5.6.4 -> 5.6.5
-Date: Tue, 12 Aug 2025 22:27:04 +0000
-Message-ID: <433221.patch.ba668f1cfa95@nixpkgs.nixlore.dev>
-In-Reply-To: <433221@nixpkgs.nixlore.dev>
-References: <433221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: clean up withPlugins logic and support replacement
+Date: Tue, 12 Aug 2025 22:27:19 +0000
+Message-ID: <433072.rc2271432037@nixpkgs.nixlore.dev>
+In-Reply-To: <433072.patch.63b06645110e@nixpkgs.nixlore.dev>
+References: <433072@nixpkgs.nixlore.dev> <433072.patch.63b06645110e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433221/commits/ba668f1cfa95c764871d3fe76c02ffda4e4833dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433072#discussion_r2271432037
+X-GitHub-Login: hgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpu-screen-recorder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ca/caddy/plugins.nix b/pkgs/by-name/ca/caddy/plugins.nix
+> @@ -83,43 +84,72 @@ caddy.overrideAttrs (
+> [...]
+> -            echo "Plugin \"$base\" not found in build:"
+> -            echo "  specified: \"$base@$specified\""
+> -            echo "  plugin does not exist in the xcaddy build output, open an issue in nixpkgs or upstream"
+> +      # compare build-time (Nix side) against runtime (Caddy side)
+> +      for spec in "''${notfound[@]}"; do
+> +        if [[ "$spec" == *"="* ]]; then
+> +            # orig=repl_mod@repl_ver
+> +            orig="''${spec%%=*}"
 
-diff --git a/pkgs/by-name/gp/gpu-screen-recorder/package.nix b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-index 478939e7a5eb..cbce7cc28246 100644
---- a/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-+++ b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-@@ -28,12 +28,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gpu-screen-recorder";
--  version = "5.6.4";
-+  version = "5.6.5";
- 
-   src = fetchgit {
-     url = "https://repo.dec05eba.com/${pname}";
-     tag = version;
--    hash = "sha256-is9O0tRMhdkiKzpYa2QI+BmELLFP8WPMTa1LLLtjkxw=";
-+    hash = "sha256-2tlhuJ2Ro2ExIXVO8dUiR749el/R3l9nl6ezShF19Fg=";
-   };
- 
-   nativeBuildInputs = [
+Quoting is unnecessary for assignments. But the change is up to you.
