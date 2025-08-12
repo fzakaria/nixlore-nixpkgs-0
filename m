@@ -1,30 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nipsy" <nipsy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulse-visualizer: init at 1.2.2
-Date: Tue, 12 Aug 2025 01:41:34 +0000
-Message-ID: <432723.rc2268373807@nixpkgs.nixlore.dev>
-In-Reply-To: <432723.patch.b7b779cba5f9@nixpkgs.nixlore.dev>
-References: <432723@nixpkgs.nixlore.dev> <432723.patch.b7b779cba5f9@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox-GuestAdditions: VMSVGA broken again in unstable
+Date: Tue, 12 Aug 2025 01:42:19 +0000
+Message-ID: <432883.c3177414028@nixpkgs.nixlore.dev>
+In-Reply-To: <432883@nixpkgs.nixlore.dev>
+References: <432883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432723#discussion_r2268373807
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432883#issuecomment-3177414028
+X-GitHub-Login: nipsy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pu/pulse-visualizer/package.nix b/pkgs/by-name/pu/pulse-visualizer/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Real-time audio visualizer inspired by MiniMeters";
-> +    homepage = "https://github.com/Beacroxx/pulse-visualizer";
-> +    license = lib.licenses.gpl3;
-> +    maintainers = with lib.maintainers; [ miyu ];
-> +    platforms = lib.platforms.all;
-> +    badPlatforms = lib.platforms.darwin;
+Following the [conversation](https://gitlab.archlinux.org/archlinux/packaging/packages/xf86-video-vmware/-/issues/3) over on the Arch side from a couple months ago, I stumbled upon simply using the Xorg modesetting driver instead of this vmware specific one.  For me, that seems to work great (using the VMSVGA controller in VirtualBox; VBoxSVGA doesn't seem to be happy with the vmwgfx driver as my screen goes black when it initializes and I lose access to the guest at that point).
 
-```suggestion
-    platforms = lib.platforms.linux;
-    badPlatforms = [ "aarch64-linux" ];
-```
+So, to your point, it might be that this driver will need to go away entirely now if it doesn't work without the now missing Mesa functionality.  I'll leave this open for now until it's decided what to do with it.  But clearly using modesetting is the way forward.
