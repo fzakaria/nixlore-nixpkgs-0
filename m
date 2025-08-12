@@ -1,41 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] python3Packages.microsoft-kiota-serialization-json: add passthru.updateScript
-Date: Tue, 12 Aug 2025 21:13:39 +0000
-Message-ID: <433206.patch.ddc7f8032075@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] python3Packages.microsoft-kiota-serialization-json: 1.9.3 -> 1.9.5
+Date: Tue, 12 Aug 2025 21:13:40 +0000
+Message-ID: <433206.patch.c313bfe4df2c@nixpkgs.nixlore.dev>
 In-Reply-To: <433206@nixpkgs.nixlore.dev>
 References: <433206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433206/commits/ddc7f80320754854e602cf737a2913fe98dcbf47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433206/commits/c313bfe4df2c9520c27cafa0f4b9b627470e4a6e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../microsoft-kiota-serialization-json/default.nix           | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../microsoft-kiota-serialization-json/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
-index d7aef7c3100e..70de8e2faf88 100644
+index 70de8e2faf88..29b135cce9f5 100644
 --- a/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
 +++ b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
-@@ -9,6 +9,7 @@
-   pytest-mock,
-   pytestCheckHook,
-   pythonOlder,
-+  gitUpdater,
- }:
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-@@ -42,6 +43,10 @@ buildPythonPackage rec {
+   pname = "microsoft-kiota-serialization-json";
+-  version = "1.9.3";
++  version = "1.9.5";
+   pyproject = true;
  
-   pythonImportsCheck = [ "kiota_serialization_json" ];
+   disabled = pythonOlder "3.9";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "microsoft";
+     repo = "kiota-python";
+     tag = "microsoft-kiota-serialization-json-v${version}";
+-    hash = "sha256-FUfVkJbpD0X7U7DPzyoh+84Bk7C07iLT9dmbUeliFu8=";
++    hash = "sha256-h0sZhBIGZyhzYtCvLHRAn73HspgyOAKU3p4xSn+uXFU=";
+   };
  
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "microsoft-kiota-serialization-json-v";
-+  };
-+
-   meta = with lib; {
-     description = "JSON serialization implementation for Kiota clients in Python";
-     homepage = "https://github.com/microsoft/kiota-python/tree/main/packages/serialization/json";
+   sourceRoot = "${src.name}/packages/serialization/json/";
