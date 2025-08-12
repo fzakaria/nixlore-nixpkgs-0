@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05]: nixos/slurm: remove mysql/InnoDB tuning settings, unbreak test
-Date: Tue, 12 Aug 2025 17:33:10 +0000
-Message-ID: <432790.closed.1755019990@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 17:33:13 +0000
+Message-ID: <432790.reopened.1755019993@nixpkgs.nixlore.dev>
 In-Reply-To: <432790@nixpkgs.nixlore.dev>
 References: <432790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
