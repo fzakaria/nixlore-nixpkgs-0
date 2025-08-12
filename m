@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.*-secrets: migrate to writableTmpDirAsHomeHook
-Date: Tue, 12 Aug 2025 23:30:41 +0000
-Message-ID: <433234.c3181457069@nixpkgs.nixlore.dev>
-In-Reply-To: <433234@nixpkgs.nixlore.dev>
-References: <433234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.censys: refactor
+Date: Tue, 12 Aug 2025 23:33:50 +0000
+Message-ID: <433233.c3181471074@nixpkgs.nixlore.dev>
+In-Reply-To: <433233@nixpkgs.nixlore.dev>
+References: <433233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433234#issuecomment-3181457069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433233#issuecomment-3181471074
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 433234`
-Commit: `d3f78bf02e9e4fa96114595c4b54c097778ba6f3`
+Command: `nixpkgs-review pr 433233`
+Commit: `280ea773edd42209f2a6884acca77667f63a8815`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 6 packages built:
 
-- checkov
-- checkov.dist
-- detect-secrets (python313Packages.detect-secrets)
-- detect-secrets.dist (python313Packages.detect-secrets.dist)
-- prowler
-- prowler.dist
-- python312Packages.bc-detect-secrets
-- python312Packages.bc-detect-secrets.dist
-- python312Packages.detect-secrets
-- python312Packages.detect-secrets.dist
-- python313Packages.bc-detect-secrets
-- python313Packages.bc-detect-secrets.dist
+- python312Packages.censys
+- python312Packages.censys.dist
+- python313Packages.censys
+- python313Packages.censys.dist
+- theharvester
+- theharvester.dist
