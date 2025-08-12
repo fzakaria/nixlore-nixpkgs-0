@@ -1,36 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.anthropic: 0.59.0 -> 0.62.0
-Date: Tue, 12 Aug 2025 17:31:05 +0000
-Message-ID: <432466.c3180317550@nixpkgs.nixlore.dev>
-In-Reply-To: <432466@nixpkgs.nixlore.dev>
-References: <432466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.05] velocity: 3.4.0-unstable-2025-05-09 -> 3.4.0-unstable-2025-08-02
+Date: Tue, 12 Aug 2025 17:32:53 +0000
+Message-ID: <432549.c3180326041@nixpkgs.nixlore.dev>
+In-Reply-To: <432549@nixpkgs.nixlore.dev>
+References: <432549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432466#issuecomment-3180317550
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432549#issuecomment-3180326041
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it's trying to compile `torch` with SYCL support (Intel GPUs) and failing. Not a blocker.
-```sh
-    ...<11 lines>...
-        with_cuda=with_cuda,
-        ^^^^^^^^^^^^^^^^^^^^
-        with_sycl=with_sycl)
-        ^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/npf3qpq8w7mk21l0af6jk5m62wk0nbcg-python3.13-torch-2.7.1/lib/python3.13/site-packages/torch/utils/cpp_extension.py", line 2159, in _write_ninja_file_and_compile_objects
-    _run_ninja_build(
-    ~~~~~~~~~~~~~~~~^
-        build_directory,
-        ^^^^^^^^^^^^^^^^
-    ...<2 lines>...
-        # that failed to build but there isn't a good way to get it here.
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        error_prefix='Error compiling objects for extension')
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/npf3qpq8w7mk21l0af6jk5m62wk0nbcg-python3.13-torch-2.7.1/lib/python3.13/site-packages/torch/utils/cpp_extension.py", line 2522, in _run_ninja_build
-    raise RuntimeError(message) from e
-RuntimeError: Error compiling objects for extension
-ERROR Backend subprocess exited when trying to invoke build_wheel
-```
+Triggering CI again after fixing #433074.
