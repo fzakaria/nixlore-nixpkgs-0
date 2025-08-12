@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.subarulink: refactor
-Date: Tue, 12 Aug 2025 23:41:33 +0000
-Message-ID: <433235.c3181505184@nixpkgs.nixlore.dev>
-In-Reply-To: <433235@nixpkgs.nixlore.dev>
-References: <433235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hahomematic: 2025.8.3 -> 2025.8.5
+Date: Tue, 12 Aug 2025 23:42:31 +0000
+Message-ID: <433223.c3181510132@nixpkgs.nixlore.dev>
+In-Reply-To: <433223@nixpkgs.nixlore.dev>
+References: <433223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433235#issuecomment-3181505184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433223#issuecomment-3181510132
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 433235`
-Commit: `855cb1da14aa20bde61582cfc1d3b176587675dc`
+Command: `nixpkgs-review pr 433223`
+Commit: `fec98e367f2aaca832b48df06348fdb25d5015f8`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 3 packages built:
 
-- home-assistant-component-tests.subaru
-- python312Packages.subarulink
-- python312Packages.subarulink.dist
-- python313Packages.subarulink
-- python313Packages.subarulink.dist
+- home-assistant-custom-components.homematicip_local
+- python313Packages.hahomematic
+- python313Packages.hahomematic.dist
