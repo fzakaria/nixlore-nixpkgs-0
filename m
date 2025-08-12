@@ -1,41 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.ruuvitag-ble: 0.1.2 -> 0.2.1
-Date: Tue, 12 Aug 2025 08:59:36 +0000
-Message-ID: <433042.patch.4adf0b6eee74@nixpkgs.nixlore.dev>
-In-Reply-To: <433042@nixpkgs.nixlore.dev>
-References: <433042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/eval: fix compare job not running
+Date: Tue, 12 Aug 2025 09:00:59 +0000
+Message-ID: <433043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433042/commits/4adf0b6eee74ee7a056c3b881274e7b24cf2b399
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433043
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/ruuvitag-ble/compare/refs/tags/v0.1.2...refs/tags/v0.2.1
----
- pkgs/development/python-modules/ruuvitag-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The conclusion of the `versions` job propagates from through `eval` to `compare`, which meant the `compare` job was skipped. No rebuild labels, no reviewer requests.
 
-diff --git a/pkgs/development/python-modules/ruuvitag-ble/default.nix b/pkgs/development/python-modules/ruuvitag-ble/default.nix
-index 990d4df699ac..12077d4878e7 100644
---- a/pkgs/development/python-modules/ruuvitag-ble/default.nix
-+++ b/pkgs/development/python-modules/ruuvitag-ble/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "ruuvitag-ble";
--  version = "0.1.2";
-+  version = "0.2.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = "ruuvitag-ble";
-     tag = "v${version}";
--    hash = "sha256-J+807p2mE+VZ0oqldFtjdcNGsRTkAU54s6byQSGrng4=";
-+    hash = "sha256-9aaAKb5Av2OMDGaSM9+tT0s++YYE0g1D01Le6RrMoMk=";
-   };
- 
-   build-system = [ hatchling ];
+Also, we don't want to run eval when `versions` runs, but fails.
+
+This regressed in #427724. Fixes https://github.com/NixOS/nixpkgs/pull/427724#issuecomment-3178350124.
+
+## Things done
+
+- [x] Tested in my fork.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433043
+base-commit: ebe9986fa40cbb64bf36212103e02aad615ba044
