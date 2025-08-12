@@ -1,17 +1,58 @@
 From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] flameshot: 12.1.0-unstable-2025-05-04 -> 13.0.1
-Date: Tue, 12 Aug 2025 09:43:35 +0000
-Message-ID: <431307.c3178589678@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 11:14:13 +0000
+Message-ID: <431307.c3178881104@nixpkgs.nixlore.dev>
 In-Reply-To: <431307@nixpkgs.nixlore.dev>
 References: <431307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431307#issuecomment-3178589678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431307#issuecomment-3178881104
 X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please just build Qt6 only. The Qt5 stuff needs to go away.
+What a relief not to include Qt5.
+## `nixpkgs-review` result for [#431307](https://github.com/NixOS/nixpkgs/pull/431307)
 
-That would certainly make everything easier, agreed. :smile:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431307`
+
+Logs: https://github.com/dmkhitaryan/nixpkgs-review-gha/actions/runs/16906775093
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- flameshot
+- kdePackages.qhotkey (qt6Packages.qhotkey)
+- kdePackages.qt-color-widgets (qt6Packages.qt-color-widgets)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- flameshot
+- kdePackages.qhotkey (qt6Packages.qhotkey)
+- kdePackages.qt-color-widgets (qt6Packages.qt-color-widgets)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- flameshot
+- kdePackages.qhotkey (qt6Packages.qhotkey)
+- kdePackages.qt-color-widgets (qt6Packages.qt-color-widgets)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- flameshot
+- kdePackages.qhotkey (qt6Packages.qhotkey)
+- kdePackages.qt-color-widgets (qt6Packages.qt-color-widgets)
