@@ -1,23 +1,57 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "MatrixManAtYrService" <MatrixManAtYrService@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonschema-cli: 0.32.0 -> 0.32.1
-Date: Tue, 12 Aug 2025 17:08:05 +0000
-Message-ID: <433116.c3180248647@nixpkgs.nixlore.dev>
-In-Reply-To: <433116@nixpkgs.nixlore.dev>
-References: <433116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] colored: 2.2.3 -> 2.3.1
+Date: Tue, 12 Aug 2025 17:08:35 +0000
+Message-ID: <433136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433116#issuecomment-3180248647
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433136
+X-GitHub-Login: MatrixManAtYrService
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some workflows appear to be failed as
-```
-Error: Could not find a push.yml workflow run for 878c71d04cbe264c63b8d89f2f7d38757847cbf9.
-    at eval (eval at callAsyncFunction (/home/runner/work/_actions/actions/github-script/60a0d83039c74a4aee543508d2ffcb1c3799cdea/dist/index.js:35424:16), <anonymous>:15:9)
-    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
-Error: Unhandled error: Error: Could not find a push.yml workflow run for 878c71d04cbe264c63b8d89f2f7d38757847cbf9.
-    at async main (/home/runner/work/_actions/actions/github-script/60a0d83039c74a4aee543508d2ffcb1c3799cdea/dist/index.js:35522:20)
-```
-Is this related to https://www.githubstatus.com/incidents/9rfydl2xdqqj?
+Updating python package: colored to **2.3.1**
+
+(https://github.com/britive/python-cli requires >2.2.5, I'll be adding it in a subsequent PR)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433136
+base-commit: 7e533f8ccff4474d7ba07f2a0a03fa59c442ceb3
