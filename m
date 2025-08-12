@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.ast: 1.1.2 -> 1.1.3
-Date: Tue, 12 Aug 2025 11:23:38 +0000
-Message-ID: <433062.patch.f010f40a6d2a@nixpkgs.nixlore.dev>
-In-Reply-To: <433062@nixpkgs.nixlore.dev>
-References: <433062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/minfeatures: init from minver.nix
+Date: Tue, 12 Aug 2025 11:24:58 +0000
+Message-ID: <433057.c3178914707@nixpkgs.nixlore.dev>
+In-Reply-To: <433057@nixpkgs.nixlore.dev>
+References: <433057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433062/commits/f010f40a6d2ab241996ea779b02a191a52ea3a28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433057#issuecomment-3178914707
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/ast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> One example where we certainly didn't support all intermediate versions: From NixOS 24.11 on, we bumped minver to 2.3.17 to support zstd compressed binary artifacts. That doesn't mean that Nix 2.4, 2.5, ... etc. all support these, though. So we were essentially already breaking the minver promise for a long time.
 
-diff --git a/pkgs/development/php-packages/ast/default.nix b/pkgs/development/php-packages/ast/default.nix
-index 7cb9bd566ecb..ac4dddae822a 100644
---- a/pkgs/development/php-packages/ast/default.nix
-+++ b/pkgs/development/php-packages/ast/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "1.1.2";
-+  version = "1.1.3";
- in
- buildPecl {
-   inherit version;
-@@ -15,7 +15,7 @@ buildPecl {
-     owner = "nikic";
-     repo = "php-ast";
-     rev = "v${version}";
--    sha256 = "sha256-9HP+hKcpkWmvsx335JiCVjFG+xyAMEm5dWxWC1nZPxU=";
-+    sha256 = "sha256-TGMZA3Qe+/TwG+FIevrcQzy/ufCyN8sXKjsPrnz3K1Q=";
-   };
- 
-   meta = with lib; {
+AFAIK zstd support was introduced when nix moved to libarchive, which was in 2.4.
