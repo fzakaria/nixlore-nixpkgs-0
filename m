@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [25.05] ci/default: adjustments for removal of Nix 2.3
-Date: Tue, 12 Aug 2025 12:38:11 +0000
-Message-ID: <433053.closed.1755002291@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 12:38:14 +0000
+Message-ID: <433053.reopened.1755002294@nixpkgs.nixlore.dev>
 In-Reply-To: <433053@nixpkgs.nixlore.dev>
 References: <433053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
