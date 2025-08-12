@@ -1,22 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Contracts RFC 189
-Date: Tue, 12 Aug 2025 11:26:45 +0000
-Message-ID: <432529.rc2269540490@nixpkgs.nixlore.dev>
-In-Reply-To: <432529.rc2267102929@nixpkgs.nixlore.dev>
-References: <432529@nixpkgs.nixlore.dev> <432529.rc2267102929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.devpi-ldap: limit Python support
+Date: Tue, 12 Aug 2025 11:49:35 +0000
+Message-ID: <432462.merged.1754999375@nixpkgs.nixlore.dev>
+In-Reply-To: <432462@nixpkgs.nixlore.dev>
+References: <432462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2269540490
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432462
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-> @@ -47,6 +47,10 @@
->    ./config/xdg/sounds.nix
->    ./config/xdg/terminal-exec.nix
->    ./config/zram.nix
-> +  ./contracts/default.nix
-
-@roberth thoughts?
+Merged into master as 06c6dd584515ffd56ba041b90eb2a6583aad4054.
