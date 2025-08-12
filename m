@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] exodus: 25.9.2 -> 25.28.4
-Date: Sat, 09 Aug 2025 17:19:17 +0000
-Message-ID: <430060.merged.1754759957@nixpkgs.nixlore.dev>
-In-Reply-To: <430060@nixpkgs.nixlore.dev>
-References: <430060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel-launcher: 8.2.1 -> 8.3.0
+Date: Tue, 12 Aug 2025 13:17:04 +0000
+Message-ID: <430061.c3179305572@nixpkgs.nixlore.dev>
+In-Reply-To: <430061@nixpkgs.nixlore.dev>
+References: <430061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430060
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430061#issuecomment-3179305572
+X-GitHub-Login: WheelsForReals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 6d9537e2d8d7de8744dbd432faa3d26a1a8438e7.
+@NixOS/nixpkgs-merge-bot merge
