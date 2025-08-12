@@ -1,20 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trillian-im: 6.3.0.1 -> 6.3.0.2
-Date: Tue, 12 Aug 2025 16:07:15 +0000
-Message-ID: <430693.c3180056250@nixpkgs.nixlore.dev>
-In-Reply-To: <430693@nixpkgs.nixlore.dev>
-References: <430693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/console: start vconsole-setup service after local-fs.target
+Date: Tue, 12 Aug 2025 16:20:12 +0000
+Message-ID: <430883.c3180110660@nixpkgs.nixlore.dev>
+In-Reply-To: <430883@nixpkgs.nixlore.dev>
+References: <430883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430693#issuecomment-3180056250
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430883#issuecomment-3180110660
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't seem to be working...
-```
-% /nix/store/l1p07v660viyzhfmhlr41a2gkrmh56n0-trillian-im-6.3.0.2/bin/trillian
-terminate called after throwing an instance of 'Gdk::PixbufError'
-zsh: abort (core dumped)  /nix/store/l1p07v660viyzhfmhlr41a2gkrmh56n0-trillian-im-6.3.0.2/bin/trillian
-```
+`/nix` should *definitely* be mounted before stage2 even starts. If it isn't, a lot more things than this are horribly wrong.
