@@ -2,14 +2,14 @@ From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pythonix: drop
 Date: Tue, 12 Aug 2025 09:11:32 +0000
-Message-ID: <433036.c3178451584@nixpkgs.nixlore.dev>
+Message-ID: <433036.closed.1754989892@nixpkgs.nixlore.dev>
 In-Reply-To: <433036@nixpkgs.nixlore.dev>
 References: <433036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433036#issuecomment-3178451584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433036
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Triggering CI again to fix https://github.com/NixOS/nixpkgs/pull/427724#issuecomment-3178350124.
+Closed without merging.
