@@ -1,57 +1,37 @@
-From: "573" <573@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] tutanota-desktop: 277.250414.1 -> 299.250725.1
-Date: Tue, 12 Aug 2025 14:03:22 +0000
-Message-ID: <433103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tutanota-desktop: 277.250414.1 -> 299.250725.1
+Date: Tue, 12 Aug 2025 14:03:23 +0000
+Message-ID: <433103.patch.544e965ac81c@nixpkgs.nixlore.dev>
+In-Reply-To: <433103@nixpkgs.nixlore.dev>
+References: <433103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433103/commits/544e965ac81c8c37eb251aee8996d78fc711dc1e
 X-GitHub-Login: 573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tutanota-desktop: 277.250414.1 -> 299.250725.1
-
-    (cherry picked from commit 5ba3f27dcea52d6ab9fe4710fa22fd1365272111)
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 5ba3f27dcea52d6ab9fe4710fa22fd1365272111)
 ---
+ pkgs/by-name/tu/tutanota-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433103
-base-commit: a337958c176c63c476fcafc2a5112b014e31e929
+diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
+index 370e2240c221..ff1c49ea1031 100644
+--- a/pkgs/by-name/tu/tutanota-desktop/package.nix
++++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
+@@ -7,11 +7,11 @@
+ 
+ appimageTools.wrapType2 rec {
+   pname = "tutanota-desktop";
+-  version = "277.250414.1";
++  version = "299.250725.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
+-    hash = "sha256-Ke9c9kugI+Cym24Nf4juW1oFiCCTNURZy7C1+TFF0rc=";
++    hash = "sha256-nZ9LdXqGAEeCM/1tzfz0jnq6AyamobmP/vNgJoHjfhs=";
+   };
+ 
+   extraPkgs = pkgs: [ pkgs.libsecret ];
