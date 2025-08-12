@@ -1,25 +1,53 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lixPackageSets.lix_2_9{1,2}: drop
-Date: Tue, 12 Aug 2025 16:18:43 +0000
-Message-ID: <426260.c3180106009@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 16:43:58 +0000
+Message-ID: <426260.c3180179254@nixpkgs.nixlore.dev>
 In-Reply-To: <426260@nixpkgs.nixlore.dev>
 References: <426260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260#issuecomment-3180106009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260#issuecomment-3180179254
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the discussion in #433057, I believe we should not drop Lix 2.91, yet, at least from a Nixpkgs perspective. Imho, this should only happen in 26.05, not in 25.11. We don't have a formal policy for this, yet, but I think it's reasonable to expect to be able to update from NixOS 24.11 to NixOS 25.11, because they overlap: There is a period where NixOS 24.11 is still supported and NixOS 25.11 is already being developed.
+> (Edit: Note, this is intended to start the discussion about such a policy - how long should we expect Lix versions from one release to be in following releases? I said two cycles, the general answer could also be one cycle only, ofc)
 
-To be able to verify that NixOS 25.11 evaluates with a NixOS 24.11 running Lix, we need to have Lix 2.91 still available in NixOS 25.11 - that's the reasonable amount of effort we can take to run it in CI etc.
+To make some concrete proposals:
 
-Since 24.11 was on 2.91 by default, and also doesn't have any newer Lix version, it would help to keep 2.91 until 26.05 branch-off. Of course, this only makes sense if it's also still supported upstream and doesn't become insecure.
+**1. Default +2**
 
-I think the fact that 2.91 is still the default in NixOS 25.05 is another argument for it.
+Each NixOS release's default `.stable` Lix version should be kept for two more NixOS releases.
 
-cc @emilazy
+Consequences (assuming 2.93 becomes the default in 25.11):
+- Keep 2.91 for 25.05, 25.11 and 26.05, drop it in 26.11.
+- Keep 2.93 for 25.11, 26.05 and 26.11.
 
-(Edit: Note, this is intended to start the discussion about such a policy - how long should we expect Lix versions from one release to be in following releases? I said two cycles, the general answer could also be one cycle only, ofc)
+ **2. Latest +2**
+
+Each NixOS release's `.latest` Lix version should be kept for two more NixOS releases.
+
+Consequences:
+- Keep 2.91 for 24.11, 25.05 and 25.11, drop it for 26.05.
+- Keep 2.93 for 25.05, 25.11 and 26.05.
+
+**3. Default +1**
+
+Each NixOS release's default `.stable` Lix version should be kept for one more NixOS release.
+
+Consequences:
+- Keep 2.91 for 25.05, 25.11, drop it in 26.05.
+- Keep 2.93 for 25.11, 26.05.
+
+**4. Latest +1**
+
+Each NixOS release's `.latest` Lix version should be kept for one more NixOS release.
+
+Consequences:
+- Keep 2.91 for 24.11, 25.05, drop it in 25.11.
+- Keep 2.93 for 25.05, 25.11.
+
+---
+
+This PR, dropping 2.91 right now, would be at the bottom of this list in "Latest +1". I think that might not be enough. My proposal above is "Latest +2", I think. Maybe both of "Latest +2" and "Default +1"?
