@@ -1,16 +1,27 @@
-From: "NamitBhutani" <NamitBhutani@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cloudflare-warp: warp-taskbar not working (cannot open display)
-Date: Mon, 11 Aug 2025 22:52:44 +0000
-Message-ID: <429481.c3177122126@nixpkgs.nixlore.dev>
-In-Reply-To: <429481@nixpkgs.nixlore.dev>
-References: <429481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kawa: init at 3.1.1
+Date: Tue, 12 Aug 2025 02:48:09 +0000
+Message-ID: <429133.rc2268441774@nixpkgs.nixlore.dev>
+In-Reply-To: <429133.rc2258017400@nixpkgs.nixlore.dev>
+References: <429133@nixpkgs.nixlore.dev> <429133.rc2258017400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429481#issuecomment-3177122126
-X-GitHub-Login: NamitBhutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429133#discussion_r2268441774
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me, it just doesn't start at all, gives - Cannot open display in logs ... The weirdest part is that it just started happened on its own.
-It works if I manually start from the shell, but still can't open on clicking it.
+> diff --git a/pkgs/by-name/ka/kawa/package.nix b/pkgs/by-name/ka/kawa/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +    # Install man pages
+> +    mkdir -p $out/share/man/man1
+> +    cp doc/kawa.man $out/share/man/man1/kawa.1
+> +    cp doc/qexo.man $out/share/man/man1/qexo.1
+> +
+> +    mkdir -p $out/bin
+> +    makeWrapper ${jdk11}/bin/java $out/bin/kawa \
+
+Not needed anymore it seems
