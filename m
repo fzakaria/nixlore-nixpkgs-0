@@ -1,15 +1,20 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
-Date: Tue, 12 Aug 2025 06:42:35 +0000
-Message-ID: <432725.c3177916309@nixpkgs.nixlore.dev>
-In-Reply-To: <432725@nixpkgs.nixlore.dev>
-References: <432725@nixpkgs.nixlore.dev>
+Subject: Package request: vim-rhai
+Date: Tue, 12 Aug 2025 06:44:07 +0000
+Message-ID: <433005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#issuecomment-3177916309
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433005
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think, I see, what's the error is. The current `gz-cmake` package didn't has `cppcheck`. So my current plan is to add this to `gz-make`, rebase the commits here on to the updated gz-make branch and look if it works.
+Please package [vim-rhai](https://github.com/rhaiscript/vim-rhai) at b0585e2c92a4a64edcd060836ae41d1e698ebc20 to nixpkgs.
+
+I fail to find time to understand how vim plugin packaging works. I hope someone knows and picks this up. Should be trivially packagable.
+
+Feel free to ping me for review and merge.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433005
