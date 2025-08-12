@@ -1,85 +1,70 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] tests.buildenv: test passthru merging
-Date: Tue, 12 Aug 2025 00:20:49 +0000
-Message-ID: <432957.patch.dbf1fa96d84f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] tests.buildenv: test derivationArgs forwarding
+Date: Tue, 12 Aug 2025 00:20:50 +0000
+Message-ID: <432957.patch.83669e31a201@nixpkgs.nixlore.dev>
 In-Reply-To: <432957@nixpkgs.nixlore.dev>
 References: <432957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/dbf1fa96d84f0f0414eac45228b3cb9eb07dfc48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/83669e31a201c95d34f16d85d26e39c6d15c5cfd
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildEnv merges passthru from three sources:
-  `{ inherit paths; } // derivationArgs.passthru // passthru`
-
 Verify that:
-- Auto-injected paths are present in passthru
-- derivationArgs.passthru attributes are preserved
-- Direct passthru attributes are preserved
-- Direct passthru takes precedence over derivationArgs.passthru
+- derivationArgs attributes reach the underlying mkDerivation (tested via allowSubstitutes overriding the default false)
+- The backward-compat layer for top-level nativeBuildInputs still works (these are forwarded through compatArgs)
 ---
- pkgs/test/buildenv.nix | 48 +++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 47 insertions(+), 1 deletion(-)
+ pkgs/test/buildenv.nix | 33 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 32 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/test/buildenv.nix b/pkgs/test/buildenv.nix
-index af7a64ca2ca8..35b9d18162f0 100644
+index 35b9d18162f0..cc0d9b3e128f 100644
 --- a/pkgs/test/buildenv.nix
 +++ b/pkgs/test/buildenv.nix
-@@ -118,7 +118,53 @@ let
+@@ -159,12 +159,43 @@ let
        };
      };
  
--  tests = tests-name // tests-passthru-paths // tests-finalAttrs // tests-overrideAttrs;
-+  tests-passthru-merging =
++  tests-derivationArgs =
 +    let
 +      env = buildEnv {
 +        name = "test-env";
-+        paths = [ pkgs.hello ];
-+        derivationArgs.passthru.fromDerivationArgs = "a";
-+        passthru.fromPassthru = "b";
++        paths = [ ];
++        derivationArgs.allowSubstitutes = true;
 +      };
 +    in
 +    {
-+      testPassthruMergingAutoPathsPresent = {
-+        expr = env ? paths;
++      # derivationArgs.allowSubstitutes overrides the default (false)
++      testDerivationArgsForwarded = {
++        expr = env.allowSubstitutes;
 +        expected = true;
 +      };
 +
-+      testPassthruMergingDerivationArgs = {
-+        expr = env.fromDerivationArgs;
-+        expected = "a";
-+      };
-+
-+      testPassthruMergingDirectPassthru = {
-+        expr = env.fromPassthru;
-+        expected = "b";
-+      };
-+
-+      # Direct passthru takes precedence over derivationArgs.passthru
-+      testPassthruMergingPrecedence = {
++      # Backward compat: top-level nativeBuildInputs still works
++      testCompatNativeBuildInputs = {
 +        expr =
 +          let
 +            env' = buildEnv {
 +              name = "test-env";
 +              paths = [ ];
-+              derivationArgs.passthru.key = "from-derivationArgs";
-+              passthru.key = "from-passthru";
++              nativeBuildInputs = [ pkgs.hello ];
 +            };
 +          in
-+          env'.key;
-+        expected = "from-passthru";
++          builtins.length env'.nativeBuildInputs > 0;
++        expected = true;
 +      };
 +    };
 +
-+  tests =
-+    tests-name
-+    // tests-passthru-paths
-+    // tests-finalAttrs
-+    // tests-overrideAttrs
-+    // tests-passthru-merging;
+   tests =
+     tests-name
+     // tests-passthru-paths
+     // tests-finalAttrs
+     // tests-overrideAttrs
+-    // tests-passthru-merging;
++    // tests-passthru-merging
++    // tests-derivationArgs;
  in
  
  stdenvNoCC.mkDerivation (finalAttrs: {
