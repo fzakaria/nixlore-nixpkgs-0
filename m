@@ -1,28 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
-Date: Tue, 12 Aug 2025 11:48:46 +0000
-Message-ID: <427944.rc2269590074@nixpkgs.nixlore.dev>
-In-Reply-To: <427944.patch.a9df0e86f645@nixpkgs.nixlore.dev>
-References: <427944@nixpkgs.nixlore.dev> <427944.patch.a9df0e86f645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/oci-containers: deduplicate network list
+Date: Tue, 12 Aug 2025 12:02:10 +0000
+Message-ID: <427978.c3179029692@nixpkgs.nixlore.dev>
+In-Reply-To: <427978@nixpkgs.nixlore.dev>
+References: <427978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#discussion_r2269590074
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427978#issuecomment-3179029692
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/llvm/default.nix b/pkgs/development/rocm-modules/6/llvm/default.nix
-> @@ -188,10 +197,24 @@ in
-> [...]
-> +        relative = "llvm";
-> +      })
-> +      ./perf-increase-namestring-size.patch
-> +      # TODO: consider reapplying "Don't include aliases in RegisterClassInfo::IgnoreCSRForAllocOrder"
-> +      # it was reverted as it's a pessimization for non-GPU archs, but this compiler
-> +      # is used mostly for amdgpu
-> +    ];
-> +    doCheck = false;
-
-```suggestion
-```
+That is just named merge because of the last commit message. 😅 Next time please squash and combine all the commits into one and rebase instead of merging but I am just going to squash merge it.
