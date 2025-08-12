@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] c-blosc2: 2.19.1 -> 2.21.1
-Date: Tue, 12 Aug 2025 18:55:09 +0000
-Message-ID: <433169.patch.0caa862d1686@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.blosc2: 3.6.1 -> 3.7.1
+Date: Tue, 12 Aug 2025 18:55:10 +0000
+Message-ID: <433169.patch.b864be49263e@nixpkgs.nixlore.dev>
 In-Reply-To: <433169@nixpkgs.nixlore.dev>
 References: <433169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433169/commits/0caa862d168646b35476658508248cc60a587cb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433169/commits/b864be49263ee968012e13dc5d3304a525c913d1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/c-blosc/2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/blosc2/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/c-blosc/2.nix b/pkgs/development/libraries/c-blosc/2.nix
-index e295c7ad6708..424f30b6547a 100644
---- a/pkgs/development/libraries/c-blosc/2.nix
-+++ b/pkgs/development/libraries/c-blosc/2.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
+index a1cb18bb5633..d62178ee476b 100644
+--- a/pkgs/development/python-modules/blosc2/default.nix
++++ b/pkgs/development/python-modules/blosc2/default.nix
+@@ -32,14 +32,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "c-blosc2";
--  version = "2.19.1";
-+  version = "2.21.1";
+ buildPythonPackage rec {
+   pname = "blosc2";
+-  version = "3.6.1";
++  version = "3.7.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "Blosc";
-     repo = "c-blosc2";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-t+zh89VFVnqYzxqZh13hS6iieSqbG+DTPzI4aXwY8os=";
-+    sha256 = "sha256-Ra/LhLV78Gr2rXIKZIFx3+oJ+Fk03tfmguoGL4P9J5c=";
+     repo = "python-blosc2";
+     tag = "v${version}";
+-    hash = "sha256-MSGuG9Vqniz6gie0je84XNTHLZaZho9tmqELMKoDh/U=";
++    hash = "sha256-mA7/8i77wtl9b6IT4Wp/uFDYp/IacnPnAsRoXe64+z4=";
    };
  
-   # https://github.com/NixOS/nixpkgs/issues/144170
+   nativeBuildInputs = [
+@@ -75,6 +75,11 @@ buildPythonPackage rec {
+   ]
+   ++ lib.optionals runTorchTests [ torch ];
+ 
++  disabledTests = [
++    # attempts external network requests
++    "test_with_remote"
++  ];
++
+   passthru.c-blosc2 = c-blosc2;
+ 
+   meta = with lib; {
