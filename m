@@ -1,77 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: fix darwin build
-Date: Tue, 12 Aug 2025 04:55:18 +0000
-Message-ID: <432989.c3177694288@nixpkgs.nixlore.dev>
-In-Reply-To: <432989@nixpkgs.nixlore.dev>
-References: <432989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speedscope: 1.23.0 -> 1.23.1
+Date: Tue, 12 Aug 2025 04:58:43 +0000
+Message-ID: <432980.r3108536371@nixpkgs.nixlore.dev>
+In-Reply-To: <432980@nixpkgs.nixlore.dev>
+References: <432980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432989#issuecomment-3177694288
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432980#pullrequestreview-3108536371
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- ## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Works for me
 
-Command: `nixpkgs-review pr 432989`
-Commit: `dcccb48965b284b36e7fd03c529ce181abf2d51c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- adbfs-rootless
-- agi
-- android-studio-for-platform (androidStudioForPlatformPackages.stable)
-- android-tools
-- androidStudioForPlatformPackages.canary
-- envision
-- fdroidcl
-- maa-cli
-- qtscrcpy
-- scrcpy
-- spytrap-adb
-- universal-android-debloater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- adbfs-rootless
-- android-tools
-- envision
-- fdroidcl
-- maa-cli
-- qtscrcpy
-- scrcpy
-- spytrap-adb
-- universal-android-debloater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- adbfs-rootless
-- android-tools
-- fdroidcl
-- maa-cli
-- scrcpy
-- spytrap-adb
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- adbfs-rootless
-- android-tools
-- fdroidcl
-- maa-cli
-- scrcpy
-- spytrap-adb
+Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>
