@@ -1,40 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] python3Packages.microsoft-kiota-serialization-form: 1.9.3 -> 1.9.5
-Date: Tue, 12 Aug 2025 21:13:38 +0000
-Message-ID: <433206.patch.5c820cd1d53e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] python3Packages.microsoft-kiota-serialization-json: add passthru.updateScript
+Date: Tue, 12 Aug 2025 21:13:39 +0000
+Message-ID: <433206.patch.ddc7f8032075@nixpkgs.nixlore.dev>
 In-Reply-To: <433206@nixpkgs.nixlore.dev>
 References: <433206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433206/commits/5c820cd1d53e10f447f38c781570aa579004c15d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433206/commits/ddc7f80320754854e602cf737a2913fe98dcbf47
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../microsoft-kiota-serialization-form/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../microsoft-kiota-serialization-json/default.nix           | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-form/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-form/default.nix
-index a6295187b3c2..951087bff5a2 100644
---- a/pkgs/development/python-modules/microsoft-kiota-serialization-form/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-serialization-form/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
+index d7aef7c3100e..70de8e2faf88 100644
+--- a/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
++++ b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
+@@ -9,6 +9,7 @@
+   pytest-mock,
+   pytestCheckHook,
+   pythonOlder,
++  gitUpdater,
+ }:
  
  buildPythonPackage rec {
-   pname = "microsoft-kiota-serialization-form";
--  version = "1.9.3";
-+  version = "1.9.5";
-   pyproject = true;
+@@ -42,6 +43,10 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "microsoft";
-     repo = "kiota-python";
-     tag = "microsoft-kiota-serialization-form-v${version}";
--    hash = "sha256-FUfVkJbpD0X7U7DPzyoh+84Bk7C07iLT9dmbUeliFu8=";
-+    hash = "sha256-h0sZhBIGZyhzYtCvLHRAn73HspgyOAKU3p4xSn+uXFU=";
-   };
+   pythonImportsCheck = [ "kiota_serialization_json" ];
  
-   sourceRoot = "${src.name}/packages/serialization/form/";
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "microsoft-kiota-serialization-json-v";
++  };
++
+   meta = with lib; {
+     description = "JSON serialization implementation for Kiota clients in Python";
+     homepage = "https://github.com/microsoft/kiota-python/tree/main/packages/serialization/json";
