@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing-relay: 2.0.6 -> 2.0.8
-Date: Tue, 12 Aug 2025 08:46:11 +0000
-Message-ID: <433038.patch.f06d5c36730a@nixpkgs.nixlore.dev>
-In-Reply-To: <433038@nixpkgs.nixlore.dev>
-References: <433038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typed-argparse: init at 0.3.1-unstable-2025-05-09
+Date: Tue, 12 Aug 2025 08:46:15 +0000
+Message-ID: <432796.rc2269148036@nixpkgs.nixlore.dev>
+In-Reply-To: <432796.rc2268105786@nixpkgs.nixlore.dev>
+References: <432796@nixpkgs.nixlore.dev> <432796.rc2268105786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433038/commits/f06d5c36730a65475edee9e51f9ac8f8e1939cf2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432796#discussion_r2269148036
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/typed-argparse/default.nix b/pkgs/development/python-modules/typed-argparse/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    pname = name;
+> +    inherit version;
+> +    hash = "sha256-OqxhyqUCBuCA0JoAw/5VK8TmQnOb6u+J9fjBExtdWv4=";
+> +  };
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index de7ce8fecca6..50506a77f795 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -19,13 +19,13 @@ let
-     }:
-     buildGoModule rec {
-       pname = stname;
--      version = "2.0.6";
-+      version = "2.0.8";
- 
-       src = fetchFromGitHub {
-         owner = "syncthing";
-         repo = "syncthing";
-         tag = "v${version}";
--        hash = "sha256-BHrZJSNuq4PZI6fgbTCfo2hXUmXW/C0TvWzZRkoiaFU=";
-+        hash = "sha256-QkCLFztzaH9MvgP6HWUr5Z8yIrKlY6/t2VaZwai/H8Q=";
-       };
- 
-       vendorHash = "sha256-iYTAnEy0MqJaTz/cdpteealyviwVrpwDzVigo8nnXqs=";
+Done! I've also bumped to the tip of their master branch, given (a) they aren't tagging releases and I don't want to have to do a commit-by-commit comparison to see what commit matches what they uploaded to Pypi, and (b) the latest commit adds support for Python 3.13, which I think we want.
