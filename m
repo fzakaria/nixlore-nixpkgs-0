@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: Move all stdenv lookups out of mkDerivation
-Date: Tue, 12 Aug 2025 16:54:12 +0000
-Message-ID: <431756.rc2270557996@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 16:54:56 +0000
+Message-ID: <431756.rc2270559378@nixpkgs.nixlore.dev>
 In-Reply-To: <431756.patch.7151ae1bcdc0@nixpkgs.nixlore.dev>
 References: <431756@nixpkgs.nixlore.dev> <431756.patch.7151ae1bcdc0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431756#discussion_r2270557996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431756#discussion_r2270559378
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,11 @@ Content-Transfer-Encoding: 8bit
 >                  # hash can't be the same. See #32986.
 > -                hostSuffix = optionalString (
 > -                  stdenv.hostPlatform != stdenv.buildPlatform && !dontAddHostSuffix
+> -                ) "-${stdenv.hostPlatform.config}";
+> +                hostSuffix = optionalString (!dontAddHostSuffix) stdenvHostSuffix;
 
-I was confused as to why `stdenv.hostPlatform != stdenv.buildPlatform` dropped off here, but it's because `stdenvHostSuffix` is empty if `hostPlatform == buildPlatform`.
+Micro-optimization is possible here, I think.
+
+```suggestion
+                hostSuffix = if dontAddHostSuffix then "" else stdenvHostSuffix;
+```
