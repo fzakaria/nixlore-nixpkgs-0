@@ -1,78 +1,60 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vors: Sort all inputs
-Date: Tue, 12 Aug 2025 18:41:36 +0000
-Message-ID: <433161.patch.c7922c88d408@nixpkgs.nixlore.dev>
-In-Reply-To: <433161@nixpkgs.nixlore.dev>
-References: <433161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firezone-server: 0-unstable-2025-03-15 -> 0-unstable-2025-08-31
+Date: Tue, 12 Aug 2025 18:42:20 +0000
+Message-ID: <433162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433161/commits/c7922c88d4089da43983b90b65c1657f4b60f138
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433162
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vo/vors/package.nix | 33 ++++++++++++++++++--------------
- 1 file changed, 19 insertions(+), 14 deletions(-)
+Update the server package to the newest master.(Upstream doesn't version the server and just deploys of master).
+This currently includes the patch from https://github.com/firezone/firezone/pull/10189 but we should wait as I expect that to get merged.
 
-diff --git a/pkgs/by-name/vo/vors/package.nix b/pkgs/by-name/vo/vors/package.nix
-index 4852cde0a6fa..c45192b2e6e5 100644
---- a/pkgs/by-name/vo/vors/package.nix
-+++ b/pkgs/by-name/vo/vors/package.nix
-@@ -1,19 +1,24 @@
- {
--  curl,
--  fetchurl,
-   lib,
--  genericUpdater,
--  go,
--  perl,
-   stdenv,
--  writeShellScript,
--  zstd,
--  pkg-config,
-+  buildGoModule,
-+  fetchurl,
-+
-+  # buildInputs
-+  libogg,
-   opusfile,
-   sox,
--  libogg,
-+
-+  # nativeBuildInputs
-   makeWrapper,
--  buildGoModule,
-+  perl,
-+  pkg-config,
-+  zstd,
-+
-+  # updateScript
-+  curl,
-+  genericUpdater,
-+  writeShellScript,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -27,16 +32,16 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = null;
-   buildInputs = [
--    opusfile
-     libogg
-+    opusfile
-     sox
-   ];
- 
-   nativeBuildInputs = [
--    zstd
--    pkg-config
--    perl
-     makeWrapper
-+    perl
-+    pkg-config
-+    zstd
-   ];
- 
-   subPackages = [
+They also as of recently need the postgres user to have superuser access and the database itself to have logical wal.
+I don't really know if there is a better way but right now I just give the user superuser and set the wal setting to logical.
+Also not sure if that might break things, don't think it will but also not that knowledgeable in postgres config.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433162
+base-commit: 946ff49b0c909a6d98f938eb15d7d134ec9e8662
