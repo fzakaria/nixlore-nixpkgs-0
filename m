@@ -1,109 +1,102 @@
-From: "David Wronek" <david@mainlining.org>
+From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] DONOTMERGE: android-image-kitchen: init at 0-unstable-2025-01-02
-Date: Tue, 12 Aug 2025 08:15:19 +0000
-Message-ID: <433029.patch.672648618953@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.sebaubuntu-libs: init at 1.5.0-unstable-2025-07-25
+Date: Tue, 12 Aug 2025 08:15:20 +0000
+Message-ID: <433029.patch.4c8782880f04@nixpkgs.nixlore.dev>
 In-Reply-To: <433029@nixpkgs.nixlore.dev>
 References: <433029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433029/commits/672648618953a42cf5ae1b167a4b954681104c34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433029/commits/4c8782880f04c1972fd0794264ee2fb6e0e1a19b
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please merge https://github.com/NixOS/nixpkgs/pull/449137 instead.
-This commit is here to have a successful pipeline.
-
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- .../an/android-image-kitchen/package.nix      | 80 +++++++++++++++++++
- 1 file changed, 80 insertions(+)
- create mode 100644 pkgs/by-name/an/android-image-kitchen/package.nix
+ .../sebaubuntu-libs/default.nix               | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sebaubuntu-libs/default.nix
 
-diff --git a/pkgs/by-name/an/android-image-kitchen/package.nix b/pkgs/by-name/an/android-image-kitchen/package.nix
+diff --git a/pkgs/development/python-modules/sebaubuntu-libs/default.nix b/pkgs/development/python-modules/sebaubuntu-libs/default.nix
 new file mode 100644
-index 000000000000..ca890ca1ef09
+index 000000000000..df9cf1f1df4a
 --- /dev/null
-+++ b/pkgs/by-name/an/android-image-kitchen/package.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/development/python-modules/sebaubuntu-libs/default.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
-+  stdenv,
++  buildPythonPackage,
 +  fetchFromGitHub,
-+  autoPatchelfHook,
++  android-image-kitchen,
++  gitpython,
++  poetry-core,
++  pyelftools,
++  requests,
 +}:
-+stdenv.mkDerivation {
-+  pname = "android-image-kitchen";
-+  version = "0-unstable-2025-01-02";
++
++buildPythonPackage {
++  pname = "sebaubuntu-libs";
++  version = "1.5.0-unstable-2025-07-25";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "SebaUbuntu";
-+    repo = "AIK-Linux-mirror";
-+    rev = "b13ea8780b329250b5231b3c6476c61b692d95ec";
-+    hash = "sha256-AEZ+Dbp57s1As5lmnOZ5mJv1nXuTW9YJ1igNkyZGzmQ=";
++    owner = "sebaubuntu-python";
++    repo = "sebaubuntu_libs";
++    rev = "d71307e3bf57d2941e729aa5aa67d7d37b217d89";
++    hash = "sha256-jbgYdAvYZH6Rqfof9NIYk53ffeKh3WbZ96YellGWbLI=";
 +  };
 +
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    stdenv.cc.cc
++  build-system = [
++    poetry-core
 +  ];
 +
-+  postPatch = ''
-+    # We already take care of chmod in installPhase
-+    SUBST='chmod 644 "$bin/magic" "$bin/androidbootimg.magic" "$bin/androidsign.magic" "$bin/boot_signer.jar" "$bin/avb/"* "$bin/chromeos/"*;'
-+    substituteInPlace {cleanup,unpackimg}.sh \
++  dependencies = [
++    gitpython
++    pyelftools
++    requests
++  ];
++
++  patchPhase = ''
++    # Patch libaik to use AIK from nixpkgs
++    substituteInPlace sebaubuntu_libs/libaik/__init__.py \
 +      --replace-fail \
-+        'chmod -R 755 "$bin" "$aik"/*.sh;' "" \
-+      --replace-fail "$SUBST" ""
-+    substituteInPlace repackimg.sh \
++        "Repo.clone_from(AIK_REPO, self.path)" \
++        "check_output(f'ln -s ${android-image-kitchen}/* {self.path}', \
++          shell=True, stderr=STDOUT)" \
 +      --replace-fail \
-+        'chmod -R 755 "$bin" "$aik/"*.sh;' "" \
-+      --replace-fail "$SUBST" ""
++        'command = [self.path / script, "--nosudo", *args]' \
++        'command = [self.path / script, "--local", "--nosudo", *args]' \
++      --replace-fail \
++        'return check_output(command, stderr=STDOUT, universal_newlines=True, encoding="utf-8")' \
++        'return check_output(command, stderr=STDOUT, universal_newlines=True, encoding="utf-8", \
++          cwd=self.path)'
 +  '';
 +
-+  installPhase =
-+    let
-+      genFindString =
-+        platform: arch:
-+        "find bin/${platform} -type d ! -name ${arch} ! -path bin/${platform} -exec rm -rf {} +";
-+      host = stdenv.hostPlatform;
-+    in
-+    # Remove unneeded binaries
-+    lib.concatStringsSep "\n" [
-+      "runHook preInstall"
-+      (
-+        if (host.isLinux && host.isAarch32) then
-+          (genFindString "linux" "ARM")
-+        else if (host.isLinux && host.isAarch64) then
-+          (genFindString "linux" "aarch64")
-+        else if (host.isLinux && host.isi686) then
-+          (genFindString "linux" "i686")
-+        else if (host.isLinux && host.isx86_64) then
-+          (genFindString "linux" "x86_64")
-+        else
-+          "rm -rf bin/linux"
-+      )
-+      (
-+        if (host.isDarwin && host.isx86_32) then
-+          (genFindString "macos" "i386")
-+        else if (host.isDarwin && host.isx86_64) then
-+          (genFindString "macos" "x86_64")
-+        else
-+          "rm -rf bin/macos"
-+      )
-+      "install -Dm 555 {cleanup,repackimg,unpackimg}.sh -t $out"
-+      "cp -r bin $out"
-+      "chmod -R 755 $out/bin/ $out/*.sh"
-+      "chmod 644 $out/bin/magic $out/bin/androidbootimg.magic $out/bin/androidsign.magic $out/bin/boot_signer.jar $out/bin/avb/* $out/bin/chromeos/*"
-+      "runHook postInstall"
-+    ];
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "sebaubuntu_libs" ];
 +
 +  meta = {
-+    description = "Unpack & repack Android boot files";
-+    homepage = "https://github.com/SebaUbuntu/AIK-Linux-mirror";
-+    license = lib.licenses.unfree;
++    description = "SebaUbuntu's shared libs";
++    homepage = "https://github.com/sebaubuntu-python/sebaubuntu_libs";
++    license = lib.licenses.asl20;
 +    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ ungeskriptet ];
 +  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 05ae537ebe0e..1563da730f22 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16550,6 +16550,8 @@ self: super: with self; {
+ 
+   seatconnect = callPackage ../development/python-modules/seatconnect { };
+ 
++  sebaubuntu-libs = callPackage ../development/python-modules/sebaubuntu-libs { };
++
+   seccomp = callPackage ../development/python-modules/seccomp { };
+ 
+   secp256k1 = callPackage ../development/python-modules/secp256k1 { inherit (pkgs) secp256k1; };
