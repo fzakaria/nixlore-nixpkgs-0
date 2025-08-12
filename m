@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koboldcpp: 1.96.2 -> 1.97.4
-Date: Tue, 12 Aug 2025 02:00:58 +0000
-Message-ID: <432970.patch.897d92d112a2@nixpkgs.nixlore.dev>
-In-Reply-To: <432970@nixpkgs.nixlore.dev>
-References: <432970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyoprf: init at 0.7.1
+Date: Tue, 12 Aug 2025 02:05:59 +0000
+Message-ID: <432855.rc2268401254@nixpkgs.nixlore.dev>
+In-Reply-To: <432855.rc2268090281@nixpkgs.nixlore.dev>
+References: <432855@nixpkgs.nixlore.dev> <432855.rc2268090281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432970/commits/897d92d112a22dd7a29f174fc0ccfe90673632f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432855#discussion_r2268401254
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyoprf/default.nix b/pkgs/development/python-modules/pyoprf/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  postPatch =
+> +    let
+> +      soext = stdenv.hostPlatform.extensions.sharedLibrary;
+> +    in
+> +    ''
+> +      substituteInPlace ./pyoprf/__init__.py --replace-fail \
+> +        "ctypes.util.find_library('oprf') or ctypes.util.find_library('liboprf')" "'${liboprf}/lib/liboprf${soext}'"
 
-diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index 02111ec70a3f..5764c04814ee 100644
---- a/pkgs/by-name/ko/koboldcpp/package.nix
-+++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -41,13 +41,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "koboldcpp";
--  version = "1.96.2";
-+  version = "1.97.4";
- 
-   src = fetchFromGitHub {
-     owner = "LostRuins";
-     repo = "koboldcpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OSAFJ2z6vSTTOovgcF/TZvug51uydmZmkjamN/xv2dc=";
-+    hash = "sha256-z9F3q+1iq6HQV37yRjBOlJRChhnQ/cPP5sAZl5rFDUs=";
-   };
- 
-   enableParallelBuilding = true;
+applied
