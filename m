@@ -1,53 +1,82 @@
-From: "sh4k095" <sh4k095@users.noreply.github.com>
+From: "sh4k0" <carlofedep@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages: add matscipy (build failing)
-Date: Tue, 12 Aug 2025 19:58:25 +0000
-Message-ID: <433184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages: add matscipy (build failing)
+Date: Tue, 12 Aug 2025 19:58:26 +0000
+Message-ID: <433184.patch.dd91581412ed@nixpkgs.nixlore.dev>
+In-Reply-To: <433184@nixpkgs.nixlore.dev>
+References: <433184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433184/commits/dd91581412ed53e151f25262cf05194d21e5c6e7
 X-GitHub-Login: sh4k095
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/matscipy/default.nix       | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/matscipy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433184
-base-commit: 77d5471b2768679e15ea888c2c7d8c349f961862
+diff --git a/pkgs/development/python-modules/matscipy/default.nix b/pkgs/development/python-modules/matscipy/default.nix
+new file mode 100644
+index 000000000000..2b94b365aaab
+--- /dev/null
++++ b/pkgs/development/python-modules/matscipy/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildPythonPackage,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "matscipy";
++  version = "1.1.1";
++  pyproject = true;
++
++  build-system = [
++    meson
++    meson-python
++    ninja
++    cython
++    numpy
++  ];
++
++  src = fetchFromGitHub {
++    owner = "libAtoms";
++    repo = "matscipy";
++    tag = "v${version}";
++    hash = "sha256-mVN+9PTwEMD24KV3Eyp0Jq4vgA1Zs+jThdEbVcfs6pw=";
++  };
++
++  dependencies = with pkgs.python312Packages; [
++    numpy #>=1.16.0, <2.0.0
++    scipy #>+1.2.3
++    ase #>=3.23.0
++    packaging
++  ];
++
++  meta = {
++    description = "Generic Python Materials Science tools";
++    homepage = "https://github.com/libAtoms/matscipy";
++    changelog = "https://github.com/libAtoms/matscipy/releases/tag/v${version}";
++    license = with lib.licenses; [ lgpl21Only ];
++    maintainers = with lib.maintainers; [ sh4k0 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 39a62538ad78..051c8b6f4526 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8939,6 +8939,8 @@ self: super: with self; {
+ 
+   matrix-nio = callPackage ../development/python-modules/matrix-nio { };
+ 
++  matscipy = callPackage ../development/python-modules/matscipy { };
++
+   mattermostdriver = callPackage ../development/python-modules/mattermostdriver { };
+ 
+   maubot = callPackage ../tools/networking/maubot { };
