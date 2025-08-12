@@ -1,55 +1,39 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] path-of-building.data: 2.55.5 -> 2.56.0
-Date: Tue, 12 Aug 2025 07:10:04 +0000
-Message-ID: <433012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] path-of-building.data: 2.55.5 -> 2.56.0
+Date: Tue, 12 Aug 2025 07:10:05 +0000
+Message-ID: <433012.patch.79d21dfbfdc9@nixpkgs.nixlore.dev>
+In-Reply-To: <433012@nixpkgs.nixlore.dev>
+References: <433012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433012/commits/79d21dfbfdc90d532110becad07fffd3850860fe
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/PathOfBuildingCommunity/PathOfBuilding/compare/v2.55.5...v2.56.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/games/path-of-building/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433012
-base-commit: 14d9eceaf30cbdeaee144fdb6f94463083fba1bd
+diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
+index 15d8672ca72c..ad44114be3a7 100644
+--- a/pkgs/games/path-of-building/default.nix
++++ b/pkgs/games/path-of-building/default.nix
+@@ -17,13 +17,13 @@
+ let
+   data = stdenv.mkDerivation (finalAttrs: {
+     pname = "path-of-building-data";
+-    version = "2.55.5";
++    version = "2.56.0";
+ 
+     src = fetchFromGitHub {
+       owner = "PathOfBuildingCommunity";
+       repo = "PathOfBuilding";
+       rev = "v${finalAttrs.version}";
+-      hash = "sha256-0FgLVQZBv366ACw8zXt72fARdQqFZf4l4lfvt85KpSs=";
++      hash = "sha256-vzTMkrZgXtsCtEyxaDkea/MRj8tZDzDV3JAc440xrM8=";
+     };
+ 
+     nativeBuildInputs = [ unzip ];
