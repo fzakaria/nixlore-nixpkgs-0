@@ -1,27 +1,19 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] traefik: 3.4.4 -> 3.5.0
-Date: Tue, 12 Aug 2025 16:33:26 +0000
-Message-ID: <428667.c3180150724@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 16:33:27 +0000
+Message-ID: <428667.r3111819216@nixpkgs.nixlore.dev>
 In-Reply-To: <428667@nixpkgs.nixlore.dev>
 References: <428667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428667#issuecomment-3180150724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428667#pullrequestreview-3111819216
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 428667`
-Commit: `7b787be4ec86ec6e0a75e0f10ec19e218bf5d8e4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- traefik
+Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
