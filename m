@@ -1,165 +1,127 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] texlive: buildTeXEnv: format expression
-Date: Tue, 12 Aug 2025 00:20:54 +0000
-Message-ID: <432957.patch.6432891ca64a@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] buildEnv: explicitly set __structuredAttrs = false
+Date: Tue, 12 Aug 2025 00:20:55 +0000
+Message-ID: <432957.patch.1b0981b3cbf6@nixpkgs.nixlore.dev>
 In-Reply-To: <432957@nixpkgs.nixlore.dev>
 References: <432957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/6432891ca64a720bf227283f3d1dbefb98488448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957/commits/1b0981b3cbf6132eb0a557a1fb1be51cd0f3b7e1
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../typesetting/tex/texlive/build-tex-env.nix | 127 +++++++++---------
- 1 file changed, 64 insertions(+), 63 deletions(-)
+builder.pl reads all configuration from %ENV, which is fundamentally
+incompatible with __structuredAttrs = true (values go into a JSON file
+instead). Explicitly opt out so buildEnv doesn't break when
+structuredAttrsByDefault is enabled.
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-index 6318a5b57733..7d00099ece85 100644
---- a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-@@ -410,78 +410,79 @@ lib.fix (
-     updmapLines = { pname, fontMaps, ... }: [ "# from ${pname}:" ] ++ fontMaps;
+The override is placed in the final merge block so it cannot be
+circumvented via derivationArgs.
+
+Update the structuredAttrs test from asserting build failure to
+verifying that the override works: the build succeeds even when
+derivationArgs.__structuredAttrs = true, and eval tests confirm the
+attribute is always false.
+
+Suggested-by: Sietse Ringers <SFrijters>
+---
+ pkgs/build-support/buildenv/default.nix |  4 ++
+ pkgs/test/buildenv.nix                  | 55 +++++++++++++++++++------
+ 2 files changed, 46 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
+index a3d8f38808d0..08a271080655 100644
+--- a/pkgs/build-support/buildenv/default.nix
++++ b/pkgs/build-support/buildenv/default.nix
+@@ -144,6 +144,10 @@ lib.makeOverridable (
+         pkgs = builtins.toJSON chosenOutputs;
+         extraPathsFrom = lib.optionalString finalAttrs.includeClosures (writeClosure pathsForClosure);
  
-   in
--      # no indent for git diff purpose
--      buildEnv {
--
--        inherit name;
--
--        # remove fake derivations (without 'outPath') to avoid undesired build dependencies
--        paths =
--          builtins.catAttrs "outPath" pkgList.bin
--          ++ lib.optionals (!__combine && __formatsOf == null) pkgList.formats
--          ++ lib.optional __combine doc;
--        pathsToLink = [
--          "/"
--          "/share/texmf-var/scripts"
--          "/share/texmf-var/tex/generic/config"
--          "/share/texmf-var/web2c"
--          "/share/texmf-config"
--          "/bin" # ensure these are writeable directories
--        ];
--
--        postBuild = ''
--          . "${./build-tex-env.sh}"
--        '';
--
--        derivationArgs = {
--          # use attrNames, attrValues to ensure the two lists are sorted in the same way
--          outputs = [
--            "out"
--          ]
--          ++ lib.optionals (!__combine && __formatsOf == null) (builtins.attrNames nonEnvOutputs);
--          otherOutputs = lib.optionals (!__combine && __formatsOf == null) (
--            builtins.attrValues nonEnvOutputs
--          );
-+  buildEnv {
++        # Explicitly opt out: builder.pl reads all configuration from %ENV,
++        # which is fundamentally incompatible with __structuredAttrs = true.
++        __structuredAttrs = false;
 +
-+    inherit name;
-+
-+    # remove fake derivations (without 'outPath') to avoid undesired build dependencies
-+    paths =
-+      builtins.catAttrs "outPath" pkgList.bin
-+      ++ lib.optionals (!__combine && __formatsOf == null) pkgList.formats
-+      ++ lib.optional __combine doc;
-+    pathsToLink = [
-+      "/"
-+      "/share/texmf-var/scripts"
-+      "/share/texmf-var/tex/generic/config"
-+      "/share/texmf-var/web2c"
-+      "/share/texmf-config"
-+      "/bin" # ensure these are writeable directories
-+    ];
-+
-+    postBuild = ''
-+      . "${./build-tex-env.sh}"
-+    '';
-+
-+    derivationArgs = {
-+      # use attrNames, attrValues to ensure the two lists are sorted in the same way
-+      outputs = [
-+        "out"
-+      ]
-+      ++ lib.optionals (!__combine && __formatsOf == null) (builtins.attrNames nonEnvOutputs);
-+      otherOutputs = lib.optionals (!__combine && __formatsOf == null) (
-+        builtins.attrValues nonEnvOutputs
-+      );
+         preferLocalBuild = derivationArgs.preferLocalBuild or true;
+         allowSubstitutes = derivationArgs.allowSubstitutes or false;
+         passAsFile = [
+diff --git a/pkgs/test/buildenv.nix b/pkgs/test/buildenv.nix
+index 433be3c7b103..3d4f1477c49a 100644
+--- a/pkgs/test/buildenv.nix
++++ b/pkgs/test/buildenv.nix
+@@ -277,18 +277,22 @@ let
+           touch $out
+         '';
  
--          nativeBuildInputs = [
--            makeWrapper
--            libfaketime
--            tl."texlive.infra" # mktexlsr
--            tl.texlive-scripts # fmtutil, updmap
--            tl.texlive-scripts-extra # texlinks
--            perl
--          ];
-+      nativeBuildInputs = [
-+        makeWrapper
-+        libfaketime
-+        tl."texlive.infra" # mktexlsr
-+        tl.texlive-scripts # fmtutil, updmap
-+        tl.texlive-scripts-extra # texlinks
-+        perl
-+      ];
+-    # buildEnv's builder.pl reads all inputs from environment variables,
+-    # which is incompatible with structuredAttrs (values go into a JSON file instead).
+-    # This test documents the known failure so it can be tracked.
+-    structuredAttrs-is-broken = pkgs.testers.testBuildFailure' {
+-      drv = buildEnv {
+-        name = "test-env-structuredAttrs";
+-        paths = [ pkgs.hello ];
+-        derivationArgs.__structuredAttrs = true;
+-      };
+-      expectedBuilderExitCode = 255; # Perl's `die` exits with code 255
+-      expectedBuilderLogEntries = [ "malformed JSON string" ];
+-    };
++    # buildEnv explicitly sets __structuredAttrs = false because builder.pl
++    # reads all inputs from environment variables. Verify the build succeeds
++    # even when derivationArgs tries to enable structuredAttrs.
++    structuredAttrs-overridden =
++      pkgs.runCommand "test-buildenv-structuredAttrs-overridden"
++        {
++          testEnv = buildEnv {
++            name = "test-env-structuredAttrs";
++            paths = [ pkgs.hello ];
++            derivationArgs.__structuredAttrs = true;
++          };
++        }
++        ''
++          test -x "$testEnv/bin/hello" || { echo "FAIL: hello not present after structuredAttrs override"; exit 1; }
++          touch $out
++        '';
  
--          buildInputs = [
--            coreutils
--            gawk
--            gnugrep
--            gnused
--          ]
--          ++ lib.optional needsGhostscript ghostscript;
-+      buildInputs = [
-+        coreutils
-+        gawk
-+        gnugrep
-+        gnused
-+      ]
-+      ++ lib.optional needsGhostscript ghostscript;
+     ignoreCollisions =
+       pkgs.runCommand "test-buildenv-ignoreCollisions"
+@@ -311,13 +315,38 @@ let
+         '';
+   };
  
--          inherit passthru __combine;
--          __formatsOf = __formatsOf.pname or null;
-+      inherit passthru __combine;
-+      __formatsOf = __formatsOf.pname or null;
- 
--          inherit texmfdist texmfroot;
-+      inherit texmfdist texmfroot;
- 
--          fontconfigFile = makeFontsConf { fontDirectories = [ "${texmfroot}/texmf-dist/fonts" ]; };
-+      fontconfigFile = makeFontsConf { fontDirectories = [ "${texmfroot}/texmf-dist/fonts" ]; };
- 
--          fmtutilCnf = assembleConfigLines fmtutilLines pkgList.sortedFormatPkgs;
--          updmapCfg = assembleConfigLines updmapLines pkgList.sortedFontMaps;
-+      fmtutilCnf = assembleConfigLines fmtutilLines pkgList.sortedFormatPkgs;
-+      updmapCfg = assembleConfigLines updmapLines pkgList.sortedFontMaps;
- 
--          languageDat = assembleConfigLines langDatLines pkgList.sortedHyphenPatterns;
--          languageDef = assembleConfigLines langDefLines pkgList.sortedHyphenPatterns;
--          languageLua = assembleConfigLines langLuaLines pkgList.sortedHyphenPatterns;
-+      languageDat = assembleConfigLines langDatLines pkgList.sortedHyphenPatterns;
-+      languageDef = assembleConfigLines langDefLines pkgList.sortedHyphenPatterns;
-+      languageLua = assembleConfigLines langLuaLines pkgList.sortedHyphenPatterns;
- 
--          postactionScripts = builtins.catAttrs "postactionScript" pkgList.tlpkg;
-+      postactionScripts = builtins.catAttrs "postactionScript" pkgList.tlpkg;
- 
--          allowSubstitutes = true;
--          preferLocalBuild = false;
-+      allowSubstitutes = true;
-+      preferLocalBuild = false;
- 
--          meta = meta // lib.optionalAttrs (!__combine && __formatsOf == null) {
--            inherit (pkgList) outputsToInstall;
--          };
-+      meta =
-+        meta
-+        // lib.optionalAttrs (!__combine && __formatsOf == null) {
-+          inherit (pkgList) outputsToInstall;
-         };
--      }
++  # buildEnv's builder.pl reads all inputs from %ENV, which is
++  # fundamentally incompatible with __structuredAttrs = true.
++  # buildEnv explicitly forces __structuredAttrs = false.
++  tests-structuredAttrs = {
++    testStructuredAttrsExplicitlyFalse = {
++      expr =
++        (buildEnv {
++          name = "test-env";
++          paths = [ ];
++        }).__structuredAttrs;
++      expected = false;
 +    };
-+  }
- )
++
++    testStructuredAttrsCantBeOverriddenViaDerivationArgs = {
++      expr =
++        (buildEnv {
++          name = "test-env";
++          paths = [ ];
++          derivationArgs.__structuredAttrs = true;
++        }).__structuredAttrs;
++      expected = false;
++    };
++  };
++
+   tests =
+     tests-name
+     // tests-passthru-paths
+     // tests-finalAttrs
+     // tests-overrideAttrs
+     // tests-passthru-merging
+-    // tests-derivationArgs;
++    // tests-derivationArgs
++    // tests-structuredAttrs;
+ in
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
