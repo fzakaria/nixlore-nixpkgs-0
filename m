@@ -1,15 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] euphonica: add updateScript, build release profile
-Date: Tue, 12 Aug 2025 17:22:33 +0000
-Message-ID: <429200.c3180292371@nixpkgs.nixlore.dev>
-In-Reply-To: <429200@nixpkgs.nixlore.dev>
-References: <429200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filius: init at 2.9.4
+Date: Tue, 12 Aug 2025 18:32:40 +0000
+Message-ID: <429463.c3180527426@nixpkgs.nixlore.dev>
+In-Reply-To: <429463@nixpkgs.nixlore.dev>
+References: <429463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429200#issuecomment-3180292371
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429463#issuecomment-3180527426
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased + updated to 0.96.2-beta
+Improvments can be done in a follow pr this is good enough for now.
