@@ -1,112 +1,53 @@
-From: "thattemperature" <2719023332@qq.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.eaf-browser: init at 0-unstable-2025-06-14
-Date: Tue, 12 Aug 2025 03:47:42 +0000
-Message-ID: <432986.patch.13ee3f55f132@nixpkgs.nixlore.dev>
-In-Reply-To: <432986@nixpkgs.nixlore.dev>
-References: <432986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.qrcodegen: init at 1.8.0
+Date: Tue, 12 Aug 2025 03:50:23 +0000
+Message-ID: <432987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432986/commits/13ee3f55f13220c7c99044565dc38aad027fe595
-X-GitHub-Login: thattemperature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432987
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs/elisp-packages/manual-packages.nix  |  4 ++
- .../manual-packages/eaf-browser/default.nix   | 71 +++++++++++++++++++
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-browser/default.nix
+## Things done
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index 948a730d0c6f..79abf276094e 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -15,6 +15,10 @@ lib.packagesFromDirectoryRecursive {
-     inherit (pkgs) codeium;
-   };
- 
-+  eaf-browser = callPackage ./manual-packages/eaf-browser {
-+    inherit (pkgs) aria2;
-+  };
-+
-   elpaca = callPackage ./manual-packages/elpaca { inherit (pkgs) git; };
- 
-   emacs-application-framework = callPackage ./manual-packages/emacs-application-framework {
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-browser/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-browser/default.nix
-new file mode 100644
-index 000000000000..27cca359f5b8
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-browser/default.nix
-@@ -0,0 +1,71 @@
-+{
-+  # Basic
-+  lib,
-+  melpaBuild,
-+  fetchFromGitHub,
-+  # Dependencies
-+  aria2,
-+  # Java Script dependency
-+  nodejs,
-+  fetchNpmDeps,
-+  npmHooks,
-+  # Updater
-+  nix-update-script,
-+}:
-+
-+melpaBuild (finalAttrs: {
-+
-+  pname = "eaf-browser";
-+  version = "0-unstable-2025-06-14";
-+
-+  src = fetchFromGitHub {
-+    owner = "emacs-eaf";
-+    repo = "eaf-browser";
-+    rev = "120967319132f361a2b27f89ee54d1984aa23eaf";
-+    hash = "sha256-DsPrctB1bSGBPQLI2LsnSUtqnzWpZRrWrVZM8lS9fms=";
-+  };
-+
-+  env.npmDeps = fetchNpmDeps {
-+    name = "${finalAttrs.pname}-npm-deps";
-+    inherit (finalAttrs) src;
-+    hash = "sha256-UfQL7rN47nI1FyhgBlzH4QtyVCn0wGV3Rv5Y+aidRNE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    npmHooks.npmConfigHook
-+  ];
-+
-+  files = ''
-+    ("*.el"
-+     "*.py"
-+     "easylist.txt"
-+     "aria2-ng")
-+  '';
-+
-+  postInstall = ''
-+    LISPDIR=$out/share/emacs/site-lisp/elpa/${finalAttrs.ename}-${finalAttrs.melpaVersion}
-+    cp -r node_modules $LISPDIR/
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+    eafPythonDeps =
-+      ps: with ps; [
-+        pysocks
-+      ];
-+    eafOtherDeps = [
-+      aria2
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Modern browser in Emacs";
-+    homepage = "https://github.com/emacs-eaf/eaf-browser";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      thattemperature
-+    ];
-+  };
-+
-+})
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/432987
+base-commit: aaf3ea7c0016409df06cef50bdbf3343542a2fad
