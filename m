@@ -1,46 +1,53 @@
-From: "Alexandre Blazart" <alexandre@blazart.fr>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify/darwin: 1.2.64.408 -> 1.2.69.449
-Date: Tue, 12 Aug 2025 21:37:39 +0000
-Message-ID: <433211.patch.6b1a0791424c@nixpkgs.nixlore.dev>
-In-Reply-To: <433211@nixpkgs.nixlore.dev>
-References: <433211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 1.30.0 -> 2.0.0
+Date: Tue, 12 Aug 2025 21:40:06 +0000
+Message-ID: <433212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433211/commits/6b1a0791424c05b4cc0fb016893910f6b18b162d
-X-GitHub-Login: trazfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433212
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spotify/darwin.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sp/spotify/darwin.nix b/pkgs/by-name/sp/spotify/darwin.nix
-index f85900acc360..d2c24ad6ec5a 100644
---- a/pkgs/by-name/sp/spotify/darwin.nix
-+++ b/pkgs/by-name/sp/spotify/darwin.nix
-@@ -11,18 +11,18 @@
- stdenv.mkDerivation {
-   inherit pname;
- 
--  version = "1.2.64.408";
-+  version = "1.2.69.449";
- 
-   src =
-     if stdenv.hostPlatform.isAarch64 then
-       (fetchurl {
--        url = "https://web.archive.org/web/20250522123639/https://download.scdn.co/SpotifyARM64.dmg";
--        hash = "sha256-28T+AxhnM1K6W50JUu9RdFRKsBRDTQulKK2+kk2RTMQ=";
-+        url = "https://web.archive.org/web/20250811170447/https://download.scdn.co/SpotifyARM64.dmg";
-+        hash = "sha256-x9lpcQI1kZc4OIvQBhKXmI7t/2DIDbzufZhpNCKTxPA=";
-       })
-     else
-       (fetchurl {
--        url = "https://web.archive.org/web/20250522130546/https://download.scdn.co/Spotify.dmg";
--        hash = "sha256-P8itkT2w7xQl0WfMLcNHgi1zcoYMqOdGmNDXdwhZBUs=";
-+        url = "https://web.archive.org/web/20250811170211/https://download.scdn.co/Spotify.dmg";
-+        hash = "sha256-z6pmQ3Wmwnd3YQNf1WPdPNCRxHX1PjqAEt50trGe0Bk=";
-       });
- 
-   nativeBuildInputs = [ undmg ];
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433212
+base-commit: 233940265bed33ea738f337ff8d4b1fe93347307
