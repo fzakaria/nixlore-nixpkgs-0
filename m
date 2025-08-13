@@ -1,19 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "treewide: drop usage of nixfmt-rfc-style alias"
-Date: Wed, 13 Aug 2025 20:27:38 +0000
-Message-ID: <433437.c3185635952@nixpkgs.nixlore.dev>
-In-Reply-To: <433437@nixpkgs.nixlore.dev>
-References: <433437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-alloy: 1.10.0 -> 1.10.1
+Date: Wed, 13 Aug 2025 20:28:01 +0000
+Message-ID: <433434.merged.1755116881@nixpkgs.nixlore.dev>
+In-Reply-To: <433434@nixpkgs.nixlore.dev>
+References: <433434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433437#issuecomment-3185635952
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433434
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yes, I remember now.
-
-I'm still unsure if expecting users to already be in the nixpkgs shell before running update scripts is reasonable, but it is better than using the wrong formatter.
-
-I wonder if these update scripts added back `nixfmt` and/or `nixfmt-rfc-style` to the shebang, because their respective package maintainers weren't aware they were supposed to run their update scripts from within the nixpkgs shell?
+Merged into master as 3a89d37d8c2907a71f9c327b8391ef918440b5e0.
