@@ -1,29 +1,27 @@
 From: "applejag" <applejag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] helm-schema: init at 2.3.0
-Date: Wed, 13 Aug 2025 12:09:33 +0000
-Message-ID: <433199.rc2273221737@nixpkgs.nixlore.dev>
-In-Reply-To: <433199.rc2273113379@nixpkgs.nixlore.dev>
-References: <433199@nixpkgs.nixlore.dev> <433199.rc2273113379@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 12:10:00 +0000
+Message-ID: <433199.rc2273223525@nixpkgs.nixlore.dev>
+In-Reply-To: <433199.rc2272921250@nixpkgs.nixlore.dev>
+References: <433199@nixpkgs.nixlore.dev> <433199.rc2272921250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433199#discussion_r2273221737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433199#discussion_r2273223525
 X-GitHub-Login: applejag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix
-> @@ -0,0 +1,48 @@
+> @@ -0,0 +1,51 @@
 > [...]
-> +    "-w"
-> +    "-X 'main.Version=v${finalAttrs.version}'"
-> +  ];
-> +
-> +  # NOTE: Remove the install and upgrade hooks.
-> +  postPatch = ''
-> +    sed -i '/^hooks:/,+2 d' plugin.yaml
+> +    patchShebangs $out/${finalAttrs.pname}/plugin.complete
 > +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    platforms = lib.platforms.all;
+> +    mainProgram = "schema";
 
-Ah, didn't know about susbtituteInPlace. This makes it easier.
-
-I was not really willing to do substitution via something like `sed`, but this is much better
+Nice suggestion! I'll test this out to see if it works
