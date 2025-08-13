@@ -1,19 +1,22 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.arro3: Init at 0.5.1
-Date: Wed, 13 Aug 2025 12:46:54 +0000
-Message-ID: <433369.r3115857041@nixpkgs.nixlore.dev>
-In-Reply-To: <433369@nixpkgs.nixlore.dev>
-References: <433369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update fslabs team
+Date: Wed, 13 Aug 2025 12:48:09 +0000
+Message-ID: <433289.rc2273354984@nixpkgs.nixlore.dev>
+In-Reply-To: <433289.patch.9cbf6a09eefd@nixpkgs.nixlore.dev>
+References: <433289@nixpkgs.nixlore.dev> <433289.patch.9cbf6a09eefd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433369#pullrequestreview-3115857041
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433289#discussion_r2273354984
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -451,8 +451,9 @@ with lib.maintainers;
+>    fslabs = {
+>      # Verify additions to this team with at least one already existing member of the team.
+>      members = [
+> -      greaka
 
-Looks good :-) I see that default.nix packages the three subpackages that arro3 consists of in the same file, which is not standard. I like this approach — it makes maintenance easier and prevents cyclic dependencies and infinite recursion, allowing us to run the full test suite. But there may be someone who does not like it. But I support this solution.
-
-Reviewed-by: kfollesdal <kfollesdal@users.noreply.github.com>
+Why has `greaka` been removed?
