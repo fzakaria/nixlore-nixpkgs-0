@@ -1,27 +1,17 @@
-From: "dvn0" <dvn0@users.noreply.github.com>
+From: "loicreynier" <loicreynier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vors: 3.1.0 -> 5.0.0
-Date: Wed, 13 Aug 2025 15:56:17 +0000
-Message-ID: <433161.rc2273900428@nixpkgs.nixlore.dev>
-In-Reply-To: <433161.rc2272708929@nixpkgs.nixlore.dev>
-References: <433161@nixpkgs.nixlore.dev> <433161.rc2272708929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-f: 1.4.0 -> 1.4.1
+Date: Wed, 13 Aug 2025 15:57:00 +0000
+Message-ID: <433410.r3116649931@nixpkgs.nixlore.dev>
+In-Reply-To: <433410@nixpkgs.nixlore.dev>
+References: <433410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433161#discussion_r2273900428
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433410#pullrequestreview-3116649931
+X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vo/vors/package.nix b/pkgs/by-name/vo/vors/package.nix
-> @@ -36,21 +37,29 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    runHook postBuild
->    '';
->  
-> +  tags = [ "nolibopusfile" ];
-> +
->    installPhase = ''
->      runHook preInstall
->      mkdir -p "$out"/bin
+Approved.
 
-Okay great. I don't know what was wrong before then. :sweat_smile:
+Reviewed-by: loicreynier <loicreynier@users.noreply.github.com>
