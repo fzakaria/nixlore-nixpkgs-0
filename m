@@ -1,17 +1,29 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-08-04 -> 2025-08-11
-Date: Wed, 13 Aug 2025 02:21:09 +0000
-Message-ID: <432742.c3181967564@nixpkgs.nixlore.dev>
-In-Reply-To: <432742@nixpkgs.nixlore.dev>
-References: <432742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gamdl: init at 3.8.4
+Date: Wed, 13 Aug 2025 02:45:38 +0000
+Message-ID: <432872.rc2271938787@nixpkgs.nixlore.dev>
+In-Reply-To: <432872.patch.3465d8deba59@nixpkgs.nixlore.dev>
+References: <432872@nixpkgs.nixlore.dev> <432872.patch.3465d8deba59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432742#issuecomment-3181967564
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#discussion_r2271938787
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure if it is an upstream content change or the bot malfunctions.
+> diff --git a/pkgs/development/python-modules/pymp4/default.nix b/pkgs/development/python-modules/pymp4/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  pname = "pymp4";
+> +  version = "1.4.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "beardypig";
+> +    repo = "pymp4";
+> +    rev = "v${version}";
 
-I was wondering the same. Is there any way we could get a diff? (or get the version the bot found earlier?)
+```suggestion
+    tag = "v${version}";
+```
