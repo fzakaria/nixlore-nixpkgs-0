@@ -1,28 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pptpd: deprecate phases
-Date: Wed, 13 Aug 2025 19:55:08 +0000
-Message-ID: <433194.c3185459066@nixpkgs.nixlore.dev>
-In-Reply-To: <433194@nixpkgs.nixlore.dev>
-References: <433194@nixpkgs.nixlore.dev>
+Subject: Re: `amazon-q-cli`: possible wrong upstream source
+Date: Wed, 13 Aug 2025 19:55:30 +0000
+Message-ID: <433445.c3185461369@nixpkgs.nixlore.dev>
+In-Reply-To: <433445@nixpkgs.nixlore.dev>
+References: <433445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433194#issuecomment-3185459066
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433445#issuecomment-3185461369
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Wow. yeah, I'm confused on the differences between these two repos now that they both have same version releases.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433194`
-Commit: `7b39ce457fa630bdddba32c9631721b0d92db71e`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+We can try to flip the Nix package source back to `aws/amazon-q-developer-cli` and see if that works. WDYT?
