@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyenv: 2.6.5 -> 2.6.6
-Date: Wed, 13 Aug 2025 20:04:06 +0000
-Message-ID: <433149.merged.1755115446@nixpkgs.nixlore.dev>
-In-Reply-To: <433149@nixpkgs.nixlore.dev>
-References: <433149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 4.0.5 -> 4.0.7
+Date: Wed, 13 Aug 2025 20:04:11 +0000
+Message-ID: <433066.c3185507470@nixpkgs.nixlore.dev>
+In-Reply-To: <433066@nixpkgs.nixlore.dev>
+References: <433066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433149
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433066#issuecomment-3185507470
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 822a7cb51a4232fe0ab6cb0850d94bd649e32cd8.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-433066-to-release-25.05 origin/release-25.05
+cd .worktree/backport-433066-to-release-25.05
+git switch --create backport-433066-to-release-25.05
+git cherry-pick -x 995a386f6224e73614cddc941cffe5f032ef5dfc
+```
