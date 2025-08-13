@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jcekstrom" <jcekstrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.supabase-functions: 0.10.1 -> 0.10.2
-Date: Wed, 13 Aug 2025 15:34:22 +0000
-Message-ID: <432434.merged.1755099262@nixpkgs.nixlore.dev>
-In-Reply-To: <432434@nixpkgs.nixlore.dev>
-References: <432434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tsduck: 3.40-4165 -> 3.41-4299
+Date: Wed, 13 Aug 2025 15:46:40 +0000
+Message-ID: <432115.c3184460635@nixpkgs.nixlore.dev>
+In-Reply-To: <432115@nixpkgs.nixlore.dev>
+References: <432115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432434
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432115#issuecomment-3184460635
+X-GitHub-Login: jcekstrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1255a0de9c630e7a07d8111488395ecb79aa9570.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432115`
+Commit: `8409f57a18bc250a8db1395c37db9275ab8ee065`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsduck
