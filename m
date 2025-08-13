@@ -1,25 +1,31 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
-Date: Wed, 13 Aug 2025 01:29:35 +0000
-Message-ID: <433247.rc2271867504@nixpkgs.nixlore.dev>
-In-Reply-To: <433247.r3113697055@nixpkgs.nixlore.dev>
-References: <433247@nixpkgs.nixlore.dev> <433247.r3113697055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uuid6: 2024.7.10 -> 2025.0.1
+Date: Wed, 13 Aug 2025 01:30:06 +0000
+Message-ID: <433248.c3181899411@nixpkgs.nixlore.dev>
+In-Reply-To: <433248@nixpkgs.nixlore.dev>
+References: <433248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#discussion_r2271867504
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433248#issuecomment-3181899411
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-> @@ -90,6 +90,7 @@
->    # and the input hdf5 used by most downstream packages,
->    # we set mpiSupport to false by default.
->    mpiSupport ? false,
-> +  occtSupport ? true,
->    pythonSupport ? false,
->  
->    # passthru.tests
+## `nixpkgs-review` result
 
-suggest: use withOcct instead, put withOcct right after pythonSupport
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433248`
+Commit: `a53b1fd17a9341181c1155179209849c916acaf1`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- devtoolbox
+- python312Packages.uuid6
+- python312Packages.uuid6.dist
+- python313Packages.uuid6
+- python313Packages.uuid6.dist
