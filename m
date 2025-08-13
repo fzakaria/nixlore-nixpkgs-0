@@ -1,17 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.multipart_form-lwt: 0.6.0 -> 0.7.0
-Date: Wed, 13 Aug 2025 19:51:25 +0000
-Message-ID: <433432.r3117481035@nixpkgs.nixlore.dev>
-In-Reply-To: <433432@nixpkgs.nixlore.dev>
-References: <433432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdwatch: 0.1.11 -> 0.1.12
+Date: Wed, 13 Aug 2025 19:51:39 +0000
+Message-ID: <433264.r3117482200@nixpkgs.nixlore.dev>
+In-Reply-To: <433264@nixpkgs.nixlore.dev>
+References: <433264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433432#pullrequestreview-3117481035
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433264#pullrequestreview-3117482200
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-This PR is SPAM (duplicate of 433433).
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
