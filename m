@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xlights: 2025.07 -> 2025.08
-Date: Wed, 13 Aug 2025 15:17:42 +0000
-Message-ID: <433423.patch.e67667d6f3b8@nixpkgs.nixlore.dev>
-In-Reply-To: <433423@nixpkgs.nixlore.dev>
-References: <433423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.11.40 -> 0.11.41
+Date: Wed, 13 Aug 2025 15:22:11 +0000
+Message-ID: <433390.c3184373152@nixpkgs.nixlore.dev>
+In-Reply-To: <433390@nixpkgs.nixlore.dev>
+References: <433390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433423/commits/e67667d6f3b89e1acbf4a1f358bf616613ae5453
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433390#issuecomment-3184373152
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xl/xlights/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/xl/xlights/package.nix b/pkgs/by-name/xl/xlights/package.nix
-index 5600a859cdd0..dffe70ad5962 100644
---- a/pkgs/by-name/xl/xlights/package.nix
-+++ b/pkgs/by-name/xl/xlights/package.nix
-@@ -6,11 +6,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "xlights";
--  version = "2025.07";
-+  version = "2025.08";
- 
-   src = fetchurl {
-     url = "https://github.com/smeighan/xLights/releases/download/${version}/xLights-${version}-x86_64.AppImage";
--    hash = "sha256-zkeRyCfcYlSQ8jkr8KO5YzO7U6BkUoXKKFNrS0I1C54=";
-+    hash = "sha256-8cAn0cSytSJNA1IcU1JKROEObYpRpxVbeSz1PSsaFJg=";
-   };
- 
-   meta = {
+@NixOS/nixpkgs-merge-bot merge
