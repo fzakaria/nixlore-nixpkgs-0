@@ -1,87 +1,22 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "bdim404" <bdim404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
-Date: Wed, 13 Aug 2025 11:06:09 +0000
-Message-ID: <432725.c3183342633@nixpkgs.nixlore.dev>
-In-Reply-To: <432725@nixpkgs.nixlore.dev>
-References: <432725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gamdl: init at 3.8.4
+Date: Wed, 13 Aug 2025 11:06:40 +0000
+Message-ID: <432872.c3183344443@nixpkgs.nixlore.dev>
+In-Reply-To: <432872@nixpkgs.nixlore.dev>
+References: <432872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#issuecomment-3183342633
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#issuecomment-3183344443
+X-GitHub-Login: bdim404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > > Could you please do a rebase to squash [e2bd184](https://github.com/NixOS/nixpkgs/pull/432872/commits/e2bd1848849fe0f0a68915cbfcb840c7361c0315) into [f3e1e8d](https://github.com/NixOS/nixpkgs/pull/432872/commits/f3e1e8d084ebb4e20cf9b61fc70ebd45fb651234)?
+> > 
+> > 
+> > Yes, but it doesn't make much sense.
+> 
+> Why not? The suggestion I made was to a file added in a previous commit.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 432725`
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16935216414
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- gz-cmake
-- gz-tools
-- gz-utils
-- gz-utils.doc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- gz-cmake
-- gz-tools
-- gz-utils
-- gz-utils.doc
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- gz-cmake
-- gz-tools
-- gz-utils
-- gz-utils.doc
-
----
-
-Error logs: `x86_64-darwin`
-
-gz-cmake
-<pre>-- Found Python3: /nix/store/9zzyv1p496m8b7j8v3y2dqq1xii9anx5-python3-3.13.5/bin/python3.13 (found version "3.13.5") found components: Interpreter
--- Adding codecheck target
--- Build configuration successful
--- Configuring incomplete, errors occurred!
-make[2]: *** [examples/CMakeFiles/gz_conf_RWD.dir/build.make:102: examples/gz_conf_RWD-prefix/src/gz_conf_RWD-stamp/gz_conf_RWD-configure] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1591: examples/CMakeFiles/gz_conf_RWD.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
--- Found Python3: /nix/store/9zzyv1p496m8b7j8v3y2dqq1xii9anx5-python3-3.13.5/bin/python3.13 (found version "3.13.5") found components: Interpreter
--- Adding codecheck target
--- Build configuration successful
--- Configuring incomplete, errors occurred!
-make[2]: *** [examples/CMakeFiles/gz_conf_D.dir/build.make:102: examples/gz_conf_D-prefix/src/gz_conf_D-stamp/gz_conf_D-configure] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1623: examples/CMakeFiles/gz_conf_D.dir/all] Error 2
--- Found Python3: /nix/store/9zzyv1p496m8b7j8v3y2dqq1xii9anx5-python3-3.13.5/bin/python3.13 (found version "3.13.5") found components: Interpreter
--- Adding codecheck target
--- Build configuration successful
--- Configuring incomplete, errors occurred!
-make[2]: *** [examples/CMakeFiles/gz_conf_R.dir/build.make:102: examples/gz_conf_R-prefix/src/gz_conf_R-stamp/gz_conf_R-configure] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1559: examples/CMakeFiles/gz_conf_R.dir/all] Error 2
-make: *** [Makefile:146: all] Error 2</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- gz-cmake
-- gz-tools
-- gz-utils
-- gz-utils.doc
+Currently, pymp4 is unavailable, and we still need to make changes. Won't we need to rebase again? Wouldn't it be better to organize the commits after we can run it?
