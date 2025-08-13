@@ -1,90 +1,31 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modsecurity_standalone: 2.9.8 -> 2.9.12
-Date: Wed, 13 Aug 2025 07:20:01 +0000
-Message-ID: <433300.patch.940d6132e6d2@nixpkgs.nixlore.dev>
-In-Reply-To: <433300@nixpkgs.nixlore.dev>
-References: <433300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pysmarlaapi: 0.9.1 -> 0.9.2
+Date: Wed, 13 Aug 2025 07:20:50 +0000
+Message-ID: <433296.c3182489436@nixpkgs.nixlore.dev>
+In-Reply-To: <433296@nixpkgs.nixlore.dev>
+References: <433296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433300/commits/940d6132e6d2453a04e308800c8c6aeb7356d61b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433296#issuecomment-3182489436
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-47947, CVE 2025-48866, CVE-2025-52891 and CVE 2025-54571.
+## `nixpkgs-review` result
 
-https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v2.9.9
-https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v2.9.10
-https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v2.9.11
-https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v2.9.12
-(cherry picked from commit a665b0aca2b51e394448ad79e8f3791b0f84ca49)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433296`
+Commit: `d6cce38c70403ef291ff01b1cd64f374cf01b65c`
+
 ---
- .../mo/modsecurity_standalone/package.nix     | 28 ++-----------------
- 1 file changed, 2 insertions(+), 26 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/mo/modsecurity_standalone/package.nix b/pkgs/by-name/mo/modsecurity_standalone/package.nix
-index 064e589f0887..58f6d6bbe899 100644
---- a/pkgs/by-name/mo/modsecurity_standalone/package.nix
-+++ b/pkgs/by-name/mo/modsecurity_standalone/package.nix
-@@ -13,7 +13,6 @@
-   luaSupport ? false,
-   lua5,
-   perl,
--  fetchpatch,
-   versionCheckHook,
- }:
- 
-@@ -24,13 +23,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "modsecurity";
--  version = "2.9.8";
-+  version = "2.9.12";
- 
-   src = fetchFromGitHub {
-     owner = "owasp-modsecurity";
-     repo = "modsecurity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fJ5XeO5m5LlImAuzIvXVVWkc9awbaRI3NWWOOwGrshI=";
-+    hash = "sha256-scMOiu8oI3+VcXe05gLNQ8ILmnP4iwls8ZZ9r+3ei5Y=";
-   };
- 
-   nativeBuildInputs = [
-@@ -61,11 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
--  env.NIX_CFLAGS_COMPILE = toString [
--    # msc_test.c:86:5: error: initialization of 'int' from 'void *' makes integer from pointer without a cast []
--    "-Wno-error=int-conversion"
--  ];
--
-   outputs = [
-     "out"
-     "nginx"
-@@ -74,24 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # by default modsecurity's install script copies compiled output to httpd's modules folder
-     # this patch removes those lines
-     ./Makefile.am.patch
--    # remove when 2.9.9 is released
--    (fetchpatch {
--      name = "move-id_log";
--      url = "https://github.com/owasp-modsecurity/ModSecurity/commit/149376377ecef9ecc36ee81d5b666fc0ac7e249b.patch";
--      hash = "sha256-KjQGqSBt/u9zPZY1aSIupnYHleJbsOAOk3Y2bNOyRxk=";
--    })
--    # remove when 2.9.9 is released
--    (fetchpatch {
--      name = "gcc-format-security";
--      url = "https://github.com/owasp-modsecurity/ModSecurity/commit/cddd9a7eb5585a9b3be1f9bdcadcace8f60f5808.patch";
--      hash = "sha256-H1wkZQ5bTQIRhlEvvvj7YCBi9qndRgHgKTnE9Cusq3I=";
--    })
--    # remove when 2.9.9 is released
--    (fetchpatch {
--      name = "gcc-incompatible-pointer-type";
--      url = "https://github.com/owasp-modsecurity/ModSecurity/commit/4919814a5cf0e7911f71856ed872b0e73b659a0a.patch";
--      hash = "sha256-9JzCtiLf43xw6i4NqQpok37es+kuWXZWKdJum28Hx4M=";
--    })
-   ];
- 
-   doCheck = true;
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.smarla
+- python312Packages.pysmarlaapi
+- python312Packages.pysmarlaapi.dist
+- python313Packages.pysmarlaapi
+- python313Packages.pysmarlaapi.dist
