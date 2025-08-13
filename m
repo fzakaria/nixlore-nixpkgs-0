@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jf-uu" <jf-uu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-cola: 4.13.0 -> 4.14.0
-Date: Wed, 13 Aug 2025 11:22:17 +0000
-Message-ID: <433357.patch.cb08d77b7713@nixpkgs.nixlore.dev>
-In-Reply-To: <433357@nixpkgs.nixlore.dev>
-References: <433357@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_matrix-continuwuity_0.5.0-rc.6_=E2=86=92_0.?= =?utf-8?q?5.0-rc.7?=
+Date: Wed, 13 Aug 2025 11:22:36 +0000
+Message-ID: <433356.c3183399805@nixpkgs.nixlore.dev>
+In-Reply-To: <433356@nixpkgs.nixlore.dev>
+References: <433356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433357/commits/cb08d77b7713fdccc66410a451bff0cd80168c6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433356#issuecomment-3183399805
+X-GitHub-Login: jf-uu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-cola/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gi/git-cola/package.nix b/pkgs/by-name/gi/git-cola/package.nix
-index 8dc673fa23ce..36b10d812b19 100644
---- a/pkgs/by-name/gi/git-cola/package.nix
-+++ b/pkgs/by-name/gi/git-cola/package.nix
-@@ -14,14 +14,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "git-cola";
--  version = "4.13.0";
-+  version = "4.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "git-cola";
-     repo = "git-cola";
-     tag = "v${version}";
--    hash = "sha256-FoCU10EKeNltYh7AEOR+98ryVA6rFVfCDMg5QUSpF0w=";
-+    hash = "sha256-l/W9BtBFvYrLA971XibZIKnP0abx1fQZbfseirTT7Sg=";
-   };
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ qt5.qtwayland ];
+I've also noticed that it's currently using the wrong rocksdb, which has caused issues for me (I've had to switch to [continuwuity's fork](https://forgejo.ellis.link/continuwuation/continuwuity/src/branch/main/flake.nix#L19-L22) to fix a hang on startup).
