@@ -1,20 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] rmfakecloud: 0.0.24 -> 0.0.25
-Date: Wed, 13 Aug 2025 11:49:01 +0000
-Message-ID: <433368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rmfakecloud: 0.0.24 -> 0.0.25
+Date: Wed, 13 Aug 2025 11:49:02 +0000
+Message-ID: <433368.patch.4e534b5a24e5@nixpkgs.nixlore.dev>
+In-Reply-To: <433368@nixpkgs.nixlore.dev>
+References: <433368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433368/commits/4e534b5a24e5f6044487fd5b408976e62cdbee02
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #420712.
+fix compat with rm 3.20
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+See https://github.com/ddvk/rmfakecloud/pull/364
 
+(note it also apparently requires adding eu.tectonic.remarkable.com to the
+dozen of other redirected domains in /etc/hosts...
+not sure that's worth writing in release notes?)
+
+(cherry picked from commit 1d57cdc601753915c8468fc8e41dc1f105c79ec6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/433368
-base-commit: 2037dc57cf48605f2815e64d938f69ffba793c80
+ pkgs/by-name/rm/rmfakecloud/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/rm/rmfakecloud/package.nix b/pkgs/by-name/rm/rmfakecloud/package.nix
+index 44a994a66945..b825c908aff0 100644
+--- a/pkgs/by-name/rm/rmfakecloud/package.nix
++++ b/pkgs/by-name/rm/rmfakecloud/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule rec {
+   pname = "rmfakecloud";
+-  version = "0.0.24";
++  version = "0.0.25";
+ 
+   src = fetchFromGitHub {
+     owner = "ddvk";
+     repo = "rmfakecloud";
+     rev = "v${version}";
+-    hash = "sha256-ZsYq1+Bb6SyMGdbiy5UzanDiUiFOt4uhttiPKC0ESis=";
++    hash = "sha256-dembIFEoKQEZabsl7oK8rzvV2G7nhmebfw0AGUBanYs=";
+   };
+ 
+-  vendorHash = "sha256-S2P80uhX86IVUVEoR4tZ7e6qMe7CK+6bmmjBgjXGZmo=";
++  vendorHash = "sha256-ColOCdKa/sKoLnF/3idBIEyFB2JWYM+1y5TdC/LZT4A=";
+ 
+   # if using webUI build it
+   # use env because of https://github.com/NixOS/nixpkgs/issues/358844
+@@ -29,7 +29,7 @@ buildGoModule rec {
+     sourceRoot = "${src.name}/ui";
+     pnpmLock = "${src}/ui/pnpm-lock.yaml";
+     fetcherVersion = 1;
+-    hash = "sha256-VNmCT4um2W2ii8jAm+KjQSjixYEKoZkw7CeRwErff/o=";
++    hash = "sha256-uywmHN9HWKi0CaqTg9uEio2XCu6ap9v2xtbodW/6b4Q=";
+   };
+   preBuild = lib.optionals enableWebui ''
+     # using sass-embedded fails at executing node_modules/sass-embedded-linux-x64/dart-sass/src/dart
