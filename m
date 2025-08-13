@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "0xDracula" <0xDracula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mprime: 30.8b15 -> 30.19b21
-Date: Wed, 13 Aug 2025 08:53:10 +0000
-Message-ID: <429307.merged.1755075190@nixpkgs.nixlore.dev>
-In-Reply-To: <429307@nixpkgs.nixlore.dev>
-References: <429307@nixpkgs.nixlore.dev>
+Subject: Re: cloudflare-warp: warp-taskbar not working (cannot open display)
+Date: Wed, 13 Aug 2025 11:13:46 +0000
+Message-ID: <429481.c3183370128@nixpkgs.nixlore.dev>
+In-Reply-To: <429481@nixpkgs.nixlore.dev>
+References: <429481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429307
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429481#issuecomment-3183370128
+X-GitHub-Login: 0xDracula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59b13b09c8ca89d18242dae892993dd3d73c1c80.
+> For me, it just doesn't start at all, gives - Cannot open display in logs ... The weirdest part is that it just started happened on its own. It works if I manually start from the shell, but still can't open on clicking it.
+
+how do you check the logs?
