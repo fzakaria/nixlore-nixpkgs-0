@@ -1,27 +1,60 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duckstation-unofficial: init at 0.1-9483
-Date: Wed, 13 Aug 2025 04:28:13 +0000
-Message-ID: <433242.rc2272036749@nixpkgs.nixlore.dev>
-In-Reply-To: <433242.patch.fdbdc038adce@nixpkgs.nixlore.dev>
-References: <433242@nixpkgs.nixlore.dev> <433242.patch.fdbdc038adce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] openxr-loader: 1.1.47 -> 1.1.50
+Date: Wed, 13 Aug 2025 04:40:49 +0000
+Message-ID: <433254.c3182152120@nixpkgs.nixlore.dev>
+In-Reply-To: <433254@nixpkgs.nixlore.dev>
+References: <433254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433242#discussion_r2272036749
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433254#issuecomment-3182152120
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/duckstation-unofficial/package.nix b/pkgs/by-name/du/duckstation-unofficial/package.nix
-> @@ -0,0 +1,233 @@
-> [...]
-> +    postFetch = ''
-> +      cd $out
-> +      mkdir -p .nixpkgs-auxfiles/
-> +      git rev-parse HEAD > .nixpkgs-auxfiles/git_hash
-> +      git rev-parse --abbrev-ref HEAD | tr -d '\r\n' > .nixpkgs-auxfiles/git_branch
-> +      git describe --dirty | tr -d '\r\n' > .nixpkgs-auxfiles/git_tag
-> +      git log -1 --date=iso8601-strict --format=%cd > .nixpkgs-auxfiles/git_date
-> +      find $out -name .git -print0 | xargs -0 rm -fr
+## `nixpkgs-review` result
 
-Why not just use `gitMinimal` as a `nativeBuildInputs`?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 433254 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16925485690
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- blender
+- blender-hip
+- blendfarm
+- envision
+- envision-unwrapped
+- motoc
+- openxr-loader
+- openxr-loader.dev
+- openxr-loader.layers
+- oscavmgr
+- stardust-xr-server
+- wivrn
+- wlx-overlay-s
+- xrgears
+- xrizer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- blender
+- blendfarm
+- envision
+- envision-unwrapped
+- motoc
+- openxr-loader
+- openxr-loader.dev
+- openxr-loader.layers
+- oscavmgr
+- stardust-xr-server
+- wlx-overlay-s
+- xrgears
