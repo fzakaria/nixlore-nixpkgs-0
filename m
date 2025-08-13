@@ -1,27 +1,27 @@
-From: "bdim404" <bdim404@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gamdl: init at 3.8.4
-Date: Wed, 13 Aug 2025 05:55:58 +0000
-Message-ID: <432872.rc2272152962@nixpkgs.nixlore.dev>
-In-Reply-To: <432872.rc2272134186@nixpkgs.nixlore.dev>
-References: <432872@nixpkgs.nixlore.dev> <432872.rc2272134186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: init at 1.2.4
+Date: Wed, 13 Aug 2025 06:24:22 +0000
+Message-ID: <432838.c3182343238@nixpkgs.nixlore.dev>
+In-Reply-To: <432838@nixpkgs.nixlore.dev>
+References: <432838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#discussion_r2272152962
-X-GitHub-Login: bdim404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432838#issuecomment-3182343238
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pywidevine/default.nix b/pkgs/development/python-modules/pywidevine/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +buildPythonPackage {
-> +  pname = "pywidevine";
-> +  version = "1.8.0";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-> +    pname = "pywidevine";
-> +    version = "1.8.0";
+## `nixpkgs-review` result
 
-no
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432838`
+Commit: `0c08b21a748456085fda4f9f05076e58e68d4fdc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
