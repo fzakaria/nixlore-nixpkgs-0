@@ -1,49 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvrh: 0.1.20 -> 0.1.23
-Date: Wed, 13 Aug 2025 20:15:25 +0000
-Message-ID: <433463.c3185569655@nixpkgs.nixlore.dev>
-In-Reply-To: <433463@nixpkgs.nixlore.dev>
-References: <433463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flowblade: 2.22 -> 2.22.1
+Date: Wed, 13 Aug 2025 20:15:26 +0000
+Message-ID: <433301.r3117552891@nixpkgs.nixlore.dev>
+In-Reply-To: <433301@nixpkgs.nixlore.dev>
+References: <433301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433463#issuecomment-3185569655
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433301#pullrequestreview-3117552891
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 433463`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16948163882
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nvrh
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nvrh
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nvrh
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nvrh
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
