@@ -1,15 +1,34 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] nheko: 0.12.0 -> 0.12.1
-Date: Wed, 13 Aug 2025 12:17:35 +0000
-Message-ID: <433081.merged.1755087455@nixpkgs.nixlore.dev>
-In-Reply-To: <433081@nixpkgs.nixlore.dev>
-References: <433081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-schema: init at 2.3.0
+Date: Wed, 13 Aug 2025 12:18:57 +0000
+Message-ID: <433199.rc2273264722@nixpkgs.nixlore.dev>
+In-Reply-To: <433199.patch.0def1fd56048@nixpkgs.nixlore.dev>
+References: <433199@nixpkgs.nixlore.dev> <433199.patch.0def1fd56048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433081
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433199#discussion_r2273264722
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as ffa5cd93326416d5ee57251728d66a54114a7f87.
+> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  '';
+> +
+> +  postInstall = ''
+> +    mv $out/bin/helm-values-schema-json $out/bin/schema
+> +    install -D plugin.complete --target-directory=$out/${finalAttrs.pname}
+> +    install --mode=644 plugin.yaml --target-directory=$out/${finalAttrs.pname}
+> +  '';
+> +
+
+```suggestion
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
+```
+
+Ensure the correct version is being built
