@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.triton-bin: 3.3.1 -> 3.4.0
-Date: Wed, 13 Aug 2025 10:31:05 +0000
-Message-ID: <432045.merged.1755081065@nixpkgs.nixlore.dev>
-In-Reply-To: <432045@nixpkgs.nixlore.dev>
-References: <432045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] neovim[-unwrapped]: 0.11.2 -> 0.11.3
+Date: Wed, 13 Aug 2025 10:53:35 +0000
+Message-ID: <431835.merged.1755082415@nixpkgs.nixlore.dev>
+In-Reply-To: <431835@nixpkgs.nixlore.dev>
+References: <431835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431835
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5630170d784ce3c0de26b5da0f2af673d84b240d.
+Merged into release-25.05 as 2922a9ebc949eae7491ccf0aa8925e2aa0cc3dc1.
