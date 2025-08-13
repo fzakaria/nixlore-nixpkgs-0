@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pysmarlaapi: 0.9.1 -> 0.9.2
-Date: Wed, 13 Aug 2025 20:15:53 +0000
-Message-ID: <433296.merged.1755116153@nixpkgs.nixlore.dev>
-In-Reply-To: <433296@nixpkgs.nixlore.dev>
-References: <433296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.baiducloud: 1.22.9 -> 1.22.10
+Date: Wed, 13 Aug 2025 20:16:15 +0000
+Message-ID: <433292.r3117554892@nixpkgs.nixlore.dev>
+In-Reply-To: <433292@nixpkgs.nixlore.dev>
+References: <433292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433292#pullrequestreview-3117554892
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3db8a4561fb6df0e3c1ee97cbb3633e5393c54f3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
