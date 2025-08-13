@@ -1,15 +1,21 @@
-From: "NekoDrone" <NekoDrone@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atproto-goat: 0-unstable-2025-02-01 -> 0-unstable-2025-08-13
-Date: Wed, 13 Aug 2025 13:53:13 +0000
-Message-ID: <433401.c3184036348@nixpkgs.nixlore.dev>
-In-Reply-To: <433401@nixpkgs.nixlore.dev>
-References: <433401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vors: 3.1.0 -> 5.0.0
+Date: Wed, 13 Aug 2025 13:53:23 +0000
+Message-ID: <433161.rc2273556333@nixpkgs.nixlore.dev>
+In-Reply-To: <433161.rc2272707406@nixpkgs.nixlore.dev>
+References: <433161@nixpkgs.nixlore.dev> <433161.rc2272707406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433401#issuecomment-3184036348
-X-GitHub-Login: NekoDrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433161#discussion_r2273556333
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@isabelroses :3
+> diff --git a/pkgs/by-name/vo/vors/package.nix b/pkgs/by-name/vo/vors/package.nix
+> @@ -36,21 +37,29 @@ stdenv.mkDerivation (finalAttrs: {
+>      makeWrapper
+
+> If I remove makeWrapper then `wrapProgram` is not found
+
+Oh right, I haven't noticed it is used there in `postInstall`. If so, add `installShellFiles` here in the single update commit of the PR.
