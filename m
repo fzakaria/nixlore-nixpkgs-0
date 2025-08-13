@@ -1,49 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.aws: 5.99.1 -> 6.8.0
-Date: Wed, 13 Aug 2025 12:33:50 +0000
-Message-ID: <433371.c3183731341@nixpkgs.nixlore.dev>
-In-Reply-To: <433371@nixpkgs.nixlore.dev>
-References: <433371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencascade-occt: add optional vtk dependency
+Date: Wed, 13 Aug 2025 12:34:08 +0000
+Message-ID: <433252.rc2273318467@nixpkgs.nixlore.dev>
+In-Reply-To: <433252.patch.205d89f72385@nixpkgs.nixlore.dev>
+References: <433252@nixpkgs.nixlore.dev> <433252.patch.205d89f72385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433371#issuecomment-3183731341
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#discussion_r2273318467
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
+> @@ -51,8 +58,19 @@ stdenv.mkDerivation rec {
+> [...]
+> +  ]
+> +  # BUILD_RELEASE_DISABLE_EXCEPTIONS is ON by default
+> +  ++ lib.optional enableExceptions "-DBUILD_RELEASE_DISABLE_EXCEPTIONS=OFF"
+> +  ++ lib.optionals withVtk [
+> +    (lib.cmakeBool "USE_VTK" true)
+> +    (lib.cmakeFeature "3RDPARTY_VTK_LIBRARY_DIR" "${lib.getLib vtkWithoutOcct}/lib")
+> +    (lib.cmakeFeature "3RDPARTY_VTK_INCLUDE_DIR" "${lib.getDev vtkWithoutOcct}/include/vtk")
+> +  ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 433371`
-
-Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/16936847210
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terraform-providers.aws
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terraform-providers.aws
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- terraform-providers.aws
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- terraform-providers.aws
+setting 3RDPARTY_VTK_LIBRARY_DIR is redundant
