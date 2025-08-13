@@ -1,19 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-semver-checks: skip platform specific tests
-Date: Wed, 13 Aug 2025 18:43:59 +0000
-Message-ID: <433443.r3117260337@nixpkgs.nixlore.dev>
-In-Reply-To: <433443@nixpkgs.nixlore.dev>
-References: <433443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-machete: 3.36.3 -> 3.36.4
+Date: Wed, 13 Aug 2025 18:45:21 +0000
+Message-ID: <433411.r3117263841@nixpkgs.nixlore.dev>
+In-Reply-To: <433411@nixpkgs.nixlore.dev>
+References: <433411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433443#pullrequestreview-3117260337
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433411#pullrequestreview-3117263841
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Change looks good to me.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
