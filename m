@@ -1,22 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvm-oracle_25-ea: init at 25-ea-32
-Date: Wed, 13 Aug 2025 06:50:38 +0000
-Message-ID: <430508.rc2272247379@nixpkgs.nixlore.dev>
-In-Reply-To: <430508.rc2271586814@nixpkgs.nixlore.dev>
-References: <430508@nixpkgs.nixlore.dev> <430508.rc2271586814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/59] treewide: drop Qt5 versions of Plasma, Gear, Deepin, Maui, friends
+Date: Wed, 13 Aug 2025 06:54:36 +0000
+Message-ID: <430298.c3182413900@nixpkgs.nixlore.dev>
+In-Reply-To: <430298@nixpkgs.nixlore.dev>
+References: <430298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430508#discussion_r2272247379
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298#issuecomment-3182413900
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/graalvm-oracle/default.nix b/pkgs/development/compilers/graalvm/graalvm-oracle/default.nix
-> @@ -3,6 +3,7 @@
->    stdenv,
->    fetchurl,
->    graalvmPackages,
-> +  onnxruntime,
-
-Fixed and force-pushed! Thanks!
+Done.
