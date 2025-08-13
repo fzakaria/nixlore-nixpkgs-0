@@ -1,24 +1,28 @@
-From: "teohz" <teohz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cctv-viewer: init at 0.1.9-unstable-2025-06-13
-Date: Wed, 13 Aug 2025 20:59:36 +0000
-Message-ID: <433424.r3117678374@nixpkgs.nixlore.dev>
-In-Reply-To: <433424@nixpkgs.nixlore.dev>
-References: <433424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] fluent-bit: 4.0.5 -> 4.0.7
+Date: Wed, 13 Aug 2025 21:00:52 +0000
+Message-ID: <433490.c3185799068@nixpkgs.nixlore.dev>
+In-Reply-To: <433490@nixpkgs.nixlore.dev>
+References: <433490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433424#pullrequestreview-3117678374
-X-GitHub-Login: teohz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433490#issuecomment-3185799068
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` passed.
-The package built successfully, and I was able to launch the `cctv-viewer` binary from the `results/cctv-viewer-x86_64-linux/bin/` directory.
-The UI looks correct. I was able to add multiple URLs to a viewport and watch the streams.
-The core functionality seems to be working as expected. LGTM.
+## `nixpkgs-review` result
 
-```
---------- Report for 'x86_64-linux' ---------                                                                          
-1 package built:                                                                                                       
-cctv-viewer
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433490`
+Commit: `85ecd6a3c086cbc03cdec6dd93d6076d35ab3e7b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fluent-bit
+- fluent-bit.dev
