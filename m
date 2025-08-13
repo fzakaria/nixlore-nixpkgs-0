@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qogir-cursors-recolored: init at 0-unstable-2023-10-03
-Date: Tue, 12 Aug 2025 23:36:27 +0000
-Message-ID: <432364.r3113290128@nixpkgs.nixlore.dev>
-In-Reply-To: <432364@nixpkgs.nixlore.dev>
-References: <432364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2025-08-10
+Date: Wed, 13 Aug 2025 00:18:12 +0000
+Message-ID: <432489.c3181684810@nixpkgs.nixlore.dev>
+In-Reply-To: <432489@nixpkgs.nixlore.dev>
+References: <432489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432364#pullrequestreview-3113290128
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489#issuecomment-3181684810
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Solved some merge conflicts
