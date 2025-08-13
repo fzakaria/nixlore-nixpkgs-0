@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "danielo515" <danielo515@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pokemon-colorscripts: init at 0-unstable-2024-10-19
-Date: Wed, 13 Aug 2025 03:53:20 +0000
-Message-ID: <431000.merged.1755057200@nixpkgs.nixlore.dev>
-In-Reply-To: <431000@nixpkgs.nixlore.dev>
-References: <431000@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.webdriver-manager: not available on Darwin
+Date: Wed, 13 Aug 2025 06:04:35 +0000
+Message-ID: <430566.c3182305383@nixpkgs.nixlore.dev>
+In-Reply-To: <430566@nixpkgs.nixlore.dev>
+References: <430566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431000
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430566#issuecomment-3182305383
+X-GitHub-Login: danielo515
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5648ade09853ec6e01738ff4f603d2e22d26d70.
+I do have access, but I don't have any dev experience with nix, just as an user. If it is easy enough to test I may give it a try
