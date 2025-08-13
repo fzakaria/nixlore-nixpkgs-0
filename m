@@ -1,72 +1,86 @@
 From: "Andrew Pan" <a@tny.town>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.trianglesolver: init at 1.2
-Date: Wed, 13 Aug 2025 00:57:27 +0000
-Message-ID: <433247.patch.7525696a1193@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.lib3mf: init at 2.4.1.post1
+Date: Wed, 13 Aug 2025 00:57:28 +0000
+Message-ID: <433247.patch.e639fdfb9b45@nixpkgs.nixlore.dev>
 In-Reply-To: <433247@nixpkgs.nixlore.dev>
 References: <433247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247/commits/7525696a119359e6bb34e5603f9af4f1fbeaff6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247/commits/e639fdfb9b45123ce2951c1467a9d299e476f978
 X-GitHub-Login: tnytown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/trianglesolver/default.nix | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/trianglesolver/default.nix
+ .../python-modules/lib3mf/default.nix         | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lib3mf/default.nix
 
-diff --git a/pkgs/development/python-modules/trianglesolver/default.nix b/pkgs/development/python-modules/trianglesolver/default.nix
+diff --git a/pkgs/development/python-modules/lib3mf/default.nix b/pkgs/development/python-modules/lib3mf/default.nix
 new file mode 100644
-index 000000000000..09ee5c7a230c
+index 000000000000..a009add7ae95
 --- /dev/null
-+++ b/pkgs/development/python-modules/trianglesolver/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/lib3mf/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
++  pkgs,
++  stdenv,
++  fetchFromGitHub,
 +  buildPythonPackage,
-+  fetchPypi,
 +  setuptools,
 +}:
-+buildPythonPackage rec {
-+  pname = "trianglesolver";
-+  version = "1.2";
++
++let
++  version = "2.4.1.post1";
++  soext = stdenv.hostPlatform.extensions.sharedLibrary;
++  lib3mf-lib = pkgs.lib3mf;
++in
++buildPythonPackage {
++  pname = "lib3mf";
++  inherit version;
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-SvGKreV51cDWQ4mz5lrq8Gz/JjGXYszYWeMmhVmnauo=";
++  src = fetchFromGitHub {
++    owner = "3MFConsortium";
++    repo = "lib3mf_python";
++    rev = "v${version}";
++    hash = "sha256-2rj/dk4fpld9+EBI9fmYY5LLiuwoAGmMU8ar0f5Zwd8=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  checkPhase = ''
-+    runHook preCheck
++  postPatch = ''
++    echo "include lib3mf/lib3mf${soext}" > MANIFEST.in
++  '';
 +
-+    python -c 'import trianglesolver; trianglesolver.run_lots_of_tests()'
++  pythonImportsCheck = [ "lib3mf" ];
 +
-+    runHook postCheck
++  prePatch = ''
++    rm lib3mf/lib3mf.{dll,dylib,so}
++    cp -L ${lib.getLib lib3mf-lib}/lib/lib3mf${soext} lib3mf/
 +  '';
 +
 +  meta = {
-+    description = "Finds all the sides and angles of a triangle, if you know some of the sides and/or angles";
-+    homepage = "https://pypi.org/project/trianglesolver/";
-+    license = lib.licenses.mit;
++    broken = (lib.versions.majorMinor version) != (lib.versions.majorMinor lib3mf-lib.version);
++    description = "Python bindings to lib3mf";
++    homepage = "https://github.com/3MFConsortium/lib3mf_python";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ tnytown ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 40b9b4f175c2..3332c2b9fc2f 100644
+index 3332c2b9fc2f..dbfa2a84d9a5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19380,6 +19380,8 @@ self: super: with self; {
-     pinentry = pkgs.pinentry-curses;
-   };
+@@ -8489,6 +8489,8 @@ self: super: with self; {
  
-+  trianglesolver = callPackage ../development/python-modules/trianglesolver { };
+   lhapdf = toPythonModule (pkgs.lhapdf.override { python3 = python; });
+ 
++  lib3mf = callPackage ../development/python-modules/lib3mf { };
 +
-   trie = callPackage ../development/python-modules/trie { };
+   lib4package = callPackage ../development/python-modules/lib4package { };
  
-   triggercmd = callPackage ../development/python-modules/triggercmd { };
+   lib4sbom = callPackage ../development/python-modules/lib4sbom { };
