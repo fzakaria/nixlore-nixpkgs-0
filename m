@@ -1,38 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "bdim404" <bdim404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobuf-language-server: init at 0.1.1-unstable-2025-05-21
-Date: Wed, 13 Aug 2025 04:26:18 +0000
-Message-ID: <432820.rc2272034741@nixpkgs.nixlore.dev>
-In-Reply-To: <432820.patch.4a1fe19a1398@nixpkgs.nixlore.dev>
-References: <432820@nixpkgs.nixlore.dev> <432820.patch.4a1fe19a1398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gamdl: init at 3.8.4
+Date: Wed, 13 Aug 2025 04:30:53 +0000
+Message-ID: <432872.rc2272039508@nixpkgs.nixlore.dev>
+In-Reply-To: <432872.rc2271938787@nixpkgs.nixlore.dev>
+References: <432872@nixpkgs.nixlore.dev> <432872.rc2271938787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432820#discussion_r2272034741
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#discussion_r2272039508
+X-GitHub-Login: bdim404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protobuf-language-server/package.nix b/pkgs/by-name/pr/protobuf-language-server/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/development/python-modules/pymp4/default.nix b/pkgs/development/python-modules/pymp4/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +    homepage = "https://github.com/lasorda/protobuf-language-server";
-> +    license = with licenses; [
-> +      asl20
-> +      mit
-> +    ];
-> +    maintainers = with maintainers; [ olk ];
-> +    platforms = platforms.all;
-> +  };
+> +  pname = "pymp4";
+> +  version = "1.4.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "beardypig";
+> +    repo = "pymp4";
+> +    rev = "v${version}";
 
-```suggestion
-  meta = {
-    description = "Language server implementation for Google Protocol Buffers";
-    homepage = "https://github.com/lasorda/protobuf-language-server";
-    license = with lib.licenses; [
-      asl20
-      mit
-    ];
-    maintainers = with lib.maintainers; [ olk ];
-    platforms = lib.platforms.all;
-  };
-```
+So, shall we patch pymp4 together? I can't handle it.
