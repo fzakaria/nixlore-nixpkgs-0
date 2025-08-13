@@ -1,35 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] github-to-sops: init at 2.0.0
-Date: Wed, 13 Aug 2025 02:31:05 +0000
-Message-ID: <433178.rc2271925089@nixpkgs.nixlore.dev>
-In-Reply-To: <433178.patch.12312b94c439@nixpkgs.nixlore.dev>
-References: <433178@nixpkgs.nixlore.dev> <433178.patch.12312b94c439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.podman: refactor
+Date: Wed, 13 Aug 2025 02:31:08 +0000
+Message-ID: <433238.r3113762131@nixpkgs.nixlore.dev>
+In-Reply-To: <433238@nixpkgs.nixlore.dev>
+References: <433238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433178#discussion_r2271925089
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433238#pullrequestreview-3113762131
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/github-to-sops/package.nix b/pkgs/by-name/gi/github-to-sops/package.nix
-> @@ -0,0 +1,47 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +  python3Packages,
-> +  sops,
-> +  ...
-> +}:
+Approved.
 
-```suggestion
-  python3Packages,
-  sops,
-  versionCheckHook,
-  nix-update-script,
-}:
-
-```
-
-Cleanup
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
