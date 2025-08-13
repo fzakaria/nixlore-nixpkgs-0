@@ -1,15 +1,17 @@
-From: "ntninja" <ntninja@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: radicale: Should be packaged as Python library, rather than application, to allow adding plugins
-Date: Wed, 13 Aug 2025 06:57:46 +0000
-Message-ID: <433040.c3182421393@nixpkgs.nixlore.dev>
-In-Reply-To: <433040@nixpkgs.nixlore.dev>
-References: <433040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.drf-pydantic: 2.8.0 -> 2.9.0
+Date: Wed, 13 Aug 2025 07:09:39 +0000
+Message-ID: <432851.c3182451421@nixpkgs.nixlore.dev>
+In-Reply-To: <432851@nixpkgs.nixlore.dev>
+References: <432851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433040#issuecomment-3182421393
-X-GitHub-Login: ntninja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432851#issuecomment-3182451421
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just looked at `pkgs/by-name/po/poetry/package.nix` and from what I can tell it *does* package poetry as a Python *package* and then uses `toPythonApplication` with some override feature exposed as `passthrough.withPlugins`?
+> What do you mean by offending checks?
+
+two CI checks failed earlier, `prepare` and `no PR failures`
