@@ -1,30 +1,36 @@
 From: "Andrei Hava" <andrei.hava@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cloudflare-warp: remove devpikachu as a maintainer
-Date: Wed, 13 Aug 2025 17:07:08 +0000
-Message-ID: <433439.patch.d036417492d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] remove from maintainer-list.nix as well
+Date: Wed, 13 Aug 2025 17:07:09 +0000
+Message-ID: <433439.patch.1fe42bcbb353@nixpkgs.nixlore.dev>
 In-Reply-To: <433439@nixpkgs.nixlore.dev>
 References: <433439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433439/commits/d036417492d64b27970fe268726ed3ae21591ba9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433439/commits/1fe42bcbb353738f8931bcc0f0786044a754bea9
 X-GitHub-Login: devpikachu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/cloudflare-warp/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ maintainers/maintainer-list.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/by-name/cl/cloudflare-warp/package.nix b/pkgs/by-name/cl/cloudflare-warp/package.nix
-index 01414529df10..e31cb4c5a24e 100644
---- a/pkgs/by-name/cl/cloudflare-warp/package.nix
-+++ b/pkgs/by-name/cl/cloudflare-warp/package.nix
-@@ -151,7 +151,6 @@ stdenv.mkDerivation rec {
-     license = licenses.unfree;
-     mainProgram = "warp-cli";
-     maintainers = with maintainers; [
--      devpikachu
-       marcusramberg
-     ];
-     platforms = [
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b14e97dbcd0c..9523bcaa124d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6258,13 +6258,6 @@
+     githubId = 17111639;
+     name = "Devin Singh";
+   };
+-  devpikachu = {
+-    email = "andrei.hava@proton.me";
+-    matrix = "@andrei:matrix.detpikachu.dev";
+-    github = "devpikachu";
+-    githubId = 30475873;
+-    name = "Andrei Hava";
+-  };
+   devplayer0 = {
+     email = "dev@nul.ie";
+     github = "devplayer0";
