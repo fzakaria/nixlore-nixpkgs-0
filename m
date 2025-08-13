@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coroot-node-agent: 1.25.5 -> 1.25.6
-Date: Wed, 13 Aug 2025 18:11:07 +0000
-Message-ID: <433444.patch.4efae0d058f5@nixpkgs.nixlore.dev>
-In-Reply-To: <433444@nixpkgs.nixlore.dev>
-References: <433444@nixpkgs.nixlore.dev>
+Subject: `amazon-q-cli`: possible wrong upstream source
+Date: Wed, 13 Aug 2025 18:11:27 +0000
+Message-ID: <433445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433444/commits/4efae0d058f565aea1b1765e8b1d9da9404d723b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433445
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coroot-node-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi there!
 
-diff --git a/pkgs/by-name/co/coroot-node-agent/package.nix b/pkgs/by-name/co/coroot-node-agent/package.nix
-index 22190b4cd0aa..3fec681d1927 100644
---- a/pkgs/by-name/co/coroot-node-agent/package.nix
-+++ b/pkgs/by-name/co/coroot-node-agent/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "coroot-node-agent";
--  version = "1.25.5";
-+  version = "1.25.6";
- 
-   src = fetchFromGitHub {
-     owner = "coroot";
-     repo = "coroot-node-agent";
-     rev = "v${version}";
--    hash = "sha256-TIUl3DGidIgPFPh9dBkLRRIHK7gMtoXGJDehKltQ0CE=";
-+    hash = "sha256-oeLNrpA+b4j4TKNztv4EhcNBUh3FMWYtkx2ZGobatB8=";
-   };
- 
-   vendorHash = "sha256-QvdFW/o481F85WuXNdz99Q9MBiGRjVSWvPRytq67vYU=";
+This is a bit of a strange issue to open, but I noticed something odd when following the AWS documentation for Q Developer CLI regarding [custom agents](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/command-line-custom-agents.html). I was trying to configure them and noticed that the subcommand is not available from the package. I tried a few things to understand the issue, including updating the package to the latest (1.13.3) version via an overlay, but without success.
+
+To keep it short: the current `amazon-q-cli` package in nixpkgs fetches its source from the `aws/amazon-q-developer-cli-autocomplete` repository. However, AWS maintains two separate upstream repositories:
+- `aws/amazon-q-developer-cli`
+- `aws/amazon-q-developer-cli-autocomplete`
+
+I am quite confused, but building from the former upstream repo appears to produce a package with the custom agents feature.
+
+While searching through AWS’s repos, I also found https://github.com/aws/amazon-q-developer-cli/issues/2383.
+
+What should we do? [This documentation page](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/command-line-contributing.html) points to `aws/amazon-q-developer-cli`.
+
+Maintainer: @jamesward
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433445
