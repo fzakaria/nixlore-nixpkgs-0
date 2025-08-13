@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] supabase-cli: 2.23.7 -> 2.33.9
-Date: Wed, 13 Aug 2025 16:40:08 +0000
-Message-ID: <431891.r3116799805@nixpkgs.nixlore.dev>
-In-Reply-To: <431891@nixpkgs.nixlore.dev>
-References: <431891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uroman-rs: init at 0.7.0
+Date: Wed, 13 Aug 2025 18:43:03 +0000
+Message-ID: <431646.c3185072196@nixpkgs.nixlore.dev>
+In-Reply-To: <431646@nixpkgs.nixlore.dev>
+References: <431646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431891#pullrequestreview-3116799805
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431646#issuecomment-3185072196
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+@yzhou216 I noticed that version 0.4.3 was [released 2 days ago](https://github.com/fulm-o/uroman-rs/releases/tag/v0.4.3). Mind updating this to that latest version?
