@@ -1,59 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace rev with tag
-Date: Wed, 13 Aug 2025 07:57:24 +0000
-Message-ID: <433268.c3182633437@nixpkgs.nixlore.dev>
-In-Reply-To: <433268@nixpkgs.nixlore.dev>
-References: <433268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.74 -> 1.0.77
+Date: Wed, 13 Aug 2025 07:57:43 +0000
+Message-ID: <433302.r3114395364@nixpkgs.nixlore.dev>
+In-Reply-To: <433302@nixpkgs.nixlore.dev>
+References: <433302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433268#issuecomment-3182633437
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433302#pullrequestreview-3114395364
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 433268`
-Commit: `669fc961663d99be56cd5554909528e591247863`
+Command: `nixpkgs-review pr 433302`
+Commit: `d38648f27d2d9d10691567f03890aa925dd8c41e`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :white_check_mark: 32 packages built:
+  :white_check_mark: 1 package built:
 
-- argocd
-- argocd-autopilot
-- awsls
-- awsrm
-- awsweeper
-- buildozer (buildifier, unused_deps)
-- bitrise
-- brev-cli
-- brig
-- buildkit
-- nerdctl
-- tests.fetchgit.dumb-http-signed-tag
-- tests.fetchgit.fetchTags
-- tests.fetchgit.leave-git
-- tests.fetchgit.rootDir
-- tests.fetchgit.simple
-- tests.fetchgit.sparseCheckout
-- tests.fetchgit.sparseCheckoutNonConeMode
-- tests.fetchgit.submodule-deep
-- tests.fetchgit.submodule-leave-git
-- tests.fetchgit.submodule-leave-git-deep
-- tests.fetchgit.submodule-simple
-- tests.fetchtorrent.http-link (tests.fetchtorrent.http-link-transmission)
-- tests.fetchtorrent.http-link-rqbit (tests.fetchtorrent.http-link-rqbit-flattened)
-- tests.fetchtorrent.http-link-rqbit-unflattened
-- tests.fetchtorrent.magnet-link (tests.fetchtorrent.magnet-link-transmission)
-- tests.fetchtorrent.magnet-link-rqbit (tests.fetchtorrent.magnet-link-rqbit-flattened)
-- tests.fetchtorrent.magnet-link-rqbit-unflattened
-- tests.fetchurl.header
-- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
-- tests.haskell.cabalSdist.localHasNoDirectReference
-- tests.testers.runCommand.bork
+- claude-code
+
+Reviewed-by: dstremur <dstremur@users.noreply.github.com>
