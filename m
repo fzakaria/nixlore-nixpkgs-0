@@ -1,33 +1,28 @@
-From: "Cathal Mullan" <contact@cathal.dev>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-semver-checks: skip platform specific tests
-Date: Wed, 13 Aug 2025 17:48:12 +0000
-Message-ID: <433443.patch.38922a0ea75a@nixpkgs.nixlore.dev>
-In-Reply-To: <433443@nixpkgs.nixlore.dev>
-References: <433443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic: 0.17.0 -> 0.18.0
+Date: Wed, 13 Aug 2025 17:48:17 +0000
+Message-ID: <433173.c3184881362@nixpkgs.nixlore.dev>
+In-Reply-To: <433173@nixpkgs.nixlore.dev>
+References: <433173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433443/commits/38922a0ea75a55c4fb50ba25b84b05c807192453
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433173#issuecomment-3184881362
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-semver-checks/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-semver-checks/package.nix b/pkgs/by-name/ca/cargo-semver-checks/package.nix
-index e4d53bfac75c..e19b9afe50a6 100644
---- a/pkgs/by-name/ca/cargo-semver-checks/package.nix
-+++ b/pkgs/by-name/ca/cargo-semver-checks/package.nix
-@@ -34,6 +34,10 @@ rustPlatform.buildRustPackage rec {
-     # requires internet access
-     "--skip=detects_target_dependencies"
-     "--skip=query::tests_lints::feature_missing"
-+    # platform specific snapshots
-+    "--skip=query::tests_lints::trait_method_target_feature_removed"
-+    "--skip=query::tests_lints::unsafe_trait_method_requires_more_target_features"
-+    "--skip=query::tests_lints::unsafe_trait_method_target_feature_added"
-   ];
- 
-   preCheck = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433173`
+Commit: `46acf2dfd3df4e5e627142fb38f9196f599a5b9d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- supersonic
+- supersonic-wayland
