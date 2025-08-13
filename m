@@ -1,15 +1,24 @@
-From: "devpikachu" <devpikachu@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cloudflare-warp: warp-taskbar not working (cannot open display)
-Date: Wed, 13 Aug 2025 17:13:28 +0000
-Message-ID: <429481.c3184779463@nixpkgs.nixlore.dev>
-In-Reply-To: <429481@nixpkgs.nixlore.dev>
-References: <429481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vuls: init
+Date: Wed, 13 Aug 2025 22:04:15 +0000
+Message-ID: <429283.rc2274746885@nixpkgs.nixlore.dev>
+In-Reply-To: <429283.patch.dd6b706dd33e@nixpkgs.nixlore.dev>
+References: <429283@nixpkgs.nixlore.dev> <429283.patch.dd6b706dd33e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429481#issuecomment-3184779463
-X-GitHub-Login: devpikachu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429283#discussion_r2274746885
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I unfortunately have not been using NixOS for a while now, so I cannot look into this. I've opened a PR to remove myself from the maintainers list of this package.
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -80,6 +80,8 @@
+>  
+>  - [paisa](https://github.com/ananthakumaran/paisa), a personal finance tracker and dashboard. Available as [services.paisa](#opt-services.paisa.enable).
+>  
+> +- [vuls](https://github.com/future-architect/vuls), a agent-less vulnerability scanner for Linux, FreeBSD, Container, WordPress, Programming language libraries and Network devices. Available as [services.vuls](#opt-services.vuls.enable)
+
+```suggestion
+- [vuls](https://github.com/future-architect/vuls), an agent-less vulnerability scanner for Linux, FreeBSD, Container, WordPress, Programming language libraries and Network devices. Available as [services.vuls](#opt-services.vuls.enable)
+```
