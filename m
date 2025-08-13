@@ -1,75 +1,79 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yffi: init at 0.24.0
-Date: Wed, 13 Aug 2025 08:24:18 +0000
-Message-ID: <433309.patch.8ba1a8c882f4@nixpkgs.nixlore.dev>
-In-Reply-To: <433309@nixpkgs.nixlore.dev>
-References: <433309@nixpkgs.nixlore.dev>
+Subject: flutter: buildFlutterPackage should support darwin/macOS
+Date: Wed, 13 Aug 2025 08:25:09 +0000
+Message-ID: <433310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433309/commits/8ba1a8c882f4052de72506ed4e4c0264275e84d3
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433310
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yf/yffi/package.nix | 50 ++++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/yf/yffi/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/yf/yffi/package.nix b/pkgs/by-name/yf/yffi/package.nix
-new file mode 100644
-index 000000000000..6bebf3fe9c20
---- /dev/null
-+++ b/pkgs/by-name/yf/yffi/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  rust-cbindgen,
-+  rustPlatform,
-+  stdenv,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "yffi";
-+  version = "0.24.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "y-crdt";
-+    repo = "y-crdt";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-RFdLEsKQxt8BGqbf5FFM7mZD64glW7bTKRJaAQOe+vo=";
-+  };
-+
-+  cargoHash = "sha256-RL9lBc7lSmc6jOavE5lZupmaNGZgQhJBedNhjfHVajg=";
-+
-+  buildAndTestSubdir = "yffi";
-+
-+  nativeBuildInputs = [
-+    rust-cbindgen
-+  ];
-+
-+  postBuild = ''
-+    cbindgen --config yffi/cbindgen.toml --crate yffi --output libyrs.h --lang C
-+  '';
-+
-+  postCheck = ''
-+    $CXX -o yrs-ffi-tests -I . tests-ffi/main.cpp target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/libyrs.a
-+    ./yrs-ffi-tests
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 libyrs.h $out/include/libyrs.h
-+  '';
-+
-+  meta = {
-+    description = "C foreign function interface for Yrs";
-+    homepage = "https://github.com/y-crdt/y-crdt/tree/main/yffi";
-+    downloadPage = "https://github.com/y-crdt/y-crdt/tags";
-+    changelog = "https://github.com/y-crdt/y-crdt/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    teams = with lib.teams; [ ngi ];
-+    platforms = with lib.platforms; linux;
-+  };
-+})
+- Unstable (25.11)
+
+### Describe the bug
+
+buildFlutterApplication doesn't have any support for darwin/macos which leads to build failure on macOS
+
+### Steps to reproduce
+
+use buildFlutterApplication to build a flutter app on macOS
+
+### Expected behaviour
+
+The app was supposed to be built and stored in the nix store without errors
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.5.0, macOS 15.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.28.1`
+ - nixpkgs: `/nix/store/h15y13p2w17dhpiyh8pk42v1k4c38a0h-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433310
