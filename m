@@ -1,27 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] go,buildGoModule: 1.24 -> 1.25; go_1_23,buildGo123Module: remove
-Date: Wed, 13 Aug 2025 12:21:20 +0000
-Message-ID: <433348.rc2273276548@nixpkgs.nixlore.dev>
-In-Reply-To: <433348.rc2273056786@nixpkgs.nixlore.dev>
-References: <433348@nixpkgs.nixlore.dev> <433348.rc2273056786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-schema: init at 2.3.0
+Date: Wed, 13 Aug 2025 12:22:06 +0000
+Message-ID: <433199.rc2273279871@nixpkgs.nixlore.dev>
+In-Reply-To: <433199.patch.0def1fd56048@nixpkgs.nixlore.dev>
+References: <433199@nixpkgs.nixlore.dev> <433199.patch.0def1fd56048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433348#discussion_r2273276548
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433199#discussion_r2273279871
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9644,8 +9644,8 @@ with pkgs;
+> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix
+> @@ -0,0 +1,49 @@
 > [...]
->    # the unversioned attributes should always point to the same go version
-> -  go = go_1_24;
-> -  buildGoModule = buildGo124Module;
-> +  go = go_1_25;
-> +  buildGoModule = buildGo125Module;
->  
->    go_latest = go_1_24;
->    buildGoLatestModule = buildGo124Module;
+> +    "-s"
+> +    "-w"
+> +    "-X 'main.Version=v${finalAttrs.version}'"
+> +  ];
+> +
+> +  # NOTE: Remove the install and upgrade hooks.
+> +  postPatch = ''
+> +    sed -i '/^hooks:/,+2 d' plugin.yaml
 
-I've triggered https://github.com/NixOS/nixpkgs/actions/runs/16937031331 which should solve this after a rebase.
+```suggestion
+  postPatch = ''
+    # Remove the install and upgrade hooks
+    sed -i '/^hooks:/,+2 d' plugin.yaml
+
+```
+
+Cleanup
