@@ -1,20 +1,49 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: update supported platforms
-Date: Wed, 13 Aug 2025 13:32:13 +0000
-Message-ID: <433283.rc2273485933@nixpkgs.nixlore.dev>
-In-Reply-To: <433283.patch.ec7268aa6452@nixpkgs.nixlore.dev>
-References: <433283@nixpkgs.nixlore.dev> <433283.patch.ec7268aa6452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakectl: 1.64.1 -> 1.65.2
+Date: Wed, 13 Aug 2025 13:33:29 +0000
+Message-ID: <433285.c3183949916@nixpkgs.nixlore.dev>
+In-Reply-To: <433285@nixpkgs.nixlore.dev>
+References: <433285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433283#discussion_r2273485933
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433285#issuecomment-3183949916
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-> @@ -353,6 +353,7 @@ let
->                isSparc
->              ]
+## `nixpkgs-review` result
 
-Why add another list instead of using the existing one?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 433285`
+
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/16938328410
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lakectl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lakectl
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lakectl
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lakectl
