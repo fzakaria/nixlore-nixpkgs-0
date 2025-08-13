@@ -1,18 +1,15 @@
-From: "i-can-not-program" <i-can-not-program@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: cannot use new nix CLI without flakes
-Date: Wed, 13 Aug 2025 23:53:28 +0000
-Message-ID: <433516.c3186218223@nixpkgs.nixlore.dev>
-In-Reply-To: <433516@nixpkgs.nixlore.dev>
-References: <433516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 139.0.7258.66-1 -> 139.0.7258.127-1
+Date: Wed, 13 Aug 2025 23:57:47 +0000
+Message-ID: <433489.merged.1755129467@nixpkgs.nixlore.dev>
+In-Reply-To: <433489@nixpkgs.nixlore.dev>
+References: <433489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433516#issuecomment-3186218223
-X-GitHub-Login: i-can-not-program
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433489
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `--flake` and `--file` are mutually exclusive? `nix build --file default.nix ...` is telling the new cli to **not** use flakes, and `nixos-rebuild --flake` is telling nixos-rebuild **to use** a flake (instead of importing `<nixpkgs/nixos>` to evaluate your entrypoint module, the old way), and `--file` is just evaluating a nix file (which does the module system evaluation itself).
-
-`nixos-rebuild --file` uses the old nix cli (`nix-build`)
-The request is for a way to make `nixos-rebuild` use the new nix3 cli without flakes, using the `--file` argument with the nix3 cli.
+Merged into release-25.05 as c41f89e06202a0fc7137be9b5c556f4e9955ee4e.
