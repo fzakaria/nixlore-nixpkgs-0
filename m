@@ -1,38 +1,60 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] high-tide: add pipewire build input
-Date: Wed, 13 Aug 2025 10:03:50 +0000
-Message-ID: <433340.patch.3b1eea3a6af6@nixpkgs.nixlore.dev>
-In-Reply-To: <433340@nixpkgs.nixlore.dev>
-References: <433340@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_go_1.24_=E2=86=92_1.25?=
+Date: Wed, 13 Aug 2025 10:03:52 +0000
+Message-ID: <433341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433340/commits/3b1eea3a6af6e500e781042a68df8f9a0418113c
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433341
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/high-tide/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/hi/high-tide/package.nix b/pkgs/by-name/hi/high-tide/package.nix
-index 7aabc641e89c..0b303698d415 100644
---- a/pkgs/by-name/hi/high-tide/package.nix
-+++ b/pkgs/by-name/hi/high-tide/package.nix
-@@ -13,6 +13,7 @@
-   gst_all_1,
-   libsecret,
-   libportal,
-+  pipewire,
-   nix-update-script,
- }:
- 
-@@ -41,6 +42,7 @@ python313Packages.buildPythonApplication rec {
-     glib-networking
-     libadwaita
-     libportal
-+    pipewire # provides a gstreamer plugin for pipewiresink
-   ]
-   ++ (with gst_all_1; [
-     gstreamer
+- Unstable (25.11)
+
+### Package name
+
+go
+
+### Upstream version
+
+1.25
+
+### Nixpkgs version
+
+1.25
+
+### Changelog
+
+https://go.dev/doc/go1.25
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@kalbasit @katexochen @Mic92 @zowoq @qbit @mfrw
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433341
