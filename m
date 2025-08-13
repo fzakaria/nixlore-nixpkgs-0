@@ -1,38 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jak-ch-ll" <jak-ch-ll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] infrastructure-agent: 1.65.5 -> 1.66.1
-Date: Wed, 13 Aug 2025 14:02:01 +0000
-Message-ID: <433405.patch.aac644339cb6@nixpkgs.nixlore.dev>
-In-Reply-To: <433405@nixpkgs.nixlore.dev>
-References: <433405@nixpkgs.nixlore.dev>
+Subject: playwright: missing dependencies for webkit
+Date: Wed, 13 Aug 2025 14:03:03 +0000
+Message-ID: <433406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433405/commits/aac644339cb64d04f0908f655dd13e92163e5757
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433406
+X-GitHub-Login: jak-ch-ll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/infrastructure-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/in/infrastructure-agent/package.nix b/pkgs/by-name/in/infrastructure-agent/package.nix
-index 05cbae127554..c7b03ce0b894 100644
---- a/pkgs/by-name/in/infrastructure-agent/package.nix
-+++ b/pkgs/by-name/in/infrastructure-agent/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule rec {
-   pname = "infrastructure-agent";
--  version = "1.65.5";
-+  version = "1.66.1";
- 
-   src = fetchFromGitHub {
-     owner = "newrelic";
-     repo = "infrastructure-agent";
-     rev = version;
--    hash = "sha256-wrnZ7ZORPHoS1Y1mUvyaUUwhr+kdOA/18DLOB7fn/8E=";
-+    hash = "sha256-CY//39V6uqFmk4mx5E4IXZnSKByuTjWSg6P9Zqfqe80=";
-   };
- 
-   vendorHash = "sha256-UNbWsPu+1Qsjpa4T1Im8e+hm4XO7lQDkGutK5MLMUpc=";
+- Unstable (25.11)
+
+### Describe the bug
+
+When trying to run Playwright tests against Webkit, the following error occurs:
+
+```sh
+ Host system is missing dependencies to run browsers.
+    Missing libraries:
+        libGLESv2.so.2
+        libx264.so
+```
+
+Chromium and Firefox are running fine
+
+### Steps to reproduce
+
+You can use https://github.com/Jak-Ch-ll/vitest-headless-issue as a basic project. It uses Vitest to run Playwright, but I did reproduce the issue with Playwright directly as well
+
+### Expected behaviour
+
+For tests to run against Webkit
+
+### System metadata
+
+  /nix/store/1g17ahbrywf6k81g86q3n71x256hi5z0-nix-info
+copying path '/nix/store/1g17ahbrywf6k81g86q3n71x256hi5z0-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.167.4-microsoft-standard-WSL2, Debian GNU/Linux, 12 (bookworm), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/77lvwkfifaxaxjncjvr0fc7mwjnrdhfl-source`
+
+### Notify maintainers
+
+@kalekseev  @NyCodeGHG 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433406
